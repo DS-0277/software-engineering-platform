@@ -50,4 +50,15 @@
   w('generic-classes', 'Generic methods inside', 'generic-class-cards', 'Generic classes: will it type-check?');
   w('utility-types', 'Pick and Omit', 'utility-3d', 'Utility types, block by block', 'Each block is one property of <code>User</code>. Apply a utility type and see which properties stay, which become optional (pale) or read-only (locked), and which disappear.');
   w('utility-types', 'ReturnType, Parameters', 'utility-lab', 'Utility types on real code');
+
+  // Chapter 5: Type-Level Programming
+  d('conditional-types', 'An if-statement for types', 'ts-conditional', 'A conditional type');
+  w('conditional-types', 'Distribution over unions', 'distribution-3d', 'Distribution: one member at a time', 'Pick a conditional type and run it. Each member of the union goes through the test on its own; results of <code>never</code> drop out of the final union.');
+  w('conditional-types', 'infer with constraints', 'infer-lab', 'The infer lab');
+  w('mapped-types', 'Renaming keys with as', 'mapped-stepper', 'A mapped type, key by key', 'Press <b>Next step</b> to watch TypeScript loop over the keys and build the new type.');
+  w('template-literal-types', 'Template strings, but for types', 'template-combos', 'Unions multiply', 'Switch members on and off. Every combination becomes one member of the result.');
+  w('recursive-types', 'Loops at the type level', 'recursion-stepper', 'A type-level loop, step by step');
+  d('satisfies-assertions', 'Annotation, assertion, satisfies', 'ts-three-ways', 'Three ways to connect a value and a type');
+  w('satisfies-assertions', 'Type assertions with as', 'satisfies-cards', 'Annotation, satisfies or as: will it type-check?');
+  w('type-challenges', 'Worked puzzle: union to', 'puzzle-lab', 'Type puzzle scratchpad');
 })();

@@ -104,4 +104,28 @@
       A(535, 70, 575, 70) + B(580, 30, 180, 80, 'the keys', 'gray', 'a union of names') +
       A(535, 190, 575, 190) + B(580, 150, 180, 80, 'one property', 'gray', 'its type'));
   });
+
+  /* ---------- Chapter 5 ---------- */
+  dg('ts-conditional', function () {
+    return S(780, 250,
+      T(390, 28, 'T extends U ? X : Y', 'code') +
+      B(20, 85, 170, 80, 'T', 'soft', 'the type to test') + A(195, 125, 265, 125) +
+      '<polygon class="b yellow" points="390,60 510,125 390,190 270,125"/>' + T(390, 120, 'assignable', 'l') + T(390, 142, 'to U?', 'l') +
+      A(510, 105, 590, 70, 'yes') + A(510, 145, 590, 180, 'no') +
+      B(595, 35, 165, 70, 'X', 'green', 'true branch') + B(595, 145, 165, 70, 'Y', 'gray', 'false branch') +
+      T(390, 232, 'For a union T, this runs once per member (distribution).', 's'));
+  });
+
+  dg('ts-three-ways', function () {
+    return S(780, 270,
+      T(130, 28, 'c: Config = …', 'code') + T(390, 28, '… satisfies Config', 'code') + T(650, 28, '… as Config', 'code') +
+      B(30, 50, 200, 70, 'checked ✓', 'green', 'errors if it does not fit') +
+      B(290, 50, 200, 70, 'checked ✓', 'green', 'errors if it does not fit') +
+      B(550, 50, 200, 70, 'trusted ⚠', 'yellow', 'barely checked') +
+      A(130, 125, 130, 160) + A(390, 125, 390, 160) + A(650, 125, 650, 160) +
+      B(30, 165, 200, 70, 'type of c: Config', 'soft', 'details forgotten') +
+      B(290, 165, 200, 70, 'its own exact type', 'soft', 'details kept') +
+      B(550, 165, 200, 70, 'type: Config', 'soft', 'whatever you said') +
+      T(390, 260, 'Prefer satisfies for config objects; keep as for the rare cases you really know better.', 's'));
+  });
 })();
