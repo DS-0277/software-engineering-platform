@@ -31,5 +31,17 @@ window.CHAPTERS = [
     title: 'Type-Level Programming',
     summary: 'Compute types from other types: conditional types and infer, mapped types and key remapping, template literal types, recursive types, and the tools that connect values and types (as const, satisfies, assertion functions).',
     lessons: ['conditional-types', 'mapped-types', 'template-literal-types', 'recursive-types', 'satisfies-assertions', 'type-challenges']
+  },
+  {
+    id: 'async-modules',
+    title: 'Async Code, Errors and Modules',
+    summary: 'Real programs: typed promises and async helpers, error handling with unknown and Result types, modules and type-only imports, iterators and generators, and validating data that comes from outside.',
+    lessons: ['async-ts', 'error-handling', 'modules', 'iterators-generators', 'runtime-validation']
+  },
+  {
+    id: 'practice',
+    title: 'TypeScript in Practice',
+    summary: 'What real projects need: tsconfig and strictness flags, typing the browser DOM and events, decorators, declaration files for JavaScript libraries, proven design patterns, and moving a JavaScript codebase to TypeScript.',
+    lessons: ['tsconfig', 'dom-types', 'decorators', 'declaration-files', 'patterns', 'migrating']
   }
 ];

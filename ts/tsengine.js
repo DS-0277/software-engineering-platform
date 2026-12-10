@@ -76,6 +76,30 @@ function __tsEngine(ts, libs) {
     return String(name).replace(/^\.?\/+/, '');
   }
 
+  // A first line like   // @tsconfig: { "noUncheckedIndexedAccess": true }
+  // switches compiler flags for that one program (only true/false flags in FLAGS).
+  var FLAGS = ['strict', 'noImplicitAny', 'strictNullChecks', 'strictFunctionTypes', 'strictPropertyInitialization',
+    'noImplicitReturns', 'noUncheckedIndexedAccess', 'exactOptionalPropertyTypes', 'noImplicitOverride',
+    'noPropertyAccessFromIndexSignature', 'useUnknownInCatchVariables', 'noFallthroughCasesInSwitch',
+    'noUnusedLocals', 'noUnusedParameters', 'allowUnreachableCode', 'noImplicitThis', 'alwaysStrict'];
+  function optionsFor(fileTexts) {
+    var main = fileTexts['main.ts'] || '';
+    var m = /^\s*\/\/\s*@tsconfig:\s*(\{.*\})\s*$/m.exec(main.split('\n').slice(0, 3).join('\n'));
+    if (!m) return OPTIONS;
+    var extra;
+    try { extra = JSON.parse(m[1]); } catch (e) { return OPTIONS; }
+    var opts = {};
+    Object.keys(OPTIONS).forEach(function (k) { opts[k] = OPTIONS[k]; });
+    Object.keys(extra).forEach(function (k) {
+      if (FLAGS.indexOf(k) !== -1 && typeof extra[k] === 'boolean') {
+        opts[k] = extra[k];
+        // turning strict off must also turn off the flags strict normally switches on
+        if (k === 'strict' && !extra[k]) ['noImplicitAny', 'strictNullChecks', 'strictFunctionTypes', 'strictPropertyInitialization', 'useUnknownInCatchVariables', 'noImplicitThis', 'strictBindCallApply'].forEach(function (f) { if (!(f in extra)) opts[f] = false; });
+      }
+    });
+    return opts;
+  }
+
   function check(fileTexts) {
     var host = {
       getSourceFile: function (name, langOptions) {
@@ -96,7 +120,7 @@ function __tsEngine(ts, libs) {
       readFile: function (name) { var n = norm(name); return fileTexts[n] != null ? fileTexts[n] : libs[n]; },
       directoryExists: function () { return true; }
     };
-    var program = ts.createProgram({ rootNames: Object.keys(fileTexts), options: OPTIONS, host: host });
+    var program = ts.createProgram({ rootNames: Object.keys(fileTexts), options: optionsFor(fileTexts), host: host });
     var out = [];
     Object.keys(fileTexts).forEach(function (n) {
       if (/\.d\.ts$/.test(n)) return;
@@ -199,7 +223,8 @@ function __tsEngine(ts, libs) {
       '  __mods[key](module.exports, require, module);\n' +
       '  return module.exports;\n' +
       '}\n' +
-      'var exports = {}, module = { exports: exports };\n';
+      'var exports = {}, module = { exports: exports };\n' +
+      '__cache["main"] = module;   // other files may import "./main" (the code in the editor)\n';
     return loader + toJs(code, true).replace(/^"use strict";\s*/, '');
   }
 
@@ -273,7 +298,7 @@ function __tsEngine(ts, libs) {
     var js, testsJs = '';
     try {
       js = bundle(code, files);
-      if (tests) testsJs = 'source = ' + JSON.stringify(code) + ';   // checks read the TypeScript, not the JavaScript\n' + HELPERS_JS + toJs(tests, false);
+      if (tests) testsJs = 'source = ' + JSON.stringify(code) + ';   // checks read the TypeScript, not the JavaScript\n' + HELPERS_JS + (MODULE_RE.test(tests) ? toJs(tests, true).replace(/^"use strict";\s*/, '').replace(/^Object\.defineProperty\(exports, "__esModule".*$/m, '') : toJs(tests, false));
     } catch (e) {
       return { error: 'TypeScript could not turn this into JavaScript: ' + (e && e.message || e), checks: checks, js: '', testsJs: '' };
     }
