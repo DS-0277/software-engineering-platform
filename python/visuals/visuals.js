@@ -81,4 +81,10 @@
   d('testing', 'Mocks', 'py-tdd', 'The test-driven development cycle');
   w('performance', 'Big-O', 'bigo-chart', 'How the work grows with n', 'Turn curves on and off, and drag n. Switch on O(2ⁿ) to see why exponential algorithms are hopeless.');
   w('concurrency', 'The GIL', 'gil-timeline', 'Threads, processes and the GIL');
+
+  // Chapter 8: Capstone Projects
+  d('capstone-library', 'Step 3: Put the rules', 'py-library-layers', 'How the library system fits together');
+  d('capstone-data', 'The task', 'py-data-pipeline', 'The data pipeline');
+  d('capstone-calc', 'How languages work', 'py-calc-stages', 'Text to tokens to tree to answer');
+  w('capstone-calc', 'Step 2: Parse with recursion', 'calc-tree-3d', 'Watch an expression become a tree', 'Type any expression. Real Python tokenizes and parses it with the grammar above, then you can evaluate the tree from the leaves up.');
 })();
