@@ -19,5 +19,11 @@ window.CHAPTERS = [
     title: 'Classes and Object-Oriented TypeScript',
     summary: 'Typed classes: fields, constructors and access modifiers, inheritance and abstract classes, implementing interfaces, static members, accessors and fluent APIs.',
     lessons: ['classes', 'inheritance', 'implements', 'class-features']
+  },
+  {
+    id: 'generics',
+    title: 'Generics',
+    summary: 'Write code that works for many types without losing type information: generic functions, keyof and typeof, constraints, generic classes and interfaces, and the built-in utility types.',
+    lessons: ['generics-intro', 'keyof-typeof', 'generic-constraints', 'generic-classes', 'utility-types']
   }
 ];

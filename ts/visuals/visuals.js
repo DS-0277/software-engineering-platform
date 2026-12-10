@@ -38,4 +38,16 @@
   d('implements', 'Dependency injection', 'ts-di', 'Swapping real helpers for fakes');
   d('class-features', 'static members', 'ts-static-instance', 'Static versus instance members');
   w('class-features', 'Fluent APIs', 'fluent-stepper', 'Step through a fluent chain');
+
+  // Chapter 4: Generics
+  d('generics-intro', 'Type parameters', 'ts-generic-link', 'A type parameter links input and output');
+  w('generics-intro', 'Generics keep the link', 'generic-machine', 'The generic machine', 'Pick an argument and a version of the function. Only the generic version passes the argument\'s type through to the result.');
+  w('generics-intro', 'Inference and explicit', 'generics-lab', 'Watch the type parameters being filled in');
+  d('keyof-typeof', 'Indexed access types', 'ts-keyof-map', 'keyof and indexed access');
+  w('keyof-typeof', 'Indexed access types', 'keyof-picker', 'Pick keys, read types');
+  w('keyof-typeof', 'Putting them together', 'keyof-lab', 'Derive types from values');
+  w('generic-constraints', 'Constraining to an interface', 'constraint-cards', 'Does it satisfy the constraint?');
+  w('generic-classes', 'Generic methods inside', 'generic-class-cards', 'Generic classes: will it type-check?');
+  w('utility-types', 'Pick and Omit', 'utility-3d', 'Utility types, block by block', 'Each block is one property of <code>User</code>. Apply a utility type and see which properties stay, which become optional (pale) or read-only (locked), and which disappear.');
+  w('utility-types', 'ReturnType, Parameters', 'utility-lab', 'Utility types on real code');
 })();

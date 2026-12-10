@@ -81,4 +81,27 @@
       B(20, 140, 200, 70, 'ticket a', 'soft', 'code: TK-1') + B(280, 140, 200, 70, 'ticket b', 'soft', 'code: TK-2') + B(540, 140, 200, 70, 'ticket c', 'soft', 'code: TK-3') +
       T(380, 228, 'One static value shared by the class; one code per object.', 's'));
   });
+
+  /* ---------- Chapter 4 ---------- */
+  dg('ts-generic-link', function () {
+    return S(780, 250,
+      T(390, 28, 'function first<T>(items: T[]): T', 'code') +
+      B(20, 70, 200, 70, 'first(["a", "b"])', 'soft', 'argument: string[]') + A(225, 105, 285, 105) +
+      B(290, 70, 200, 70, 'T = string', 'yellow', 'inferred from the call') + A(495, 105, 555, 105) +
+      B(560, 70, 200, 70, 'returns string', 'green', 'the link is kept') +
+      B(20, 160, 200, 60, 'first([1, 2])', 'soft', 'number[]') + A(225, 190, 285, 190) +
+      B(290, 160, 200, 60, 'T = number', 'yellow') + A(495, 190, 555, 190) +
+      B(560, 160, 200, 60, 'returns number', 'green'));
+  });
+
+  dg('ts-keyof-map', function () {
+    return S(780, 260,
+      B(20, 40, 230, 170, 'type User', 'soft', '') +
+      T(135, 120, 'id: number', 'code') + T(135, 150, 'name: string', 'code') + T(135, 180, 'tags: string[]', 'code') +
+      A(255, 90, 315, 70) + A(255, 170, 315, 190) +
+      B(320, 30, 210, 80, 'keyof User', 'yellow', '"id" | "name" | "tags"') +
+      B(320, 150, 210, 80, 'User["name"]', 'green', 'string') +
+      A(535, 70, 575, 70) + B(580, 30, 180, 80, 'the keys', 'gray', 'a union of names') +
+      A(535, 190, 575, 190) + B(580, 150, 180, 80, 'one property', 'gray', 'its type'));
+  });
 })();
