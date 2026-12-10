@@ -20,13 +20,28 @@ Progress is saved in your browser (localStorage).
 ### Pictures and interactive widgets
 Inside the **Learn** tab you will find 28 "Try it yourself" widgets (drag and drop, sliders, step-by-step simulators such as the event loop) and 18 simple pictures. They sit right after the section they explain.
 
+## The Python course
+
+`python/index.html` opens the **Python Complete Course**, beginner to advanced. It uses the same lesson flow as the JavaScript course (Learn, Practice, Quiz, Project) and the same dashboard, progress saving, final exam and Playground.
+
+- **Real Python, offline.** Code runs in real CPython 3.13 ([Pyodide](https://pyodide.org), MPL-2.0) inside a Web Worker, so a loop that never ends is stopped after 5 seconds. Browsers will not let a page opened from a folder load `.wasm` files, so Pyodide is packed into plain `.js` files in `python/vendor/pyodide/` (made by `tools/build-pyodide.js`, see the top of that file). The first Run takes a few seconds while Python starts.
+- **input() works.** Code that calls `input()` gets an Input box under its editor: type one answer per line.
+- **Files and modules work.** Every run gets a fresh folder, so `open()` can write and read files and `import` can load a module you just wrote.
+- **asyncio runs on a virtual clock**: `await asyncio.sleep(2)` returns at once, but events happen in the real order. `time.sleep()` does the same.
+- Exercise checks are written in Python with `test(name, fn)`, `assert_equal(actual, expected)`, `output()`, `captured(fn)`, `uses("For")` and friends (see `python/sandbox.js`).
+- Pictures, widgets and 3D scenes (Three.js) live in `python/visuals/`.
+
+Lessons live in `python/lessons/chN-*/NN-*.js` and are written like JavaScript lessons, except that code is written as `` py`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/python-index.js` to update the script list in `python/index.html`, and add the lesson id to `python/lessons/chapters.js`.
+
 ## Folder layout
 - `Software Engineering Platform.app` - Mac launcher that opens `library/index.html` in your default browser
 - `library/` - the 3D Code Library: `index.html`, `people.js` (the students), `room.js` (builds the bright Japandi room: lighting, furniture, 16 bookshelves, all textures drawn in code), `library.js` (the three ways to move, picking, the section card and course chooser), `library.css`, `courses.js` (the 16 sections and the courses on each), `vendor/three.min.js` (Three.js r149, MIT licence), `archive/room-classic.js` (the earlier dark room, not loaded)
 - `index.html`, `app.js`, `styles.css`, `editor.js`, `runner.js`
 - `visuals/` - `core.js` (helpers), `widgets-*.js` (interactive), `diagrams.js` (pictures), `visuals.js` (which one goes where)
 - `lessons/chN-*/NN-*.js` - one file per lesson; `lessons/chapters.js`; `lessons/final-quiz.js`
-- `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails
+- `python/` - the Python course: `index.html`, `pyrunner.js` (starts Python in a worker), `sandbox.js` (the Python side: output, input, checks, friendly errors), `lessons/`, `visuals/`, `vendor/pyodide/`
+- `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list)
+- `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in both courses (the Python course is checked with real Python, by `tests/verify-python.js`)
 
 ## Adding a course to the library
 Choosing a ready course hands you its book: walk to any free seat (marked with a small seat pin) and click it to sit down, and the course opens. In the course, **Return Book** (top of the sidebar) takes you back to your seat; carry the book to its shelf (it has a book marker) and click the shelf to put it back before choosing another. The **EXIT** sign over the front doors leads back to the welcome screen. The students live in `library/people.js` (faces, hands, walking, sitting, and they stop to look at you; you cannot walk through them). Each bookshelf is a section (for example "Programming Languages & Other Languages"); clicking it lists the courses on it. Put the new course in its own folder with an `index.html`, then in `library/courses.js` add it to its section's `courses` list with `ready: true` and `href` (for example `'../python/index.html'`). The room has 16 shelves, one per section, numbered clockwise from the back-left corner; to add more sections, add slots to `SLOTS` in `library/room.js`.

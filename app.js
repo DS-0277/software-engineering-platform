@@ -9,7 +9,24 @@
   var FINAL = window.FINAL_QUIZ;
   var main = document.getElementById('main');
   var sidebar = document.getElementById('sidebar');
-  var STORE_KEY = 'jsfundamentals.progress.v1';
+  // window.COURSE (set in the course's index.html) says which course this is.
+  // The JavaScript course sets nothing and gets these defaults.
+  var COURSE = Object.assign({
+    lang: 'js',
+    langLabel: 'JavaScript',
+    logo: 'JS',
+    name: 'JavaScript',
+    subtitle: 'Complete course',
+    title: 'JavaScript Complete Course',
+    heroTitle: 'Learn JavaScript, from zero to advanced',
+    storeKey: 'jsfundamentals.progress.v1',
+    libraryHref: 'library/index.html',
+    printHint: 'Use console.log(...) to see values.',
+    playgroundLead: 'Try anything here. Experiments are the fastest way to learn.',
+    playgroundStart: '// Welcome to the Playground!\n// Write any JavaScript you like, then press Run.\n// Tip: top-level await, setTimeout and fetch all work here.\n\nconst fruits = ["apple", "banana", "cherry"];\n\nfor (const fruit of fruits) {\n  console.log("I like " + fruit);\n}\n'
+  }, window.COURSE || {});
+  var IS_PY = COURSE.lang === 'python';
+  var STORE_KEY = COURSE.storeKey;
   var TAB_NAME = { learn: 'Learn', practice: 'Practice', quiz: 'Quiz', project: 'Project' };
 
   /* ---------------------------------------------------------------- state */
@@ -56,7 +73,7 @@
   function libraryLink() {
     var holding = null;
     try { holding = JSON.parse(localStorage.getItem('codelibrary.holding') || 'null'); } catch (e) { holding = null; }
-    var href = holding ? 'library/index.html?return=1' : 'library/index.html';
+    var href = holding ? COURSE.libraryHref + '?return=1' : COURSE.libraryHref;
     return h('a', {
       class: 'back-library' + (holding ? ' return-book' : ''), href: href,
       text: holding ? '↩ Return Book' : '← Code Library',
@@ -230,8 +247,8 @@
     var scrollTop = sidebar.scrollTop;
     sidebar.innerHTML = '';
     sidebar.appendChild(h('a', { class: 'brand', href: '#/' }, [
-      h('div', { class: 'logo', text: 'JS' }),
-      h('div', null, [h('b', { text: 'JavaScript' }), h('span', { text: 'Complete course' })])
+      h('div', { class: 'logo' + (IS_PY ? ' py' : ''), text: COURSE.logo }),
+      h('div', null, [h('b', { text: COURSE.name }), h('span', { text: COURSE.subtitle })])
     ]));
     sidebar.appendChild(libraryLink());
     sidebar.appendChild(h('div', { class: 'side-progress' }, [
@@ -289,7 +306,7 @@
     out.innerHTML = '';
     out.appendChild(h('div', { class: 'head', text: 'Output' }));
     if (!res.logs.length && !res.error) {
-      out.appendChild(h('div', { class: 'empty', text: 'Your code ran, but nothing was printed. Use console.log(...) to see values.' }));
+      out.appendChild(h('div', { class: 'empty', text: 'Your code ran, but nothing was printed. ' + COURSE.printHint }));
     }
     res.logs.forEach(function (l) {
       out.appendChild(h('div', { class: 'out-line' + (l.type === 'log' ? '' : ' ' + l.type), text: l.text === '' ? ' ' : l.text }));
@@ -361,6 +378,28 @@
     });
   }
 
+  /* ------------------------------------- Python: typed input and run helper */
+  // In the Python course, code that calls input() gets an "Input" box under
+  // its editor. Each line typed there is one answer to one input() call.
+  function inputBox(initial) {
+    var ta = h('textarea', { class: 'input-box', rows: '2', spellcheck: 'false', 'aria-label': 'Typed input for input()', placeholder: 'One answer per line, in order' });
+    ta.value = initial || '';
+    var wrap = h('div', { class: 'input-wrap' }, [h('div', { class: 'pv-label', text: 'Input (what you would type, one line per input() call)' }), ta]);
+    wrap.hidden = true;
+    return {
+      el: wrap,
+      sync: function (code) { wrap.hidden = !IS_PY || !/\binput\s*\(/.test(code); },
+      lines: function () { return wrap.hidden || !ta.value ? [] : ta.value.replace(/\n$/, '').split('\n'); },
+      set: function (v) { ta.value = v; }
+    };
+  }
+  function runAny(code, tests, opts, out) {
+    if (IS_PY && window.PY && !window.PY.isReady() && out) {
+      emptyOutput(out, 'Starting Python… the first run takes a few seconds.');
+    }
+    return runCode(code, tests, opts);
+  }
+
   /* ------------------------------------------------- examples (learn tab) */
   function staticCode(code, lang) {
     var wrap = h('div', { class: 'static-code' });
@@ -390,18 +429,22 @@
     var editor;
     var runBtn = h('button', { class: 'btn small run', type: 'button', text: '▶ Run' });
     var resetBtn = h('button', { class: 'btn small', type: 'button', text: 'Reset' });
+    var inp = inputBox((ex.inputs || []).join('\n'));
 
     function run() {
       runBtn.disabled = true;
-      runCode(editor.getValue(), '').then(function (res) {
+      runAny(editor.getValue(), '', { inputs: inp.lines(), files: ex.files }, out).then(function (res) {
         renderOutput(out, res);
         runBtn.disabled = false;
       });
     }
-    editor = createEditor(wrap, { value: ex.code, minLines: 2, maxLines: 16, onRun: run, label: 'Example code' });
+    editor = createEditor(wrap, { value: ex.code, minLines: 2, maxLines: 16, onRun: run, label: 'Example code', onChange: function (v) { inp.sync(v); } });
+    inp.sync(ex.code);
+    wrap.appendChild(inp.el);
     runBtn.addEventListener('click', run);
     resetBtn.addEventListener('click', function () {
       editor.setValue(ex.code);
+      inp.set((ex.inputs || []).join('\n'));
       emptyOutput(out, 'Press Run to see the result here.');
     });
     wrap.appendChild(h('div', { class: 'toolbar' }, [
@@ -482,6 +525,7 @@
     var draft = state.drafts[ex.id];
     var edWrap = h('div');
     card.appendChild(edWrap);
+    var inp = inputBox((ex.inputs || []).join('\n'));
     editor = createEditor(edWrap, {
       value: draft != null ? draft : ex.starter,
       minLines: opts.project ? 10 : 6,
@@ -489,6 +533,7 @@
       label: 'Your code for ' + ex.title,
       onRun: function () { run(false); },
       onChange: function (v) {
+        inp.sync(v);
         clearTimeout(timer);
         timer = setTimeout(function () {
           if (v === ex.starter) delete state.drafts[ex.id]; else state.drafts[ex.id] = v;
@@ -496,6 +541,8 @@
         }, 400);
       }
     });
+    inp.sync(editor.getValue());
+    card.appendChild(inp.el);
     card.appendChild(h('div', { class: 'toolbar' }, [
       runBtn, checkBtn, h('span', { class: 'spacer' }), hintBtn, solBtn, resetBtn
     ]));
@@ -530,7 +577,7 @@
       setBusy(true);
       var p = isDom
         ? runPreview(host, ex.html, editor.getValue(), withTests ? ex.tests : '')
-        : runCode(editor.getValue(), withTests ? ex.tests : '');
+        : runAny(editor.getValue(), withTests ? ex.tests : '', { inputs: withTests && ex.inputs ? ex.inputs : inp.lines(), files: ex.files }, out);
       p.then(function (res) {
         renderOutput(out, res);
         if (isDom) out.firstChild.textContent = 'Console';
@@ -966,7 +1013,7 @@
     var lessonCount = ORDER.length;
 
     var heroText = h('div', null, [
-      h('h1', { text: 'Learn JavaScript, from zero to advanced' }),
+      h('h1', { text: COURSE.heroTitle }),
       h('p', { text: step
         ? CHAPTERS.length + ' chapters and ' + lessonCount + ' lessons. Every lesson has concepts to read, exercises to code, a quiz, and a project to build.'
         : 'You finished the whole course. Amazing work! Keep experimenting in the Playground.' })
@@ -1033,21 +1080,22 @@
     });
   }
 
-  var PLAYGROUND_START = '// Welcome to the Playground!\n// Write any JavaScript you like, then press Run.\n// Tip: top-level await, setTimeout and fetch all work here.\n\nconst fruits = ["apple", "banana", "cherry"];\n\nfor (const fruit of fruits) {\n  console.log("I like " + fruit);\n}\n';
+  var PLAYGROUND_START = COURSE.playgroundStart;
 
   function renderPlayground(page) {
     page.appendChild(h('div', { class: 'eyebrow', text: 'Free practice' }));
     page.appendChild(h('h1', { text: 'Playground' }));
-    page.appendChild(h('p', { class: 'lead', text: 'Try anything here. Experiments are the fastest way to learn.' }));
+    page.appendChild(h('p', { class: 'lead', text: COURSE.playgroundLead }));
     var card = h('section', { class: 'card' });
     var out = h('div', { class: 'output' });
     var timer = null;
     var editor;
     var runBtn = h('button', { class: 'btn small run', type: 'button', text: '▶ Run' });
     var clearBtn = h('button', { class: 'btn small', type: 'button', text: 'Start over' });
+    var inp = inputBox('');
     function run() {
       runBtn.disabled = true;
-      runCode(editor.getValue(), '').then(function (res) {
+      runAny(editor.getValue(), '', { inputs: inp.lines() }, out).then(function (res) {
         renderOutput(out, res);
         runBtn.disabled = false;
       });
@@ -1058,10 +1106,13 @@
       value: state.drafts.playground != null ? state.drafts.playground : PLAYGROUND_START,
       minLines: 12, maxLines: 24, onRun: run, label: 'Playground code',
       onChange: function (v) {
+        inp.sync(v);
         clearTimeout(timer);
         timer = setTimeout(function () { state.drafts.playground = v; save(); }, 400);
       }
     });
+    inp.sync(editor.getValue());
+    card.appendChild(inp.el);
     runBtn.addEventListener('click', run);
     clearBtn.addEventListener('click', function () {
       if (confirm('Replace your code with the starting example?')) editor.setValue(PLAYGROUND_START);
@@ -1082,7 +1133,7 @@
     main.innerHTML = '';
     var page = h('div', { class: 'page' });
     main.appendChild(page);
-    var title = 'JavaScript Complete Course';
+    var title = COURSE.title;
 
     if (route.page === 'lesson') {
       var lesson = findLesson(route.id);
@@ -1110,4 +1161,5 @@
   document.getElementById('menuBtn').addEventListener('click', function () { document.body.classList.toggle('menu-open'); });
   document.getElementById('scrim').addEventListener('click', function () { document.body.classList.remove('menu-open'); });
   render();
+  if (IS_PY && window.PY) setTimeout(function () { window.PY.preload(); }, 600);
 })();
