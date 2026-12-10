@@ -7,19 +7,19 @@
   /* 1.1 The bookshop as a 3D room of tables */
   reg('db-room-3d', function (host) {
     var TABLES = [
-      { name: 'authors', x: -6, z: -2, color: 0x0e7490 },
-      { name: 'books', x: -1, z: 2, color: 0x4f46e5 },
-      { name: 'order_items', x: 4, z: 2, color: 0xb45309 },
-      { name: 'orders', x: 4, z: -3, color: 0x0f7b55 },
-      { name: 'customers', x: -1, z: -5, color: 0xbe185d }
+      { name: 'authors', x: -9, z: 1, color: 0x0e7490 },
+      { name: 'books', x: -3, z: 4, color: 0x4f46e5 },
+      { name: 'order_items', x: 4, z: 4, color: 0xb45309 },
+      { name: 'orders', x: 8, z: -2, color: 0x0f7b55 },
+      { name: 'customers', x: 1, z: -5, color: 0xbe185d }
     ];
     var LINKS = [['books', 'authors', 'author_id'], ['order_items', 'books', 'book_id'], ['order_items', 'orders', 'order_id'], ['orders', 'customers', 'customer_id']];
-    var s = scene3d(host, { height: 330, distance: 21, lookY: 0.5, hint: 'Drag to turn the room. Pick a table below.' });
+    var s = scene3d(host, { height: 360, distance: 22, lookY: 0.5, rotX: 0.6, hint: 'Drag to turn the room. Pick a table below.' });
     var blocks = {};
     if (s) {
       TABLES.forEach(function (t) {
         var data = dsTable('bookshop', t.name);
-        var h = Math.max(0.6, data.rows.length * 0.09);
+        var h = Math.max(0.6, data.rows.length * 0.08);
         var cols = data.columns.length;
         blocks[t.name] = { t: t, h: h, slabs: [] };
         for (var c = 0; c < cols; c++) {
@@ -34,8 +34,8 @@
         s.line([[a.x, 0.15, a.z], [b.x, 0.15, b.z]], 0x9aa1b8);
         s.label(l[2] + ' →', [(a.x + b.x) / 2, 0.5, (a.z + b.z) / 2], 'small');
       });
-      var floor = s.box(18, 0.1, 13, 0xeef0f7);
-      floor.position.set(-0.5, -0.06, -1.5);
+      var floor = s.box(23, 0.1, 14, 0xeef0f7);
+      floor.position.set(-0.5, -0.06, -0.5);
     }
     var bar = el('div', { class: 'w-row' });
     var show = el('div', { class: 'w-scroll' });

@@ -23,14 +23,14 @@
 
   /* ---------- Chapter 1 ---------- */
   dg('sql-table-anatomy', function () {
-    return S(760, 300,
-      T(250, 24, 'table: books', 't') +
+    return S(780, 320,
+      T(260, 24, 'table: books', 't') +
       grid(40, 40, ['id', 'title', 'author_id', 'price'], [['1', 'Pride and…', '1', '8.99'], ['2', 'Emma', '1', '7.50'], ['3', 'Nineteen…', '2', '9.99']], { rowCls: ['', 'yellow', ''] }) +
-      A(500, 115, 470, 115) + T(610, 120, '← one ROW = one book', 's') +
-      A(260, 190, 260, 164) + T(260, 214, '↑ one COLUMN = one kind of value', 's') +
-      T(95, 236, 'PRIMARY KEY', 's') + T(95, 256, 'unique per row', 's') +
-      T(315, 246, 'FOREIGN KEY', 's') + T(315, 266, '→ authors.id', 's') +
-      B(560, 30, 180, 70, 'authors', 'green', 'id = 1, 2, …') + A(380, 70, 556, 64, 'points at', true));
+      A(560, 115, 486, 115) + T(650, 120, 'one ROW = one book', 's') +
+      A(370, 220, 370, 166) + T(370, 244, 'one COLUMN = one kind of value', 's') +
+      A(95, 220, 95, 166) + T(95, 270, 'PRIMARY KEY:', 's') + T(95, 292, 'unique per row', 's') +
+      T(370, 274, 'author_id is a FOREIGN KEY:', 's') + T(370, 296, 'it holds an id from authors', 's') +
+      B(590, 160, 170, 70, 'authors', 'green', 'id = 1, 2, …') + A(424, 166, 586, 195, '', true) + T(530, 160, 'points at', 's'));
   });
 
   dg('sql-query-trip', function () {

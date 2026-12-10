@@ -12,18 +12,22 @@
     var t = el('table', { class: 'w-tbl' + (opts.small ? ' small' : '') });
     if (opts.caption) t.appendChild(el('caption', { text: opts.caption }));
     t.appendChild(el('thead', null, [el('tr', null, columns.map(function (c, j) {
-      return el('th', { text: c, class: opts.colClass ? opts.colClass(j, c) || null : null });
+      var hc = opts.colClass ? opts.colClass(j, c) : '';
+      return hc ? el('th', { text: c, class: hc }) : el('th', { text: c });
     }))]));
     var body = el('tbody');
     rows.forEach(function (r, i) {
-      var tr = el('tr', { class: opts.rowClass ? opts.rowClass(i, r) || null : null });
+      var rc = opts.rowClass ? opts.rowClass(i, r) : '';
+      var tr = rc ? el('tr', { class: rc }) : el('tr');
       r.forEach(function (v, j) {
         var cls = [];
         if (v === null || v === undefined) cls.push('null');
         else if (typeof v === 'number') cls.push('num');
         if (opts.cellClass) { var c = opts.cellClass(i, j, v); if (c) cls.push(c); }
         if (opts.colClass) { var cc = opts.colClass(j, columns[j]); if (cc) cls.push(cc); }
-        tr.appendChild(el('td', { class: cls.join(' ') || null, text: v === null || v === undefined ? 'NULL' : String(v) }));
+        var td = el('td', { text: v === null || v === undefined ? 'NULL' : String(v) });
+        if (cls.length) td.className = cls.join(' ');
+        tr.appendChild(td);
       });
       body.appendChild(tr);
     });
