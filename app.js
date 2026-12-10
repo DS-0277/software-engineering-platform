@@ -289,6 +289,7 @@
     nav.appendChild(navLink('#/final', finalDone() ? '✓' : '★', 'Final exam', '', route.page === 'final', finalDone()));
     nav.appendChild(navLink('#/playground', '</>', 'Playground', '', route.page === 'playground', false));
     sidebar.appendChild(nav);
+    if (ENGINE && ENGINE.sidebarExtra) sidebar.appendChild(ENGINE.sidebarExtra());
 
     sidebar.appendChild(h('button', {
       class: 'reset-btn', type: 'button', text: 'Reset my progress',
@@ -312,9 +313,32 @@
       out.appendChild(h('div', { class: 'empty', text: 'Your code ran, but nothing was printed. ' + COURSE.printHint }));
     }
     res.logs.forEach(function (l) {
+      if (l.type === 'table') { out.appendChild(resultTable(l)); return; }
       out.appendChild(h('div', { class: 'out-line' + (l.type === 'log' ? '' : ' ' + l.type), text: l.text === '' ? ' ' : l.text }));
     });
     if (res.error) out.appendChild(h('div', { class: 'out-error', text: res.error }));
+  }
+  // a result grid (the SQL course): { columns, rows, total }
+  function resultTable(t) {
+    var wrap = h('div', { class: 'result-grid' });
+    var table = h('table');
+    table.appendChild(h('thead', null, [h('tr', null, t.columns.map(function (c) { return h('th', { text: c }); }))]));
+    var body = h('tbody');
+    t.rows.forEach(function (r) {
+      body.appendChild(h('tr', null, r.map(function (v) {
+        if (v === null || v === undefined) return h('td', { class: 'null', text: 'NULL' });
+        return h('td', { class: typeof v === 'number' ? 'num' : null, text: String(v) });
+      })));
+    });
+    table.appendChild(body);
+    wrap.appendChild(table);
+    var n = t.total != null ? t.total : t.rows.length;
+    wrap.appendChild(h('div', { class: 'result-count', text: (n === 1 ? '1 row' : n + ' rows') + (n > t.rows.length ? ' (showing the first ' + t.rows.length + ')' : '') }));
+    return wrap;
+  }
+  // extra toolbar buttons from the language engine (the SQL course's "Tables" panel)
+  function engineExtras(ex, ctx) {
+    return ENGINE && ENGINE.toolbarExtras ? ENGINE.toolbarExtras(ex, ctx) : { items: [], panel: null };
   }
   function emptyOutput(out, message) {
     out.innerHTML = '';
@@ -446,12 +470,13 @@
 
     function run() {
       runBtn.disabled = true;
-      runAny(editor.getValue(), '', { inputs: inp.lines(), files: ex.files }, out).then(function (res) {
+      runAny(editor.getValue(), '', { inputs: inp.lines(), files: ex.files, db: ex.db, setup: ex.setup }, out).then(function (res) {
         renderOutput(out, res);
         runBtn.disabled = false;
       });
     }
     editor = createEditor(wrap, { value: ex.code, minLines: 2, maxLines: 16, onRun: run, label: 'Example code', onChange: function (v) { inp.sync(v); } });
+    var extras = engineExtras(ex);
     inp.sync(ex.code);
     wrap.appendChild(inp.el);
     runBtn.addEventListener('click', run);
@@ -461,8 +486,9 @@
       emptyOutput(out, 'Press Run to see the result here.');
     });
     wrap.appendChild(h('div', { class: 'toolbar' }, [
-      runBtn, resetBtn, h('span', { class: 'spacer' }), h('span', { class: 'kbd', text: 'Ctrl/Cmd + Enter to run' })
-    ]));
+      runBtn, resetBtn].concat(extras.items, [h('span', { class: 'spacer' }), h('span', { class: 'kbd', text: 'Ctrl/Cmd + Enter to run' })
+    ])));
+    if (extras.panel) wrap.appendChild(extras.panel);
     emptyOutput(out, 'Press Run to see the result here.');
     wrap.appendChild(out);
     return wrap;
@@ -556,9 +582,11 @@
     });
     inp.sync(editor.getValue());
     card.appendChild(inp.el);
+    var extras = engineExtras(ex);
     card.appendChild(h('div', { class: 'toolbar' }, [
-      runBtn, checkBtn, h('span', { class: 'spacer' }), hintBtn, solBtn, resetBtn
-    ]));
+      runBtn, checkBtn].concat(extras.items, [h('span', { class: 'spacer' }), hintBtn, solBtn, resetBtn
+    ])));
+    if (extras.panel) card.appendChild(extras.panel);
     if (host) card.appendChild(host);
     var emptyMsg = isDom
       ? 'Press Run to see your page, or Check my answer to test it.'
@@ -590,7 +618,7 @@
       setBusy(true);
       var p = isDom
         ? runPreview(host, ex.html, editor.getValue(), withTests ? ex.tests : '')
-        : runAny(editor.getValue(), withTests ? ex.tests : '', { inputs: withTests && ex.inputs ? ex.inputs : inp.lines(), files: ex.files }, out);
+        : runAny(editor.getValue(), withTests ? ex.tests : '', { inputs: withTests && ex.inputs ? ex.inputs : inp.lines(), files: ex.files, db: ex.db, setup: ex.setup }, out);
       p.then(function (res) {
         renderOutput(out, res);
         if (isDom) out.firstChild.textContent = 'Console';
@@ -1106,9 +1134,11 @@
     var runBtn = h('button', { class: 'btn small run', type: 'button', text: '▶ Run' });
     var clearBtn = h('button', { class: 'btn small', type: 'button', text: 'Start over' });
     var inp = inputBox('');
+    var pgEx = { db: state.drafts['playground:db'] || COURSE.playgroundDb };
+    var extras = engineExtras(pgEx, { playground: true, onDb: function (v) { state.drafts['playground:db'] = v; save(); } });
     function run() {
       runBtn.disabled = true;
-      runAny(editor.getValue(), '', { inputs: inp.lines() }, out).then(function (res) {
+      runAny(editor.getValue(), '', { inputs: inp.lines(), db: pgEx.db }, out).then(function (res) {
         renderOutput(out, res);
         runBtn.disabled = false;
       });
@@ -1131,8 +1161,9 @@
       if (confirm('Replace your code with the starting example?')) editor.setValue(PLAYGROUND_START);
     });
     card.appendChild(h('div', { class: 'toolbar' }, [
-      runBtn, clearBtn, h('span', { class: 'spacer' }), h('span', { class: 'kbd', text: 'Ctrl/Cmd + Enter to run' })
-    ]));
+      runBtn, clearBtn].concat(extras.items, [h('span', { class: 'spacer' }), h('span', { class: 'kbd', text: 'Ctrl/Cmd + Enter to run' })
+    ])));
+    if (extras.panel) card.appendChild(extras.panel);
     emptyOutput(out, 'Press Run to see the result here.');
     card.appendChild(out);
     page.appendChild(card);

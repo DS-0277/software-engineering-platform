@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Complete Course: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lang-sql">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    // Lessons write SQL as sql`...`: backslashes stay exactly as typed (like String.raw).
+    window.sql = function (s) {
+      return String.raw.apply(null, arguments).replace(/\\\$\{/g, '${').replace(/\\`/g, '`');
+    };
+    window.COURSE = {
+      lang: 'sql',
+      langLabel: 'SQL',
+      codeLabel: 'SQL',
+      logo: 'SQL',
+      logoClass: 'sql',
+      name: 'SQL',
+      subtitle: 'Complete course',
+      title: 'SQL Complete Course',
+      heroTitle: 'Learn SQL, from zero to advanced',
+      storeKey: 'sqlcourse.progress.v1',
+      libraryHref: '../library/index.html',
+      printHint: 'End your code with a SELECT query to see rows.',
+      playgroundDb: 'bookshop',
+      playgroundLead: 'A real database engine runs right here, offline: SQLite, or PostgreSQL if you switch in the menu. Pick a practice database, press Tables to see what is in it, and query away. Every Run starts from a fresh copy, so you cannot break anything.',
+      playgroundStart: '-- Welcome to the SQL Playground!\n-- Write any SQL you like, then press Run (or Ctrl/Cmd + Enter).\n-- Press "Tables" to see the tables in the practice database.\n\nSELECT title, genre, price\nFROM books\nWHERE price < 10\nORDER BY price;\n'
+    };
+  </script>
+  <script src="../editor.js"></script>
+  <script src="data/datasets.js"></script>
+  <script src="sqlcore.js"></script>
+  <script src="sqlrunner.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/sql-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/ch1-foundations/01-databases.js"></script>
+  <script src="lessons/ch1-foundations/02-select.js"></script>
+  <script src="lessons/ch1-foundations/03-where.js"></script>
+  <script src="lessons/ch1-foundations/04-order-limit.js"></script>
+  <script src="lessons/ch1-foundations/05-expressions.js"></script>
+  <script src="lessons/ch1-foundations/06-null.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+  <script src="resolve.js"></script>
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script src="../python/visuals/kit.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/kit.js"></script>
+  <script src="visuals/diagrams.js"></script>
+  <script src="visuals/widgets-foundations.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>
