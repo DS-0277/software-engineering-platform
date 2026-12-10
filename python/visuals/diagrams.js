@@ -160,4 +160,42 @@
       B(660, 80, 130, 80, 'run once', 'green', 'then cache it') +
       T(400, 210, 'Your own folder is searched first, so a file called random.py hides the real random module.', 's'));
   });
+  /* ---------- Chapter 5 ---------- */
+  dg('py-attr-lookup', function () {
+    return S(760, 230,
+      B(10, 80, 150, 60, 'b.max_health', 'yellow') + A(165, 110, 215, 110) +
+      B(220, 40, 230, 140, 'object b', 'soft') + T(335, 120, 'name = "Ben"', 'code') + T(335, 148, 'health = 100', 'code') +
+      A(455, 110, 505, 110, 'not here') +
+      B(510, 40, 240, 140, 'class Player', 'green') + T(630, 120, 'max_health = 100', 'code') + T(630, 148, 'count = 2', 'code') +
+      T(380, 214, 'Python checks the object first, then its class. b.max_health = 150 would add it to b only.', 's'));
+  });
+
+  dg('py-inherit-tree', function () {
+    return S(760, 250,
+      B(270, 10, 220, 70, 'Animal', 'yellow', 'name, speak(), intro()') +
+      A(330, 82, 150, 128) + A(430, 82, 610, 128) +
+      B(30, 130, 240, 70, 'Cat(Animal)', 'soft', 'overrides speak()') +
+      B(490, 130, 240, 70, 'Dog(Animal)', 'soft', 'overrides speak(), adds fetch()') +
+      T(380, 236, 'Subclasses get everything from the parent, then change or add what they need.', 's'));
+  });
+
+  dg('py-property-flow', function () {
+    return S(760, 210,
+      B(10, 20, 220, 56, 't.celsius = 25', 'yellow') + A(235, 48, 285, 48, 'calls') +
+      B(290, 20, 220, 56, 'setter', 'soft', 'checks the value') + A(515, 48, 565, 48, 'stores') +
+      B(570, 20, 180, 56, 'self._celsius', 'green') +
+      B(10, 120, 220, 56, 'print(t.celsius)', 'yellow') + A(235, 148, 285, 148, 'calls') +
+      B(290, 120, 220, 56, 'getter', 'soft', 'returns the value') + A(565, 148, 515, 148, 'reads') +
+      B(570, 120, 180, 56, 'self._celsius', 'green'));
+  });
+
+  dg('py-abc', function () {
+    return S(760, 250,
+      '<rect class="b gray" x="230" y="10" width="300" height="90" rx="14" stroke-dasharray="8 6"/>' +
+      T(380, 42, 'PaymentMethod(ABC)', 'code') + T(380, 70, '@abstractmethod pay()', 's') + T(380, 90, 'pay_all() uses pay()', 's') +
+      A(300, 102, 150, 148) + A(460, 102, 610, 148) +
+      B(40, 150, 220, 64, 'Card', 'green', 'pay() implemented ✓') +
+      B(500, 150, 220, 64, 'Voucher', 'red', 'no pay() → TypeError') +
+      T(380, 240, 'You cannot create an object while any abstract method is still missing.', 's'));
+  });
 })();

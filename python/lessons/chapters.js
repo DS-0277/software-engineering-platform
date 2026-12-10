@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Errors, Files and Modules',
     summary: 'Handle errors gracefully, read and write files, work with JSON and CSV data, organise code into modules and packages, and match text patterns with regular expressions.',
     lessons: ['exceptions', 'files', 'json-csv', 'modules', 'regex']
+  },
+  {
+    id: 'oop',
+    title: 'Object-Oriented Python',
+    summary: 'Model the world with classes: objects and methods, inheritance and composition, special methods, properties, dataclasses, abstract classes, protocols and enums.',
+    lessons: ['classes', 'inheritance', 'dunder', 'properties', 'dataclasses', 'abc-protocols']
   }
 ];

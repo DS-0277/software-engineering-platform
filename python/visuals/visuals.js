@@ -54,4 +54,14 @@
   d('json-csv', 'CSV files', 'py-csv-dict', 'csv.DictReader turns rows into dicts');
   d('modules', 'Ways to import', 'py-import-flow', 'What happens on import');
   w('regex', 'The building blocks', 'regex-tester', 'Live regex tester', 'Type a pattern and some text. Matches light up, worked out by Python\'s real <code>re</code> module.');
+
+  // Chapter 5: Object-Oriented Python
+  w('classes', 'Defining a class', 'class-objects-3d', 'One blueprint, many objects', 'Create a few dogs from the same class, then give the newest one a birthday.');
+  d('classes', 'Class attributes', 'py-attr-lookup', 'Where Python looks for an attribute');
+  d('inheritance', 'Subclasses', 'py-inherit-tree', 'A small class family');
+  w('inheritance', 'Multiple inheritance', 'mro-explorer', 'Which method runs?', 'Real Python works out the MRO. Edit the classes and run it again.');
+  w('dunder', 'Python calls them for you', 'dunder-spy', 'Spy on the special methods', 'The <code>Spy</code> class logs every dunder method Python calls. Pick an expression or type your own.');
+  d('properties', '@property', 'py-property-flow', 'What happens behind t.celsius');
+  w('dataclasses', 'Less boilerplate', 'dataclass-builder', 'What does @dataclass write for you?', 'Tick the options and see which methods appear, worked out by real Python.');
+  d('abc-protocols', 'Abstract base classes', 'py-abc', 'An abstract class enforces the contract');
 })();
