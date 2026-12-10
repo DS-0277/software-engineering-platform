@@ -13,5 +13,11 @@ window.CHAPTERS = [
     title: 'Working with Values',
     summary: 'Text functions and pattern matching, numbers and rounding, dates and times, choosing with CASE, and data types with CAST.',
     lessons: ['text', 'numbers', 'dates', 'case', 'types']
+  },
+  {
+    id: 'aggregates',
+    title: 'Aggregating Data',
+    summary: 'Summaries with COUNT, SUM and AVG, groups with GROUP BY and HAVING, the order a query really runs in, and pivot tables.',
+    lessons: ['aggregates', 'group-by', 'having', 'query-order', 'advanced-agg']
   }
 ];

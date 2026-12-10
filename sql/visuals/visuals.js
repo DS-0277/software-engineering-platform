@@ -26,4 +26,11 @@
   w('dates', 'Adding and subtracting time', 'date-shift', 'Move a date', 'Pick a date, a unit and an amount. Switch engines to compare month arithmetic.');
   w('case', 'Order matters', 'case-stepper', 'Step through a CASE', 'Slide the price. Tick "wrong order" to see why the narrow condition goes first.');
   w('types', 'Relaxed vs strict typing', 'type-compare', 'Same SQL, two engines', 'Pick an expression. Your current engine is highlighted.');
+
+  // Chapter 3: Aggregating data
+  w('aggregates', 'Many rows in, one row out', 'agg-collapse', 'Rows collapse into one value', 'Pick a function and a column. Faded rows hold NULL and are skipped.');
+  w('group-by', 'One summary row per group', 'group-buckets', 'Rows sorted into buckets', 'Pick what to group by and which aggregate to run in each bucket.');
+  w('having', 'WHERE and HAVING together', 'where-having', 'A two-stage filter', 'WHERE drops rows first; HAVING drops whole groups after counting.');
+  w('query-order', 'Written order vs running order', 'query-pipeline', 'Step through a query', 'Press Next to watch the database work through the query in its real order.');
+  w('advanced-agg', 'Conditional aggregation', 'pivot-builder', 'Pivot table builder', 'Each status you pick becomes a column, counted with SUM(CASE ...).');
 })();
