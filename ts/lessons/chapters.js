@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'TypeScript in Practice',
     summary: 'What real projects need: tsconfig and strictness flags, typing the browser DOM and events, decorators, declaration files for JavaScript libraries, proven design patterns, and moving a JavaScript codebase to TypeScript.',
     lessons: ['tsconfig', 'dom-types', 'decorators', 'declaration-files', 'patterns', 'migrating']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone Projects',
+    summary: 'Three bigger projects that combine everything: a type-safe state store with undo, a fully typed API client with validation, and a router whose parameters are read from the route strings themselves.',
+    lessons: ['capstone-store', 'capstone-api', 'capstone-router']
   }
 ];

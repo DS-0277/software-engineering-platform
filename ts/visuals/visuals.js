@@ -78,4 +78,9 @@
   d('declaration-files', '.d.ts files', 'ts-dts', 'A JavaScript file and its declaration file');
   w('patterns', 'Branded types', 'brand-cards', 'Aliases or brands: will it type-check?');
   d('migrating', 'A step-by-step plan', 'ts-migration', 'Migrating in five steps');
+
+  // Chapter 8: Capstones
+  w('capstone-store', 'The store', 'store-loop', 'Dispatch actions, watch the store', 'Press the buttons in any order. Each action goes through the reducer, which returns a new state (or the same one when nothing changes).');
+  d('capstone-api', 'Validating responses', 'ts-api-client', 'How one request travels through the client');
+  w('capstone-router', 'Matching at run time', 'router-lab', 'Which route matches?', 'Type a URL. Routes are tried in order, segment by segment.');
 })();

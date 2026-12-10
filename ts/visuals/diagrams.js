@@ -172,4 +172,17 @@
     out += T(390, 190, 'tsc --noEmit runs in CI from step 1, so no new errors sneak in', 's');
     return S(780, 210, out);
   });
+
+  /* ---------- Chapter 8 ---------- */
+  dg('ts-api-client', function () {
+    return S(780, 270,
+      B(20, 15, 250, 70, 'type Api', 'yellow', 'route → params, body, response') +
+      A(145, 90, 145, 125) +
+      B(20, 130, 250, 70, 'request(route, opts)', 'soft', 'checked at compile time') +
+      A(275, 165, 300, 165) + B(305, 130, 130, 70, 'fetch', 'gray', 'the network') +
+      A(440, 165, 465, 165) + B(470, 130, 140, 70, 'validate', 'yellow', 'schema.parse') +
+      A(615, 150, 645, 105) + A(615, 180, 645, 220) +
+      B(650, 70, 120, 50, 'ok: value', 'green') + B(650, 200, 120, 50, 'ok: false', 'gray') +
+      T(330, 250, 'network, HTTP and validation problems all become one typed ApiError', 's'));
+  });
 })();
