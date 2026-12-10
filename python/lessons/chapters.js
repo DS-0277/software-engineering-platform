@@ -19,5 +19,17 @@ window.CHAPTERS = [
     title: 'Functions',
     summary: 'Write your own functions, master every kind of argument, understand scope and closures, pass functions around, and think recursively.',
     lessons: ['functions', 'arguments', 'scope', 'higher-order', 'recursion']
+  },
+  {
+    id: 'errors-files',
+    title: 'Errors, Files and Modules',
+    summary: 'Handle errors gracefully, read and write files, work with JSON and CSV data, organise code into modules and packages, and match text patterns with regular expressions.',
+    lessons: ['exceptions', 'files', 'json-csv', 'modules', 'regex']
+  },
+  {
+    id: 'oop',
+    title: 'Object-Oriented Python',
+    summary: 'Model the world with classes: objects and methods, inheritance and composition, special methods, properties, dataclasses, abstract classes, protocols and enums.',
+    lessons: ['classes', 'inheritance', 'dunder', 'properties', 'dataclasses', 'abc-protocols']
   }
 ];

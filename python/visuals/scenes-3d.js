@@ -278,4 +278,132 @@
     play.addEventListener('click', function () { build(); reveal(false); });
     build(); reveal(true);
   });
+  /* ---- 4.1 an exception travels up the call stack until something catches it ---- */
+  reg('exception-bubble-3d', function (host) {
+    var frames = ['main()', 'checkout()', 'charge(card)', 'validate(card)'];
+    var catcher = 1;
+    var row = el('div', { class: 'w-row' }, [el('span', { class: 'w-note', text: 'Put try/except in:' })]);
+    var btns = [];
+    frames.slice(0, 3).forEach(function (f, i) {
+      var b = el('button', { class: 'btn small', type: 'button', text: f, onclick: function () { catcher = i; draw(); } });
+      btns.push(b); row.appendChild(b);
+    });
+    var none = el('button', { class: 'btn small', type: 'button', text: 'nowhere', onclick: function () { catcher = -1; draw(); } });
+    row.appendChild(none);
+    var play = el('button', { class: 'btn small primary', type: 'button', text: '▶ raise ValueError' });
+    row.appendChild(play);
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 15, lookY: 0, rotX: 0.25, rotY: -0.5, hint: 'Drag to turn · newest call on top' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(out);
+    if (!S) return;
+    var blocks = [], ball = null, run = 0;
+    function draw() {
+      run++;
+      S.clear();
+      blocks = [];
+      btns.forEach(function (b, i) { b.className = 'btn small' + (i === catcher ? ' primary' : ''); });
+      none.className = 'btn small' + (catcher === -1 ? ' primary' : '');
+      frames.forEach(function (f, i) {
+        var y = -2.4 + i * 1.5;
+        var b = S.box(5, 1.2, 2.4, i === catcher ? 0x0f7b55 : 0x4f46e5, 0.9);
+        b.position.set(0, y, 0);
+        blocks.push(b);
+        S.label(f + (i === catcher ? '  try / except ValueError' : ''), [0, y, 1.35]);
+      });
+      ball = S.sphere(0.45, 0xc0352b);
+      ball.position.set(3.4, -2.4 + 3 * 1.5, 0);
+      ball.visible = false;
+      out.className = 'w-out';
+      out.textContent = 'validate(card) is about to raise ValueError("card expired").';
+    }
+    play.addEventListener('click', function () {
+      draw();
+      var my = run;
+      ball.visible = true;
+      var lvl = 3;
+      out.textContent = 'raise ValueError("card expired") in validate(card)';
+      (function climb() {
+        if (my !== run) return;
+        if (lvl === catcher) {
+          blocks[lvl].material.color.setHex(0x22c55e);
+          S.tween(500, function (t) { ball.scale.setScalar(1 - t); });
+          out.textContent += '\n✓ caught in ' + frames[lvl] + '. The program carries on from its except block.';
+          return;
+        }
+        if (lvl === 0) {
+          S.moveTo(ball, 3.4, -4.4, 0, 600);
+          out.className = 'w-out err';
+          out.textContent += '\n✗ nobody caught it: the program stops and prints a traceback (most recent call last).';
+          return;
+        }
+        var b = blocks[lvl];
+        S.tween(500, function (t) { b.scale.set(1, 1 - 0.85 * t, 1); b.material.opacity = 0.9 - 0.7 * t; });
+        out.textContent += '\n↓ ' + frames[lvl] + ' has no handler, so it ends at once and the error moves to ' + frames[lvl - 1];
+        lvl--;
+        S.moveTo(ball, 3.4, -2.4 + lvl * 1.5, 0, 600);
+        setTimeout(climb, 900);
+      })();
+    });
+    draw();
+  });
+  /* ---- 5.1 one class, many objects ---- */
+  reg('class-objects-3d', function (host) {
+    var nameIn = el('input', { class: 'w-input', style: 'width:120px', value: 'Rex', 'aria-label': 'name' });
+    var ageIn = el('input', { class: 'w-input', type: 'number', style: 'width:70px', value: '3', 'aria-label': 'age' });
+    var make = el('button', { class: 'btn small primary', type: 'button', text: '＋ Dog(name, age)' });
+    var bday = el('button', { class: 'btn small', type: 'button', text: '🎂 birthday() on the newest' });
+    var reset = el('button', { class: 'btn small', type: 'button', text: 'Start again' });
+    host.appendChild(el('div', { class: 'w-row' }, [el('b', { text: 'Dog(' }), nameIn, ageIn, el('b', { text: ')' }), make, bday, reset]));
+    var S = scene3d(host, { distance: 18, lookY: 0.6, rotX: 0.22, rotY: -0.15, hint: 'Drag to turn · one blueprint, many objects' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(out);
+    if (!S) return;
+    var dogs = [];
+    function blueprint() {
+      S.clear(); dogs = [];
+      var bp = S.box(3.2, 2.2, 1.6, 0x4f46e5, 0.18);
+      bp.position.set(0, 3.2, 0);
+      var edges = new S.THREE.LineSegments(new S.THREE.EdgesGeometry(bp.geometry), new S.THREE.LineBasicMaterial({ color: 0x4f46e5 }));
+      bp.add(edges);
+      S.label('class Dog (blueprint)', [0, 4.6, 0]);
+      S.label('__init__ · bark() · birthday()', [0, 3.2, 0.9], 'small');
+      out.textContent = 'The class is only a blueprint. Create some dogs!';
+    }
+    var COLORS = [0xc98a00, 0x0f7b55, 0xc0352b, 0x0b8bb5, 0x8a3fd1, 0xd9468f];
+    function layout() {
+      var n = dogs.length;
+      dogs.forEach(function (d, i) {
+        var x = (i - (n - 1) / 2) * 3.4;
+        S.moveTo(d.mesh, x, -0.8, 0, 500);
+        if (d.line) d.line.parent && d.line.parent.remove(d.line);
+        d.line = S.line([[0, 2.1, 0], [x, 0.2, 0]], 0xb7bccd);
+      });
+    }
+    make.addEventListener('click', function () {
+      if (dogs.length >= 6) { out.textContent = 'That is plenty of dogs for now. Press "Start again".'; return; }
+      var name = (nameIn.value || 'Dog').slice(0, 10), age = +ageIn.value || 0;
+      var m = S.box(1.9, 1.6, 1.4, COLORS[dogs.length % COLORS.length]);
+      m.position.set(0, 3.2, 0);
+      var d = { name: name, age: age, mesh: m };
+      d.label = S.label('', [0, 0, 0]);
+      d.label.follow = m; d.label.offset = new S.THREE.Vector3(0, 1.3, 0);
+      d.update = function () { d.label.set(d.name + ', ' + d.age); };
+      d.update();
+      dogs.push(d);
+      layout();
+      out.textContent = dogs.map(function (x, i) { return 'dog' + (i + 1) + ' = Dog(' + JSON.stringify(x.name) + ', ' + x.age + ')   vars → {"name": ' + JSON.stringify(x.name) + ', "age": ' + x.age + '}'; }).join('\n') +
+        '\nEach object has its OWN attributes, but they all share the methods in the class.';
+      nameIn.value = ['Fido', 'Luna', 'Max', 'Bella', 'Coco', 'Rex'][dogs.length % 6];
+    });
+    bday.addEventListener('click', function () {
+      var d = dogs[dogs.length - 1];
+      if (!d) { out.textContent = 'Create a dog first.'; return; }
+      d.age += 1; d.update();
+      S.tween(500, function (t) { d.mesh.position.y = -0.8 + Math.sin(t * Math.PI) * 1.2; });
+      out.textContent = d.name + '.birthday() ran Dog.birthday(self=' + d.name + '): self.age is now ' + d.age + '.\nThe other dogs did not change.';
+    });
+    reset.addEventListener('click', blueprint);
+    blueprint();
+  });
 })();

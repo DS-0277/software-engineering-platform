@@ -44,4 +44,24 @@
   d('higher-order', 'map and filter', 'py-map-filter', 'map transforms every item; filter keeps some');
   w('recursion', 'The call stack', 'call-stack', 'Step through the call stack');
   w('recursion', 'Memoization', 'fib-tree-3d', 'The Fibonacci call tree in 3D', 'Every ball is one call. Play it without the cache, then tick <b>use @cache</b> and compare.');
+
+  // Chapter 4: Errors, Files and Modules
+  w('exceptions', 'else and finally', 'try-flow', 'Which blocks run?', 'Call the function with different arguments and watch the path through try, except, else and finally.');
+  w('exceptions', 'Raising exceptions', 'exception-bubble-3d', 'An exception climbs the call stack', 'Choose which function has a <code>try/except</code>, then raise the error. Every function without a handler ends at once.');
+  d('exceptions', 'Custom exceptions', 'py-exc-tree', 'Part of the exception family tree');
+  w('files', 'Opening a file with with', 'file-modes', 'What each mode does to a file', 'Each button really runs Python on a file that starts with two lines.');
+  w('json-csv', 'What JSON is', 'json-mirror', 'Python to JSON and back', 'Edit the Python value, then convert it. Watch what changes on the way back.');
+  d('json-csv', 'CSV files', 'py-csv-dict', 'csv.DictReader turns rows into dicts');
+  d('modules', 'Ways to import', 'py-import-flow', 'What happens on import');
+  w('regex', 'The building blocks', 'regex-tester', 'Live regex tester', 'Type a pattern and some text. Matches light up, worked out by Python\'s real <code>re</code> module.');
+
+  // Chapter 5: Object-Oriented Python
+  w('classes', 'Defining a class', 'class-objects-3d', 'One blueprint, many objects', 'Create a few dogs from the same class, then give the newest one a birthday.');
+  d('classes', 'Class attributes', 'py-attr-lookup', 'Where Python looks for an attribute');
+  d('inheritance', 'Subclasses', 'py-inherit-tree', 'A small class family');
+  w('inheritance', 'Multiple inheritance', 'mro-explorer', 'Which method runs?', 'Real Python works out the MRO. Edit the classes and run it again.');
+  w('dunder', 'Python calls them for you', 'dunder-spy', 'Spy on the special methods', 'The <code>Spy</code> class logs every dunder method Python calls. Pick an expression or type your own.');
+  d('properties', '@property', 'py-property-flow', 'What happens behind t.celsius');
+  w('dataclasses', 'Less boilerplate', 'dataclass-builder', 'What does @dataclass write for you?', 'Tick the options and see which methods appear, worked out by real Python.');
+  d('abc-protocols', 'Abstract base classes', 'py-abc', 'An abstract class enforces the contract');
 })();
