@@ -199,7 +199,8 @@ function __tsEngine(ts, libs) {
       '  __mods[key](module.exports, require, module);\n' +
       '  return module.exports;\n' +
       '}\n' +
-      'var exports = {}, module = { exports: exports };\n';
+      'var exports = {}, module = { exports: exports };\n' +
+      '__cache["main"] = module;   // other files may import "./main" (the code in the editor)\n';
     return loader + toJs(code, true).replace(/^"use strict";\s*/, '');
   }
 
@@ -273,7 +274,7 @@ function __tsEngine(ts, libs) {
     var js, testsJs = '';
     try {
       js = bundle(code, files);
-      if (tests) testsJs = 'source = ' + JSON.stringify(code) + ';   // checks read the TypeScript, not the JavaScript\n' + HELPERS_JS + toJs(tests, false);
+      if (tests) testsJs = 'source = ' + JSON.stringify(code) + ';   // checks read the TypeScript, not the JavaScript\n' + HELPERS_JS + (MODULE_RE.test(tests) ? toJs(tests, true).replace(/^"use strict";\s*/, '').replace(/^Object\.defineProperty\(exports, "__esModule".*$/m, '') : toJs(tests, false));
     } catch (e) {
       return { error: 'TypeScript could not turn this into JavaScript: ' + (e && e.message || e), checks: checks, js: '', testsJs: '' };
     }

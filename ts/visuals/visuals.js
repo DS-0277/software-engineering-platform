@@ -61,4 +61,13 @@
   d('satisfies-assertions', 'Annotation, assertion, satisfies', 'ts-three-ways', 'Three ways to connect a value and a type');
   w('satisfies-assertions', 'Type assertions with as', 'satisfies-cards', 'Annotation, satisfies or as: will it type-check?');
   w('type-challenges', 'Worked puzzle: union to', 'puzzle-lab', 'Type puzzle scratchpad');
+
+  // Chapter 6: Async Code, Errors and Modules
+  d('async-ts', 'Promise<T>', 'ts-promise-states', 'The life of a Promise<User>');
+  w('async-ts', 'Running things in parallel', 'await-timeline', 'One after another, or all at once?', 'Compare three awaits in a row with one <code>Promise.all</code>. Press Play for each.');
+  w('error-handling', 'never: code that cannot finish', 'catch-cards', 'Will it type-check?');
+  w('modules', 'import type', 'module-graph-3d', 'Imports before and after compiling', 'Switch between the TypeScript you write and the JavaScript that runs, and watch the type-only imports disappear.');
+  w('iterators-generators', 'Generators: iterators made easy', 'generator-stepper', 'A generator pauses at every yield');
+  d('runtime-validation', 'Types do not exist at run time', 'ts-boundary', 'Validate at the boundary');
+  w('runtime-validation', 'Building a mini schema', 'schema-lab', 'A schema infers its type');
 })();
