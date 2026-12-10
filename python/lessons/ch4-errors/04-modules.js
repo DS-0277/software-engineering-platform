@@ -333,7 +333,7 @@ import importlib
 test('package name', lambda: assert_equal(importlib.import_module("bank").NAME, "PyBank"))
 test('compound', lambda: assert_equal(importlib.import_module("bank.interest").compound(1000, 0.05, 3), 1157.63))
 test('summary', lambda: assert_equal(importlib.import_module("bank.report").summary(1000, 0.05, 3), "1000 at 5% for 3 years -> 1157.63"))
-test('relative import', lambda: assert_true("from .interest import" in open("bank/report.py").read(), "report.py should use: from .interest import compound"))
+test('relative import', lambda: assert_true("from .interest import" in __import__("pathlib").Path("bank/report.py").read_text(), "report.py should use: from .interest import compound"))
 `,
     stretch: ['Add <code>bank/loans.py</code> with a monthly payment formula.', 'Give the package a <code>__all__</code> list and test <code>from bank import *</code>.']
   }

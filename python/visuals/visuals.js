@@ -64,4 +64,21 @@
   d('properties', '@property', 'py-property-flow', 'What happens behind t.celsius');
   w('dataclasses', 'Less boilerplate', 'dataclass-builder', 'What does @dataclass write for you?', 'Tick the options and see which methods appear, worked out by real Python.');
   d('abc-protocols', 'Abstract base classes', 'py-abc', 'An abstract class enforces the contract');
+
+  // Chapter 6: Pythonic Power Tools
+  w('iterators', 'Generators: functions that yield', 'generator-stepper', 'Step through a generator');
+  w('iterators', 'Lazy is efficient', 'pipeline-3d', 'A lazy pipeline in 3D', 'Each value travels through the whole pipeline before the next one is even read.');
+  d('decorators', 'Functions wrapping functions', 'py-decorator-wrap', 'A decorator puts a wrapper around your function');
+  d('context-managers', 'Set up, then always clean up', 'py-with-flow', 'What the with statement does');
+  w('stdlib-tools', 'itertools: combining iterables', 'itertools-lab', 'itertools playground', 'Pick a tool, change the inputs, and run it with real Python.');
+  d('typing', 'Why add types?', 'py-type-check', 'Who reads type hints?');
+
+  // Chapter 7: Advanced Python
+  w('memory', 'Copying: shallow and deep', 'copy-lab-3d', 'Shallow and deep copies in 3D', 'Change one cell of the original and see which copies follow.');
+  d('memory', 'Reference counting', 'py-refcount', 'Three names, one object');
+  w('async', 'Why async?', 'async-timeline', 'Awaiting in turn versus together');
+  d('metaprogramming', 'Descriptors', 'py-descriptor', 'How Python looks up b.width');
+  d('testing', 'Mocks', 'py-tdd', 'The test-driven development cycle');
+  w('performance', 'Big-O', 'bigo-chart', 'How the work grows with n', 'Turn curves on and off, and drag n. Switch on O(2ⁿ) to see why exponential algorithms are hopeless.');
+  w('concurrency', 'The GIL', 'gil-timeline', 'Threads, processes and the GIL');
 })();
