@@ -58,7 +58,8 @@ s = load_settings("settings.json")
 print("loaded:", s)
 s["volume"] = 8
 save_settings("settings.json", s)
-print("on disk:", open("settings.json", encoding="utf-8").read())
+with open("settings.json", encoding="utf-8") as f:
+    print("on disk:", f.read())
 print("reloaded:", load_settings("settings.json"))`
         },
         {
@@ -147,7 +148,8 @@ with open("out.csv", "w", newline="", encoding="utf-8") as f:
     writer.writeheader()
     writer.writerows(people)
 
-print(open("out.csv", encoding="utf-8").read())`
+with open("out.csv", encoding="utf-8") as f:
+    print(f.read())`
         }
       ]
     }
@@ -273,7 +275,7 @@ def check():
         rows = list(_csv.reader(f))
     assert_equal(rows, [["item", "count"], ["paper", "40"], ["pens", "12"], ["ink, blue", "3"]])
 test('rows read back', check)
-test('comma is quoted', lambda: assert_true('"ink, blue"' in open("r.csv", encoding="utf-8").read(), "Let the csv module quote values with commas."))
+test('comma is quoted', lambda: assert_true('"ink, blue"' in __import__("pathlib").Path("r.csv").read_text(encoding="utf-8"), "Let the csv module quote values with commas."))
 `
     }
   ],
@@ -352,7 +354,7 @@ test('add and load', adding)
 test('bad email', lambda: assert_raises(ValueError, add, "book.json", "X", "nope"))
 test('duplicate email', lambda: assert_raises(ValueError, add, "book.json", "G2", "GRACE@navy.mil"))
 test('import counts', lambda: assert_equal(import_csv("book.json", "people.csv"), (2, 2)))
-test('saved as JSON', lambda: assert_equal([c["name"] for c in json.load(open("book.json"))], ["Grace", "Ada Lovelace", "Alan Turing"]))
+test('saved as JSON', lambda: assert_equal([c["name"] for c in json.loads(__import__("pathlib").Path("book.json").read_text())], ["Grace", "Ada Lovelace", "Alan Turing"]))
 `,
     stretch: ['Add <code>export_csv(json_path, csv_path)</code>.', 'Add a <code>search(path, text)</code> that matches name or email.']
   }

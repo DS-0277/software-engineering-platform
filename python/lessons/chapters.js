@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Object-Oriented Python',
     summary: 'Model the world with classes: objects and methods, inheritance and composition, special methods, properties, dataclasses, abstract classes, protocols and enums.',
     lessons: ['classes', 'inheritance', 'dunder', 'properties', 'dataclasses', 'abc-protocols']
+  },
+  {
+    id: 'pythonic',
+    title: 'Pythonic Power Tools',
+    summary: 'The features that make Python code short and elegant: iterators and generators, decorators, context managers, the best standard-library helpers, and type hints.',
+    lessons: ['iterators', 'decorators', 'context-managers', 'stdlib-tools', 'typing']
   }
 ];

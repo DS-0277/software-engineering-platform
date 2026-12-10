@@ -198,4 +198,34 @@
       B(500, 150, 220, 64, 'Voucher', 'red', 'no pay() → TypeError') +
       T(380, 240, 'You cannot create an object while any abstract method is still missing.', 's'));
   });
+  /* ---------- Chapter 6 ---------- */
+  dg('py-decorator-wrap', function () {
+    return S(780, 250,
+      B(10, 95, 140, 60, 'greet()', 'yellow', 'you call') + A(155, 125, 190, 125) +
+      '<rect class="b soft" x="195" y="15" width="575" height="220" rx="16"/>' + T(480, 42, 'wrapper  (made by @announce)', 'code') +
+      B(210, 60, 200, 56, 'before', '', 'print(">> calling")') + A(415, 95, 445, 115) +
+      B(450, 100, 150, 56, 'original', 'green', 'greet()') + A(590, 158, 625, 168) +
+      B(600, 170, 160, 56, 'after', '', 'print("<< finished")') +
+      T(330, 205, 'then return the result', 's'));
+  });
+
+  dg('py-with-flow', function () {
+    return S(760, 220,
+      B(10, 70, 160, 70, '__enter__()', 'green', 'set up') + A(175, 105, 215, 105) +
+      B(220, 70, 200, 70, 'your block', 'soft', 'may raise an error') + A(425, 105, 465, 105, 'always') +
+      B(470, 70, 160, 70, '__exit__()', 'green', 'clean up') + A(635, 105, 670, 105) +
+      B(675, 70, 80, 70, 'after', 'gray') +
+      T(380, 30, 'with manager as value:', 'code') +
+      T(380, 190, '__exit__ runs after a normal end, a return, a break, or an exception.', 's'));
+  });
+
+  dg('py-type-check', function () {
+    return S(760, 230,
+      B(10, 80, 170, 70, 'your code', 'soft', 'with type hints') +
+      A(185, 100, 260, 60) + A(185, 130, 260, 175) +
+      B(265, 20, 200, 70, 'mypy / editor', 'yellow', 'reads the hints') + A(470, 55, 515, 55) +
+      B(520, 20, 230, 70, 'caught early', 'green', 'before the code runs') +
+      B(265, 140, 200, 70, 'python', 'gray', 'ignores the hints') + A(470, 175, 515, 175) +
+      B(520, 140, 230, 70, 'caught late', 'red', 'only when that line runs'));
+  });
 })();

@@ -64,4 +64,12 @@
   d('properties', '@property', 'py-property-flow', 'What happens behind t.celsius');
   w('dataclasses', 'Less boilerplate', 'dataclass-builder', 'What does @dataclass write for you?', 'Tick the options and see which methods appear, worked out by real Python.');
   d('abc-protocols', 'Abstract base classes', 'py-abc', 'An abstract class enforces the contract');
+
+  // Chapter 6: Pythonic Power Tools
+  w('iterators', 'Generators: functions that yield', 'generator-stepper', 'Step through a generator');
+  w('iterators', 'Lazy is efficient', 'pipeline-3d', 'A lazy pipeline in 3D', 'Each value travels through the whole pipeline before the next one is even read.');
+  d('decorators', 'Functions wrapping functions', 'py-decorator-wrap', 'A decorator puts a wrapper around your function');
+  d('context-managers', 'Set up, then always clean up', 'py-with-flow', 'What the with statement does');
+  w('stdlib-tools', 'itertools: combining iterables', 'itertools-lab', 'itertools playground', 'Pick a tool, change the inputs, and run it with real Python.');
+  d('typing', 'Why add types?', 'py-type-check', 'Who reads type hints?');
 })();

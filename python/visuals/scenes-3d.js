@@ -406,4 +406,64 @@
     reset.addEventListener('click', blueprint);
     blueprint();
   });
+  /* ---- 6.1 a lazy pipeline: items travel one at a time ---- */
+  reg('pipeline-3d', function (host) {
+    var lines = ['INFO start', 'ERROR disk', 'INFO ok', 'ERROR net', 'WARN slow', 'ERROR disk'];
+    var pull = el('button', { class: 'btn small primary', type: 'button', text: 'next(errors)' });
+    var all = el('button', { class: 'btn small', type: 'button', text: 'list(errors)' });
+    var reset = el('button', { class: 'btn small', type: 'button', text: 'Start again' });
+    host.appendChild(el('div', { class: 'w-row' }, [pull, all, reset]));
+    var S = scene3d(host, { distance: 19, lookY: 0, rotX: 0.35, rotY: -0.35, hint: 'Drag to turn · nothing moves until you ask for a value' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(out);
+    if (!S) return;
+    var X = [-6, -1, 4, 7.5], idx, busy, got, balls, dropped;
+    function setup() {
+      S.clear(); idx = 0; busy = false; got = []; balls = []; dropped = 0;
+      var belt = S.box(18, 0.2, 1.6, 0xd6d9ec); belt.position.set(-0.5, -0.6, 0);
+      [['read(log)', X[0], 0x4f46e5], ['only_errors()', X[1], 0xc98a00], ['your code', X[2], 0x0f7b55]].forEach(function (st) {
+        var b = S.box(2.4, 1.8, 2, st[2], 0.35); b.position.set(st[1], 0.4, 0);
+        S.label(st[0], [st[1], 1.8, 0]);
+      });
+      lines.forEach(function (l, i) {
+        var m = S.sphere(0.32, /^ERROR/.test(l) ? 0xc0352b : 0x8a91a8);
+        m.position.set(-10 + (i % 3) * 0.75, -0.1 + Math.floor(i / 3) * 0.75, 0.4);
+        balls.push(m);
+      });
+      S.label('log (6 lines)', [-9.3, -1.3, 0]);
+      out.textContent = 'errors = only_errors(read(log)) is built, but nothing has been read yet.';
+    }
+    function step(done) {
+      if (idx >= lines.length) { out.textContent += '\nStopIteration: no more errors.'; busy = false; if (done) done(false); return; }
+      var i = idx++, m = balls[i], line = lines[i];
+      busy = true;
+      S.moveTo(m, X[0], 0.4, 0, 400);
+      setTimeout(function () {
+        out.textContent += '\n  read: ' + line;
+        S.moveTo(m, X[1], 0.4, 0, 400);
+        setTimeout(function () {
+          if (/^ERROR/.test(line)) {
+            S.moveTo(m, X[2], 0.4 + 0.0, 0, 400);
+            setTimeout(function () {
+              got.push(line.split(' ')[1]);
+              S.moveTo(m, X[3], -0.1 + (got.length - 1) * 0.7, 0, 300);
+              out.textContent += '\n→ your code got ' + JSON.stringify(got[got.length - 1]);
+              busy = false; if (done) done(true);
+            }, 420);
+          } else {
+            S.moveTo(m, X[1] - 0.8 + (dropped++) * 0.8, -2.2, 0, 400);
+            out.textContent += '   (not an error: dropped, pull the next one)';
+            setTimeout(function () { step(done); }, 450);
+          }
+        }, 420);
+      }, 420);
+    }
+    pull.addEventListener('click', function () { if (busy) return; out.textContent += '\n>>> next(errors)'; step(); });
+    all.addEventListener('click', function () {
+      if (busy) return; out.textContent += '\n>>> list(errors)';
+      (function loop() { step(function (more) { if (more) loop(); }); })();
+    });
+    reset.addEventListener('click', function () { if (!busy) setup(); });
+    setup();
+  });
 })();
