@@ -1,8 +1,21 @@
 # Software Engineering Platform
 
-An interactive, offline learning platform for software engineering. It opens in a 3D Code Library with a bookshelf for each topic (programming languages, AI, cloud, security and more), and each shelf holds courses. The first course is the **JavaScript Complete Course**, beginner to advanced. More languages and topics will follow.
+An interactive, offline learning platform for software engineering. It opens in a 3D Code Library with a bookshelf for each topic (programming languages, AI, cloud, security and more), and each shelf holds courses. It has three complete courses so far, **JavaScript**, **Python** and **TypeScript**, each beginner to advanced. More languages and topics will follow.
 
-**Start:** double-click `Software Engineering Platform.app` (Mac) or `index.html` (any computer). Both take you into the 3D Code Library, where every course lives: pick a section shelf and a course. Each course also has its own folder with its own `index.html` to open it directly: `javascript/`, `python/`, `ts/`. Any modern browser. No install, no internet.
+**Live site: <https://ds-0277.github.io/software-engineering-platform/>**. Click it and you are in the 3D Code Library, nothing to install.
+
+## How to use
+
+**Online (easiest).** Open <https://ds-0277.github.io/software-engineering-platform/> in any modern browser (Chrome, Edge, Firefox or Safari, on a computer; a mouse or trackpad works best in the 3D room). Pick a section shelf, choose a course and start learning. Courses also have direct links: [JavaScript](https://ds-0277.github.io/software-engineering-platform/javascript/), [Python](https://ds-0277.github.io/software-engineering-platform/python/), [TypeScript](https://ds-0277.github.io/software-engineering-platform/ts/). The site updates by itself every time a change is merged into `main`.
+
+**Offline on your own computer.**
+1. Get a copy: click **Code > Download ZIP** on GitHub and unzip it, or run `git clone https://github.com/DS-0277/software-engineering-platform.git`.
+2. Open it: double-click `index.html` (any computer) or `Software Engineering Platform.app` (Mac). Both take you into the 3D Code Library. Each course also has its own folder with its own `index.html` to open it directly: `javascript/`, `python/`, `ts/`. No install and no internet needed.
+3. Get updates: run `git pull` inside the folder (or download the ZIP again).
+
+**Your progress** (finished lessons, quiz answers, your code) is saved in the browser you use, so the live site and a downloaded copy keep separate progress.
+
+**Mac app note.** The first time you open `Software Engineering Platform.app`, macOS may say it is from an unidentified developer: right-click it, choose **Open**, then **Open** again. Keep the app inside the folder.
 
 ## The JavaScript course
 
@@ -60,6 +73,7 @@ Lessons live in `ts/lessons/chN-*/NN-*.js`, with code written as `` ts`...` `` (
 - `python/` - the Python course: `index.html`, `pyrunner.js` (starts Python in a worker), `sandbox.js` (the Python side: output, input, checks, friendly errors), `lessons/`, `visuals/`, `vendor/pyodide/`
 - `ts/` - the TypeScript course: `index.html`, `tsengine.js` (type-check and compile), `tsrunner.js` (runs it in a worker), `lessons/`, `visuals/`, `vendor/`
 - `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `ts-index.js` (updates the TypeScript course's script list)
+- `.github/workflows/` - `verify.yml` runs the tests on every pull request; `pages.yml` runs them on every merge to `main` and then publishes the site to GitHub Pages
 - `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in all three courses (Python with real Python, by `tests/verify-python.js`; TypeScript with the real compiler, by `tests/verify-typescript.js`)
 
 ## Adding a course to the library
