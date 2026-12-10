@@ -503,3 +503,15 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 .prose table.tbl th, .prose table.tbl td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
 .prose table.tbl th { background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
 .card.visual > .v-host, .card.visual > .prose, .card.visual > .v-caption { flex-basis: 100%; }
+
+/* ---------- TypeScript course ---------- */
+.logo.ts { background: #3178c6; color: #fff; font-size: 17px; letter-spacing: .5px; }
+.ty-table { width: 100%; border-collapse: collapse; font: 14.5px/1.45 var(--mono); margin-top: 8px; }
+.ty-table td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ty-table td.k { color: var(--muted); width: 1%; white-space: nowrap; font-family: var(--sans); font-size: 13px; }
+.ty-table td.n { font-weight: 700; width: 1%; white-space: nowrap; }
+.ty-table td.t { color: #3178c6; overflow-wrap: anywhere; }
+.ty-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 760px) { .ty-split { grid-template-columns: 1fr; } }
+.ty-split .pv-label { margin-top: 0; }
+.lang-ts .out-error { font-family: var(--mono); font-size: 14px; line-height: 1.5; }

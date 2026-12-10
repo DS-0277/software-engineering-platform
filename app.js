@@ -26,6 +26,9 @@
     playgroundStart: '// Welcome to the Playground!\n// Write any JavaScript you like, then press Run.\n// Tip: top-level await, setTimeout and fetch all work here.\n\nconst fruits = ["apple", "banana", "cherry"];\n\nfor (const fruit of fruits) {\n  console.log("I like " + fruit);\n}\n'
   }, window.COURSE || {});
   var IS_PY = COURSE.lang === 'python';
+  // the language engine that needs a few seconds to start (Python, the TypeScript compiler); none for JavaScript
+  var ENGINE = window.LANG_ENGINE || (IS_PY ? window.PY : null);
+  var CODE_LABEL = COURSE.codeLabel || 'JavaScript';
   var STORE_KEY = COURSE.storeKey;
   var TAB_NAME = { learn: 'Learn', practice: 'Practice', quiz: 'Quiz', project: 'Project' };
 
@@ -247,7 +250,7 @@
     var scrollTop = sidebar.scrollTop;
     sidebar.innerHTML = '';
     sidebar.appendChild(h('a', { class: 'brand', href: '#/' }, [
-      h('div', { class: 'logo' + (IS_PY ? ' py' : ''), text: COURSE.logo }),
+      h('div', { class: 'logo' + (COURSE.logoClass ? ' ' + COURSE.logoClass : IS_PY ? ' py' : ''), text: COURSE.logo }),
       h('div', null, [h('b', { text: COURSE.name }), h('span', { text: COURSE.subtitle })])
     ]));
     sidebar.appendChild(libraryLink());
@@ -345,6 +348,16 @@
       '<script>' + boot + '</scr' + 'ipt><script>' + safeJs + '\n</scr' + 'ipt></body></html>';
   }
   function runPreview(host, html, js, tests) {
+    // TypeScript: type-check the code and turn it into JavaScript first
+    if (ENGINE && ENGINE.toJs) {
+      return ENGINE.toJs(js).then(function (c) {
+        if (c.error) { host.innerHTML = ''; return { logs: [], results: [], error: c.error, ranTests: false }; }
+        return showPreview(host, html, c.js, tests);
+      });
+    }
+    return showPreview(host, html, js, tests);
+  }
+  function showPreview(host, html, js, tests) {
     return new Promise(function (resolve) {
       var id = 'pv' + (++pvCounter);
       var logs = [], error = null, results = [], timer = null, done = false;
@@ -394,8 +407,8 @@
     };
   }
   function runAny(code, tests, opts, out) {
-    if (IS_PY && window.PY && !window.PY.isReady() && out) {
-      emptyOutput(out, 'Starting Python… the first run takes a few seconds.');
+    if (ENGINE && !ENGINE.isReady() && out) {
+      emptyOutput(out, ENGINE.startingText || 'Starting Python… the first run takes a few seconds.');
     }
     return runCode(code, tests, opts);
   }
@@ -456,11 +469,11 @@
   }
 
   function renderPreviewExample(ex, wrap) {
-    wrap.appendChild(h('div', { class: 'try-label', text: ex.caption || 'Try it. Edit the HTML or JavaScript, then press Run:' }));
+    wrap.appendChild(h('div', { class: 'try-label', text: ex.caption || 'Try it. Edit the HTML or ' + CODE_LABEL + ', then press Run:' }));
     var htmlWrap = h('div'), jsWrap = h('div');
     wrap.appendChild(h('div', { class: 'pv-label', text: 'HTML' }));
     wrap.appendChild(htmlWrap);
-    wrap.appendChild(h('div', { class: 'pv-label', text: 'JavaScript' }));
+    wrap.appendChild(h('div', { class: 'pv-label', text: CODE_LABEL }));
     wrap.appendChild(jsWrap);
     var host = h('div', { class: 'pv-host' });
     var out = h('div', { class: 'output' });
@@ -476,7 +489,7 @@
       });
     }
     htmlEd = createEditor(htmlWrap, { value: ex.html || '', lang: 'html', minLines: 3, maxLines: 12, onRun: run, label: 'HTML' });
-    jsEd = createEditor(jsWrap, { value: ex.code || '', minLines: 3, maxLines: 16, onRun: run, label: 'JavaScript' });
+    jsEd = createEditor(jsWrap, { value: ex.code || '', minLines: 3, maxLines: 16, onRun: run, label: CODE_LABEL });
     runBtn.addEventListener('click', run);
     resetBtn.addEventListener('click', function () {
       htmlEd.setValue(ex.html || '');
@@ -519,7 +532,7 @@
       var htmlWrap = h('div');
       card.appendChild(htmlWrap);
       createEditor(htmlWrap, { value: ex.html, lang: 'html', minLines: 3, maxLines: 12, readOnly: true, label: 'HTML' });
-      card.appendChild(h('div', { class: 'pv-label', text: 'Your JavaScript' }));
+      card.appendChild(h('div', { class: 'pv-label', text: 'Your ' + CODE_LABEL }));
     }
 
     var draft = state.drafts[ex.id];
@@ -667,7 +680,7 @@
     var htmlWrap = h('div'), jsWrap = h('div');
     card.appendChild(h('div', { class: 'pv-label', text: 'HTML' }));
     card.appendChild(htmlWrap);
-    card.appendChild(h('div', { class: 'pv-label', text: 'JavaScript' }));
+    card.appendChild(h('div', { class: 'pv-label', text: CODE_LABEL }));
     card.appendChild(jsWrap);
     var host = h('div', { class: 'pv-host' });
     var out = h('div', { class: 'output' });
@@ -695,7 +708,7 @@
     });
     jsEd = createEditor(jsWrap, {
       value: state.drafts[project.id] != null ? state.drafts[project.id] : project.starter,
-      minLines: 8, maxLines: 26, onRun: run, label: 'JavaScript',
+      minLines: 8, maxLines: 26, onRun: run, label: CODE_LABEL,
       onChange: function () { clearTimeout(timerJ); timerJ = setTimeout(persist, 400); }
     });
     runBtn.addEventListener('click', run);
@@ -1161,5 +1174,5 @@
   document.getElementById('menuBtn').addEventListener('click', function () { document.body.classList.toggle('menu-open'); });
   document.getElementById('scrim').addEventListener('click', function () { document.body.classList.remove('menu-open'); });
   render();
-  if (IS_PY && window.PY) setTimeout(function () { window.PY.preload(); }, 600);
+  if (ENGINE) setTimeout(function () { ENGINE.preload(); }, 600);
 })();

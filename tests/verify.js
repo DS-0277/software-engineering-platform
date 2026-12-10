@@ -163,6 +163,11 @@ async function checkTask(task, label) {
     console.log('\n---- Python course ----');
     failures += await require('./verify-python').verifyPython();
   }
+  // the TypeScript course (ts/), checked with the real TypeScript compiler
+  if (fs.existsSync(path.join(root, 'ts', 'lessons'))) {
+    console.log('\n---- TypeScript course ----');
+    failures += await require('./verify-typescript').verifyTypeScript();
+  }
   if (failures) {
     console.log(`${failures} problem(s) found.`);
     process.exit(1);
