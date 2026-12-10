@@ -32,4 +32,26 @@
       A(640, 30, 640, 58) + T(640, 22, 'return type: inferred, but good to write', 's') +
       T(390, 172, '(width: number, height: number) => number   is the function\'s TYPE', 'l'));
   });
+
+  /* ---------- Chapter 2 ---------- */
+  dg('ts-extends', function () {
+    return S(760, 260,
+      B(40, 20, 260, 70, 'Shape', 'soft', 'color: string') + B(460, 20, 260, 70, 'HasPosition', 'soft', 'x, y: number') +
+      A(170, 95, 330, 160) + A(590, 95, 430, 160) +
+      B(230, 160, 300, 80, 'Circle', 'green', 'color, x, y + radius') +
+      T(380, 135, 'interface Circle extends Shape, HasPosition', 's'));
+  });
+
+  dg('ts-tagged-union', function () {
+    var out = T(380, 30, 'type Shape = Circle | Square | Rect', 'code');
+    [['circle', 'radius'], ['square', 'side'], ['rect', 'width, height']].forEach(function (m, i) {
+      var x = 30 + i * 245;
+      out += '<rect class="b" x="' + x + '" y="60" width="220" height="120" rx="12"/>';
+      out += '<rect class="b yellow" x="' + (x + 14) + '" y="74" width="192" height="40" rx="8"/>';
+      out += T(x + 110, 101, 'kind: "' + m[0] + '"', 'code');
+      out += T(x + 110, 152, m[1], 's');
+    });
+    out += T(380, 220, 'The yellow tag is different in every member: checking it tells TypeScript which one you have.', 's');
+    return S(760, 240, out);
+  });
 })();

@@ -20,4 +20,14 @@
   w('functions', 'Optional and default', 'fn-cards', 'Will it type-check?');
   w('objects', 'Structural typing', 'shape-fit-3d', 'Does it fit the shape?', 'TypeScript only asks: does the value have every property the type needs, each with the right type?');
   w('objects', 'Excess property', 'excess-cards', 'Fresh literals versus variables');
+
+  // Chapter 2: Building Types
+  d('aliases-interfaces', 'Extending', 'ts-extends', 'Extending interfaces');
+  w('unions', 'You can only use', 'union-cards', 'What can you do with a union?');
+  w('narrowing', 'What is narrowing?', 'narrowing-stepper', 'Step through: the type changes line by line', 'Press <b>Next step</b>. The coloured chips show which types <code>value</code> can still be at the highlighted line.');
+  w('narrowing', 'Narrowing by assignment', 'narrowing-lab', 'The narrowing lab', 'The real compiler shows the type each name ends up with.');
+  d('discriminated-unions', 'A union with a tag', 'ts-tagged-union', 'A discriminated union');
+  w('discriminated-unions', 'Make impossible states', 'state-machine', 'A request as a state machine', 'Each circle is one member of the union. Move between them and watch the object change shape.');
+  w('intersections', 'More properties, fewer values', 'venn-3d', 'Union versus intersection', 'Switch between <code>|</code> and <code>&amp;</code>. Count the values that fit, and the properties you can use.');
+  w('enums', 'What enums compile to', 'compile-lab-enum', 'What does an enum turn into?', 'Compare the JavaScript made for the enums with the one for the const object (and the type, which makes nothing).');
 })();
