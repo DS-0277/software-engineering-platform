@@ -181,11 +181,18 @@ async function verifySql() {
     }
     Object.keys(VIS.widgets).forEach((k) => { if (!VIS.list.some((v) => v.name === k && v.kind === 'widget')) fail(`widget "${k}" is never used`); });
     Object.keys(VIS.diagrams).forEach((k) => { if (!VIS.list.some((v) => v.name === k && v.kind === 'diagram')) fail(`diagram "${k}" is never used`); });
-    // SQL inside widgets: it must run on both engines (VIS.sqlSamples, optional)
+    // SQL inside widgets (VIS.sqlSamples, optional): it must run on its engine (both if none is named),
+    // and when a sample gives expect: [[...]] the rows must match what the widget claims.
     for (const s of VIS.sqlSamples || []) {
       for (const engine of engines) {
-        const res = await sql.core.run(sql[engine], { code: s.code, db: s.db || 'bookshop', datasets: sql.datasets });
-        if (res.error) fail(`widget SQL "${s.name}" (${engine}): ${res.error.split('\n')[0]}`);
+        if (s.engine && s.engine !== engine) continue;
+        const res = await sql.core.run(sql[engine], { code: s.code || s.sql, db: s.db || 'bookshop', datasets: sql.datasets });
+        if (res.error) { fail(`widget SQL "${s.name}" (${engine}): ${res.error.split('\n')[0]}`); continue; }
+        if (s.expect) {
+          const t = (res.logs || []).filter((l) => l.type === 'table').pop();
+          const got = JSON.stringify(t ? t.rows : null), want = JSON.stringify(s.expect);
+          if (got !== want) fail(`widget SQL "${s.name}" (${engine}): expected ${want}, got ${got}`);
+        }
       }
     }
     console.log(`\nChecked ${nw} SQL widgets and ${nd} SQL diagrams.`);

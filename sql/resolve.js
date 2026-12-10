@@ -19,11 +19,13 @@ function __sqlResolve(lessons, finalQuiz, engine) {
     var k = Object.keys(v);
     return k.length > 0 && k.every(function (x) { return x === 'sqlite' || x === 'postgres'; });
   }
+  // a plain { } object (works across realms, e.g. lessons loaded in a Node vm context)
+  function isPlain(v) { var p = Object.getPrototypeOf(v); return p === null || Object.getPrototypeOf(p) === null; }
   var touched = false;
   function pick(v) {
     if (isVariant(v)) { touched = true; return v[engine] !== undefined ? v[engine] : v.sqlite; }
     if (Array.isArray(v)) return v.map(pick);
-    if (v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
+    if (v && typeof v === 'object' && isPlain(v)) {
       Object.keys(v).forEach(function (k) { v[k] = pick(v[k]); });
     }
     return v;
@@ -43,6 +45,8 @@ function __sqlResolve(lessons, finalQuiz, engine) {
     var db = l.db || 'bookshop';
     (l.sections || []).forEach(function (s) {
       pick(s);
+      // an example marked only: 'postgres' (or 'sqlite') is shown on that engine only
+      if (s.examples) s.examples = s.examples.filter(function (ex) { return !ex.only || ex.only === engine; });
       (s.examples || []).forEach(function (ex) { if (!ex.db) ex.db = s.db || db; });
     });
     ['summary', 'title', 'mistakes', 'recap', 'quiz'].forEach(function (k) { if (l[k] !== undefined) l[k] = pick(l[k]); });
