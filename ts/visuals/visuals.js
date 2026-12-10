@@ -70,4 +70,12 @@
   w('iterators-generators', 'Generators: iterators made easy', 'generator-stepper', 'A generator pauses at every yield');
   d('runtime-validation', 'Types do not exist at run time', 'ts-boundary', 'Validate at the boundary');
   w('runtime-validation', 'Building a mini schema', 'schema-lab', 'A schema infers its type');
+
+  // Chapter 7: TypeScript in Practice
+  w('tsconfig', 'Extra safety beyond strict', 'flags-lab', 'Flip the compiler flags', 'This is the real compiler. Every line of this code hides a bug; switch flags on and off to see which ones catch it.');
+  w('dom-types', 'The DOM has types', 'dom-tree-3d', 'The DOM element types', 'Element types form a family tree. Pick one to see everything it inherits.');
+  w('decorators', 'Order and when to use them', 'decorator-stepper', 'Two decorators on one method');
+  d('declaration-files', '.d.ts files', 'ts-dts', 'A JavaScript file and its declaration file');
+  w('patterns', 'Branded types', 'brand-cards', 'Aliases or brands: will it type-check?');
+  d('migrating', 'A step-by-step plan', 'ts-migration', 'Migrating in five steps');
 })();

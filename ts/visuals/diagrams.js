@@ -148,4 +148,28 @@
       B(480, 90, 250, 70, 'User, Order, …', 'green', 'no more checks needed') +
       T(110, 232, 'unknown data from outside', 's'));
   });
+
+  /* ---------- Chapter 7 ---------- */
+  dg('ts-dts', function () {
+    return S(780, 240,
+      B(20, 30, 220, 80, 'slugify.js', 'gray', 'the code that runs') +
+      B(20, 130, 220, 80, 'slugify.d.ts', 'yellow', 'only the types') +
+      A(245, 70, 330, 110) + A(245, 170, 330, 130) +
+      B(335, 80, 190, 80, 'import { slugify }', 'soft', 'in your .ts file') +
+      A(530, 100, 590, 70) + A(530, 140, 590, 170) + T(548, 68, 'runs', 's') + T(548, 178, 'checks', 's') +
+      B(595, 30, 170, 70, 'JavaScript', 'green', 'from .js') + B(595, 140, 170, 70, 'type checker', 'green', 'from .d.ts'));
+  });
+
+  dg('ts-migration', function () {
+    var steps = [['1', 'allowJs', 'mix JS and TS'], ['2', 'checkJs', 'JSDoc types'], ['3', 'rename', 'leaf files first'], ['4', 'edges', 'API, inputs'], ['5', 'strict', 'flag by flag']];
+    var out = '';
+    steps.forEach(function (st, i) {
+      var x = 8 + i * 156;
+      out += B(x, 60, 130, 90, st[0] + '. ' + st[1], i === 4 ? 'green' : 'soft', st[2]);
+      if (i < 4) out += A(x + 133, 105, x + 153, 105);
+    });
+    out += T(390, 30, 'A gradual migration: every step ships and keeps working', 'l');
+    out += T(390, 190, 'tsc --noEmit runs in CI from step 1, so no new errors sneak in', 's');
+    return S(780, 210, out);
+  });
 })();
