@@ -32,4 +32,53 @@
       A(640, 30, 640, 58) + T(640, 22, 'return type: inferred, but good to write', 's') +
       T(390, 172, '(width: number, height: number) => number   is the function\'s TYPE', 'l'));
   });
+
+  /* ---------- Chapter 2 ---------- */
+  dg('ts-extends', function () {
+    return S(760, 260,
+      B(40, 20, 260, 70, 'Shape', 'soft', 'color: string') + B(460, 20, 260, 70, 'HasPosition', 'soft', 'x, y: number') +
+      A(170, 95, 330, 160) + A(590, 95, 430, 160) +
+      B(230, 160, 300, 80, 'Circle', 'green', 'color, x, y + radius') +
+      T(380, 135, 'interface Circle extends Shape, HasPosition', 's'));
+  });
+
+  dg('ts-tagged-union', function () {
+    var out = T(380, 30, 'type Shape = Circle | Square | Rect', 'code');
+    [['circle', 'radius'], ['square', 'side'], ['rect', 'width, height']].forEach(function (m, i) {
+      var x = 30 + i * 245;
+      out += '<rect class="b" x="' + x + '" y="60" width="220" height="120" rx="12"/>';
+      out += '<rect class="b yellow" x="' + (x + 14) + '" y="74" width="192" height="40" rx="8"/>';
+      out += T(x + 110, 101, 'kind: "' + m[0] + '"', 'code');
+      out += T(x + 110, 152, m[1], 's');
+    });
+    out += T(380, 220, 'The yellow tag is different in every member: checking it tells TypeScript which one you have.', 's');
+    return S(760, 240, out);
+  });
+
+  /* ---------- Chapter 3 ---------- */
+  dg('ts-class-two-things', function () {
+    return S(760, 250,
+      '<rect class="b soft" x="230" y="10" width="300" height="56" rx="12"/>' + T(380, 46, 'class Point { x; y; ... }', 'code') +
+      A(330, 70, 180, 120) + A(430, 70, 580, 120) +
+      B(30, 125, 300, 100, 'a VALUE', 'green', 'new Point(1, 2) creates objects') +
+      B(430, 125, 300, 100, 'a TYPE', 'yellow', 'p: Point describes their shape') +
+      T(380, 245, 'The same name lives in both worlds. Only the value exists at run time.', 's'));
+  });
+
+  dg('ts-di', function () {
+    return S(780, 260,
+      B(270, 20, 240, 70, 'SessionService', 'soft', 'needs a Clock and a Store') +
+      A(330, 95, 170, 150, 'real app') + A(450, 95, 610, 150, 'in a test') +
+      B(20, 155, 300, 80, 'SystemClock, SqlStore', 'gray', 'slow, real, side effects') +
+      B(460, 155, 300, 80, 'fakeClock, fakeStore', 'green', 'fast, predictable') +
+      T(390, 252, 'Both fit the same interfaces, so the service never knows the difference.', 's'));
+  });
+
+  dg('ts-static-instance', function () {
+    return S(760, 230,
+      B(250, 15, 260, 80, 'class Ticket', 'yellow', 'static nextNumber = 3') +
+      A(300, 100, 120, 140) + A(380, 100, 380, 140) + A(460, 100, 640, 140) +
+      B(20, 140, 200, 70, 'ticket a', 'soft', 'code: TK-1') + B(280, 140, 200, 70, 'ticket b', 'soft', 'code: TK-2') + B(540, 140, 200, 70, 'ticket c', 'soft', 'code: TK-3') +
+      T(380, 228, 'One static value shared by the class; one code per object.', 's'));
+  });
 })();
