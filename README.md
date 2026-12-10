@@ -1,10 +1,12 @@
-# JavaScript Complete Course
+# Software Engineering Platform
 
-An interactive, offline course: beginner to advanced.
+An interactive, offline learning platform for software engineering. It opens in a 3D Code Library with a bookshelf for each topic (programming languages, AI, cloud, security and more), and each shelf holds courses. The first course is the **JavaScript Complete Course**, beginner to advanced. More languages and topics will follow.
 
-**Start:** double-click `library/index.html` for the 3D Code Library (pick a section shelf, then a course), or double-click `index.html` to go straight to this course. Any modern browser. No install, no internet.
+**Start:** double-click `Software Engineering Platform.app` (Mac) or `library/index.html` to open the 3D Code Library, then pick a section shelf and a course. To go straight to the JavaScript course, double-click `index.html`. Any modern browser. No install, no internet.
 
-## How it is organised
+## The JavaScript course
+
+### How it is organised
 8 chapters, 38 lessons. Every lesson has four tabs:
 1. **Learn** - concepts in short sections with runnable examples
 2. **Practice** - exercises with Run, Check my answer, Hint and Show solution
@@ -15,10 +17,11 @@ Chapters: 1 Basics, 2 Functions & Data, 3 Under the Hood, 4 Object-Oriented JS, 
 
 Progress is saved in your browser (localStorage).
 
-## Pictures and interactive widgets
+### Pictures and interactive widgets
 Inside the **Learn** tab you will find 28 "Try it yourself" widgets (drag and drop, sliders, step-by-step simulators such as the event loop) and 18 simple pictures. They sit right after the section they explain.
 
 ## Folder layout
+- `Software Engineering Platform.app` - Mac launcher that opens `library/index.html` in your default browser
 - `library/` - the 3D Code Library: `index.html`, `people.js` (the students), `room.js` (builds the bright Japandi room: lighting, furniture, 16 bookshelves, all textures drawn in code), `library.js` (the three ways to move, picking, the section card and course chooser), `library.css`, `courses.js` (the 16 sections and the courses on each), `vendor/three.min.js` (Three.js r149, MIT licence), `archive/room-classic.js` (the earlier dark room, not loaded)
 - `index.html`, `app.js`, `styles.css`, `editor.js`, `runner.js`
 - `visuals/` - `core.js` (helpers), `widgets-*.js` (interactive), `diagrams.js` (pictures), `visuals.js` (which one goes where)
