@@ -28,7 +28,8 @@ function listJs(dir) {
   }
   return out;
 }
-const lessonDir = path.join(root, 'lessons');
+const jsRoot = path.join(root, 'javascript');
+const lessonDir = path.join(jsRoot, 'lessons');
 for (const file of listJs(lessonDir)) {
   new Function(fs.readFileSync(file, 'utf8'))();
 }
@@ -124,7 +125,7 @@ async function checkTask(task, label) {
     ctx.window = ctx;
     vm.createContext(ctx);
     for (const f of ['core', 'widgets-a', 'widgets-b', 'widgets-c', 'diagrams', 'visuals']) {
-      try { vm.runInContext(fs.readFileSync(path.join(root, 'visuals', f + '.js'), 'utf8'), ctx, { filename: f + '.js' }); }
+      try { vm.runInContext(fs.readFileSync(f === 'core' ? path.join(root, 'visuals', 'core.js') : path.join(jsRoot, 'visuals', f + '.js'), 'utf8'), ctx, { filename: f + '.js' }); }
       catch (e) { fail(`visuals/${f}.js: ${e.message}`); }
     }
     const VIS = ctx.VIS || { list: [], widgets: {}, diagrams: {} };
@@ -167,6 +168,26 @@ async function checkTask(task, label) {
   if (fs.existsSync(path.join(root, 'ts', 'lessons'))) {
     console.log('\n---- TypeScript course ----');
     failures += await require('./verify-typescript').verifyTypeScript();
+  }
+  // the front door and the 3D Code Library: every ready course must open
+  {
+    console.log('\n---- Entry points ----');
+    const front = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    if (front.indexOf("location.replace('library/index.html')") === -1) fail('index.html does not forward to library/index.html');
+    const launcher = fs.readFileSync(path.join(root, 'Software Engineering Platform.app', 'Contents', 'MacOS', 'launcher'), 'utf8');
+    if (launcher.indexOf('/library/index.html') === -1) fail('the Mac app does not open library/index.html');
+    if (/\/Users\//.test(launcher)) fail('the Mac app has a hard-coded /Users/ path');
+    const libWin = {};
+    new Function('window', fs.readFileSync(path.join(root, 'library', 'courses.js'), 'utf8'))(libWin);
+    let ready = 0;
+    for (const section of libWin.LIBRARY_SECTIONS || []) {
+      for (const c of section.courses || []) {
+        if (!c.ready) continue;
+        ready++;
+        if (!c.href || !fs.existsSync(path.join(root, 'library', c.href))) fail(`library course ${c.title}: ${c.href} does not exist`);
+      }
+    }
+    console.log(`Checked index.html, the Mac app and ${ready} ready courses in the library.`);
   }
   if (failures) {
     console.log(`${failures} problem(s) found.`);

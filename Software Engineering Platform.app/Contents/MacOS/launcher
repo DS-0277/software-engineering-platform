@@ -1,5 +1,22 @@
 #!/bin/bash
-# Opens the Code Library in your default browser. Looks for library/index.html next to this app first.
-HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
-if [ -f "$HERE/library/index.html" ]; then PAGE="$HERE/library/index.html"; else PAGE="/Users/sendara/Desktop/javascript-fundamentals/library/index.html"; fi
-open "$PAGE"
+# Software Engineering Platform launcher.
+# Opens the 3D Code Library (library/index.html) of the folder this app sits in,
+# so the JavaScript, Python and TypeScript courses are all one click away.
+
+# Resolve the app's real location, following symlinks.
+SELF="$0"
+while [ -L "$SELF" ]; do
+  LINK="$(readlink "$SELF")"
+  case "$LINK" in /*) SELF="$LINK" ;; *) SELF="$(dirname "$SELF")/$LINK" ;; esac
+done
+APP_DIR="$(cd "$(dirname "$SELF")/../.." && pwd)"   # .../Software Engineering Platform.app
+ROOT="$(dirname "$APP_DIR")"                         # the folder that holds the app
+
+PAGE="$ROOT/library/index.html"
+if [ -f "$PAGE" ]; then
+  open "$PAGE"
+  exit 0
+fi
+
+osascript -e 'display alert "Software Engineering Platform" message "Could not find the 3D Code Library (library/index.html) next to this app.\n\nKeep Software Engineering Platform.app inside the Software Engineering Platform folder, next to the library, python and ts folders. To put it in the Dock, drag it from that folder instead of copying it." as critical' >/dev/null 2>&1
+exit 1
