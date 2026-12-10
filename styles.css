@@ -502,3 +502,4 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 .prose table.tbl { border-collapse: collapse; margin: 10px 0 14px; font-size: 15.5px; width: 100%; }
 .prose table.tbl th, .prose table.tbl td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
 .prose table.tbl th { background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
+.card.visual > .v-host, .card.visual > .prose, .card.visual > .v-caption { flex-basis: 100%; }

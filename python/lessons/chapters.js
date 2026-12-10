@@ -7,5 +7,17 @@ window.CHAPTERS = [
     title: 'Python Basics',
     summary: 'Run your first code, then variables, numbers, text, input, decisions and loops. Everything starts here.',
     lessons: ['start', 'variables', 'numbers', 'strings', 'input-format', 'conditions', 'loops']
+  },
+  {
+    id: 'data',
+    title: 'Data Structures',
+    summary: 'Lists, tuples, dictionaries and sets, plus comprehensions and the everyday tools for working with collections.',
+    lessons: ['lists', 'tuples', 'dicts', 'sets', 'comprehensions', 'sequences']
+  },
+  {
+    id: 'functions',
+    title: 'Functions',
+    summary: 'Write your own functions, master every kind of argument, understand scope and closures, pass functions around, and think recursively.',
+    lessons: ['functions', 'arguments', 'scope', 'higher-order', 'recursion']
   }
 ];

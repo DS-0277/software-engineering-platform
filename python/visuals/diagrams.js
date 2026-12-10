@@ -58,4 +58,73 @@
       B(370, 50, 380, 80, '0.30000000000000004', 'yellow') +
       T(380, 170, '0.1 in binary is 0.000110011001100... forever, so it is stored rounded.', 's'));
   });
+  /* ---------- Chapter 2 ---------- */
+  dg('py-list-trap', function () {
+    var rows = '';
+    for (var r = 0; r < 3; r++) {
+      rows += B(20, 20 + r * 62, 90, 46, 'bad[' + r + ']', 'gray');
+      rows += A(115, 43 + r * 62, 250, 105);
+      rows += B(420, 20 + r * 62, 90, 46, 'good[' + r + ']', 'gray');
+      rows += A(515, 43 + r * 62, 560, 43 + r * 62);
+      rows += B(565, 20 + r * 62, 150, 46, '[0, 0, 0]', 'green');
+    }
+    return S(740, 230, rows + B(255, 80, 150, 50, '[0, 0, 0]', 'red') +
+      T(330, 160, 'ONE shared row', 's') + T(370, 222, '[[0]*3]*3 copies references · a comprehension makes 3 rows', 's'));
+  });
+
+  dg('py-unpack', function () {
+    return S(740, 250,
+      B(20, 20, 700, 60, '(  "Ada",   36,   "dev",   "UK"  )', 'soft') +
+      A(130, 82, 100, 135) + A(270, 82, 320, 135) + A(400, 82, 350, 135) + A(560, 82, 600, 135) +
+      B(30, 140, 140, 54, 'name', '') + B(230, 140, 240, 54, '*rest → [36, "dev"]', 'yellow') + B(530, 140, 150, 54, 'country', '') +
+      T(370, 236, 'name, *rest, country = person', 'code'));
+  });
+
+  dg('py-dict-model', function () {
+    return S(760, 230,
+      B(10, 70, 140, 70, '"apple"', 'soft', 'key') + A(155, 105, 205, 105) +
+      B(210, 70, 160, 70, 'hash()', 'yellow', '→ 9172…') + A(375, 105, 445, 105, '% 8') +
+      '<rect class="b gray" x="455" y="14" width="295" height="196" rx="12"/>' +
+      B(470, 28, 265, 40, 'bucket 0', 'gray') + B(470, 76, 265, 40, '1: "apple" → 5', 'green') + B(470, 124, 265, 40, 'bucket 2', 'gray') +
+      T(602, 196, '…', 't') + T(200, 205, 'One calculation finds the bucket: no scanning.', 's'));
+  });
+
+  dg('py-zip', function () {
+    var out = '', names = ['"Ann"', '"Bo"', '"Cy"'], sc = ['88', '72', '95'];
+    for (var i = 0; i < 3; i++) {
+      out += B(30, 20 + i * 64, 110, 48, names[i], 'soft') + B(170, 20 + i * 64, 90, 48, sc[i], 'soft');
+      out += A(265, 44 + i * 64, 395, 44 + i * 64);
+      out += B(400, 20 + i * 64, 210, 48, '(' + names[i] + ', ' + sc[i] + ')', 'green');
+    }
+    return S(740, 230, out + T(85, 222, 'names', 's') + T(215, 222, 'scores', 's') + T(505, 222, 'zip(names, scores)', 'code'));
+  });
+  /* ---------- Chapter 3 ---------- */
+  dg('py-print-return', function () {
+    return S(760, 230,
+      B(20, 20, 330, 80, 'print(x)', 'yellow', 'shows x on the screen') + A(185, 102, 185, 140) + B(20, 145, 330, 60, 'caller gets None', 'red') +
+      B(410, 20, 330, 80, 'return x', 'green', 'hands x back to the caller') + A(575, 102, 575, 140) + B(410, 145, 330, 60, 'caller gets x to use', 'green'));
+  });
+
+  dg('py-closure', function () {
+    return S(760, 240,
+      '<rect class="b soft" x="20" y="20" width="330" height="200" rx="14"/>' + T(185, 52, 'make_multiplier(2)', 'code') +
+      B(50, 80, 270, 50, 'factor = 2', 'yellow') + B(50, 150, 270, 50, 'def multiply(x)', '') +
+      A(355, 175, 445, 175, 'returned') +
+      '<rect class="b green" x="450" y="80" width="290" height="140" rx="14"/>' + T(595, 112, 'double', 'code') +
+      B(470, 130, 250, 40, 'multiply(x)', '') + T(595, 200, 'remembers factor = 2', 's') +
+      T(595, 52, 'outer call is over, but…', 's'));
+  });
+
+  dg('py-map-filter', function () {
+    var src = [1, 2, 3, 4], out = '';
+    src.forEach(function (n, i) {
+      out += B(20, 20 + i * 50, 60, 40, String(n), 'soft');
+      out += A(85, 40 + i * 50, 165, 40 + i * 50);
+      out += B(170, 20 + i * 50, 70, 40, String(n * 10), 'green');
+      out += B(470, 20 + i * 50, 60, 40, String(n), n % 2 ? 'gray' : 'soft');
+      if (n % 2 === 0) { out += A(535, 40 + i * 50, 615, 40 + i * 50); out += B(620, 20 + i * 50, 60, 40, String(n), 'green'); }
+      else out += T(575, 46 + i * 50, '✕', 's');
+    });
+    return S(760, 260, out + T(130, 240, 'map(lambda n: n * 10, nums)', 'code') + T(580, 240, 'filter(is_even, nums)', 'code'));
+  });
 })();

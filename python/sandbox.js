@@ -188,7 +188,7 @@ def _user_line(exc):
 
 def _friendly(exc):
     name = type(exc).__name__
-    if isinstance(exc, _NoInput):
+    if isinstance(exc, (_NoInput, _TooLong)):
         return str(exc)
     if isinstance(exc, SyntaxError):
         msg = exc.msg or "invalid syntax"
@@ -323,8 +323,28 @@ def _reset(inputs, files):
     warnings.simplefilter("default")
     warnings.showwarning = _showwarning
 
+# A time limit for places that cannot stop a worker (the Node checks).
+# The browser does not use this: it stops the whole worker instead.
+_LIMIT = [0]
+class _TooLong(BaseException):
+    pass
+def _sandbox_set_limit(seconds):
+    _LIMIT[0] = seconds
+def _tracer(start):
+    def local(frame, event, arg):
+        if _rm() - start > _LIMIT[0]:
+            raise _TooLong("Your code ran for more than %d seconds, so it was stopped. Do you have a loop that never ends?" % _LIMIT[0])
+        return local
+    def glob(frame, event, arg):
+        if frame.f_code.co_filename in ("<your code>", "<checks>"):
+            return local
+        return None
+    return glob
+
 def _sandbox_run(code, tests="", inputs_json="[]", files_json="{}"):
     _reset(json.loads(inputs_json), json.loads(files_json))
+    if _LIMIT[0]:
+        sys.settrace(_tracer(_rm()))
     real = (sys.stdout, sys.stderr, builtins.input)
     sys.stdout, sys.stderr, builtins.input = _Stream("log"), _Stream("error"), _input
     error = None
@@ -367,6 +387,7 @@ def _sandbox_run(code, tests="", inputs_json="[]", files_json="{}"):
         _flush()
     finally:
         sys.stdout, sys.stderr, builtins.input = real
+        sys.settrace(None)
     shown = _lines if mark[0] is None else _lines[:mark[0]]
     return json.dumps({"logs": shown, "results": results, "error": error, "ranTests": ran_tests})
 `);

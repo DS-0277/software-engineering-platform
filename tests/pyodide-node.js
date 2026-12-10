@@ -25,6 +25,7 @@ async function startPython() {
   const py = await loadPyodide({ indexURL: dir + path.sep, stdout: () => {}, stderr: () => {} });
   py.runPython(ctx.window.PY_SANDBOX);
   const sandbox = py.globals.get('_sandbox_run');
+  py.globals.get('_sandbox_set_limit')(10);   // stop runaway code after 10 s
   return function run(p) {
     const out = sandbox(p.code, p.tests || '', JSON.stringify(p.inputs || []), JSON.stringify(p.files || {}));
     return JSON.parse(out);

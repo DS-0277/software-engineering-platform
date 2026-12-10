@@ -73,4 +73,209 @@
     play.addEventListener('click', playLoops);
     build();
   });
+  /* ---- 2.1 a list as a row of 3D boxes: append, insert, pop, remove, sort ---- */
+  reg('list-lab-3d', function (host) {
+    var items = [7, 3, 9];
+    var next = 1;
+    var code = el('div', { class: 'w-out' });
+    var row = el('div', { class: 'w-row' });
+    var S = scene3d(host, { distance: 11, lookY: 0.2, rotX: 0.38, hint: 'Drag to turn · the labels under each box are its index and negative index' });
+    host.appendChild(row);
+    host.appendChild(code);
+    if (!S) return;
+    var boxes = [];   // { mesh, label, idx, nidx, value }
+    var GAP = 1.5;
+    function xAt(i, n) { return (i - (n - 1) / 2) * GAP; }
+    function makeBox(v) {
+      var m = S.box(1.2, 1.2, 1.2, 0x8f87ff);
+      var L = S.label(String(v), [0, 0, 0]); L.follow = m; L.offset = new S.THREE.Vector3(0, 0, 0.7);
+      var I = S.label('', [0, 0, 0], 'small'); I.follow = m; I.offset = new S.THREE.Vector3(0, -1.05, 0);
+      return { mesh: m, label: L, idx: I, value: v };
+    }
+    function layout(ms) {
+      var n = boxes.length;
+      boxes.forEach(function (b, i) {
+        b.idx.set('[' + i + '] [' + (i - n) + ']');
+        S.moveTo(b.mesh, xAt(i, n), 0, 0, ms || 450);
+      });
+      S.setDistance(Math.max(8, n * 1.6 + 3));
+    }
+    function show(line, result) {
+      code.textContent = line + (result !== undefined ? '   →  ' + result : '') + '\nnums = [' + boxes.map(function (b) { return b.value; }).join(', ') + ']';
+    }
+    function flash(b, color) {
+      b.mesh.material.color.setHex(color);
+      setTimeout(function () { if (b.mesh.material) b.mesh.material.color.setHex(0x8f87ff); }, 700);
+    }
+    function add(at) {
+      var v = (next++ * 4) % 10 + 1;
+      var b = makeBox(v);
+      b.mesh.position.set(at === 0 ? xAt(-1.5, boxes.length) : xAt(boxes.length + 0.5, boxes.length + 1), 3, 0);
+      if (at === 0) boxes.unshift(b); else boxes.push(b);
+      flash(b, 0x0f7b55);
+      layout();
+      show(at === 0 ? 'nums.insert(0, ' + v + ')' : 'nums.append(' + v + ')');
+    }
+    function removeAt(i, line) {
+      if (!boxes.length) { show(line.replace(/\)$/, ')'), 'IndexError: pop from empty list'); return; }
+      var b = boxes.splice(i, 1)[0];
+      b.mesh.material.color.setHex(0xc0352b);
+      S.moveTo(b.mesh, b.mesh.position.x, -3.5, 1.5, 500).then(function () { S.root.remove(b.mesh); b.label.remove(); b.idx.remove(); });
+      layout();
+      show(line, b.value);
+    }
+    var buttons = [
+      ['append', function () { if (boxes.length < 8) add(); }],
+      ['insert(0, x)', function () { if (boxes.length < 8) add(0); }],
+      ['pop()', function () { removeAt(boxes.length - 1, 'nums.pop()'); }],
+      ['pop(0)', function () { removeAt(0, 'nums.pop(0)'); }],
+      ['remove(max)', function () {
+        if (!boxes.length) return;
+        var mx = Math.max.apply(null, boxes.map(function (b) { return b.value; }));
+        var i = boxes.map(function (b) { return b.value; }).indexOf(mx);
+        removeAt(i, 'nums.remove(' + mx + ')');
+      }],
+      ['sort()', function () { boxes.sort(function (a, b) { return a.value - b.value; }); layout(700); show('nums.sort()', 'None'); }],
+      ['reverse()', function () { boxes.reverse(); layout(700); show('nums.reverse()', 'None'); }],
+      ['nums[-1]', function () { if (boxes.length) { var b = boxes[boxes.length - 1]; flash(b, 0xc98a00); S.tween(600, function (t) { b.mesh.position.y = Math.sin(t * Math.PI) * 0.8; }); show('nums[-1]', b.value); } }]
+    ];
+    buttons.forEach(function (bt) { row.appendChild(el('button', { class: 'btn small', type: 'button', text: bt[0], onclick: bt[1] })); });
+    row.appendChild(resetBtn(function () {
+      boxes.forEach(function (b) { S.root.remove(b.mesh); b.label.remove(); b.idx.remove(); });
+      boxes = []; next = 1;
+      items.forEach(function (v) { var b = makeBox(v); boxes.push(b); });
+      boxes.forEach(function (b, i) { b.mesh.position.set(xAt(i, boxes.length), 0, 0); });
+      layout(10);
+      show('nums = [7, 3, 9]');
+    }));
+    items.forEach(function (v) { boxes.push(makeBox(v)); });
+    boxes.forEach(function (b, i) { b.mesh.position.set(xAt(i, boxes.length), 0, 0); });
+    layout(10);
+    show('nums = [7, 3, 9]');
+  });
+
+  /* ---- 2.5 a 3 x 3 x 3 nested list as a cube ---- */
+  reg('matrix-3d', function (host) {
+    var n = 3;
+    var cube = [];
+    var S = scene3d(host, { distance: 13, rotX: 0.5, rotY: -0.7, hint: 'Drag to turn · cube[i][j][k]: i picks the layer, j the row, k the column' });
+    if (!S) return;
+    function sl(v) { return el('input', { type: 'range', min: '0', max: '2', value: String(v), class: 'w-range', style: 'max-width:140px' }); }
+    var si = sl(0), sj = sl(1), sk = sl(2);
+    var mode = 'item';
+    var code = el('div', { class: 'w-out' });
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(el('div', { class: 'w-row' }, [el('b', { text: 'i' }), si, el('b', { text: 'j' }), sj, el('b', { text: 'k' }), sk]));
+    host.appendChild(row);
+    host.appendChild(code);
+    var G = 1.45;
+    for (var i = 0; i < n; i++) {
+      for (var j = 0; j < n; j++) {
+        for (var k = 0; k < n; k++) {
+          var m = S.box(1, 1, 1, 0xdfe3f7, 0.55);
+          m.position.set((k - 1) * G, (1 - j) * G, (i - 1) * G * 1.15);
+          cube.push({ m: m, i: i, j: j, k: k, v: i * 9 + j * 3 + k });
+        }
+      }
+    }
+    for (var t = 0; t < n; t++) S.label('i=' + t, [-2.6 * G, 1.6 * G, (t - 1) * G * 1.15], 'small');
+    function draw() {
+      var I = +si.value, J = +sj.value, K = +sk.value;
+      var pick, expr, val;
+      if (mode === 'item') { pick = function (c) { return c.i === I && c.j === J && c.k === K; }; expr = 'cube[' + I + '][' + J + '][' + K + ']'; }
+      else if (mode === 'row') { pick = function (c) { return c.i === I && c.j === J; }; expr = 'cube[' + I + '][' + J + ']'; }
+      else if (mode === 'layer') { pick = function (c) { return c.i === I; }; expr = 'cube[' + I + ']'; }
+      else { pick = function (c) { return c.i === I && c.k === K; }; expr = '[row[' + K + '] for row in cube[' + I + ']]'; }
+      var chosen = cube.filter(pick);
+      cube.forEach(function (c) {
+        var on = pick(c);
+        c.m.material.color.setHex(on ? 0x4f46e5 : 0xdfe3f7);
+        c.m.material.opacity = on ? 1 : 0.35;
+        c.m.scale.setScalar(on ? 1.08 : 0.9);
+      });
+      if (mode === 'item') val = String(chosen[0].v);
+      else if (mode === 'row' || mode === 'col') val = '[' + chosen.map(function (c) { return c.v; }).join(', ') + ']';
+      else val = '[' + [0, 1, 2].map(function (j) { return '[' + chosen.filter(function (c) { return c.j === j; }).map(function (c) { return c.v; }).join(', ') + ']'; }).join(', ') + ']';
+      code.textContent = 'cube = [[[i*9 + j*3 + k for k in range(3)] for j in range(3)] for i in range(3)]\n' + expr + '  →  ' + val;
+    }
+    [['one item', 'item'], ['a row: cube[i][j]', 'row'], ['a layer: cube[i]', 'layer'], ['a column (comprehension)', 'col']].forEach(function (b) {
+      row.appendChild(el('button', { class: 'btn small', type: 'button', text: b[0], onclick: function () { mode = b[1]; draw(); } }));
+    });
+    [si, sj, sk].forEach(function (s) { s.addEventListener('input', draw); });
+    draw();
+  });
+  /* ---- 3.5 the fib(n) call tree in 3D, with and without memoization ---- */
+  reg('fib-tree-3d', function (host) {
+    var sn = el('input', { type: 'range', min: '2', max: '7', value: '5', class: 'w-range', style: 'max-width:200px' });
+    var ln = el('b');
+    var memo = el('input', { type: 'checkbox' });
+    var play = el('button', { class: 'btn small primary', type: 'button', text: '▶ Play the calls' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(el('div', { class: 'w-row' }, [el('b', { text: 'fib(' }), ln, el('b', { text: ')' }), sn, el('label', null, [memo, ' use @cache']), play]));
+    var S = scene3d(host, { distance: 18, lookY: -2, rotX: 0.15, hint: 'Drag to turn · same colour = same call repeated' });
+    host.appendChild(out);
+    if (!S) return;
+    var COLORS = [0x4f46e5, 0x0f7b55, 0xc98a00, 0xc0352b, 0x0b8bb5, 0x8a3fd1, 0x6b7280, 0xd9468f];
+    var nodes = [], run = 0;
+    function build() {
+      run++;
+      S.clear();
+      nodes = [];
+      var n = +sn.value, useMemo = memo.checked;
+      ln.textContent = n;
+      var seen = {}, order = 0;
+      // lay the tree out: leaves get x positions in order, parents sit above the middle of their children
+      var leafX = 0;
+      function grow(k, depth, parent) {
+        var node = { k: k, depth: depth, parent: parent, kids: [], order: order++, cached: useMemo && seen[k] };
+        nodes.push(node);
+        if (!node.cached && k >= 2) {
+          seen[k] = true;
+          node.kids.push(grow(k - 1, depth + 1, node));
+          node.kids.push(grow(k - 2, depth + 1, node));
+        } else if (!node.cached) seen[k] = true;
+        if (!node.kids.length) node.x = leafX++;
+        else node.x = (node.kids[0].x + node.kids[node.kids.length - 1].x) / 2;
+        return node;
+      }
+      grow(n, 0, null);
+      var maxDepth = Math.max.apply(null, nodes.map(function (q) { return q.depth; }));
+      var spread = 1.9;
+      nodes.forEach(function (q) {
+        q.pos = new S.THREE.Vector3((q.x - (leafX - 1) / 2) * spread, -q.depth * 2.1 + maxDepth * 1.05, 0);
+        q.mesh = S.sphere(0.42, q.cached ? 0xd6d9ec : COLORS[q.k % COLORS.length]);
+        q.mesh.position.copy(q.pos);
+        q.mesh.visible = false;
+        if (q.parent) { q.line = S.line([q.parent.pos, q.pos], 0xb7bccd); q.line.visible = false; }
+        q.label = S.label('fib(' + q.k + ')' + (q.cached ? ' ✓' : ''), [0, 0, 0], 'small');
+        q.label.follow = q.mesh; q.label.offset = new S.THREE.Vector3(0, 0.62, 0);
+      });
+      S.setDistance(Math.max(9, leafX * spread * 0.86 + 4));
+      S.setTarget(0, -0.45, 0);
+      var calls = nodes.length;
+      var cachedCount = nodes.filter(function (q) { return q.cached; }).length;
+      out.textContent = 'fib(' + n + ') makes ' + calls + ' calls' + (useMemo ? ' (' + cachedCount + ' answered instantly from the cache)' : '') + '.\n' +
+        (useMemo ? 'With @cache each fib(k) is worked out only once.' : 'Without a cache, the same fib(k) is worked out again and again. fib(30) would make 2,692,537 calls!');
+      return nodes;
+    }
+    function reveal(all) {
+      var my = run;
+      var order = nodes.slice().sort(function (a, b) { return a.order - b.order; });
+      if (all) { order.forEach(function (q) { q.mesh.visible = true; if (q.line) q.line.visible = true; }); return; }
+      var i = 0;
+      var delay = Math.max(60, Math.min(380, 6000 / order.length));
+      (function next() {
+        if (my !== run || i >= order.length || !S.wrap.isConnected) return;
+        var q = order[i++];
+        q.mesh.visible = true;
+        if (q.line) q.line.visible = true;
+        S.tween(delay, function (t) { q.mesh.scale.setScalar(0.3 + 0.7 * t); });
+        setTimeout(next, delay);
+      })();
+    }
+    sn.addEventListener('input', function () { build(); reveal(true); });
+    memo.addEventListener('change', function () { build(); reveal(true); });
+    play.addEventListener('click', function () { build(); reveal(false); });
+    build(); reveal(true);
+  });
 })();

@@ -22,4 +22,26 @@
   w('loops', 'for with range', 'range-lab', 'The range lab', 'Move the sliders to see which numbers <code>range(start, stop, step)</code> gives.');
   w('loops', 'for with range', 'loop-stepper', 'Step through a for loop');
   w('loops', 'Nested loops', 'loop-grid-3d', 'Nested loops in 3D', 'Each cube is one run of the innermost <code>print</code>. Press <b>Play</b> and watch the inner loop finish a whole row before the outer loop moves on.');
+
+  // Chapter 2: Data Structures
+  w('lists', 'Adding and removing', 'list-lab-3d', 'The 3D list lab', 'Press the buttons. Watch which end changes, how the other items shift, and how every index updates.');
+  d('lists', 'Copies and nested', 'py-list-trap', 'The [[0] * 3] * 3 trap', 'On the left, three names for one row. On the right, three separate rows.');
+  d('tuples', 'Star unpacking', 'py-unpack', 'Unpacking with a star');
+  d('dicts', 'Keys and values', 'py-dict-model', 'How a dict finds a value');
+  w('dicts', 'How dicts are so fast', 'dict-hash-lab', 'The hash table lab', 'Store and look up keys. Each key\'s hash picks its bucket, so a look-up checks one bucket instead of every key.');
+  w('sets', 'Set operations', 'set-venn', 'Venn diagram lab');
+  w('comprehensions', 'Filtering with if', 'comp-pipeline', 'Watch a comprehension work', 'Pick an expression and a filter, then press <b>Run it</b>.');
+  w('comprehensions', 'Nested comprehensions', 'matrix-3d', 'A nested list in 3D', 'A list of lists of lists is a cube. Move the sliders to index it.');
+  d('sequences', 'enumerate and zip', 'py-zip', 'zip pairs items by position');
+  w('sequences', 'Sorting with key', 'sort-key-lab', 'The sort key lab', 'Each word is turned into its key, and the keys are compared.');
+
+  // Chapter 3: Functions
+  w('functions', 'What is a function?', 'function-machine', 'A function is a machine', 'Pick a machine, type an argument, and call it.');
+  d('functions', 'print versus return', 'py-print-return', 'print shows, return gives back');
+  w('arguments', 'Keyword-only and positional-only', 'args-binder', 'How arguments bind to parameters', 'This uses real Python (<code>inspect.signature</code>) to show which value lands in which parameter. Try the calls, or type your own.');
+  w('scope', 'The LEGB rule', 'legb-lookup', 'Watch the name search');
+  d('scope', 'Closures', 'py-closure', 'A closure carries its variables with it');
+  d('higher-order', 'map and filter', 'py-map-filter', 'map transforms every item; filter keeps some');
+  w('recursion', 'The call stack', 'call-stack', 'Step through the call stack');
+  w('recursion', 'Memoization', 'fib-tree-3d', 'The Fibonacci call tree in 3D', 'Every ball is one call. Play it without the cache, then tick <b>use @cache</b> and compare.');
 })();
