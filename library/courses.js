@@ -1,0 +1,47 @@
+/*
+ * The sections (bookshelves) of the 3D Code Library and the courses on each.
+ *
+ * Every section gets its own bookshelf in the room (16 shelves, in this order,
+ * clockwise from the back-left corner). Clicking a shelf lists its courses.
+ *
+ * To add a course to a section:
+ *   1. Put the course in its own folder, for example ../python/index.html
+ *   2. Add it to that section's `courses` list, with `ready: true` and `href`
+ *      pointing at its index.html (relative to this library folder).
+ * A course with `ready: false` shows as "coming soon".
+ */
+window.LIBRARY_SECTIONS = [
+  {
+    id: 'languages',
+    title: 'Programming Languages & Other Languages',
+    short: 'Programming Languages',
+    blurb: 'Learn to write code, one language at a time.',
+    courses: [
+      {
+        id: 'javascript', title: 'JavaScript', badge: 'JS', color: 0xf7df1e,
+        blurb: 'Variables, functions, objects, async code, the browser and three projects. 38 lessons.',
+        href: '../index.html', ready: true
+      },
+      {
+        id: 'python', title: 'Python', badge: 'Py', color: 0x4b8bbe,
+        blurb: 'A friendly first language for scripts, data and automation.',
+        href: '', ready: false
+      }
+    ]
+  },
+  { id: 'ai', title: 'AI Engineering', blurb: 'Build products with large language models: prompts, tools, retrieval and evaluation.', courses: [] },
+  { id: 'ml', title: 'Machine Learning Engineering', short: 'Machine Learning', blurb: 'Train, ship and monitor machine learning models.', courses: [] },
+  { id: 'data-science', title: 'Data Analytics & Data Science', short: 'Data Analytics & Science', blurb: 'Ask questions of data, find patterns and tell the story.', courses: [] },
+  { id: 'data-eng', title: 'Data Engineering', blurb: 'Pipelines, warehouses and the plumbing that moves data.', courses: [] },
+  { id: 'cloud', title: 'Cloud Engineering & Cloud Architecture', short: 'Cloud Engineering', blurb: 'Design and run systems on cloud platforms.', courses: [] },
+  { id: 'devops', title: 'DevOps Engineering', blurb: 'Build, test, deploy and operate software automatically.', courses: [] },
+  { id: 'networking', title: 'Networking Engineering', short: 'Networking', blurb: 'How computers talk: IP, DNS, routing, HTTP and more.', courses: [] },
+  { id: 'math', title: 'Mathematics & Science', blurb: 'The maths and science behind computing.', courses: [] },
+  { id: 'sdlc', title: 'Software Development Life Cycle (SDLC)', short: 'SDLC', blurb: 'How software goes from idea to release and beyond.', courses: [] },
+  { id: 'quantum', title: 'Quantum Computing', blurb: 'Qubits, gates and quantum algorithms.', courses: [] },
+  { id: 'security', title: 'Cybersecurity', blurb: 'Protect systems, data and people.', courses: [] },
+  { id: 'pm', title: 'Project Management', blurb: 'Plan work, lead teams and deliver on time.', courses: [] },
+  { id: 'design', title: 'UX/UI Design', blurb: 'Design products that are useful, usable and beautiful.', courses: [] },
+  { id: 'architecture', title: 'System Design and Software Architecture', short: 'System Design', blurb: 'Structure large systems that scale and last.', courses: [] },
+  { id: 'misc', title: 'Miscellaneous', blurb: 'Everything else worth learning.', courses: [] }
+];
