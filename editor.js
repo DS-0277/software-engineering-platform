@@ -14,7 +14,12 @@
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  function highlight(src) {
+  // TypeScript adds these words to JavaScript's
+  var TS_KEYWORDS = new Set(('type interface enum implements readonly keyof infer as satisfies declare namespace abstract ' +
+    'private public protected override is asserts unique using accessor').split(' '));
+  var TS_TYPES = new Set('string number boolean bigint symbol any unknown never object void'.split(' '));
+
+  function highlight(src, ts) {
     var re = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?|`(?:[^`\\]|\\[\s\S])*`?)|(\b\d[\d_]*(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)/g;
     var out = '', last = 0, m;
     while ((m = re.exec(src))) {
@@ -23,8 +28,9 @@
       if (m[1]) cls = 'tk-c';
       else if (m[2]) cls = 'tk-s';
       else if (m[3]) cls = 'tk-n';
-      else if (KEYWORDS.has(t)) cls = 'tk-k';
+      else if (KEYWORDS.has(t) || (ts && TS_KEYWORDS.has(t))) cls = 'tk-k';
       else if (LITERALS.has(t)) cls = 'tk-l';
+      else if (ts && TS_TYPES.has(t)) cls = 'tk-t';
       else if (BUILTINS.has(t)) cls = 'tk-b';
       else if (/^\s*\(/.test(src.slice(re.lastIndex, re.lastIndex + 6))) cls = 'tk-f';
       else if (/^[A-Z]/.test(t)) cls = 'tk-t';
@@ -85,7 +91,7 @@
   var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
   function highlightAny(src, lang) {
     lang = lang || DEFAULT_LANG;
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : highlight(src);
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;

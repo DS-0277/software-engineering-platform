@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeScript Complete Course: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lang-ts">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    // Lessons write TypeScript code as ts`...`: backslashes stay exactly as typed
+    // (like String.raw), \${ becomes ${ and \` becomes a backtick, for template literals.
+    window.ts = function (s) {
+      return String.raw.apply(null, arguments).replace(/\\\$\{/g, '${').replace(/\\`/g, '`');
+    };
+    window.COURSE = {
+      lang: 'ts',
+      langLabel: 'TypeScript',
+      codeLabel: 'TypeScript',
+      logo: 'TS',
+      logoClass: 'ts',
+      name: 'TypeScript',
+      subtitle: 'Complete course',
+      title: 'TypeScript Complete Course',
+      heroTitle: 'Learn TypeScript, from zero to advanced',
+      storeKey: 'tscourse.progress.v1',
+      libraryHref: '../library/index.html',
+      printHint: 'Use console.log(...) to see values.',
+      playgroundLead: 'The real TypeScript compiler runs right here, offline. It checks your types first, then runs the JavaScript it makes. Try anything!',
+      playgroundStart: '// Welcome to the TypeScript Playground!\n// Write any TypeScript you like, then press Run (or Ctrl/Cmd + Enter).\n// Type errors are shown before anything runs. Try changing 30 to "30".\n\ninterface User {\n  name: string;\n  age: number;\n}\n\nfunction greet(user: User): string {\n  return `Hello, ${user.name}! Next year you will be ${user.age + 1}.`;\n}\n\nconst ada: User = { name: "Ada", age: 30 };\nconsole.log(greet(ada));\n'
+    };
+  </script>
+  <script src="../editor.js"></script>
+  <script src="../runner.js"></script>
+  <script src="tsengine.js"></script>
+  <script src="tsrunner.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/ts-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/ch1-basics/01-start.js"></script>
+  <script src="lessons/ch1-basics/02-basic-types.js"></script>
+  <script src="lessons/ch1-basics/03-special-types.js"></script>
+  <script src="lessons/ch1-basics/04-arrays-tuples.js"></script>
+  <script src="lessons/ch1-basics/05-functions.js"></script>
+  <script src="lessons/ch1-basics/06-objects.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script src="../python/visuals/kit.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/kit.js"></script>
+  <script src="visuals/diagrams.js"></script>
+  <script src="visuals/widgets-basics.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>
