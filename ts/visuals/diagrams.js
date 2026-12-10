@@ -81,4 +81,51 @@
       B(20, 140, 200, 70, 'ticket a', 'soft', 'code: TK-1') + B(280, 140, 200, 70, 'ticket b', 'soft', 'code: TK-2') + B(540, 140, 200, 70, 'ticket c', 'soft', 'code: TK-3') +
       T(380, 228, 'One static value shared by the class; one code per object.', 's'));
   });
+
+  /* ---------- Chapter 4 ---------- */
+  dg('ts-generic-link', function () {
+    return S(780, 250,
+      T(390, 28, 'function first<T>(items: T[]): T', 'code') +
+      B(20, 70, 200, 70, 'first(["a", "b"])', 'soft', 'argument: string[]') + A(225, 105, 285, 105) +
+      B(290, 70, 200, 70, 'T = string', 'yellow', 'inferred from the call') + A(495, 105, 555, 105) +
+      B(560, 70, 200, 70, 'returns string', 'green', 'the link is kept') +
+      B(20, 160, 200, 60, 'first([1, 2])', 'soft', 'number[]') + A(225, 190, 285, 190) +
+      B(290, 160, 200, 60, 'T = number', 'yellow') + A(495, 190, 555, 190) +
+      B(560, 160, 200, 60, 'returns number', 'green'));
+  });
+
+  dg('ts-keyof-map', function () {
+    return S(780, 260,
+      B(20, 40, 230, 170, 'type User', 'soft', '') +
+      T(135, 120, 'id: number', 'code') + T(135, 150, 'name: string', 'code') + T(135, 180, 'tags: string[]', 'code') +
+      A(255, 90, 315, 70) + A(255, 170, 315, 190) +
+      B(320, 30, 210, 80, 'keyof User', 'yellow', '"id" | "name" | "tags"') +
+      B(320, 150, 210, 80, 'User["name"]', 'green', 'string') +
+      A(535, 70, 575, 70) + B(580, 30, 180, 80, 'the keys', 'gray', 'a union of names') +
+      A(535, 190, 575, 190) + B(580, 150, 180, 80, 'one property', 'gray', 'its type'));
+  });
+
+  /* ---------- Chapter 5 ---------- */
+  dg('ts-conditional', function () {
+    return S(780, 250,
+      T(390, 28, 'T extends U ? X : Y', 'code') +
+      B(20, 85, 170, 80, 'T', 'soft', 'the type to test') + A(195, 125, 265, 125) +
+      '<polygon class="b yellow" points="390,60 510,125 390,190 270,125"/>' + T(390, 120, 'assignable', 'l') + T(390, 142, 'to U?', 'l') +
+      A(510, 105, 590, 70, 'yes') + A(510, 145, 590, 180, 'no') +
+      B(595, 35, 165, 70, 'X', 'green', 'true branch') + B(595, 145, 165, 70, 'Y', 'gray', 'false branch') +
+      T(390, 232, 'For a union T, this runs once per member (distribution).', 's'));
+  });
+
+  dg('ts-three-ways', function () {
+    return S(780, 270,
+      T(130, 28, 'c: Config = …', 'code') + T(390, 28, '… satisfies Config', 'code') + T(650, 28, '… as Config', 'code') +
+      B(30, 50, 200, 70, 'checked ✓', 'green', 'errors if it does not fit') +
+      B(290, 50, 200, 70, 'checked ✓', 'green', 'errors if it does not fit') +
+      B(550, 50, 200, 70, 'trusted ⚠', 'yellow', 'barely checked') +
+      A(130, 125, 130, 160) + A(390, 125, 390, 160) + A(650, 125, 650, 160) +
+      B(30, 165, 200, 70, 'type of c: Config', 'soft', 'details forgotten') +
+      B(290, 165, 200, 70, 'its own exact type', 'soft', 'details kept') +
+      B(550, 165, 200, 70, 'type: Config', 'soft', 'whatever you said') +
+      T(390, 260, 'Prefer satisfies for config objects; keep as for the rare cases you really know better.', 's'));
+  });
 })();
