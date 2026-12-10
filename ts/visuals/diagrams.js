@@ -128,4 +128,48 @@
       B(550, 165, 200, 70, 'type: Config', 'soft', 'whatever you said') +
       T(390, 260, 'Prefer satisfies for config objects; keep as for the rare cases you really know better.', 's'));
   });
+
+  /* ---------- Chapter 6 ---------- */
+  dg('ts-promise-states', function () {
+    return S(780, 230,
+      B(20, 80, 170, 80, 'pending', 'yellow', 'Promise<User>') +
+      A(195, 105, 290, 60) + A(195, 135, 290, 180) + T(235, 52, 'resolve', 's') + T(235, 200, 'reject', 's') +
+      B(295, 20, 190, 80, 'fulfilled', 'green', 'value: User') + B(295, 140, 190, 80, 'rejected', 'gray', 'reason: unknown') +
+      A(490, 60, 535, 60) + T(650, 55, 'await gives User', 'l') + T(650, 80, '.then(user => …)', 's') +
+      A(490, 180, 535, 180) + T(650, 175, 'await throws', 'l') + T(650, 200, 'catch (e): e is unknown', 's'));
+  });
+
+  dg('ts-boundary', function () {
+    return S(780, 250,
+      '<rect class="b soft" x="300" y="20" width="460" height="210" rx="18"/>' + T(530, 48, 'your program: types can be trusted', 'l') +
+      B(20, 40, 180, 50, 'fetch / API', 'gray') + B(20, 100, 180, 50, 'forms / input', 'gray') + B(20, 160, 180, 50, 'files / storage', 'gray') +
+      A(205, 65, 255, 120) + A(205, 125, 255, 125) + A(205, 185, 255, 130) +
+      B(260, 90, 150, 70, 'validate', 'yellow', 'schema.parse') + A(415, 125, 475, 125, 'typed') +
+      B(480, 90, 250, 70, 'User, Order, …', 'green', 'no more checks needed') +
+      T(110, 232, 'unknown data from outside', 's'));
+  });
+
+  /* ---------- Chapter 7 ---------- */
+  dg('ts-dts', function () {
+    return S(780, 240,
+      B(20, 30, 220, 80, 'slugify.js', 'gray', 'the code that runs') +
+      B(20, 130, 220, 80, 'slugify.d.ts', 'yellow', 'only the types') +
+      A(245, 70, 330, 110) + A(245, 170, 330, 130) +
+      B(335, 80, 190, 80, 'import { slugify }', 'soft', 'in your .ts file') +
+      A(530, 100, 590, 70) + A(530, 140, 590, 170) + T(548, 68, 'runs', 's') + T(548, 178, 'checks', 's') +
+      B(595, 30, 170, 70, 'JavaScript', 'green', 'from .js') + B(595, 140, 170, 70, 'type checker', 'green', 'from .d.ts'));
+  });
+
+  dg('ts-migration', function () {
+    var steps = [['1', 'allowJs', 'mix JS and TS'], ['2', 'checkJs', 'JSDoc types'], ['3', 'rename', 'leaf files first'], ['4', 'edges', 'API, inputs'], ['5', 'strict', 'flag by flag']];
+    var out = '';
+    steps.forEach(function (st, i) {
+      var x = 8 + i * 156;
+      out += B(x, 60, 130, 90, st[0] + '. ' + st[1], i === 4 ? 'green' : 'soft', st[2]);
+      if (i < 4) out += A(x + 133, 105, x + 153, 105);
+    });
+    out += T(390, 30, 'A gradual migration: every step ships and keeps working', 'l');
+    out += T(390, 190, 'tsc --noEmit runs in CI from step 1, so no new errors sneak in', 's');
+    return S(780, 210, out);
+  });
 })();
