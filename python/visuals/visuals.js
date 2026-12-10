@@ -34,4 +34,14 @@
   w('comprehensions', 'Nested comprehensions', 'matrix-3d', 'A nested list in 3D', 'A list of lists of lists is a cube. Move the sliders to index it.');
   d('sequences', 'enumerate and zip', 'py-zip', 'zip pairs items by position');
   w('sequences', 'Sorting with key', 'sort-key-lab', 'The sort key lab', 'Each word is turned into its key, and the keys are compared.');
+
+  // Chapter 3: Functions
+  w('functions', 'What is a function?', 'function-machine', 'A function is a machine', 'Pick a machine, type an argument, and call it.');
+  d('functions', 'print versus return', 'py-print-return', 'print shows, return gives back');
+  w('arguments', 'Keyword-only and positional-only', 'args-binder', 'How arguments bind to parameters', 'This uses real Python (<code>inspect.signature</code>) to show which value lands in which parameter. Try the calls, or type your own.');
+  w('scope', 'The LEGB rule', 'legb-lookup', 'Watch the name search');
+  d('scope', 'Closures', 'py-closure', 'A closure carries its variables with it');
+  d('higher-order', 'map and filter', 'py-map-filter', 'map transforms every item; filter keeps some');
+  w('recursion', 'The call stack', 'call-stack', 'Step through the call stack');
+  w('recursion', 'Memoization', 'fib-tree-3d', 'The Fibonacci call tree in 3D', 'Every ball is one call. Play it without the cache, then tick <b>use @cache</b> and compare.');
 })();

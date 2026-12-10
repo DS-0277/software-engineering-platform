@@ -204,4 +204,78 @@
     [si, sj, sk].forEach(function (s) { s.addEventListener('input', draw); });
     draw();
   });
+  /* ---- 3.5 the fib(n) call tree in 3D, with and without memoization ---- */
+  reg('fib-tree-3d', function (host) {
+    var sn = el('input', { type: 'range', min: '2', max: '7', value: '5', class: 'w-range', style: 'max-width:200px' });
+    var ln = el('b');
+    var memo = el('input', { type: 'checkbox' });
+    var play = el('button', { class: 'btn small primary', type: 'button', text: '▶ Play the calls' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(el('div', { class: 'w-row' }, [el('b', { text: 'fib(' }), ln, el('b', { text: ')' }), sn, el('label', null, [memo, ' use @cache']), play]));
+    var S = scene3d(host, { distance: 18, lookY: -2, rotX: 0.15, hint: 'Drag to turn · same colour = same call repeated' });
+    host.appendChild(out);
+    if (!S) return;
+    var COLORS = [0x4f46e5, 0x0f7b55, 0xc98a00, 0xc0352b, 0x0b8bb5, 0x8a3fd1, 0x6b7280, 0xd9468f];
+    var nodes = [], run = 0;
+    function build() {
+      run++;
+      S.clear();
+      nodes = [];
+      var n = +sn.value, useMemo = memo.checked;
+      ln.textContent = n;
+      var seen = {}, order = 0;
+      // lay the tree out: leaves get x positions in order, parents sit above the middle of their children
+      var leafX = 0;
+      function grow(k, depth, parent) {
+        var node = { k: k, depth: depth, parent: parent, kids: [], order: order++, cached: useMemo && seen[k] };
+        nodes.push(node);
+        if (!node.cached && k >= 2) {
+          seen[k] = true;
+          node.kids.push(grow(k - 1, depth + 1, node));
+          node.kids.push(grow(k - 2, depth + 1, node));
+        } else if (!node.cached) seen[k] = true;
+        if (!node.kids.length) node.x = leafX++;
+        else node.x = (node.kids[0].x + node.kids[node.kids.length - 1].x) / 2;
+        return node;
+      }
+      grow(n, 0, null);
+      var maxDepth = Math.max.apply(null, nodes.map(function (q) { return q.depth; }));
+      var spread = 1.9;
+      nodes.forEach(function (q) {
+        q.pos = new S.THREE.Vector3((q.x - (leafX - 1) / 2) * spread, -q.depth * 2.1 + maxDepth * 1.05, 0);
+        q.mesh = S.sphere(0.42, q.cached ? 0xd6d9ec : COLORS[q.k % COLORS.length]);
+        q.mesh.position.copy(q.pos);
+        q.mesh.visible = false;
+        if (q.parent) { q.line = S.line([q.parent.pos, q.pos], 0xb7bccd); q.line.visible = false; }
+        q.label = S.label('fib(' + q.k + ')' + (q.cached ? ' ✓' : ''), [0, 0, 0], 'small');
+        q.label.follow = q.mesh; q.label.offset = new S.THREE.Vector3(0, 0.62, 0);
+      });
+      S.setDistance(Math.max(9, leafX * spread * 0.86 + 4));
+      S.setTarget(0, -0.45, 0);
+      var calls = nodes.length;
+      var cachedCount = nodes.filter(function (q) { return q.cached; }).length;
+      out.textContent = 'fib(' + n + ') makes ' + calls + ' calls' + (useMemo ? ' (' + cachedCount + ' answered instantly from the cache)' : '') + '.\n' +
+        (useMemo ? 'With @cache each fib(k) is worked out only once.' : 'Without a cache, the same fib(k) is worked out again and again. fib(30) would make 2,692,537 calls!');
+      return nodes;
+    }
+    function reveal(all) {
+      var my = run;
+      var order = nodes.slice().sort(function (a, b) { return a.order - b.order; });
+      if (all) { order.forEach(function (q) { q.mesh.visible = true; if (q.line) q.line.visible = true; }); return; }
+      var i = 0;
+      var delay = Math.max(60, Math.min(380, 6000 / order.length));
+      (function next() {
+        if (my !== run || i >= order.length || !S.wrap.isConnected) return;
+        var q = order[i++];
+        q.mesh.visible = true;
+        if (q.line) q.line.visible = true;
+        S.tween(delay, function (t) { q.mesh.scale.setScalar(0.3 + 0.7 * t); });
+        setTimeout(next, delay);
+      })();
+    }
+    sn.addEventListener('input', function () { build(); reveal(true); });
+    memo.addEventListener('change', function () { build(); reveal(true); });
+    play.addEventListener('click', function () { build(); reveal(false); });
+    build(); reveal(true);
+  });
 })();

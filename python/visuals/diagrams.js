@@ -98,4 +98,33 @@
     }
     return S(740, 230, out + T(85, 222, 'names', 's') + T(215, 222, 'scores', 's') + T(505, 222, 'zip(names, scores)', 'code'));
   });
+  /* ---------- Chapter 3 ---------- */
+  dg('py-print-return', function () {
+    return S(760, 230,
+      B(20, 20, 330, 80, 'print(x)', 'yellow', 'shows x on the screen') + A(185, 102, 185, 140) + B(20, 145, 330, 60, 'caller gets None', 'red') +
+      B(410, 20, 330, 80, 'return x', 'green', 'hands x back to the caller') + A(575, 102, 575, 140) + B(410, 145, 330, 60, 'caller gets x to use', 'green'));
+  });
+
+  dg('py-closure', function () {
+    return S(760, 240,
+      '<rect class="b soft" x="20" y="20" width="330" height="200" rx="14"/>' + T(185, 52, 'make_multiplier(2)', 'code') +
+      B(50, 80, 270, 50, 'factor = 2', 'yellow') + B(50, 150, 270, 50, 'def multiply(x)', '') +
+      A(355, 175, 445, 175, 'returned') +
+      '<rect class="b green" x="450" y="80" width="290" height="140" rx="14"/>' + T(595, 112, 'double', 'code') +
+      B(470, 130, 250, 40, 'multiply(x)', '') + T(595, 200, 'remembers factor = 2', 's') +
+      T(595, 52, 'outer call is over, but…', 's'));
+  });
+
+  dg('py-map-filter', function () {
+    var src = [1, 2, 3, 4], out = '';
+    src.forEach(function (n, i) {
+      out += B(20, 20 + i * 50, 60, 40, String(n), 'soft');
+      out += A(85, 40 + i * 50, 165, 40 + i * 50);
+      out += B(170, 20 + i * 50, 70, 40, String(n * 10), 'green');
+      out += B(470, 20 + i * 50, 60, 40, String(n), n % 2 ? 'gray' : 'soft');
+      if (n % 2 === 0) { out += A(535, 40 + i * 50, 615, 40 + i * 50); out += B(620, 20 + i * 50, 60, 40, String(n), 'green'); }
+      else out += T(575, 46 + i * 50, '✕', 's');
+    });
+    return S(760, 260, out + T(130, 240, 'map(lambda n: n * 10, nums)', 'code') + T(580, 240, 'filter(is_even, nums)', 'code'));
+  });
 })();
