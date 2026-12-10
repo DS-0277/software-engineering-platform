@@ -1,0 +1,5 @@
+#!/bin/bash
+# Opens the Code Library in your default browser. Looks for library/index.html next to this app first.
+HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
+if [ -f "$HERE/library/index.html" ]; then PAGE="$HERE/library/index.html"; else PAGE="/Users/sendara/Desktop/javascript-fundamentals/library/index.html"; fi
+open "$PAGE"

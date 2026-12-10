@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Library</title>
+  <link rel="stylesheet" href="library.css">
+</head>
+<body data-mode="idle">
+  <canvas id="stage" aria-label="3D library room"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="hud top">
+    <div class="brand"><span class="logo">📚</span> Code Library</div>
+    <button id="changeMode" type="button">Change experience <kbd>M</kbd></button>
+  </header>
+
+  <nav id="courseList" class="list" aria-label="Courses"></nav>
+
+  <div id="crosshair" class="crosshair"></div>
+  <div id="aim" class="aim" hidden></div>
+
+  <aside id="card" class="card" hidden>
+    <button id="cardClose" class="card-close" type="button" aria-label="Close">×</button>
+    <div id="cardKicker" class="card-kicker"></div>
+    <h2 id="cardTitle"></h2>
+    <p id="cardBlurb"></p>
+    <div id="cardLabel" class="card-label"></div>
+    <div id="cardCourses" class="choices"></div>
+  </aside>
+
+  <div id="hint" class="hint"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <section id="picker" class="picker" aria-labelledby="pickerTitle">
+    <div class="picker-inner">
+      <h1 id="pickerTitle">Welcome to the Code Library</h1>
+      <p class="picker-sub">16 shelves, one per section. Choose how you want to explore. You can change this at any time.</p>
+      <div class="modes">
+        <button class="mode" data-mode="walk" type="button">
+          <span class="mode-icon">🚶</span>
+          <span class="mode-name">Walk around</span>
+          <span class="mode-desc">First-person. Look with the mouse and walk with W A S D. Aim at a shelf and click to see its courses.</span>
+          <span class="mode-key"><kbd>1</kbd></span>
+        </button>
+        <button class="mode" data-mode="glide" type="button">
+          <span class="mode-icon">🛋️</span>
+          <span class="mode-name">Click to glide</span>
+          <span class="mode-desc">Relaxed. Click a shelf or a floor spot and the view glides there. Drag to look around.</span>
+          <span class="mode-key"><kbd>2</kbd></span>
+        </button>
+        <button class="mode" data-mode="overview" type="button">
+          <span class="mode-icon">🦅</span>
+          <span class="mode-name">Bird's-eye view</span>
+          <span class="mode-desc">See the whole room from above. Drag to rotate, scroll to zoom, click a shelf to choose it.</span>
+          <span class="mode-key"><kbd>3</kbd></span>
+        </button>
+      </div>
+      <p class="picker-note" id="pickerNote"></p>
+    </div>
+  </section>
+
+  <div id="carryChip" class="carry-chip">
+    <span id="chipText"></span>
+    <button id="chipCancel" type="button">Put it back</button>
+  </div>
+
+  <section id="carry" class="carry" hidden aria-labelledby="carryHeading">
+    <div class="carry-card">
+      <svg class="carry-art" viewBox="0 0 240 240" role="img" aria-label="You, holding the book">
+        <circle cx="120" cy="120" r="112" fill="#efe4d3"/>
+        <path d="M30 168 Q120 150 210 168 L210 200 Q120 232 30 200 Z" fill="#e4d6c1"/>
+        <g stroke="#c9b18f" stroke-width="2" fill="none" opacity="0.8">
+          <path d="M40 60 h26 M40 74 h20 M188 52 h18 M182 66 h24"/>
+        </g>
+        <!-- legs and shoes -->
+        <rect x="98" y="160" width="19" height="52" rx="9" fill="#3c4656"/>
+        <rect x="123" y="160" width="19" height="52" rx="9" fill="#3c4656"/>
+        <ellipse cx="105" cy="213" rx="15" ry="7" fill="#2a2623"/>
+        <ellipse cx="136" cy="213" rx="15" ry="7" fill="#2a2623"/>
+        <!-- sweater -->
+        <path d="M84 110 Q86 92 104 88 L136 88 Q154 92 156 110 L160 168 Q120 178 80 168 Z" fill="#c08a62"/>
+        <!-- neck and head -->
+        <rect x="112" y="76" width="16" height="16" rx="6" fill="#e3b48f"/>
+        <circle cx="120" cy="60" r="25" fill="#e3b48f"/>
+        <path d="M95 58 Q95 32 120 32 Q146 32 146 58 Q140 44 120 44 Q102 44 95 58 Z" fill="#4a3326"/>
+        <path d="M111 64 q3 3 6 0 M124 64 q3 3 6 0" stroke="#4a3326" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M114 72 q6 5 12 0" stroke="#a5633f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- the book, held to the chest -->
+        <g transform="rotate(-8 120 128)">
+          <rect x="96" y="100" width="50" height="64" rx="4" fill="#2f2a25" opacity="0.18" transform="translate(3 3)"/>
+          <rect id="carryBook" x="96" y="100" width="50" height="64" rx="4" fill="#f7df1e"/>
+          <rect x="96" y="100" width="6" height="64" rx="2" fill="#000" opacity="0.12"/>
+          <text id="carryBadge" x="124" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#1d1a16">JS</text>
+        </g>
+        <!-- hands -->
+        <circle cx="96" cy="140" r="8" fill="#e3b48f"/>
+        <circle cx="146" cy="132" r="8" fill="#e3b48f"/>
+        <g fill="#d9a05b"><circle cx="176" cy="96" r="3"/><circle cx="66" cy="112" r="2.5"/><circle cx="186" cy="130" r="2"/></g>
+      </svg>
+      <h2 id="carryHeading">You picked up <span id="carryTitle">JavaScript</span></h2>
+      <p>Now find a free seat. Look for the little seat markers, then click one to sit down and start reading.</p>
+      <button id="carryGo" class="primary" type="button">Find a seat</button>
+      <button id="carrySkip" class="linkish" type="button">Skip and open it now</button>
+    </div>
+  </section>
+
+  <div id="fade"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="courses.js"></script>
+  <script src="people.js"></script>
+  <script src="room.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

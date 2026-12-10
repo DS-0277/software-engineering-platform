@@ -1,0 +1,166 @@
+/*
+ * Checks every lesson in this course.
+ *   - every code example runs (unless it is marked expectError / noRun / preview)
+ *   - every exercise and project solution passes ALL of its checks
+ *   - every exercise and project starter does NOT pass (so nobody gets a free tick)
+ *   - every quiz question has a valid answer
+ *   - every lesson belongs to a chapter
+ *
+ * Browser-only exercises (kind: 'dom') are checked in a real browser, not here.
+ *
+ * Run it from the course folder:   node tests/verify.js
+ */
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const runnerSource = fs.readFileSync(path.join(root, 'runner.js'), 'utf8');
+const sandboxRun = new Function(runnerSource + '\n;return __sandboxRun;')();
+
+global.window = { LESSONS: [] };
+
+function listJs(dir) {
+  let out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out = out.concat(listJs(full));
+    else if (entry.name.endsWith('.js')) out.push(full);
+  }
+  return out;
+}
+const lessonDir = path.join(root, 'lessons');
+for (const file of listJs(lessonDir)) {
+  new Function(fs.readFileSync(file, 'utf8'))();
+}
+const lessons = global.window.LESSONS;
+const chapters = global.window.CHAPTERS || [];
+const finalQuiz = global.window.FINAL_QUIZ;
+
+let failures = 0;
+const checked = { examples: 0, exercises: 0, projects: 0, questions: 0, browser: 0 };
+function fail(msg) { failures++; console.log('  FAIL  ' + msg); }
+
+function checkQuiz(label, questions) {
+  questions.forEach((q, i) => {
+    checked.questions++;
+    if (!q.q || !Array.isArray(q.options) || q.options.length < 2) fail(`${label} question ${i + 1}: missing text or options`);
+    else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) fail(`${label} question ${i + 1}: answer index is out of range`);
+    if (!q.explain) fail(`${label} question ${i + 1}: add an explanation`);
+  });
+}
+
+async function checkTask(task, label) {
+  if (!task.id || !task.title || !task.instructions) fail(`${label}: needs id, title and instructions`);
+  if (!task.hint) fail(`${task.id}: add a hint`);
+  if (task.kind === 'dom') { checked.browser++; return; }
+  if (task.kind === 'selfcheck') {
+    if (!Array.isArray(task.checklist) || !task.checklist.length) fail(`${task.id}: a self-check project needs a checklist`);
+    checked.browser++;
+    return;
+  }
+  const good = await sandboxRun({ code: task.solution, tests: task.tests });
+  const failed = good.results.filter((r) => !r.pass);
+  if (good.error) fail(`${task.id}: solution has an error: ${good.error}`);
+  else if (!good.results.length) fail(`${task.id}: has no checks`);
+  else if (failed.length) fail(`${task.id}: solution fails "${failed[0].name}": ${failed[0].message}`);
+
+  const bad = await sandboxRun({ code: task.starter, tests: task.tests });
+  const starterPasses = !bad.error && bad.results.length > 0 && bad.results.every((r) => r.pass);
+  if (starterPasses) fail(`${task.id}: the starter code already passes every check`);
+}
+
+(async function main() {
+  const ids = new Set();
+  const lessonIds = new Set();
+
+  for (const lesson of lessons) {
+    console.log(`Lesson: ${lesson.title}`);
+    if (lessonIds.has(lesson.id)) fail(`duplicate lesson id ${lesson.id}`);
+    lessonIds.add(lesson.id);
+    if (!lesson.sections || !lesson.sections.length) fail(`${lesson.id}: needs sections`);
+
+    for (const section of lesson.sections) {
+      for (const [i, ex] of (section.examples || []).entries()) {
+        if (ex.noRun || ex.preview) continue;
+        checked.examples++;
+        const res = await sandboxRun({ code: ex.code, tests: '' });
+        if (ex.expectError ? !res.error : res.error) {
+          fail(`${lesson.id}: example ${i + 1} in "${section.heading}": ${res.error || 'was expected to show an error but did not'}`);
+        }
+      }
+    }
+
+    for (const exercise of lesson.exercises || []) {
+      checked.exercises++;
+      if (ids.has(exercise.id)) fail(`duplicate id ${exercise.id}`);
+      ids.add(exercise.id);
+      await checkTask(exercise, `${lesson.id} exercise`);
+    }
+    if (lesson.project) {
+      checked.projects++;
+      if (ids.has(lesson.project.id)) fail(`duplicate id ${lesson.project.id}`);
+      ids.add(lesson.project.id);
+      await checkTask(lesson.project, `${lesson.id} project`);
+    }
+    if (lesson.quiz) checkQuiz(lesson.title, lesson.quiz);
+
+    const items = (lesson.exercises || []).length + (lesson.project ? 1 : 0) + (lesson.quiz && lesson.quiz.length ? 1 : 0);
+    if (!items) fail(`${lesson.id}: needs at least one exercise, a quiz, or a project`);
+  }
+
+  // chapters
+  const listed = new Set();
+  chapters.forEach((c) => c.lessons.forEach((id) => {
+    if (!lessonIds.has(id)) fail(`chapter "${c.title}" lists a lesson that does not exist: ${id}`);
+    if (listed.has(id)) fail(`lesson ${id} is listed in two chapters`);
+    listed.add(id);
+  }));
+  lessons.forEach((l) => { if (!listed.has(l.id)) fail(`lesson ${l.id} is not in any chapter (add it to lessons/chapters.js)`); });
+
+  // pictures and interactive widgets
+  {
+    const vm = require('vm');
+    const ctx = { document: {}, console };
+    ctx.window = ctx;
+    vm.createContext(ctx);
+    for (const f of ['core', 'widgets-a', 'widgets-b', 'widgets-c', 'diagrams', 'visuals']) {
+      try { vm.runInContext(fs.readFileSync(path.join(root, 'visuals', f + '.js'), 'utf8'), ctx, { filename: f + '.js' }); }
+      catch (e) { fail(`visuals/${f}.js: ${e.message}`); }
+    }
+    const VIS = ctx.VIS || { list: [], widgets: {}, diagrams: {} };
+    let nw = 0, nd = 0;
+    const seen = new Set();
+    for (const v of VIS.list) {
+      const lesson = lessons.find((l) => l.id === v.lesson);
+      const label = `visual ${v.kind} "${v.name}" in ${v.lesson}`;
+      if (!lesson) { fail(`${label}: no such lesson`); continue; }
+      if (!lesson.sections.some((sec) => sec.heading.indexOf(v.after) === 0)) fail(`${label}: no section starts with "${v.after}"`);
+      if (v.kind === 'widget') { nw++; if (typeof VIS.widgets[v.name] !== 'function') fail(`${label}: widget is not defined`); }
+      else if (v.kind === 'diagram') {
+        nd++;
+        if (typeof VIS.diagrams[v.name] !== 'function') fail(`${label}: diagram is not defined`);
+        else {
+          let svg = '';
+          try { svg = VIS.diagrams[v.name](); } catch (e) { fail(`${label}: ${e.message}`); }
+          if (svg.indexOf('<svg') !== 0 || svg.indexOf('NaN') !== -1) fail(`${label}: the drawing looks wrong`);
+        }
+      } else fail(`${label}: kind must be widget or diagram`);
+      if (!v.title) fail(`${label}: needs a title`);
+    }
+    Object.keys(VIS.widgets).forEach((k) => { if (!VIS.list.some((v) => v.name === k && v.kind === 'widget')) fail(`widget "${k}" is never used`); });
+    Object.keys(VIS.diagrams).forEach((k) => { if (!VIS.list.some((v) => v.name === k && v.kind === 'diagram')) fail(`diagram "${k}" is never used`); });
+    console.log(`Checked ${nw} interactive widgets and ${nd} diagrams.`);
+  }
+
+  if (finalQuiz) checkQuiz('Final exam', finalQuiz.questions);
+  else fail('FINAL_QUIZ is missing');
+
+  console.log(`\nChecked ${chapters.length} chapters, ${lessons.length} lessons, ${checked.examples} examples, ` +
+    `${checked.exercises} exercises, ${checked.projects} projects, ${checked.questions} quiz questions.`);
+  if (checked.browser) console.log(`(${checked.browser} browser-only exercises/projects are checked in a real browser.)`);
+  if (failures) {
+    console.log(`${failures} problem(s) found.`);
+    process.exit(1);
+  }
+  console.log('Everything passes.');
+})();
