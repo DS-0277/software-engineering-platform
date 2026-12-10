@@ -35,6 +35,20 @@ It has 8 chapters and 43 lessons: Python Basics; Data Structures; Functions; Err
 
 Lessons live in `python/lessons/chN-*/NN-*.js` and are written like JavaScript lessons, except that code is written as `` py`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/python-index.js` to update the script list in `python/index.html`, and add the lesson id to `python/lessons/chapters.js`.
 
+## The TypeScript course
+
+`ts/index.html` opens the **TypeScript Complete Course**, beginner to advanced, with the same lesson flow (Learn, Practice, Quiz, Project), dashboard, progress saving, final exam and Playground.
+
+It has 8 chapters and 41 lessons: TypeScript Basics (types, arrays and tuples, functions, objects); Building Types (interfaces, unions, narrowing, intersections, enums); Classes; Generics (keyof, constraints, utility types); Type-Level Programming (conditional, mapped, template literal and recursive types, satisfies, type challenges); Async, Errors and Modules (runtime validation, iterators); TypeScript in Practice (tsconfig, the DOM, decorators, declaration files, patterns, migrating from JavaScript); and Capstone Projects (a typed store, a typed API client and a type-safe router). The final exam has 33 questions.
+
+- **The real compiler, offline.** Code is type-checked by TypeScript 6.0.3 (Apache-2.0), the last version written in JavaScript, packed into `ts/vendor/` by `tools/build-typescript.js`. `ts/tsengine.js` checks and compiles, `ts/tsrunner.js` runs that in a Web Worker, and the JavaScript then runs in the same sandbox as the JavaScript course. Type errors are shown under the editor and stop the run.
+- **Type checks in exercises.** Checks are written in TypeScript: `// @check: name` blocks hold compile-time checks (`typeIs<Equal<A, B>>()`, `// @ts-expect-error`), and `test()`, `assertEqual()`, `assertThrows()`, `assertRejects()` and `output()` run at run time.
+- **A fake network and clock.** `fetch` talks to a pretend server at `https://api.example.com` (`/users`, `/todos`, errors and slow replies), and timers run on a virtual clock, so async lessons are fast and repeatable.
+- Some exercises have several files (including `.d.ts` files), some build web pages (checked in the browser), and a first line such as `// @tsconfig: {"noUncheckedIndexedAccess": true}` changes compiler options for one example.
+- Pictures, widgets and 3D scenes live in `ts/visuals/`.
+
+Lessons live in `ts/lessons/chN-*/NN-*.js`, with code written as `` ts`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/ts-index.js` and add the lesson id to `ts/lessons/chapters.js`.
+
 ## Folder layout
 - `Software Engineering Platform.app` - Mac launcher that opens `library/index.html` in your default browser
 - `library/` - the 3D Code Library: `index.html`, `people.js` (the students), `room.js` (builds the bright Japandi room: lighting, furniture, 16 bookshelves, all textures drawn in code), `library.js` (the three ways to move, picking, the section card and course chooser), `library.css`, `courses.js` (the 16 sections and the courses on each), `vendor/three.min.js` (Three.js r149, MIT licence), `archive/room-classic.js` (the earlier dark room, not loaded)
@@ -42,8 +56,9 @@ Lessons live in `python/lessons/chN-*/NN-*.js` and are written like JavaScript l
 - `visuals/` - `core.js` (helpers), `widgets-*.js` (interactive), `diagrams.js` (pictures), `visuals.js` (which one goes where)
 - `lessons/chN-*/NN-*.js` - one file per lesson; `lessons/chapters.js`; `lessons/final-quiz.js`
 - `python/` - the Python course: `index.html`, `pyrunner.js` (starts Python in a worker), `sandbox.js` (the Python side: output, input, checks, friendly errors), `lessons/`, `visuals/`, `vendor/pyodide/`
-- `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list)
-- `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in both courses (the Python course is checked with real Python, by `tests/verify-python.js`)
+- `ts/` - the TypeScript course: `index.html`, `tsengine.js` (type-check and compile), `tsrunner.js` (runs it in a worker), `lessons/`, `visuals/`, `vendor/`
+- `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `ts-index.js` (updates the TypeScript course's script list)
+- `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in all three courses (Python with real Python, by `tests/verify-python.js`; TypeScript with the real compiler, by `tests/verify-typescript.js`)
 
 ## Adding a course to the library
 Choosing a ready course hands you its book: walk to any free seat (marked with a small seat pin) and click it to sit down, and the course opens. In the course, **Return Book** (top of the sidebar) takes you back to your seat; carry the book to its shelf (it has a book marker) and click the shelf to put it back before choosing another. The **EXIT** sign over the front doors leads back to the welcome screen. The students live in `library/people.js` (faces, hands, walking, sitting, and they stop to look at you; you cannot walk through them). Each bookshelf is a section (for example "Programming Languages & Other Languages"); clicking it lists the courses on it. Put the new course in its own folder with an `index.html`, then in `library/courses.js` add it to its section's `courses` list with `ready: true` and `href` (for example `'../python/index.html'`). The room has 16 shelves, one per section, numbered clockwise from the back-left corner; to add more sections, add slots to `SLOTS` in `library/room.js`.

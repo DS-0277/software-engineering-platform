@@ -26,6 +26,11 @@ window.LIBRARY_SECTIONS = [
         id: 'python', title: 'Python', badge: 'Py', color: 0x4b8bbe,
         blurb: 'Real Python in your browser: basics to OOP, generators, async, testing and three capstones. 43 lessons.',
         href: '../python/index.html', ready: true
+      },
+      {
+        id: 'typescript', title: 'TypeScript', badge: 'TS', color: 0x3178c6,
+        blurb: 'The real TypeScript compiler in your browser: types, generics, type-level programming, async and three capstones. 41 lessons.',
+        href: '../ts/index.html', ready: true
       }
     ]
   },
