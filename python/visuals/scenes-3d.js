@@ -278,4 +278,73 @@
     play.addEventListener('click', function () { build(); reveal(false); });
     build(); reveal(true);
   });
+  /* ---- 4.1 an exception travels up the call stack until something catches it ---- */
+  reg('exception-bubble-3d', function (host) {
+    var frames = ['main()', 'checkout()', 'charge(card)', 'validate(card)'];
+    var catcher = 1;
+    var row = el('div', { class: 'w-row' }, [el('span', { class: 'w-note', text: 'Put try/except in:' })]);
+    var btns = [];
+    frames.slice(0, 3).forEach(function (f, i) {
+      var b = el('button', { class: 'btn small', type: 'button', text: f, onclick: function () { catcher = i; draw(); } });
+      btns.push(b); row.appendChild(b);
+    });
+    var none = el('button', { class: 'btn small', type: 'button', text: 'nowhere', onclick: function () { catcher = -1; draw(); } });
+    row.appendChild(none);
+    var play = el('button', { class: 'btn small primary', type: 'button', text: '▶ raise ValueError' });
+    row.appendChild(play);
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 15, lookY: 0, rotX: 0.25, rotY: -0.5, hint: 'Drag to turn · newest call on top' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(out);
+    if (!S) return;
+    var blocks = [], ball = null, run = 0;
+    function draw() {
+      run++;
+      S.clear();
+      blocks = [];
+      btns.forEach(function (b, i) { b.className = 'btn small' + (i === catcher ? ' primary' : ''); });
+      none.className = 'btn small' + (catcher === -1 ? ' primary' : '');
+      frames.forEach(function (f, i) {
+        var y = -2.4 + i * 1.5;
+        var b = S.box(5, 1.2, 2.4, i === catcher ? 0x0f7b55 : 0x4f46e5, 0.9);
+        b.position.set(0, y, 0);
+        blocks.push(b);
+        S.label(f + (i === catcher ? '  try / except ValueError' : ''), [0, y, 1.35]);
+      });
+      ball = S.sphere(0.45, 0xc0352b);
+      ball.position.set(3.4, -2.4 + 3 * 1.5, 0);
+      ball.visible = false;
+      out.className = 'w-out';
+      out.textContent = 'validate(card) is about to raise ValueError("card expired").';
+    }
+    play.addEventListener('click', function () {
+      draw();
+      var my = run;
+      ball.visible = true;
+      var lvl = 3;
+      out.textContent = 'raise ValueError("card expired") in validate(card)';
+      (function climb() {
+        if (my !== run) return;
+        if (lvl === catcher) {
+          blocks[lvl].material.color.setHex(0x22c55e);
+          S.tween(500, function (t) { ball.scale.setScalar(1 - t); });
+          out.textContent += '\n✓ caught in ' + frames[lvl] + '. The program carries on from its except block.';
+          return;
+        }
+        if (lvl === 0) {
+          S.moveTo(ball, 3.4, -4.4, 0, 600);
+          out.className = 'w-out err';
+          out.textContent += '\n✗ nobody caught it: the program stops and prints a traceback (most recent call last).';
+          return;
+        }
+        var b = blocks[lvl];
+        S.tween(500, function (t) { b.scale.set(1, 1 - 0.85 * t, 1); b.material.opacity = 0.9 - 0.7 * t; });
+        out.textContent += '\n↓ ' + frames[lvl] + ' has no handler, so it ends at once and the error moves to ' + frames[lvl - 1];
+        lvl--;
+        S.moveTo(ball, 3.4, -2.4 + lvl * 1.5, 0, 600);
+        setTimeout(climb, 900);
+      })();
+    });
+    draw();
+  });
 })();

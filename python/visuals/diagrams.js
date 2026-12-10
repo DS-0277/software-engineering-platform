@@ -127,4 +127,37 @@
     });
     return S(760, 260, out + T(130, 240, 'map(lambda n: n * 10, nums)', 'code') + T(580, 240, 'filter(is_even, nums)', 'code'));
   });
+  /* ---------- Chapter 4 ---------- */
+  dg('py-exc-tree', function () {
+    return S(770, 320,
+      B(290, 10, 180, 46, 'BaseException', 'gray') +
+      A(380, 58, 380, 86) + B(290, 88, 180, 46, 'Exception', 'yellow') +
+      A(320, 136, 95, 176) + A(360, 136, 270, 176) + A(400, 136, 450, 176) + A(440, 136, 645, 176) +
+      B(20, 178, 150, 46, 'ValueError', 'soft') + B(190, 178, 160, 46, 'LookupError', 'soft') + B(370, 178, 160, 46, 'OSError', 'soft') + B(550, 178, 190, 52, 'ShopError', 'green', 'yours') +
+      A(240, 226, 215, 262) + A(300, 226, 360, 262) + A(450, 226, 520, 262) + A(645, 232, 685, 262) +
+      B(150, 264, 130, 44, 'KeyError', '') + B(295, 264, 135, 44, 'IndexError', '') + B(445, 264, 160, 44, 'FileNotFound', '') + B(620, 264, 140, 44, 'OutOfStock', ''));
+  });
+
+  dg('py-csv-dict', function () {
+    var rows = ['customer,product,price,qty', '"Smith, John",pen,1.50,4', 'Ada,notebook,3.25,2'];
+    var out = '';
+    rows.forEach(function (r, i) { out += T(170, 60 + i * 34, r, 'code'); });
+    return S(760, 200,
+      '<rect class="b soft" x="10" y="30" width="320" height="120" rx="12"/>' + T(170, 20, 'sales.csv (text)', 's') + out +
+      A(340, 90, 410, 90, 'DictReader') +
+      B(420, 30, 330, 56, '{"customer": "Smith, John", ...', 'green') +
+      B(420, 96, 330, 56, '{"customer": "Ada", "qty": "2"}', 'green') +
+      T(585, 180, 'one dict per row; every value is a str', 's'));
+  });
+
+  dg('py-import-flow', function () {
+    return S(800, 240,
+      B(10, 90, 140, 60, 'import shop', 'yellow') + A(155, 120, 185, 120) +
+      B(190, 80, 210, 80, 'in sys.modules?', 'soft', 'loaded before?') +
+      A(295, 76, 295, 40) + T(295, 26, 'yes: reuse it, nothing runs again', 's') +
+      A(405, 120, 445, 120, 'no') +
+      B(450, 80, 180, 80, 'find shop.py', 'soft', 'search sys.path') + A(635, 120, 655, 120) +
+      B(660, 80, 130, 80, 'run once', 'green', 'then cache it') +
+      T(400, 210, 'Your own folder is searched first, so a file called random.py hides the real random module.', 's'));
+  });
 })();
