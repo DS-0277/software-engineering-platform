@@ -452,7 +452,7 @@ function __sandboxRun(payload) {
 
 /* Browser side: run inside a Web Worker with a 3 second time limit. */
 function runCode(code, tests, timeLimit) {
-  timeLimit = timeLimit || 3000;
+  if (typeof timeLimit !== 'number') timeLimit = 3000;   // app.js passes an options object here
   var payload = { code: code, tests: tests || '' };
   return new Promise(function (resolve) {
     var worker = null, url = null, done = false, timer = null;
