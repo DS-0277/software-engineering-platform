@@ -24,8 +24,8 @@ window.LIBRARY_SECTIONS = [
       },
       {
         id: 'python', title: 'Python', badge: 'Py', color: 0x4b8bbe,
-        blurb: 'A friendly first language for scripts, data and automation.',
-        href: '', ready: false
+        blurb: 'Real Python in your browser: basics to OOP, generators, async, testing and three capstones. 43 lessons.',
+        href: '../python/index.html', ready: true
       }
     ]
   },

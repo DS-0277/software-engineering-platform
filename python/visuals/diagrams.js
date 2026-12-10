@@ -255,3 +255,50 @@
       '<path class="a" d="M600,195 C600,240 160,240 160,195" fill="none" marker-end="url(#ah)"/>');
   });
 })();
+
+/* ---------- Chapter 8: capstones ---------- */
+(function () {
+  'use strict';
+  var B = D.box, A = D.arrow, T = D.text, S = D.svg;
+
+  dg('py-library-layers', function () {
+    return S(760, 300,
+      B(20, 20, 160, 70, 'execute(line)', 'soft', '"borrow 2 ada"') + A(185, 55, 245, 55) +
+      B(250, 10, 260, 90, 'Library', 'yellow', 'all the rules in one class') + A(515, 55, 575, 55, 'save()') +
+      B(580, 20, 160, 70, 'library.json', 'gray', 'survives restarts') +
+      A(300, 104, 160, 158) + A(380, 104, 380, 158) + A(460, 104, 600, 158) +
+      B(60, 162, 180, 64, 'Book', 'green', 'id, title, author') +
+      B(290, 162, 180, 64, 'Member', 'green', 'name, limit') +
+      B(520, 162, 180, 64, 'Loan', 'green', 'book, member, due') +
+      T(380, 262, 'Bad requests raise NotFound, NotAvailable or LimitReached.', 's') +
+      T(380, 286, 'execute() catches them and turns them into friendly messages.', 's'));
+  });
+
+  dg('py-data-pipeline', function () {
+    return S(780, 250,
+      B(10, 40, 130, 80, 'sales.csv', 'gray', 'messy text') + A(145, 80, 185, 80) +
+      B(190, 40, 140, 80, 'clean_row', 'yellow', 'one row at a time') + A(335, 80, 375, 80) +
+      B(380, 40, 120, 80, 'rows', 'green', 'clean dicts') + A(505, 80, 545, 80) +
+      B(550, 40, 100, 80, 'analyse', 'soft', 'totals') + A(655, 80, 685, 80) +
+      B(690, 40, 80, 80, 'report', 'green') +
+      A(260, 124, 260, 168, 'ValueError') +
+      B(190, 172, 160, 60, 'skipped', 'red', '(line, reason)') +
+      T(565, 200, 'Never let one bad row crash the whole job:', 's') +
+      T(565, 224, 'skip it, remember why, and keep going.', 's'));
+  });
+
+  dg('py-calc-stages', function () {
+    var L = '<line stroke="#7a7fa6" ';
+    return S(820, 230,
+      B(10, 40, 150, 90, '2 * (x + 3)', 'gray', 'text') + A(165, 85, 255, 85, 'tokenize') +
+      B(260, 40, 140, 90, '7 tokens', 'yellow', 'NUM, OP, NAME') + A(405, 85, 495, 85, 'parse') +
+      '<rect class="b soft" x="500" y="30" width="140" height="110" rx="12"/>' +
+      L + 'x1="570" y1="52" x2="535" y2="80"/>' + L + 'x1="570" y1="52" x2="605" y2="80"/>' +
+      L + 'x1="605" y1="88" x2="580" y2="116"/>' + L + 'x1="605" y1="88" x2="630" y2="116"/>' +
+      T(570, 52, '*', 'code') + T(535, 92, '2', 'code') + T(605, 92, '+', 'code') + T(580, 128, 'x', 'code') + T(630, 128, '3', 'code') +
+      A(645, 85, 735, 85, 'evaluate') +
+      B(740, 40, 70, 90, '16', 'green', 'x = 5') +
+      T(410, 180, 'Each stage only does one job, so each can be tested on its own.', 's') +
+      T(410, 206, 'Python runs your own code through the same three stages.', 's'));
+  });
+})();

@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'Advanced Python',
     summary: 'Look under the hood: how memory and references work, async programming, metaprogramming, testing, performance and Big-O, and threads, processes and the GIL.',
     lessons: ['memory', 'async', 'metaprogramming', 'testing', 'performance', 'concurrency']
+  },
+  {
+    id: 'capstone',
+    title: 'Capstone Projects',
+    summary: 'Three bigger programs that combine everything: a library management system, a sales data report, and your own calculator language.',
+    lessons: ['capstone-library', 'capstone-data', 'capstone-calc']
   }
 ];
