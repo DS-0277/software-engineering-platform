@@ -54,4 +54,31 @@
     out += T(380, 220, 'The yellow tag is different in every member: checking it tells TypeScript which one you have.', 's');
     return S(760, 240, out);
   });
+
+  /* ---------- Chapter 3 ---------- */
+  dg('ts-class-two-things', function () {
+    return S(760, 250,
+      '<rect class="b soft" x="230" y="10" width="300" height="56" rx="12"/>' + T(380, 46, 'class Point { x; y; ... }', 'code') +
+      A(330, 70, 180, 120) + A(430, 70, 580, 120) +
+      B(30, 125, 300, 100, 'a VALUE', 'green', 'new Point(1, 2) creates objects') +
+      B(430, 125, 300, 100, 'a TYPE', 'yellow', 'p: Point describes their shape') +
+      T(380, 245, 'The same name lives in both worlds. Only the value exists at run time.', 's'));
+  });
+
+  dg('ts-di', function () {
+    return S(780, 260,
+      B(270, 20, 240, 70, 'SessionService', 'soft', 'needs a Clock and a Store') +
+      A(330, 95, 170, 150, 'real app') + A(450, 95, 610, 150, 'in a test') +
+      B(20, 155, 300, 80, 'SystemClock, SqlStore', 'gray', 'slow, real, side effects') +
+      B(460, 155, 300, 80, 'fakeClock, fakeStore', 'green', 'fast, predictable') +
+      T(390, 252, 'Both fit the same interfaces, so the service never knows the difference.', 's'));
+  });
+
+  dg('ts-static-instance', function () {
+    return S(760, 230,
+      B(250, 15, 260, 80, 'class Ticket', 'yellow', 'static nextNumber = 3') +
+      A(300, 100, 120, 140) + A(380, 100, 380, 140) + A(460, 100, 640, 140) +
+      B(20, 140, 200, 70, 'ticket a', 'soft', 'code: TK-1') + B(280, 140, 200, 70, 'ticket b', 'soft', 'code: TK-2') + B(540, 140, 200, 70, 'ticket c', 'soft', 'code: TK-3') +
+      T(380, 228, 'One static value shared by the class; one code per object.', 's'));
+  });
 })();

@@ -13,5 +13,11 @@ window.CHAPTERS = [
     title: 'Building Types',
     summary: 'Name and combine types: type aliases and interfaces, unions and literal types, narrowing, discriminated unions, intersections, and enums.',
     lessons: ['aliases-interfaces', 'unions', 'narrowing', 'discriminated-unions', 'intersections', 'enums']
+  },
+  {
+    id: 'classes',
+    title: 'Classes and Object-Oriented TypeScript',
+    summary: 'Typed classes: fields, constructors and access modifiers, inheritance and abstract classes, implementing interfaces, static members, accessors and fluent APIs.',
+    lessons: ['classes', 'inheritance', 'implements', 'class-features']
   }
 ];

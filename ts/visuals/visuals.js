@@ -30,4 +30,12 @@
   w('discriminated-unions', 'Make impossible states', 'state-machine', 'A request as a state machine', 'Each circle is one member of the union. Move between them and watch the object change shape.');
   w('intersections', 'More properties, fewer values', 'venn-3d', 'Union versus intersection', 'Switch between <code>|</code> and <code>&amp;</code>. Count the values that fit, and the properties you can use.');
   w('enums', 'What enums compile to', 'compile-lab-enum', 'What does an enum turn into?', 'Compare the JavaScript made for the enums with the one for the const object (and the type, which makes nothing).');
+
+  // Chapter 3: Classes
+  d('classes', 'A class is also a type', 'ts-class-two-things', 'One class, two things');
+  w('classes', 'public, private and protected', 'access-cards', 'Who may use it?');
+  w('inheritance', 'Polymorphism', 'class-tree-3d', 'Method lookup in a class tree', 'Pick an object and a method. The ball starts at the object\'s class and climbs the <code>extends</code> chain until it finds the method. The first one found wins: that is how overriding works.');
+  d('implements', 'Dependency injection', 'ts-di', 'Swapping real helpers for fakes');
+  d('class-features', 'static members', 'ts-static-instance', 'Static versus instance members');
+  w('class-features', 'Fluent APIs', 'fluent-stepper', 'Step through a fluent chain');
 })();
