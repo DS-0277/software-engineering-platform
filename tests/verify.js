@@ -158,6 +158,11 @@ async function checkTask(task, label) {
   console.log(`\nChecked ${chapters.length} chapters, ${lessons.length} lessons, ${checked.examples} examples, ` +
     `${checked.exercises} exercises, ${checked.projects} projects, ${checked.questions} quiz questions.`);
   if (checked.browser) console.log(`(${checked.browser} browser-only exercises/projects are checked in a real browser.)`);
+  // the Python course (python/), checked with real Python
+  if (fs.existsSync(path.join(root, 'python', 'lessons'))) {
+    console.log('\n---- Python course ----');
+    failures += await require('./verify-python').verifyPython();
+  }
   if (failures) {
     console.log(`${failures} problem(s) found.`);
     process.exit(1);

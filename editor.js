@@ -52,7 +52,41 @@
     }
     return out + esc(src.slice(last));
   }
-  function highlightAny(src, lang) { return lang === 'html' ? highlightHtml(src) : highlight(src); }
+  var PY_KEYWORDS = new Set(('and as assert async await break class continue def del elif else except finally for from ' +
+    'global if import in is lambda nonlocal not or pass raise return try while with yield match case').split(' '));
+  var PY_LITERALS = new Set(['True', 'False', 'None']);
+  var PY_BUILTINS = new Set(('print input len range int float str bool list dict set tuple type isinstance sum min max ' +
+    'abs round sorted reversed enumerate zip map filter any all open super object iter next repr id hash ' +
+    'getattr setattr hasattr callable divmod pow chr ord format frozenset bytes self cls').split(' '));
+
+  function highlightPython(src) {
+    var re = /(#[^\n]*)|((?:\b[rRbBfFuU]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?))|(@[A-Za-z_][\w.]*)|(\b\d[\d_]*(?:\.\d+)?(?:[eE][-+]?\d+)?j?\b)|([A-Za-z_][\w]*)/g;
+    var out = '', last = 0, m, prevWord = '';
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      var t = m[0], cls = '';
+      if (m[1]) cls = 'tk-c';
+      else if (m[2]) cls = 'tk-s';
+      else if (m[3]) cls = 'tk-f';
+      else if (m[4]) cls = 'tk-n';
+      else if (PY_KEYWORDS.has(t)) cls = 'tk-k';
+      else if (PY_LITERALS.has(t)) cls = 'tk-l';
+      else if (prevWord === 'def' || prevWord === 'class') cls = prevWord === 'class' ? 'tk-t' : 'tk-f';
+      else if (PY_BUILTINS.has(t)) cls = 'tk-b';
+      else if (/^\s*\(/.test(src.slice(re.lastIndex, re.lastIndex + 6))) cls = 'tk-f';
+      else if (/^[A-Z]/.test(t)) cls = 'tk-t';
+      prevWord = m[5] ? t : '';
+      out += cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t);
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
+  var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
+  function highlightAny(src, lang) {
+    lang = lang || DEFAULT_LANG;
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : highlight(src);
+  }
 
   var LINE_H = 22, PAD_Y = 12;
   var PAIRS = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'", '`': '`' };
@@ -62,6 +96,9 @@
     opts = opts || {};
     var minLines = opts.minLines || 3;
     var maxLines = opts.maxLines || 18;
+    var lang = opts.lang || DEFAULT_LANG;
+    var py = lang === 'python';
+    var TAB = py ? '    ' : '  ';
 
     var root = document.createElement('div');
     root.className = 'editor';
@@ -83,7 +120,7 @@
     function refresh() {
       var value = ta.value;
       var count = value.split('\n').length;
-      hl.innerHTML = highlightAny(value, opts.lang) + ' ';
+      hl.innerHTML = highlightAny(value, lang) + ' ';
       var n = '';
       for (var i = 1; i <= count; i++) n += i + (i < count ? '\n' : '');
       nums.textContent = n;
@@ -120,10 +157,10 @@
       block = block.map(function (line, i) {
         var next;
         if (outdent) {
-          var m = /^( {1,2}|\t)/.exec(line);
+          var m = (py ? /^( {1,4}|\t)/ : /^( {1,2}|\t)/).exec(line);
           next = m ? line.slice(m[0].length) : line;
         } else {
-          next = '  ' + line;
+          next = TAB + line;
         }
         var diff = next.length - line.length;
         if (i === 0) changedFirst = diff;
@@ -147,7 +184,7 @@
       if (ev.key === 'Tab') {
         ev.preventDefault();
         if (ev.shiftKey || (s !== e && v.slice(s, e).indexOf('\n') !== -1)) indentSelection(ev.shiftKey);
-        else insert('  ');
+        else insert(TAB);
         return;
       }
       if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
@@ -157,6 +194,17 @@
         var indent = /^[ \t]*/.exec(v.slice(ls, s))[0];
         var before = v[s - 1], after = v[e];
         ev.preventDefault();
+        if (py) {
+          var lineText = v.slice(ls, s).replace(/#.*$/, '').replace(/\s+$/, '');
+          if (/:$/.test(lineText)) insert('\n' + indent + TAB);
+          else if (/^\s*(return|pass|break|continue|raise)\b/.test(lineText) && indent.length >= 4) insert('\n' + indent.slice(4));
+          else if ((before === '[' || before === '(' || before === '{') && PAIRS[before] === after) {
+            insert('\n' + indent + TAB + '\n' + indent);
+            var p2 = s + 1 + indent.length + TAB.length;
+            ta.setSelectionRange(p2, p2);
+          } else insert('\n' + indent);
+          return;
+        }
         if ((before === '{' || before === '[' || before === '(') && PAIRS[before] === after) {
           insert('\n' + indent + '  \n' + indent);
           var pos = s + 1 + indent.length + 2;
@@ -182,12 +230,13 @@
       if (PAIRS[ev.key]) {
         var prev = v[s - 1] || '', next = v[e] || '';
         var quote = ev.key === '"' || ev.key === "'" || ev.key === '`';
+        if (py && ev.key === '`') return;
         var nextIsOk = next === '' || /[\s)\]};,.]/.test(next);
         if (s !== e) {
           ev.preventDefault();
           insert(ev.key + v.slice(s, e) + PAIRS[ev.key]);
           ta.setSelectionRange(s + 1, e + 1);
-        } else if (nextIsOk && !(quote && /[\w$]/.test(prev))) {
+        } else if (nextIsOk && !(quote && /[\w$]/.test(prev) && !(py && /^[rRbBfFuU]$/.test(prev)))) {
           ev.preventDefault();
           insert(ev.key + PAIRS[ev.key]);
           ta.setSelectionRange(s + 1, s + 1);

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Complete Course: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    // Lessons write Python code as py`...`: backslashes stay exactly as typed
+    // (like String.raw), and \${ becomes ${ for f-strings such as f"\${price}".
+    window.py = function (s) {
+      return String.raw.apply(null, arguments).replace(/\\\$\{/g, '${');
+    };
+    window.COURSE = {
+      lang: 'python',
+      langLabel: 'Python',
+      logo: 'Py',
+      name: 'Python',
+      subtitle: 'Complete course',
+      title: 'Python Complete Course',
+      heroTitle: 'Learn Python, from zero to advanced',
+      storeKey: 'pythoncourse.progress.v1',
+      libraryHref: '../library/index.html',
+      printHint: 'Use print(...) to see values.',
+      playgroundLead: 'Real Python 3.13 runs right here, offline. Try anything: experiments are the fastest way to learn.',
+      playgroundStart: '# Welcome to the Python Playground!\n# Write any Python you like, then press Run (or Ctrl/Cmd + Enter).\n# The whole standard library is here: math, random, json, re, datetime, collections, asyncio...\n\nfruits = ["apple", "banana", "cherry"]\n\nfor fruit in fruits:\n    print(f"I like {fruit}")\n'
+    };
+  </script>
+  <script src="../editor.js"></script>
+  <script src="sandbox.js"></script>
+  <script src="pyrunner.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/python-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/ch1-basics/01-start.js"></script>
+  <script src="lessons/ch1-basics/02-variables.js"></script>
+  <script src="lessons/ch1-basics/03-numbers.js"></script>
+  <script src="lessons/ch1-basics/04-strings.js"></script>
+  <script src="lessons/ch1-basics/05-input-format.js"></script>
+  <script src="lessons/ch1-basics/06-conditions.js"></script>
+  <script src="lessons/ch1-basics/07-loops.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/kit.js"></script>
+  <script src="visuals/diagrams.js"></script>
+  <script src="visuals/scenes-3d.js"></script>
+  <script src="visuals/widgets-basics.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>
