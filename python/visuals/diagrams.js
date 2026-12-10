@@ -228,4 +228,30 @@
       B(265, 140, 200, 70, 'python', 'gray', 'ignores the hints') + A(470, 175, 515, 175) +
       B(520, 140, 230, 70, 'caught late', 'red', 'only when that line runs'));
   });
+  /* ---------- Chapter 7 ---------- */
+  dg('py-refcount', function () {
+    return S(760, 230,
+      B(20, 30, 110, 44, 'data', 'yellow') + B(20, 100, 110, 44, 'other', 'yellow') + B(20, 170, 110, 44, 'box[0]', 'yellow') +
+      A(135, 52, 330, 110) + A(135, 122, 330, 120) + A(135, 192, 330, 130) +
+      B(335, 80, 200, 80, '[1, 2, 3]', 'green', 'refcount = 3') +
+      T(650, 100, 'del data → 2', 's') + T(650, 124, 'other = None → 1', 's') + T(650, 148, 'box.clear() → 0: freed', 's'));
+  });
+
+  dg('py-descriptor', function () {
+    return S(760, 220,
+      B(10, 80, 150, 60, 'b.width', 'yellow') + A(165, 110, 210, 110) +
+      B(215, 20, 240, 70, 'class has a descriptor?', 'soft', 'Box.width = Positive()') + A(460, 55, 505, 55, 'yes') +
+      B(510, 20, 240, 70, 'width.__get__(b, Box)', 'green') +
+      A(335, 95, 335, 130, 'no') +
+      B(215, 135, 240, 70, 'look in b.__dict__', 'soft', 'then the class, then __getattr__'));
+  });
+
+  dg('py-tdd', function () {
+    return S(760, 230,
+      '<circle cx="160" cy="115" r="78" class="b red"/>' + T(160, 108, 'RED', 'code') + T(160, 134, 'write a failing test', 's') +
+      '<circle cx="380" cy="115" r="78" class="b green"/>' + T(380, 108, 'GREEN', 'code') + T(380, 134, 'make it pass, simply', 's') +
+      '<circle cx="600" cy="115" r="78" class="b soft"/>' + T(600, 108, 'REFACTOR', 'code') + T(600, 134, 'tidy up, tests stay green', 's') +
+      A(240, 115, 298, 115) + A(460, 115, 518, 115) +
+      '<path class="a" d="M600,195 C600,240 160,240 160,195" fill="none" marker-end="url(#ah)"/>');
+  });
 })();
