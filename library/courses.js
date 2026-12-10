@@ -20,7 +20,7 @@ window.LIBRARY_SECTIONS = [
       {
         id: 'javascript', title: 'JavaScript', badge: 'JS', color: 0xf7df1e,
         blurb: 'Variables, functions, objects, async code, the browser and three projects. 38 lessons.',
-        href: '../index.html', ready: true
+        href: '../javascript/index.html', ready: true
       },
       {
         id: 'python', title: 'Python', badge: 'Py', color: 0x4b8bbe,

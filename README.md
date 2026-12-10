@@ -2,7 +2,7 @@
 
 An interactive, offline learning platform for software engineering. It opens in a 3D Code Library with a bookshelf for each topic (programming languages, AI, cloud, security and more), and each shelf holds courses. The first course is the **JavaScript Complete Course**, beginner to advanced. More languages and topics will follow.
 
-**Start:** double-click `Software Engineering Platform.app` (Mac) or `library/index.html` to open the 3D Code Library, then pick a section shelf and a course. To go straight to the JavaScript course, double-click `index.html`. Any modern browser. No install, no internet.
+**Start:** double-click `Software Engineering Platform.app` (Mac) or `index.html` (any computer). Both take you into the 3D Code Library, where every course lives: pick a section shelf and a course. Each course also has its own folder with its own `index.html` to open it directly: `javascript/`, `python/`, `ts/`. Any modern browser. No install, no internet.
 
 ## The JavaScript course
 
@@ -50,11 +50,13 @@ It has 8 chapters and 41 lessons: TypeScript Basics (types, arrays and tuples, f
 Lessons live in `ts/lessons/chN-*/NN-*.js`, with code written as `` ts`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/ts-index.js` and add the lesson id to `ts/lessons/chapters.js`.
 
 ## Folder layout
-- `Software Engineering Platform.app` - Mac launcher that opens `library/index.html` in your default browser
+- `Software Engineering Platform.app` - Mac launcher that opens this folder's `library/index.html` in your default browser (keep it inside this folder; it shows an alert if the library is missing)
+- `index.html` - the front door: forwards straight to `library/index.html`, same as the app
 - `library/` - the 3D Code Library: `index.html`, `people.js` (the students), `room.js` (builds the bright Japandi room: lighting, furniture, 16 bookshelves, all textures drawn in code), `library.js` (the three ways to move, picking, the section card and course chooser), `library.css`, `courses.js` (the 16 sections and the courses on each), `vendor/three.min.js` (Three.js r149, MIT licence), `archive/room-classic.js` (the earlier dark room, not loaded)
-- `index.html`, `app.js`, `styles.css`, `editor.js`, `runner.js`
-- `visuals/` - `core.js` (helpers), `widgets-*.js` (interactive), `diagrams.js` (pictures), `visuals.js` (which one goes where)
-- `lessons/chN-*/NN-*.js` - one file per lesson; `lessons/chapters.js`; `lessons/final-quiz.js`
+- `app.js`, `styles.css`, `editor.js`, `runner.js`, `visuals/core.js` - the course engine shared by all three courses
+- `javascript/` - the JavaScript course: `index.html`, `lessons/`, `visuals/`
+- `javascript/visuals/` - `widgets-*.js` (interactive), `diagrams.js` (pictures), `visuals.js` (which one goes where); helpers in `visuals/core.js`
+- `javascript/lessons/chN-*/NN-*.js` - one file per lesson; `javascript/lessons/chapters.js`; `javascript/lessons/final-quiz.js`
 - `python/` - the Python course: `index.html`, `pyrunner.js` (starts Python in a worker), `sandbox.js` (the Python side: output, input, checks, friendly errors), `lessons/`, `visuals/`, `vendor/pyodide/`
 - `ts/` - the TypeScript course: `index.html`, `tsengine.js` (type-check and compile), `tsrunner.js` (runs it in a worker), `lessons/`, `visuals/`, `vendor/`
 - `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `ts-index.js` (updates the TypeScript course's script list)
@@ -64,7 +66,7 @@ Lessons live in `ts/lessons/chN-*/NN-*.js`, with code written as `` ts`...` `` (
 Choosing a ready course hands you its book: walk to any free seat (marked with a small seat pin) and click it to sit down, and the course opens. In the course, **Return Book** (top of the sidebar) takes you back to your seat; carry the book to its shelf (it has a book marker) and click the shelf to put it back before choosing another. The **EXIT** sign over the front doors leads back to the welcome screen. The students live in `library/people.js` (faces, hands, walking, sitting, and they stop to look at you; you cannot walk through them). Each bookshelf is a section (for example "Programming Languages & Other Languages"); clicking it lists the courses on it. Put the new course in its own folder with an `index.html`, then in `library/courses.js` add it to its section's `courses` list with `ready: true` and `href` (for example `'../python/index.html'`). The room has 16 shelves, one per section, numbered clockwise from the back-left corner; to add more sections, add slots to `SLOTS` in `library/room.js`.
 
 ## Adding a lesson
-Create a file in a chapter folder that calls `window.LESSONS.push({...})`, add its id to `lessons/chapters.js`, and add a script tag to `index.html`.
+Create a file in a chapter folder that calls `window.LESSONS.push({...})`, add its id to `javascript/lessons/chapters.js`, and add a script tag to `javascript/index.html`.
 
 ## Adding a picture or widget
 Register it in a file in `visuals/` with `reg('name', function (host) {...})` (widget) or `dg('name', function () { return '<svg>...'; })` (picture), then add one line to `visuals/visuals.js` naming the lesson and the section it follows. `node tests/verify.js` checks that every one is connected.
