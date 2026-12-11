@@ -951,4 +951,283 @@
     pick.addEventListener('change', draw);
     draw();
   });
+
+  /* ---- 9.2 decorators wrap a function like layers of an onion ---- */
+  reg('decorator-onion-3d', function (host) {
+    var layers = [
+      { name: 'withLogging', color: 0x8f87ff, on: true, note: 'logs the call' },
+      { name: 'withCache', color: 0x4fb38a, on: true, note: 'returns a saved answer if it has one' },
+      { name: 'withTiming', color: 0xe08a3c, on: false, note: 'measures how long it took' }
+    ];
+    var cache = {}, busy = false;
+    var out = el('div', { class: 'w-out' });
+    var toggles = el('div', { class: 'w-row' });
+    var arg = el('select', { class: 'w-input', style: 'min-width:0;flex:0 0 auto', 'aria-label': 'argument' }, [5, 8, 12].map(function (n) { return el('option', { value: String(n), text: 'slowSquare(' + n + ')' }); }));
+    host.appendChild(toggles);
+    host.appendChild(el('div', { class: 'w-row' }, [arg, btn('▶ Call it', call, true), btn('clear cache', function () { cache = {}; out.textContent = 'Cache cleared.'; })]));
+    var S = scene3d(host, { distance: 13, lookY: 0, rotX: 0.25, hint: 'Drag to turn · the core is the original function, untouched' });
+    host.appendChild(out);
+    if (!S) return;
+    var ball;
+    function active() { return layers.filter(function (l) { return l.on; }); }
+    function draw() {
+      toggles.innerHTML = '';
+      toggles.appendChild(el('span', { class: 'w-label', text: 'Wrappers:' }));
+      layers.forEach(function (l) { toggles.appendChild(btn((l.on ? '✓ ' : '+ ') + l.name, function () { l.on = !l.on; draw(); }, l.on)); });
+      S.clear();
+      var core = S.sphere(0.9, INK); core.position.set(0, 0, 0);
+      S.label('slowSquare', [0, -1.2, 0], 'small');
+      active().forEach(function (l, i) {
+        var r = 1.6 + i * 0.75;
+        var shell = new S.THREE.Mesh(new S.THREE.SphereGeometry(r, 32, 20, 0, Math.PI * 1.5), new S.THREE.MeshStandardMaterial({ color: l.color, transparent: true, opacity: 0.28, side: S.THREE.DoubleSide }));
+        shell.rotation.y = Math.PI * 0.75;
+        S.root.add(shell);
+        S.label(l.name, [-r * 0.72, r * 0.72, 0], 'small');
+      });
+      ball = S.sphere(0.25, GOLD); ball.position.set(-6, 0, 0);
+    }
+    function call() {
+      if (busy) return;
+      busy = true;
+      var n = +arg.value, act = active(), lines = [], cached = false;
+      var outer = act.length ? 1.6 + (act.length - 1) * 0.75 : 0.9;
+      ball.position.set(-6, 0, 0);
+      var stops = act.map(function (l, i) { return 1.6 + (act.length - 1 - i) * 0.75; });
+      var i = 0;
+      (function inward() {
+        if (i < act.length) {
+          var l = act[i];
+          S.moveTo(ball, -stops[i], 0, 0, 350).then(function () {
+            lines.push('→ ' + l.name + ': ' + l.note);
+            if (l.name === 'withCache' && cache[n] !== undefined) { cached = true; lines.push('   cache hit! returns ' + cache[n] + ' without going deeper'); out.textContent = lines.join('\n'); return back(i); }
+            out.textContent = lines.join('\n');
+            i++; inward();
+          });
+          return;
+        }
+        S.moveTo(ball, -0.9, 0, 0, 350).then(function () {
+          lines.push('→ slowSquare(' + n + ') computes ' + n * n + ' (the slow part)');
+          cache[n] = n * n;
+          out.textContent = lines.join('\n');
+          back(act.length);
+        });
+      })();
+      function back(from) {
+        S.moveTo(ball, 6, 0, 0, 700).then(function () {
+          lines.push('← result ' + n * n + ' travels back out through ' + (from === act.length ? 'every wrapper' : 'the outer wrappers'));
+          if (!cached && act.some(function (l) { return l.name === 'withCache'; })) lines.push('   (withCache saved it: call again to see a cache hit)');
+          out.textContent = lines.join('\n');
+          busy = false;
+        });
+      }
+    }
+    draw();
+    out.textContent = 'Each wrapper is a decorator: a function that takes a function and returns a new one. Call it twice.';
+  });
+
+  /* ---- 9.3 middleware: a request passes through gates ---- */
+  reg('middleware-3d', function (host) {
+    var loggedIn = true, busy = false;
+    var out = el('div', { class: 'w-out' });
+    var who = btn('user: logged in', function () { loggedIn = !loggedIn; who.textContent = loggedIn ? 'user: logged in' : 'user: guest'; }, true);
+    host.appendChild(el('div', { class: 'w-row' }, [who, btn('▶ Send GET /profile', send, true)]));
+    var S = scene3d(host, { distance: 15, lookY: 0.6, rotX: 0.3, hint: 'Drag to turn · each gate is one middleware function' });
+    host.appendChild(out);
+    if (!S) return;
+    var gates = [
+      { name: 'logger', x: -4, color: 0x8f87ff },
+      { name: 'auth', x: -1, color: 0xe08a3c },
+      { name: 'parseBody', x: 2, color: 0x5aa9e6 },
+      { name: 'handler', x: 5, color: 0x0f7b55 }
+    ];
+    var floor = S.box(14, 0.1, 2.2, SOFT); floor.position.set(0.5, -0.9, 0);
+    var meshes = gates.map(function (g) {
+      var l = S.box(0.3, 1.8, 0.3, g.color); l.position.set(g.x, 0, -0.9);
+      var r = S.box(0.3, 1.8, 0.3, g.color); r.position.set(g.x, 0, 0.9);
+      var top = S.box(0.3, 0.3, 2.1, g.color); top.position.set(g.x, 1, 0);
+      S.label(g.name, [g.x, 1.6, 0], 'small');
+      return top;
+    });
+    var ball = S.sphere(0.35, GOLD); ball.position.set(-6.5, -0.4, 0);
+    function send() {
+      if (busy) return;
+      busy = true;
+      ball.position.set(-6.5, -0.4, 0);
+      ball.material.color.setHex(GOLD);
+      var lines = [], i = 0;
+      (function next() {
+        if (i >= gates.length) { busy = false; return; }
+        var g = gates[i];
+        S.moveTo(ball, g.x, -0.4, 0, 450).then(function () {
+          var gm = meshes[i];
+          gm.material.color.setHex(GOLD);
+          setTimeout(function () { gm.material.color.setHex(g.color); }, 400);
+          if (g.name === 'logger') lines.push('logger: GET /profile at ' + new Date().toLocaleTimeString() + ' → next()');
+          if (g.name === 'auth') {
+            if (!loggedIn) {
+              lines.push('auth: no user! res.status = 401, and next() is NOT called. The chain stops here.');
+              ball.material.color.setHex(BAD);
+              out.textContent = lines.join('\n');
+              S.moveTo(ball, g.x - 2.5, 1.5, 0, 500).then(function () { busy = false; });
+              return;
+            }
+            lines.push('auth: user is ada → next()');
+          }
+          if (g.name === 'parseBody') lines.push('parseBody: nothing to parse for GET → next()');
+          if (g.name === 'handler') { lines.push('handler: res.body = { name: "ada" }  (200 OK)'); ball.material.color.setHex(OK); }
+          out.textContent = lines.join('\n');
+          i++; next();
+        });
+      })();
+    }
+    out.textContent = 'Send a request, then switch to a guest and send again.';
+  });
+
+  /* ---- 9.4 the rendering pipeline: what each kind of change costs ---- */
+  reg('render-pipeline-3d', function (host) {
+    var stages = [
+      { name: 'JavaScript', color: 0xc9b03c },
+      { name: 'Style', color: 0x8f87ff },
+      { name: 'Layout', color: 0xe08a3c },
+      { name: 'Paint', color: 0xd96aa7 },
+      { name: 'Composite', color: 0x4fb38a }
+    ];
+    var changes = {
+      width: { label: 'el.style.width = "300px"', hits: [0, 1, 2, 3, 4], note: 'Geometry changed, so every stage runs: layout for the whole affected area, then paint and composite. The most expensive kind of change.' },
+      color: { label: 'el.style.color = "red"', hits: [0, 1, 3, 4], note: 'No size or position changed, so layout is skipped. Paint still has to redraw the pixels.' },
+      transform: { label: 'el.style.transform = "translateX(40px)"', hits: [0, 1, 4], note: 'Only the compositor moves an already-painted layer, often on the GPU. Layout and paint are skipped. Animate this!' }
+    };
+    var pick = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-msg' });
+    host.appendChild(pick);
+    var S = scene3d(host, { distance: 15, lookY: 0.4, rotX: 0.3, hint: 'Drag to turn · lit stations are the work the browser must redo' });
+    host.appendChild(out);
+    if (!S) return;
+    var meshes = stages.map(function (st, i) {
+      var x = -6 + i * 3;
+      var m = S.box(2, 1.2, 1.6, 0xd9dbe6); m.position.set(x, 0, 0);
+      S.label(st.name, [x, -1.1, 0.9], 'small');
+      if (i) S.arrow(V(S, x - 1.95, 0, 0), V(S, x - 1.05, 0, 0), 0x7d86ad);
+      return m;
+    });
+    var run = 0;
+    function show(key) {
+      var my = ++run, c = changes[key];
+      pick.querySelectorAll('button').forEach(function (b) { b.className = 'btn small' + (b.dataset.k === key ? ' primary' : ''); });
+      meshes.forEach(function (m) { m.material.color.setHex(0xd9dbe6); m.scale.y = 1; });
+      out.className = 'w-msg';
+      out.textContent = c.label;
+      var i = 0;
+      (function step() {
+        if (my !== run) return;
+        if (i >= stages.length) { out.className = 'w-msg ' + (c.hits.length === 5 ? 'bad' : c.hits.length === 3 ? 'ok' : ''); out.textContent = c.label + ': ' + c.note; return; }
+        var hit = c.hits.indexOf(i) !== -1;
+        if (hit) { meshes[i].material.color.setHex(stages[i].color); meshes[i].scale.y = 1.5; }
+        i++;
+        setTimeout(step, 280);
+      })();
+    }
+    Object.keys(changes).forEach(function (k) { var b = btn(changes[k].label, function () { show(k); }); b.dataset.k = k; pick.appendChild(b); });
+    show('width');
+  });
+
+  /* ---- 10.6 the critical rendering path, from bytes to pixels ---- */
+  reg('critical-path-3d', function (host) {
+    var steps = [
+      { t: 'The browser receives HTML and CSS text.', show: ['html', 'css'] },
+      { t: 'The HTML is parsed into the DOM tree, the CSS into the CSSOM.', show: ['html', 'css', 'dom', 'cssom'] },
+      { t: 'They combine into the render tree: only visible nodes, with their styles. (display:none and <head> are left out.)', show: ['dom', 'cssom', 'render'] },
+      { t: 'Layout works out the size and position of every box.', show: ['render', 'layout'] },
+      { t: 'Paint fills in pixels; composite stacks the layers on screen. The page appears!', show: ['layout', 'paint'] }
+    ];
+    var at = 0;
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(el('div', { class: 'w-row' }, [btn('◀ Back', function () { if (at > 0) { at--; draw(); } }), btn('Next ▶', function () { if (at < steps.length - 1) { at++; draw(); } }, true), resetBtn(function () { at = 0; draw(); })]));
+    var S = scene3d(host, { distance: 20, lookY: 0.8, rotX: 0.25, hint: 'Drag to turn' });
+    host.appendChild(out);
+    if (!S) return;
+    function tree(ox, oy, color, labels, dim) {
+      var pts = [[0, 1.5], [-1.4, 0.3], [1.4, 0.3], [-2, -0.9], [-0.8, -0.9], [1.4, -0.9]];
+      var parent = [-1, 0, 0, 1, 1, 2];
+      pts.forEach(function (p, i) {
+        if (dim && dim.indexOf(i) !== -1) return;
+        var m = S.box(0.8, 0.4, 0.4, color); m.position.set(ox + p[0], oy + p[1], 0);
+        if (labels[i]) S.label(labels[i], [ox + p[0], oy + p[1], 0.3], 'small');
+        if (parent[i] >= 0 && !(dim && dim.indexOf(parent[i]) !== -1)) S.line([[ox + pts[parent[i]][0], oy + pts[parent[i]][1] - 0.2, 0], [ox + p[0], oy + p[1] + 0.2, 0]], 0x9aa3c7);
+      });
+    }
+    function draw() {
+      var st = steps[at], on = function (k) { return st.show.indexOf(k) !== -1; };
+      S.clear();
+      if (on('html')) { var h = S.box(2.2, 2.6, 0.15, 0xffffff); h.position.set(-7, 2, 0); S.label('index.html', [-7, 3.6, 0], 'small'); S.label('<h1>Hi</h1>', [-7, 2, 0.2], 'small'); }
+      if (on('css')) { var c = S.box(2.2, 2.6, 0.15, 0xffffff); c.position.set(-7, -1.6, 0); S.label('style.css', [-7, 0, 0], 'small'); S.label('h1 {color: …}', [-7, -1.6, 0.2], 'small'); }
+      if (on('dom')) { tree(-2.5, 2.4, 0x8f87ff, ['html', 'head', 'body', 'title', '', 'h1']); S.label('DOM', [-4.6, 3.9, 0], 'small'); }
+      if (on('cssom')) { tree(-2.5, -2.2, 0xe08a3c, ['rules', 'body', 'h1', '', '', 'p']); S.label('CSSOM', [-4.6, -0.7, 0], 'small'); }
+      if (on('render')) { tree(3, 0.2, 0x4fb38a, ['body', '', 'h1', '', '', 'text'], [1, 3, 4]); S.label('render tree', [3, 2.3, 0], 'small'); }
+      if (on('layout')) {
+        var frame = S.box(3.4, 3, 0.1, 0xf1f2f7); frame.position.set(7.2, 0.4, -0.1);
+        [[7.2, 1.4, 3, 0.6], [7.2, 0.3, 3, 1.2], [6.5, -0.7, 1.6, 0.5]].forEach(function (r) { var m = S.box(r[2], r[3], 0.12, on('paint') ? 0x4f46e5 : 0xffffff); m.position.set(r[0], r[1], 0); if (!on('paint')) { m.material.transparent = true; m.material.opacity = 0.6; } });
+        S.label(on('paint') ? 'painted pixels' : 'layout boxes', [7.2, 2.3, 0], 'small');
+      }
+      if (on('html') && on('dom')) S.arrow(V(S, -5.7, 0.2, 0), V(S, -4.8, 0.2, 0), 0x7d86ad);
+      if (on('dom') && on('render')) S.arrow(V(S, -0.3, 0.2, 0), V(S, 1.3, 0.2, 0), 0x7d86ad);
+      if (on('render') && on('layout')) S.arrow(V(S, 4.6, 0.2, 0), V(S, 5.4, 0.2, 0), 0x7d86ad);
+      out.textContent = 'Step ' + (at + 1) + '/' + steps.length + ': ' + st.t;
+    }
+    draw();
+  });
+
+  /* ---- 10.8 security: origins, cookies and a forged request ---- */
+  reg('same-origin-3d', function (host) {
+    var sameSite = 'None', busy = false;
+    var out = el('div', { class: 'w-out' });
+    var pick = el('select', { class: 'w-input', style: 'min-width:0;flex:0 0 auto', 'aria-label': 'SameSite' }, ['None', 'Lax', 'Strict'].map(function (v) { return el('option', { value: v, text: 'session cookie: SameSite=' + v }); }));
+    pick.addEventListener('change', function () { sameSite = pick.value; });
+    host.appendChild(el('div', { class: 'w-row' }, [
+      pick,
+      btn('Visit bank.com yourself', function () { go('self'); }),
+      btn('evil.com sends POST /transfer', function () { go('csrf'); }, true),
+      btn('evil.com tries to READ your account', function () { go('read'); })
+    ]));
+    var S = scene3d(host, { distance: 16, lookY: 1, rotX: 0.3, hint: 'Drag to turn' });
+    host.appendChild(out);
+    if (!S) return;
+    function house(x, color, name) {
+      var b = S.box(2.6, 1.8, 2, color); b.position.set(x, 0, 0);
+      var r = new S.THREE.Mesh(new S.THREE.ConeGeometry(2, 1.1, 4), new S.THREE.MeshStandardMaterial({ color: 0x3a3f8f })); r.position.set(x, 1.45, 0); r.rotation.y = Math.PI / 4; S.root.add(r);
+      S.label(name, [x, -1.3, 1.1], 'small');
+    }
+    house(-5, 0xc7cbf3, 'bank.com (server)');
+    house(5, 0xf3b7b0, 'evil.com page');
+    var you = S.box(1.6, 1.1, 1, 0xd9dbe6); you.position.set(0, 3.2, 0); S.label('your browser', [0, 4.1, 0], 'small');
+    var cookie = S.sphere(0.25, GOLD); cookie.position.set(0.9, 3.2, 0.6); S.label('cookie', [1.4, 3.6, 0.6], 'small');
+    var packet = S.box(0.7, 0.45, 0.45, 0x5aa9e6); packet.visible = false;
+    function go(kind) {
+      if (busy) return;
+      busy = true;
+      var from = kind === 'self' ? [0, 3.2] : [5, 1.6];
+      packet.visible = true; packet.material.color.setHex(0x5aa9e6);
+      packet.position.set(from[0], from[1], 0);
+      var withCookie = kind === 'self' || (kind === 'csrf' && sameSite === 'None') || (kind === 'read' && sameSite === 'None');
+      cookie.visible = true;
+      S.moveTo(packet, 0, 2.6, 0, 500).then(function () {
+        if (withCookie) cookie.position.set(0, 2.9, 0.4);
+        return S.moveTo(packet, -5, 0.6, 0, 700);
+      }).then(function () {
+        if (kind === 'self') { out.textContent = 'You are on bank.com, so the browser sends the cookie with every SameSite setting. The bank sees a logged-in request. ✓'; }
+        else if (kind === 'csrf') {
+          if (withCookie) { packet.material.color.setHex(BAD); out.textContent = 'SameSite=None: the browser attaches bank.com\'s cookie even though evil.com started the request. The bank thinks YOU asked for the transfer. This is CSRF.'; }
+          else { packet.material.color.setHex(OK); out.textContent = 'SameSite=' + sameSite + ': a cross-site POST goes WITHOUT the cookie, so the bank sees an anonymous request and refuses it. CSRF blocked. (Lax still sends cookies when you click a normal link to the bank.)'; }
+        } else {
+          return S.moveTo(packet, 5, 1.6, 0, 700).then(function () {
+            packet.material.color.setHex(OK);
+            out.textContent = 'The request may reach the bank, but the SAME-ORIGIN POLICY stops evil.com\'s script from reading the response, unless bank.com sends CORS headers allowing evil.com. CORS relaxes this rule; it does not add protection.';
+          });
+        }
+      }).then(function () {
+        setTimeout(function () { packet.visible = false; cookie.position.set(0.9, 3.2, 0.6); busy = false; }, 900);
+      });
+    }
+    out.textContent = 'You are logged in to bank.com, so your browser holds its session cookie. Now you visit evil.com in another tab...';
+  });
 })();

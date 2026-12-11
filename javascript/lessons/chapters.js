@@ -48,14 +48,14 @@ window.CHAPTERS = [
   {
     id: 'patterns',
     title: 'Design Patterns & Clean Code',
-    summary: 'Proven ways to structure code, and how to keep it fast and readable.',
-    lessons: ['patterns-performance']
+    summary: 'Creational, structural and behavioral patterns, state machines and middleware, real-world performance work, and clean code and refactoring.',
+    lessons: ['patterns-performance', 'creational-structural', 'behavioral-patterns', 'performance', 'clean-code']
   },
   {
     id: 'browser',
     title: 'JavaScript in the Browser',
-    summary: 'Change web pages, react to clicks and typing, and use the features built into the browser.',
-    lessons: ['dom', 'events', 'browser-apis']
+    summary: 'Change web pages, react to events, handle forms, draw and animate on a canvas, understand rendering, and build pages that are accessible and secure.',
+    lessons: ['dom', 'events', 'browser-apis', 'forms-validation', 'canvas-animation', 'rendering', 'accessibility', 'web-security']
   },
   {
     id: 'capstone',
