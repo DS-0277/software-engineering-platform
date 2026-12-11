@@ -124,4 +124,76 @@
     draw();
     out.textContent = 'Pick a way to look inside the folder.';
   });
+
+  /* ---- 5.7 attribute lookup: instance, then each class in the MRO ---- */
+  reg('attr-lookup-3d', function (host) {
+    var levels = [
+      { name: 'p (instance)', attrs: { name: '"Pingu"' } },
+      { name: 'Penguin', attrs: { sound: '"honk"' } },
+      { name: 'Bird', attrs: { legs: '2', sound: '"tweet"' } },
+      { name: 'Animal', attrs: { legs: '4', sound: '"..."', describe: '<fn>' } },
+      { name: 'object', attrs: { __repr__: '<slot wrapper>' } }
+    ];
+    var asks = ['name', 'sound', 'legs', 'describe', '__repr__', 'wings'];
+    var row = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 17.5, lookY: 0.2, rotX: 0.22, rotY: -0.1, hint: 'Drag to turn · Python searches from the top shelf down' });
+    host.appendChild(out);
+    if (!S) return;
+    var shelves = [], ball = null, busy = false;
+    function build(hit) {
+      S.clear();
+      shelves = levels.map(function (lv, i) {
+        var y = 4.6 - i * 2.3;
+        var m = S.box(13, 0.35, 2.2, i === 0 ? 0x8fd3c1 : i === levels.length - 1 ? 0xc7cbf3 : SOFT, 0.85);
+        m.position.set(0, y, 0);
+        S.label(lv.name + '.__dict__', [-5.2, y, 1.2], 'small');
+        var keys = Object.keys(lv.attrs);
+        keys.forEach(function (k, j) {
+          var x = -2.6 + j * 3.9;
+          var c = S.box(0.5, 0.5, 0.5, hit && hit.level === i && hit.key === k ? GOLD : 0xffffff);
+          c.position.set(x, y + 0.45, 0);
+          S.label(k + ' = ' + lv.attrs[k], [x, y + 1.0, 0], 'small');
+        });
+        return m;
+      });
+    }
+    function ask(name) {
+      if (busy) return;
+      busy = true;
+      build();
+      ball = S.sphere(0.3, BAD);
+      ball.position.set(5.8, 6, 0);
+      var i = 0, steps = [];
+      function step() {
+        if (i >= levels.length) {
+          S.moveTo(ball, 5.8, -6, 0, 500).then(function () { busy = false; });
+          out.textContent = 'p.' + name + '\n' + steps.join('\n') + '\n→ AttributeError: \'Penguin\' object has no attribute \'' + name + '\'';
+          return;
+        }
+        var y = 4.6 - i * 2.3;
+        S.moveTo(ball, 5.8, y + 0.55, 0, 380).then(function () {
+          var lv = levels[i];
+          if (name in lv.attrs) {
+            build({ level: i, key: name });
+            ball = S.sphere(0.3, OK); ball.position.set(5.8, y + 0.55, 0);
+            steps.push('look in ' + lv.name + ': found!');
+            out.textContent = 'p.' + name + '\n' + steps.join('\n') + '\n→ ' + lv.attrs[name] + (i > 0 && name !== '__repr__' ? '   (levels below are never checked: the first match wins)' : '');
+            busy = false;
+            return;
+          }
+          steps.push('look in ' + lv.name + ': not here');
+          out.textContent = 'p.' + name + '\n' + steps.join('\n');
+          i++;
+          setTimeout(step, 150);
+        });
+      }
+      step();
+    }
+    row.appendChild(el('span', { class: 'w-label', text: 'Look up p.' }));
+    asks.forEach(function (a) { row.appendChild(btn(a, function () { ask(a); })); });
+    build();
+    out.textContent = 'Penguin → Bird → Animal → object is the MRO. Pick an attribute to look up on p.';
+  });
 })();

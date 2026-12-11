@@ -103,4 +103,8 @@
   // Expansion: new Chapter 4 lessons
   w('pathlib', 'Looking inside folders', 'folder-tree-3d', 'A folder tree in 3D', 'Compare <code>glob</code>, <code>rglob</code>, <code>iterdir</code> and <code>walk</code> on the same folder.');
   w('logging', 'Loggers, handlers and formatters', 'log-levels', 'One logger, two handlers', 'Each handler has its own level. Change them and see which messages reach the screen and the file.');
+
+  // Expansion: new Chapter 5 lessons
+  w('attributes', 'The lookup order', 'attr-lookup-3d', 'Attribute lookup in 3D', 'Each shelf is one dictionary. Pick an attribute and watch Python search down the shelves.');
+  w('design-patterns', 'Command: actions as objects', 'undo-stacks', 'Undo and redo with two stacks');
 })();

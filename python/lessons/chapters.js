@@ -30,7 +30,7 @@ window.CHAPTERS = [
     id: 'oop',
     title: 'Object-Oriented Python',
     summary: 'Model the world with classes: objects and methods, inheritance and composition, special methods, properties, dataclasses, abstract classes, protocols and enums.',
-    lessons: ['classes', 'inheritance', 'dunder', 'properties', 'dataclasses', 'abc-protocols']
+    lessons: ['classes', 'inheritance', 'dunder', 'properties', 'dataclasses', 'abc-protocols', 'attributes', 'design-patterns']
   },
   {
     id: 'pythonic',

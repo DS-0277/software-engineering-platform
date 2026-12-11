@@ -221,4 +221,35 @@
     host.appendChild(cols);
     draw();
   });
+
+  /* ---- 5.8 command pattern: done and undone stacks ---- */
+  reg('undo-stacks', function (host) {
+    var words = ['Hello', 'brave', 'new', 'world', 'again'];
+    var doc = [], done = [], undone = [], k = 0;
+    var docBox = el('div', { class: 'w-out', style: 'font-size:16px' });
+    var stacks = el('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0' });
+    var msg = el('div', { class: 'w-msg' });
+    function col(title, list, color) {
+      var c = el('div', { style: 'border:1px solid #d7dbf0;border-radius:8px;padding:8px;min-height:120px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;background:#fafbff' });
+      list.forEach(function (w, i) { c.appendChild(el('div', { style: 'padding:3px 8px;border-radius:6px;color:#fff;font:13px var(--mono);background:' + color + (i === list.length - 1 ? ';outline:2px solid #c98a00' : ''), text: 'Insert("' + w + '")' })); });
+      return el('div', null, [el('div', { class: 'w-label', text: title + ' (top is last)' }), c]);
+    }
+    function draw(text) {
+      docBox.textContent = 'doc: ' + (doc.join(' ') || '(empty)');
+      stacks.innerHTML = '';
+      stacks.appendChild(col('history: done', done, '#4f46e5'));
+      stacks.appendChild(col('redo stack: undone', undone, '#8d95b8'));
+      msg.textContent = text || 'Each command knows how to do and undo itself.';
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [
+      btn('run(Insert)', function () { if (k >= words.length) k = 0; var w = words[k++]; doc.push(w); done.push(w); var cleared = undone.length; undone = []; draw('run: do() the command, push it on history' + (cleared ? ', and clear the redo stack (a new action makes old redos meaningless).' : '.')); }, true),
+      btn('undo()', function () { if (!done.length) return draw('Nothing to undo.'); var w = done.pop(); doc.pop(); undone.push(w); draw('undo: pop from history, call its undo(), push it on the redo stack.'); }),
+      btn('redo()', function () { if (!undone.length) return draw('Nothing to redo.'); var w = undone.pop(); doc.push(w); done.push(w); draw('redo: pop from the redo stack, call do() again, push it back on history.'); }),
+      resetBtn(function () { doc = []; done = []; undone = []; k = 0; draw(); })
+    ]));
+    host.appendChild(docBox);
+    host.appendChild(stacks);
+    host.appendChild(msg);
+    draw();
+  });
 })();
