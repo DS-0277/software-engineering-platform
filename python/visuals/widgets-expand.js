@@ -80,4 +80,44 @@
     host.appendChild(msg);
     draw();
   });
+
+  /* ---- 2.8 click any value to get the path to it ---- */
+  reg('nested-path', function (host) {
+    var data = { name: 'Byte Books', orders: [
+      { id: 1, customer: 'Ada', items: [{ title: 'Python 101', price: 20 }, { title: 'SQL', price: 15 }] },
+      { id: 2, customer: 'Linus', items: [{ title: 'C', price: 30 }] }
+    ] };
+    var tree = el('div', { style: 'font:14px/1.6 var(--mono);background:#1e2235;color:#e7e9f5;border-radius:10px;padding:10px 14px;overflow:auto' });
+    var out = el('div', { class: 'w-out' });
+    function py(v) { return typeof v === 'string' ? '"' + v + '"' : String(v); }
+    function render(v, path, depth, keyText, last) {
+      var pad = depth * 18;
+      var key = keyText ? el('span', { style: 'color:#9aa3c7', text: keyText }) : null;
+      if (v !== null && typeof v === 'object') {
+        var isArr = Array.isArray(v);
+        var head = el('div', { style: 'padding-left:' + pad + 'px;cursor:pointer', onclick: function () { pick(path, v); } }, [key, document.createTextNode(isArr ? '[' : '{')]);
+        tree.appendChild(head);
+        var keys = isArr ? v.map(function (_, i) { return i; }) : Object.keys(v);
+        keys.forEach(function (k, i) {
+          render(v[k], path.concat([k]), depth + 1, isArr ? '' : '"' + k + '": ', i === keys.length - 1);
+        });
+        tree.appendChild(el('div', { style: 'padding-left:' + pad + 'px', text: (isArr ? ']' : '}') + (last ? '' : ',') }));
+      } else {
+        var val = el('span', { style: 'color:#ffd27a;cursor:pointer;border-bottom:1px dashed #ffd27a', text: py(v), onclick: function () { pick(path, v); } });
+        tree.appendChild(el('div', { style: 'padding-left:' + pad + 'px' }, [key, val, document.createTextNode(last ? '' : ',')]));
+      }
+    }
+    function pick(path, v) {
+      var expr = 'shop' + path.map(function (k) { return typeof k === 'number' ? '[' + k + ']' : '["' + k + '"]'; }).join('');
+      var steps = path.map(function (k, i) {
+        return (typeof k === 'number' ? 'position ' + k + ' of the list' : 'key "' + k + '"');
+      });
+      out.textContent = expr + '\n→ ' + (typeof v === 'object' ? (Array.isArray(v) ? 'a list of ' + v.length : 'a dict with keys ' + Object.keys(v).join(', ')) : py(v)) +
+        (steps.length ? '\n\nSteps: ' + steps.join(', then ') + '.' : '');
+    }
+    render(data, [], 0, '', true);
+    out.textContent = 'Click any value (or a { or [) to see the expression that reaches it.';
+    host.appendChild(tree);
+    host.appendChild(out);
+  });
 })();

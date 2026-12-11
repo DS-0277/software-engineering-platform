@@ -12,7 +12,7 @@ window.CHAPTERS = [
     id: 'data',
     title: 'Data Structures',
     summary: 'Lists, tuples, dictionaries and sets, plus comprehensions and the everyday tools for working with collections.',
-    lessons: ['lists', 'tuples', 'dicts', 'sets', 'comprehensions', 'sequences']
+    lessons: ['lists', 'tuples', 'dicts', 'sets', 'comprehensions', 'sequences', 'collections', 'nested-data']
   },
   {
     id: 'functions',

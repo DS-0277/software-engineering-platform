@@ -91,4 +91,8 @@
   // Expansion: new Chapter 1 lessons
   w('match', 'Capturing values', 'match-stepper', 'Which case matches?', 'Pick a command and try the cases one by one, the way Python does.');
   w('debugging', 'Reading a traceback', 'traceback-reader', 'Read a traceback, bottom-up');
+
+  // Expansion: new Chapter 2 lessons
+  w('collections', 'deque: a double-ended queue', 'deque-3d', 'A deque in 3D', 'Add and remove at both ends. Turn on <code>maxlen</code> and watch the oldest item fall out.');
+  w('nested-data', 'Data inside data', 'nested-path', 'Find the path to any value', 'Click a value in this nested data and see the indexing that reaches it.');
 })();
