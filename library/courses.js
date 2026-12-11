@@ -9,6 +9,7 @@
  *   2. Add it to that section's `courses` list, with `ready: true` and `href`
  *      pointing at its index.html (relative to this library folder).
  * A course with `ready: false` shows as "coming soon".
+ * A section with `wrap: true` shows its full title over two lines in the side list.
  */
 window.LIBRARY_SECTIONS = [
   {
@@ -54,6 +55,6 @@ window.LIBRARY_SECTIONS = [
   { id: 'design', title: 'UX/UI Design', blurb: 'Design products that are useful, usable and beautiful.', courses: [] },
   { id: 'architecture', title: 'System Design and Software Architecture', short: 'System Design', blurb: 'Structure large systems that scale and last.', courses: [] },
   { id: 'business', title: 'Business Concepts', blurb: 'How companies work: strategy, finance, marketing and the products they sell.', courses: [] },
-  { id: 'robotics', title: 'Robotics, Drones, and IoT', short: 'Robotics, Drones & IoT', blurb: 'Software that moves and senses: robots, drones and connected devices.', courses: [] },
+  { id: 'robotics', title: 'Robotics, Drones, IoT & Autonomous Systems', wrap: true, blurb: 'Software that moves, senses and decides: robots, drones, connected devices and self-driving systems.', courses: [] },
   { id: 'misc', title: 'Miscellaneous', blurb: 'Everything else worth learning.', courses: [] }
 ];

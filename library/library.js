@@ -80,7 +80,12 @@
       var n = (s.courses || []).length;
       if (!n) b.className = 'off';
       b.appendChild(el('span', 'num', num(i + 1)));
-      b.appendChild(el('span', 'name', s.short || s.title));
+      if (s.wrap) {                               // full title over two lines, split before the last ' & '
+        var cut = s.title.lastIndexOf(' & '), nm = el('span', 'name wrap');
+        nm.appendChild(el('span', '', cut > 0 ? s.title.slice(0, cut) : s.title));
+        if (cut > 0) nm.appendChild(el('span', '', s.title.slice(cut + 1)));
+        b.appendChild(nm);
+      } else b.appendChild(el('span', 'name', s.short || s.title));
       b.appendChild(el('span', 'count', n ? String(n) : 'soon'));
       b.title = s.title;
       b.addEventListener('click', function () { onChoose(s); });
