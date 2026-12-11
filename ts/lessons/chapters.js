@@ -6,7 +6,7 @@ window.CHAPTERS = [
     id: 'basics',
     title: 'TypeScript Basics',
     summary: 'What TypeScript is and how it runs, then the everyday types: primitives, any and unknown, arrays and tuples, functions and objects.',
-    lessons: ['start', 'basic-types', 'special-types', 'arrays-tuples', 'functions', 'objects']
+    lessons: ['start', 'basic-types', 'special-types', 'arrays-tuples', 'functions', 'objects', 'type-inference', 'structural-typing']
   },
   {
     id: 'building-types',
