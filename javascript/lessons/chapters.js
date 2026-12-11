@@ -48,8 +48,8 @@ window.CHAPTERS = [
   {
     id: 'patterns',
     title: 'Design Patterns & Clean Code',
-    summary: 'Proven ways to structure code, and how to keep it fast and readable.',
-    lessons: ['patterns-performance']
+    summary: 'Creational, structural and behavioral patterns, state machines and middleware, real-world performance work, and clean code and refactoring.',
+    lessons: ['patterns-performance', 'creational-structural', 'behavioral-patterns', 'performance', 'clean-code']
   },
   {
     id: 'browser',

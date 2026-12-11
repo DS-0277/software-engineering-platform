@@ -951,4 +951,183 @@
     pick.addEventListener('change', draw);
     draw();
   });
+
+  /* ---- 9.2 decorators wrap a function like layers of an onion ---- */
+  reg('decorator-onion-3d', function (host) {
+    var layers = [
+      { name: 'withLogging', color: 0x8f87ff, on: true, note: 'logs the call' },
+      { name: 'withCache', color: 0x4fb38a, on: true, note: 'returns a saved answer if it has one' },
+      { name: 'withTiming', color: 0xe08a3c, on: false, note: 'measures how long it took' }
+    ];
+    var cache = {}, busy = false;
+    var out = el('div', { class: 'w-out' });
+    var toggles = el('div', { class: 'w-row' });
+    var arg = el('select', { class: 'w-input', style: 'min-width:0;flex:0 0 auto', 'aria-label': 'argument' }, [5, 8, 12].map(function (n) { return el('option', { value: String(n), text: 'slowSquare(' + n + ')' }); }));
+    host.appendChild(toggles);
+    host.appendChild(el('div', { class: 'w-row' }, [arg, btn('▶ Call it', call, true), btn('clear cache', function () { cache = {}; out.textContent = 'Cache cleared.'; })]));
+    var S = scene3d(host, { distance: 13, lookY: 0, rotX: 0.25, hint: 'Drag to turn · the core is the original function, untouched' });
+    host.appendChild(out);
+    if (!S) return;
+    var ball;
+    function active() { return layers.filter(function (l) { return l.on; }); }
+    function draw() {
+      toggles.innerHTML = '';
+      toggles.appendChild(el('span', { class: 'w-label', text: 'Wrappers:' }));
+      layers.forEach(function (l) { toggles.appendChild(btn((l.on ? '✓ ' : '+ ') + l.name, function () { l.on = !l.on; draw(); }, l.on)); });
+      S.clear();
+      var core = S.sphere(0.9, INK); core.position.set(0, 0, 0);
+      S.label('slowSquare', [0, -1.2, 0], 'small');
+      active().forEach(function (l, i) {
+        var r = 1.6 + i * 0.75;
+        var shell = new S.THREE.Mesh(new S.THREE.SphereGeometry(r, 32, 20, 0, Math.PI * 1.5), new S.THREE.MeshStandardMaterial({ color: l.color, transparent: true, opacity: 0.28, side: S.THREE.DoubleSide }));
+        shell.rotation.y = Math.PI * 0.75;
+        S.root.add(shell);
+        S.label(l.name, [-r * 0.72, r * 0.72, 0], 'small');
+      });
+      ball = S.sphere(0.25, GOLD); ball.position.set(-6, 0, 0);
+    }
+    function call() {
+      if (busy) return;
+      busy = true;
+      var n = +arg.value, act = active(), lines = [], cached = false;
+      var outer = act.length ? 1.6 + (act.length - 1) * 0.75 : 0.9;
+      ball.position.set(-6, 0, 0);
+      var stops = act.map(function (l, i) { return 1.6 + (act.length - 1 - i) * 0.75; });
+      var i = 0;
+      (function inward() {
+        if (i < act.length) {
+          var l = act[i];
+          S.moveTo(ball, -stops[i], 0, 0, 350).then(function () {
+            lines.push('→ ' + l.name + ': ' + l.note);
+            if (l.name === 'withCache' && cache[n] !== undefined) { cached = true; lines.push('   cache hit! returns ' + cache[n] + ' without going deeper'); out.textContent = lines.join('\n'); return back(i); }
+            out.textContent = lines.join('\n');
+            i++; inward();
+          });
+          return;
+        }
+        S.moveTo(ball, -0.9, 0, 0, 350).then(function () {
+          lines.push('→ slowSquare(' + n + ') computes ' + n * n + ' (the slow part)');
+          cache[n] = n * n;
+          out.textContent = lines.join('\n');
+          back(act.length);
+        });
+      })();
+      function back(from) {
+        S.moveTo(ball, 6, 0, 0, 700).then(function () {
+          lines.push('← result ' + n * n + ' travels back out through ' + (from === act.length ? 'every wrapper' : 'the outer wrappers'));
+          if (!cached && act.some(function (l) { return l.name === 'withCache'; })) lines.push('   (withCache saved it: call again to see a cache hit)');
+          out.textContent = lines.join('\n');
+          busy = false;
+        });
+      }
+    }
+    draw();
+    out.textContent = 'Each wrapper is a decorator: a function that takes a function and returns a new one. Call it twice.';
+  });
+
+  /* ---- 9.3 middleware: a request passes through gates ---- */
+  reg('middleware-3d', function (host) {
+    var loggedIn = true, busy = false;
+    var out = el('div', { class: 'w-out' });
+    var who = btn('user: logged in', function () { loggedIn = !loggedIn; who.textContent = loggedIn ? 'user: logged in' : 'user: guest'; }, true);
+    host.appendChild(el('div', { class: 'w-row' }, [who, btn('▶ Send GET /profile', send, true)]));
+    var S = scene3d(host, { distance: 15, lookY: 0.6, rotX: 0.3, hint: 'Drag to turn · each gate is one middleware function' });
+    host.appendChild(out);
+    if (!S) return;
+    var gates = [
+      { name: 'logger', x: -4, color: 0x8f87ff },
+      { name: 'auth', x: -1, color: 0xe08a3c },
+      { name: 'parseBody', x: 2, color: 0x5aa9e6 },
+      { name: 'handler', x: 5, color: 0x0f7b55 }
+    ];
+    var floor = S.box(14, 0.1, 2.2, SOFT); floor.position.set(0.5, -0.9, 0);
+    var meshes = gates.map(function (g) {
+      var l = S.box(0.3, 1.8, 0.3, g.color); l.position.set(g.x, 0, -0.9);
+      var r = S.box(0.3, 1.8, 0.3, g.color); r.position.set(g.x, 0, 0.9);
+      var top = S.box(0.3, 0.3, 2.1, g.color); top.position.set(g.x, 1, 0);
+      S.label(g.name, [g.x, 1.6, 0], 'small');
+      return top;
+    });
+    var ball = S.sphere(0.35, GOLD); ball.position.set(-6.5, -0.4, 0);
+    function send() {
+      if (busy) return;
+      busy = true;
+      ball.position.set(-6.5, -0.4, 0);
+      ball.material.color.setHex(GOLD);
+      var lines = [], i = 0;
+      (function next() {
+        if (i >= gates.length) { busy = false; return; }
+        var g = gates[i];
+        S.moveTo(ball, g.x, -0.4, 0, 450).then(function () {
+          var gm = meshes[i];
+          gm.material.color.setHex(GOLD);
+          setTimeout(function () { gm.material.color.setHex(g.color); }, 400);
+          if (g.name === 'logger') lines.push('logger: GET /profile at ' + new Date().toLocaleTimeString() + ' → next()');
+          if (g.name === 'auth') {
+            if (!loggedIn) {
+              lines.push('auth: no user! res.status = 401, and next() is NOT called. The chain stops here.');
+              ball.material.color.setHex(BAD);
+              out.textContent = lines.join('\n');
+              S.moveTo(ball, g.x - 2.5, 1.5, 0, 500).then(function () { busy = false; });
+              return;
+            }
+            lines.push('auth: user is ada → next()');
+          }
+          if (g.name === 'parseBody') lines.push('parseBody: nothing to parse for GET → next()');
+          if (g.name === 'handler') { lines.push('handler: res.body = { name: "ada" }  (200 OK)'); ball.material.color.setHex(OK); }
+          out.textContent = lines.join('\n');
+          i++; next();
+        });
+      })();
+    }
+    out.textContent = 'Send a request, then switch to a guest and send again.';
+  });
+
+  /* ---- 9.4 the rendering pipeline: what each kind of change costs ---- */
+  reg('render-pipeline-3d', function (host) {
+    var stages = [
+      { name: 'JavaScript', color: 0xc9b03c },
+      { name: 'Style', color: 0x8f87ff },
+      { name: 'Layout', color: 0xe08a3c },
+      { name: 'Paint', color: 0xd96aa7 },
+      { name: 'Composite', color: 0x4fb38a }
+    ];
+    var changes = {
+      width: { label: 'el.style.width = "300px"', hits: [0, 1, 2, 3, 4], note: 'Geometry changed, so every stage runs: layout for the whole affected area, then paint and composite. The most expensive kind of change.' },
+      color: { label: 'el.style.color = "red"', hits: [0, 1, 3, 4], note: 'No size or position changed, so layout is skipped. Paint still has to redraw the pixels.' },
+      transform: { label: 'el.style.transform = "translateX(40px)"', hits: [0, 1, 4], note: 'Only the compositor moves an already-painted layer, often on the GPU. Layout and paint are skipped. Animate this!' }
+    };
+    var pick = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-msg' });
+    host.appendChild(pick);
+    var S = scene3d(host, { distance: 15, lookY: 0.4, rotX: 0.3, hint: 'Drag to turn · lit stations are the work the browser must redo' });
+    host.appendChild(out);
+    if (!S) return;
+    var meshes = stages.map(function (st, i) {
+      var x = -6 + i * 3;
+      var m = S.box(2, 1.2, 1.6, 0xd9dbe6); m.position.set(x, 0, 0);
+      S.label(st.name, [x, -1.1, 0.9], 'small');
+      if (i) S.arrow(V(S, x - 1.95, 0, 0), V(S, x - 1.05, 0, 0), 0x7d86ad);
+      return m;
+    });
+    var run = 0;
+    function show(key) {
+      var my = ++run, c = changes[key];
+      pick.querySelectorAll('button').forEach(function (b) { b.className = 'btn small' + (b.dataset.k === key ? ' primary' : ''); });
+      meshes.forEach(function (m) { m.material.color.setHex(0xd9dbe6); m.scale.y = 1; });
+      out.className = 'w-msg';
+      out.textContent = c.label;
+      var i = 0;
+      (function step() {
+        if (my !== run) return;
+        if (i >= stages.length) { out.className = 'w-msg ' + (c.hits.length === 5 ? 'bad' : c.hits.length === 3 ? 'ok' : ''); out.textContent = c.label + ': ' + c.note; return; }
+        var hit = c.hits.indexOf(i) !== -1;
+        if (hit) { meshes[i].material.color.setHex(stages[i].color); meshes[i].scale.y = 1.5; }
+        i++;
+        setTimeout(step, 280);
+      })();
+    }
+    Object.keys(changes).forEach(function (k) { var b = btn(changes[k].label, function () { show(k); }); b.dataset.k = k; pick.appendChild(b); });
+    show('width');
+  });
 })();

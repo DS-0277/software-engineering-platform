@@ -128,4 +128,13 @@
   w('web-workers', 'Why the page freezes', 'worker-lanes-3d', 'Main thread vs worker, in 3D', 'The spinning cube stands for the page. Run the same heavy job in each place.');
   w('binary-data', 'Bitwise operators', 'bit-flipper', 'Flip bits, see the number');
   w('immutable-data', 'Structural sharing', 'structural-sharing-3d', 'Structural sharing, in 3D', 'An immutable update copies only the path to the change. Everything else is reused.');
+
+  // New lessons: chapter 9, patterns, performance and clean code
+  d('creational-structural', 'Three families', 'pattern-families', 'The three families of design patterns', 'Creational patterns make objects, structural patterns connect them, behavioral patterns organise how they cooperate.');
+  w('creational-structural', 'Decorator and Proxy', 'decorator-onion-3d', 'Decorators are layers, in 3D', 'Turn wrappers on and off, then call the function. The call travels in through each layer and the result travels back out.');
+  w('behavioral-patterns', 'State machines', 'fsm-explorer', 'Drive a state machine');
+  w('behavioral-patterns', 'Middleware', 'middleware-3d', 'A request through the middleware, in 3D', 'Each gate is one function. A gate either calls next() to let the request through, or answers and stops it.');
+  w('performance', 'The browser: rendering', 'render-pipeline-3d', 'What each change costs, in 3D', 'Pick a style change and see which stages of the rendering pipeline the browser has to run again.');
+  w('performance', 'The browser: rendering', 'layout-thrash', 'Layout thrashing, side by side');
+  w('clean-code', 'Refactoring safely', 'refactor-steps', 'A refactor, one safe step at a time');
 })();
