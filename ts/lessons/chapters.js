@@ -11,8 +11,8 @@ window.CHAPTERS = [
   {
     id: 'building-types',
     title: 'Building Types',
-    summary: 'Name and combine types: type aliases and interfaces, unions and literal types, narrowing, discriminated unions, intersections, and enums.',
-    lessons: ['aliases-interfaces', 'unions', 'narrowing', 'discriminated-unions', 'intersections', 'enums']
+    summary: 'Name and combine types: type aliases and interfaces, unions and literal types, narrowing, discriminated unions, intersections, enums, and advanced function types.',
+    lessons: ['aliases-interfaces', 'unions', 'narrowing', 'discriminated-unions', 'intersections', 'enums', 'advanced-functions']
   },
   {
     id: 'classes',

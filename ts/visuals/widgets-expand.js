@@ -27,4 +27,26 @@
     { code: 'class A { private id = 1 }\nclass B { private id = 1 }\nconst x: A = new B();', ok: false, why: 'Private members make classes nominal: only A (or a subclass) fits A.' },
     { code: 'const v: {} = "hello";', ok: true, why: '{} has no required properties, so every value except null and undefined fits.' }
   ]);
+
+  /* ---- 2.7 advanced function types ---- */
+  reg('fn-types-lab', function (host) {
+    typeLab(host, {
+      code: 'function pick(x: string): string;\nfunction pick(x: number): number;\nfunction pick(x: string | number) { return x; }\nconst a = pick("hi");\nconst b = pick(42);\ntype Maker = new (name: string) => { name: string };\nclass User { constructor(public name: string) {} }\nconst M: Maker = User;\nconst made = new M("Ada");',
+      note: 'Hover-style types for overloads and construct signatures. Swap the overload order and see what changes.',
+      presets: [
+        { label: 'compose', code: 'function compose<A, B, C>(f: (a: A) => B, g: (b: B) => C) {\n  return (a: A) => g(f(a));\n}\nconst len = compose((s: string) => s.length, (n: number) => n > 3);\nconst back = compose(Number, String);' },
+        { label: 'asserts', code: 'function assertNum(v: unknown): asserts v is number {\n  if (typeof v !== "number") throw new Error("no");\n}\nconst input: unknown = 5;\nconst before = input;\nassertNum(input);\nconst after = input;' },
+        { label: 'callable', code: 'function tally() { tally.n++; return tally.n; }\ntally.n = 0;\nconst t = tally;\nconst count = tally.n;' }
+      ]
+    });
+  });
+
+  regCards('fn-cards', [
+    { code: 'const f: () => void = () => 42;', ok: true, why: 'A void function type means the result is ignored, so returning 42 is allowed.' },
+    { code: 'function f(): void { return 42; }', ok: false, why: 'A function declared with : void may not return a value.' },
+    { code: 'function f(x: string): string;\nfunction f(x: number): number;\nfunction f(x: any) { return x; }\nf(true);', ok: false, why: 'No overload accepts a boolean; the implementation signature is not callable from outside.' },
+    { code: 'abstract class Base {}\ntype Ctor = new () => Base;\nconst c: Ctor = Base;', ok: false, why: 'An abstract class cannot be constructed; it fits abstract new () => Base, not new () => Base.' },
+    { code: 'class Dog { bark() {} }\nconst make: new () => Dog = Dog;\nnew make().bark();', ok: true, why: 'A class is a value with a construct signature.' },
+    { code: 'type Fn = { (x: number): number; label: string };\nconst double: Fn = (x: number) => x * 2;', ok: false, why: 'The arrow function has no label property yet. Use Object.assign to add it.' }
+  ]);
 })();
