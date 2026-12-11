@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Capstone Projects',
     summary: 'Five bigger projects that combine everything: a type-safe state store with undo, a fully typed API client with validation, a router whose parameters are read from the route strings themselves, a form library whose values and errors are inferred from the field definitions, and a workflow engine with typed state machines and sagas.',
     lessons: ['capstone-store', 'capstone-api', 'capstone-router', 'capstone-forms', 'capstone-workflow']
+  },
+  {
+    id: 'review',
+    title: 'TypeScript Interview Prep',
+    summary: 'Get ready for TypeScript interviews: "does this compile?" puzzles, rebuilding utility types, typing tricky helpers, and explaining the type system out loud.',
+    lessons: ['ts-interview']
   }
 ];
