@@ -95,4 +95,8 @@
   // Expansion: new Chapter 2 lessons
   w('collections', 'deque: a double-ended queue', 'deque-3d', 'A deque in 3D', 'Add and remove at both ends. Turn on <code>maxlen</code> and watch the oldest item fall out.');
   w('nested-data', 'Data inside data', 'nested-path', 'Find the path to any value', 'Click a value in this nested data and see the indexing that reaches it.');
+
+  // Expansion: new Chapter 3 lessons
+  w('functools', 'cache and lru_cache', 'lru-lab', 'Watch an LRU cache fill and evict', 'Call the function with different numbers and see hits, misses and evictions.');
+  w('functional', 'Building pipelines', 'pipe-builder', 'A pipeline of pure steps');
 })();

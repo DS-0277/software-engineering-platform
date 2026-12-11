@@ -120,4 +120,73 @@
     host.appendChild(tree);
     host.appendChild(out);
   });
+
+  /* ---- 3.6 lru_cache, slot by slot ---- */
+  reg('lru-lab', function (host) {
+    var MAX = 3, cache = [], hits = 0, misses = 0;
+    var slots = el('div', { class: 'w-row', style: 'gap:8px;margin:10px 0' });
+    var out = el('div', { class: 'w-out' });
+    var row = el('div', { class: 'w-row' });
+    function call(n) {
+      var i = cache.indexOf(n), line;
+      if (i >= 0) { hits++; cache.splice(i, 1); cache.push(n); line = 'square(' + n + ')  →  ' + n * n + '   HIT: answered from the cache, and ' + n + ' becomes the most recently used.'; }
+      else {
+        misses++;
+        var ev = cache.length >= MAX ? cache.shift() : null;
+        cache.push(n);
+        line = 'square(' + n + ')  →  ' + n * n + '   MISS: the function body runs.' + (ev !== null ? ' The cache is full, so the least recently used entry, ' + ev + ', is evicted.' : '');
+      }
+      draw(line, n);
+    }
+    function draw(line, last) {
+      slots.innerHTML = '';
+      slots.appendChild(el('span', { class: 'w-label', text: 'least recent →' }));
+      for (var k = 0; k < MAX; k++) {
+        var n = cache[k];
+        slots.appendChild(el('div', { class: 'w-cell' + (n === last ? ' on' : n === undefined ? ' dim' : ''), style: 'min-width:70px;height:46px', html: n === undefined ? 'empty' : n + ' → ' + n * n + '<span class="idx">slot ' + (k + 1) + '</span>' }));
+      }
+      slots.appendChild(el('span', { class: 'w-label', text: '← most recent' }));
+      out.textContent = '@lru_cache(maxsize=' + MAX + ')\n' + (line || 'Call square(n) with different numbers.') + '\ncache_info(): hits=' + hits + ', misses=' + misses + ', currsize=' + cache.length;
+    }
+    [1, 2, 3, 4, 5].forEach(function (n) { row.appendChild(btn('square(' + n + ')', function () { call(n); })); });
+    row.appendChild(resetBtn(function () { cache = []; hits = misses = 0; draw(); }));
+    host.appendChild(row);
+    host.appendChild(slots);
+    host.appendChild(out);
+    draw();
+  });
+
+  /* ---- 3.7 build a pipeline from small pure steps ---- */
+  reg('pipe-builder', function (host) {
+    var data = ['  Banana', 'apple ', '', 'cherry', 'apple', '  fig', 'Banana'];
+    var steps = [
+      { name: 'strip', code: '[s.strip() for s in xs]', fn: function (xs) { return xs.map(function (s) { return s.trim(); }); } },
+      { name: 'drop_blank', code: '[s for s in xs if s]', fn: function (xs) { return xs.filter(Boolean); } },
+      { name: 'lower', code: '[s.lower() for s in xs]', fn: function (xs) { return xs.map(function (s) { return s.toLowerCase(); }); } },
+      { name: 'unique', code: 'list(dict.fromkeys(xs))', fn: function (xs) { return xs.filter(function (s, i) { return xs.indexOf(s) === i; }); } },
+      { name: 'sort', code: 'sorted(xs)', fn: function (xs) { return xs.slice().sort(); } }
+    ];
+    var on = [true, true, true, true, true];
+    var chips = el('div', { class: 'w-row' });
+    var flow = el('div', { style: 'font:13.5px/1.6 var(--mono);margin-top:8px' });
+    function py(xs) { return '[' + xs.map(function (s) { return "'" + s + "'"; }).join(', ') + ']'; }
+    function draw() {
+      chips.innerHTML = '';
+      chips.appendChild(el('span', { class: 'w-label', text: 'Steps (click to switch off/on):' }));
+      steps.forEach(function (st, i) { chips.appendChild(el('span', { class: 'w-chip' + (on[i] ? ' on' : ''), text: st.name, onclick: function () { on[i] = !on[i]; draw(); } })); });
+      flow.innerHTML = '';
+      var xs = data;
+      flow.appendChild(el('div', { style: 'padding:4px 8px;background:#eef0fb;border-radius:6px', text: 'input:  ' + py(xs) }));
+      steps.forEach(function (st, i) {
+        if (!on[i]) return;
+        xs = st.fn(xs);
+        flow.appendChild(el('div', { style: 'color:#6b7299;padding-left:14px', text: '↓ ' + st.name + ':  ' + st.code }));
+        flow.appendChild(el('div', { style: 'padding:4px 8px;background:#eef0fb;border-radius:6px', text: py(xs) }));
+      });
+      flow.appendChild(el('div', { class: 'w-msg ok', style: 'margin-top:6px', text: 'Each step is a small pure function: it returns a new list and never changes its input. Switch steps off to see what each one contributes.' }));
+    }
+    host.appendChild(chips);
+    host.appendChild(flow);
+    draw();
+  });
 })();

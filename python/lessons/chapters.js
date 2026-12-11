@@ -18,7 +18,7 @@ window.CHAPTERS = [
     id: 'functions',
     title: 'Functions',
     summary: 'Write your own functions, master every kind of argument, understand scope and closures, pass functions around, and think recursively.',
-    lessons: ['functions', 'arguments', 'scope', 'higher-order', 'recursion']
+    lessons: ['functions', 'arguments', 'scope', 'higher-order', 'recursion', 'functools', 'functional']
   },
   {
     id: 'errors-files',
