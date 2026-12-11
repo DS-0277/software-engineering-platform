@@ -17,12 +17,17 @@ function loadAssets(file) {
 }
 const gunzip = (b64) => zlib.gunzipSync(Buffer.from(b64, 'base64'));
 
-// the browser build checks globalThis.process to decide if it runs in Node; hide it while starting
+// the browser build checks globalThis.process to decide if it runs in Node; hide it while starting.
+// Other test files may have made a fake globalThis.window, which it would mistake for a page: hide that too.
 async function asBrowser(fn) {
-  const saved = globalThis.process;
-  Object.defineProperty(globalThis, 'process', { value: undefined, configurable: true, writable: true });
+  const hide = ['process', 'window', 'document'];
+  const saved = hide.map((k) => Object.getOwnPropertyDescriptor(globalThis, k));
+  hide.forEach((k) => Object.defineProperty(globalThis, k, { value: undefined, configurable: true, writable: true }));
   try { return await fn(); } finally {
-    Object.defineProperty(globalThis, 'process', { value: saved, configurable: true, writable: true });
+    hide.forEach((k, i) => {
+      if (saved[i]) Object.defineProperty(globalThis, k, saved[i]);
+      else delete globalThis[k];
+    });
   }
 }
 
