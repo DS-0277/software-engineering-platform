@@ -96,4 +96,7 @@
   // Expansion: Chapter 4
   w('variance', 'Subtypes, quickly', 'variance-3d', 'Which way does the arrow point?', 'The arrow means "can be used as". Wrapping a type can keep the arrow, flip it, or remove it.');
   w('inference-tricks', 'NoInfer: check here', 'inference-steer-lab', 'The inference lab', 'The real compiler shows what each T became.');
+  // Expansion: Chapter 5
+  w('variadic-tuples', 'First, last and the rest', 'tuple-lab', 'The tuple lab', 'The real compiler shows every derived type.');
+  w('branded-types', 'Smart constructors', 'brand-cards', 'Does the brand let it through?');
 })();

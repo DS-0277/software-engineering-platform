@@ -166,4 +166,26 @@
       ]
     });
   });
+
+  /* ---- 5.7 variadic tuples lab ---- */
+  reg('tuple-lab', function (host) {
+    typeLab(host, {
+      code: 'type Args = [id: number, name: string, admin: boolean];\ntype First = Args extends [infer H, ...unknown[]] ? H : never;\ntype Rest = Args extends [unknown, ...infer R] ? R : never;\ntype Joined = [...Args, ...[when: Date]];\ntype Count = Joined["length"];',
+      note: 'Change Args and watch every derived type follow.',
+      presets: [
+        { label: 'concat', code: 'function concat<A extends unknown[], B extends unknown[]>(a: [...A], b: [...B]): [...A, ...B] {\n  return [...a, ...b];\n}\nconst x = concat([1, "a"], [true]);\nconst y = concat([], [1n]);' },
+        { label: 'partial', code: 'function partial<A extends unknown[], B extends unknown[], R>(fn: (...args: [...A, ...B]) => R, ...first: A) {\n  return (...rest: B) => fn(...first, ...rest);\n}\nconst f = (a: number, b: string, c: boolean) => a + b + c;\nconst p1 = partial(f, 1);\nconst p2 = partial(f, 1, "x");' },
+        { label: 'curry', code: 'type Curried<A extends unknown[], R> = A extends [infer F, ...infer Rest] ? (arg: F) => Curried<Rest, R> : R;\ndeclare function curry<A extends unknown[], R>(fn: (...a: A) => R): Curried<A, R>;\nconst c = curry((a: number, b: string) => a + b.length);\nconst step = c(1);' }
+      ]
+    });
+  });
+
+  /* ---- 5.8 brands: will it type-check? ---- */
+  regCards('brand-cards', [
+    { code: 'declare const b: unique symbol;\ntype UserId = string & { readonly [b]: "User" };\nconst id: UserId = "u-1";', ok: false, why: 'A plain string has no brand. Only a constructor (with a cast) can make a UserId.' },
+    { code: 'declare const b: unique symbol;\ntype UserId = string & { readonly [b]: "User" };\nconst id = "u-1" as UserId;\nconst s: string = id;', ok: true, why: 'A branded string is still a string, so it can be used anywhere a string is expected.' },
+    { code: 'declare const b: unique symbol;\ntype Cm = number & { readonly [b]: "cm" };\nconst x = 5 as Cm;\nconst y: Cm = x * 2;', ok: false, why: 'Arithmetic gives a plain number: the brand is lost.' },
+    { code: 'declare const b: unique symbol;\ntype A = string & { readonly [b]: "A" };\ntype B = string & { readonly [b]: "B" };\nconst a = "x" as A;\nconst bb: B = a;', ok: false, why: 'Different brand names make the types incompatible.' },
+    { code: 'declare const t: unique symbol;\ndeclare const n: unique symbol;\ntype Trimmed = string & { readonly [t]: true };\ntype NonEmpty = string & { readonly [n]: true };\nconst v = "hi" as Trimmed & NonEmpty;\nconst only: Trimmed = v;', ok: true, why: 'A value with more brands still fits a type that asks for fewer.' }
+  ]);
 })();
