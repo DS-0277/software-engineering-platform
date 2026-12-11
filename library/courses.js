@@ -54,6 +54,6 @@ window.LIBRARY_SECTIONS = [
   { id: 'design', title: 'UX/UI Design', blurb: 'Design products that are useful, usable and beautiful.', courses: [] },
   { id: 'architecture', title: 'System Design and Software Architecture', short: 'System Design', blurb: 'Structure large systems that scale and last.', courses: [] },
   { id: 'business', title: 'Business Concepts', blurb: 'How companies work: strategy, finance, marketing and the products they sell.', courses: [] },
-  { id: 'robotics', title: 'Robotics, Drones, and IoT', short: 'Robotics, Drones & IoT', blurb: 'Software that moves and senses: robots, drones and connected devices.', courses: [] },
+  { id: 'robotics', title: 'Robotics, Drones, IoT & Autonomous Systems', short: 'Robotics & Autonomy', blurb: 'Software that moves, senses and decides: robots, drones, connected devices and self-driving systems.', courses: [] },
   { id: 'misc', title: 'Miscellaneous', blurb: 'Everything else worth learning.', courses: [] }
 ];
