@@ -1130,4 +1130,104 @@
     Object.keys(changes).forEach(function (k) { var b = btn(changes[k].label, function () { show(k); }); b.dataset.k = k; pick.appendChild(b); });
     show('width');
   });
+
+  /* ---- 10.6 the critical rendering path, from bytes to pixels ---- */
+  reg('critical-path-3d', function (host) {
+    var steps = [
+      { t: 'The browser receives HTML and CSS text.', show: ['html', 'css'] },
+      { t: 'The HTML is parsed into the DOM tree, the CSS into the CSSOM.', show: ['html', 'css', 'dom', 'cssom'] },
+      { t: 'They combine into the render tree: only visible nodes, with their styles. (display:none and <head> are left out.)', show: ['dom', 'cssom', 'render'] },
+      { t: 'Layout works out the size and position of every box.', show: ['render', 'layout'] },
+      { t: 'Paint fills in pixels; composite stacks the layers on screen. The page appears!', show: ['layout', 'paint'] }
+    ];
+    var at = 0;
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(el('div', { class: 'w-row' }, [btn('◀ Back', function () { if (at > 0) { at--; draw(); } }), btn('Next ▶', function () { if (at < steps.length - 1) { at++; draw(); } }, true), resetBtn(function () { at = 0; draw(); })]));
+    var S = scene3d(host, { distance: 20, lookY: 0.8, rotX: 0.25, hint: 'Drag to turn' });
+    host.appendChild(out);
+    if (!S) return;
+    function tree(ox, oy, color, labels, dim) {
+      var pts = [[0, 1.5], [-1.4, 0.3], [1.4, 0.3], [-2, -0.9], [-0.8, -0.9], [1.4, -0.9]];
+      var parent = [-1, 0, 0, 1, 1, 2];
+      pts.forEach(function (p, i) {
+        if (dim && dim.indexOf(i) !== -1) return;
+        var m = S.box(0.8, 0.4, 0.4, color); m.position.set(ox + p[0], oy + p[1], 0);
+        if (labels[i]) S.label(labels[i], [ox + p[0], oy + p[1], 0.3], 'small');
+        if (parent[i] >= 0 && !(dim && dim.indexOf(parent[i]) !== -1)) S.line([[ox + pts[parent[i]][0], oy + pts[parent[i]][1] - 0.2, 0], [ox + p[0], oy + p[1] + 0.2, 0]], 0x9aa3c7);
+      });
+    }
+    function draw() {
+      var st = steps[at], on = function (k) { return st.show.indexOf(k) !== -1; };
+      S.clear();
+      if (on('html')) { var h = S.box(2.2, 2.6, 0.15, 0xffffff); h.position.set(-7, 2, 0); S.label('index.html', [-7, 3.6, 0], 'small'); S.label('<h1>Hi</h1>', [-7, 2, 0.2], 'small'); }
+      if (on('css')) { var c = S.box(2.2, 2.6, 0.15, 0xffffff); c.position.set(-7, -1.6, 0); S.label('style.css', [-7, 0, 0], 'small'); S.label('h1 {color: …}', [-7, -1.6, 0.2], 'small'); }
+      if (on('dom')) { tree(-2.5, 2.4, 0x8f87ff, ['html', 'head', 'body', 'title', '', 'h1']); S.label('DOM', [-4.6, 3.9, 0], 'small'); }
+      if (on('cssom')) { tree(-2.5, -2.2, 0xe08a3c, ['rules', 'body', 'h1', '', '', 'p']); S.label('CSSOM', [-4.6, -0.7, 0], 'small'); }
+      if (on('render')) { tree(3, 0.2, 0x4fb38a, ['body', '', 'h1', '', '', 'text'], [1, 3, 4]); S.label('render tree', [3, 2.3, 0], 'small'); }
+      if (on('layout')) {
+        var frame = S.box(3.4, 3, 0.1, 0xf1f2f7); frame.position.set(7.2, 0.4, -0.1);
+        [[7.2, 1.4, 3, 0.6], [7.2, 0.3, 3, 1.2], [6.5, -0.7, 1.6, 0.5]].forEach(function (r) { var m = S.box(r[2], r[3], 0.12, on('paint') ? 0x4f46e5 : 0xffffff); m.position.set(r[0], r[1], 0); if (!on('paint')) { m.material.transparent = true; m.material.opacity = 0.6; } });
+        S.label(on('paint') ? 'painted pixels' : 'layout boxes', [7.2, 2.3, 0], 'small');
+      }
+      if (on('html') && on('dom')) S.arrow(V(S, -5.7, 0.2, 0), V(S, -4.8, 0.2, 0), 0x7d86ad);
+      if (on('dom') && on('render')) S.arrow(V(S, -0.3, 0.2, 0), V(S, 1.3, 0.2, 0), 0x7d86ad);
+      if (on('render') && on('layout')) S.arrow(V(S, 4.6, 0.2, 0), V(S, 5.4, 0.2, 0), 0x7d86ad);
+      out.textContent = 'Step ' + (at + 1) + '/' + steps.length + ': ' + st.t;
+    }
+    draw();
+  });
+
+  /* ---- 10.8 security: origins, cookies and a forged request ---- */
+  reg('same-origin-3d', function (host) {
+    var sameSite = 'None', busy = false;
+    var out = el('div', { class: 'w-out' });
+    var pick = el('select', { class: 'w-input', style: 'min-width:0;flex:0 0 auto', 'aria-label': 'SameSite' }, ['None', 'Lax', 'Strict'].map(function (v) { return el('option', { value: v, text: 'session cookie: SameSite=' + v }); }));
+    pick.addEventListener('change', function () { sameSite = pick.value; });
+    host.appendChild(el('div', { class: 'w-row' }, [
+      pick,
+      btn('Visit bank.com yourself', function () { go('self'); }),
+      btn('evil.com sends POST /transfer', function () { go('csrf'); }, true),
+      btn('evil.com tries to READ your account', function () { go('read'); })
+    ]));
+    var S = scene3d(host, { distance: 16, lookY: 1, rotX: 0.3, hint: 'Drag to turn' });
+    host.appendChild(out);
+    if (!S) return;
+    function house(x, color, name) {
+      var b = S.box(2.6, 1.8, 2, color); b.position.set(x, 0, 0);
+      var r = new S.THREE.Mesh(new S.THREE.ConeGeometry(2, 1.1, 4), new S.THREE.MeshStandardMaterial({ color: 0x3a3f8f })); r.position.set(x, 1.45, 0); r.rotation.y = Math.PI / 4; S.root.add(r);
+      S.label(name, [x, -1.3, 1.1], 'small');
+    }
+    house(-5, 0xc7cbf3, 'bank.com (server)');
+    house(5, 0xf3b7b0, 'evil.com page');
+    var you = S.box(1.6, 1.1, 1, 0xd9dbe6); you.position.set(0, 3.2, 0); S.label('your browser', [0, 4.1, 0], 'small');
+    var cookie = S.sphere(0.25, GOLD); cookie.position.set(0.9, 3.2, 0.6); S.label('cookie', [1.4, 3.6, 0.6], 'small');
+    var packet = S.box(0.7, 0.45, 0.45, 0x5aa9e6); packet.visible = false;
+    function go(kind) {
+      if (busy) return;
+      busy = true;
+      var from = kind === 'self' ? [0, 3.2] : [5, 1.6];
+      packet.visible = true; packet.material.color.setHex(0x5aa9e6);
+      packet.position.set(from[0], from[1], 0);
+      var withCookie = kind === 'self' || (kind === 'csrf' && sameSite === 'None') || (kind === 'read' && sameSite === 'None');
+      cookie.visible = true;
+      S.moveTo(packet, 0, 2.6, 0, 500).then(function () {
+        if (withCookie) cookie.position.set(0, 2.9, 0.4);
+        return S.moveTo(packet, -5, 0.6, 0, 700);
+      }).then(function () {
+        if (kind === 'self') { out.textContent = 'You are on bank.com, so the browser sends the cookie with every SameSite setting. The bank sees a logged-in request. ✓'; }
+        else if (kind === 'csrf') {
+          if (withCookie) { packet.material.color.setHex(BAD); out.textContent = 'SameSite=None: the browser attaches bank.com\'s cookie even though evil.com started the request. The bank thinks YOU asked for the transfer. This is CSRF.'; }
+          else { packet.material.color.setHex(OK); out.textContent = 'SameSite=' + sameSite + ': a cross-site POST goes WITHOUT the cookie, so the bank sees an anonymous request and refuses it. CSRF blocked. (Lax still sends cookies when you click a normal link to the bank.)'; }
+        } else {
+          return S.moveTo(packet, 5, 1.6, 0, 700).then(function () {
+            packet.material.color.setHex(OK);
+            out.textContent = 'The request may reach the bank, but the SAME-ORIGIN POLICY stops evil.com\'s script from reading the response, unless bank.com sends CORS headers allowing evil.com. CORS relaxes this rule; it does not add protection.';
+          });
+        }
+      }).then(function () {
+        setTimeout(function () { packet.visible = false; cookie.position.set(0.9, 3.2, 0.6); busy = false; }, 900);
+      });
+    }
+    out.textContent = 'You are logged in to bank.com, so your browser holds its session cookie. Now you visit evil.com in another tab...';
+  });
 })();

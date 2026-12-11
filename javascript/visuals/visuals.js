@@ -137,4 +137,14 @@
   w('performance', 'The browser: rendering', 'render-pipeline-3d', 'What each change costs, in 3D', 'Pick a style change and see which stages of the rendering pipeline the browser has to run again.');
   w('performance', 'The browser: rendering', 'layout-thrash', 'Layout thrashing, side by side');
   w('clean-code', 'Refactoring safely', 'refactor-steps', 'A refactor, one safe step at a time');
+
+  // New lessons: chapter 10, the browser
+  w('forms-validation', 'Built-in validation', 'validity-lab', 'Turn validation rules on and off');
+  w('canvas-animation', 'Move by time', 'fps-compare', 'Per frame vs per second');
+  w('rendering', 'From HTML to pixels', 'critical-path-3d', 'From bytes to pixels, in 3D', 'Step through how the browser turns two text files into a page on screen.');
+  w('rendering', 'Loading scripts', 'script-timeline', 'When does the script download and run?');
+  w('accessibility', 'Semantic HTML first', 'a11y-tree', 'What a screen reader gets');
+  w('accessibility', 'Color, contrast', 'contrast-checker', 'Check a color pair');
+  w('web-security', 'Cross-site scripting', 'xss-sandbox', 'What innerHTML does with hostile text');
+  w('web-security', 'CSRF, CORS', 'same-origin-3d', 'Cookies, CSRF and the same-origin policy, in 3D', 'Pick a SameSite setting, then let evil.com try its tricks.');
 })();

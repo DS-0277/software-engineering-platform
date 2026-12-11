@@ -54,8 +54,8 @@ window.CHAPTERS = [
   {
     id: 'browser',
     title: 'JavaScript in the Browser',
-    summary: 'Change web pages, react to clicks and typing, and use the features built into the browser.',
-    lessons: ['dom', 'events', 'browser-apis']
+    summary: 'Change web pages, react to events, handle forms, draw and animate on a canvas, understand rendering, and build pages that are accessible and secure.',
+    lessons: ['dom', 'events', 'browser-apis', 'forms-validation', 'canvas-animation', 'rendering', 'accessibility', 'web-security']
   },
   {
     id: 'capstone',
