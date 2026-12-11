@@ -441,4 +441,121 @@
     { code: 'interface Attrs { p: {}; label: { htmlFor: string } }\nfunction Text<T extends keyof Attrs>(p: { as: T; text: string } & Attrs[T]) { return ""; }\nText({ as: "p", text: "Hi" });', ok: true, why: 'A paragraph needs no extra attributes.' },
     { code: 'function Badge(p: { text: string; tone?: "good" | "bad" }) { return ""; }\ntype Props = Parameters<typeof Badge>[0];\nconst x: Props = { text: "x", tone: "ok" };', ok: false, why: 'The extracted props keep the tone union, so "ok" is rejected.' }
   ]);
+
+  /* ---- 9.1 the compiler pipeline in 3D ---- */
+  reg('compiler-pipeline-3d', function (host) {
+    var PROGRAMS = {
+      'let total: number = "5";': {
+        scanner: 'keyword  let\nname     total\npunct    :\nkeyword  number\npunct    =\nstring   "5"\npunct    ;',
+        parser: 'SourceFile\n└─ VariableStatement\n   └─ VariableDeclaration\n      ├─ name: Identifier "total"\n      ├─ type: NumberKeyword\n      └─ initializer: StringLiteral "5"',
+        binder: 'file scope:\n  total → symbol (value: let) declared at line 1',
+        checker: 'declared type of total: number\ntype of "5": "5" (widened to string)\nis string assignable to number?  NO\n→ error TS2322: Type \'string\' is not assignable to type \'number\'.',
+        emitter: 'let total = "5";\n// (emitted anyway unless noEmitOnError is on)'
+      },
+      'function double(n: number) { return n * 2; }': {
+        scanner: 'keyword  function\nname     double\npunct    (\nname     n\npunct    :\nkeyword  number\npunct    )\npunct    {\nkeyword  return\nname     n\npunct    *\nnumber   2\npunct    ;\npunct    }',
+        parser: 'SourceFile\n└─ FunctionDeclaration "double"\n   ├─ Parameter n: NumberKeyword\n   └─ Block\n      └─ ReturnStatement\n         └─ BinaryExpression *\n            ├─ Identifier n\n            └─ NumericLiteral 2',
+        binder: 'file scope:\n  double → symbol (value: function)\nfunction scope of double:\n  n → symbol (parameter)',
+        checker: 'type of n: number\ntype of n * 2: number\nreturn type inferred: number\ndouble: (n: number) => number\n✓ no errors',
+        emitter: 'function double(n) { return n * 2; }'
+      },
+      'interface P { x: number }\nconst p: P = { x: 1 };': {
+        scanner: 'keyword  interface\nname     P\npunct    {\nname     x\npunct    :\nkeyword  number\npunct    }\nkeyword  const\nname     p\npunct    :\nname     P\npunct    =\npunct    {\nname     x\npunct    :\nnumber   1\npunct    }\npunct    ;',
+        parser: 'SourceFile\n├─ InterfaceDeclaration "P"\n│  └─ PropertySignature x: NumberKeyword\n└─ VariableStatement\n   └─ VariableDeclaration "p"\n      ├─ type: TypeReference P\n      └─ initializer: ObjectLiteral { x: 1 }',
+        binder: 'file scope:\n  P → symbol (type: interface)\n  p → symbol (value: const)',
+        checker: 'P = { x: number }\ntype of { x: 1 }: { x: number }\nfresh object literal: excess property check ✓\nassignable ✓',
+        emitter: 'const p = { x: 1 };\n// the interface is gone: types emit nothing'
+      }
+    };
+    var STAGES = [
+      { key: 'scanner', label: 'Scanner', color: 0x8f87ff, what: 'text → tokens' },
+      { key: 'parser', label: 'Parser', color: 0x3178c6, what: 'tokens → syntax tree' },
+      { key: 'binder', label: 'Binder', color: 0x22a06b, what: 'tree → symbols and scopes' },
+      { key: 'checker', label: 'Checker', color: 0xd97706, what: 'types for every expression' },
+      { key: 'emitter', label: 'Emitter', color: 0xd64545, what: 'JavaScript (and .d.ts)' }
+    ];
+    host.appendChild(el('p', { class: 'w-note', html: 'Pick a program, then send it through the compiler. Click a stage (or press <b>Next stage</b>) to see what that stage produces.' }));
+    var progRow = el('div', { class: 'w-row' });
+    host.appendChild(progRow);
+    var S = scene3d(host, { distance: 14, lookY: 0.4, rotX: 0.35, rotY: 0.25, hint: 'Drag to turn' });
+    var stageRow = el('div', { class: 'w-row' });
+    host.appendChild(stageRow);
+    var out = el('pre', { class: 'w-code', style: 'min-height:150px' });
+    host.appendChild(out);
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var current = Object.keys(PROGRAMS)[0], stageIx = -1, blocks = [], packet = null, progBtns = [], stageBtns = [];
+    if (S) {
+      STAGES.forEach(function (st, i) {
+        var b = S.box(1.7, 1.2, 1.4, st.color, 0.35);
+        b.position.set(-6 + i * 3, 0, 0);
+        blocks.push(b);
+        S.label(st.label, [-6 + i * 3, 1.15, 0], 'small');
+        if (i < STAGES.length - 1) S.arrow([-6 + i * 3 + 0.95, 0, 0], [-6 + (i + 1) * 3 - 0.95, 0, 0], 0x8a91a8);
+      });
+      packet = S.sphere(0.32, 0xffffff);
+      packet.position.set(-8.2, 0, 0);
+    }
+    function show(i) {
+      stageIx = i;
+      var st = STAGES[i];
+      stageBtns.forEach(function (b, j) { b.className = 'btn small' + (j === i ? ' primary' : ''); });
+      blocks.forEach(function (b, j) { b.material.opacity = j === i ? 0.95 : j < i ? 0.6 : 0.3; });
+      out.textContent = PROGRAMS[current][st.key];
+      msg.textContent = st.label + ': ' + st.what + '.';
+      msg.className = 'w-msg ' + (st.key === 'checker' && /error/.test(PROGRAMS[current].checker) ? 'bad' : 'ok');
+      if (S && packet) S.moveTo(packet, -6 + i * 3, 0, 0, 450);
+    }
+    function pickProgram(code) {
+      current = code;
+      progBtns.forEach(function (b) { b.className = 'btn small' + (b._code === code ? ' primary' : ''); });
+      if (S && packet) packet.position.set(-8.2, 0, 0);
+      blocks.forEach(function (b) { b.material.opacity = 0.35; });
+      stageBtns.forEach(function (b) { b.className = 'btn small'; });
+      stageIx = -1;
+      out.textContent = code;
+      msg.textContent = 'This is the text of the file. Press Next stage.';
+      msg.className = 'w-msg';
+    }
+    Object.keys(PROGRAMS).forEach(function (code) {
+      var b = btn(code.split('\n')[0].slice(0, 34) + (code.length > 34 ? '…' : ''), function () { pickProgram(code); });
+      b._code = code; progBtns.push(b); progRow.appendChild(b);
+    });
+    STAGES.forEach(function (st, i) {
+      var b = btn(st.label, function () { show(i); });
+      stageBtns.push(b); stageRow.appendChild(b);
+    });
+    stageRow.appendChild(btn('Next stage', function () { show(Math.min(stageIx + 1, STAGES.length - 1)); }, true));
+    pickProgram(current);
+  });
+
+  /* ---- 9.2 union sizes multiply ---- */
+  reg('union-multiplier', function (host) {
+    var parts = [{ name: 'Size', n: 5 }, { name: 'Color', n: 4 }, { name: 'Shade', n: 5 }];
+    host.appendChild(el('p', { class: 'w-note', html: 'A template literal type like <code>`${Size}-${Color}-${Shade}`</code> has one member for every combination. Change the union sizes and watch the total, and the work the checker does when it compares two such unions.' }));
+    var grid = el('div', { style: 'display:grid;grid-template-columns:90px 1fr 50px;gap:6px 10px;align-items:center;margin:8px 0' });
+    host.appendChild(grid);
+    var code = el('pre', { class: 'w-code' });
+    host.appendChild(code);
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var outs = [];
+    function draw() {
+      var total = parts.reduce(function (a, p) { return a * p.n; }, 1);
+      outs.forEach(function (o, i) { o.textContent = parts[i].n; });
+      code.textContent = parts.map(function (p) { return 'type ' + p.name + ' = /* ' + p.n + ' members */;'; }).join('\n') + '\ntype ClassName = `' + parts.map(function (p) { return '${' + p.name + '}'; }).join('-') + '`;   // ' + total.toLocaleString('en-US') + ' members';
+      var pairs = total * total;
+      msg.textContent = total.toLocaleString('en-US') + ' members. Comparing two such unions can take up to ' + pairs.toLocaleString('en-US') + ' checks.' + (total > 100000 ? ' TypeScript refuses: "Expression produces a union type that is too complex to represent" (the limit is 100,000).' : total > 5000 ? ' This will be noticeably slow.' : '');
+      msg.className = 'w-msg ' + (total > 100000 ? 'bad' : 'ok');
+    }
+    parts.forEach(function (p) {
+      var o = el('span', { text: String(p.n) });
+      outs.push(o);
+      var r = el('input', { type: 'range', min: '1', max: '60', value: String(p.n), oninput: function (e) { p.n = Number(e.target.value); draw(); } });
+      grid.appendChild(el('code', { text: p.name }));
+      grid.appendChild(r);
+      grid.appendChild(o);
+    });
+    draw();
+  });
 })();

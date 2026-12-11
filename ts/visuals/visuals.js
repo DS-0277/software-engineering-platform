@@ -109,4 +109,7 @@
   w('typed-i18n', 'Placeholders read from the text', 'i18n-lab', 'The placeholder lab', 'The real compiler reads the placeholders out of each message.');
   w('di-container', 'Lifetimes and cycles', 'di-graph-3d', 'Watch a container resolve', 'Each box is a service. The container builds what a service needs before the service itself.');
   w('component-props', 'Props that depend on each other', 'props-cards', 'Will these props type-check?');
+  // Expansion: Chapter 9
+  w('how-tsc-works', 'The pipeline', 'compiler-pipeline-3d', 'Send a program through the compiler', 'Five stages, each producing something new. Only the checker needs the whole program.');
+  w('errors-performance', 'What makes checking slow', 'union-multiplier', 'Union sizes multiply');
 })();
