@@ -221,4 +221,230 @@
     host.appendChild(cols);
     draw();
   });
+
+  /* ---- 5.8 command pattern: done and undone stacks ---- */
+  reg('undo-stacks', function (host) {
+    var words = ['Hello', 'brave', 'new', 'world', 'again'];
+    var doc = [], done = [], undone = [], k = 0;
+    var docBox = el('div', { class: 'w-out', style: 'font-size:16px' });
+    var stacks = el('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0' });
+    var msg = el('div', { class: 'w-msg' });
+    function col(title, list, color) {
+      var c = el('div', { style: 'border:1px solid #d7dbf0;border-radius:8px;padding:8px;min-height:120px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;background:#fafbff' });
+      list.forEach(function (w, i) { c.appendChild(el('div', { style: 'padding:3px 8px;border-radius:6px;color:#fff;font:13px var(--mono);background:' + color + (i === list.length - 1 ? ';outline:2px solid #c98a00' : ''), text: 'Insert("' + w + '")' })); });
+      return el('div', null, [el('div', { class: 'w-label', text: title + ' (top is last)' }), c]);
+    }
+    function draw(text) {
+      docBox.textContent = 'doc: ' + (doc.join(' ') || '(empty)');
+      stacks.innerHTML = '';
+      stacks.appendChild(col('history: done', done, '#4f46e5'));
+      stacks.appendChild(col('redo stack: undone', undone, '#8d95b8'));
+      msg.textContent = text || 'Each command knows how to do and undo itself.';
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [
+      btn('run(Insert)', function () { if (k >= words.length) k = 0; var w = words[k++]; doc.push(w); done.push(w); var cleared = undone.length; undone = []; draw('run: do() the command, push it on history' + (cleared ? ', and clear the redo stack (a new action makes old redos meaningless).' : '.')); }, true),
+      btn('undo()', function () { if (!done.length) return draw('Nothing to undo.'); var w = done.pop(); doc.pop(); undone.push(w); draw('undo: pop from history, call its undo(), push it on the redo stack.'); }),
+      btn('redo()', function () { if (!undone.length) return draw('Nothing to redo.'); var w = undone.pop(); doc.push(w); done.push(w); draw('redo: pop from the redo stack, call do() again, push it back on history.'); }),
+      resetBtn(function () { doc = []; done = []; undone = []; k = 0; draw(); })
+    ]));
+    host.appendChild(docBox);
+    host.appendChild(stacks);
+    host.appendChild(msg);
+    draw();
+  });
+
+  /* ---- 6.6 groupby only groups neighbours ---- */
+  reg('groupby-viz', function (host) {
+    var data = ['cat', 'cow', 'dog', 'cobra', 'duck', 'ant', 'crow', 'deer'];
+    var sorted = false;
+    var COLORS = { a: '#0f7b55', c: '#4f46e5', d: '#c98a00' };
+    var row = el('div', { class: 'w-row', style: 'gap:6px;margin:10px 0;align-items:flex-end' });
+    var out = el('div', { class: 'w-out' });
+    var tog = btn('sorted first: off', function () { sorted = !sorted; tog.textContent = 'sorted first: ' + (sorted ? 'on' : 'off'); draw(); }, true);
+    function draw() {
+      var xs = sorted ? data.slice().sort() : data.slice();
+      var groups = [];
+      xs.forEach(function (w) { var k = w[0]; if (groups.length && groups[groups.length - 1].k === k) groups[groups.length - 1].items.push(w); else groups.push({ k: k, items: [w] }); });
+      row.innerHTML = '';
+      groups.forEach(function (g) {
+        var box = el('div', { style: 'border:2px solid ' + COLORS[g.k] + ';border-radius:10px;padding:4px;display:flex;gap:4px;background:#fff' });
+        g.items.forEach(function (w) { box.appendChild(el('span', { class: 'w-chip small', style: 'background:' + COLORS[g.k] + ';color:#fff;border-color:transparent', text: w })); });
+        row.appendChild(el('div', { style: 'text-align:center' }, [box, el('div', { class: 'w-label', text: "key '" + g.k + "'" })]));
+      });
+      var keys = groups.map(function (g) { return g.k; });
+      var dup = keys.some(function (k, i) { return keys.indexOf(k) !== i; });
+      out.textContent = 'groupby(' + (sorted ? 'sorted(animals)' : 'animals') + ', key=lambda a: a[0])\n→ ' + groups.length + ' groups: ' + keys.join(', ') +
+        (dup ? '\nThe same key appears in several groups, because groupby only joins NEIGHBOURS. Sort by the same key first.' : '\nOne group per key: sorting put equal keys next to each other.');
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [tog]));
+    host.appendChild(row);
+    host.appendChild(out);
+    draw();
+  });
+
+  /* ---- 6.7 one moment, many local times ---- */
+  reg('tz-slider', function (host) {
+    var cities = [['San Francisco', -7], ['São Paulo', -3], ['London', 1], ['Berlin', 2], ['Mumbai', 5.5], ['Tokyo', 9], ['Sydney', 10]];
+    var slider = el('input', { type: 'range', min: '0', max: '47', value: '28', class: 'w-range', style: 'flex:1' });
+    var label = el('b');
+    var rows = el('div', { style: 'margin-top:8px' });
+    var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    function fmt(h) { var m = Math.round((h % 1) * 60); return String(Math.floor(h)).padStart(2, '0') + ':' + String(m).padStart(2, '0'); }
+    function draw() {
+      var utc = +slider.value / 2;    // Tuesday, in UTC hours
+      label.textContent = 'Tue ' + fmt(utc) + ' UTC';
+      rows.innerHTML = '';
+      cities.forEach(function (c) {
+        var t = utc + c[1], day = 1;
+        if (t < 0) { t += 24; day = 0; } else if (t >= 24) { t -= 24; day = 2; }
+        var work = day < 5 && t >= 8 && t < 18;
+        var bar = el('div', { style: 'position:relative;height:14px;background:#eef0fb;border-radius:7px;flex:1' }, [
+          el('div', { style: 'position:absolute;top:0;bottom:0;left:' + (8 / 24 * 100) + '%;width:' + (10 / 24 * 100) + '%;background:#d6f0e4;border-radius:7px' }),
+          el('div', { style: 'position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;background:' + (work ? '#0f7b55' : '#c0352b') + ';left:calc(' + (t / 24 * 100) + '% - 2px)' })
+        ]);
+        rows.appendChild(el('div', { class: 'w-row', style: 'gap:10px;margin:5px 0' }, [
+          el('span', { style: 'min-width:120px', text: c[0] }),
+          el('code', { style: 'min-width:170px', text: DAYS[day] + ' ' + fmt(t) + ' (UTC' + (c[1] >= 0 ? '+' : '') + c[1] + ')' }),
+          bar
+        ]));
+      });
+    }
+    slider.addEventListener('input', draw);
+    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'One moment:' }), slider, label]));
+    host.appendChild(rows);
+    host.appendChild(el('div', { class: 'w-note', text: 'Green band: 08:00 to 18:00. The marker is green when it is working hours there. Notice some cities are already on Wednesday or still on Monday. (Offsets are the ones in use in June.)' }));
+    draw();
+  });
+
+  /* ---- 7.8 which versions does a specifier allow? ---- */
+  reg('version-spec', function (host) {
+    var versions = ['2.28.0', '2.29.0', '2.30.0', '2.31.0', '2.31.1', '2.32.0', '2.32.3', '3.0.0', '3.1.0'];
+    var specs = ['>=2.30', '>=2.30,<3', '~=2.31', '~=2.31.0', '==2.31.1', '>=2.30,<3,!=2.32.3'];
+    var spec = specs[1];
+    var chips = el('div', { class: 'w-row' });
+    var row = el('div', { class: 'w-row', style: 'gap:6px;margin:10px 0' });
+    var out = el('div', { class: 'w-msg' });
+    function V(t) { var p = t.split('.').map(Number); while (p.length < 4) p.push(0); return p; }
+    function cmp(a, b) { for (var i = 0; i < 4; i++) { if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; } return 0; }
+    function ok(v, s) {
+      return s.split(',').every(function (c) {
+        var m = /^(==|!=|>=|<=|~=|>|<)(.+)$/.exec(c), t = m[2], r = cmp(V(v), V(t));
+        if (m[1] === '~=') { var p = t.split('.').map(Number); p.pop(); p[p.length - 1]++; return r >= 0 && cmp(V(v), V(p.join('.'))) < 0; }
+        return { '==': r === 0, '!=': r !== 0, '>=': r >= 0, '<=': r <= 0, '>': r > 0, '<': r < 0 }[m[1]];
+      });
+    }
+    function draw() {
+      chips.innerHTML = '';
+      chips.appendChild(el('span', { class: 'w-label', text: 'requests' }));
+      specs.forEach(function (s) { chips.appendChild(el('span', { class: 'w-chip' + (s === spec ? ' on' : ''), text: s, onclick: function () { spec = s; draw(); } })); });
+      row.innerHTML = '';
+      var allowed = versions.filter(function (v) { return ok(v, spec); });
+      var best = allowed[allowed.length - 1];
+      versions.forEach(function (v) {
+        var good = allowed.indexOf(v) >= 0;
+        row.appendChild(el('div', { class: 'w-cell' + (v === best ? ' on' : good ? ' ok' : ' dim'), style: 'min-width:64px;font-size:13px', text: v }));
+      });
+      out.textContent = allowed.length ? allowed.length + ' versions on PyPI fit "requests' + spec + '". pip installs the newest one: ' + best + '.' : 'No version fits: pip would stop with "No matching distribution found".';
+    }
+    host.appendChild(chips);
+    host.appendChild(row);
+    host.appendChild(out);
+    draw();
+  });
+
+  /* ---- Ch6 sorting, heapq and bisect: how bisect_left finds its spot ---- */
+  reg('bisect-steps', function (host) {
+    var xs = [10, 20, 20, 20, 30, 40, 55, 60, 72, 80, 91];
+    var target = el('input', { class: 'w-input', value: '20', style: 'min-width:70px;max-width:90px', 'aria-label': 'x' });
+    var cells = el('div', { class: 'w-row', style: 'gap:4px;margin:8px 0' });
+    var msg = el('div', { class: 'w-out' });
+    var lo, hi, mid, done, steps;
+    function reset() { lo = 0; hi = xs.length; mid = -1; done = false; steps = 0; draw('bisect_left(xs, ' + (+target.value) + '): lo = 0, hi = len(xs) = ' + hi + '. Press Step.'); }
+    function draw(text) {
+      cells.innerHTML = '';
+      xs.forEach(function (v, i) {
+        var cls = 'w-cell' + (i === mid && !done ? ' on' : '') + (done ? (i === lo ? ' on' : ' dim') : (i < lo || i >= hi ? ' dim' : ''));
+        var st = '';
+        cells.appendChild(el('span', { class: cls, style: st }, [document.createTextNode(String(v)), el('span', { class: 'idx', text: String(i) })]));
+      });
+      msg.textContent = text;
+    }
+    function step() {
+      if (done) return;
+      var t = +target.value;
+      if (lo >= hi) {
+        done = true;
+        draw('lo == hi == ' + lo + ': bisect_left returns ' + lo + ' after ' + steps + ' steps. ' + (xs[lo] === t ? 'xs[' + lo + '] == ' + t + ', so ' + t + ' is in the list (this is its first position).' : t + ' is not in the list; insort would put it at index ' + lo + '.'));
+        return;
+      }
+      steps++;
+      mid = (lo + hi) >> 1;
+      if (xs[mid] < t) { var m = mid; lo = mid + 1; draw('Step ' + steps + ': mid = ' + m + ', xs[mid] = ' + xs[m] + ' < ' + t + ', so the spot is to the right: lo = mid + 1 = ' + lo + '.'); }
+      else { var m2 = mid; hi = mid; draw('Step ' + steps + ': mid = ' + m2 + ', xs[mid] = ' + xs[m2] + ' >= ' + t + ', so the spot is here or to the left: hi = mid = ' + hi + '.'); }
+    }
+    target.addEventListener('input', reset);
+    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'x =' }), target, btn('Step', step, true), resetBtn(reset)]));
+    host.appendChild(cells);
+    host.appendChild(msg);
+    reset();
+  });
+
+  /* ---- Ch6 sorting, heapq and bisect: a heap is a tree stored in a list ---- */
+  reg('heap-lab', function (host) {
+    var heap = [], log = [];
+    var svgBox = el('div');
+    var arr = el('div', { class: 'w-row', style: 'gap:4px;margin:8px 0' });
+    var out = el('div', { class: 'w-out' });
+    var vals = [5, 3, 8, 1, 9, 2, 7, 4, 6], vi = 0;
+    function draw(hi) {
+      hi = hi || [];
+      var W = 520, H = 210, pos = [];
+      heap.forEach(function (v, i) {
+        var depth = Math.floor(Math.log2(i + 1)), first = Math.pow(2, depth) - 1, k = i - first, slots = Math.pow(2, depth);
+        pos.push([W * (k + 0.5) / slots, 28 + depth * 55]);
+      });
+      var g = '';
+      heap.forEach(function (v, i) { if (i) { var p = pos[(i - 1) >> 1]; g += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + pos[i][0] + '" y2="' + pos[i][1] + '" stroke="#9aa3c7" stroke-width="2"/>'; } });
+      heap.forEach(function (v, i) {
+        var on = hi.indexOf(i) >= 0;
+        g += '<circle cx="' + pos[i][0] + '" cy="' + pos[i][1] + '" r="18" fill="' + (on ? '#c98a00' : i === 0 ? '#0f7b55' : '#4f46e5') + '"/><text x="' + pos[i][0] + '" y="' + (pos[i][1] + 5) + '" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">' + v + '</text>';
+      });
+      svgBox.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:560px;display:block;margin:auto">' + g + '</svg>';
+      arr.innerHTML = '';
+      arr.appendChild(el('span', { class: 'w-label', text: 'heap list:' }));
+      heap.forEach(function (v, i) { arr.appendChild(el('div', { class: 'w-cell' + (hi.indexOf(i) >= 0 ? ' on' : ''), html: v + '<span class="idx">' + i + '</span>' })); });
+      out.textContent = log.join('\n') || 'Push some values. The smallest is always at index 0 (green).';
+    }
+    function push() {
+      if (heap.length >= 15) return;
+      var x = vals[vi++ % vals.length] + 10 * Math.floor(vi / vals.length);
+      heap.push(x);
+      var i = heap.length - 1, swaps = 0, path = [i];
+      while (i > 0 && heap[(i - 1) >> 1] > heap[i]) { var p = (i - 1) >> 1; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; swaps++; path.push(i); }
+      log = ['heappush(' + x + '): append at index ' + (heap.length - 1) + ', then sift up with ' + swaps + ' swap' + (swaps === 1 ? '' : 's') + ' (parent of i is (i - 1) // 2).'];
+      draw(path);
+    }
+    function pop() {
+      if (!heap.length) { log = ['IndexError: index out of range (the heap is empty)']; return draw(); }
+      var top = heap[0], last = heap.pop(), swaps = 0, path = [0];
+      if (heap.length) {
+        heap[0] = last;
+        var i = 0;
+        for (;;) {
+          var l = 2 * i + 1, r = l + 1, m = i;
+          if (l < heap.length && heap[l] < heap[m]) m = l;
+          if (r < heap.length && heap[r] < heap[m]) m = r;
+          if (m === i) break;
+          var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m; swaps++; path.push(i);
+        }
+      }
+      log = ['heappop() → ' + top + ': the last item (' + last + ') moves to the root, then sifts down with ' + swaps + ' swap' + (swaps === 1 ? '' : 's') + ' (children of i are 2i + 1 and 2i + 2).'];
+      draw(path);
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [btn('heappush', push, true), btn('heappop', pop), resetBtn(function () { heap = []; log = []; vi = 0; draw(); })]));
+    host.appendChild(svgBox);
+    host.appendChild(arr);
+    host.appendChild(out);
+    draw();
+  });
 })();

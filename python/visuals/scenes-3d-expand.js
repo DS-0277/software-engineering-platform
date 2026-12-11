@@ -124,4 +124,152 @@
     draw();
     out.textContent = 'Pick a way to look inside the folder.';
   });
+
+  /* ---- 5.7 attribute lookup: instance, then each class in the MRO ---- */
+  reg('attr-lookup-3d', function (host) {
+    var levels = [
+      { name: 'p (instance)', attrs: { name: '"Pingu"' } },
+      { name: 'Penguin', attrs: { sound: '"honk"' } },
+      { name: 'Bird', attrs: { legs: '2', sound: '"tweet"' } },
+      { name: 'Animal', attrs: { legs: '4', sound: '"..."', describe: '<fn>' } },
+      { name: 'object', attrs: { __repr__: '<slot wrapper>' } }
+    ];
+    var asks = ['name', 'sound', 'legs', 'describe', '__repr__', 'wings'];
+    var row = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 17.5, lookY: 0.2, rotX: 0.22, rotY: -0.1, hint: 'Drag to turn · Python searches from the top shelf down' });
+    host.appendChild(out);
+    if (!S) return;
+    var shelves = [], ball = null, busy = false;
+    function build(hit) {
+      S.clear();
+      shelves = levels.map(function (lv, i) {
+        var y = 4.6 - i * 2.3;
+        var m = S.box(13, 0.35, 2.2, i === 0 ? 0x8fd3c1 : i === levels.length - 1 ? 0xc7cbf3 : SOFT, 0.85);
+        m.position.set(0, y, 0);
+        S.label(lv.name + '.__dict__', [-5.2, y, 1.2], 'small');
+        var keys = Object.keys(lv.attrs);
+        keys.forEach(function (k, j) {
+          var x = -2.6 + j * 3.9;
+          var c = S.box(0.5, 0.5, 0.5, hit && hit.level === i && hit.key === k ? GOLD : 0xffffff);
+          c.position.set(x, y + 0.45, 0);
+          S.label(k + ' = ' + lv.attrs[k], [x, y + 1.0, 0], 'small');
+        });
+        return m;
+      });
+    }
+    function ask(name) {
+      if (busy) return;
+      busy = true;
+      build();
+      ball = S.sphere(0.3, BAD);
+      ball.position.set(5.8, 6, 0);
+      var i = 0, steps = [];
+      function step() {
+        if (i >= levels.length) {
+          S.moveTo(ball, 5.8, -6, 0, 500).then(function () { busy = false; });
+          out.textContent = 'p.' + name + '\n' + steps.join('\n') + '\n→ AttributeError: \'Penguin\' object has no attribute \'' + name + '\'';
+          return;
+        }
+        var y = 4.6 - i * 2.3;
+        S.moveTo(ball, 5.8, y + 0.55, 0, 380).then(function () {
+          var lv = levels[i];
+          if (name in lv.attrs) {
+            build({ level: i, key: name });
+            ball = S.sphere(0.3, OK); ball.position.set(5.8, y + 0.55, 0);
+            steps.push('look in ' + lv.name + ': found!');
+            out.textContent = 'p.' + name + '\n' + steps.join('\n') + '\n→ ' + lv.attrs[name] + (i > 0 && name !== '__repr__' ? '   (levels below are never checked: the first match wins)' : '');
+            busy = false;
+            return;
+          }
+          steps.push('look in ' + lv.name + ': not here');
+          out.textContent = 'p.' + name + '\n' + steps.join('\n');
+          i++;
+          setTimeout(step, 150);
+        });
+      }
+      step();
+    }
+    row.appendChild(el('span', { class: 'w-label', text: 'Look up p.' }));
+    asks.forEach(function (a) { row.appendChild(btn(a, function () { ask(a); })); });
+    build();
+    out.textContent = 'Penguin → Bird → Animal → object is the MRO. Pick an attribute to look up on p.';
+  });
+
+  /* ---- 7.7 the value stack of the CPython evaluation loop ---- */
+  reg('bytecode-stack-3d', function (host) {
+    var progs = {
+      'a * b + 1': { env: 'a = 6, b = 7', ins: [['LOAD_FAST', 'a', 6], ['LOAD_FAST', 'b', 7], ['BINARY_OP', '*'], ['LOAD_CONST', '1', 1], ['BINARY_OP', '+'], ['RETURN_VALUE', '']] },
+      '(a + b) * (a - b)': { env: 'a = 6, b = 2', ins: [['LOAD_FAST', 'a', 6], ['LOAD_FAST', 'b', 2], ['BINARY_OP', '+'], ['LOAD_FAST', 'a', 6], ['LOAD_FAST', 'b', 2], ['BINARY_OP', '-'], ['BINARY_OP', '*'], ['RETURN_VALUE', '']] }
+    };
+    var name = 'a * b + 1', pc = 0, stack = [], busy = false;
+    var pick = el('div', { class: 'w-row' });
+    var listing = el('pre', { class: 'w-code' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(pick);
+    var split = el('div', { class: 'w-split' });
+    host.appendChild(split);
+    split.appendChild(listing);
+    var right = el('div');
+    split.appendChild(right);
+    var S = scene3d(right, { distance: 11, lookY: 1.4, rotX: 0.3, rotY: -0.3, hint: 'The value stack' });
+    host.appendChild(out);
+    if (!S) return;
+    var base = S.box(2.6, 0.2, 2.6, 0x9aa3c7);
+    base.position.set(0, -0.6, 0);
+    function yAt(i) { return i * 1.1; }
+    function push(v, color) {
+      var m = S.box(1.8, 0.9, 1.8, color || SOFT);
+      var L = S.label(String(v), [0, 0, 0]); L.follow = m; L.offset = new S.THREE.Vector3(0, 0, 1);
+      m.position.set(0, 6, 0);
+      var item = { mesh: m, label: L, v: v };
+      stack.push(item);
+      return S.moveTo(m, 0, yAt(stack.length - 1), 0, 380);
+    }
+    function pop() {
+      var it = stack.pop();
+      return S.moveTo(it.mesh, 3.5, yAt(stack.length) + 1, 0, 300).then(function () { S.root.remove(it.mesh); it.label.remove(); return it.v; });
+    }
+    function drawListing() {
+      var P = progs[name];
+      listing.innerHTML = P.ins.map(function (ins, i) {
+        return '<span class="line' + (i === pc - 1 ? ' on' : '') + '">' + esc((i * 2 + ' ').padStart(4) + ins[0].padEnd(13) + ins[1]) + '</span>';
+      }).join('');
+    }
+    function reset() {
+      stack.forEach(function (it) { S.root.remove(it.mesh); it.label.remove(); });
+      stack = []; pc = 0; busy = false;
+      pick.innerHTML = '';
+      pick.appendChild(el('span', { class: 'w-label', text: 'return' }));
+      Object.keys(progs).forEach(function (k) { pick.appendChild(el('span', { class: 'w-chip' + (k === name ? ' on' : ''), text: k, onclick: function () { name = k; reset(); } })); });
+      pick.appendChild(btn('Next instruction ▶', step, true));
+      pick.appendChild(resetBtn(reset));
+      drawListing();
+      out.textContent = progs[name].env + '. Press "Next instruction" to run the bytecode one step at a time.';
+    }
+    function step() {
+      var P = progs[name];
+      if (busy || pc >= P.ins.length) return;
+      busy = true;
+      var ins = P.ins[pc++];
+      drawListing();
+      var done = function (text) { out.textContent = text + '\nstack (bottom → top): [' + stack.map(function (s) { return s.v; }).join(', ') + ']'; busy = false; };
+      if (ins[0] === 'LOAD_FAST' || ins[0] === 'LOAD_CONST') {
+        push(ins[2]).then(function () { done(ins[0] + ' pushes ' + (ins[0] === 'LOAD_FAST' ? 'the local variable ' + ins[1] + ' (' + ins[2] + ')' : 'the constant ' + ins[1]) + ' onto the stack.'); });
+      } else if (ins[0] === 'BINARY_OP') {
+        var b, a;
+        pop().then(function (v) { b = v; return pop(); }).then(function (v) {
+          a = v;
+          var r = ins[1] === '*' ? a * b : ins[1] === '+' ? a + b : a - b;
+          return push(r, OK).then(function () { done('BINARY_OP ' + ins[1] + ' pops the top two values (' + a + ' and ' + b + ') and pushes ' + a + ' ' + ins[1] + ' ' + b + ' = ' + r + '.'); });
+        });
+      } else {
+        var top = stack[stack.length - 1];
+        top.mesh.material.color.setHex(GOLD);
+        pop().then(function (v) { done('RETURN_VALUE pops ' + v + ' and returns it to the caller. The stack is empty again.'); });
+      }
+    }
+    reset();
+  });
 })();

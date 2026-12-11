@@ -30,19 +30,19 @@ window.CHAPTERS = [
     id: 'oop',
     title: 'Object-Oriented Python',
     summary: 'Model the world with classes: objects and methods, inheritance and composition, special methods, properties, dataclasses, abstract classes, protocols and enums.',
-    lessons: ['classes', 'inheritance', 'dunder', 'properties', 'dataclasses', 'abc-protocols']
+    lessons: ['classes', 'inheritance', 'dunder', 'properties', 'dataclasses', 'abc-protocols', 'attributes', 'design-patterns']
   },
   {
     id: 'pythonic',
     title: 'Pythonic Power Tools',
-    summary: 'The features that make Python code short and elegant: iterators and generators, decorators, context managers, the best standard-library helpers, and type hints.',
-    lessons: ['iterators', 'decorators', 'context-managers', 'stdlib-tools', 'typing']
+    summary: 'The features that make Python code short and elegant: iterators and generators, decorators, context managers, the best standard-library helpers, type hints, itertools, dates and times, and sorting with heapq and bisect.',
+    lessons: ['iterators', 'decorators', 'context-managers', 'stdlib-tools', 'typing', 'itertools', 'dates-times', 'sorting-heapq']
   },
   {
     id: 'advanced',
     title: 'Advanced Python',
     summary: 'Look under the hood: how memory and references work, async programming, metaprogramming, testing, performance and Big-O, and threads, processes and the GIL.',
-    lessons: ['memory', 'async', 'metaprogramming', 'testing', 'performance', 'concurrency']
+    lessons: ['memory', 'async', 'metaprogramming', 'testing', 'performance', 'concurrency', 'inside-cpython', 'packaging']
   },
   {
     id: 'capstone',
