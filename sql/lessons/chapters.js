@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'SQL in the Real World',
     summary: 'SQL from application code, SQL injection and security, everyday analytics recipes, cleaning messy data, and how databases differ.',
     lessons: ['app-code', 'injection', 'analytics', 'cleaning', 'dialects']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone Projects',
+    summary: 'Three bigger projects that use the whole course: store analytics, a library system designed from a brief, and streaming insights.',
+    lessons: ['capstone-store', 'capstone-library', 'capstone-streaming']
   }
 ];
