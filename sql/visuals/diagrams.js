@@ -64,4 +64,16 @@
       '<rect class="b green" x="' + x0 + '" y="140" width="' + (x1 - x0) + '" height="34" rx="4"/>' +
       T((x0 + x1) / 2, 162, ">= '2024-03-01' AND < '2024-04-01'", 'code'));
   });
+
+  /* ---------- Chapter 4 ---------- */
+  dg('sql-junction', function () {
+    return S(790, 250,
+      grid(10, 40, ['id', 'name'], [['1', 'Ada'], ['3', 'Cleo']], { cw: 75 }) +
+      grid(230, 40, ['student_id', 'course_id', 'grade'], [['1', '1', '92'], ['1', '3', '85'], ['3', '4', '91']], { cw: 118, headCls: 'yellow' }) +
+      grid(630, 40, ['id', 'title'], [['1', 'Algebra'], ['3', 'Biology'], ['4', 'Chem.']], { cw: 75 }) +
+      T(85, 30, 'students', 's') + T(407, 30, 'enrollments (junction)', 's') + T(705, 30, 'courses', 's') +
+      A(228, 85, 164, 85) + A(228, 115, 164, 90) + A(228, 145, 164, 115) +
+      A(586, 85, 628, 85) + A(586, 115, 628, 115) + A(586, 145, 628, 145) +
+      T(395, 215, 'two foreign keys; the pair (student_id, course_id) is the primary key', 's'));
+  });
 })();

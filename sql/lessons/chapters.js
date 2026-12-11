@@ -19,5 +19,11 @@ window.CHAPTERS = [
     title: 'Aggregating Data',
     summary: 'Summaries with COUNT, SUM and AVG, groups with GROUP BY and HAVING, the order a query really runs in, and pivot tables.',
     lessons: ['aggregates', 'group-by', 'having', 'query-order', 'advanced-agg']
+  },
+  {
+    id: 'joins',
+    title: 'Joining Tables',
+    summary: 'Keys and relationships, INNER and outer joins, chains of joins through junction tables, self joins, CROSS JOIN, and the traps that make totals go wrong.',
+    lessons: ['keys', 'inner-join', 'outer-joins', 'many-joins', 'self-cross', 'join-pitfalls']
   }
 ];
