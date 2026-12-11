@@ -78,7 +78,7 @@ console.log(priceFor("student", 100), priceFor("vip", 100), priceFor("???", 100)
         <p>Rule number one: <b>do not guess, measure</b>. Premature optimization wastes time and makes code harder to read. When something is really slow:</p>
         <ul>
           <li>Time it with <code>performance.now()</code> (or <code>console.time</code>) and the browser's <b>Performance</b> tab.</li>
-          <li>Choose the right data structure: finding an item in an <b>array</b> is slow for big lists (<code>O(n)</code>), but a <b>Set</b> or <b>Map</b> lookup is quick (<code>O(1)</code>).</li>
+          <li>Choose the right data structure: <code>array.includes</code> and <code>find</code> check items one by one, so they get slower as the array grows, while <code>Set.has</code> and <code>Map.get</code> stay quick however big the collection is.</li>
           <li>Avoid doing the same work twice: <b>cache</b> (memoize) results, move work out of loops.</li>
           <li>Do less in the browser: batch DOM updates, <b>debounce</b> and <b>throttle</b> events, load code lazily.</li>
         </ul>`,
@@ -100,14 +100,8 @@ console.log("set has found", found, "- much faster for big data");`
       ]
     },
     {
-      heading: 'Big-O in plain words, and clean-code habits',
+      heading: 'Clean-code habits',
       html: `
-        <p><b>Big-O</b> describes how the work grows when the data grows:</p>
-        <ul>
-          <li><code>O(1)</code>: same effort however big (reading <code>arr[5]</code>, <code>map.get</code>)</li>
-          <li><code>O(n)</code>: grows with the size (one loop over a list)</li>
-          <li><code>O(n²)</code>: a loop inside a loop. Fine for 100 items, painful for 100,000</li>
-        </ul>
         <p>Habits that keep code healthy: small functions with one job, clear names, avoid deep nesting (use early <code>return</code>), no "magic numbers" (name your constants), and write tests.</p>`,
       examples: [
         {
@@ -189,7 +183,7 @@ console.log(3 * MS_PER_DAY);`
     {
       id: 'pp-speed',
       title: 'Make it fast',
-      instructions: `<p>Finish <code>commonItems(a, b)</code>. It returns the items that are in <b>both</b> arrays (no duplicates in the answer, in the order of <code>a</code>). The tests use big arrays, so a loop inside a loop (<code>O(n²)</code>) is too slow. Use a <code>Set</code> for quick lookups.</p>`,
+      instructions: `<p>Finish <code>commonItems(a, b)</code>. It returns the items that are in <b>both</b> arrays (no duplicates in the answer, in the order of <code>a</code>). The tests use big arrays, so calling <code>b.includes</code> for every item of <code>a</code> is too slow. Use a <code>Set</code> for quick lookups.</p>`,
       starter: `function commonItems(a, b) {
 
 }`,
@@ -248,7 +242,7 @@ console.log(3 * MS_PER_DAY);`
   recap: [
     'Patterns are named solutions: <b>Observer</b> (announce and listen), <b>Factory</b> (create objects), <b>Singleton</b> (one shared instance), <b>Strategy</b> (swap behavior with a function).',
     'Performance: <b>measure first</b>, pick the right data structure (Set/Map lookups are fast), cache repeated work, and avoid loops inside loops on big data.',
-    'Big-O describes growth: <code>O(1)</code>, <code>O(n)</code>, <code>O(n²)</code>. Keep code clean: small functions, early returns, named constants.'
+    'Keep code clean: small functions, early returns, named constants.'
   ],
   quiz: [
     {
@@ -270,10 +264,10 @@ console.log(3 * MS_PER_DAY);`
       explain: 'Measure first. The slow part is often not where you expect.'
     },
     {
-      q: 'What is a loop inside a loop over the same list usually called?',
-      options: ['O(1)', 'O(n)', 'O(n²)', 'O(log n)'],
-      answer: 2,
-      explain: 'The work grows with the square of the size, so it gets slow for big data.'
+      q: 'Which tool measures how long a piece of JavaScript takes?',
+      options: ['Math.random()', 'performance.now()', 'JSON.parse()', 'setTimeout()'],
+      answer: 1,
+      explain: 'Read performance.now() before and after the code and subtract. console.time / console.timeEnd also works.'
     }
   ],
   project: {

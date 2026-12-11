@@ -42,7 +42,7 @@ bench("join", () => words.join(","));`
           <li><b>Pick the right structure</b>: a Set or Map instead of searching an array (Chapter 3).</li>
           <li><b>Cache results</b> of expensive pure functions (memoization).</li>
           <li><b>Stop early</b>: <code>some</code>, <code>find</code> and <code>break</code> stop at the first match; <code>filter(...).length &gt; 0</code> does not.</li>
-          <li><b>Avoid repeated copying</b>: spreading an accumulator in <code>reduce</code> (<code>{ ...acc, [k]: v }</code>) copies everything each time, which is <code>O(n²)</code>.</li>
+          <li><b>Avoid repeated copying</b>: spreading an accumulator in <code>reduce</code> (<code>{ ...acc, [k]: v }</code>) copies everything each time, so the work grows much faster than the array.</li>
         </ul>`,
       examples: [
         {
@@ -200,6 +200,6 @@ console.log(Object.keys(slow).length === Object.keys(fast).length);`
     { q: 'What should you do first when code feels slow?', options: ['Rewrite it', 'Measure where the time goes', 'Add caching everywhere', 'Switch frameworks'], answer: 1, explain: 'Find the real bottleneck.' },
     { q: 'What is layout thrashing?', options: ['Too many CSS files', 'Alternating DOM reads and writes so the browser recomputes layout repeatedly', 'A memory leak', 'Slow network'], answer: 1, explain: 'Batch reads, then writes.' },
     { q: 'Which properties are cheapest to animate?', options: ['width and height', 'top and left', 'transform and opacity', 'margin'], answer: 2, explain: 'They can skip layout and paint.' },
-    { q: 'Why is { ...acc, [k]: v } inside reduce slow for big arrays?', options: ['Spread is broken', 'It copies the whole object on every step: O(n²)', 'reduce is slow', 'Keys must be strings'], answer: 1, explain: 'Mutate one object in a loop instead.' }
+    { q: 'Why is { ...acc, [k]: v } inside reduce slow for big arrays?', options: ['Spread is broken', 'It copies the whole object on every step', 'reduce is slow', 'Keys must be strings'], answer: 1, explain: 'Mutate one object in a loop instead.' }
   ]
 });

@@ -31,7 +31,7 @@ Chapters: 1 JavaScript Basics, 2 Functions, 3 Working with Data, 4 Under the Hoo
 Progress is saved in your browser (localStorage).
 
 ### Pictures and interactive widgets
-Inside the **Learn** tab you will find 101 "Try it yourself" widgets (drag and drop, sliders, step-by-step simulators such as the event loop), including 27 3D scenes you can turn with the mouse (the call stack and heap, the prototype chain, garbage collection, the rendering pipeline and more), plus 21 simple pictures. They sit right after the section they explain. The 3D scenes use the same Three.js copy as the Code Library (`library/vendor/three.min.js`) and the scene helper in `python/visuals/kit.js`.
+Inside the **Learn** tab you will find 99 "Try it yourself" widgets (drag and drop, sliders, step-by-step simulators such as the event loop), including 26 3D scenes you can turn with the mouse (the call stack and heap, the prototype chain, garbage collection, the rendering pipeline and more), plus 21 simple pictures. They sit right after the section they explain. The 3D scenes use the same Three.js copy as the Code Library (`library/vendor/three.min.js`) and the scene helper in `python/visuals/kit.js`.
 
 ## The Python course
 

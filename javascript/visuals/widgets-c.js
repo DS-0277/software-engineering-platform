@@ -110,39 +110,6 @@
     draw();
   });
 
-  /* ---- Big-O ---- */
-  reg('big-o', function (host) {
-    var n = el('input', { type: 'range', class: 'w-range', min: '1', max: '40', value: '8', 'aria-label': 'how many items' });
-    var rows = el('div'), label = el('div', { class: 'w-label' });
-    var kinds = [
-      ['O(1)', 'grab by index', function () { return 1; }, '#0f7b55'],
-      ['O(log n)', 'binary search', function (n) { return Math.max(1, Math.ceil(Math.log2(n + 1))); }, '#4f46e5'],
-      ['O(n)', 'loop once', function (n) { return n; }, '#c98a00'],
-      ['O(n²)', 'loop in a loop', function (n) { return n * n; }, '#c0352b']
-    ];
-    function draw() {
-      var N = +n.value;
-      label.textContent = 'With ' + N + ' items, the work is:';
-      rows.innerHTML = '';
-      var max = N * N;
-      kinds.forEach(function (k) {
-        var v = k[2](N);
-        rows.appendChild(el('div', { class: 'bar-row' }, [
-          el('span', { class: 'nm', style: 'width:100px', text: k[0] }),
-          el('div', { style: 'flex:1;background:#f1f2f7;border-radius:6px;height:22px' }, [el('div', { class: 'bar', style: 'width:' + Math.max(0.5, v / max * 100) + '%;background:' + k[3] })]),
-          el('span', { class: 'num', style: 'width:70px;text-align:right', text: v + ' steps' }),
-        ]));
-        rows.lastChild.title = k[1];
-      });
-    }
-    n.addEventListener('input', draw);
-    host.appendChild(el('p', { class: 'w-note', text: 'Slide to make the list bigger. See which kinds of work explode and which stay calm.' }));
-    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'items' }), n]));
-    host.appendChild(label); host.appendChild(rows);
-    host.appendChild(el('p', { class: 'w-note', text: 'O(1): grab by index · O(log n): halve the search each time · O(n): loop once · O(n²): a loop inside a loop.' }));
-    draw();
-  });
-
   /* ---- try / catch / finally order ---- */
   reg('try-order', function (host) {
     var slots = [];
