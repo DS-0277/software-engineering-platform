@@ -363,4 +363,67 @@
     L.forEach(function (l, i) { var b = btn(l.name, function () { pick(i); }, i === 0); bs.push(b); row.appendChild(b); });
     pick(0);
   });
+
+  /* ---- capstone 4: walk the adventure world in 3D ---- */
+  reg('rooms-3d', function (host) {
+    var W = {
+      hall: { pos: [0, 0, 0], exits: { north: 'library', east: 'kitchen' }, items: ['lamp'], text: 'A dusty hall.' },
+      kitchen: { pos: [5.2, 0, 0], exits: { west: 'hall' }, items: ['key'], text: 'Smells of old soup.' },
+      library: { pos: [0, 0, -5.2], exits: { south: 'hall', up: 'tower' }, items: ['book'], locked: { up: 'key' }, text: 'Shelves to the ceiling.' },
+      tower: { pos: [0, 3.8, -5.2], exits: { down: 'library' }, items: ['crown'], text: 'Wind howls.' }
+    };
+    var row = el('div', { class: 'w-row' });
+    var row2 = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(row); host.appendChild(row2);
+    var S = scene3d(host, { distance: 19, lookY: 1.2, rotX: 0.5, rotY: 0.55, hint: 'Drag to turn' });
+    host.appendChild(out);
+    if (!S) return;
+    S.root.position.set(-1.5, 0, 2.2);
+    var here, inv, unlocked, items, boxes = {}, itemLabels = {};
+    Object.keys(W).forEach(function (name) {
+      var r = W[name], b = S.box(2.6, 1.4, 2.6, 0x8f87ff, 0.5);
+      b.position.set(r.pos[0], r.pos[1], r.pos[2]);
+      boxes[name] = b;
+      S.label(name, [r.pos[0], r.pos[1] + 1.15, r.pos[2]], 'small');
+      itemLabels[name] = S.label('', [r.pos[0], r.pos[1] - 1.05, r.pos[2] + 1.3], 'small');
+    });
+    function link(a, b, color) { var A = W[a].pos, B = W[b].pos; return S.line([[A[0], A[1], A[2]], [B[0], B[1], B[2]]], color); }
+    link('hall', 'kitchen', 0x9aa3c7); link('hall', 'library', 0x9aa3c7);
+    var stair = link('library', 'tower', 0xc0352b);
+    var player = S.sphere(0.45, 0xc98a00);
+    function cmd(text) { return 'game.play("' + text + '")'; }
+    function look() {
+      var r = W[here], it = items[here];
+      return r.text + (it.length ? ' You see: ' + it.join(', ') + '.' : '') + ' Exits: ' + Object.keys(r.exits).join(', ') + '.';
+    }
+    function draw(line, reply) {
+      Object.keys(W).forEach(function (n) { boxes[n].material.color.setHex(n === here ? 0x4f46e5 : 0x8f87ff); itemLabels[n].set(items[n].join(', ')); itemLabels[n].node.style.visibility = items[n].length ? '' : 'hidden'; });
+      if (stair.material) stair.material.color.setHex(unlocked ? 0x0f7b55 : 0xc0352b);
+      row2.innerHTML = '';
+      Object.keys(W[here].exits).forEach(function (d) { row2.appendChild(btn('go ' + d, function () { go(d); }, true)); });
+      items[here].forEach(function (i) { row2.appendChild(btn('take ' + i, function () { take(i); })); });
+      var won = here === 'hall' && inv.indexOf('crown') >= 0;
+      out.textContent = '> ' + line + '\n' + reply + (won ? ' You win!' : '') + '\n\ninventory: [' + inv.map(function (i) { return "'" + i + "'"; }).join(', ') + ']   here: ' + here + '   door up: ' + (unlocked ? 'unlocked' : 'locked');
+    }
+    function moveTo(name) { var p = W[name].pos; S.moveTo(player, p[0], p[1] + 0.3, p[2] + 0.4, 500); }
+    function go(d) {
+      var r = W[here], lock = r.locked && r.locked[d];
+      if (lock && !unlocked) {
+        if (inv.indexOf(lock) < 0) { draw(cmd('go ' + d), 'The way ' + d + ' is locked.'); return; }
+        unlocked = true;
+      }
+      here = r.exits[d]; moveTo(here); draw(cmd('go ' + d), look());
+    }
+    function take(i) { items[here].splice(items[here].indexOf(i), 1); inv.push(i); draw(cmd('take ' + i), 'Taken: ' + i + '.'); }
+    function reset() {
+      here = 'hall'; inv = []; unlocked = false;
+      items = {}; Object.keys(W).forEach(function (n) { items[n] = W[n].items.slice(); });
+      var p = W.hall.pos; player.position.set(p[0], p[1] + 0.3, p[2] + 0.4);
+      draw(cmd('look'), look());
+    }
+    row.appendChild(el('span', { class: 'w-label', text: 'Goal: bring the crown back to the hall. The red stairs need a key.' }));
+    row.appendChild(resetBtn(reset));
+    reset();
+  });
 })();

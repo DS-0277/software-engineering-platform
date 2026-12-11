@@ -3,7 +3,7 @@
  */
 window.FINAL_QUIZ = {
   title: 'Python Final Exam',
-  summary: '33 questions from all 8 chapters, from basics to async and parsers. Score 70% or more to pass.',
+  summary: '45 questions from all 11 chapters, from basics to testing, data work and the capstones. Score 70% or more to pass.',
   questions: [
     {
       q: 'What does <code>print("a", "b", sep="-")</code> show?',
@@ -202,6 +202,78 @@ window.FINAL_QUIZ = {
       options: ['"3.14159"', '"3.14"', '"3.1"', '"3"'],
       answer: 1,
       explain: '.2f formats with exactly two decimal places.'
+    },
+    {
+      q: 'After <code>h = []</code> and several <code>heapq.heappush(h, x)</code> calls, what is guaranteed?',
+      options: ['h is sorted', 'h[0] is the smallest item', 'h[-1] is the largest item', 'Nothing'],
+      answer: 1,
+      explain: 'Only the root of the heap is guaranteed; the rest is in heap order, not sorted order.'
+    },
+    {
+      q: 'With <code>xs = [10, 20, 20, 30]</code>, what is <code>bisect.bisect_left(xs, 20)</code>?',
+      options: ['0', '1', '2', '3'],
+      answer: 1,
+      explain: 'The first position where 20 could be inserted, before the existing 20s.'
+    },
+    {
+      q: 'How many bytes is <code>"é"</code> in UTF-8, and what is its <code>len()</code>?',
+      options: ['1 byte, len 1', '2 bytes, len 1', '2 bytes, len 2', '4 bytes, len 1'],
+      answer: 1,
+      explain: 'len counts code points; UTF-8 needs two bytes for é.'
+    },
+    {
+      q: 'Which makes two strings that look like "café" compare equal when one uses a combining accent?',
+      options: ['lower()', 'unicodedata.normalize("NFC", ...)', 'strip()', 'encode()'],
+      answer: 1,
+      explain: 'Normalisation composes e + accent into the single é code point.'
+    },
+    {
+      q: 'For salaries <code>[30, 32, 35, 400]</code>, which is the fairer "typical" value?',
+      options: ['The mean', 'The median', 'The maximum', 'The sum'],
+      answer: 1,
+      explain: 'One outlier pulls the mean up; the median ignores it.'
+    },
+    {
+      q: 'Why pass a seed to <code>random.Random(seed)</code> in a simulation?',
+      options: ['It makes numbers truly random', 'The run can be repeated exactly', 'It is faster', 'It is required'],
+      answer: 1,
+      explain: 'Same seed, same sequence: results and tests are reproducible.'
+    },
+    {
+      q: 'What does <code>urllib.parse.parse_qs("tag=a&amp;tag=b")</code> return?',
+      options: ['{"tag": "b"}', '{"tag": ["a", "b"]}', '[("tag", "a"), ("tag", "b")]', '"a,b"'],
+      answer: 1,
+      explain: 'Values are lists because a key can repeat.'
+    },
+    {
+      q: 'Why make each stage of a data pipeline a generator?',
+      options: ['Generators sort data', 'Only one row needs to be in memory at a time', 'csv requires it', 'It removes bad rows'],
+      answer: 1,
+      explain: 'Rows stream through the stages one by one.'
+    },
+    {
+      q: 'Why use <code>self.subTest(...)</code> inside a loop of test cases?',
+      options: ['It is faster', 'Each failing case is reported and the loop carries on', 'It skips slow cases', 'It hides errors'],
+      answer: 1,
+      explain: 'Without it, the first failure ends the whole test.'
+    },
+    {
+      q: '<code>report.py</code> does <code>from time import time</code>. What should a test patch?',
+      options: ['"time.time"', '"report.time"', '"time"', 'Nothing can be patched'],
+      answer: 1,
+      explain: 'Patch where the name is looked up, not where it is defined.'
+    },
+    {
+      q: 'In a job scheduler built on heapq, why push <code>(time, priority, seq, job)</code>?',
+      options: ['To use less memory', 'Earliest time first, then priority, and seq breaks ties so jobs are never compared', 'heapq needs four values', 'For logging'],
+      answer: 1,
+      explain: 'Tuples compare left to right; the unique seq stops the comparison before the job.'
+    },
+    {
+      q: 'What does <code>[f() for f in [lambda: i for i in range(3)]]</code> give?',
+      options: ['[0, 1, 2]', '[2, 2, 2]', '[3, 3, 3]', 'An error'],
+      answer: 1,
+      explain: 'Closures look up i when called, after the loop has finished with i = 2.'
     }
   ]
 };
