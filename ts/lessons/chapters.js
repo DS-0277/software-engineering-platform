@@ -45,6 +45,12 @@ window.CHAPTERS = [
     lessons: ['tsconfig', 'dom-types', 'decorators', 'declaration-files', 'patterns', 'migrating', 'testing-ts', 'build-tools']
   },
   {
+    id: 'type-design',
+    title: 'Real-World Type Design',
+    summary: 'Design types for real applications: model a domain so invalid data cannot be built, typed translations, dependency injection with typed tokens, and typing UI components and their props.',
+    lessons: ['domain-modeling', 'typed-i18n', 'di-container', 'component-props']
+  },
+  {
     id: 'capstones',
     title: 'Capstone Projects',
     summary: 'Three bigger projects that combine everything: a type-safe state store with undo, a fully typed API client with validation, and a router whose parameters are read from the route strings themselves.',

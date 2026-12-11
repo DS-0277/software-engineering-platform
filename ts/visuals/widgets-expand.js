@@ -320,4 +320,125 @@
     });
     run(RUNS[0]);
   });
+
+  /* ---- 8.1 domain modelling: can this value exist? ---- */
+  regCards('model-cards', [
+    { code: 'type Req =\n  | { state: "idle" }\n  | { state: "loading" }\n  | { state: "done"; data: string }\n  | { state: "failed"; error: string };\nconst r: Req = { state: "loading", data: "x" };', ok: false, why: 'Only the done state has data. A loading request with data cannot be built.' },
+    { code: 'interface Req { loading: boolean; error?: string; data?: string }\nconst r: Req = { loading: true, error: "x", data: "y" };', ok: true, why: 'With flags and optional fields, nonsense like "loading, failed and done at once" type-checks.' },
+    { code: 'interface Order { total: number; discount?: { code: string; percent: number } }\nconst o: Order = { total: 5, discount: { code: "A" } };', ok: false, why: 'The discount object needs both fields: they come together or not at all.' },
+    { code: '// @tsconfig: { "exactOptionalPropertyTypes": true }\ninterface Patch { name?: string }\nconst p: Patch = { name: undefined };', ok: false, why: 'With exactOptionalPropertyTypes, ? means "may be missing", not "may be undefined".' },
+    { code: 'interface Cart { readonly lines: readonly { sku: string }[] }\nconst c: Cart = { lines: [] };\nc.lines.push({ sku: "tea" });', ok: false, why: 'A readonly array has no push. Build a new cart instead.' }
+  ]);
+
+  /* ---- 8.2 i18n placeholder lab ---- */
+  reg('i18n-lab', function (host) {
+    typeLab(host, {
+      code: 'type Params<S extends string> = S extends `${string}{${infer P}}${infer Rest}` ? P | Params<Rest> : never;\nconst en = {\n  greet: "Hello {name}",\n  inbox: "{name}, you have {count} new {kind}",\n  bye: "Goodbye"\n} as const;\ntype Greet = Params<typeof en.greet>;\ntype Inbox = Params<typeof en.inbox>;\ntype Bye = Params<typeof en.bye>;',
+      note: 'Edit the messages: add or rename a {placeholder} and the types follow. Remove as const and they all become never.',
+      presets: [
+        { label: 'dotted keys', code: 'const en = { nav: { home: "Home", back: "Back" }, cart: { pay: { now: "Pay now" } } } as const;\ntype Paths<T, P extends string = ""> = { [K in keyof T & string]: T[K] extends string ? `${P}${K}` : Paths<T[K], `${P}${K}.`> }[keyof T & string];\ntype Key = Paths<typeof en>;' },
+        { label: 'plural forms', code: 'type Rule = Intl.LDMLPluralRule;\nconst rule = new Intl.PluralRules("en").select(1);\ntype Forms = Partial<Record<Rule, string>> & { other: string };' }
+      ]
+    });
+  });
+
+  /* ---- 8.3 a container resolving services, in 3D ---- */
+  reg('di-graph-3d', function (host) {
+    var NODES = {
+      UserService: { pos: [0, 3.4, 0], deps: ['Mailer', 'Db'] },
+      Mailer: { pos: [-3, 1.4, 0.6], deps: ['Config', 'Logger'] },
+      Db: { pos: [3, 1.4, -0.6], deps: ['Config', 'Logger'] },
+      Logger: { pos: [-1.7, -0.9, 0.9], deps: ['Config'] },
+      Config: { pos: [1.7, -2.6, 0], deps: [] }
+    };
+    host.appendChild(el('p', { class: 'w-note', html: 'Arrows point from a service to what it needs. Resolve <b>UserService</b> and watch the container build dependencies first, depth first. Singletons are built once and then reused (they flash instead of being rebuilt).' }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 13, lookY: 0.6, rotX: 0.25, rotY: 0.3, hint: 'Drag to turn' });
+    var log = el('pre', { class: 'w-code', style: 'min-height:96px' });
+    host.appendChild(log);
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var meshes = {}, extraArrow = null, cycle = false, run = 0;
+    var GREY = 0x9aa1bd, BUILT = 0x22a06b, BUSY = 0xd97706, BAD = 0xd64545;
+    if (S) {
+      Object.keys(NODES).forEach(function (k) {
+        var n = NODES[k];
+        var m = S.box(1.9, 0.7, 0.9, GREY);
+        m.position.set(n.pos[0], n.pos[1], n.pos[2]);
+        meshes[k] = m;
+        S.label(k, [n.pos[0], n.pos[1] + 0.75, n.pos[2]], 'small');
+      });
+      Object.keys(NODES).forEach(function (k) {
+        NODES[k].deps.forEach(function (d) {
+          var a = NODES[k].pos, b = NODES[d].pos;
+          var dir = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+          var len = Math.sqrt(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]);
+          var cut = 0.55 / len;
+          S.arrow([a[0] + dir[0] * cut, a[1] + dir[1] * cut, a[2] + dir[2] * cut], [b[0] - dir[0] * cut, b[1] - dir[1] * cut, b[2] - dir[2] * cut], 0x8a91a8);
+        });
+      });
+    }
+    function color(k, c) { if (S && meshes[k]) meshes[k].material.color.setHex(c); }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function reset() {
+      run++;
+      Object.keys(NODES).forEach(function (k) { color(k, GREY); });
+      log.textContent = '';
+      msg.textContent = '';
+    }
+    async function resolve() {
+      reset();
+      var my = run, made = {}, building = [], lines = [];
+      function say(t) { lines.push(t); log.textContent = lines.join('\n'); }
+      async function get(k, depth) {
+        if (my !== run) throw new Error('stopped');
+        var pad = new Array(depth + 1).join('  ');
+        if (building.indexOf(k) >= 0) {
+          color(k, BAD);
+          throw new Error('Cycle: ' + building.concat([k]).join(' -> '));
+        }
+        if (made[k]) { say(pad + k + ': reuse singleton'); color(k, 0x8f87ff); await wait(250); color(k, BUILT); return; }
+        say(pad + 'resolve ' + k);
+        building.push(k); color(k, BUSY); await wait(450);
+        var deps = NODES[k].deps.slice();
+        if (cycle && k === 'Config') deps.push('UserService');
+        for (var i = 0; i < deps.length; i++) await get(deps[i], depth + 1);
+        building.pop();
+        made[k] = true; color(k, BUILT);
+        say(pad + 'built ' + k);
+        await wait(250);
+      }
+      try {
+        await get('UserService', 0);
+        msg.textContent = 'Done: 5 services built once each, in dependency order.';
+        msg.className = 'w-msg ok';
+      } catch (e) {
+        if (e.message === 'stopped') return;
+        msg.textContent = e.message;
+        msg.className = 'w-msg bad';
+      }
+    }
+    row.appendChild(btn('Resolve UserService', resolve, true));
+    var cycBtn = btn('Add a cycle: Config needs UserService', function () {
+      cycle = !cycle;
+      cycBtn.textContent = cycle ? 'Remove the cycle' : 'Add a cycle: Config needs UserService';
+      if (S) {
+        if (cycle) extraArrow = S.arrow([1.9, -2.1, 0], [0.4, 2.95, 0], BAD);
+        else if (extraArrow) { S.root.remove(extraArrow); extraArrow = null; }
+      }
+      reset();
+    });
+    row.appendChild(cycBtn);
+    row.appendChild(btn('Reset', reset));
+  });
+
+  /* ---- 8.4 component props: will it type-check? ---- */
+  regCards('props-cards', [
+    { code: 'type P = { label: string } & ({ href: string; onClick?: never } | { onClick: () => void; href?: never });\nconst a: P = { label: "Go", href: "/" };', ok: true, why: 'A link: href without onClick.' },
+    { code: 'type P = { label: string } & ({ href: string; onClick?: never } | { onClick: () => void; href?: never });\nconst a: P = { label: "Go", href: "/", onClick: () => {} };', ok: false, why: 'Each side of the union forbids the other side\'s prop with ?: never.' },
+    { code: 'function List<T>(p: { items: T[]; render: (t: T) => string }) { return ""; }\nList({ items: [{ id: 1 }], render: (x) => x.name });', ok: false, why: 'T is inferred from items as { id: number }, so render knows there is no name.' },
+    { code: 'interface Attrs { p: {}; label: { htmlFor: string } }\nfunction Text<T extends keyof Attrs>(p: { as: T; text: string } & Attrs[T]) { return ""; }\nText({ as: "p", text: "Hi" });', ok: true, why: 'A paragraph needs no extra attributes.' },
+    { code: 'function Badge(p: { text: string; tone?: "good" | "bad" }) { return ""; }\ntype Props = Parameters<typeof Badge>[0];\nconst x: Props = { text: "x", tone: "ok" };', ok: false, why: 'The extracted props keep the tone union, so "ok" is rejected.' }
+  ]);
 })();
