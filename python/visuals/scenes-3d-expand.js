@@ -330,4 +330,37 @@
     row.appendChild(resetBtn(function () { counts = {}; trials = 0; rng = 1; draw('Start rolling. With few rolls, the bars jump around.'); }));
     draw('Start rolling. With few rolls, the bars jump around.');
   });
+
+  /* ---- 9.2 the test pyramid: many fast unit tests, few slow end-to-end ones ---- */
+  reg('test-pyramid-3d', function (host) {
+    var row = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 16, lookY: 1.6, rotX: 0.3, rotY: -0.5, hint: 'Drag to turn · click a layer button' });
+    host.appendChild(out);
+    if (!S) return;
+    var L = [
+      { name: 'unit', w: 8, color: 0x0f7b55, y: 0.6, count: '~ 500 tests', speed: 'milliseconds each', text: 'One function or class, no network or files. They pin down exactly what broke, so you run all of them on every save.' },
+      { name: 'integration', w: 5.4, color: 0xc98a00, y: 2.0, count: '~ 50 tests', speed: 'up to a second each', text: 'Several parts together: your code with a real (temporary) database, files on disk, or two modules talking. Slower, and a failure is harder to pin down.' },
+      { name: 'end-to-end', w: 2.8, color: 0xc0352b, y: 3.4, count: '~ 5 tests', speed: 'seconds or minutes each', text: 'The whole program, the way a user drives it. They prove it all fits together, but they are slow and fragile, so keep only a few for the most important journeys.' }
+    ];
+    var meshes = L.map(function (l) {
+      var m = S.box(l.w, 1.2, l.w, l.color, 0.85);
+      m.position.set(0, l.y, 0);
+      S.label(l.name, [l.w / 2 + 0.6, l.y, l.w / 2 + 0.6], 'small');
+      return m;
+    });
+    var pulse = null, bs = [];
+    function pick(i) {
+      bs.forEach(function (b, k) { b.className = 'btn small' + (k === i ? ' primary' : ''); });
+      meshes.forEach(function (m, k) { m.material.opacity = k === i ? 1 : 0.35; m.material.transparent = true; });
+      if (pulse !== null) clearTimeout(pulse);
+      var m = meshes[i], s0 = 1;
+      S.tween(220, function (t) { var s = s0 + 0.08 * Math.sin(t * Math.PI); m.scale.set(s, 1, s); });
+      var l = L[i];
+      out.textContent = l.name.toUpperCase() + ' tests: ' + l.count + ', ' + l.speed + '.\n' + l.text;
+    }
+    L.forEach(function (l, i) { var b = btn(l.name, function () { pick(i); }, i === 0); bs.push(b); row.appendChild(b); });
+    pick(0);
+  });
 })();

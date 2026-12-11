@@ -122,5 +122,8 @@
   w('text-unicode', 'Bytes and UTF-8', 'utf8-viewer', 'Code points and UTF-8 bytes', 'Type anything, or pick an example, and see what Python stores and what goes into a file.');
   w('data-pipelines', 'Read, clean, transform, aggregate', 'pipeline-flow', 'One row at a time through the pipeline', 'Press next and follow a single row through every stage. Rows that fail or are filtered stop early.');
   w('web-formats', 'Taking a URL apart', 'url-parts', 'What urlsplit sees', 'Edit the URL or pick an example. Each coloured part is one field of the result.');
+  w('test-design', 'Arrange, act, assert', 'test-pyramid-3d', 'The test pyramid, in 3D', 'Pick a layer to see how many tests of that kind a typical project has, and why.');
+  w('mocking', 'Why replace things in tests?', 'mock-recorder', 'What a Mock remembers');
+  w('clean-code', 'Refactoring safely', 'refactor-steps', 'A refactor, one safe step at a time');
   w('stats-simulation', 'Simulate it: the Monte Carlo method', 'dice-3d', 'Rolling two dice, in 3D', 'Roll and watch the totals pile up. The more rolls, the closer to the exact shape.');
 })();

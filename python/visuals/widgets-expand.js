@@ -568,4 +568,70 @@
     host.appendChild(out);
     draw();
   });
+
+  /* ---- 9.3 what a Mock records ---- */
+  reg('mock-recorder', function (host) {
+    var calls = [], rv = '{"temp": 21}', se = 'none', seQueue = [];
+    var code = el('pre', { class: 'w-code' });
+    var out = el('div', { class: 'w-out' });
+    function render(msg) {
+      code.textContent = 'api = Mock()\napi.today.return_value = ' + rv + (se !== 'none' ? '\napi.today.side_effect = ' + se : '');
+      var lines = [msg || 'Call the mock, then look at what it recorded.', '',
+        'api.today.called       = ' + (calls.length ? 'True' : 'False'),
+        'api.today.call_count   = ' + calls.length,
+        'api.today.call_args    = ' + (calls.length ? 'call(' + calls[calls.length - 1] + ')' : 'None'),
+        'api.today.call_args_list = [' + calls.map(function (c) { return 'call(' + c + ')'; }).join(', ') + ']'];
+      out.textContent = lines.join('\n');
+    }
+    function callIt(arg) {
+      calls.push("'" + arg + "'");
+      var res;
+      if (se === 'ConnectionError') res = 'raises ConnectionError';
+      else if (se === '[ConnectionError(), "ok"]') { var next = seQueue.shift(); res = next === undefined ? 'raises StopIteration (the list ran out)' : next === 'E' ? 'raises ConnectionError' : 'returns "ok"'; }
+      else res = 'returns ' + rv;
+      render("api.today('" + arg + "')  " + res);
+    }
+    function setSE(v) { se = v; seQueue = v === '[ConnectionError(), "ok"]' ? ['E', 'ok'] : []; calls = []; render('side_effect changed; the call records were reset.'); }
+    host.appendChild(el('div', { class: 'w-row' }, [
+      btn("api.today('Lisbon')", function () { callIt('Lisbon'); }, true),
+      btn("api.today('Oslo')", function () { callIt('Oslo'); }),
+      resetBtn(function () { calls = []; setSE('none'); })
+    ]));
+    var seRow = el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'side_effect:' })]);
+    ['none', 'ConnectionError', '[ConnectionError(), "ok"]'].forEach(function (v) { seRow.appendChild(el('span', { class: 'w-chip', text: v, onclick: function () { setSE(v); } })); });
+    host.appendChild(seRow);
+    host.appendChild(code);
+    host.appendChild(out);
+    render();
+  });
+
+  /* ---- 9.4 refactoring in small, tested steps ---- */
+  reg('refactor-steps', function (host) {
+    var steps = [
+      { title: 'Start: it works, but it is hard to read', code: 'def f(d):\n    t = 0\n    for k in d:\n        if d[k][1] > 0:\n            t = t + d[k][0] * d[k][1]\n    if t > 100:\n        t = t * 0.9\n    return round(t, 2)' },
+      { title: 'Step 1: rename (tests: green ✓)', code: 'def order_total(lines):\n    total = 0\n    for name in lines:\n        if lines[name][1] > 0:\n            total = total + lines[name][0] * lines[name][1]\n    if total > 100:\n        total = total * 0.9\n    return round(total, 2)' },
+      { title: 'Step 2: unpack the tuple into named parts (tests: green ✓)', code: 'def order_total(lines):\n    total = 0\n    for price, qty in lines.values():\n        if qty > 0:\n            total += price * qty\n    if total > 100:\n        total = total * 0.9\n    return round(total, 2)' },
+      { title: 'Step 3: name the magic numbers (tests: green ✓)', code: 'DISCOUNT_FROM = 100\nDISCOUNT_RATE = 0.10\n\ndef order_total(lines):\n    total = 0\n    for price, qty in lines.values():\n        if qty > 0:\n            total += price * qty\n    if total > DISCOUNT_FROM:\n        total *= 1 - DISCOUNT_RATE\n    return round(total, 2)' },
+      { title: 'Step 4: extract a function, use sum() (tests: green ✓)', code: 'DISCOUNT_FROM = 100\nDISCOUNT_RATE = 0.10\n\ndef subtotal(lines):\n    return sum(price * qty for price, qty in lines.values() if qty > 0)\n\ndef order_total(lines):\n    total = subtotal(lines)\n    if total > DISCOUNT_FROM:\n        total *= 1 - DISCOUNT_RATE\n    return round(total, 2)' },
+      { title: 'Oops: a step that changes behaviour (tests: RED ✗)', code: 'def order_total(lines):\n    total = subtotal(lines)\n    if total >= DISCOUNT_FROM:      # > became >=\n        total *= 1 - DISCOUNT_RATE\n    return round(total, 2)\n\n# FAIL: order_total({"mug": (50, 2)}) expected 100, got 90.0\n# A refactor must not change behaviour: undo this step.', bad: true },
+      { title: 'Done: same behaviour, much easier to read', code: 'DISCOUNT_FROM = 100\nDISCOUNT_RATE = 0.10\n\ndef subtotal(lines):\n    """Sum of price x qty, ignoring zero quantities."""\n    return sum(price * qty for price, qty in lines.values() if qty > 0)\n\ndef order_total(lines):\n    """Subtotal with 10% off orders over 100, rounded to pennies."""\n    total = subtotal(lines)\n    if total > DISCOUNT_FROM:\n        total *= 1 - DISCOUNT_RATE\n    return round(total, 2)' }
+    ];
+    var at = 0;
+    var head = el('div', { class: 'w-label', style: 'margin:6px 0' });
+    var code = el('pre', { class: 'w-code' });
+    function draw() {
+      var s = steps[at];
+      head.textContent = (at + 1) + ' / ' + steps.length + ' · ' + s.title;
+      head.style.color = s.bad ? '#c0352b' : '';
+      code.textContent = s.code;
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [
+      btn('◀ Back', function () { if (at > 0) { at--; draw(); } }),
+      btn('Next step ▶', function () { if (at < steps.length - 1) { at++; draw(); } }, true),
+      resetBtn(function () { at = 0; draw(); })
+    ]));
+    host.appendChild(head);
+    host.appendChild(code);
+    draw();
+  });
 })();
