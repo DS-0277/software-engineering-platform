@@ -112,4 +112,7 @@
   // Expansion: Chapter 9
   w('how-tsc-works', 'The pipeline', 'compiler-pipeline-3d', 'Send a program through the compiler', 'Five stages, each producing something new. Only the checker needs the whole program.');
   w('errors-performance', 'What makes checking slow', 'union-multiplier', 'Union sizes multiply');
+  // Expansion: Chapter 10
+  w('capstone-forms', 'Values, errors and touched', 'form-preview', 'A live typed form', 'One description of the fields drives the values, the errors and submit.');
+  w('capstone-workflow', 'Compensation: undoing on failure', 'saga-runner', 'Run a saga', 'Pick the step that fails and watch the finished steps being undone in reverse.');
 })();
