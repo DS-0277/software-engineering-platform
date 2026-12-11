@@ -41,4 +41,10 @@
   w('outer-joins', 'RIGHT and FULL OUTER JOIN', 'join-compare', 'Four joins, side by side', 'Pick a join type. Green rows matched; blue rows were kept with NULLs.');
   w('self-cross', 'A table that points at itself', 'org-chart', 'The org chart inside one table', 'Every line in the tree is one manager_id pointing at another row of employees.');
   w('join-pitfalls', 'Two "many" sides at once', 'fanout-lab', 'Fan-out makes totals wrong', 'Tick and untick the projects join and watch the salary totals.');
+
+  // Chapter 5: Subqueries, sets and CTEs
+  w('subqueries', 'A query inside a query', 'subquery-nest', 'Inside out', 'The inner box runs first; its value drops into the outer query. These are real queries on your engine.');
+  w('in-exists', 'EXISTS', 'exists-stepper', 'EXISTS, one customer at a time', 'Step through the outer loop. Tick NOT EXISTS to flip the test.');
+  w('sets', 'INTERSECT and EXCEPT', 'set-venn', 'Set operations, live', 'Pick an operation; the shaded area is what you get. The rows below come from the real engine.');
+  w('ctes', 'Several steps', 'cte-flow', 'A CTE is a recipe of named steps', 'Click each step to see the table it produces.');
 })();

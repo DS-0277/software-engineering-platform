@@ -25,7 +25,7 @@
         else if (typeof v === 'number') cls.push('num');
         if (opts.cellClass) { var c = opts.cellClass(i, j, v); if (c) cls.push(c); }
         if (opts.colClass) { var cc = opts.colClass(j, columns[j]); if (cc) cls.push(cc); }
-        var td = el('td', { text: v === null || v === undefined ? 'NULL' : String(v) });
+        var td = el('td', { text: v === null || v === undefined ? 'NULL' : typeof v === 'number' && !Number.isInteger(v) ? String(Number(v.toPrecision(12))) : String(v) });
         if (cls.length) td.className = cls.join(' ');
         tr.appendChild(td);
       });

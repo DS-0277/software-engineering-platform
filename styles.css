@@ -590,3 +590,11 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 .w-org-name { display: inline-block; padding: 3px 10px; border-radius: 8px; border: 2px solid #c9cdf0; background: #fff; font: 600 14px var(--sans); cursor: pointer; }
 .w-org-name.on { background: #155e75; border-color: #155e75; color: #fff; }
 .w-org-title { font: 500 13px var(--sans); color: var(--muted); }
+.w-nest-box { border: 3px solid #c9cdf0; border-radius: 14px; padding: 10px 12px; margin: 6px 0; background: #fff; transition: all .25s; }
+.w-nest-box code { font: 600 14px var(--mono); }
+.w-nest-box.on { border-color: #0e7490; box-shadow: 0 0 0 4px #0e749022; }
+.w-nest-box.done { border-color: #0f7b55; background: #e4f6ee; }
+.w-nest-box.inner { display: inline-block; margin-left: 6px; }
+.w-nest-label { font: 700 12px var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.w-nest-val { margin-left: 8px; font: 700 15px var(--mono); color: #0f7b55; }
+.w-venn svg { display: block; max-width: 100%; height: auto; }

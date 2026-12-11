@@ -327,7 +327,9 @@
     t.rows.forEach(function (r) {
       body.appendChild(h('tr', null, r.map(function (v) {
         if (v === null || v === undefined) return h('td', { class: 'null', text: 'NULL' });
-        return h('td', { class: typeof v === 'number' ? 'num' : null, text: String(v) });
+        // long binary-float tails (25.990000000000002) are shown rounded to 12 significant digits
+        var txt = typeof v === 'number' && !Number.isInteger(v) ? String(Number(v.toPrecision(12))) : String(v);
+        return h('td', { class: typeof v === 'number' ? 'num' : null, text: txt });
       })));
     });
     table.appendChild(body);

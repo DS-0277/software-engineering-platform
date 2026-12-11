@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Joining Tables',
     summary: 'Keys and relationships, INNER and outer joins, chains of joins through junction tables, self joins, CROSS JOIN, and the traps that make totals go wrong.',
     lessons: ['keys', 'inner-join', 'outer-joins', 'many-joins', 'self-cross', 'join-pitfalls']
+  },
+  {
+    id: 'subqueries',
+    title: 'Subqueries, Sets and CTEs',
+    summary: 'Queries inside queries: scalar subqueries, IN and EXISTS, correlated subqueries, derived tables, UNION and friends, and readable step-by-step queries with WITH.',
+    lessons: ['subqueries', 'in-exists', 'correlated', 'derived', 'sets', 'ctes']
   }
 ];

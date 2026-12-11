@@ -155,17 +155,17 @@ ORDER BY c.title;`,
     {
       id: 'oj-on-trap',
       title: 'Fix the ON vs WHERE trap',
-      instructions: `<p>The query below should list <b>every</b> customer with the number of orders they placed in <b>2025</b> (0 if none). It drops customers instead. Fix it. Sort by name.</p>`,
-      starter: sql`SELECT c.name, COUNT(o.id) AS orders_2025
+      instructions: `<p>The query below should list <b>every</b> customer with the number of orders they placed in <b>the second half of 2024</b> (from July) (0 if none). It drops customers instead. Fix it. Sort by name.</p>`,
+      starter: sql`SELECT c.name, COUNT(o.id) AS orders_h2
 FROM customers c
 LEFT JOIN orders o ON o.customer_id = c.id
-WHERE o.order_date >= '2025-01-01'
+WHERE o.order_date >= '2024-07-01'
 GROUP BY c.id, c.name
 ORDER BY c.name;`,
-      hint: "Move the date condition into ON: ON o.customer_id = c.id AND o.order_date >= '2025-01-01'",
-      solution: sql`SELECT c.name, COUNT(o.id) AS orders_2025
+      hint: "Move the date condition into ON: ON o.customer_id = c.id AND o.order_date >= '2024-07-01'",
+      solution: sql`SELECT c.name, COUNT(o.id) AS orders_h2
 FROM customers c
-LEFT JOIN orders o ON o.customer_id = c.id AND o.order_date >= '2025-01-01'
+LEFT JOIN orders o ON o.customer_id = c.id AND o.order_date >= '2024-07-01'
 GROUP BY c.id, c.name
 ORDER BY c.name;`,
       tests: `await expectSolution({ ordered: true });`
