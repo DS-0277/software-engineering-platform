@@ -44,6 +44,28 @@ window.CHAPTERS = [
     summary: 'INSERT, UPDATE and DELETE (safely), upserts with ON CONFLICT, and transactions that make several changes all-or-nothing.',
     lessons: ['insert', 'update', 'delete', 'upsert', 'transactions']
   },
-  { id: 'advanced', title: 'Advanced Querying', lessons: ['windows', 'frames', 'lag-lead', 'recursive', 'views', 'json'] },
-  { id: 'tools', title: 'More SQL Tools', lessons: ['indexes', 'efficient', 'triggers', 'generated-temp', 'readable'] }
+  {
+    id: 'advanced',
+    title: 'Advanced Querying',
+    summary: 'Window functions and frames, LAG and LEAD, recursive CTEs for hierarchies, views, and reading and building JSON.',
+    lessons: ['windows', 'frames', 'lag-lead', 'recursive', 'views', 'json']
+  },
+  {
+    id: 'tools',
+    title: 'More SQL Tools',
+    summary: 'Indexes and query plans, habits for fast SQL, triggers, generated columns and temporary tables, and SQL that is easy to read.',
+    lessons: ['indexes', 'efficient', 'triggers', 'generated-temp', 'readable']
+  },
+  {
+    id: 'real-world',
+    title: 'SQL in the Real World',
+    summary: 'SQL from application code, SQL injection and security, everyday analytics recipes, cleaning messy data, and how databases differ.',
+    lessons: ['app-code', 'injection', 'analytics', 'cleaning', 'dialects']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone Projects',
+    summary: 'Three bigger projects that use the whole course: store analytics, a library system designed from a brief, and streaming insights.',
+    lessons: ['capstone-store', 'capstone-library', 'capstone-streaming']
+  }
 ];

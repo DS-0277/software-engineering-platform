@@ -1,12 +1,12 @@
 # Software Engineering Platform
 
-An interactive, offline learning platform for software engineering. It opens in a 3D Code Library with a bookshelf for each topic (programming languages, AI, cloud, security and more), and each shelf holds courses. It has three complete courses so far, **JavaScript**, **Python** and **TypeScript**, each beginner to advanced. More languages and topics will follow.
+An interactive, offline learning platform for software engineering. It opens in a 3D Code Library with a bookshelf for each topic (programming languages, AI, cloud, security and more), and each shelf holds courses. It has four complete courses so far, **JavaScript**, **Python**, **TypeScript** and **SQL**, each beginner to advanced. More languages and topics will follow.
 
 **Live site: <https://ds-0277.github.io/software-engineering-platform/>**. Click it and you are in the 3D Code Library, nothing to install.
 
 ## How to use
 
-**Online (easiest).** Open <https://ds-0277.github.io/software-engineering-platform/> in any modern browser (Chrome, Edge, Firefox or Safari, on a computer; a mouse or trackpad works best in the 3D room). Pick a section shelf, choose a course and start learning. Courses also have direct links: [JavaScript](https://ds-0277.github.io/software-engineering-platform/javascript/), [Python](https://ds-0277.github.io/software-engineering-platform/python/), [TypeScript](https://ds-0277.github.io/software-engineering-platform/ts/). The site updates by itself every time a change is merged into `main`.
+**Online (easiest).** Open <https://ds-0277.github.io/software-engineering-platform/> in any modern browser (Chrome, Edge, Firefox or Safari, on a computer; a mouse or trackpad works best in the 3D room). Pick a section shelf, choose a course and start learning. Courses also have direct links: [JavaScript](https://ds-0277.github.io/software-engineering-platform/javascript/), [Python](https://ds-0277.github.io/software-engineering-platform/python/), [TypeScript](https://ds-0277.github.io/software-engineering-platform/ts/), [SQL](https://ds-0277.github.io/software-engineering-platform/sql/). The site updates by itself every time a change is merged into `main`.
 
 **Offline on your own computer.**
 1. Get a copy: click **Code > Download ZIP** on GitHub and unzip it, or run `git clone https://github.com/DS-0277/software-engineering-platform.git`.
@@ -62,19 +62,34 @@ It has 8 chapters and 41 lessons: TypeScript Basics (types, arrays and tuples, f
 
 Lessons live in `ts/lessons/chN-*/NN-*.js`, with code written as `` ts`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/ts-index.js` and add the lesson id to `ts/lessons/chapters.js`.
 
+## The SQL course
+
+`sql/index.html` opens the **SQL Complete Course**, beginner to advanced, with the same lesson flow (Learn, Practice, Quiz, Project), dashboard, progress saving, final exam and Playground. It teaches the SQL language itself (not database internals).
+
+It has 11 chapters and 57 lessons: Foundations; Working with Values (text, numbers, dates, CASE, types); Aggregates and Grouping; Joins; Subqueries, Sets and CTEs; Creating Tables (constraints, foreign keys, design, changing a schema); Changing Data (INSERT, UPDATE, DELETE, upserts, transactions); Advanced Querying (window functions, frames, LAG/LEAD, recursive CTEs, views, JSON); More SQL Tools (indexes and EXPLAIN, efficient SQL, triggers, generated columns and temporary tables, readable SQL); SQL in the Real World (SQL from app code, SQL injection, analytics patterns, cleaning data, a dialect tour); and Capstone Projects (store analytics, a library management system, music streaming insights). The final exam has 35 questions.
+
+- **Two real databases, offline.** SQLite 3.55 (WebAssembly, the default) and PostgreSQL 19 ([PGlite](https://pglite.dev), Apache-2.0), packed into `sql/vendor/` by `tools/build-sqlite.js` and `tools/build-pglite.js`. Learners switch engines with the SQLite / PostgreSQL toggle; the choice is remembered. PostgreSQL loads the first time it is picked (about 8 MB). Queries run in a Web Worker and are stopped after 5 seconds.
+- **Practice databases.** Every Run starts from a fresh copy of one of the databases in `sql/data/datasets.js` (bookshop, school, company, streaming, JSON profiles, a messy import, or empty). The **Tables** button shows their tables and columns.
+- **Checks.** Exercise checks are JavaScript run against the learner's database: `expectSolution({ ordered })` compares the result with the task's own solution, and `query()`, `count()`, `columns()`, `tables()`, `indexes()`, `triggers()`, `rejects()` and `uses()` look at what the learner built (see `sql/sqlcore.js`).
+- **One lesson, two engines.** Any lesson value can be `{ sqlite: …, postgres: … }` where the engines differ, and examples can be marked `only: 'postgres'`.
+- Pictures and widgets live in `sql/visuals/`; most widgets run real queries on the chosen engine.
+
+Lessons live in `sql/lessons/chN-*/NN-*.js`, with SQL written as `` sql`...` ``. After adding a lesson file, run `node tools/sql-index.js` and add the lesson id to `sql/lessons/chapters.js`. `node tests/verify-sql.js` runs every example, solution and starter on both engines (`SQL_ENGINES=sqlite` for a quicker run).
+
 ## Folder layout
 - `Software Engineering Platform.app` - Mac launcher that opens this folder's `library/index.html` in your default browser (keep it inside this folder; it shows an alert if the library is missing)
 - `index.html` - the front door: forwards straight to `library/index.html`, same as the app
 - `library/` - the 3D Code Library: `index.html`, `people.js` (the students), `room.js` (builds the bright Japandi room: lighting, furniture, 16 bookshelves, all textures drawn in code), `library.js` (the three ways to move, picking, the section card and course chooser), `library.css`, `courses.js` (the 16 sections and the courses on each), `vendor/three.min.js` (Three.js r149, MIT licence), `archive/room-classic.js` (the earlier dark room, not loaded)
-- `app.js`, `styles.css`, `editor.js`, `runner.js`, `visuals/core.js` - the course engine shared by all three courses
+- `app.js`, `styles.css`, `editor.js`, `runner.js`, `visuals/core.js` - the course engine shared by all four courses
 - `javascript/` - the JavaScript course: `index.html`, `lessons/`, `visuals/`
 - `javascript/visuals/` - `widgets-*.js` (interactive), `diagrams.js` (pictures), `visuals.js` (which one goes where); helpers in `visuals/core.js`
 - `javascript/lessons/chN-*/NN-*.js` - one file per lesson; `javascript/lessons/chapters.js`; `javascript/lessons/final-quiz.js`
 - `python/` - the Python course: `index.html`, `pyrunner.js` (starts Python in a worker), `sandbox.js` (the Python side: output, input, checks, friendly errors), `lessons/`, `visuals/`, `vendor/pyodide/`
 - `ts/` - the TypeScript course: `index.html`, `tsengine.js` (type-check and compile), `tsrunner.js` (runs it in a worker), `lessons/`, `visuals/`, `vendor/`
-- `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `ts-index.js` (updates the TypeScript course's script list)
+- `sql/` - the SQL course: `index.html`, `sqlcore.js` (runs SQL and checks on either engine), `sqlrunner.js` (the worker, Tables panel and engine switch), `resolve.js` (picks each lesson's SQLite or PostgreSQL version), `data/`, `lessons/`, `visuals/`, `vendor/`
+- `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `ts-index.js` (updates the TypeScript course's script list), `build-sqlite.js` and `build-pglite.js` (pack the SQL engines), `sql-index.js` (updates the SQL course's script list)
 - `.github/workflows/` - `verify.yml` runs the tests on every pull request; `pages.yml` runs them on every merge to `main` and then publishes the site to GitHub Pages
-- `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in all three courses (Python with real Python, by `tests/verify-python.js`; TypeScript with the real compiler, by `tests/verify-typescript.js`)
+- `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in all four courses (Python with real Python, by `tests/verify-python.js`; TypeScript with the real compiler, by `tests/verify-typescript.js`; SQL on real SQLite and PostgreSQL, by `tests/verify-sql.js`)
 
 ## Adding a course to the library
 Choosing a ready course hands you its book: walk to any free seat (marked with a small seat pin) and click it to sit down, and the course opens. In the course, **Return Book** (top of the sidebar) takes you back to your seat; carry the book to its shelf (it has a book marker) and click the shelf to put it back before choosing another. The **EXIT** sign over the front doors leads back to the welcome screen. The students live in `library/people.js` (faces, hands, walking, sitting, and they stop to look at you; you cannot walk through them). Each bookshelf is a section (for example "Programming Languages & Other Languages"); clicking it lists the courses on it. Put the new course in its own folder with an `index.html`, then in `library/courses.js` add it to its section's `courses` list with `ready: true` and `href` (for example `'../python/index.html'`). The room has 16 shelves, one per section, numbered clockwise from the back-left corner; to add more sections, add slots to `SLOTS` in `library/room.js`.

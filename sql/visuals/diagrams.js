@@ -76,4 +76,17 @@
       A(586, 85, 628, 85) + A(586, 115, 628, 115) + A(586, 145, 628, 145) +
       T(395, 215, 'two foreign keys; the pair (student_id, course_id) is the primary key', 's'));
   });
+
+  /* ---------- Chapter 10 ---------- */
+  dg('sql-round-trip', function () {
+    return S(790, 260,
+      B(10, 50, 150, 130, 'Your app', 'soft', 'Node, Python, …') +
+      B(320, 50, 150, 130, 'Driver', 'yellow', 'pg, sqlite3, …') +
+      B(630, 50, 150, 130, 'Database', 'green', 'parse, plan, run') +
+      A(163, 75, 316, 75, 'SQL text') + A(163, 115, 316, 115, 'values', true) +
+      A(316, 165, 163, 165, 'objects / tuples') +
+      A(473, 85, 626, 85, 'SQL + values') + A(626, 155, 473, 155, 'rows') +
+      T(395, 215, 'The SQL text and the values travel separately:', 's') +
+      T(395, 239, 'a value can never turn into SQL.', 's'));
+  });
 })();

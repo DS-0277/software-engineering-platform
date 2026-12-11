@@ -344,6 +344,34 @@
     ]
   };
 
+  /* ------------------------------------------------------------------ Messy */
+  D.messy = {
+    title: 'Messy import',
+    blurb: 'A raw spreadsheet import of newsletter signups, full of typical mistakes to clean up: spaces, mixed case, blanks, odd dates and duplicates.',
+    tables: [
+      {
+        name: 'signups_raw',
+        columns: [['id', 'int', 'pk'], ['full_name', 'text'], ['email', 'text'], ['city', 'text'], ['signup_date', 'text'], ['amount', 'text']],
+        rows: [
+          [1, 'Ada Lovelace', 'ada@example.com', 'London', '2025-01-03', '12.50'],
+          [2, '  grace hopper ', 'Grace@Example.com', 'new york', '2025-01-04', '8'],
+          [3, 'ALAN TURING', 'alan@example.com', ' London', '05/01/2025', '15.00'],
+          [4, 'Ada Lovelace', 'ADA@example.com ', 'London', '2025-01-03', '12.50'],
+          [5, 'Katherine Johnson', 'katherine@example', 'Hampton', '2025-01-07', ''],
+          [6, 'Tim Berners-Lee', 'tim@example.com', 'N/A', '2025/01/08', '20'],
+          [7, '', 'nobody@example.com', '', '', '0'],
+          [8, 'Radia Perlman', 'radia@example.com', 'Boston', '09/01/2025', ' 9.99 '],
+          [9, 'Margaret Hamilton', 'margaret@example.com', 'BOSTON', '2025-01-10', '-5'],
+          [10, 'grace hopper', 'grace@example.com', 'New York', '2025-01-11', '8'],
+          [11, 'Linus Torvalds', 'linus@example.com', 'Helsinki', '2025-01-12', '30'],
+          [12, 'Barbara Liskov', null, 'Boston', '2025-01-13', '11'],
+          [13, 'Hedy Lamarr', 'hedy@example.com', 'vienna', '14/01/2025', '7.5'],
+          [14, 'Frances Allen', 'frances@example.com', 'Peru ', '2025-01-15', 'N/A']
+        ]
+      }
+    ]
+  };
+
   /* ------------------------------------------------------------------- Empty */
   D.empty = {
     title: 'Empty database',

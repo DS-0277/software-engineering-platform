@@ -169,6 +169,11 @@ async function checkTask(task, label) {
     console.log('\n---- TypeScript course ----');
     failures += await require('./verify-typescript').verifyTypeScript();
   }
+  // the SQL course (sql/), checked on real SQLite and PostgreSQL (SQL_ENGINES=sqlite for a quick run)
+  if (fs.existsSync(path.join(root, 'sql', 'lessons'))) {
+    console.log('\n---- SQL course ----');
+    failures += await require('./verify-sql').verifySql();
+  }
   // the front door and the 3D Code Library: every ready course must open
   {
     console.log('\n---- Entry points ----');

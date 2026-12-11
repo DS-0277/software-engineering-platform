@@ -74,4 +74,11 @@
   w('triggers', 'Keeping totals in sync', 'trigger-chain', 'One INSERT, three changes', 'Step through the chain: each trigger sets off the next.');
   w('generated-temp', 'Columns that calculate themselves', 'generated-live', 'A generated column, live', 'Move the sliders. Only quantity and unit_price are written; line_total follows by itself.');
   w('readable', 'Same query, two ways', 'messy-clean', 'Clean up a query, one habit at a time', 'Tick the fixes. The answer stays the same; the query gets easier to read.');
+
+  // Chapter 10: SQL in the real world
+  d('app-code', 'The round trip', 'sql-round-trip', 'From your app to the database and back', 'The driver sends the SQL text and the values separately, then turns the rows into objects your code can use.');
+  w('injection', 'The fix: placeholders', 'injection-lab', 'Try to break a login form', 'Type a username or pick one of the tries, then switch between the unsafe and the safe app. The queries run on the real engine.');
+  w('analytics', 'Funnels', 'funnel-cohort', 'A funnel and a cohort grid', 'Both are drawn from real query results on the streaming database.');
+  w('cleaning', 'Look before you fix', 'clean-steps', 'From messy to clean, one fix at a time', 'Tick the fixes in any order and watch the table change.');
+  w('dialects', 'One language, four accents', 'dialect-switcher', 'One task, four dialects', 'Pick a task to see how each database writes it. Your engine is outlined.');
 })();
