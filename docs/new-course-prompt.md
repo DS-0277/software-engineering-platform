@@ -11,7 +11,7 @@ Plan first
 - Wait for my feedback. I may add or change things. Only start building after I approve the plan.
 
 Structure
-- Put it in its own folder (e.g. [course]/) with its own index.html, reusing the shared app.js, editor.js, runner.js and styles.css through window.COURSE, like python/ and ts/.
+- Put it in its own folder (e.g. [course]/) with its own index.html, reusing the shared app.js, editor.js, runner.js and styles.css through window.COURSE, like python/ and typescript/.
 - Organize it into as many chapters and lessons as it takes to cover [COURSE] comprehensively and in detail, from absolute beginner to advanced (at least 8 chapters and 40+ lessons, and more is fine), ending with capstone projects and a 30+ question final exam.
 - Every lesson has four parts: Learn, Practice, Quiz and Project.
 
@@ -19,6 +19,12 @@ Content
 - Explain each concept in depth: what it is, why it matters, how it works under the hood, common mistakes and best practices, with clear, runnable examples.
 - Include documentation-style reference notes and real-world use cases.
 - Add plenty of visuals: diagrams, interactive widgets, step-through animations and 3D scenes wherever they make a concept easier to understand.
+
+Scope: [COURSE]-specific only
+- Teach only what is specific to [COURSE]: its syntax, semantics, standard library, tools, idioms and ecosystem.
+- Leave out general or universal computer science concepts. Data structures and algorithms (Big-O, linked lists, trees, graphs, sorting and searching algorithms, dynamic programming, interview patterns such as two pointers or sliding window) belong to the separate Data Structures & Algorithms course, and database theory belongs to the separate database courses.
+- It is fine to show how [COURSE]'s own built-in collections and library functions behave (for example a list, a map or a sort function), as long as the lesson is about [COURSE] and not about the algorithm.
+- Any interview-prep chapter asks [COURSE]-specific questions only.
 
 Running code
 - Code must run offline in the browser (from file:// and from GitHub Pages), with a real engine or compiler for [COURSE] where possible, plus a time limit and clear error messages.
