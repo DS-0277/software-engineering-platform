@@ -573,4 +573,110 @@
       })();
     });
   });
+
+  /* ---- 2.3 recursion: the tree of calls that fib(n) makes ---- */
+  reg('recursion-tree-3d', function (host) {
+    var slider = el('input', { type: 'range', class: 'w-range', min: '2', max: '6', value: '5', 'aria-label': 'n' });
+    var nv = el('b');
+    var play = btn('▶ Play the calls', null, true);
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'fib(n), n =' }), slider, nv, play]));
+    host.appendChild(codeBox('function fib(n) {\n  if (n < 2) return n;                 // base case\n  return fib(n - 1) + fib(n - 2);      // two smaller calls\n}'));
+    var S = scene3d(host, { distance: 18, lookY: 2.5, rotX: 0.15, hint: 'Drag to turn · gold = calls that repeat work already done' });
+    host.appendChild(out);
+    if (!S) return;
+    var nodes = [], run = 0;
+    function build() {
+      run++;
+      S.clear();
+      nodes = [];
+      var n = +slider.value;
+      nv.textContent = n;
+      var leafX = 0;
+      var seen = {};
+      (function make(k, depth, parent) {
+        var node = { n: k, depth: depth, kids: [], parent: parent, dup: !!seen[k] };
+        seen[k] = true;
+        nodes.push(node);
+        if (k >= 2) { node.kids.push(make(k - 1, depth + 1, node)); node.kids.push(make(k - 2, depth + 1, node)); node.x = (node.kids[0].x + node.kids[1].x) / 2; }
+        else { node.x = leafX; leafX += 1.1; }
+        return node;
+      })(n, 0, null);
+      var mid = (leafX - 1.1) / 2;
+      var maxDepth = Math.max.apply(null, nodes.map(function (d) { return d.depth; }));
+      nodes.forEach(function (d) {
+        d.pos = [d.x - mid, (maxDepth - d.depth) * 1.5, (d.depth % 2) * -0.6];
+        d.mesh = S.sphere(0.36, 0xc7cbf3);
+        d.mesh.position.set(d.pos[0], d.pos[1], d.pos[2]);
+        S.label(String(d.n), [d.pos[0], d.pos[1], d.pos[2] + 0.5], 'small');
+        if (d.parent) S.line([d.parent.pos, d.pos], 0x9aa3c7);
+      });
+      S.setDistance(Math.max(12, leafX * 0.95 + 4));
+      S.setTarget(0, maxDepth * 0.75, 0);
+      out.textContent = 'fib(' + n + ') makes ' + nodes.length + ' calls. Press Play to see them in the order they run.';
+    }
+    play.addEventListener('click', function () {
+      var my = ++run, i = 0;
+      nodes.forEach(function (d) { d.mesh.material.color.setHex(0xc7cbf3); d.mesh.scale.set(1, 1, 1); });
+      var dups = nodes.filter(function (d) { return d.dup; }).length;
+      (function step() {
+        if (my !== run || !S.wrap.isConnected) return;
+        if (i >= nodes.length) { out.textContent = nodes.length + ' calls in total, and ' + dups + ' of them (gold) work out a value that was already worked out before. Memoization (later in the course) remembers answers to skip them.'; return; }
+        var d = nodes[i++];
+        d.mesh.material.color.setHex(d.dup ? GOLD : d.n < 2 ? OK : INK);
+        S.tween(260, function (t) { var k = 1 + Math.sin(t * Math.PI) * 0.4; d.mesh.scale.set(k, k, k); });
+        out.textContent = 'call ' + i + ': fib(' + d.n + ')' + (d.n < 2 ? '  → base case, returns ' + d.n : '') + (d.dup ? '   (repeated work!)' : '');
+        setTimeout(step, Math.max(90, 2400 / nodes.length));
+      })();
+    });
+    slider.addEventListener('input', build);
+    build();
+  });
+
+  /* ---- 2.5 execution contexts: the call stack vs the scope chain ---- */
+  reg('context-chains-3d', function (host) {
+    var mode = 'stack';
+    var code = codeBox('const who = "global";\n\nfunction show() {\n  console.log(who);   // which who?\n}\n\nfunction caller() {\n  const who = "caller";\n  show();\n}\n\ncaller();');
+    var b1 = btn('Show the call stack', function () { mode = 'stack'; draw(); }, true);
+    var b2 = btn('Show the scope chain of show()', function () { mode = 'scope'; draw(); });
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(code);
+    host.appendChild(el('div', { class: 'w-row' }, [b1, b2]));
+    var S = scene3d(host, { distance: 15, lookY: 1.8, rotY: -0.35, hint: 'Drag to turn · each slab is one execution context' });
+    host.appendChild(msg);
+    if (!S) return;
+    function draw() {
+      b1.className = 'btn small' + (mode === 'stack' ? ' primary' : '');
+      b2.className = 'btn small' + (mode === 'scope' ? ' primary' : '');
+      S.clear();
+      var ctx = [
+        { name: 'global context', vars: 'who = "global", show, caller', y: 0, color: 0x8f87ff },
+        { name: 'caller() context', vars: 'who = "caller"', y: 1.4, color: 0x4fb38a },
+        { name: 'show() context', vars: '(no local who)', y: 2.8, color: 0xe08a3c }
+      ];
+      ctx.forEach(function (c, i) {
+        var hot = mode === 'scope' ? (i !== 1) : true;
+        var m = S.box(4.8, 0.8, 2.4, hot ? c.color : 0xd9dbe6);
+        m.position.set(0, c.y, 0);
+        S.label(c.name, [0, c.y, 1.3], hot ? '' : 'small');
+        S.label(c.vars, [4.4, c.y, 0], 'small');
+      });
+      if (mode === 'stack') {
+        S.arrow(V(S, -2.9, 0.3, 0), V(S, -2.9, 1.1, 0), INK);
+        S.arrow(V(S, -2.9, 1.7, 0), V(S, -2.9, 2.5, 0), INK);
+        S.label('called', [-3.7, 0.7, 0], 'small');
+        S.label('called', [-3.7, 2.1, 0], 'small');
+        msg.className = 'w-msg';
+        msg.innerHTML = 'The <b>call stack</b>: global called caller(), which called show(). This chain is about <i>who called whom</i>.';
+      } else {
+        var curve = [[-2.6, 2.8, 0.4], [-4.2, 1.4, 1.6], [-2.6, 0, 0.4]];
+        S.line(curve, GOLD);
+        S.arrow(V(S, -3.6, 0.8, 1.2), V(S, -2.7, 0.15, 0.45), GOLD);
+        S.label('outer link', [-4.6, 1.4, 1.6], 'accent');
+        msg.className = 'w-msg ok';
+        msg.innerHTML = 'The <b>scope chain</b>: show() was <i>written</i> at the top level, so its outer link skips caller() and goes straight to global. That is why it prints "global".';
+      }
+    }
+    draw();
+  });
 })();

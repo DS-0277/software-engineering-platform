@@ -105,4 +105,13 @@
   w('browser-apis', 'Canvas', 'canvas-grid', 'The canvas coordinate grid');
   w('capstone-bank', 'Atomic operations', 'bank-rollback', 'A transfer that can roll back');
   w('capstone-dashboard', 'The "state and render"', 'state-render-loop', 'State in, page out');
+
+  // New lessons: chapters 1 and 2
+  w('types-coercion', 'Converting on purpose', 'typeof-explorer', 'Look at a value every way');
+  w('switch-ternary', 'The fall-through trap', 'switch-stepper', 'Run a switch, with and without break');
+  w('debugging', 'Step 4: use the debugger', 'debugger-sim', 'Step through a bug like a debugger', 'This is what the browser debugger shows you: the current line, every variable, and the call stack. Find the bug in <code>findMax</code>.');
+  w('parameters', 'Rest parameters', 'args-mapper', 'Which argument lands where?');
+  w('recursion', 'Recursion or a loop', 'recursion-tree-3d', 'The call tree of fib(n), in 3D', 'Each ball is one call. Each call (except the base cases) makes two more.');
+  w('hoisting', 'Code runs in two passes', 'hoisting-passes', 'The two passes, step by step');
+  w('execution-context', 'Lexical scope', 'context-chains-3d', 'Two different chains', 'Switch between the two views. Same three contexts, different links.');
 })();

@@ -22,60 +22,72 @@
   <script src="../runner.js"></script>
   <script src="../editor.js"></script>
 
-  <!-- Lessons. To add a new one: create a file in javascript/lessons/, list it here,
-       and add its id to javascript/lessons/chapters.js. -->
-  <script src="lessons/ch1-basics/01-getting-started.js"></script>
-  <script src="lessons/ch1-basics/02-variables.js"></script>
-  <script src="lessons/ch1-basics/03-operators.js"></script>
-  <script src="lessons/ch1-basics/04-strings.js"></script>
-  <script src="lessons/ch1-basics/05-numbers.js"></script>
-  <script src="lessons/ch1-basics/06-conditions.js"></script>
-  <script src="lessons/ch1-basics/07-loops.js"></script>
-  <script src="lessons/ch2-functions-data/01-functions.js"></script>
-  <script src="lessons/ch2-functions-data/02-arrays.js"></script>
-  <script src="lessons/ch2-functions-data/03-objects.js"></script>
-  <script src="lessons/ch2-functions-data/04-array-methods.js"></script>
-  <script src="lessons/ch2-functions-data/05-destructuring.js"></script>
-  <script src="lessons/ch2-functions-data/06-maps-sets-json.js"></script>
-  <script src="lessons/ch3-under-the-hood/01-scope-closures.js"></script>
-  <script src="lessons/ch3-under-the-hood/02-higher-order.js"></script>
-  <script src="lessons/ch3-under-the-hood/03-this-keyword.js"></script>
-  <script src="lessons/ch3-under-the-hood/04-errors.js"></script>
-  <script src="lessons/ch3-under-the-hood/05-regex.js"></script>
-  <script src="lessons/ch4-oop/01-classes.js"></script>
-  <script src="lessons/ch4-oop/02-prototypes.js"></script>
-  <script src="lessons/ch4-oop/03-class-features.js"></script>
-  <script src="lessons/ch5-async/01-event-loop.js"></script>
-  <script src="lessons/ch5-async/02-promises.js"></script>
-  <script src="lessons/ch5-async/03-async-await.js"></script>
-  <script src="lessons/ch5-async/04-fetch-api.js"></script>
-  <script src="lessons/ch6-modern/01-modern-syntax.js"></script>
-  <script src="lessons/ch6-modern/02-iterators-generators.js"></script>
-  <script src="lessons/ch6-modern/03-functional.js"></script>
-  <script src="lessons/ch6-modern/04-dates-intl.js"></script>
-  <script src="lessons/ch6-modern/05-modules.js"></script>
-  <script src="lessons/ch6-modern/06-metaprogramming.js"></script>
-  <script src="lessons/ch6-modern/07-patterns-performance.js"></script>
-  <script src="lessons/ch7-browser/01-dom.js"></script>
-  <script src="lessons/ch7-browser/02-events.js"></script>
-  <script src="lessons/ch7-browser/03-browser-apis.js"></script>
-  <script src="lessons/ch8-capstone/01-capstone-tasks.js"></script>
-  <script src="lessons/ch8-capstone/02-capstone-bank.js"></script>
-  <script src="lessons/ch8-capstone/03-capstone-dashboard.js"></script>
+  <!-- Lessons. To add a new one: create a file in javascript/lessons/, add its id to
+       javascript/lessons/chapters.js, then run: node tools/js-index.js -->
+  <!-- lessons:start -->
+  <script src="lessons/ch01-basics/01-getting-started.js"></script>
+  <script src="lessons/ch01-basics/02-variables.js"></script>
+  <script src="lessons/ch01-basics/03-operators.js"></script>
+  <script src="lessons/ch01-basics/04-strings.js"></script>
+  <script src="lessons/ch01-basics/05-numbers.js"></script>
+  <script src="lessons/ch01-basics/06-conditions.js"></script>
+  <script src="lessons/ch01-basics/07-loops.js"></script>
+  <script src="lessons/ch01-basics/08-types-coercion.js"></script>
+  <script src="lessons/ch01-basics/09-switch-ternary.js"></script>
+  <script src="lessons/ch01-basics/10-debugging.js"></script>
+  <script src="lessons/ch02-functions/01-functions.js"></script>
+  <script src="lessons/ch02-functions/02-parameters.js"></script>
+  <script src="lessons/ch02-functions/03-call-stack-recursion.js"></script>
+  <script src="lessons/ch02-functions/04-hoisting-tdz.js"></script>
+  <script src="lessons/ch02-functions/05-execution-context.js"></script>
+  <script src="lessons/ch03-data/01-arrays.js"></script>
+  <script src="lessons/ch03-data/02-objects.js"></script>
+  <script src="lessons/ch03-data/03-array-methods.js"></script>
+  <script src="lessons/ch03-data/04-destructuring.js"></script>
+  <script src="lessons/ch03-data/05-maps-sets-json.js"></script>
+  <script src="lessons/ch04-under-the-hood/01-scope-closures.js"></script>
+  <script src="lessons/ch04-under-the-hood/02-higher-order.js"></script>
+  <script src="lessons/ch04-under-the-hood/03-this-keyword.js"></script>
+  <script src="lessons/ch04-under-the-hood/04-errors.js"></script>
+  <script src="lessons/ch04-under-the-hood/05-regex.js"></script>
+  <script src="lessons/ch05-oop/01-classes.js"></script>
+  <script src="lessons/ch05-oop/02-prototypes.js"></script>
+  <script src="lessons/ch05-oop/03-class-features.js"></script>
+  <script src="lessons/ch06-async/01-event-loop.js"></script>
+  <script src="lessons/ch06-async/02-promises.js"></script>
+  <script src="lessons/ch06-async/03-async-await.js"></script>
+  <script src="lessons/ch06-async/04-fetch-api.js"></script>
+  <script src="lessons/ch07-modern/01-modern-syntax.js"></script>
+  <script src="lessons/ch07-modern/02-iterators-generators.js"></script>
+  <script src="lessons/ch07-modern/03-functional.js"></script>
+  <script src="lessons/ch07-modern/04-dates-intl.js"></script>
+  <script src="lessons/ch07-modern/05-modules.js"></script>
+  <script src="lessons/ch07-modern/06-metaprogramming.js"></script>
+  <script src="lessons/ch09-patterns/01-patterns-performance.js"></script>
+  <script src="lessons/ch10-browser/01-dom.js"></script>
+  <script src="lessons/ch10-browser/02-events.js"></script>
+  <script src="lessons/ch10-browser/03-browser-apis.js"></script>
+  <script src="lessons/ch12-capstones/01-capstone-tasks.js"></script>
+  <script src="lessons/ch12-capstones/02-capstone-bank.js"></script>
+  <script src="lessons/ch12-capstones/03-capstone-dashboard.js"></script>
   <script src="lessons/chapters.js"></script>
   <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
 
   <script src="../visuals/core.js"></script>
   <script src="../library/vendor/three.min.js"></script>
   <script src="../python/visuals/kit.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/diagrams.js"></script>
+  <script src="visuals/widgets-3d.js"></script>
   <script src="visuals/widgets-a.js"></script>
   <script src="visuals/widgets-b.js"></script>
   <script src="visuals/widgets-c.js"></script>
   <script src="visuals/widgets-d.js"></script>
   <script src="visuals/widgets-e.js"></script>
-  <script src="visuals/widgets-3d.js"></script>
-  <script src="visuals/diagrams.js"></script>
+  <script src="visuals/widgets-f.js"></script>
   <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
   <script src="../app.js"></script>
 </body>
 </html>

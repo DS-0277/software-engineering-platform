@@ -6,14 +6,20 @@ window.CHAPTERS = [
   {
     id: 'basics',
     title: 'JavaScript Basics',
-    summary: 'Variables, data types, operators, text, numbers, decisions, and loops. Everything starts here.',
-    lessons: ['start', 'variables', 'operators', 'strings', 'numbers', 'conditions', 'loops']
+    summary: 'Variables, types, operators, text, numbers, decisions, loops and debugging. Everything starts here.',
+    lessons: ['start', 'variables', 'operators', 'strings', 'numbers', 'conditions', 'loops', 'types-coercion', 'switch-ternary', 'debugging']
+  },
+  {
+    id: 'functions',
+    title: 'Functions',
+    summary: 'Package code into functions, master parameters, see how the call stack and recursion work, and look inside hoisting and execution contexts.',
+    lessons: ['functions', 'parameters', 'recursion', 'hoisting', 'execution-context']
   },
   {
     id: 'data',
-    title: 'Functions & Data',
-    summary: 'Package code into functions, and organize information with arrays, objects, Maps, and Sets.',
-    lessons: ['functions', 'arrays', 'objects', 'array-methods', 'destructuring', 'maps-sets-json']
+    title: 'Working with Data',
+    summary: 'Organize information with arrays, objects, Maps, Sets and JSON, and use the array methods every JavaScript developer relies on.',
+    lessons: ['arrays', 'objects', 'array-methods', 'destructuring', 'maps-sets-json']
   },
   {
     id: 'core',
@@ -36,8 +42,14 @@ window.CHAPTERS = [
   {
     id: 'modern',
     title: 'Modern & Advanced JavaScript',
-    summary: 'Modern syntax, generators, functional programming, dates, modules, Proxy, design patterns, and performance.',
-    lessons: ['modern-syntax', 'iterators-generators', 'functional', 'dates-intl', 'modules', 'metaprogramming', 'patterns-performance']
+    summary: 'Modern syntax, generators, functional programming, dates, modules and metaprogramming.',
+    lessons: ['modern-syntax', 'iterators-generators', 'functional', 'dates-intl', 'modules', 'metaprogramming']
+  },
+  {
+    id: 'patterns',
+    title: 'Design Patterns & Clean Code',
+    summary: 'Proven ways to structure code, and how to keep it fast and readable.',
+    lessons: ['patterns-performance']
   },
   {
     id: 'browser',
@@ -48,7 +60,7 @@ window.CHAPTERS = [
   {
     id: 'capstone',
     title: 'Capstone Projects',
-    summary: 'Three bigger programs that combine everything you have learned.',
+    summary: 'Bigger programs that combine everything you have learned.',
     lessons: ['capstone-tasks', 'capstone-bank', 'capstone-dashboard']
   }
 ];
