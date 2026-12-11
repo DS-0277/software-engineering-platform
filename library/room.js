@@ -5,7 +5,7 @@
  *
  * A large, light room: oak floor and shelves, warm plaster walls, a tall arched
  * window onto a garden, boucle armchairs, wool rugs, paper lanterns, a stone
- * fireplace and a long reading table. One bookshelf per section (16 slots).
+ * fireplace and a long reading table. One bookshelf per section (18 slots).
  *
  * Every texture is drawn with <canvas> at start-up, so there are no image files
  * and it works offline. The previous dark room is kept in archive/room-classic.js.
@@ -377,6 +377,17 @@
           }
         }
       });
+    }
+
+    // the painting above the fireplace: Angkor Wat (library/angkor-wat.js), or the ink circle if that file is missing
+    function paintingTex() {
+      if (!window.LIBRARY_PAINTING) return artTex(0);
+      var img = new Image(), t = new THREE.Texture(img);
+      t.encoding = THREE.sRGBEncoding;
+      t.anisotropy = aniso;
+      img.onload = function () { t.needsUpdate = true; };
+      img.src = window.LIBRARY_PAINTING;
+      return t;
     }
 
     /* ============================================================ materials */
@@ -769,7 +780,7 @@
       vase(3, M.ceramic[4], 1.3, 2.08, front + 0.18, 0.9);
       var art = group(0.15, 2.08, front + 0.12, 0); art.rotation.x = -0.06;
       box(1.5, 1.9, 0.04, M.oak, 0, 0.95, 0, art);
-      var cv = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.76), std({ map: artTex(0), roughness: 0.9 }));
+      var cv = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.76), std({ map: paintingTex(), roughness: 0.9 }));
       cv.position.set(0, 0.95, 0.022); art.add(cv);
       contact(4.4, 1.4, 0, front + 0.4);
       rect(-2.7, 2.7, -HD, front + 0.95);
@@ -906,7 +917,7 @@
     sideTable(12.6, 7.0, true);
 
     floorVase(-7.2, 12.6); floorVase(7.2, 12.6);
-    oliveTree(16.8, 13.6, 0.95);
+    oliveTree(8.7, 14.6, 0.95);
     // a few lanterns and the chandelier
     lantern(0, 5.3, 3.6, 0.6);
     lantern(-10.5, 5.4, 5.6, 0.45);
@@ -941,11 +952,11 @@
     })();
 
     /* =========================================================== bookshelves */
-    // 16 shelves, numbered clockwise from the back-left corner.
+    // 18 shelves, numbered clockwise from the back-left corner.
     var SLOTS = [];
     [-18.6, -12.6, -6.6, 6.6, 12.6, 18.6].forEach(function (x) { SLOTS.push({ x: x, z: -HD + 0.26, r: 0 }); });
     [-12.2, -6.2, -0.2, 5.8, 11.8].forEach(function (z) { SLOTS.push({ x: HW - 0.26, z: z, r: -Math.PI / 2 }); });
-    [12.6, -12.6].forEach(function (x) { SLOTS.push({ x: x, z: HD - 0.26, r: Math.PI }); });
+    [18.6, 12.6, -12.6, -18.6].forEach(function (x) { SLOTS.push({ x: x, z: HD - 0.26, r: Math.PI }); });
     [11.8, -6.2, -12.2].forEach(function (z) { SLOTS.push({ x: -HW + 0.26, z: z, r: Math.PI / 2 }); });
 
     var BOOK_COLS = ['#f1ebe0', '#e3d8c5', '#d2c1a4', '#b9a283', '#9a8268', '#6f5f4f', '#46403a', '#2d2a27', '#8c9784', '#a9b0a0', '#b98262', '#c9a98a'];

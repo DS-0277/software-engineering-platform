@@ -1,7 +1,7 @@
 /*
  * The sections (bookshelves) of the 3D Code Library and the courses on each.
  *
- * Every section gets its own bookshelf in the room (16 shelves, in this order,
+ * Every section gets its own bookshelf in the room (18 shelves, in this order,
  * clockwise from the back-left corner). Clicking a shelf lists its courses.
  *
  * To add a course to a section:
@@ -53,5 +53,7 @@ window.LIBRARY_SECTIONS = [
   { id: 'pm', title: 'Project Management', blurb: 'Plan work, lead teams and deliver on time.', courses: [] },
   { id: 'design', title: 'UX/UI Design', blurb: 'Design products that are useful, usable and beautiful.', courses: [] },
   { id: 'architecture', title: 'System Design and Software Architecture', short: 'System Design', blurb: 'Structure large systems that scale and last.', courses: [] },
+  { id: 'business', title: 'Business Concepts', blurb: 'How companies work: strategy, finance, marketing and the products they sell.', courses: [] },
+  { id: 'robotics', title: 'Robotics, Drones, and IoT', short: 'Robotics, Drones & IoT', blurb: 'Software that moves and senses: robots, drones and connected devices.', courses: [] },
   { id: 'misc', title: 'Miscellaneous', blurb: 'Everything else worth learning.', courses: [] }
 ];
