@@ -51,4 +51,17 @@
       B(520, 30, 200, 90, 'NULL', 'gray', 'no value: unknown') +
       T(370, 155, 'NULL = NULL is not TRUE: it is UNKNOWN. Use IS NULL.', 's'));
   });
+
+  /* ---------- Chapter 2 ---------- */
+  dg('sql-half-open', function () {
+    var x0 = 60, x1 = 700;
+    return S(760, 200,
+      '<line class="a" x1="' + x0 + '" y1="70" x2="' + x1 + '" y2="70"/>' +
+      T(x0, 50, '1 March 00:00', 's') + T(560, 50, '31 March 00:00', 's') + T(x1, 50, '1 April 00:00', 's') +
+      '<rect class="b yellow" x="' + x0 + '" y="90" width="' + (560 - x0) + '" height="34" rx="4"/>' +
+      T((x0 + 560) / 2, 112, "BETWEEN '2024-03-01' AND '2024-03-31'", 'code') +
+      '<rect class="b red" x="560" y="90" width="' + (x1 - 560) + '" height="34" rx="4"/>' + T(630, 112, 'missed!', 's') +
+      '<rect class="b green" x="' + x0 + '" y="140" width="' + (x1 - x0) + '" height="34" rx="4"/>' +
+      T((x0 + x1) / 2, 162, ">= '2024-03-01' AND < '2024-04-01'", 'code'));
+  });
 })();

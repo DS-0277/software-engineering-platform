@@ -578,3 +578,9 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 .w-stage .st.on { border-color: #0e7490; background: #0e7490; color: #fff; transform: translateY(-2px); }
 .w-stage .st.done { border-color: #0e7490; color: #0e7490; }
 .w-stage .arr { color: #9aa1b8; }
+.w-arrow { align-self: center; font: 700 26px var(--sans); color: #0e7490; padding: 0 4px; }
+.w-buckets { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.w-bucket { border: 2px solid #c9cdf0; border-radius: 12px; background: #fff; min-width: 150px; max-width: 260px; overflow: hidden; }
+.w-bucket-head { background: #155e75; color: #fff; font: 700 14px var(--mono); padding: 6px 10px; }
+.w-bucket-body { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; }
+.w-chip.small { font: 500 12px var(--sans); padding: 2px 8px; border-width: 1px; cursor: default; }
