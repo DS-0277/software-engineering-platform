@@ -24,7 +24,7 @@ window.LIBRARY_SECTIONS = [
       },
       {
         id: 'python', title: 'Python', badge: 'Py', color: 0x4b8bbe,
-        blurb: 'Real Python in your browser: basics to OOP, generators, async, testing and three capstones. 43 lessons.',
+        blurb: 'Real Python in your browser: basics to OOP, generators, async, data work, testing and six capstones. 69 lessons.',
         href: '../python/index.html', ready: true
       },
       {

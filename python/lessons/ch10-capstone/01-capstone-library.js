@@ -6,11 +6,14 @@ window.LESSONS.push({
     {
       heading: 'Welcome to the capstones',
       html: `
-        <p>You have learned Python piece by piece. Now you will <b>build complete programs</b>, like a working developer. There are three capstones, each bigger than a normal project:</p>
+        <p>You have learned Python piece by piece. Now you will <b>build complete programs</b>, like a working developer. There are six capstones, each bigger than a normal project:</p>
         <ol>
           <li><b>Library Management System</b> (this one): classes, dataclasses, exceptions, JSON files.</li>
           <li><b>Sales Data Report</b>: reading CSV, cleaning data, statistics and a formatted report.</li>
           <li><b>Expression Calculator</b>: a tokenizer, a recursive parser and an evaluator: a tiny programming language.</li>
+          <li><b>Text Adventure Engine</b>: a world described as data, a command parser, game state, saving and loading.</li>
+          <li><b>Job Scheduler</b>: heapq, a virtual clock, repeating jobs, cancellation and retries.</li>
+          <li><b>Mini Search Engine</b>: an inverted index, TF-IDF ranking, phrase queries and snippets.</li>
         </ol>
         <p>There is little new theory. Instead you practise the <b>habits</b> that make bigger programs manageable: plan the data first, build small pieces, test each one, then combine them.</p>`,
       examples: []

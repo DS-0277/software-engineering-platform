@@ -125,5 +125,9 @@
   w('test-design', 'Arrange, act, assert', 'test-pyramid-3d', 'The test pyramid, in 3D', 'Pick a layer to see how many tests of that kind a typical project has, and why.');
   w('mocking', 'Why replace things in tests?', 'mock-recorder', 'What a Mock remembers');
   w('clean-code', 'Refactoring safely', 'refactor-steps', 'A refactor, one safe step at a time');
+  w('capstone-adventure', 'Engine and data, kept apart', 'rooms-3d', 'The sample world, in 3D', 'Play the game with the buttons. The engine only knows the rules; the rooms are data.');
+  w('capstone-scheduler', 'What a scheduler does', 'scheduler-timeline', 'The job queue, step by step');
+  w('capstone-search', 'How search engines find things fast', 'index-explorer', 'Query an inverted index');
+  w('py-interview', 'What Python interviews test', 'py-predict', 'Predict the output', 'Six classic "what does this print?" questions. Answer each, then read why.');
   w('stats-simulation', 'Simulate it: the Monte Carlo method', 'dice-3d', 'Rolling two dice, in 3D', 'Roll and watch the totals pile up. The more rolls, the closer to the exact shape.');
 })();
