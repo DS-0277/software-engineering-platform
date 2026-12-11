@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Capstone Projects',
     summary: 'Six bigger programs that combine everything: a library management system, a sales data report, your own calculator language, a text adventure engine, a job scheduler and a mini search engine.',
     lessons: ['capstone-library', 'capstone-data', 'capstone-calc', 'capstone-adventure', 'capstone-scheduler', 'capstone-search']
+  },
+  {
+    id: 'review',
+    title: 'Python Interview Prep',
+    summary: 'Pull it all together: predict the output of tricky snippets, explain how Python works, and write decorators, caches and generators yourself.',
+    lessons: ['py-interview']
   }
 ];

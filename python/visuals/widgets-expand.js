@@ -725,4 +725,61 @@
     host.appendChild(out);
     draw();
   });
+
+  /* ---- 11.1 interview prep: predict the output ---- */
+  reg('py-predict', function (host) {
+    var Q = [
+      { topic: 'Mutable default', code: 'def add(item, basket=[]):\n    basket.append(item)\n    return basket\n\nadd("apple")\nprint(add("pear"))',
+        options: ["['pear']", "['apple', 'pear']", "['pear', 'apple']", 'TypeError'], answer: 1,
+        why: 'The default list is created once, when def runs, and every call that uses the default shares it. Use basket=None and make a new list inside.' },
+      { topic: 'Late-binding closures', code: 'fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])',
+        options: ['[0, 1, 2]', '[2, 2, 2]', '[3, 3, 3]', '[None, None, None]'], answer: 1,
+        why: 'Each lambda looks up i when it is called. By then the loop has finished and i is 2. Write lambda i=i: i to capture the current value.' },
+      { topic: 'Aliasing', code: 'grid = [[0] * 2] * 2\ngrid[0][0] = 9\nprint(grid)',
+        options: ['[[9, 0], [0, 0]]', '[[9, 0], [9, 0]]', '[[9, 9], [0, 0]]', 'IndexError'], answer: 1,
+        why: '* 2 on the outer list copies the reference, so both rows are the same list. Use [[0] * 2 for _ in range(2)].' },
+      { topic: 'Generators run once', code: 'sq = (n * n for n in range(4))\nprint(sum(sq), sum(sq))',
+        options: ['14 14', '14 0', '0 14', 'TypeError'], answer: 1,
+        why: 'The first sum uses up the generator. The second loop finds nothing left and the sum of nothing is 0.' },
+      { topic: 'Tuples and +=', code: 't = (1, [2])\ntry:\n    t[1] += [3]\nexcept TypeError:\n    print("error")\nprint(t)',
+        options: ['(1, [2])', 'error then (1, [2, 3])', '(1, [2, 3])', 'error then (1, [2])'], answer: 1,
+        why: 't[1] += [3] first extends the list in place (that works), then tries to store it back into the tuple (that fails). So you get the error AND the changed list.' },
+      { topic: 'Chained comparison', code: 'print(1 < 2 < 3, 3 > 2 > 1, 1 < 3 > 2, (1 < 2) < 3)',
+        options: ['True True True True', 'True True False True', 'True False True True', 'True True True False'], answer: 0,
+        why: 'a < b < c means a < b and b < c. The last one is different: (1 < 2) is True, which counts as 1, and 1 < 3.' }
+    ];
+    var at = 0, chosen = null, score = 0, answered = {};
+    var head = el('div', { class: 'w-row' });
+    var code = el('pre', { class: 'w-code', style: 'margin:8px 0;white-space:pre' });
+    var opts = el('div', { class: 'w-row', style: 'flex-wrap:wrap' });
+    var msg = el('div', { class: 'w-msg' });
+    function draw() {
+      var q = Q[at];
+      head.innerHTML = '';
+      head.appendChild(el('span', { class: 'w-label', text: 'Question ' + (at + 1) + ' of ' + Q.length + ' · ' + q.topic }));
+      head.appendChild(btn('◀', function () { if (at > 0) { at--; chosen = answered[at]; draw(); } }));
+      head.appendChild(btn('Next ▶', function () { if (at < Q.length - 1) { at++; chosen = answered[at]; draw(); } }, true));
+      head.appendChild(resetBtn(function () { at = 0; chosen = null; score = 0; answered = {}; draw(); }));
+      code.textContent = q.code;
+      opts.innerHTML = '';
+      q.options.forEach(function (o, k) {
+        var done = !(chosen === undefined || chosen === null);
+        var st = !done ? '' : k === q.answer ? 'background:#0f7b55;border-color:#0f7b55;color:#fff' : k === chosen ? 'background:#c0352b;border-color:#c0352b;color:#fff' : 'opacity:.55';
+        opts.appendChild(el('span', { class: 'w-chip', style: st, text: o, onclick: function () {
+          if (answered[at] !== undefined) return;
+          answered[at] = k; chosen = k; if (k === q.answer) score++; draw();
+        } }));
+      });
+      if (chosen === undefined || chosen === null) { msg.className = 'w-msg'; msg.textContent = 'What does it print? Pick an answer.'; }
+      else {
+        msg.className = 'w-msg' + (chosen === q.answer ? ' ok' : ' bad');
+        msg.textContent = (chosen === q.answer ? 'Right. ' : 'Not quite. ') + q.why + '  Score: ' + score + ' / ' + Object.keys(answered).length + '.';
+      }
+    }
+    host.appendChild(head);
+    host.appendChild(code);
+    host.appendChild(opts);
+    host.appendChild(msg);
+    draw();
+  });
 })();

@@ -37,16 +37,16 @@ Inside the **Learn** tab you will find 28 "Try it yourself" widgets (drag and dr
 
 `python/index.html` opens the **Python Complete Course**, beginner to advanced. It uses the same lesson flow as the JavaScript course (Learn, Practice, Quiz, Project) and the same dashboard, progress saving, final exam and Playground.
 
-It has 8 chapters and 43 lessons: Python Basics; Data Structures; Functions; Errors, Files and Modules; Object-Oriented Python; Pythonic Power Tools (iterators, decorators, context managers, typing); Advanced Python (memory, async, metaprogramming, testing, performance, concurrency); and Capstone Projects (a library system, a sales data report and a calculator language). The final exam has 33 questions.
+It has 11 chapters and 69 lessons: Python Basics (including match and debugging); Data Structures (including collections and nested data); Functions (including functools and functional style); Errors, Files and Modules (including pathlib and logging); Object-Oriented Python (including attribute lookup and design patterns); Pythonic Power Tools (iterators, decorators, context managers, typing, itertools, dates and times, sorting with heapq and bisect); Advanced Python (memory, async, metaprogramming, performance, concurrency, inside CPython, packaging); Working with Data (text and Unicode, statistics and simulations, data pipelines, web data formats); Testing and Code Quality (unittest and pytest, test design, mocking, clean code); Capstone Projects (a library system, a sales data report, a calculator language, a text adventure engine, a job scheduler and a mini search engine); and Python Interview Prep. The final exam has 45 questions. General data structures and algorithms are left for a separate course; this one covers Python's own tools.
 
 - **Real Python, offline.** Code runs in real CPython 3.13 ([Pyodide](https://pyodide.org), MPL-2.0) inside a Web Worker, so a loop that never ends is stopped after 5 seconds. Browsers will not let a page opened from a folder load `.wasm` files, so Pyodide is packed into plain `.js` files in `python/vendor/pyodide/` (made by `tools/build-pyodide.js`, see the top of that file). The first Run takes a few seconds while Python starts.
 - **input() works.** Code that calls `input()` gets an Input box under its editor: type one answer per line.
 - **Files and modules work.** Every run gets a fresh folder, so `open()` can write and read files and `import` can load a module you just wrote.
 - **asyncio runs on a virtual clock**: `await asyncio.sleep(2)` returns at once, but events happen in the real order. `time.sleep()` does the same.
 - Exercise checks are written in Python with `test(name, fn)`, `assert_equal(actual, expected)`, `output()`, `captured(fn)`, `uses("For")` and friends (see `python/sandbox.js`).
-- Pictures, widgets and 3D scenes (Three.js) live in `python/visuals/`.
+- 64 interactive widgets (16 of them 3D scenes you can turn, built with Three.js) and 28 pictures live in `python/visuals/`.
 
-Lessons live in `python/lessons/chN-*/NN-*.js` and are written like JavaScript lessons, except that code is written as `` py`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/python-index.js` to update the script list in `python/index.html`, and add the lesson id to `python/lessons/chapters.js`.
+Lessons live in `python/lessons/chNN-*/NN-*.js` (two-digit chapter folders) and are written like JavaScript lessons, except that code is written as `` py`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/python-index.js` to update the script list in `python/index.html`, and add the lesson id to `python/lessons/chapters.js`.
 
 ## The TypeScript course
 

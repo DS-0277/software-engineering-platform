@@ -128,5 +128,6 @@
   w('capstone-adventure', 'Engine and data, kept apart', 'rooms-3d', 'The sample world, in 3D', 'Play the game with the buttons. The engine only knows the rules; the rooms are data.');
   w('capstone-scheduler', 'What a scheduler does', 'scheduler-timeline', 'The job queue, step by step');
   w('capstone-search', 'How search engines find things fast', 'index-explorer', 'Query an inverted index');
+  w('py-interview', 'What Python interviews test', 'py-predict', 'Predict the output', 'Six classic "what does this print?" questions. Answer each, then read why.');
   w('stats-simulation', 'Simulate it: the Monte Carlo method', 'dice-3d', 'Rolling two dice, in 3D', 'Roll and watch the totals pile up. The more rolls, the closer to the exact shape.');
 })();
