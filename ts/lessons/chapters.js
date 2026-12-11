@@ -17,8 +17,8 @@ window.CHAPTERS = [
   {
     id: 'classes',
     title: 'Classes and Object-Oriented TypeScript',
-    summary: 'Typed classes: fields, constructors and access modifiers, inheritance and abstract classes, implementing interfaces, static members, accessors and fluent APIs.',
-    lessons: ['classes', 'inheritance', 'implements', 'class-features']
+    summary: 'Typed classes: fields, constructors and access modifiers, inheritance and abstract classes, implementing interfaces, static members, accessors and fluent APIs, mixins and advanced class patterns.',
+    lessons: ['classes', 'inheritance', 'implements', 'class-features', 'advanced-classes']
   },
   {
     id: 'generics',

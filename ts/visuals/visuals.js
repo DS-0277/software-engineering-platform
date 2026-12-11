@@ -91,4 +91,6 @@
   // Expansion: Chapter 2
   w('advanced-functions', 'Call signatures and functions with properties', 'fn-types-lab', 'The function type lab', 'The real compiler shows the type of every name.');
   w('advanced-functions', 'void is not undefined', 'fn-cards', 'Does this function type check?');
+  // Expansion: Chapter 3
+  w('advanced-classes', 'Naming the type a mixin makes', 'mixin-stack-3d', 'Stacking mixins', 'Each mixin wraps the class below it. The constraint on a mixin is checked against everything under it.');
 })();

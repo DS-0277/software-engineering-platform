@@ -49,4 +49,57 @@
     { code: 'class Dog { bark() {} }\nconst make: new () => Dog = Dog;\nnew make().bark();', ok: true, why: 'A class is a value with a construct signature.' },
     { code: 'type Fn = { (x: number): number; label: string };\nconst double: Fn = (x: number) => x * 2;', ok: false, why: 'The arrow function has no label property yet. Use Object.assign to add it.' }
   ]);
+
+  /* ---- 3.5 mixins: stacking layers in 3D ---- */
+  reg('mixin-stack-3d', function (host) {
+    var LAYERS = [
+      { name: 'Entity', adds: ['name'], color: 0x8a91a8, base: true },
+      { name: 'Positioned', adds: ['x', 'y', 'moveBy()'], color: 0x3178c6 },
+      { name: 'Healthy', adds: ['hp', 'hit()', 'alive()'], color: 0x22a06b },
+      { name: 'Describable', adds: ['describe()'], color: 0xd97706, needs: ['name', 'x', 'y', 'hp'] }
+    ];
+    var on = { Entity: true, Positioned: true, Healthy: true, Describable: true };
+    host.appendChild(el('p', { class: 'w-note', html: 'Each mixin is a layer: a new class that <code>extends</code> the one below. Switch layers on and off. <b>Describable</b> needs <code>name</code>, <code>x</code>, <code>y</code> and <code>hp</code> from the layers under it.' }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 12, lookY: 1.4, rotX: 0.35, rotY: 0.5, hint: 'Drag to turn' });
+    var code = el('pre', { class: 'w-code' });
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(code); host.appendChild(msg);
+    var buttons = {};
+    LAYERS.forEach(function (L) {
+      if (L.base) return;
+      buttons[L.name] = btn(L.name, function () { on[L.name] = !on[L.name]; draw(); });
+      row.appendChild(buttons[L.name]);
+    });
+    var meshes = [], labels = [];
+    function draw() {
+      if (S) {
+        meshes.forEach(function (m) { S.root.remove(m); });
+        labels.forEach(function (l) { l.remove(); });
+        meshes = []; labels = [];
+      }
+      var have = [], level = 0, expr = 'Entity', broken = null;
+      LAYERS.forEach(function (L) {
+        if (!on[L.name]) return;
+        var missing = (L.needs || []).filter(function (n) { return have.indexOf(n) < 0; });
+        var ok = missing.length === 0;
+        if (!ok && !broken) broken = L.name + ' needs ' + missing.join(', ') + ', which the layers below do not have.';
+        if (!L.base) expr = L.name + '(' + expr + ')';
+        if (ok) have = have.concat(L.adds);
+        if (S) {
+          var slab = S.box(5 - level * 0.6, 0.7, 3 - level * 0.3, ok ? L.color : 0xd64545, ok ? 1 : 0.45);
+          slab.position.set(0, 0.4 + level * 0.95, 0);
+          meshes.push(slab);
+          labels.push(S.label(L.name + ': ' + L.adds.join(', '), [3.4, 0.4 + level * 0.95, 0], 'small'));
+        }
+        level++;
+      });
+      Object.keys(buttons).forEach(function (k) { buttons[k].className = 'btn small' + (on[k] ? ' primary' : ''); });
+      code.textContent = 'const Mixed = ' + expr + ';\n// instances have: ' + have.join(', ');
+      msg.textContent = broken ? 'Type error: ' + broken : 'It type-checks. InstanceType<typeof Mixed> has ' + have.length + ' members.';
+      msg.className = 'w-msg ' + (broken ? 'bad' : 'ok');
+    }
+    draw();
+  });
 })();
