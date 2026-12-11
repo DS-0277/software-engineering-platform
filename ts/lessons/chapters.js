@@ -23,20 +23,20 @@ window.CHAPTERS = [
   {
     id: 'generics',
     title: 'Generics',
-    summary: 'Write code that works for many types without losing type information: generic functions, keyof and typeof, constraints, generic classes and interfaces, and the built-in utility types.',
-    lessons: ['generics-intro', 'keyof-typeof', 'generic-constraints', 'generic-classes', 'utility-types']
+    summary: 'Write code that works for many types without losing type information: generic functions, keyof and typeof, constraints, generic classes and interfaces, the built-in utility types, variance, and steering inference.',
+    lessons: ['generics-intro', 'keyof-typeof', 'generic-constraints', 'generic-classes', 'utility-types', 'variance', 'inference-tricks']
   },
   {
     id: 'type-level',
     title: 'Type-Level Programming',
-    summary: 'Compute types from other types: conditional types and infer, mapped types and key remapping, template literal types, recursive types, and the tools that connect values and types (as const, satisfies, assertion functions).',
-    lessons: ['conditional-types', 'mapped-types', 'template-literal-types', 'recursive-types', 'satisfies-assertions', 'type-challenges']
+    summary: 'Compute types from other types: conditional types and infer, mapped types and key remapping, template literal types, recursive types, and the tools that connect values and types (as const, satisfies, assertion functions), variadic tuples and branded types.',
+    lessons: ['conditional-types', 'mapped-types', 'template-literal-types', 'recursive-types', 'satisfies-assertions', 'type-challenges', 'variadic-tuples', 'branded-types']
   },
   {
     id: 'async-modules',
     title: 'Async Code, Errors and Modules',
-    summary: 'Real programs: typed promises and async helpers, error handling with unknown and Result types, modules and type-only imports, iterators and generators, and validating data that comes from outside.',
-    lessons: ['async-ts', 'error-handling', 'modules', 'iterators-generators', 'runtime-validation']
+    summary: 'Real programs: typed promises and async helpers, error handling with unknown and Result types, modules and type-only imports, iterators and generators, validating data that comes from outside, and typed async patterns (cancellation, concurrency limits, wrappers).',
+    lessons: ['async-ts', 'error-handling', 'modules', 'iterators-generators', 'runtime-validation', 'async-patterns']
   },
   {
     id: 'practice',
