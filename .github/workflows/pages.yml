@@ -30,7 +30,7 @@ jobs:
       - name: Collect the site (plain static files, no build)
         run: |
           mkdir _site
-          cp -r index.html app.js editor.js runner.js styles.css visuals library javascript python ts sql _site/
+          cp -r index.html app.js editor.js runner.js styles.css visuals library javascript python typescript ts sql _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5

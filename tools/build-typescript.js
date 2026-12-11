@@ -9,8 +9,8 @@
  *   npm pack typescript@6.0.3 && tar xzf typescript-6.0.3.tgz
  *   node tools/build-typescript.js package
  *
- * Writes ts/vendor/ts-compiler.js (window.TS_ASSETS.compiler: the source of
- * typescript.js as a string) and ts/vendor/ts-libs.js (window.TS_ASSETS.libs:
+ * Writes typescript/vendor/ts-compiler.js (window.TS_ASSETS.compiler: the source of
+ * typescript.js as a string) and typescript/vendor/ts-libs.js (window.TS_ASSETS.libs:
  * { 'lib.es5.d.ts': '...', ... }, only the files the course's settings need).
  */
 const fs = require('fs');
@@ -18,12 +18,12 @@ const path = require('path');
 
 const src = process.argv[2];
 if (!src) { console.error('usage: node tools/build-typescript.js <unpacked typescript npm package dir>'); process.exit(1); }
-const out = path.join(__dirname, '..', 'ts', 'vendor');
+const out = path.join(__dirname, '..', 'typescript', 'vendor');
 fs.mkdirSync(out, { recursive: true });
 const version = JSON.parse(fs.readFileSync(path.join(src, 'package.json'), 'utf8')).version;
 const libDir = path.join(src, 'lib');
 
-// the course's "lib" setting (keep in step with LIBS in ts/tsengine.js)
+// the course's "lib" setting (keep in step with LIBS in typescript/tsengine.js)
 const ROOTS = ['lib.es2024.d.ts', 'lib.esnext.disposable.d.ts', 'lib.dom.d.ts', 'lib.dom.iterable.d.ts', 'lib.dom.asynciterable.d.ts'];
 const libs = {};
 (function add(list) {

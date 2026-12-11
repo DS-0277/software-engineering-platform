@@ -1,132 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TypeScript Complete Course: Interactive Lessons</title>
-  <link rel="stylesheet" href="../styles.css">
+  <meta charset="utf-8">
+  <title>TypeScript Complete Course has moved</title>
+  <!-- The TypeScript course moved from ts/ to typescript/. This page keeps old links and bookmarks working. -->
+  <meta http-equiv="refresh" content="0; url=../typescript/index.html">
+  <script>location.replace('../typescript/index.html' + location.search + location.hash);</script>
 </head>
-<body class="lang-ts">
-  <div class="app">
-    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
-    <div class="scrim" id="scrim"></div>
-    <main class="main" id="main"></main>
-  </div>
-  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
-
-  <script>
-    window.LESSONS = [];
-    // Lessons write TypeScript code as ts`...`: backslashes stay exactly as typed
-    // (like String.raw), \${ becomes ${ and \` becomes a backtick, for template literals.
-    window.ts = function (s) {
-      return String.raw.apply(null, arguments).replace(/\\\$\{/g, '${').replace(/\\`/g, '`');
-    };
-    window.COURSE = {
-      lang: 'ts',
-      langLabel: 'TypeScript',
-      codeLabel: 'TypeScript',
-      logo: 'TS',
-      logoClass: 'ts',
-      name: 'TypeScript',
-      subtitle: 'Complete course',
-      title: 'TypeScript Complete Course',
-      heroTitle: 'Learn TypeScript, from zero to advanced',
-      storeKey: 'tscourse.progress.v1',
-      libraryHref: '../library/index.html',
-      printHint: 'Use console.log(...) to see values.',
-      playgroundLead: 'The real TypeScript compiler runs right here, offline. It checks your types first, then runs the JavaScript it makes. Try anything!',
-      playgroundStart: '// Welcome to the TypeScript Playground!\n// Write any TypeScript you like, then press Run (or Ctrl/Cmd + Enter).\n// Type errors are shown before anything runs. Try changing 30 to "30".\n\ninterface User {\n  name: string;\n  age: number;\n}\n\nfunction greet(user: User): string {\n  return `Hello, ${user.name}! Next year you will be ${user.age + 1}.`;\n}\n\nconst ada: User = { name: "Ada", age: 30 };\nconsole.log(greet(ada));\n'
-    };
-  </script>
-  <script src="../editor.js"></script>
-  <script src="../runner.js"></script>
-  <script src="tsengine.js"></script>
-  <script src="tsrunner.js"></script>
-
-  <!-- Lessons (this list is kept up to date by: node tools/ts-index.js) -->
-  <!-- lessons:start -->
-  <script src="lessons/ch01-basics/01-start.js"></script>
-  <script src="lessons/ch01-basics/02-basic-types.js"></script>
-  <script src="lessons/ch01-basics/03-special-types.js"></script>
-  <script src="lessons/ch01-basics/04-arrays-tuples.js"></script>
-  <script src="lessons/ch01-basics/05-functions.js"></script>
-  <script src="lessons/ch01-basics/06-objects.js"></script>
-  <script src="lessons/ch01-basics/07-type-inference.js"></script>
-  <script src="lessons/ch01-basics/08-structural-typing.js"></script>
-  <script src="lessons/ch02-building-types/01-aliases-interfaces.js"></script>
-  <script src="lessons/ch02-building-types/02-unions.js"></script>
-  <script src="lessons/ch02-building-types/03-narrowing.js"></script>
-  <script src="lessons/ch02-building-types/04-discriminated-unions.js"></script>
-  <script src="lessons/ch02-building-types/05-intersections.js"></script>
-  <script src="lessons/ch02-building-types/06-enums.js"></script>
-  <script src="lessons/ch02-building-types/07-advanced-functions.js"></script>
-  <script src="lessons/ch03-classes/01-classes.js"></script>
-  <script src="lessons/ch03-classes/02-inheritance.js"></script>
-  <script src="lessons/ch03-classes/03-implements.js"></script>
-  <script src="lessons/ch03-classes/04-class-features.js"></script>
-  <script src="lessons/ch03-classes/05-advanced-classes.js"></script>
-  <script src="lessons/ch04-generics/01-generics-intro.js"></script>
-  <script src="lessons/ch04-generics/02-keyof-typeof.js"></script>
-  <script src="lessons/ch04-generics/03-generic-constraints.js"></script>
-  <script src="lessons/ch04-generics/04-generic-classes.js"></script>
-  <script src="lessons/ch04-generics/05-utility-types.js"></script>
-  <script src="lessons/ch04-generics/06-variance.js"></script>
-  <script src="lessons/ch04-generics/07-inference-tricks.js"></script>
-  <script src="lessons/ch05-type-level/01-conditional-types.js"></script>
-  <script src="lessons/ch05-type-level/02-mapped-types.js"></script>
-  <script src="lessons/ch05-type-level/03-template-literal-types.js"></script>
-  <script src="lessons/ch05-type-level/04-recursive-types.js"></script>
-  <script src="lessons/ch05-type-level/05-satisfies-assertions.js"></script>
-  <script src="lessons/ch05-type-level/06-type-challenges.js"></script>
-  <script src="lessons/ch05-type-level/07-variadic-tuples.js"></script>
-  <script src="lessons/ch05-type-level/08-declaration-merging.js"></script>
-  <script src="lessons/ch06-async-modules/01-async-ts.js"></script>
-  <script src="lessons/ch06-async-modules/02-error-handling.js"></script>
-  <script src="lessons/ch06-async-modules/03-modules.js"></script>
-  <script src="lessons/ch06-async-modules/04-iterators-generators.js"></script>
-  <script src="lessons/ch06-async-modules/05-runtime-validation.js"></script>
-  <script src="lessons/ch06-async-modules/06-async-patterns.js"></script>
-  <script src="lessons/ch07-practice/01-tsconfig.js"></script>
-  <script src="lessons/ch07-practice/02-dom-types.js"></script>
-  <script src="lessons/ch07-practice/03-decorators.js"></script>
-  <script src="lessons/ch07-practice/04-declaration-files.js"></script>
-  <script src="lessons/ch07-practice/05-patterns.js"></script>
-  <script src="lessons/ch07-practice/06-migrating.js"></script>
-  <script src="lessons/ch07-practice/07-testing-ts.js"></script>
-  <script src="lessons/ch07-practice/08-build-tools.js"></script>
-  <script src="lessons/ch08-type-design/01-domain-modeling.js"></script>
-  <script src="lessons/ch08-type-design/02-typed-i18n.js"></script>
-  <script src="lessons/ch08-type-design/03-di-container.js"></script>
-  <script src="lessons/ch08-type-design/04-component-props.js"></script>
-  <script src="lessons/ch09-compiler/01-how-tsc-works.js"></script>
-  <script src="lessons/ch09-compiler/02-errors-performance.js"></script>
-  <script src="lessons/ch10-capstones/01-capstone-store.js"></script>
-  <script src="lessons/ch10-capstones/02-capstone-api.js"></script>
-  <script src="lessons/ch10-capstones/03-capstone-router.js"></script>
-  <script src="lessons/ch10-capstones/04-capstone-forms.js"></script>
-  <script src="lessons/ch10-capstones/05-capstone-workflow.js"></script>
-  <script src="lessons/ch11-review/01-ts-interview.js"></script>
-  <script src="lessons/chapters.js"></script>
-  <script src="lessons/final-quiz.js"></script>
-  <!-- lessons:end -->
-
-  <script src="../library/vendor/three.min.js"></script>
-  <script src="../visuals/core.js"></script>
-  <script src="../python/visuals/kit.js"></script>
-  <!-- visuals:start -->
-  <script src="visuals/kit.js"></script>
-  <script src="visuals/diagrams.js"></script>
-  <script src="visuals/widgets-async.js"></script>
-  <script src="visuals/widgets-basics.js"></script>
-  <script src="visuals/widgets-capstones.js"></script>
-  <script src="visuals/widgets-classes.js"></script>
-  <script src="visuals/widgets-expand.js"></script>
-  <script src="visuals/widgets-generics.js"></script>
-  <script src="visuals/widgets-practice.js"></script>
-  <script src="visuals/widgets-typelevel.js"></script>
-  <script src="visuals/widgets-types.js"></script>
-  <script src="visuals/visuals.js"></script>
-  <!-- visuals:end -->
-  <script src="../app.js"></script>
+<body>
+  <p>The TypeScript course has moved to <a href="../typescript/index.html">typescript/</a>.</p>
 </body>
 </html>

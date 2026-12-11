@@ -1,6 +1,6 @@
 /*
- * Checks every lesson in the TypeScript course (ts/) with the real TypeScript
- * compiler: the course's own packed compiler (ts/vendor/) runs inside Node, and
+ * Checks every lesson in the TypeScript course (typescript/) with the real TypeScript
+ * compiler: the course's own packed compiler (typescript/vendor/) runs inside Node, and
  * the JavaScript it makes runs in the same sandbox as in the browser (../runner.js).
  *   - every code example type-checks and runs (unless it is marked expectError / noRun)
  *   - every exercise and project solution passes ALL of its checks
@@ -17,7 +17,7 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
-const tsRoot = path.join(root, 'ts');
+const tsRoot = path.join(root, 'typescript');
 
 function listJs(dir) {
   let out = [];
@@ -70,7 +70,7 @@ async function verifyTypeScript() {
   const html = fs.readFileSync(path.join(tsRoot, 'index.html'), 'utf8');
   for (const file of listJs(path.join(tsRoot, 'lessons'))) {
     const rel = path.relative(tsRoot, file).split(path.sep).join('/');
-    if (html.indexOf('src="' + rel + '"') === -1) fail(`ts/index.html does not load ${rel} (run node tools/ts-index.js)`);
+    if (html.indexOf('src="' + rel + '"') === -1) fail(`typescript/index.html does not load ${rel} (run node tools/typescript-index.js)`);
   }
 
   const { run, engine, version } = startTypeScript();
@@ -155,7 +155,7 @@ async function verifyTypeScript() {
     if (listed.has(id)) fail(`lesson ${id} is listed in two chapters`);
     listed.add(id);
   }));
-  lessons.forEach((l) => { if (!listed.has(l.id)) fail(`lesson ${l.id} is not in any chapter (ts/lessons/chapters.js)`); });
+  lessons.forEach((l) => { if (!listed.has(l.id)) fail(`lesson ${l.id} is not in any chapter (typescript/lessons/chapters.js)`); });
 
   // pictures and interactive widgets
   {
@@ -169,9 +169,9 @@ async function verifyTypeScript() {
       .sort((a, b) => (a === 'visuals.js') - (b === 'visuals.js') || (b === 'kit.js') - (a === 'kit.js') || a.localeCompare(b))
       .map((f) => ['visuals/' + f, path.join(tsRoot, 'visuals', f)]));
     for (const [rel, abs] of files) {
-      if (html.indexOf('src="' + rel + '"') === -1) fail(`ts/index.html does not load ${rel}`);
+      if (html.indexOf('src="' + rel + '"') === -1) fail(`typescript/index.html does not load ${rel}`);
       try { vm.runInContext(fs.readFileSync(abs, 'utf8'), vctx, { filename: rel }); }
-      catch (e) { fail(`ts/${rel}: ${e.message}`); }
+      catch (e) { fail(`typescript/${rel}: ${e.message}`); }
     }
     const VIS = vctx.VIS || { list: [], widgets: {}, diagrams: {} };
     let nw = 0, nd = 0;
@@ -203,7 +203,7 @@ async function verifyTypeScript() {
   }
 
   if (W.FINAL_QUIZ) checkQuiz('TypeScript final exam', W.FINAL_QUIZ.questions);
-  else if (lessons.length) fail('ts/lessons/final-quiz.js (FINAL_QUIZ) is missing');
+  else if (lessons.length) fail('typescript/lessons/final-quiz.js (FINAL_QUIZ) is missing');
 
   console.log(`\nTypeScript course: checked ${chapters.length} chapters, ${lessons.length} lessons, ${checked.examples} examples, ` +
     `${checked.exercises} exercises, ${checked.projects} projects, ${checked.questions} quiz questions` +

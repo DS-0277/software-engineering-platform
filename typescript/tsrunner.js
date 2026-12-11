@@ -1,7 +1,7 @@
 /*
  * tsrunner.js: runs the learner's TypeScript in the browser, offline.
  *
- * 1. The TypeScript compiler (ts/vendor/ts-compiler.js, packed by
+ * 1. The TypeScript compiler (typescript/vendor/ts-compiler.js, packed by
  *    tools/build-typescript.js) runs in its own Web Worker, so the page never
  *    freezes. It type-checks the code (and the exercise's tests) with
  *    __tsEngine from tsengine.js, and turns it into JavaScript.

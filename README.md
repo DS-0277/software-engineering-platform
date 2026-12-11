@@ -10,7 +10,7 @@ An interactive, offline learning platform for software engineering. It opens in 
 
 **Offline on your own computer.**
 1. Get a copy: click **Code > Download ZIP** on GitHub and unzip it, or run `git clone https://github.com/DS-0277/software-engineering-platform.git`.
-2. Open it: double-click `index.html` (any computer) or `Software Engineering Platform.app` (Mac). Both take you into the 3D Code Library. Each course also has its own folder with its own `index.html` to open it directly: `javascript/`, `python/`, `ts/`. No install and no internet needed.
+2. Open it: double-click `index.html` (any computer) or `Software Engineering Platform.app` (Mac). Both take you into the 3D Code Library. Each course also has its own folder with its own `index.html` to open it directly: `javascript/`, `python/`, `typescript/`, `sql/`. (The old `ts/` address still works and forwards to `typescript/`.) No install and no internet needed.
 3. Get updates: run `git pull` inside the folder (or download the ZIP again).
 
 **Your progress** (finished lessons, quiz answers, your code) is saved in the browser you use, so the live site and a downloaded copy keep separate progress.
@@ -50,17 +50,17 @@ Lessons live in `python/lessons/chNN-*/NN-*.js` (two-digit chapter folders) and 
 
 ## The TypeScript course
 
-`ts/index.html` opens the **TypeScript Complete Course**, beginner to advanced, with the same lesson flow (Learn, Practice, Quiz, Project), dashboard, progress saving, final exam and Playground.
+`typescript/index.html` opens the **TypeScript Complete Course**, beginner to advanced, with the same lesson flow (Learn, Practice, Quiz, Project), dashboard, progress saving, final exam and Playground.
 
 It has 11 chapters and 61 lessons: TypeScript Basics (types, arrays and tuples, functions, objects, type inference, structural typing); Building Types (interfaces, unions, narrowing, intersections, enums, advanced function types); Classes (including mixins and advanced class patterns); Generics (keyof, constraints, utility types, variance, steering inference); Type-Level Programming (conditional, mapped, template literal and recursive types, satisfies, type challenges, variadic tuples, declaration merging); Async, Errors and Modules (runtime validation, iterators, typed async patterns); TypeScript in Practice (tsconfig, the DOM, decorators, declaration files, patterns, migrating from JavaScript, testing, building and publishing); Real-World Type Design (domain modelling, typed translations, dependency injection, typing UI components); Inside the Compiler (how tsc works, reading errors and type performance); Capstone Projects (a typed store, a typed API client, a type-safe router, a typed form library and a workflow engine); and TypeScript Interview Prep. It has 65 widgets (13 of them 3D) and 17 pictures. The final exam has 45 questions.
 
-- **The real compiler, offline.** Code is type-checked by TypeScript 6.0.3 (Apache-2.0), the last version written in JavaScript, packed into `ts/vendor/` by `tools/build-typescript.js`. `ts/tsengine.js` checks and compiles, `ts/tsrunner.js` runs that in a Web Worker, and the JavaScript then runs in the same sandbox as the JavaScript course. Type errors are shown under the editor and stop the run.
+- **The real compiler, offline.** Code is type-checked by TypeScript 6.0.3 (Apache-2.0), the last version written in JavaScript, packed into `typescript/vendor/` by `tools/build-typescript.js`. `ts/tsengine.js` checks and compiles, `ts/tsrunner.js` runs that in a Web Worker, and the JavaScript then runs in the same sandbox as the JavaScript course. Type errors are shown under the editor and stop the run.
 - **Type checks in exercises.** Checks are written in TypeScript: `// @check: name` blocks hold compile-time checks (`typeIs<Equal<A, B>>()`, `// @ts-expect-error`), and `test()`, `assertEqual()`, `assertThrows()`, `assertRejects()` and `output()` run at run time.
 - **A fake network and clock.** `fetch` talks to a pretend server at `https://api.example.com` (`/users`, `/todos`, errors and slow replies), and timers run on a virtual clock, so async lessons are fast and repeatable.
 - Some exercises have several files (including `.d.ts` files), some build web pages (checked in the browser), and a first line such as `// @tsconfig: {"noUncheckedIndexedAccess": true}` changes compiler options for one example (true/false flags only, including `erasableSyntaxOnly`).
-- Pictures, widgets and 3D scenes live in `ts/visuals/` (`widgets-expand.js` holds the ones added with the 11-chapter expansion).
+- Pictures, widgets and 3D scenes live in `typescript/visuals/` (`widgets-expand.js` holds the ones added with the 11-chapter expansion).
 
-Lessons live in `ts/lessons/chNN-*/NN-*.js`, with code written as `` ts`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/ts-index.js` and add the lesson id to `ts/lessons/chapters.js`.
+Lessons live in `typescript/lessons/chNN-*/NN-*.js`, with code written as `` ts`...` `` (backslashes stay as typed). After adding a lesson file, run `node tools/typescript-index.js` and add the lesson id to `typescript/lessons/chapters.js`.
 
 ## The SQL course
 
@@ -85,9 +85,9 @@ Lessons live in `sql/lessons/chN-*/NN-*.js`, with SQL written as `` sql`...` ``.
 - `javascript/visuals/` - `widgets-*.js` (interactive), `diagrams.js` (pictures), `visuals.js` (which one goes where); helpers in `visuals/core.js`
 - `javascript/lessons/chN-*/NN-*.js` - one file per lesson; `javascript/lessons/chapters.js`; `javascript/lessons/final-quiz.js`
 - `python/` - the Python course: `index.html`, `pyrunner.js` (starts Python in a worker), `sandbox.js` (the Python side: output, input, checks, friendly errors), `lessons/`, `visuals/`, `vendor/pyodide/`
-- `ts/` - the TypeScript course: `index.html`, `tsengine.js` (type-check and compile), `tsrunner.js` (runs it in a worker), `lessons/`, `visuals/`, `vendor/`
+- `typescript/` - the TypeScript course: `index.html`, `tsengine.js` (type-check and compile), `tsrunner.js` (runs it in a worker), `lessons/`, `visuals/`, `vendor/`
 - `sql/` - the SQL course: `index.html`, `sqlcore.js` (runs SQL and checks on either engine), `sqlrunner.js` (the worker, Tables panel and engine switch), `resolve.js` (picks each lesson's SQLite or PostgreSQL version), `data/`, `lessons/`, `visuals/`, `vendor/`
-- `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `ts-index.js` (updates the TypeScript course's script list), `build-sqlite.js` and `build-pglite.js` (pack the SQL engines), `sql-index.js` (updates the SQL course's script list)
+- `tools/` - `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `typescript-index.js` (updates the TypeScript course's script list), `build-sqlite.js` and `build-pglite.js` (pack the SQL engines), `sql-index.js` (updates the SQL course's script list)
 - `.github/workflows/` - `verify.yml` runs the tests on every pull request; `pages.yml` runs them on every merge to `main` and then publishes the site to GitHub Pages
 - `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in all four courses (Python with real Python, by `tests/verify-python.js`; TypeScript with the real compiler, by `tests/verify-typescript.js`; SQL on real SQLite and PostgreSQL, by `tests/verify-sql.js`)
 

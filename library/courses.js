@@ -30,7 +30,7 @@ window.LIBRARY_SECTIONS = [
       {
         id: 'typescript', title: 'TypeScript', badge: 'TS', color: 0x3178c6,
         blurb: 'The real TypeScript compiler in your browser: types, generics, type-level programming, real-world type design, the compiler itself and five capstones. 61 lessons.',
-        href: '../ts/index.html', ready: true
+        href: '../typescript/index.html', ready: true
       },
       {
         id: 'sql', title: 'SQL', badge: 'SQL', color: 0x0e7490,
