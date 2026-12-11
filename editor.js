@@ -88,10 +88,43 @@
     return out + esc(src.slice(last));
   }
 
+  // SQL (the SQL course): keywords in any letter case
+  var SQL_KEYWORDS = new Set(('select from where and or not in is null like ilike glob between as on join inner left right full outer cross ' +
+    'natural using group by having order asc desc limit offset fetch first next rows row only distinct all union intersect except with ' +
+    'recursive insert into values update set delete create table view index unique primary key foreign references drop alter add column ' +
+    'rename to if exists default check constraint case when then else end begin commit rollback savepoint release transaction ' +
+    'trigger before after instead of for each execute function procedure returns return returning language declare conflict do nothing ' +
+    'replace over partition window range unbounded preceding following current filter collate cascade restrict no action temp temporary ' +
+    'explain query plan analyze generated always stored virtual identity serial lateral any some exists escape nulls interval cast ' +
+    'grant revoke to vacuum pragma strict without rowid materialized abort ignore fail').split(' '));
+  var SQL_LITERALS = new Set(['true', 'false', 'null', 'current_date', 'current_timestamp', 'current_time']);
+  var SQL_TYPES = new Set(('integer int bigint smallint text varchar char numeric decimal real double precision float boolean bool date ' +
+    'time timestamp timestamptz blob json jsonb uuid').split(' '));
+  function highlightSql(src) {
+    var re = /(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:[^']|'')*'?)|("(?:[^"]|"")*"?)|(\$[A-Za-z_]*\$)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)/g;
+    var out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      var t = m[0], lw = t.toLowerCase(), cls = '';
+      if (m[1]) cls = 'tk-c';
+      else if (m[2]) cls = 'tk-s';
+      else if (m[3]) cls = '';
+      else if (m[4]) cls = 'tk-k';
+      else if (m[5]) cls = 'tk-n';
+      else if (SQL_LITERALS.has(lw)) cls = 'tk-l';
+      else if (SQL_TYPES.has(lw)) cls = 'tk-t';
+      else if (/^\s*\(/.test(src.slice(re.lastIndex, re.lastIndex + 4))) cls = 'tk-f';
+      else if (SQL_KEYWORDS.has(lw)) cls = 'tk-k';
+      out += cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t);
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
   var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
   function highlightAny(src, lang) {
     lang = lang || DEFAULT_LANG;
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : highlight(src, lang === 'ts');
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;

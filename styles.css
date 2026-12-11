@@ -515,3 +515,66 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 @media (max-width: 760px) { .ty-split { grid-template-columns: 1fr; } }
 .ty-split .pv-label { margin-top: 0; }
 .lang-ts .out-error { font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+
+/* ---------- SQL course ---------- */
+.logo.sql { background: linear-gradient(135deg, #0e7490, #155e75); color: #fff; font-size: 15px; letter-spacing: .5px; }
+.result-grid { margin: 6px 0 12px; overflow-x: auto; }
+.result-grid table { border-collapse: collapse; font-family: var(--mono); font-size: 14px; min-width: 40%; }
+.result-grid th { text-align: left; color: #c7cdf5; background: #2b3150; padding: 5px 12px; border: 1px solid #3a4166; font-weight: 600; white-space: nowrap; }
+.result-grid td { color: var(--code-ink); padding: 4px 12px; border: 1px solid #343a5a; white-space: pre; max-width: 460px; overflow: hidden; text-overflow: ellipsis; }
+.result-grid td.num { text-align: right; color: #ffcf8a; }
+.result-grid td.null { color: #8d95b8; font-style: italic; }
+.result-grid tbody tr:nth-child(even) td { background: rgba(255,255,255,.03); }
+.result-count { font-family: var(--sans); font-size: 12.5px; color: #8d95b8; margin-top: 3px; }
+.sql-schema-host { margin: 8px 0; }
+.sql-schema { background: #f8f9fd; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+.sql-schema-head { color: var(--muted); margin-bottom: 8px; }
+.sql-schema-head b { color: var(--ink); }
+.sql-schema-empty { color: var(--muted); font-style: italic; }
+.sql-schema-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.sql-table-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.sql-table-name { background: #155e75; color: #fff; font-family: var(--mono); font-weight: 700; padding: 5px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+.sql-table-name span { font-family: var(--sans); font-weight: 400; font-size: 12px; opacity: .8; }
+.sql-col { display: flex; gap: 6px; align-items: baseline; padding: 3px 10px; border-top: 1px solid #f0f1f6; font-family: var(--mono); font-size: 13px; }
+.sql-col-name { flex: 1; color: var(--ink); }
+.sql-col-name.pk { font-weight: 700; }
+.sql-col-type { color: var(--muted); font-size: 12px; }
+.sql-key { font-family: var(--sans); font-size: 11px; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 5px; padding: 0 5px; }
+.sql-key.fk { color: #155e75; background: #cffafe; }
+.sql-db-pick { font: inherit; font-size: 14px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.engine-switch { margin: 14px 4px 4px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.engine-label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.engine-row { display: flex; gap: 4px; background: #eef0f7; border-radius: 9px; padding: 3px; }
+.engine-btn { flex: 1; border: 0; background: transparent; border-radius: 7px; padding: 6px 4px; font-size: 14px; cursor: pointer; color: var(--muted); }
+.engine-btn.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.engine-note { font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 6px; }
+.lang-sql .out-error { font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+/* text that only applies to one engine: <span class="only-sqlite"> / <div class="only-postgres"> */
+.engine-sqlite .only-postgres, .engine-postgres .only-sqlite { display: none !important; }
+.engine-tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; border-radius: 6px; padding: 0 6px; margin-right: 4px; vertical-align: 1px; }
+.engine-tag.sqlite { background: #e0f2fe; color: #075985; }
+.engine-tag.postgres { background: #e0e7ff; color: #3730a3; }
+.w-tbl { border-collapse: collapse; font: 14px/1.4 var(--mono); margin: 6px 0; background: #fff; }
+.w-tbl caption { font: 700 13px var(--sans); color: var(--muted); text-align: left; padding-bottom: 3px; }
+.w-tbl th { background: #155e75; color: #fff; padding: 4px 10px; text-align: left; font-weight: 600; border: 1px solid #155e75; }
+.w-tbl td { padding: 3px 10px; border: 1px solid var(--line); transition: background .25s, opacity .25s; }
+.w-tbl td.num { text-align: right; }
+.w-tbl td.null { color: #9aa1b8; font-style: italic; }
+.w-tbl.small { font-size: 12.5px; }
+.w-tbl tr.on td, .w-tbl td.on { background: #fef3c7; }
+.w-tbl tr.ok td, .w-tbl td.ok { background: #e4f6ee; }
+.w-tbl tr.bad td, .w-tbl td.bad { background: #fdeceb; }
+.w-tbl tr.dim td, .w-tbl td.dim, .w-tbl th.dim { opacity: .3; }
+.w-tbl tr.new td { background: #e0f2fe; }
+.w-tbl th.pick, .w-tbl td.pick { background: #cffafe; }
+.w-tbl th.pick { background: #0e7490; }
+.w-tables { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.w-scroll { overflow-x: auto; max-width: 100%; }
+.w-sql { font: 15px/1.55 var(--mono); background: var(--code-bg); color: var(--code-ink); border-radius: 10px; padding: 10px 14px; white-space: pre-wrap; margin: 8px 0; }
+.w-chip { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 2px solid #c9cdf0; background: #fff; font: 600 14px var(--mono); cursor: pointer; user-select: none; }
+.w-chip.on { background: #155e75; border-color: #155e75; color: #fff; }
+.w-stage { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.w-stage .st { padding: 6px 12px; border-radius: 10px; border: 2px solid #c9cdf0; background: #fff; font: 700 14px var(--mono); color: var(--muted); transition: all .25s; }
+.w-stage .st.on { border-color: #0e7490; background: #0e7490; color: #fff; transform: translateY(-2px); }
+.w-stage .st.done { border-color: #0e7490; color: #0e7490; }
+.w-stage .arr { color: #9aa1b8; }
