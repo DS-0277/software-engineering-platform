@@ -98,7 +98,7 @@
   w('inference-tricks', 'NoInfer: check here', 'inference-steer-lab', 'The inference lab', 'The real compiler shows what each T became.');
   // Expansion: Chapter 5
   w('variadic-tuples', 'First, last and the rest', 'tuple-lab', 'The tuple lab', 'The real compiler shows every derived type.');
-  w('branded-types', 'Smart constructors', 'brand-cards', 'Does the brand let it through?');
+  w('declaration-merging', 'One name, three meanings', 'merge-3d', 'Three layers of one name', 'Pick a declaration. Each layer lights up when the name lives there: values exist at run time, types and namespaces only for the compiler (namespaces with code also make a value).');
   // Expansion: Chapter 6
   w('async-patterns', 'Mapping with a concurrency limit', 'concurrency-lanes', 'Watch the workers share the jobs');
 })();

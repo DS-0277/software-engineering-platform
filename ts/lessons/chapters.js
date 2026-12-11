@@ -29,8 +29,8 @@ window.CHAPTERS = [
   {
     id: 'type-level',
     title: 'Type-Level Programming',
-    summary: 'Compute types from other types: conditional types and infer, mapped types and key remapping, template literal types, recursive types, and the tools that connect values and types (as const, satisfies, assertion functions), variadic tuples and branded types.',
-    lessons: ['conditional-types', 'mapped-types', 'template-literal-types', 'recursive-types', 'satisfies-assertions', 'type-challenges', 'variadic-tuples', 'branded-types']
+    summary: 'Compute types from other types: conditional types and infer, mapped types and key remapping, template literal types, recursive types, and the tools that connect values and types (as const, satisfies, assertion functions), variadic tuples, and declaration merging.',
+    lessons: ['conditional-types', 'mapped-types', 'template-literal-types', 'recursive-types', 'satisfies-assertions', 'type-challenges', 'variadic-tuples', 'declaration-merging']
   },
   {
     id: 'async-modules',

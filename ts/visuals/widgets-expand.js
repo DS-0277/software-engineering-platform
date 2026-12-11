@@ -180,14 +180,6 @@
     });
   });
 
-  /* ---- 5.8 brands: will it type-check? ---- */
-  regCards('brand-cards', [
-    { code: 'declare const b: unique symbol;\ntype UserId = string & { readonly [b]: "User" };\nconst id: UserId = "u-1";', ok: false, why: 'A plain string has no brand. Only a constructor (with a cast) can make a UserId.' },
-    { code: 'declare const b: unique symbol;\ntype UserId = string & { readonly [b]: "User" };\nconst id = "u-1" as UserId;\nconst s: string = id;', ok: true, why: 'A branded string is still a string, so it can be used anywhere a string is expected.' },
-    { code: 'declare const b: unique symbol;\ntype Cm = number & { readonly [b]: "cm" };\nconst x = 5 as Cm;\nconst y: Cm = x * 2;', ok: false, why: 'Arithmetic gives a plain number: the brand is lost.' },
-    { code: 'declare const b: unique symbol;\ntype A = string & { readonly [b]: "A" };\ntype B = string & { readonly [b]: "B" };\nconst a = "x" as A;\nconst bb: B = a;', ok: false, why: 'Different brand names make the types incompatible.' },
-    { code: 'declare const t: unique symbol;\ndeclare const n: unique symbol;\ntype Trimmed = string & { readonly [t]: true };\ntype NonEmpty = string & { readonly [n]: true };\nconst v = "hi" as Trimmed & NonEmpty;\nconst only: Trimmed = v;', ok: true, why: 'A value with more brands still fits a type that asks for fewer.' }
-  ]);
 
   /* ---- 6.6 concurrency lanes ---- */
   reg('concurrency-lanes', function (host) {
@@ -228,5 +220,62 @@
       b._n = n; buttons.push(b); row.appendChild(b);
     });
     draw(2);
+  });
+
+  /* ---- 5.8 declaration spaces in 3D ---- */
+  reg('merge-3d', function (host) {
+    var SPACES = [
+      { key: 'value', label: 'Values (exist at run time)', color: 0x22a06b, y: 0 },
+      { key: 'type', label: 'Types (only for the compiler)', color: 0x3178c6, y: 1.8 },
+      { key: 'ns', label: 'Namespaces (containers of names)', color: 0xd97706, y: 3.6 }
+    ];
+    var DECLS = [
+      { label: 'interface Box', has: ['type'], note: 'Only a type. Two interfaces with the same name merge.' },
+      { label: 'type Box = ...', has: ['type'], note: 'Only a type, and it never merges: a second one is an error.' },
+      { label: 'const box', has: ['value'], note: 'Only a value. It can share a name with a type.' },
+      { label: 'function box()', has: ['value'], note: 'A value. A namespace with the same name can add properties to it.' },
+      { label: 'class Box', has: ['value', 'type'], note: 'A value (the constructor) and a type (its instances).' },
+      { label: 'enum Level', has: ['value', 'type'], note: 'A value (the object) and a type (the members). A namespace can add helpers.' },
+      { label: 'namespace Box { code }', has: ['value', 'ns'], note: 'A namespace, and a value because it contains code.' },
+      { label: 'class Color + namespace Color', has: ['value', 'type', 'ns'], note: 'Merged: one name in all three spaces. Color.red is a value, Color.Options a nested type.' }
+    ];
+    host.appendChild(el('p', { class: 'w-note', html: 'Every name lives in one or more of three spaces. Pick a declaration: the post shows the name, and each layer it reaches lights up.' }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 13, lookY: 1.8, rotX: 0.4, rotY: 0.6, hint: 'Drag to turn' });
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var planes = {}, post = null, postLabel = null;
+    if (S) {
+      SPACES.forEach(function (sp) {
+        var p = S.box(7, 0.12, 4, sp.color, 0.18);
+        p.position.set(0, sp.y, 0);
+        planes[sp.key] = p;
+        S.label(sp.label, [-3.6, sp.y + 0.3, 2.2], 'small');
+      });
+    }
+    var buttons = [];
+    function pick(d) {
+      buttons.forEach(function (b) { b.className = 'btn small' + (b._d === d ? ' primary' : ''); });
+      msg.textContent = d.note;
+      msg.className = 'w-msg ok';
+      if (!S) return;
+      SPACES.forEach(function (sp) {
+        var on = d.has.indexOf(sp.key) >= 0;
+        planes[sp.key].material.opacity = on ? 0.75 : 0.12;
+        planes[sp.key].material.transparent = true;
+      });
+      if (post) S.root.remove(post);
+      if (postLabel) postLabel.remove();
+      var top = Math.max.apply(null, d.has.map(function (k) { return SPACES.filter(function (s) { return s.key === k; })[0].y; }));
+      post = S.box(0.35, top + 0.8, 0.35, 0x8f87ff);
+      post.position.set(1.5, (top + 0.8) / 2 - 0.2, 0);
+      postLabel = S.label(d.label, [1.5, top + 1.1, 0]);
+    }
+    DECLS.forEach(function (d) {
+      var b = btn(d.label, function () { pick(d); });
+      b._d = d; buttons.push(b); row.appendChild(b);
+    });
+    pick(DECLS[DECLS.length - 1]);
   });
 })();
