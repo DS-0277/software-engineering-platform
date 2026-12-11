@@ -87,4 +87,8 @@
   d('capstone-data', 'The task', 'py-data-pipeline', 'The data pipeline');
   d('capstone-calc', 'How languages work', 'py-calc-stages', 'Text to tokens to tree to answer');
   w('capstone-calc', 'Step 2: Parse with recursion', 'calc-tree-3d', 'Watch an expression become a tree', 'Type any expression. Real Python tokenizes and parses it with the grammar above, then you can evaluate the tree from the leaves up.');
+
+  // Expansion: new Chapter 1 lessons
+  w('match', 'Capturing values', 'match-stepper', 'Which case matches?', 'Pick a command and try the cases one by one, the way Python does.');
+  w('debugging', 'Reading a traceback', 'traceback-reader', 'Read a traceback, bottom-up');
 })();
