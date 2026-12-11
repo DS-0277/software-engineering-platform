@@ -558,4 +558,128 @@
     });
     draw();
   });
+
+  /* ---- 10.4 a live typed form ---- */
+  reg('form-preview', function (host) {
+    var FIELDS = [
+      { name: 'email', type: 'string', input: 'text', check: function (v) { return v === '' ? 'Required' : (/@/.test(v) ? '' : 'Must contain @'); }, parse: function (r) { return r.trim(); }, initial: '' },
+      { name: 'age', type: 'number', input: 'number', check: function (v) { return isNaN(v) ? 'Not a number' : v < 13 ? 'Must be at least 13' : ''; }, parse: function (r) { return r.trim() === '' ? NaN : Number(r); }, initial: 0 },
+      { name: 'plan', type: '"free" | "pro"', input: 'select', options: ['free', 'pro'], check: function () { return ''; }, parse: function (r) { return r; }, initial: 'free' },
+      { name: 'terms', type: 'boolean', input: 'checkbox', check: function (v) { return v ? '' : 'Must be checked'; }, parse: function (r) { return r; }, initial: false }
+    ];
+    var values = {}, touched = {};
+    FIELDS.forEach(function (f) { values[f.name] = f.initial; touched[f.name] = false; });
+    host.appendChild(el('p', { class: 'w-note', html: 'This form is described by four field definitions. Fill it in: the panel on the right shows the typed <code>values</code> object and the <code>errors()</code> of touched fields, exactly like the library you build.' }));
+    var grid = el('div', { class: 'ty-split' });
+    host.appendChild(grid);
+    var form = el('div', { style: 'display:flex;flex-direction:column;gap:8px' });
+    var right = el('div');
+    grid.appendChild(form); grid.appendChild(right);
+    var valuesPre = el('pre', { class: 'w-code', style: 'min-height:120px' });
+    right.appendChild(el('div', { class: 'pv-label', text: 'values: Values<typeof fields>' }));
+    right.appendChild(valuesPre);
+    var errLines = {};
+    function draw() {
+      var lines = FIELDS.map(function (f) {
+        var v = values[f.name];
+        var shown = typeof v === 'string' ? JSON.stringify(v) : (typeof v === 'number' && isNaN(v)) ? 'NaN' : String(v);
+        return '  ' + f.name + ': ' + shown + ',    // ' + f.type;
+      });
+      valuesPre.textContent = '{\n' + lines.join('\n') + '\n}';
+      FIELDS.forEach(function (f) {
+        var e = touched[f.name] ? f.check(values[f.name]) : '';
+        errLines[f.name].textContent = e;
+      });
+    }
+    FIELDS.forEach(function (f) {
+      var input;
+      var onChange = function () {
+        var raw = f.input === 'checkbox' ? input.checked : input.value;
+        values[f.name] = f.parse(raw);
+        touched[f.name] = true;
+        draw();
+      };
+      if (f.input === 'select') {
+        input = el('select', { onchange: onChange }, f.options.map(function (o) { return el('option', { value: o, text: o }); }));
+      } else if (f.input === 'checkbox') {
+        input = el('input', { type: 'checkbox', onchange: onChange });
+      } else {
+        input = el('input', { type: f.input, oninput: onChange, style: 'padding:6px 8px;border-radius:6px;border:1px solid #c9ccdd' });
+      }
+      errLines[f.name] = el('span', { style: 'color:var(--bad);font-size:13px;min-height:16px' });
+      form.appendChild(el('label', { style: 'display:flex;flex-direction:column;gap:3px' }, [el('code', { text: f.name }), input, errLines[f.name]]));
+    });
+    var res = el('div', { class: 'w-msg' });
+    form.appendChild(btn('submit()', function () {
+      FIELDS.forEach(function (f) { touched[f.name] = true; });
+      draw();
+      var bad = FIELDS.filter(function (f) { return f.check(values[f.name]); });
+      res.textContent = bad.length ? '{ ok: false, errors: { ' + bad.map(function (f) { return f.name + ': "' + f.check(values[f.name]) + '"'; }).join(', ') + ' } }' : '{ ok: true, values }';
+      res.className = 'w-msg ' + (bad.length ? 'bad' : 'ok');
+    }, true));
+    form.appendChild(res);
+    draw();
+  });
+
+  /* ---- 10.5 a saga, step by step ---- */
+  reg('saga-runner', function (host) {
+    var STEPS = [
+      { name: 'reserve', adds: 'reservationId', undo: 'release stock' },
+      { name: 'charge', adds: 'paymentId', undo: 'refund payment' },
+      { name: 'ship', adds: 'trackingId', undo: null },
+      { name: 'notify', adds: 'mailId', undo: null }
+    ];
+    host.appendChild(el('p', { class: 'w-note', html: 'Choose which step fails (or none), then run the saga. Finished steps turn green; when a step fails, compensations run <b>backwards</b> over the finished steps that have one.' }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var lane = el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin:10px 0' });
+    host.appendChild(lane);
+    var log = el('pre', { class: 'w-code', style: 'min-height:110px' });
+    host.appendChild(log);
+    var boxes = STEPS.map(function (s) {
+      var b = el('div', { style: 'flex:1;min-width:110px;padding:10px;border-radius:8px;background:#eef0f8;text-align:center;transition:background .2s' }, [el('b', { text: s.name }), el('div', { class: 'w-note', text: s.undo ? 'undo: ' + s.undo : 'no undo' })]);
+      lane.appendChild(b);
+      return b;
+    });
+    var fail = 'ship', run = 0, buttons = [];
+    ['none'].concat(STEPS.map(function (s) { return s.name; })).forEach(function (n) {
+      var b = btn(n === 'none' ? 'nothing fails' : n + ' fails', function () { fail = n; paint(); });
+      b._n = n; buttons.push(b); row.appendChild(b);
+    });
+    function paint() { buttons.forEach(function (b) { b.className = 'btn small' + (b._n === fail ? ' primary' : ''); }); }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    async function go() {
+      var my = ++run, lines = [], done = [];
+      boxes.forEach(function (b) { b.style.background = '#eef0f8'; });
+      function say(t) { if (my === run) { lines.push(t); log.textContent = lines.join('\n'); } }
+      var ctx = ['orderId'];
+      for (var i = 0; i < STEPS.length; i++) {
+        var s = STEPS[i];
+        if (my !== run) return;
+        boxes[i].style.background = '#fde7c2';
+        await wait(450);
+        if (s.name === fail) {
+          boxes[i].style.background = '#f8c9c9';
+          say('✗ ' + s.name + ' failed');
+          for (var j = done.length - 1; j >= 0; j--) {
+            var d = done[j];
+            if (!STEPS[d].undo) { say('  skip ' + STEPS[d].name + ' (no compensation)'); continue; }
+            await wait(450);
+            if (my !== run) return;
+            boxes[d].style.background = '#dcd9ff';
+            say('  ↩ ' + STEPS[d].undo);
+          }
+          say('result: { ok: false, failedStep: "' + s.name + '", ... }');
+          return;
+        }
+        ctx.push(s.adds);
+        boxes[i].style.background = '#c8f0dc';
+        done.push(i);
+        say('✓ ' + s.name + '   context: { ' + ctx.join(', ') + ' }');
+      }
+      say('result: { ok: true, context }');
+    }
+    row.appendChild(btn('Run saga', go, true));
+    paint();
+  });
 })();

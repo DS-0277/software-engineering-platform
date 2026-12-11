@@ -29,7 +29,7 @@ window.LIBRARY_SECTIONS = [
       },
       {
         id: 'typescript', title: 'TypeScript', badge: 'TS', color: 0x3178c6,
-        blurb: 'The real TypeScript compiler in your browser: types, generics, type-level programming, async and three capstones. 41 lessons.',
+        blurb: 'The real TypeScript compiler in your browser: types, generics, type-level programming, real-world type design, the compiler itself and five capstones. 61 lessons.',
         href: '../ts/index.html', ready: true
       },
       {

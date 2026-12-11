@@ -3,7 +3,7 @@
  */
 window.FINAL_QUIZ = {
   title: 'TypeScript Final Exam',
-  summary: '33 questions from all 8 chapters, from basic types to type-level programming and the capstones. Score 70% or more to pass.',
+  summary: '45 questions from all 11 chapters, from basic types to type-level programming, real-world type design, the compiler and the capstones. Score 70% or more to pass.',
   questions: [
     // Chapter 1: Basics
     {
@@ -198,7 +198,7 @@ window.FINAL_QUIZ = {
       answer: 1,
       explain: 'Gradual migration keeps the project working while types are added step by step.'
     },
-    // Chapter 8: Capstones
+    // Chapter 10: Capstones
     {
       q: 'In the store capstone, why does the reducer return a new state object instead of changing the old one?',
       options: ['To use more memory', 'So undo history and change detection work: old states stay intact', 'TypeScript requires it', 'It is faster'],
@@ -210,6 +210,82 @@ window.FINAL_QUIZ = {
       options: ['<code>string[]</code>', '<code>{ id: string; postId: string }</code>', '<code>Record&lt;string, string&gt;</code>', '<code>never</code>'],
       answer: 1,
       explain: 'A recursive template literal type pulls every :name out of the path.'
+    },
+    // New lessons in chapters 1-7
+    {
+      q: 'Why is <code>const raw = { x: 1, y: 2 }; const p: { x: number } = raw;</code> allowed, while <code>const p: { x: number } = { x: 1, y: 2 }</code> is not?',
+      options: ['It is a bug', 'Only fresh object literals get the excess property check', 'Variables are any', 'y is optional'],
+      answer: 1,
+      explain: 'Structural typing allows extra properties; the excess property check only targets fresh literals, where an extra key is probably a typo.'
+    },
+    {
+      q: 'What does a function type returning <code>void</code> mean for a callback?',
+      options: ['It must return undefined', 'Its result will be ignored, so it may return anything', 'It must not return', 'It returns never'],
+      answer: 1,
+      explain: 'That is why <code>arr.forEach((x) =&gt; list.push(x))</code> is fine.'
+    },
+    {
+      q: 'A type that both reads and writes T (like a mutable box) is...',
+      options: ['Covariant', 'Contravariant', 'Invariant', 'Bivariant'],
+      answer: 2,
+      explain: 'Neither direction is safe, so Box&lt;Dog&gt; and Box&lt;Animal&gt; are not assignable to each other.'
+    },
+    {
+      q: 'What does <code>NoInfer&lt;T&gt;</code> on a parameter do?',
+      options: ['Makes it any', 'The argument is checked against T but does not help infer T', 'Makes it optional', 'Stops checking'],
+      answer: 1,
+      explain: 'Useful for fallbacks and initial values that should not widen T.'
+    },
+    {
+      q: 'What is <code>[...[1, 2], ...[string]]</code> as a type?',
+      options: ['(1 | 2 | string)[]', '[1, 2, string]', '[[1, 2], [string]]', 'never'],
+      answer: 1,
+      explain: 'Variadic tuple spreads keep each element type in place.'
+    },
+    {
+      q: 'Which pair of declarations with the same name merges?',
+      options: ['Two type aliases', 'Two interfaces', 'Two consts', 'A const and a let'],
+      answer: 1,
+      explain: 'Interfaces merge; repeating a type alias is an error.'
+    },
+    {
+      q: 'Why does <code>erasableSyntaxOnly</code> reject <code>enum</code>?',
+      options: ['Enums are deprecated', 'Enums generate JavaScript, so stripping types is not enough', 'Enums are slow', 'Enums are not typed'],
+      answer: 1,
+      explain: 'Node type stripping can only delete type syntax, never generate code.'
+    },
+    // Chapter 8: Real-world type design
+    {
+      q: 'Why replace <code>isLoading</code> and <code>hasError</code> flags with a discriminated union?',
+      options: ['Unions are faster', 'Flags allow combinations that make no sense', 'Booleans cannot be optional', 'For JSON'],
+      answer: 1,
+      explain: 'A union lists only the valid states, each with exactly its own data.'
+    },
+    {
+      q: 'In a typed DI container, what makes <code>resolve(TOKEN)</code> return the right type?',
+      options: ['A cast at each call', 'The token carries its type as a phantom type parameter', 'A string name', 'Decorators'],
+      answer: 1,
+      explain: 'Token&lt;T&gt; stores T only in the type, so resolve&lt;T&gt;(token: Token&lt;T&gt;): T works from any module.'
+    },
+    // Chapter 9: Inside the compiler
+    {
+      q: 'Which compiler stage needs the whole program and is skipped by tools like esbuild?',
+      options: ['Scanner', 'Parser', 'Checker', 'Emitter'],
+      answer: 2,
+      explain: 'Transpile-only tools parse and emit file by file but never check types.'
+    },
+    {
+      q: 'How many members does <code>`${A}-${B}`</code> have when A has 10 members and B has 20?',
+      options: ['30', '200', '10', '20'],
+      answer: 1,
+      explain: 'Template literal types multiply union sizes, which can make checking slow.'
+    },
+    // Chapter 10: new capstones
+    {
+      q: 'In the workflow capstone, in which order do saga compensations run after a failure?',
+      options: ['Original order', 'Reverse order, newest finished step first', 'All at once', 'Only the failed step'],
+      answer: 1,
+      explain: 'Undo the most recent change first so the system returns to a consistent state.'
     }
   ]
 };
