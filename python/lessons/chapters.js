@@ -6,25 +6,25 @@ window.CHAPTERS = [
     id: 'basics',
     title: 'Python Basics',
     summary: 'Run your first code, then variables, numbers, text, input, decisions and loops. Everything starts here.',
-    lessons: ['start', 'variables', 'numbers', 'strings', 'input-format', 'conditions', 'loops']
+    lessons: ['start', 'variables', 'numbers', 'strings', 'input-format', 'conditions', 'loops', 'match', 'debugging']
   },
   {
     id: 'data',
     title: 'Data Structures',
     summary: 'Lists, tuples, dictionaries and sets, plus comprehensions and the everyday tools for working with collections.',
-    lessons: ['lists', 'tuples', 'dicts', 'sets', 'comprehensions', 'sequences']
+    lessons: ['lists', 'tuples', 'dicts', 'sets', 'comprehensions', 'sequences', 'collections', 'nested-data']
   },
   {
     id: 'functions',
     title: 'Functions',
     summary: 'Write your own functions, master every kind of argument, understand scope and closures, pass functions around, and think recursively.',
-    lessons: ['functions', 'arguments', 'scope', 'higher-order', 'recursion']
+    lessons: ['functions', 'arguments', 'scope', 'higher-order', 'recursion', 'functools', 'functional']
   },
   {
     id: 'errors-files',
     title: 'Errors, Files and Modules',
     summary: 'Handle errors gracefully, read and write files, work with JSON and CSV data, organise code into modules and packages, and match text patterns with regular expressions.',
-    lessons: ['exceptions', 'files', 'json-csv', 'modules', 'regex']
+    lessons: ['exceptions', 'files', 'json-csv', 'modules', 'regex', 'pathlib', 'logging']
   },
   {
     id: 'oop',

@@ -87,4 +87,20 @@
   d('capstone-data', 'The task', 'py-data-pipeline', 'The data pipeline');
   d('capstone-calc', 'How languages work', 'py-calc-stages', 'Text to tokens to tree to answer');
   w('capstone-calc', 'Step 2: Parse with recursion', 'calc-tree-3d', 'Watch an expression become a tree', 'Type any expression. Real Python tokenizes and parses it with the grammar above, then you can evaluate the tree from the leaves up.');
+
+  // Expansion: new Chapter 1 lessons
+  w('match', 'Capturing values', 'match-stepper', 'Which case matches?', 'Pick a command and try the cases one by one, the way Python does.');
+  w('debugging', 'Reading a traceback', 'traceback-reader', 'Read a traceback, bottom-up');
+
+  // Expansion: new Chapter 2 lessons
+  w('collections', 'deque: a double-ended queue', 'deque-3d', 'A deque in 3D', 'Add and remove at both ends. Turn on <code>maxlen</code> and watch the oldest item fall out.');
+  w('nested-data', 'Data inside data', 'nested-path', 'Find the path to any value', 'Click a value in this nested data and see the indexing that reaches it.');
+
+  // Expansion: new Chapter 3 lessons
+  w('functools', 'cache and lru_cache', 'lru-lab', 'Watch an LRU cache fill and evict', 'Call the function with different numbers and see hits, misses and evictions.');
+  w('functional', 'Building pipelines', 'pipe-builder', 'A pipeline of pure steps');
+
+  // Expansion: new Chapter 4 lessons
+  w('pathlib', 'Looking inside folders', 'folder-tree-3d', 'A folder tree in 3D', 'Compare <code>glob</code>, <code>rglob</code>, <code>iterdir</code> and <code>walk</code> on the same folder.');
+  w('logging', 'Loggers, handlers and formatters', 'log-levels', 'One logger, two handlers', 'Each handler has its own level. Change them and see which messages reach the screen and the file.');
 })();
