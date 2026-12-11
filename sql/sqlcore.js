@@ -263,7 +263,9 @@ function __sqlCoreFactory() {
       setDeadline: function () { },
       reset: function (statements) {
         var p = pg.exec('ROLLBACK').catch(function () { })
-          .then(function () { return pg.exec('RESET ALL; DISCARD TEMP; DROP SCHEMA IF EXISTS public CASCADE; DROP SCHEMA IF EXISTS check_area CASCADE; CREATE SCHEMA public;'); });
+          .then(function () { return pg.exec('RESET ALL; DISCARD TEMP; DROP SCHEMA IF EXISTS public CASCADE; DROP SCHEMA IF EXISTS check_area CASCADE; CREATE SCHEMA public;'); })
+          // roles live outside the schema: drop the ones earlier runs made (CREATE ROLE in the security lesson)
+          .then(function () { return pg.exec("DO $$ DECLARE r record; BEGIN FOR r IN SELECT rolname FROM pg_roles WHERE rolname !~ '^pg_' AND rolname <> current_user LOOP EXECUTE 'DROP OWNED BY ' || quote_ident(r.rolname) || '; DROP ROLE ' || quote_ident(r.rolname); END LOOP; END $$;"); });
         statements.forEach(function (s) { p = p.then(function () { return pg.exec(s); }); });
         return p;
       },
