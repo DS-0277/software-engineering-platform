@@ -41,8 +41,8 @@ window.CHAPTERS = [
   {
     id: 'practice',
     title: 'TypeScript in Practice',
-    summary: 'What real projects need: tsconfig and strictness flags, typing the browser DOM and events, decorators, declaration files for JavaScript libraries, proven design patterns, and moving a JavaScript codebase to TypeScript.',
-    lessons: ['tsconfig', 'dom-types', 'decorators', 'declaration-files', 'patterns', 'migrating']
+    summary: 'What real projects need: tsconfig and strictness flags, typing the browser DOM and events, decorators, declaration files for JavaScript libraries, proven design patterns, moving a JavaScript codebase to TypeScript, testing TypeScript code, and building and publishing it.',
+    lessons: ['tsconfig', 'dom-types', 'decorators', 'declaration-files', 'patterns', 'migrating', 'testing-ts', 'build-tools']
   },
   {
     id: 'capstones',

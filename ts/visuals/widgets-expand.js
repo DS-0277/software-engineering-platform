@@ -41,7 +41,7 @@
     });
   });
 
-  regCards('fn-cards', [
+  regCards('fn-advanced-cards', [
     { code: 'const f: () => void = () => 42;', ok: true, why: 'A void function type means the result is ignored, so returning 42 is allowed.' },
     { code: 'function f(): void { return 42; }', ok: false, why: 'A function declared with : void may not return a value.' },
     { code: 'function f(x: string): string;\nfunction f(x: number): number;\nfunction f(x: any) { return x; }\nf(true);', ok: false, why: 'No overload accepts a boolean; the implementation signature is not callable from outside.' },
@@ -277,5 +277,47 @@
       b._d = d; buttons.push(b); row.appendChild(b);
     });
     pick(DECLS[DECLS.length - 1]);
+  });
+
+  /* ---- 7.7 type tests: does this compile? ---- */
+  regCards('type-test-cards', [
+    { code: 'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;\ntype Expect<T extends true> = T;\ntype T1 = Expect<Equal<string[], Array<string>>>;', ok: true, why: 'string[] and Array<string> are two spellings of the same type.' },
+    { code: 'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;\ntype Expect<T extends true> = T;\ntype T1 = Expect<Equal<{ a: 1 } & { b: 2 }, { a: 1; b: 2 }>>;', ok: false, why: 'Equal is very strict: an intersection is not identical to the flattened object type, even though they accept the same values.' },
+    { code: 'function id<T>(x: T) { return x; }\n// @ts-expect-error\nid(1);', ok: false, why: 'id(1) has no error, so the @ts-expect-error itself is reported as unused. That is what makes it safe in tests.' },
+    { code: 'function id<T>(x: T) { return x; }\n// @ts-ignore\nid(1);', ok: true, why: '@ts-ignore stays quiet whether or not there is an error, so a test using it can never fail.' },
+    { code: 'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;\ntype Expect<T extends true> = T;\nconst n = [1, 2].map(String);\ntype T1 = Expect<Equal<typeof n, string[]>>;', ok: true, why: 'map(String) returns string[].' }
+  ]);
+
+  /* ---- 7.8 the build pipeline, as a simulated terminal ---- */
+  reg('build-terminal', function (host) {
+    var FILES = 'src/\n  main.ts      const total: number = "12";   // a type error\n  status.ts    enum Status { On, Off }        // generates JavaScript\n  types.ts     export interface User { name: string }';
+    var RUNS = [
+      { cmd: 'npx tsc --noEmit', out: 'src/main.ts:1:7 - error TS2322: Type \'string\' is not assignable to type \'number\'.\n\nFound 1 error in src/main.ts:1\n(exit code 2, nothing written)', note: 'Type-checks the whole program and writes nothing. This is the command for CI.' },
+      { cmd: 'npx tsc', out: 'src/main.ts:1:7 - error TS2322: Type \'string\' is not assignable to type \'number\'.\n\nFound 1 error.\nwrote dist/main.js, dist/status.js, dist/types.js\n(exit code 2: errors are reported, but JavaScript is still written unless noEmitOnError is on)', note: 'Checks and emits. Surprise: by default it still writes the JavaScript when there are errors.' },
+      { cmd: 'npx esbuild src/*.ts --outdir=dist', out: '  dist/main.js    37b\n  dist/status.js  120b\n  dist/types.js   0b\n\n⚡ Done in 4ms', note: 'Transpiles each file on its own in milliseconds. The type error is not noticed at all.' },
+      { cmd: 'node src/status.ts', out: 'SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript enum is not supported in strip-only mode', note: 'Node strips types by replacing them with spaces. An enum needs generated code, so it fails. erasableSyntaxOnly would have warned you.' },
+      { cmd: 'npx tsc --noEmit --erasableSyntaxOnly', out: 'src/main.ts:1:7 - error TS2322: Type \'string\' is not assignable to type \'number\'.\nsrc/status.ts:1:6 - error TS1294: This syntax is not allowed when \'erasableSyntaxOnly\' is enabled.\n\nFound 2 errors in 2 files.', note: 'Now tsc reports both problems before anything runs.' },
+      { cmd: 'npx tsc -b', out: 'Projects in this build:\n    * packages/core/tsconfig.json\n    * packages/app/tsconfig.json\nProject \'packages/core\' is up to date\nBuilding project \'packages/app\'...', note: 'With project references, tsc -b builds packages in order and skips the ones that did not change.' }
+    ];
+    host.appendChild(el('p', { class: 'w-note', html: 'A small project with one type error and one enum. Run different tools on it and compare what each one notices.' }));
+    host.appendChild(el('pre', { class: 'w-code', text: FILES }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var term = el('pre', { class: 'w-code', style: 'min-height:110px;background:#0f1222;color:#d7dcff' });
+    host.appendChild(term);
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var buttons = [];
+    function run(r) {
+      buttons.forEach(function (b) { b.className = 'btn small' + (b._r === r ? ' primary' : ''); });
+      term.textContent = '$ ' + r.cmd + '\n' + r.out;
+      msg.textContent = r.note;
+      msg.className = 'w-msg ok';
+    }
+    RUNS.forEach(function (r) {
+      var b = btn(r.cmd.replace('npx ', ''), function () { run(r); });
+      b._r = r; buttons.push(b); row.appendChild(b);
+    });
+    run(RUNS[0]);
   });
 })();
