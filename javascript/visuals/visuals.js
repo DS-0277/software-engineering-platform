@@ -69,4 +69,40 @@
   // Chapter 8
   d('capstone-bank', 'Atomic operations', 'atomic-transfer', 'All or nothing');
   d('capstone-dashboard', 'The "state and render"', 'state-render', 'The state and render loop');
+
+  // Added in the visuals review (2026-12): 3D scenes and new widgets for chapters 1 to 4
+  w('operators', 'Comparing values', 'coercion-stepper', 'What == and + do to types', 'JavaScript quietly converts types before some operators run. Step through it and the surprises stop being surprises.');
+  w('strings', 'Changing case', 'string-methods', 'Call string methods live');
+  w('numbers', 'The 0.1', 'float-bits', 'Look inside a number');
+  w('loops', 'break and continue', 'nested-loops-3d', 'A loop inside a loop, in 3D', 'Put one <code>for</code> loop inside another and the inner one runs completely for every turn of the outer one.');
+  w('functions', 'Functions can be passed', 'call-stack-3d', 'The call stack, in 3D', 'Every time a function is called, JavaScript puts a <b>frame</b> on the call stack, and removes it when the function returns. A function can even call itself (this is called <b>recursion</b>, and you will meet it again later).');
+  w('objects', 'Objects group', 'memory-shelf-3d', 'Where values live in memory', 'Primitives (numbers, strings, booleans) are stored right in the variable. Objects are stored somewhere else, and the variable holds an arrow to them.');
+  w('objects', 'Changing an object', 'shared-object-3d', 'One object, two names', 'Try both buttons on the left, then change the score through each name.');
+  w('array-methods', 'Finding things', 'find-race', 'Which items does each method check?');
+  w('destructuring', 'Unpacking arrays', 'destructure-lab', 'Try destructuring patterns');
+  w('scope-closures', 'Scope: where', 'scope-boxes-3d', 'Scopes are boxes inside boxes', 'Code inside a box can see out, but code outside can not see in. Click a name to watch the search.');
+  w('higher-order', 'Compose and pipe', 'pipe-builder', 'Build a pipeline of functions');
+  w('this-keyword', 'this in classes', 'this-rules', 'The rules for this, in order');
+  w('errors', 'Debugging tips', 'stack-trace-reader', 'Read a stack trace');
+  w('regex', 'How many times', 'regex-scan', 'Watch the regex engine scan');
+  w('classes', 'Inheritance', 'super-chain', 'What new and super do, step by step');
+  w('prototypes', 'Classes are the friendly', 'proto-tower-3d', 'The prototype chain is a tower', 'Every object has a hidden link to its prototype. When a property is missing, JavaScript climbs the tower until it finds it or reaches <code>null</code>.');
+  w('class-features', 'Getters and setters', 'getter-setter', 'A setter that guards its value');
+
+  // Added in the visuals review (2026-12): chapters 5 to 8
+  w('event-loop', 'The event loop and the queues', 'event-loop-3d', 'The event loop, in 3D', 'The same idea as above, as a place you can walk around: the call stack, the browser\'s Web APIs, and the two queues.');
+  w('promises', 'Doing many at once', 'promise-combinators', 'all, allSettled, race and any');
+  w('async-await', 'Two keywords', 'await-timeline', 'Where an async function pauses');
+  w('fetch-api', 'Errors: the surprise', 'fetch-inspector', 'Inside a request and a response');
+  w('iterators-generators', 'Making your own iterable', 'iterator-protocol', 'Call next() by hand');
+  w('dates-intl', 'Intl', 'intl-lab', 'One value, many languages');
+  w('modules', 'Dynamic import', 'module-graph-3d', 'How modules load, in 3D', 'Imports form a graph. JavaScript loads each file once and runs the files a module needs before the module itself.');
+  w('metaprogramming', 'Reflect and a validating proxy', 'proxy-logger', 'Watch the proxy traps fire');
+  w('patterns-performance', 'Big-O', 'big-o-3d', 'Big-O in 3D', 'Drag the slider to grow the input. Each bar is how much work one kind of algorithm does.');
+  w('dom', 'Finding elements', 'dom-tree-3d', 'Selectors pick nodes from the tree', 'Click a selector to see which nodes it finds in this page.');
+  w('events', 'Event delegation', 'event-phases-3d', 'Capture, target, bubble', 'Every click travels down from <code>window</code> to the element you clicked, then bubbles back up. Delegation works because a parent hears its children\'s events on the way up.');
+  w('browser-apis', 'localStorage', 'storage-inspector', 'localStorage only stores strings');
+  w('browser-apis', 'Canvas', 'canvas-grid', 'The canvas coordinate grid');
+  w('capstone-bank', 'Atomic operations', 'bank-rollback', 'A transfer that can roll back');
+  w('capstone-dashboard', 'The "state and render"', 'state-render-loop', 'State in, page out');
 })();

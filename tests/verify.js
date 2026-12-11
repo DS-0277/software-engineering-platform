@@ -124,7 +124,7 @@ async function checkTask(task, label) {
     const ctx = { document: {}, console };
     ctx.window = ctx;
     vm.createContext(ctx);
-    for (const f of ['core', 'widgets-a', 'widgets-b', 'widgets-c', 'diagrams', 'visuals']) {
+    for (const f of ['core'].concat(fs.readdirSync(path.join(jsRoot, 'visuals')).filter((n) => n.endsWith('.js')).map((n) => n.slice(0, -3)).sort((a, b) => (a === 'visuals') - (b === 'visuals') || a.localeCompare(b)))) {
       try { vm.runInContext(fs.readFileSync(f === 'core' ? path.join(root, 'visuals', 'core.js') : path.join(jsRoot, 'visuals', f + '.js'), 'utf8'), ctx, { filename: f + '.js' }); }
       catch (e) { fail(`visuals/${f}.js: ${e.message}`); }
     }
