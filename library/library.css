@@ -101,6 +101,8 @@ kbd {
 .list button:hover, .list button.active { background: rgba(160, 113, 75, 0.1); border-color: var(--line); }
 .list .num { flex: none; width: 20px; font-size: 0.72rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .list .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list .name.wrap { font-size: 0.76em; line-height: 1.2; }
+.list .name.wrap span { display: block; overflow: hidden; text-overflow: ellipsis; }
 .list .count { flex: none; font-size: 0.68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; }
 .list button:not(.off) .count { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .list button.off .name { color: var(--muted); }
