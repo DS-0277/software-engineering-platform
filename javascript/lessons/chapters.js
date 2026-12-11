@@ -67,6 +67,6 @@ window.CHAPTERS = [
     id: 'capstone',
     title: 'Capstone Projects',
     summary: 'Bigger programs that combine everything you have learned.',
-    lessons: ['capstone-tasks', 'capstone-bank', 'capstone-dashboard']
+    lessons: ['capstone-tasks', 'capstone-bank', 'capstone-dashboard', 'capstone-game', 'capstone-notes', 'capstone-spreadsheet']
   }
 ];

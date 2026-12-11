@@ -155,4 +155,9 @@
   w('node-npm', 'npm and package.json', 'dep-tree-3d', 'What npm install really installs, in 3D', 'Two dependencies in package.json can mean many packages in node_modules.');
   w('node-npm', 'Versions, ranges and lockfiles', 'semver-range', 'Which versions fit the range?');
   w('build-tools', 'How a bundler works', 'bundler-3d', 'From modules to one bundle, in 3D', 'Step through what a bundler does with four small modules.');
+
+  // New lessons: chapter 12, capstones
+  w('capstone-game', 'Moving the snake', 'snake-sim', 'Drive the game one step at a time');
+  w('capstone-notes', 'Autosave with debounce', 'autosave-timeline', 'Keystrokes vs saves');
+  w('capstone-spreadsheet', 'Step 3: cells, ranges and cycles', 'sheet-deps-3d', 'A sheet is a graph, in 3D', 'Formulas point at other cells. Pick a cell to see what has to be recalculated, then create a cycle.');
 })();
