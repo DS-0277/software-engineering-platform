@@ -147,4 +147,12 @@
   w('accessibility', 'Color, contrast', 'contrast-checker', 'Check a color pair');
   w('web-security', 'Cross-site scripting', 'xss-sandbox', 'What innerHTML does with hostile text');
   w('web-security', 'CSRF, CORS', 'same-origin-3d', 'Cookies, CSRF and the same-origin policy, in 3D', 'Pick a SameSite setting, then let evil.com try its tricks.');
+
+  // New lessons: chapter 11, testing and tooling
+  w('unit-testing', 'Why write tests', 'test-pyramid-3d', 'The testing pyramid, in 3D', 'Click a layer to see what it tests and why there are more tests at the bottom.');
+  w('unit-testing', 'Choosing good test cases', 'mutation-tester', 'Do your test cases catch bugs?');
+  w('tdd-mocks', 'Red, green, refactor', 'tdd-cycle', 'One TDD cycle, step by step');
+  w('node-npm', 'npm and package.json', 'dep-tree-3d', 'What npm install really installs, in 3D', 'Two dependencies in package.json can mean many packages in node_modules.');
+  w('node-npm', 'Versions, ranges and lockfiles', 'semver-range', 'Which versions fit the range?');
+  w('build-tools', 'How a bundler works', 'bundler-3d', 'From modules to one bundle, in 3D', 'Step through what a bundler does with four small modules.');
 })();

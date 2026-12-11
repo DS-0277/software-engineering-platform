@@ -1230,4 +1230,112 @@
     }
     out.textContent = 'You are logged in to bank.com, so your browser holds its session cookie. Now you visit evil.com in another tab...';
   });
+
+  /* ---- 11.1 the testing pyramid ---- */
+  reg('test-pyramid-3d', function (host) {
+    var layers = [
+      { name: 'unit tests', n: 'hundreds', speed: 'milliseconds each', what: 'one function at a time, no network or browser', color: 0x4fb38a, w: 6, y: 0 },
+      { name: 'integration tests', n: 'dozens', speed: 'seconds', what: 'several parts together: a route plus its database, a component plus its store', color: 0x5aa9e6, w: 4.2, y: 1.3 },
+      { name: 'end-to-end tests', n: 'a handful', speed: 'seconds to minutes', what: 'a real browser clicking through the whole app like a user', color: 0xe08a3c, w: 2.4, y: 2.6 }
+    ];
+    var out = el('div', { class: 'w-out' });
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 13, lookY: 1.4, rotX: 0.35, hint: 'Drag to turn · wider layer = more tests' });
+    host.appendChild(out);
+    if (!S) return;
+    var meshes = layers.map(function (l) {
+      var m = S.box(l.w, 1.1, l.w * 0.8, l.color); m.position.set(0, l.y, 0);
+      S.label(l.name, [l.w / 2 + 1.4, l.y, 0], 'small');
+      return m;
+    });
+    function pick(i) {
+      meshes.forEach(function (m, j) { m.material.color.setHex(j === i ? INK : layers[j].color); m.scale.set(1, j === i ? 1.25 : 1, 1); });
+      var l = layers[i];
+      out.textContent = l.name.toUpperCase() + ': ' + l.n + ', ' + l.speed + '.\nThey test ' + l.what + '.\n' + (i === 0 ? 'Fast and precise: when one fails you know exactly where the bug is.' : i === 1 ? 'Catch bugs in how parts fit together that unit tests miss.' : 'Most realistic, but slowest and most fragile, so keep them for the critical paths (sign up, checkout).');
+    }
+    layers.forEach(function (l, i) { row.appendChild(btn(l.name, function () { pick(i); }, i === 0)); });
+    pick(0);
+  });
+
+  /* ---- 11.3 node_modules: a dependency tree with shared packages ---- */
+  reg('dep-tree-3d', function (host) {
+    var out = el('div', { class: 'w-out' });
+    var S = scene3d(host, { distance: 17, lookY: 0.6, rotX: 0.3, hint: 'Drag to turn · gold = installed once and shared' });
+    host.appendChild(out);
+    if (!S) return;
+    var nodes = {
+      'my-app': [0, 3.4, 0, 0x3a3f8f], express: [-4, 1.6, 0, 0x8f87ff], vitest: [4, 1.6, 0, 0x8f87ff],
+      'body-parser': [-5.5, -0.4, 0.6, 0xc7cbf3], debug: [-2.5, -0.4, -0.6, GOLD], vite: [4, -0.4, 0.4, 0xc7cbf3], 'chai': [6.2, -0.4, -0.5, 0xc7cbf3],
+      ms: [-2.5, -2.3, 0, GOLD], esbuild: [3, -2.3, 0.6, 0xc7cbf3], rollup: [5.2, -2.3, -0.4, 0xc7cbf3]
+    };
+    var edges = [['my-app', 'express'], ['my-app', 'vitest'], ['express', 'body-parser'], ['express', 'debug'], ['body-parser', 'debug'], ['vitest', 'vite'], ['vitest', 'chai'], ['vitest', 'debug'], ['debug', 'ms'], ['vite', 'esbuild'], ['vite', 'rollup']];
+    Object.keys(nodes).forEach(function (k) {
+      var n = nodes[k];
+      var m = k === 'my-app' ? S.box(2, 0.8, 1, n[3]) : S.sphere(0.42, n[3]);
+      m.position.set(n[0], n[1], n[2]);
+      S.label(k, [n[0], n[1] - 0.75, n[2]], 'small');
+    });
+    edges.forEach(function (e) { var a = nodes[e[0]], b = nodes[e[1]]; S.line([[a[0], a[1] - 0.4, a[2]], [b[0], b[1] + 0.4, b[2]]], 0x9aa3c7); });
+    out.textContent = 'package.json lists just 2 packages (express and vitest), but each has its own dependencies. npm installs the whole tree into node_modules.\n"debug" is needed by three packages, yet npm installs it once and shares it, as long as their version ranges agree. package-lock.json records the exact version of every one of these.';
+  });
+
+  /* ---- 11.4 a bundler: module graph → tree shaking → one bundle ---- */
+  reg('bundler-3d', function (host) {
+    var mods = [
+      { name: 'main.js', pos: [-5, 2, 0], deps: [1, 2], exports: [] },
+      { name: 'cart.js', pos: [-1.5, 3.2, 0.8], deps: [3], exports: [['addItem', true], ['clearCart', false]] },
+      { name: 'ui.js', pos: [-1.5, 0.5, -0.8], deps: [3], exports: [['render', true], ['modal', false]] },
+      { name: 'utils.js', pos: [2, 2, 0], deps: [], exports: [['formatPrice', true], ['debounce', true], ['deepClone', false]] }
+    ];
+    var stage = 0, busy = false;
+    var out = el('div', { class: 'w-out' });
+    var nextBtn = btn('Next step ▶', step, true);
+    host.appendChild(el('div', { class: 'w-row' }, [nextBtn, resetBtn(function () { stage = 0; draw(); })]));
+    var S = scene3d(host, { distance: 17, lookY: 1, rotX: 0.3, hint: 'Drag to turn · small balls are exports' });
+    host.appendChild(out);
+    if (!S) return;
+    var texts = [
+      'Your source: four modules. main.js imports cart.js and ui.js, which both import utils.js.',
+      'Step 1, the module graph: starting at the entry (main.js), follow every import. Exports that no module imports are marked red.',
+      'Step 2, tree shaking: the unused exports (clearCart, modal, deepClone) are dropped from the output.',
+      'Step 3, bundle: modules are written into one file, dependencies first (utils → cart → ui → main), then minified. One request instead of four.'
+    ];
+    function draw() {
+      S.clear();
+      var meshes = [];
+      mods.forEach(function (m, i) {
+        var cube = S.box(1.8, 1.2, 1.2, i === 0 ? 0x3a3f8f : 0x8f87ff);
+        cube.position.set(m.pos[0], m.pos[1], m.pos[2]);
+        meshes.push(cube);
+        S.label(m.name, [m.pos[0], m.pos[1] + 1, m.pos[2]], 'small');
+        m.exports.forEach(function (e, j) {
+          if (stage >= 2 && !e[1]) return;
+          var ball = S.sphere(0.2, stage >= 2 ? OK : stage === 1 && !e[1] ? BAD : stage === 1 ? OK : 0xc7cbf3);
+          ball.position.set(m.pos[0] - 0.6 + j * 0.6, m.pos[1] - 0.85, m.pos[2] + 0.5);
+          if (stage === 1 && !e[1]) S.label(e[0] + ' (unused)', [m.pos[0] - 0.6 + j * 0.6, m.pos[1] - 1.35, m.pos[2] + 0.5], 'small');
+        });
+        if (stage >= 1) m.deps.forEach(function (d) {
+          var a = V(S, m.pos[0], m.pos[1], m.pos[2]), b = V(S, mods[d].pos[0], mods[d].pos[1], mods[d].pos[2]);
+          var dir = b.clone().sub(a).normalize();
+          S.arrow(a.clone().add(dir.clone().multiplyScalar(1.1)), b.clone().sub(dir.clone().multiplyScalar(1.1)), 0x7d86ad);
+        });
+      });
+      if (stage >= 3) {
+        var bundle = S.box(1.8, 5.2, 1.6, 0xd9dbe6, 0.35); bundle.position.set(6, 1.2, 0);
+        S.label('bundle.3f9a1c.js', [6, 4.3, 0], 'small');
+        var order = [3, 1, 2, 0];
+        busy = true;
+        order.forEach(function (idx, k) {
+          setTimeout(function () {
+            S.moveTo(meshes[idx], 6, -0.8 + k * 1.3, 0, 600).then(function () { meshes[idx].scale.set(0.8, 0.9, 0.8); if (k === order.length - 1) busy = false; });
+          }, k * 450);
+        });
+      }
+      out.textContent = texts[stage];
+      nextBtn.disabled = stage >= texts.length - 1;
+    }
+    function step() { if (busy || stage >= texts.length - 1) return; stage++; draw(); }
+    draw();
+  });
 })();
