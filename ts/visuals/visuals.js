@@ -90,7 +90,7 @@
   w('structural-typing', 'The surprising {} and object', 'assign-cards', 'Will it be assignable?');
   // Expansion: Chapter 2
   w('advanced-functions', 'Call signatures and functions with properties', 'fn-types-lab', 'The function type lab', 'The real compiler shows the type of every name.');
-  w('advanced-functions', 'void is not undefined', 'fn-cards', 'Does this function type check?');
+  w('advanced-functions', 'void is not undefined', 'fn-advanced-cards', 'Does this function type check?');
   // Expansion: Chapter 3
   w('advanced-classes', 'Naming the type a mixin makes', 'mixin-stack-3d', 'Stacking mixins', 'Each mixin wraps the class below it. The constraint on a mixin is checked against everything under it.');
   // Expansion: Chapter 4
@@ -98,7 +98,10 @@
   w('inference-tricks', 'NoInfer: check here', 'inference-steer-lab', 'The inference lab', 'The real compiler shows what each T became.');
   // Expansion: Chapter 5
   w('variadic-tuples', 'First, last and the rest', 'tuple-lab', 'The tuple lab', 'The real compiler shows every derived type.');
-  w('branded-types', 'Smart constructors', 'brand-cards', 'Does the brand let it through?');
+  w('declaration-merging', 'One name, three meanings', 'merge-3d', 'Three layers of one name', 'Pick a declaration. Each layer lights up when the name lives there: values exist at run time, types and namespaces only for the compiler (namespaces with code also make a value).');
   // Expansion: Chapter 6
   w('async-patterns', 'Mapping with a concurrency limit', 'concurrency-lanes', 'Watch the workers share the jobs');
+  // Expansion: Chapter 7
+  w('testing-ts', 'Type tests from scratch', 'type-test-cards', 'Does this type test compile?');
+  w('build-tools', 'Two separate jobs', 'build-terminal', 'Run the tools', 'Each button runs a real-world command on the same small project. Only tsc reports type errors.');
 })();
