@@ -99,4 +99,6 @@
   // Expansion: Chapter 5
   w('variadic-tuples', 'First, last and the rest', 'tuple-lab', 'The tuple lab', 'The real compiler shows every derived type.');
   w('branded-types', 'Smart constructors', 'brand-cards', 'Does the brand let it through?');
+  // Expansion: Chapter 6
+  w('async-patterns', 'Mapping with a concurrency limit', 'concurrency-lanes', 'Watch the workers share the jobs');
 })();

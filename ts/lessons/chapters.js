@@ -35,8 +35,8 @@ window.CHAPTERS = [
   {
     id: 'async-modules',
     title: 'Async Code, Errors and Modules',
-    summary: 'Real programs: typed promises and async helpers, error handling with unknown and Result types, modules and type-only imports, iterators and generators, and validating data that comes from outside.',
-    lessons: ['async-ts', 'error-handling', 'modules', 'iterators-generators', 'runtime-validation']
+    summary: 'Real programs: typed promises and async helpers, error handling with unknown and Result types, modules and type-only imports, iterators and generators, validating data that comes from outside, and typed async patterns (cancellation, concurrency limits, wrappers).',
+    lessons: ['async-ts', 'error-handling', 'modules', 'iterators-generators', 'runtime-validation', 'async-patterns']
   },
   {
     id: 'practice',

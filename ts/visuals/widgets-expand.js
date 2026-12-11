@@ -188,4 +188,45 @@
     { code: 'declare const b: unique symbol;\ntype A = string & { readonly [b]: "A" };\ntype B = string & { readonly [b]: "B" };\nconst a = "x" as A;\nconst bb: B = a;', ok: false, why: 'Different brand names make the types incompatible.' },
     { code: 'declare const t: unique symbol;\ndeclare const n: unique symbol;\ntype Trimmed = string & { readonly [t]: true };\ntype NonEmpty = string & { readonly [n]: true };\nconst v = "hi" as Trimmed & NonEmpty;\nconst only: Trimmed = v;', ok: true, why: 'A value with more brands still fits a type that asks for fewer.' }
   ]);
+
+  /* ---- 6.6 concurrency lanes ---- */
+  reg('concurrency-lanes', function (host) {
+    var JOBS = [5, 3, 8, 2, 6, 4, 7, 3, 5, 2];
+    var COLORS = ['#3178c6', '#22a06b', '#d97706', '#8f87ff', '#d64545'];
+    host.appendChild(el('p', { class: 'w-note', html: 'Ten jobs of different lengths. <code>mapLimit</code> keeps at most <b>N</b> running: each lane is one worker that takes the next waiting job as soon as it is free. Change N and compare the total time with the peak load.' }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var lanes = el('div', { style: 'display:flex;flex-direction:column;gap:6px;margin:10px 0' });
+    host.appendChild(lanes);
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var buttons = [];
+    function draw(limit) {
+      buttons.forEach(function (b) { b.className = 'btn small' + (b._n === limit ? ' primary' : ''); });
+      lanes.innerHTML = '';
+      var free = [];
+      for (var i = 0; i < limit; i++) free.push({ t: 0, jobs: [] });
+      JOBS.forEach(function (len, idx) {
+        var lane = free.reduce(function (a, b) { return b.t < a.t ? b : a; });
+        lane.jobs.push({ idx: idx, start: lane.t, len: len });
+        lane.t += len;
+      });
+      var total = Math.max.apply(null, free.map(function (l) { return l.t; }));
+      var scale = 100 / JOBS.reduce(function (a, b) { return a + b; }, 0);
+      free.forEach(function (lane, li) {
+        var bar = el('div', { style: 'position:relative;height:28px;background:var(--panel-2, #f1f2fa);border-radius:6px' });
+        lane.jobs.forEach(function (j) {
+          bar.appendChild(el('div', { text: '#' + (j.idx + 1), title: 'job ' + (j.idx + 1) + ': ' + j.len + ' units', style: 'position:absolute;top:2px;bottom:2px;left:' + (j.start * scale) + '%;width:calc(' + (j.len * scale) + '% - 2px);background:' + COLORS[j.idx % COLORS.length] + ';color:#fff;font-size:12px;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden' }));
+        });
+        lanes.appendChild(el('div', { style: 'display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center' }, [el('span', { class: 'w-note', text: 'worker ' + (li + 1) }), bar]));
+      });
+      msg.textContent = 'N = ' + limit + ': finishes after ' + total + ' time units, with at most ' + limit + ' job' + (limit > 1 ? 's' : '') + ' running at once.' + (limit === 1 ? ' (one by one)' : limit >= 10 ? ' (same as Promise.all: everything at once)' : '');
+      msg.className = 'w-msg ok';
+    }
+    [1, 2, 3, 5, 10].forEach(function (n) {
+      var b = btn('N = ' + n, function () { draw(n); });
+      b._n = n; buttons.push(b); row.appendChild(b);
+    });
+    draw(2);
+  });
 })();
