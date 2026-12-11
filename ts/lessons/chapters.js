@@ -23,8 +23,8 @@ window.CHAPTERS = [
   {
     id: 'generics',
     title: 'Generics',
-    summary: 'Write code that works for many types without losing type information: generic functions, keyof and typeof, constraints, generic classes and interfaces, and the built-in utility types.',
-    lessons: ['generics-intro', 'keyof-typeof', 'generic-constraints', 'generic-classes', 'utility-types']
+    summary: 'Write code that works for many types without losing type information: generic functions, keyof and typeof, constraints, generic classes and interfaces, the built-in utility types, variance, and steering inference.',
+    lessons: ['generics-intro', 'keyof-typeof', 'generic-constraints', 'generic-classes', 'utility-types', 'variance', 'inference-tricks']
   },
   {
     id: 'type-level',

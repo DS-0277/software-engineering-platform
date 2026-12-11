@@ -93,4 +93,7 @@
   w('advanced-functions', 'void is not undefined', 'fn-cards', 'Does this function type check?');
   // Expansion: Chapter 3
   w('advanced-classes', 'Naming the type a mixin makes', 'mixin-stack-3d', 'Stacking mixins', 'Each mixin wraps the class below it. The constraint on a mixin is checked against everything under it.');
+  // Expansion: Chapter 4
+  w('variance', 'Subtypes, quickly', 'variance-3d', 'Which way does the arrow point?', 'The arrow means "can be used as". Wrapping a type can keep the arrow, flip it, or remove it.');
+  w('inference-tricks', 'NoInfer: check here', 'inference-steer-lab', 'The inference lab', 'The real compiler shows what each T became.');
 })();

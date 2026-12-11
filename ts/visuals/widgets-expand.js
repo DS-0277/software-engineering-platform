@@ -102,4 +102,68 @@
     }
     draw();
   });
+
+  /* ---- 4.6 variance in 3D: which way does the arrow point? ---- */
+  reg('variance-3d', function (host) {
+    var KINDS = [
+      { key: 'producer', label: 'Producer<T> = () => T', dir: 1, why: 'Covariant: it only gives out T. A producer of Dogs is a producer of Animals, so the arrow points the same way.' },
+      { key: 'consumer', label: 'Consumer<T> = (v: T) => void', dir: -1, why: 'Contravariant: it only takes T in. Something that accepts any Animal can accept a Dog, so the arrow flips.' },
+      { key: 'box', label: 'Box<T> = { get(): T; set(v: T) }', dir: 0, why: 'Invariant: it gives out and takes in T. Neither direction is safe, so there is no arrow.' },
+      { key: 'array', label: 'T[] (TypeScript arrays)', dir: 1, unsound: true, why: 'Arrays can be pushed into, so they should be invariant, but TypeScript treats them as covariant for convenience. That is the famous hole.' }
+    ];
+    host.appendChild(el('p', { class: 'w-note', html: 'The left tower is the element types: <code>Dog</code> is under <code>Animal</code> because a Dog is an Animal (the arrow means "can be used as"). The right tower wraps each one. Pick a wrapper and see which way its arrow goes.' }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 13, lookY: 1.6, rotX: 0.28, rotY: 0.35, hint: 'Drag to turn' });
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var buttons = [];
+    var dynamic = [], dynLabels = [];
+    if (S) {
+      var a = S.box(2.6, 0.9, 1.4, 0x8f87ff); a.position.set(-3, 3.2, 0);
+      var d = S.box(2.6, 0.9, 1.4, 0x3178c6); d.position.set(-3, 0, 0);
+      S.label('Animal', [-3, 4.2, 0]);
+      S.label('Dog', [-3, -1, 0]);
+      S.arrow([-3, 0.6, 0], [-3, 2.6, 0], 0x22a06b);
+    }
+    function pick(k) {
+      buttons.forEach(function (b) { b.className = 'btn small' + (b._key === k.key ? ' primary' : ''); });
+      msg.textContent = k.why;
+      msg.className = 'w-msg ' + (k.unsound ? 'bad' : 'ok');
+      if (!S) return;
+      dynamic.forEach(function (m) { S.root.remove(m); });
+      dynLabels.forEach(function (l) { l.remove(); });
+      dynamic = []; dynLabels = [];
+      var name = k.key === 'array' ? ['Animal[]', 'Dog[]'] : [k.label.split('<')[0] + '<Animal>', k.label.split('<')[0] + '<Dog>'];
+      var top = S.box(3.2, 0.9, 1.4, 0xc9c5ff); top.position.set(3, 3.2, 0);
+      var bot = S.box(3.2, 0.9, 1.4, 0x9cc3ef); bot.position.set(3, 0, 0);
+      dynamic.push(top, bot);
+      dynLabels.push(S.label(name[0], [3, 4.2, 0]), S.label(name[1], [3, -1, 0]));
+      var color = k.unsound ? 0xd64545 : 0x22a06b;
+      if (k.dir === 1) dynamic.push(S.arrow([3, 0.6, 0], [3, 2.6, 0], color));
+      if (k.dir === -1) dynamic.push(S.arrow([3, 2.6, 0], [3, 0.6, 0], color));
+      if (k.dir === 0) dynLabels.push(S.label('no arrow either way', [3, 1.6, 0], 'small'));
+      if (k.unsound) dynLabels.push(S.label('allowed, but unsafe', [5.6, 1.6, 0], 'small'));
+    }
+    KINDS.forEach(function (k) {
+      var b = btn(k.label, function () { pick(k); });
+      b._key = k.key;
+      buttons.push(b);
+      row.appendChild(b);
+    });
+    pick(KINDS[0]);
+  });
+
+  /* ---- 4.7 steering inference lab ---- */
+  reg('inference-steer-lab', function (host) {
+    typeLab(host, {
+      code: 'function first<T>(items: T[], fallback: T): T { return items[0] ?? fallback; }\nfunction safeFirst<T>(items: T[], fallback: NoInfer<T>): T { return items[0] ?? fallback; }\nconst sizes: ("s" | "m")[] = [];\nconst a = first(sizes, "m");\nconst b = safeFirst(sizes, "m");',
+      note: 'Change "m" to "xl" in both calls. One widens T, the other reports an error.',
+      presets: [
+        { label: 'const T', code: 'function tuple<const T extends readonly unknown[]>(...xs: T) { return xs; }\nfunction plain<T extends unknown[]>(...xs: T) { return xs; }\nconst a = tuple(1, "a", true);\nconst b = plain(1, "a", true);\nconst c = [1, "a", true];' },
+        { label: 'builder', code: 'class B<T extends object = {}> {\n  set<K extends string, V>(k: K, v: V): B<T & { [P in K]: V }> { return this as any; }\n  build(): T { return {} as T; }\n}\nconst step1 = new B().set("host", "x");\nconst step2 = step1.set("port", 80);\nconst done = step2.build();' },
+        { label: 'defaults', code: 'function list<T = string>(x?: T): T[] { return x === undefined ? [] : [x]; }\nconst a = list();\nconst b = list(5);\nconst c = list<boolean>();' }
+      ]
+    });
+  });
 })();
