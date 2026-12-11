@@ -20,18 +20,18 @@ An interactive, offline learning platform for software engineering. It opens in 
 ## The JavaScript course
 
 ### How it is organised
-8 chapters, 38 lessons. Every lesson has four tabs:
+12 chapters, 73 lessons. Every lesson has four tabs:
 1. **Learn** - concepts in short sections with runnable examples
 2. **Practice** - exercises with Run, Check my answer, Hint and Show solution
 3. **Quiz** - multiple choice
 4. **Project** - a bigger program to build (checked by tests, or by you for browser projects)
 
-Chapters: 1 Basics, 2 Functions & Data, 3 Under the Hood, 4 Object-Oriented JS, 5 Asynchronous JS, 6 Modern & Advanced JS, 7 JS in the Browser, 8 Capstone Projects. Then a 25-question Final Exam and a Playground.
+Chapters: 1 JavaScript Basics, 2 Functions, 3 Working with Data, 4 Under the Hood (memory, garbage collection, the engine, workers), 5 Object-Oriented JavaScript, 6 Asynchronous JavaScript, 7 Modern & Advanced JavaScript, 8 Design Patterns & Clean Code (plus performance), 9 JavaScript in the Browser (forms, canvas, rendering, accessibility, web security), 10 Testing & Tooling (unit tests, TDD and mocks, Node and npm, build tools), 11 Capstone Projects (a task manager, a bank, an expense dashboard, a snake game, an offline notes app and a spreadsheet engine), 12 JavaScript Interview Prep. General data structures and algorithms are left for a separate course; this one covers JavaScript's own tools (arrays, Map, Set, typed arrays). Then a 45-question Final Exam and a Playground.
 
 Progress is saved in your browser (localStorage).
 
 ### Pictures and interactive widgets
-Inside the **Learn** tab you will find 28 "Try it yourself" widgets (drag and drop, sliders, step-by-step simulators such as the event loop) and 18 simple pictures. They sit right after the section they explain.
+Inside the **Learn** tab you will find 101 "Try it yourself" widgets (drag and drop, sliders, step-by-step simulators such as the event loop), including 27 3D scenes you can turn with the mouse (the call stack and heap, the prototype chain, garbage collection, the rendering pipeline and more), plus 21 simple pictures. They sit right after the section they explain. The 3D scenes use the same Three.js copy as the Code Library (`library/vendor/three.min.js`) and the scene helper in `python/visuals/kit.js`.
 
 ## The Python course
 
@@ -95,7 +95,7 @@ Lessons live in `sql/lessons/chN-*/NN-*.js`, with SQL written as `` sql`...` ``.
 Choosing a ready course hands you its book: walk to any free seat (marked with a small seat pin) and click it to sit down, and the course opens. In the course, **Return Book** (top of the sidebar) takes you back to your seat; carry the book to its shelf (it has a book marker) and click the shelf to put it back before choosing another. The **EXIT** sign over the front doors leads back to the welcome screen. The students live in `library/people.js` (faces, hands, walking, sitting, and they stop to look at you; you cannot walk through them). Each bookshelf is a section (for example "Programming Languages & Other Languages"); clicking it lists the courses on it. Put the new course in its own folder with an `index.html`, then in `library/courses.js` add it to its section's `courses` list with `ready: true` and `href` (for example `'../python/index.html'`). The room has 16 shelves, one per section, numbered clockwise from the back-left corner; to add more sections, add slots to `SLOTS` in `library/room.js`.
 
 ## Adding a lesson
-Create a file in a chapter folder that calls `window.LESSONS.push({...})`, add its id to `javascript/lessons/chapters.js`, and add a script tag to `javascript/index.html`.
+Create a file in a chapter folder that calls `window.LESSONS.push({...})`, add its id to `javascript/lessons/chapters.js`, and run `node tools/js-index.js` to update the script list in `javascript/index.html`.
 
 ## Adding a picture or widget
 Register it in a file in `visuals/` with `reg('name', function (host) {...})` (widget) or `dg('name', function () { return '<svg>...'; })` (picture), then add one line to `visuals/visuals.js` naming the lesson and the section it follows. `node tests/verify.js` checks that every one is connected.
