@@ -117,4 +117,10 @@
   // Expansion: new Chapter 7 lessons
   w('inside-cpython', 'Reading bytecode with dis', 'bytecode-stack-3d', 'The value stack in 3D', 'Step through CPython-style bytecode (slightly simplified) and watch values go on and off the stack.');
   w('packaging', 'pip and version specifiers', 'version-spec', 'Which versions does pip pick?');
+
+  // Expansion: new Chapter 8, working with data
+  w('text-unicode', 'Bytes and UTF-8', 'utf8-viewer', 'Code points and UTF-8 bytes', 'Type anything, or pick an example, and see what Python stores and what goes into a file.');
+  w('data-pipelines', 'Read, clean, transform, aggregate', 'pipeline-flow', 'One row at a time through the pipeline', 'Press next and follow a single row through every stage. Rows that fail or are filtered stop early.');
+  w('web-formats', 'Taking a URL apart', 'url-parts', 'What urlsplit sees', 'Edit the URL or pick an example. Each coloured part is one field of the result.');
+  w('stats-simulation', 'Simulate it: the Monte Carlo method', 'dice-3d', 'Rolling two dice, in 3D', 'Roll and watch the totals pile up. The more rolls, the closer to the exact shape.');
 })();

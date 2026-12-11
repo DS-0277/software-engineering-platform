@@ -447,4 +447,125 @@
     host.appendChild(out);
     draw();
   });
+
+  /* ---- 8.1 text: code points and UTF-8 bytes ---- */
+  reg('utf8-viewer', function (host) {
+    var input = el('input', { class: 'w-input', value: 'café €5 😀', style: 'min-width:220px', 'aria-label': 'text' });
+    var grid = el('div', { style: 'overflow-x:auto' });
+    var out = el('div', { class: 'w-out' });
+    var colors = { 1: '#4f46e5', 2: '#0f7b55', 3: '#c98a00', 4: '#c0352b' };
+    function draw() {
+      var chars = Array.from(input.value).slice(0, 24), total = 0;
+      var enc = new TextEncoder();
+      var html = '<table class="tbl" style="text-align:center"><tr><th>char</th>' + chars.map(function (c) { return '<td style="font-size:20px">' + (c === ' ' ? '␣' : esc(c)) + '</td>'; }).join('') + '</tr>';
+      html += '<tr><th>code point</th>' + chars.map(function (c) { var n = c.codePointAt(0); return '<td><code>' + n + '</code><br><small>U+' + n.toString(16).toUpperCase().padStart(4, '0') + '</small></td>'; }).join('') + '</tr>';
+      html += '<tr><th>UTF-8 bytes</th>' + chars.map(function (c) {
+        var b = Array.from(enc.encode(c)); total += b.length;
+        return '<td>' + b.map(function (x) { return '<span style="display:inline-block;margin:1px;padding:1px 4px;border-radius:4px;color:#fff;font:12px var(--mono);background:' + colors[b.length] + '">' + x.toString(16).padStart(2, '0') + '</span>'; }).join('<br>') + '</td>';
+      }).join('') + '</tr></table>';
+      grid.innerHTML = html;
+      var cps = Array.from(input.value).length;
+      out.textContent = 'len(text) = ' + cps + ' code points    len(text.encode("utf-8")) = ' + enc.encode(input.value).length + ' bytes' +
+        (cps > 24 ? '    (table shows the first 24)' : '') + '\nColours: 1 byte (ASCII), 2 bytes (accents, Greek, Cyrillic...), 3 bytes (€, most Asian scripts), 4 bytes (emoji).';
+    }
+    input.addEventListener('input', draw);
+    var row = el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'text =' }), input]);
+    ['café €5 😀', 'naïve', 'Ελληνικά', '日本語', 'café'].forEach(function (t) {
+      row.appendChild(el('span', { class: 'w-chip', text: t === 'café' ? 'e + ◌́' : t, onclick: function () { input.value = t; draw(); } }));
+    });
+    host.appendChild(row);
+    host.appendChild(grid);
+    host.appendChild(out);
+    draw();
+  });
+
+  /* ---- 8.3 a generator pipeline: one row at a time through every stage ---- */
+  reg('pipeline-flow', function (host) {
+    var RAW = [' paris ,25.5', 'LONDON,12', 'paris,40', 'rome,oops', 'london , 30', 'Rome,8'];
+    var stages = ['read()', 'clean()', 'big_orders(20)', 'totals[city] += amount'];
+    var at, log, totals, cells;
+    var grid = el('div', { style: 'display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0' });
+    var tot = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-out' });
+    function reset() { at = 0; totals = {}; cells = ['', '', '', '']; draw('Nothing has been read yet. A generator does no work until someone asks for the next row.'); }
+    function step() {
+      if (at >= RAW.length) { draw('StopIteration: the file is finished, so every stage stops. The whole time, only one row was in memory.'); return; }
+      var line = RAW[at++], parts = line.split(','), city = parts[0].trim(), amount = Number(parts[1]);
+      city = city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+      cells = ['"' + line + '"', '', '', ''];
+      if (isNaN(amount)) { cells[1] = '✗ ValueError: "' + parts[1].trim() + '" is not a number'; draw('Row ' + at + ' fails cleaning. A real pipeline would add it to an error report and move on.', 1); return; }
+      cells[1] = '{city: "' + city + '", amount: ' + amount + '}';
+      if (amount < 20) { cells[2] = '✗ ' + amount + ' < 20, dropped'; draw('Row ' + at + ' is filtered out. The next stage never sees it.', 2); return; }
+      cells[2] = '✓ passes';
+      totals[city] = (totals[city] || 0) + amount;
+      cells[3] = city + ' → ' + totals[city];
+      draw('Row ' + at + ' went through every stage before row ' + (at + 1) + ' was even read.', 3);
+    }
+    function draw(text, upto) {
+      grid.innerHTML = '';
+      stages.forEach(function (name, i) {
+        var active = upto !== undefined && i <= upto;
+        var bad = cells[i].charAt(0) === '✗';
+        grid.appendChild(el('div', { style: 'border:2px solid ' + (bad ? '#c0352b' : active ? '#4f46e5' : '#c9cdf0') + ';border-radius:10px;padding:8px;min-height:74px;background:' + (active ? '#f3f2ff' : '#fff') }, [
+          el('div', { style: 'font:700 13px var(--mono);margin-bottom:6px', text: name }),
+          el('div', { style: 'font:13px var(--mono);word-break:break-word;color:' + (bad ? '#c0352b' : '#1d2233'), text: cells[i] || (i === 0 ? 'waiting' : '') })
+        ]));
+      });
+      tot.innerHTML = '';
+      tot.appendChild(el('span', { class: 'w-label', text: 'totals:' }));
+      Object.keys(totals).forEach(function (k) { tot.appendChild(el('span', { class: 'w-chip on', text: k + ' ' + totals[k] })); });
+      out.textContent = 'rows read: ' + at + ' of ' + RAW.length + '\n' + text;
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [btn('next(row) ▶', step, true), resetBtn(reset)]));
+    host.appendChild(grid);
+    host.appendChild(tot);
+    host.appendChild(out);
+    reset();
+  });
+
+  /* ---- 8.4 urlsplit: the named parts of a URL ---- */
+  reg('url-parts', function (host) {
+    var input = el('input', { class: 'w-input', value: 'https://shop.example.com:8443/search/books?q=python+course&page=2&tag=new&tag=sale#results', style: 'min-width:280px;flex:1', 'aria-label': 'url' });
+    var bar = el('div', { style: 'font:14px var(--mono);word-break:break-all;margin:10px 0;line-height:2' });
+    var out = el('div', { class: 'w-out' });
+    var COL = { scheme: '#4f46e5', netloc: '#0f7b55', path: '#c98a00', query: '#c0352b', fragment: '#155e75' };
+    function py(v) { return "'" + String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; }
+    function draw() {
+      var u = input.value.trim();
+      var m = /^(?:([a-zA-Z][a-zA-Z0-9+.-]*):)?(?:\/\/([^\/?#]*))?([^?#]*)(?:\?([^#]*))?(?:#(.*))?$/.exec(u) || [];
+      var parts = { scheme: m[1] || '', netloc: m[2] || '', path: m[3] || '', query: m[4] || '', fragment: m[5] || '' };
+      bar.innerHTML = '';
+      function chunk(text, key) { if (text) bar.appendChild(el('span', { style: 'background:' + COL[key] + '22;border-bottom:3px solid ' + COL[key] + ';padding:2px 1px', title: key, text: text })); }
+      function plain(t) { bar.appendChild(document.createTextNode(t)); }
+      if (parts.scheme) { chunk(parts.scheme, 'scheme'); plain(':'); }
+      if (m[2] !== undefined) { plain('//'); chunk(parts.netloc, 'netloc'); }
+      chunk(parts.path, 'path');
+      if (m[4] !== undefined) { plain('?'); chunk(parts.query, 'query'); }
+      if (m[5] !== undefined) { plain('#'); chunk(parts.fragment, 'fragment'); }
+      var qs = {}, order = [];
+      parts.query.split('&').forEach(function (pair) {
+        if (!pair) return;
+        var i = pair.indexOf('='), k = i < 0 ? pair : pair.slice(0, i), v = i < 0 ? '' : pair.slice(i + 1);
+        try { k = decodeURIComponent(k.replace(/\+/g, ' ')); v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+        if (!v) return;
+        if (!qs[k]) { qs[k] = []; order.push(k); }
+        qs[k].push(v);
+      });
+      var host_ = parts.netloc.replace(/^.*@/, ''), port = /:(\d+)$/.exec(host_);
+      out.textContent = 'urlsplit(url)\n' + ['scheme', 'netloc', 'path', 'query', 'fragment'].map(function (k) { return '  .' + k + (k.length < 8 ? ' '.repeat(8 - k.length) : '') + ' = ' + py(parts[k]); }).join('\n') +
+        '\n  .hostname = ' + (host_ ? py(host_.replace(/:\d+$/, '').toLowerCase()) : 'None') + '   .port = ' + (port ? port[1] : 'None') +
+        '\nparse_qs(query) = {' + order.map(function (k) { return py(k) + ': [' + qs[k].map(py).join(', ') + ']'; }).join(', ') + '}';
+    }
+    input.addEventListener('input', draw);
+    var row = el('div', { class: 'w-row' }, [input]);
+    var ex = el('div', { class: 'w-row' });
+    [['shop', 'https://shop.example.com:8443/search/books?q=python+course&page=2&tag=new&tag=sale#results'], ['login', 'https://user@accounts.example.org/login?next=%2Fhome%3Ftab%3D2'], ['relative', '../images/logo.png?v=3'], ['mail', 'mailto:help@example.com?subject=Hi%20there']].forEach(function (e) {
+      ex.appendChild(el('span', { class: 'w-chip', text: e[0], onclick: function () { input.value = e[1]; draw(); } }));
+    });
+    host.appendChild(row);
+    host.appendChild(ex);
+    host.appendChild(bar);
+    host.appendChild(out);
+    draw();
+  });
 })();

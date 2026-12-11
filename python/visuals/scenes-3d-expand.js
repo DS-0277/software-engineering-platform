@@ -272,4 +272,62 @@
     }
     reset();
   });
+
+  /* ---- 8.2 Monte Carlo: two dice, thousands of rolls, the shape appears ---- */
+  reg('dice-3d', function (host) {
+    var row = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 19, lookY: 2.2, rotX: 0.18, rotY: -0.25, hint: 'Drag to turn' });
+    host.appendChild(out);
+    if (!S) return;
+    var counts = {}, trials = 0, showExact = true, rng = 1;
+    function rand6() { rng = (rng * 1103515245 + 12345) % 2147483648; return 1 + Math.floor(rng / 2147483648 * 6); }
+    var MAXH = 6, GAP = 1.25, bars = {}, ghosts = {}, pct = {};
+    var exact = {};
+    for (var e = 2; e <= 12; e++) exact[e] = (6 - Math.abs(7 - e)) / 36;
+    for (var t = 2; t <= 12; t++) {
+      var x = (t - 7) * GAP;
+      var b = S.box(0.9, 1, 0.9, t === 7 ? 0xc98a00 : 0x4f46e5);
+      b.position.set(x, 0.001, 0); b.scale.y = 0.001;
+      bars[t] = b;
+      var g = S.box(1.02, 1, 1.02, 0x0f7b55, 0.18);
+      g.scale.y = exact[t] / exact[7] * MAXH; g.position.set(x, g.scale.y / 2, 0);
+      ghosts[t] = g;
+      S.label(String(t), [x, -0.45, 0.6], 'small');
+      pct[t] = S.label('', [x, 0.3, 0], 'small');
+    }
+    S.box(GAP * 11 + 0.6, 0.08, 1.6, 0x9aa3c7, 0.5).position.set(0, -0.05, 0);
+    S.label('total of two dice', [0, -1.3, 0.6], 'small');
+    function draw(note) {
+      for (var t = 2; t <= 12; t++) {
+        var f = trials ? (counts[t] || 0) / trials : 0;
+        var h = Math.max(0.001, f / exact[7] * MAXH);
+        (function (bar, h) {
+          var from = bar.scale.y;
+          S.tween(350, function (k) { var v = from + (h - from) * k; bar.scale.y = v; bar.position.y = v / 2; });
+        })(bars[t], h);
+        pct[t].set(trials ? (f * 100).toFixed(1) + '%' : '');
+        pct[t].pos = new S.THREE.Vector3((t - 7) * GAP, Math.max(h, showExact ? ghosts[t].scale.y : 0) + 0.45, 0);
+        ghosts[t].visible = showExact;
+      }
+      var f7 = trials ? (counts[7] || 0) / trials : 0;
+      out.textContent = (note ? note + '\n' : '') + 'rolls: ' + trials.toLocaleString('en-US') +
+        (trials ? '   P(7) ≈ ' + f7.toFixed(3) + '   exact 6/36 = 0.167   off by ' + Math.abs(f7 - 1 / 6).toFixed(3) : '') +
+        (showExact ? '\nGreen ghosts: the exact probabilities. The blue bars get closer as the rolls add up.' : '');
+    }
+    function roll(n) {
+      var last = '';
+      for (var i = 0; i < n; i++) { var a = rand6(), b = rand6(); counts[a + b] = (counts[a + b] || 0) + 1; last = a + ' + ' + b + ' = ' + (a + b); }
+      trials += n;
+      draw(n === 1 ? 'Rolled ' + last + '.' : 'Rolled ' + n.toLocaleString('en-US') + ' more times.');
+    }
+    row.appendChild(btn('Roll once', function () { roll(1); }, true));
+    row.appendChild(btn('Roll 100', function () { roll(100); }));
+    row.appendChild(btn('Roll 10,000', function () { roll(10000); }));
+    var ex = btn('Exact: on', function () { showExact = !showExact; ex.textContent = 'Exact: ' + (showExact ? 'on' : 'off'); draw(); });
+    row.appendChild(ex);
+    row.appendChild(resetBtn(function () { counts = {}; trials = 0; rng = 1; draw('Start rolling. With few rolls, the bars jump around.'); }));
+    draw('Start rolling. With few rolls, the bars jump around.');
+  });
 })();

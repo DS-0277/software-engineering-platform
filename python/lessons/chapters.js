@@ -45,6 +45,12 @@ window.CHAPTERS = [
     lessons: ['memory', 'async', 'metaprogramming', 'testing', 'performance', 'concurrency', 'inside-cpython', 'packaging']
   },
   {
+    id: 'working-data',
+    title: 'Working with Data',
+    summary: 'Real-world data work in plain Python: text and Unicode, statistics and simulations, streaming data pipelines, and the formats the web speaks (URLs, base64, XML, JSON Lines).',
+    lessons: ['text-unicode', 'stats-simulation', 'data-pipelines', 'web-formats']
+  },
+  {
     id: 'capstone',
     title: 'Capstone Projects',
     summary: 'Three bigger programs that combine everything: a library management system, a sales data report, and your own calculator language.',
