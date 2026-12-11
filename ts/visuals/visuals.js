@@ -83,4 +83,14 @@
   w('capstone-store', 'The store', 'store-loop', 'Dispatch actions, watch the store', 'Press the buttons in any order. Each action goes through the reducer, which returns a new state (or the same one when nothing changes).');
   d('capstone-api', 'Validating responses', 'ts-api-client', 'How one request travels through the client');
   w('capstone-router', 'Matching at run time', 'router-lab', 'Which route matches?', 'Type a URL. Routes are tried in order, segment by segment.');
+
+  // Expansion: Chapter 1
+  w('type-inference', 'Types you never wrote', 'inference-deep-lab', 'The inference lab', 'This is the real compiler. It shows the type it infers for every name, like hovering in an editor.');
+  w('structural-typing', 'Assignability is about shape', 'shape-fit-3d', 'Does it fit the shape?', 'TypeScript only asks: does the value have every property the type needs, each with the right type?');
+  w('structural-typing', 'The surprising {} and object', 'assign-cards', 'Will it be assignable?');
+  // Expansion: Chapter 2
+  w('advanced-functions', 'Call signatures and functions with properties', 'fn-types-lab', 'The function type lab', 'The real compiler shows the type of every name.');
+  w('advanced-functions', 'void is not undefined', 'fn-cards', 'Does this function type check?');
+  // Expansion: Chapter 3
+  w('advanced-classes', 'Naming the type a mixin makes', 'mixin-stack-3d', 'Stacking mixins', 'Each mixin wraps the class below it. The constraint on a mixin is checked against everything under it.');
 })();
