@@ -483,43 +483,6 @@
     });
   });
 
-  /* ---- 6.7 Big-O: how the work grows, as 3D bars ---- */
-  reg('big-o-3d', function (host) {
-    var curves = [
-      { name: 'O(1)', f: function () { return 1; }, color: 0x0f7b55 },
-      { name: 'O(log n)', f: function (n) { return Math.log2(n) || 1; }, color: 0x4fb38a },
-      { name: 'O(n)', f: function (n) { return n; }, color: 0x8f87ff },
-      { name: 'O(n log n)', f: function (n) { return n * (Math.log2(n) || 1); }, color: 0xe08a3c },
-      { name: 'O(n²)', f: function (n) { return n * n; }, color: 0xc0352b }
-    ];
-    var slider = el('input', { type: 'range', class: 'w-range', min: '1', max: '64', value: '8', 'aria-label': 'n' });
-    var nv = el('b');
-    var out = el('div', { class: 'w-out' });
-    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'Items (n):' }), slider, nv]));
-    var S = scene3d(host, { distance: 16, lookY: 2.5, rotY: -0.6, hint: 'Drag to turn · bar height = steps of work (log scale above 8)' });
-    host.appendChild(out);
-    if (!S) return;
-    var bars = curves.map(function (c, i) {
-      var m = S.box(1.2, 1, 1.2, c.color); m.position.set((i - 2) * 2, 0, 0);
-      var L = S.label(c.name, [(i - 2) * 2, -0.8, 0.8], 'small');
-      return { m: m, c: c };
-    });
-    var vals = bars.map(function (b) { return S.label('', [0, 0, 0], ''); });
-    function h(v) { return v <= 8 ? v * 0.5 : 4 + Math.log2(v / 8) * 1.1; }
-    function draw() {
-      var n = +slider.value;
-      nv.textContent = n;
-      bars.forEach(function (b, i) {
-        var v = b.c.f(n), H = Math.max(0.1, h(v));
-        b.m.scale.y = H; b.m.position.y = H / 2;
-        vals[i].pos.set((i - 2) * 2, H + 0.45, 0); vals[i].set(Math.round(v).toLocaleString());
-      });
-      out.textContent = 'With ' + n + ' items:\n' + curves.map(function (c) { return c.name.padEnd(11) + Math.round(c.f(n)).toLocaleString() + ' steps'; }).join('\n') + '\nDouble n and watch O(n²) jump four times higher.';
-    }
-    slider.addEventListener('input', draw);
-    draw();
-  });
-
   /* ---- 6.5 modules: a dependency graph, evaluated dependencies first ---- */
   reg('module-graph-3d', function (host) {
     var mods = {

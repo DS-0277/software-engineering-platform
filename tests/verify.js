@@ -164,8 +164,8 @@ async function checkTask(task, label) {
     console.log('\n---- Python course ----');
     failures += await require('./verify-python').verifyPython();
   }
-  // the TypeScript course (ts/), checked with the real TypeScript compiler
-  if (fs.existsSync(path.join(root, 'ts', 'lessons'))) {
+  // the TypeScript course (typescript/), checked with the real TypeScript compiler
+  if (fs.existsSync(path.join(root, 'typescript', 'lessons'))) {
     console.log('\n---- TypeScript course ----');
     failures += await require('./verify-typescript').verifyTypeScript();
   }
@@ -192,7 +192,11 @@ async function checkTask(task, label) {
         if (!c.href || !fs.existsSync(path.join(root, 'library', c.href))) fail(`library course ${c.title}: ${c.href} does not exist`);
       }
     }
-    console.log(`Checked index.html, the Mac app and ${ready} ready courses in the library.`);
+    // the TypeScript course moved from ts/ to typescript/; the old address must keep forwarding
+    const oldTs = path.join(root, 'ts', 'index.html');
+    if (!fs.existsSync(oldTs) || fs.readFileSync(oldTs, 'utf8').indexOf("location.replace('../typescript/index.html'") === -1) fail('ts/index.html does not forward to typescript/index.html');
+    if (fs.existsSync(oldTs) && fs.readdirSync(path.join(root, 'ts')).length !== 1) fail('ts/ should only hold the forwarding index.html');
+    console.log(`Checked index.html, the Mac app, the old ts/ address and ${ready} ready courses in the library.`);
   }
   if (failures) {
     console.log(`${failures} problem(s) found.`);

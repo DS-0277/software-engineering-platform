@@ -1,10 +1,10 @@
 /*
- * Rewrites the lesson and visuals <script> lists in ts/index.html from the
- * files in ts/lessons/ and ts/visuals/.   Run: node tools/ts-index.js
+ * Rewrites the lesson and visuals <script> lists in typescript/index.html from the
+ * files in typescript/lessons/ and typescript/visuals/.   Run: node tools/typescript-index.js
  */
 const fs = require('fs');
 const path = require('path');
-const dir = path.join(__dirname, '..', 'ts');
+const dir = path.join(__dirname, '..', 'typescript');
 
 function walk(d) {
   let out = [];
@@ -26,4 +26,4 @@ let html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 html = html.replace(/<!-- lessons:start -->[\s\S]*?<!-- lessons:end -->/, '<!-- lessons:start -->\n' + tags(lessons.concat(tail)) + '\n  <!-- lessons:end -->');
 html = html.replace(/<!-- visuals:start -->[\s\S]*?<!-- visuals:end -->/, '<!-- visuals:start -->\n' + tags(order) + '\n  <!-- visuals:end -->');
 fs.writeFileSync(path.join(dir, 'index.html'), html);
-console.log('ts/index.html: ' + (lessons.length + tail.length) + ' lesson files, ' + order.length + ' visuals files');
+console.log('typescript/index.html: ' + (lessons.length + tail.length) + ' lesson files, ' + order.length + ' visuals files');
