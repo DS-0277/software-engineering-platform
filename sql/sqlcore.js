@@ -14,6 +14,7 @@
  *   await count(table)   number of rows in a table
  *   uses('JOIN')         true when the learner's code uses that word (comments and text ignored)
  *   await columns(t)     [{ name, type, notNull, default }] of a table;  await tables()  table names
+ *   await indexes(t)     [{ name, def }] CREATE INDEX indexes on a table;  await triggers()  trigger names
  *   await rejects(sql)   true when the database refuses the statement (it is undone either way)
  *   test(name, fn), assert(ok, message), assertEqual(actual, expected, message)
  *   engine               'sqlite' or 'postgres'
@@ -30,8 +31,8 @@ function __sqlCoreFactory() {
     return "'" + String(v).replace(/'/g, "''") + "'";
   }
   var TYPES = {
-    sqlite: { int: 'INTEGER', text: 'TEXT', money: 'NUMERIC(10,2)', real: 'REAL', date: 'DATE', timestamp: 'TIMESTAMP', bool: 'BOOLEAN' },
-    postgres: { int: 'INTEGER', text: 'TEXT', money: 'NUMERIC(10,2)', real: 'DOUBLE PRECISION', date: 'DATE', timestamp: 'TIMESTAMP', bool: 'BOOLEAN' }
+    sqlite: { int: 'INTEGER', text: 'TEXT', money: 'NUMERIC(10,2)', real: 'REAL', date: 'DATE', timestamp: 'TIMESTAMP', bool: 'BOOLEAN', json: 'TEXT' },
+    postgres: { int: 'INTEGER', text: 'TEXT', money: 'NUMERIC(10,2)', real: 'DOUBLE PRECISION', date: 'DATE', timestamp: 'TIMESTAMP', bool: 'BOOLEAN', json: 'JSONB' }
   };
   function columnSql(col, engine) {
     var name = col[0], type = col[1], opts = col[2] || '';
@@ -262,14 +263,25 @@ function __sqlCoreFactory() {
       setDeadline: function () { },
       reset: function (statements) {
         var p = pg.exec('ROLLBACK').catch(function () { })
-          .then(function () { return pg.exec('RESET ALL; DROP SCHEMA IF EXISTS public CASCADE; DROP SCHEMA IF EXISTS check_area CASCADE; CREATE SCHEMA public;'); });
+          .then(function () { return pg.exec('RESET ALL; DISCARD TEMP; DROP SCHEMA IF EXISTS public CASCADE; DROP SCHEMA IF EXISTS check_area CASCADE; CREATE SCHEMA public;'); });
         statements.forEach(function (s) { p = p.then(function () { return pg.exec(s); }); });
         return p;
       },
       exec: execOne,
       scratch: function (statements, sql) {
-        var last = null, failed = null;
-        var p = pg.exec('DROP SCHEMA IF EXISTS check_area CASCADE; CREATE SCHEMA check_area; SET search_path TO check_area;');
+        var last = null, failed = null, temps = [];
+        // the learner's temporary tables would clash with the reference's: move them aside, then back
+        var SUFFIX = '__learner_temp';
+        var listTemps = "SELECT relname FROM pg_class WHERE relkind = 'r' AND relnamespace = pg_my_temp_schema()";
+        var p = pg.exec('ROLLBACK').catch(function () { })
+          .then(function () { return pg.query(listTemps, [], { rowMode: 'array' }); })
+          .then(function (r) {
+            temps = (r.rows || []).map(function (x) { return x[0]; });
+            return temps.reduce(function (q, t) {
+              return q.then(function () { return pg.exec('ALTER TABLE pg_temp."' + t + '" RENAME TO "' + t + SUFFIX + '"'); });
+            }, Promise.resolve());
+          })
+          .then(function () { return pg.exec('DROP SCHEMA IF EXISTS check_area CASCADE; CREATE SCHEMA check_area; SET search_path TO check_area;'); });
         statements.forEach(function (s) { p = p.then(function () { return pg.exec(s); }); });
         splitStatements(sql, null).forEach(function (part) {
           p = p.then(function () { return execOne(part.text).then(function (r) { if (r.columns.length) last = r; }); });
@@ -277,6 +289,15 @@ function __sqlCoreFactory() {
         return p.catch(function (e) { failed = e.offset !== undefined ? e : pgError(e); })
           .then(function () { return pg.exec('ROLLBACK').catch(function () { }); })
           .then(function () { return pg.exec('SET search_path TO public; DROP SCHEMA IF EXISTS check_area CASCADE;'); })
+          .then(function () { return pg.query(listTemps, [], { rowMode: 'array' }); })
+          .then(function (r) {
+            var q = Promise.resolve();
+            (r.rows || []).forEach(function (x) {
+              if (x[0].slice(-SUFFIX.length) !== SUFFIX) q = q.then(function () { return pg.exec('DROP TABLE pg_temp."' + x[0] + '" CASCADE'); });
+            });
+            temps.forEach(function (t) { q = q.then(function () { return pg.exec('ALTER TABLE pg_temp."' + t + SUFFIX + '" RENAME TO "' + t + '"'); }); });
+            return q;
+          })
           .then(function () { if (failed) throw failed; return last; });
       }
     };
@@ -309,7 +330,13 @@ function __sqlCoreFactory() {
     if (k === 'INSERT' || k === 'REPLACE') return rows + ' inserted.';
     if (k === 'UPDATE') return rows + ' updated.';
     if (k === 'DELETE') return rows + ' deleted.';
-    if (k === 'CREATE') return (w[1] ? w[1].charAt(0) + w[1].slice(1).toLowerCase() : 'Object') + ' created.';
+    if (k === 'CREATE') {
+      // skip words like OR REPLACE, TEMP, UNIQUE, MATERIALIZED to find what was made
+      var words = (stripComments(stmt.text).match(/[A-Za-z]+/g) || []).slice(0, 5).map(function (x) { return x.toUpperCase(); });
+      var what = words.slice(1).filter(function (x) { return !/^(OR|REPLACE|TEMP|TEMPORARY|UNIQUE|MATERIALIZED|UNLOGGED)$/.test(x); })[0];
+      var temp = words.indexOf('TEMP') > 0 || words.indexOf('TEMPORARY') > 0;
+      return (temp ? 'Temporary ' + (what || 'table').toLowerCase() : what ? what.charAt(0) + what.slice(1).toLowerCase() : 'Object') + ' created.';
+    }
     if (k === 'DROP') return (w[1] ? w[1].charAt(0) + w[1].slice(1).toLowerCase() : 'Object') + ' dropped.';
     if (k === 'ALTER') return 'Table changed.';
     if (k === 'BEGIN' || k === 'START') return 'Transaction started.';
@@ -415,6 +442,21 @@ function __sqlCoreFactory() {
         : "SELECT name FROM sqlite_schema WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' ORDER BY name";
       return query(sql).then(function (r) { return r.rows.map(function (x) { return String(x[0]).toLowerCase(); }); });
     }
+    // indexes made with CREATE INDEX on a table: [{ name, def }] (def = the CREATE INDEX text, lower case)
+    function indexes(table) {
+      var t = String(table).toLowerCase().replace(/'/g, "''");
+      var sql = adapter.engine === 'postgres'
+        ? "SELECT i.indexname, i.indexdef FROM pg_indexes i WHERE i.schemaname = 'public' AND i.tablename = '" + t + "' AND NOT EXISTS (SELECT 1 FROM pg_constraint c WHERE c.conname = i.indexname) ORDER BY i.indexname"
+        : "SELECT name, sql FROM sqlite_schema WHERE type = 'index' AND lower(tbl_name) = '" + t + "' AND sql IS NOT NULL ORDER BY name";
+      return query(sql).then(function (r) { return r.rows.map(function (x) { return { name: String(x[0]).toLowerCase(), def: String(x[1]).toLowerCase().replace(/\s+/g, ' ') }; }); });
+    }
+    // names of the triggers in the database
+    function triggers() {
+      var sql = adapter.engine === 'postgres'
+        ? "SELECT DISTINCT trigger_name FROM information_schema.triggers ORDER BY trigger_name"
+        : "SELECT name FROM sqlite_schema WHERE type = 'trigger' ORDER BY name";
+      return query(sql).then(function (r) { return r.rows.map(function (x) { return String(x[0]).toLowerCase(); }); });
+    }
     // runs a statement that should be refused; true when the database refuses it (it is undone either way)
     function rejects(sql) {
       function attempt() { return adapter.exec(sql).then(function () { return false; }, function () { return true; }); }
@@ -480,7 +522,7 @@ function __sqlCoreFactory() {
       });
     }
 
-    var names = ['test', 'assert', 'assertEqual', 'result', 'results', 'query', 'count', 'uses', 'expect', 'engine', 'code', 'columns', 'tables', 'rejects'];
+    var names = ['test', 'assert', 'assertEqual', 'result', 'results', 'query', 'count', 'uses', 'expect', 'engine', 'code', 'columns', 'tables', 'rejects', 'indexes', 'triggers'];
     var AsyncFunction = Object.getPrototypeOf(async function () { }).constructor;
     var fn;
     try { fn = new AsyncFunction(names.join(','), payload.tests); }
@@ -489,7 +531,7 @@ function __sqlCoreFactory() {
       return Promise.resolve();
     }
     adapter.setDeadline(20000);
-    return fn(test, assert, assertEqual, last, resultSets, query, count, uses, expect, adapter.engine, code, columns, tables, rejects).then(function () {
+    return fn(test, assert, assertEqual, last, resultSets, query, count, uses, expect, adapter.engine, code, columns, tables, rejects, indexes, triggers).then(function () {
       var chain = Promise.resolve();
       list.forEach(function (t) {
         chain = chain.then(function () {

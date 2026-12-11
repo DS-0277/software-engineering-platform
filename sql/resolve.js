@@ -38,7 +38,8 @@ function __sqlResolve(lessons, finalQuiz, engine) {
     if (!t.db) t.db = db;
     // expectSolution(opts) in the checks = expect(<this task's solution>, opts)
     if (typeof t.tests === 'string' && typeof t.solution === 'string') {
-      t.tests = t.tests.replace(/expectSolution\(/g, 'expect(' + JSON.stringify(t.solution) + ', ');
+      var ref = 'expect(' + JSON.stringify(t.solution) + ', ';
+      t.tests = t.tests.replace(/expectSolution\(/g, function () { return ref; });
     }
   }
   lessons.forEach(function (l) {
