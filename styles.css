@@ -598,3 +598,4 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 .w-nest-label { font: 700 12px var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
 .w-nest-val { margin-left: 8px; font: 700 15px var(--mono); color: #0f7b55; }
 .w-venn svg { display: block; max-width: 100%; height: auto; }
+.w-er svg { display: block; max-width: 100%; height: auto; }

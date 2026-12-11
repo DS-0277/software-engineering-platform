@@ -13,6 +13,8 @@
  *   await query(sql)     runs one statement on the learner's database (after their code ran)
  *   await count(table)   number of rows in a table
  *   uses('JOIN')         true when the learner's code uses that word (comments and text ignored)
+ *   await columns(t)     [{ name, type, notNull, default }] of a table;  await tables()  table names
+ *   await rejects(sql)   true when the database refuses the statement (it is undone either way)
  *   test(name, fn), assert(ok, message), assertEqual(actual, expected, message)
  *   engine               'sqlite' or 'postgres'
  */
@@ -397,6 +399,36 @@ function __sqlCoreFactory() {
     function count(table) {
       return query('SELECT COUNT(*) FROM ' + table).then(function (r) { return Number(r.rows[0][0]); });
     }
+    // the learner's schema, the same shape on both engines
+    function columns(table) {
+      var t = String(table).toLowerCase().replace(/'/g, "''");
+      var sql = adapter.engine === 'postgres'
+        ? "SELECT column_name, data_type, is_nullable = 'NO', column_default FROM information_schema.columns WHERE table_schema = 'public' AND table_name = '" + t + "' ORDER BY ordinal_position"
+        : "SELECT name, type, \"notnull\", dflt_value FROM pragma_table_info('" + t + "')";
+      return query(sql).then(function (r) {
+        return r.rows.map(function (x) { return { name: String(x[0]).toLowerCase(), type: String(x[1] || '').toLowerCase(), notNull: !!Number(x[2]) || x[2] === true, default: x[3] }; });
+      });
+    }
+    function tables() {
+      var sql = adapter.engine === 'postgres'
+        ? "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name"
+        : "SELECT name FROM sqlite_schema WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' ORDER BY name";
+      return query(sql).then(function (r) { return r.rows.map(function (x) { return String(x[0]).toLowerCase(); }); });
+    }
+    // runs a statement that should be refused; true when the database refuses it (it is undone either way)
+    function rejects(sql) {
+      function attempt() { return adapter.exec(sql).then(function () { return false; }, function () { return true; }); }
+      return adapter.exec('BEGIN').then(function () {
+        return attempt().then(function (refused) { return adapter.exec('ROLLBACK').then(function () { return refused; }); });
+      }, function () {
+        // already inside the learner's transaction: use a savepoint instead
+        return adapter.exec('SAVEPOINT __check').then(function () {
+          return attempt().then(function (refused) {
+            return adapter.exec('ROLLBACK TO SAVEPOINT __check').then(function () { return refused; });
+          });
+        });
+      });
+    }
     var bare = bareCode(code);
     function uses(what) {
       var re = what instanceof RegExp ? what : new RegExp('\\b' + String(what).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + '\\b', 'i');
@@ -448,7 +480,7 @@ function __sqlCoreFactory() {
       });
     }
 
-    var names = ['test', 'assert', 'assertEqual', 'result', 'results', 'query', 'count', 'uses', 'expect', 'engine', 'code'];
+    var names = ['test', 'assert', 'assertEqual', 'result', 'results', 'query', 'count', 'uses', 'expect', 'engine', 'code', 'columns', 'tables', 'rejects'];
     var AsyncFunction = Object.getPrototypeOf(async function () { }).constructor;
     var fn;
     try { fn = new AsyncFunction(names.join(','), payload.tests); }
@@ -457,7 +489,7 @@ function __sqlCoreFactory() {
       return Promise.resolve();
     }
     adapter.setDeadline(20000);
-    return fn(test, assert, assertEqual, last, resultSets, query, count, uses, expect, adapter.engine, code).then(function () {
+    return fn(test, assert, assertEqual, last, resultSets, query, count, uses, expect, adapter.engine, code, columns, tables, rejects).then(function () {
       var chain = Promise.resolve();
       list.forEach(function (t) {
         chain = chain.then(function () {

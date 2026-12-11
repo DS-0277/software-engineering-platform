@@ -47,4 +47,10 @@
   w('in-exists', 'EXISTS', 'exists-stepper', 'EXISTS, one customer at a time', 'Step through the outer loop. Tick NOT EXISTS to flip the test.');
   w('sets', 'INTERSECT and EXCEPT', 'set-venn', 'Set operations, live', 'Pick an operation; the shaded area is what you get. The rows below come from the real engine.');
   w('ctes', 'Several steps', 'cte-flow', 'A CTE is a recipe of named steps', 'Click each step to see the table it produces.');
+
+  // Chapter 6: Creating tables
+  w('constraints', 'Watching constraints say no', 'constraint-tester', 'Try to sneak in a bad row', 'Pick a row to insert. The real database engine accepts or refuses it.');
+  w('foreign-keys', 'Deleting a parent row', 'cascade-lab', 'What happens to the children?', 'Pick an ON DELETE rule and delete Ada.');
+  w('table-design', 'Many-to-many in SQL', 'er-diagram', 'The practice databases as diagrams', 'Pick a database to see its tables, keys and the links between them.');
+  w('alter-table', 'Dropping a column', 'alter-diff', 'Before and after ALTER TABLE', 'Pick a change to see how the customers table would look afterwards.');
 })();

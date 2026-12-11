@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Subqueries, Sets and CTEs',
     summary: 'Queries inside queries: scalar subqueries, IN and EXISTS, correlated subqueries, derived tables, UNION and friends, and readable step-by-step queries with WITH.',
     lessons: ['subqueries', 'in-exists', 'correlated', 'derived', 'sets', 'ctes']
+  },
+  {
+    id: 'tables',
+    title: 'Creating Tables',
+    summary: 'Design your own tables: types, constraints, foreign keys, tables that work together, and changing a schema safely.',
+    lessons: ['create-table', 'constraints', 'foreign-keys', 'table-design', 'alter-table']
   }
 ];
