@@ -111,6 +111,8 @@
   // Expansion: new Chapter 6 lessons
   w('itertools', 'groupby: runs of equal keys', 'groupby-viz', 'groupby, sorted and unsorted');
   w('dates-times', 'Time zones', 'tz-slider', 'One moment, seven local times', 'Slide through a day in UTC and watch the local clocks.');
+  w('sorting-heapq', 'heapq: a priority queue', 'heap-lab', 'A heap, as a tree and as a list', 'Push and pop and watch the sift-up and sift-down paths (gold).');
+  w('sorting-heapq', 'bisect: working with a sorted list', 'bisect-steps', 'How bisect_left finds its spot', 'Change x, then step. Each step throws away half of what is left.');
 
   // Expansion: new Chapter 7 lessons
   w('inside-cpython', 'Reading bytecode with dis', 'bytecode-stack-3d', 'The value stack in 3D', 'Step through CPython-style bytecode (slightly simplified) and watch values go on and off the stack.');

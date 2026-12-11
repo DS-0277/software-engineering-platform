@@ -351,4 +351,100 @@
     host.appendChild(out);
     draw();
   });
+
+  /* ---- Ch6 sorting, heapq and bisect: how bisect_left finds its spot ---- */
+  reg('bisect-steps', function (host) {
+    var xs = [10, 20, 20, 20, 30, 40, 55, 60, 72, 80, 91];
+    var target = el('input', { class: 'w-input', value: '20', style: 'min-width:70px;max-width:90px', 'aria-label': 'x' });
+    var cells = el('div', { class: 'w-row', style: 'gap:4px;margin:8px 0' });
+    var msg = el('div', { class: 'w-out' });
+    var lo, hi, mid, done, steps;
+    function reset() { lo = 0; hi = xs.length; mid = -1; done = false; steps = 0; draw('bisect_left(xs, ' + (+target.value) + '): lo = 0, hi = len(xs) = ' + hi + '. Press Step.'); }
+    function draw(text) {
+      cells.innerHTML = '';
+      xs.forEach(function (v, i) {
+        var cls = 'w-cell' + (i === mid && !done ? ' on' : '') + (done ? (i === lo ? ' on' : ' dim') : (i < lo || i >= hi ? ' dim' : ''));
+        var st = '';
+        cells.appendChild(el('span', { class: cls, style: st }, [document.createTextNode(String(v)), el('span', { class: 'idx', text: String(i) })]));
+      });
+      msg.textContent = text;
+    }
+    function step() {
+      if (done) return;
+      var t = +target.value;
+      if (lo >= hi) {
+        done = true;
+        draw('lo == hi == ' + lo + ': bisect_left returns ' + lo + ' after ' + steps + ' steps. ' + (xs[lo] === t ? 'xs[' + lo + '] == ' + t + ', so ' + t + ' is in the list (this is its first position).' : t + ' is not in the list; insort would put it at index ' + lo + '.'));
+        return;
+      }
+      steps++;
+      mid = (lo + hi) >> 1;
+      if (xs[mid] < t) { var m = mid; lo = mid + 1; draw('Step ' + steps + ': mid = ' + m + ', xs[mid] = ' + xs[m] + ' < ' + t + ', so the spot is to the right: lo = mid + 1 = ' + lo + '.'); }
+      else { var m2 = mid; hi = mid; draw('Step ' + steps + ': mid = ' + m2 + ', xs[mid] = ' + xs[m2] + ' >= ' + t + ', so the spot is here or to the left: hi = mid = ' + hi + '.'); }
+    }
+    target.addEventListener('input', reset);
+    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'x =' }), target, btn('Step', step, true), resetBtn(reset)]));
+    host.appendChild(cells);
+    host.appendChild(msg);
+    reset();
+  });
+
+  /* ---- Ch6 sorting, heapq and bisect: a heap is a tree stored in a list ---- */
+  reg('heap-lab', function (host) {
+    var heap = [], log = [];
+    var svgBox = el('div');
+    var arr = el('div', { class: 'w-row', style: 'gap:4px;margin:8px 0' });
+    var out = el('div', { class: 'w-out' });
+    var vals = [5, 3, 8, 1, 9, 2, 7, 4, 6], vi = 0;
+    function draw(hi) {
+      hi = hi || [];
+      var W = 520, H = 210, pos = [];
+      heap.forEach(function (v, i) {
+        var depth = Math.floor(Math.log2(i + 1)), first = Math.pow(2, depth) - 1, k = i - first, slots = Math.pow(2, depth);
+        pos.push([W * (k + 0.5) / slots, 28 + depth * 55]);
+      });
+      var g = '';
+      heap.forEach(function (v, i) { if (i) { var p = pos[(i - 1) >> 1]; g += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + pos[i][0] + '" y2="' + pos[i][1] + '" stroke="#9aa3c7" stroke-width="2"/>'; } });
+      heap.forEach(function (v, i) {
+        var on = hi.indexOf(i) >= 0;
+        g += '<circle cx="' + pos[i][0] + '" cy="' + pos[i][1] + '" r="18" fill="' + (on ? '#c98a00' : i === 0 ? '#0f7b55' : '#4f46e5') + '"/><text x="' + pos[i][0] + '" y="' + (pos[i][1] + 5) + '" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">' + v + '</text>';
+      });
+      svgBox.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:560px;display:block;margin:auto">' + g + '</svg>';
+      arr.innerHTML = '';
+      arr.appendChild(el('span', { class: 'w-label', text: 'heap list:' }));
+      heap.forEach(function (v, i) { arr.appendChild(el('div', { class: 'w-cell' + (hi.indexOf(i) >= 0 ? ' on' : ''), html: v + '<span class="idx">' + i + '</span>' })); });
+      out.textContent = log.join('\n') || 'Push some values. The smallest is always at index 0 (green).';
+    }
+    function push() {
+      if (heap.length >= 15) return;
+      var x = vals[vi++ % vals.length] + 10 * Math.floor(vi / vals.length);
+      heap.push(x);
+      var i = heap.length - 1, swaps = 0, path = [i];
+      while (i > 0 && heap[(i - 1) >> 1] > heap[i]) { var p = (i - 1) >> 1; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; swaps++; path.push(i); }
+      log = ['heappush(' + x + '): append at index ' + (heap.length - 1) + ', then sift up with ' + swaps + ' swap' + (swaps === 1 ? '' : 's') + ' (parent of i is (i - 1) // 2).'];
+      draw(path);
+    }
+    function pop() {
+      if (!heap.length) { log = ['IndexError: index out of range (the heap is empty)']; return draw(); }
+      var top = heap[0], last = heap.pop(), swaps = 0, path = [0];
+      if (heap.length) {
+        heap[0] = last;
+        var i = 0;
+        for (;;) {
+          var l = 2 * i + 1, r = l + 1, m = i;
+          if (l < heap.length && heap[l] < heap[m]) m = l;
+          if (r < heap.length && heap[r] < heap[m]) m = r;
+          if (m === i) break;
+          var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m; swaps++; path.push(i);
+        }
+      }
+      log = ['heappop() → ' + top + ': the last item (' + last + ') moves to the root, then sifts down with ' + swaps + ' swap' + (swaps === 1 ? '' : 's') + ' (children of i are 2i + 1 and 2i + 2).'];
+      draw(path);
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [btn('heappush', push, true), btn('heappop', pop), resetBtn(function () { heap = []; log = []; vi = 0; draw(); })]));
+    host.appendChild(svgBox);
+    host.appendChild(arr);
+    host.appendChild(out);
+    draw();
+  });
 })();

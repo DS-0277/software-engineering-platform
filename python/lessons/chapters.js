@@ -35,8 +35,8 @@ window.CHAPTERS = [
   {
     id: 'pythonic',
     title: 'Pythonic Power Tools',
-    summary: 'The features that make Python code short and elegant: iterators and generators, decorators, context managers, the best standard-library helpers, and type hints.',
-    lessons: ['iterators', 'decorators', 'context-managers', 'stdlib-tools', 'typing', 'itertools', 'dates-times']
+    summary: 'The features that make Python code short and elegant: iterators and generators, decorators, context managers, the best standard-library helpers, type hints, itertools, dates and times, and sorting with heapq and bisect.',
+    lessons: ['iterators', 'decorators', 'context-managers', 'stdlib-tools', 'typing', 'itertools', 'dates-times', 'sorting-heapq']
   },
   {
     id: 'advanced',
