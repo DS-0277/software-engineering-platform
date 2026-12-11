@@ -59,7 +59,7 @@ window.CHAPTERS = [
   {
     id: 'capstone',
     title: 'Capstone Projects',
-    summary: 'Three bigger programs that combine everything: a library management system, a sales data report, and your own calculator language.',
-    lessons: ['capstone-library', 'capstone-data', 'capstone-calc']
+    summary: 'Six bigger programs that combine everything: a library management system, a sales data report, your own calculator language, a text adventure engine, a job scheduler and a mini search engine.',
+    lessons: ['capstone-library', 'capstone-data', 'capstone-calc', 'capstone-adventure', 'capstone-scheduler', 'capstone-search']
   }
 ];

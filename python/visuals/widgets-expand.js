@@ -634,4 +634,95 @@
     host.appendChild(code);
     draw();
   });
+
+  /* ---- capstone 5: the scheduler's heap and timeline ---- */
+  reg('scheduler-timeline', function (host) {
+    var START = [[0, 5, 'heartbeat', 10, 0], [10, 5, 'backup', 0, 0], [30, 1, 'alert', 0, 0], [30, 5, 'report', 0, 0], [12, 5, 'upload', 0, 2]];
+    var heap, seq, now, log, fails;
+    var svgBox = el('div');
+    var heapBox = el('div', { class: 'w-row', style: 'gap:4px;flex-wrap:wrap' });
+    var out = el('div', { class: 'w-out' });
+    function cmp(a, b) { return a[0] - b[0] || a[1] - b[1] || a[5] - b[5]; }
+    function push(e) { heap.push(e); heap.sort(cmp); }
+    function reset() {
+      heap = []; seq = 0; now = 0; log = []; fails = 0;
+      START.forEach(function (j) { push([j[0], j[1], j[2], j[3], j[4], seq++]); });
+      draw('Five jobs are queued. Press "run next" to pop the earliest entry.');
+    }
+    function next() {
+      if (!heap.length) return;
+      var e = heap.shift();
+      if (e[0] > 60) { heap.unshift(e); draw('Demo stops at t = 60.'); return; }
+      now = e[0];
+      var name = e[2], msg;
+      if (name === 'upload' && fails < 2) {
+        fails++;
+        var d = Math.pow(2, fails - 1);
+        push([now + d, e[1], name, e[3], e[4], seq++]);
+        log.push([now, name, 'retry']);
+        msg = 'upload raised ConnectionError: retry ' + fails + ' in ' + d + 's (backoff 1, 2, 4...).';
+      } else {
+        log.push([now, name, 'ok']);
+        msg = name + ' ran at t = ' + now + '.';
+        if (e[3]) { push([now + e[3], e[1], name, e[3], e[4], seq++]); msg += ' It repeats, so it is pushed back at t = ' + (now + e[3]) + '.'; }
+      }
+      draw(msg);
+    }
+    function draw(msg) {
+      var W = 560, H = 120, x = function (t) { return 20 + t / 60 * (W - 40); };
+      var g = '<line x1="20" y1="80" x2="' + (W - 20) + '" y2="80" stroke="#9aa3c7" stroke-width="2"/>';
+      for (var t = 0; t <= 60; t += 10) g += '<line x1="' + x(t) + '" y1="76" x2="' + x(t) + '" y2="84" stroke="#9aa3c7"/><text x="' + x(t) + '" y="100" text-anchor="middle" font-size="12" fill="#4b5374">' + t + '</text>';
+      log.forEach(function (l, i) { g += '<circle cx="' + x(l[0]) + '" cy="' + (60 - (i % 3) * 16) + '" r="6" fill="' + (l[2] === 'ok' ? '#0f7b55' : '#c98a00') + '"><title>' + l[1] + '</title></circle>'; });
+      g += '<line x1="' + x(now) + '" y1="10" x2="' + x(now) + '" y2="86" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3"/><text x="' + x(now) + '" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">now = ' + now + '</text>';
+      svgBox.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:580px;display:block">' + g + '</svg>';
+      heapBox.innerHTML = '';
+      heapBox.appendChild(el('span', { class: 'w-label', text: 'heap (smallest first):' }));
+      heap.slice(0, 7).forEach(function (e, i) { heapBox.appendChild(el('span', { class: 'w-chip' + (i === 0 ? ' on' : ''), text: '(' + e[0] + ', ' + e[1] + ', ' + e[5] + ', ' + e[2] + ')' })); });
+      out.textContent = msg + '\nlog: ' + log.map(function (l) { return '(' + l[0] + ', ' + l[1] + ', ' + l[2] + ')'; }).join(' ');
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [btn('run next ▶', next, true), resetBtn(reset)]));
+    host.appendChild(heapBox);
+    host.appendChild(svgBox);
+    host.appendChild(out);
+    reset();
+  });
+
+  /* ---- capstone 6: an inverted index you can query ---- */
+  reg('index-explorer', function (host) {
+    var DOCS = { d1: 'Homemade ice cream is easy', d2: 'Sorbet has no cream, only fruit and ice', d3: 'Iced coffee over ice with cream', d4: 'Python is the cream of languages' };
+    var STOP = { a: 1, an: 1, and: 1, the: 1, of: 1, is: 1, with: 1, no: 1, has: 1, only: 1, over: 1 };
+    function tok(t) { return (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return !STOP[w]; }); }
+    var index = {}, lengths = {};
+    Object.keys(DOCS).forEach(function (d) { var ws = tok(DOCS[d]); lengths[d] = ws.length; ws.forEach(function (w, p) { (index[w] = index[w] || {}); (index[w][d] = index[w][d] || []).push(p); }); });
+    var input = el('input', { class: 'w-input', value: 'ice cream', style: 'min-width:200px', 'aria-label': 'query' });
+    var docsBox = el('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0' });
+    var out = el('div', { class: 'w-out' });
+    function draw() {
+      var q = tok(input.value).filter(function (w, i, a) { return a.indexOf(w) === i; });
+      var N = Object.keys(DOCS).length, lines = [];
+      var cand = Object.keys(DOCS).filter(function (d) { return q.length && q.every(function (w) { return index[w] && index[w][d]; }); });
+      q.forEach(function (w) {
+        var p = index[w] || {}, df = Object.keys(p).length;
+        lines.push('index["' + w + '"] = {' + Object.keys(p).map(function (d) { return d + ': [' + p[d].join(', ') + ']'; }).join(', ') + '}   idf = ' + (df ? 'log(' + N + '/' + df + ') = ' + Math.log(N / df).toFixed(3) : 'none'));
+      });
+      var scores = cand.map(function (d) { var s = 0; q.forEach(function (w) { var p = index[w]; s += p[d].length / lengths[d] * Math.log(N / Object.keys(p).length); }); return [d, s]; });
+      scores.sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
+      lines.push('', 'AND of the document sets: [' + cand.join(', ') + ']', 'ranked: ' + (scores.length ? scores.map(function (s) { return s[0] + ' ' + s[1].toFixed(4); }).join(', ') : 'no results'));
+      if (q.indexOf('cream') >= 0) lines.push('"cream" is in every document, so its idf is 0: it cannot help ranking.');
+      out.textContent = lines.join('\n');
+      docsBox.innerHTML = '';
+      Object.keys(DOCS).forEach(function (d) {
+        var hit = cand.indexOf(d) >= 0;
+        var html = DOCS[d].split(/(\s+)/).map(function (w) { var k = w.toLowerCase().replace(/[^a-z0-9]/g, ''); return q.indexOf(k) >= 0 ? '<b style="background:#fde68a">' + esc(w) + '</b>' : esc(w); }).join('');
+        docsBox.appendChild(el('div', { style: 'border:2px solid ' + (hit ? '#0f7b55' : '#c9cdf0') + ';border-radius:10px;padding:6px 8px;font-size:14px', html: '<b>' + d + '</b> ' + html }));
+      });
+    }
+    input.addEventListener('input', draw);
+    var row = el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'query:' }), input]);
+    ['ice cream', 'ice', 'python cream', 'fruit'].forEach(function (t) { row.appendChild(el('span', { class: 'w-chip', text: t, onclick: function () { input.value = t; draw(); } })); });
+    host.appendChild(row);
+    host.appendChild(docsBox);
+    host.appendChild(out);
+    draw();
+  });
 })();
