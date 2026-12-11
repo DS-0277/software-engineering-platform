@@ -81,7 +81,7 @@ function __tsEngine(ts, libs) {
   var FLAGS = ['strict', 'noImplicitAny', 'strictNullChecks', 'strictFunctionTypes', 'strictPropertyInitialization',
     'noImplicitReturns', 'noUncheckedIndexedAccess', 'exactOptionalPropertyTypes', 'noImplicitOverride',
     'noPropertyAccessFromIndexSignature', 'useUnknownInCatchVariables', 'noFallthroughCasesInSwitch',
-    'noUnusedLocals', 'noUnusedParameters', 'allowUnreachableCode', 'noImplicitThis', 'alwaysStrict'];
+    'noUnusedLocals', 'noUnusedParameters', 'allowUnreachableCode', 'noImplicitThis', 'alwaysStrict', 'erasableSyntaxOnly'];
   function optionsFor(fileTexts) {
     var main = fileTexts['main.ts'] || '';
     var m = /^\s*\/\/\s*@tsconfig:\s*(\{.*\})\s*$/m.exec(main.split('\n').slice(0, 3).join('\n'));

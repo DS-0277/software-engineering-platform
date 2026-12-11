@@ -41,7 +41,7 @@
     });
   });
 
-  regCards('fn-cards', [
+  regCards('fn-advanced-cards', [
     { code: 'const f: () => void = () => 42;', ok: true, why: 'A void function type means the result is ignored, so returning 42 is allowed.' },
     { code: 'function f(): void { return 42; }', ok: false, why: 'A function declared with : void may not return a value.' },
     { code: 'function f(x: string): string;\nfunction f(x: number): number;\nfunction f(x: any) { return x; }\nf(true);', ok: false, why: 'No overload accepts a boolean; the implementation signature is not callable from outside.' },
@@ -180,14 +180,6 @@
     });
   });
 
-  /* ---- 5.8 brands: will it type-check? ---- */
-  regCards('brand-cards', [
-    { code: 'declare const b: unique symbol;\ntype UserId = string & { readonly [b]: "User" };\nconst id: UserId = "u-1";', ok: false, why: 'A plain string has no brand. Only a constructor (with a cast) can make a UserId.' },
-    { code: 'declare const b: unique symbol;\ntype UserId = string & { readonly [b]: "User" };\nconst id = "u-1" as UserId;\nconst s: string = id;', ok: true, why: 'A branded string is still a string, so it can be used anywhere a string is expected.' },
-    { code: 'declare const b: unique symbol;\ntype Cm = number & { readonly [b]: "cm" };\nconst x = 5 as Cm;\nconst y: Cm = x * 2;', ok: false, why: 'Arithmetic gives a plain number: the brand is lost.' },
-    { code: 'declare const b: unique symbol;\ntype A = string & { readonly [b]: "A" };\ntype B = string & { readonly [b]: "B" };\nconst a = "x" as A;\nconst bb: B = a;', ok: false, why: 'Different brand names make the types incompatible.' },
-    { code: 'declare const t: unique symbol;\ndeclare const n: unique symbol;\ntype Trimmed = string & { readonly [t]: true };\ntype NonEmpty = string & { readonly [n]: true };\nconst v = "hi" as Trimmed & NonEmpty;\nconst only: Trimmed = v;', ok: true, why: 'A value with more brands still fits a type that asks for fewer.' }
-  ]);
 
   /* ---- 6.6 concurrency lanes ---- */
   reg('concurrency-lanes', function (host) {
@@ -228,5 +220,104 @@
       b._n = n; buttons.push(b); row.appendChild(b);
     });
     draw(2);
+  });
+
+  /* ---- 5.8 declaration spaces in 3D ---- */
+  reg('merge-3d', function (host) {
+    var SPACES = [
+      { key: 'value', label: 'Values (exist at run time)', color: 0x22a06b, y: 0 },
+      { key: 'type', label: 'Types (only for the compiler)', color: 0x3178c6, y: 1.8 },
+      { key: 'ns', label: 'Namespaces (containers of names)', color: 0xd97706, y: 3.6 }
+    ];
+    var DECLS = [
+      { label: 'interface Box', has: ['type'], note: 'Only a type. Two interfaces with the same name merge.' },
+      { label: 'type Box = ...', has: ['type'], note: 'Only a type, and it never merges: a second one is an error.' },
+      { label: 'const box', has: ['value'], note: 'Only a value. It can share a name with a type.' },
+      { label: 'function box()', has: ['value'], note: 'A value. A namespace with the same name can add properties to it.' },
+      { label: 'class Box', has: ['value', 'type'], note: 'A value (the constructor) and a type (its instances).' },
+      { label: 'enum Level', has: ['value', 'type'], note: 'A value (the object) and a type (the members). A namespace can add helpers.' },
+      { label: 'namespace Box { code }', has: ['value', 'ns'], note: 'A namespace, and a value because it contains code.' },
+      { label: 'class Color + namespace Color', has: ['value', 'type', 'ns'], note: 'Merged: one name in all three spaces. Color.red is a value, Color.Options a nested type.' }
+    ];
+    host.appendChild(el('p', { class: 'w-note', html: 'Every name lives in one or more of three spaces. Pick a declaration: the post shows the name, and each layer it reaches lights up.' }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 13, lookY: 1.8, rotX: 0.4, rotY: 0.6, hint: 'Drag to turn' });
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var planes = {}, post = null, postLabel = null;
+    if (S) {
+      SPACES.forEach(function (sp) {
+        var p = S.box(7, 0.12, 4, sp.color, 0.18);
+        p.position.set(0, sp.y, 0);
+        planes[sp.key] = p;
+        S.label(sp.label, [-3.6, sp.y + 0.3, 2.2], 'small');
+      });
+    }
+    var buttons = [];
+    function pick(d) {
+      buttons.forEach(function (b) { b.className = 'btn small' + (b._d === d ? ' primary' : ''); });
+      msg.textContent = d.note;
+      msg.className = 'w-msg ok';
+      if (!S) return;
+      SPACES.forEach(function (sp) {
+        var on = d.has.indexOf(sp.key) >= 0;
+        planes[sp.key].material.opacity = on ? 0.75 : 0.12;
+        planes[sp.key].material.transparent = true;
+      });
+      if (post) S.root.remove(post);
+      if (postLabel) postLabel.remove();
+      var top = Math.max.apply(null, d.has.map(function (k) { return SPACES.filter(function (s) { return s.key === k; })[0].y; }));
+      post = S.box(0.35, top + 0.8, 0.35, 0x8f87ff);
+      post.position.set(1.5, (top + 0.8) / 2 - 0.2, 0);
+      postLabel = S.label(d.label, [1.5, top + 1.1, 0]);
+    }
+    DECLS.forEach(function (d) {
+      var b = btn(d.label, function () { pick(d); });
+      b._d = d; buttons.push(b); row.appendChild(b);
+    });
+    pick(DECLS[DECLS.length - 1]);
+  });
+
+  /* ---- 7.7 type tests: does this compile? ---- */
+  regCards('type-test-cards', [
+    { code: 'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;\ntype Expect<T extends true> = T;\ntype T1 = Expect<Equal<string[], Array<string>>>;', ok: true, why: 'string[] and Array<string> are two spellings of the same type.' },
+    { code: 'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;\ntype Expect<T extends true> = T;\ntype T1 = Expect<Equal<{ a: 1 } & { b: 2 }, { a: 1; b: 2 }>>;', ok: false, why: 'Equal is very strict: an intersection is not identical to the flattened object type, even though they accept the same values.' },
+    { code: 'function id<T>(x: T) { return x; }\n// @ts-expect-error\nid(1);', ok: false, why: 'id(1) has no error, so the @ts-expect-error itself is reported as unused. That is what makes it safe in tests.' },
+    { code: 'function id<T>(x: T) { return x; }\n// @ts-ignore\nid(1);', ok: true, why: '@ts-ignore stays quiet whether or not there is an error, so a test using it can never fail.' },
+    { code: 'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;\ntype Expect<T extends true> = T;\nconst n = [1, 2].map(String);\ntype T1 = Expect<Equal<typeof n, string[]>>;', ok: true, why: 'map(String) returns string[].' }
+  ]);
+
+  /* ---- 7.8 the build pipeline, as a simulated terminal ---- */
+  reg('build-terminal', function (host) {
+    var FILES = 'src/\n  main.ts      const total: number = "12";   // a type error\n  status.ts    enum Status { On, Off }        // generates JavaScript\n  types.ts     export interface User { name: string }';
+    var RUNS = [
+      { cmd: 'npx tsc --noEmit', out: 'src/main.ts:1:7 - error TS2322: Type \'string\' is not assignable to type \'number\'.\n\nFound 1 error in src/main.ts:1\n(exit code 2, nothing written)', note: 'Type-checks the whole program and writes nothing. This is the command for CI.' },
+      { cmd: 'npx tsc', out: 'src/main.ts:1:7 - error TS2322: Type \'string\' is not assignable to type \'number\'.\n\nFound 1 error.\nwrote dist/main.js, dist/status.js, dist/types.js\n(exit code 2: errors are reported, but JavaScript is still written unless noEmitOnError is on)', note: 'Checks and emits. Surprise: by default it still writes the JavaScript when there are errors.' },
+      { cmd: 'npx esbuild src/*.ts --outdir=dist', out: '  dist/main.js    37b\n  dist/status.js  120b\n  dist/types.js   0b\n\n⚡ Done in 4ms', note: 'Transpiles each file on its own in milliseconds. The type error is not noticed at all.' },
+      { cmd: 'node src/status.ts', out: 'SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript enum is not supported in strip-only mode', note: 'Node strips types by replacing them with spaces. An enum needs generated code, so it fails. erasableSyntaxOnly would have warned you.' },
+      { cmd: 'npx tsc --noEmit --erasableSyntaxOnly', out: 'src/main.ts:1:7 - error TS2322: Type \'string\' is not assignable to type \'number\'.\nsrc/status.ts:1:6 - error TS1294: This syntax is not allowed when \'erasableSyntaxOnly\' is enabled.\n\nFound 2 errors in 2 files.', note: 'Now tsc reports both problems before anything runs.' },
+      { cmd: 'npx tsc -b', out: 'Projects in this build:\n    * packages/core/tsconfig.json\n    * packages/app/tsconfig.json\nProject \'packages/core\' is up to date\nBuilding project \'packages/app\'...', note: 'With project references, tsc -b builds packages in order and skips the ones that did not change.' }
+    ];
+    host.appendChild(el('p', { class: 'w-note', html: 'A small project with one type error and one enum. Run different tools on it and compare what each one notices.' }));
+    host.appendChild(el('pre', { class: 'w-code', text: FILES }));
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var term = el('pre', { class: 'w-code', style: 'min-height:110px;background:#0f1222;color:#d7dcff' });
+    host.appendChild(term);
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(msg);
+    var buttons = [];
+    function run(r) {
+      buttons.forEach(function (b) { b.className = 'btn small' + (b._r === r ? ' primary' : ''); });
+      term.textContent = '$ ' + r.cmd + '\n' + r.out;
+      msg.textContent = r.note;
+      msg.className = 'w-msg ok';
+    }
+    RUNS.forEach(function (r) {
+      var b = btn(r.cmd.replace('npx ', ''), function () { run(r); });
+      b._r = r; buttons.push(b); row.appendChild(b);
+    });
+    run(RUNS[0]);
   });
 })();
