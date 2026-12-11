@@ -41,8 +41,20 @@ window.CHAPTERS = [
   {
     id: 'advanced',
     title: 'Advanced Python',
-    summary: 'Look under the hood: how memory and references work, async programming, metaprogramming, testing, performance and Big-O, and threads, processes and the GIL.',
-    lessons: ['memory', 'async', 'metaprogramming', 'testing', 'performance', 'concurrency', 'inside-cpython', 'packaging']
+    summary: 'Look under the hood: how memory and references work, async programming, metaprogramming, performance, threads, processes and the GIL, CPython internals and packaging.',
+    lessons: ['memory', 'async', 'metaprogramming', 'performance', 'concurrency', 'inside-cpython', 'packaging']
+  },
+  {
+    id: 'working-data',
+    title: 'Working with Data',
+    summary: 'Real-world data work in plain Python: text and Unicode, statistics and simulations, streaming data pipelines, and the formats the web speaks (URLs, base64, XML, JSON Lines).',
+    lessons: ['text-unicode', 'stats-simulation', 'data-pipelines', 'web-formats']
+  },
+  {
+    id: 'testing',
+    title: 'Testing and Code Quality',
+    summary: 'Prove your code works and keep it easy to change: unittest and pytest, designing tests that catch real bugs, mocks and fakes, and clean, readable, type-checked Python.',
+    lessons: ['testing', 'test-design', 'mocking', 'clean-code']
   },
   {
     id: 'capstone',
