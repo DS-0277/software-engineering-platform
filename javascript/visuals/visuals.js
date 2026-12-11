@@ -69,4 +69,23 @@
   // Chapter 8
   d('capstone-bank', 'Atomic operations', 'atomic-transfer', 'All or nothing');
   d('capstone-dashboard', 'The "state and render"', 'state-render', 'The state and render loop');
+
+  // Added in the visuals review (2026-12): 3D scenes and new widgets for chapters 1 to 4
+  w('operators', 'Comparing values', 'coercion-stepper', 'What == and + do to types', 'JavaScript quietly converts types before some operators run. Step through it and the surprises stop being surprises.');
+  w('strings', 'Changing case', 'string-methods', 'Call string methods live');
+  w('numbers', 'The 0.1', 'float-bits', 'Look inside a number');
+  w('loops', 'break and continue', 'nested-loops-3d', 'A loop inside a loop, in 3D', 'Put one <code>for</code> loop inside another and the inner one runs completely for every turn of the outer one.');
+  w('functions', 'Functions can be passed', 'call-stack-3d', 'The call stack, in 3D', 'Every time a function is called, JavaScript puts a <b>frame</b> on the call stack, and removes it when the function returns. A function can even call itself (this is called <b>recursion</b>, and you will meet it again later).');
+  w('objects', 'Objects group', 'memory-shelf-3d', 'Where values live in memory', 'Primitives (numbers, strings, booleans) are stored right in the variable. Objects are stored somewhere else, and the variable holds an arrow to them.');
+  w('objects', 'Changing an object', 'shared-object-3d', 'One object, two names', 'Try both buttons on the left, then change the score through each name.');
+  w('array-methods', 'Finding things', 'find-race', 'Which items does each method check?');
+  w('destructuring', 'Unpacking arrays', 'destructure-lab', 'Try destructuring patterns');
+  w('scope-closures', 'Scope: where', 'scope-boxes-3d', 'Scopes are boxes inside boxes', 'Code inside a box can see out, but code outside can not see in. Click a name to watch the search.');
+  w('higher-order', 'Compose and pipe', 'pipe-builder', 'Build a pipeline of functions');
+  w('this-keyword', 'this in classes', 'this-rules', 'The rules for this, in order');
+  w('errors', 'Debugging tips', 'stack-trace-reader', 'Read a stack trace');
+  w('regex', 'How many times', 'regex-scan', 'Watch the regex engine scan');
+  w('classes', 'Inheritance', 'super-chain', 'What new and super do, step by step');
+  w('prototypes', 'Classes are the friendly', 'proto-tower-3d', 'The prototype chain is a tower', 'Every object has a hidden link to its prototype. When a property is missing, JavaScript climbs the tower until it finds it or reaches <code>null</code>.');
+  w('class-features', 'Getters and setters', 'getter-setter', 'A setter that guards its value');
 })();
