@@ -18,32 +18,32 @@ window.CHAPTERS = [
   {
     id: 'data',
     title: 'Working with Data',
-    summary: 'Organize information with arrays, objects, Maps, Sets and JSON, and use the array methods every JavaScript developer relies on.',
-    lessons: ['arrays', 'objects', 'array-methods', 'destructuring', 'maps-sets-json']
+    summary: 'Organize information with arrays, objects, Maps, Sets and JSON, copy it safely, and handle text the way Unicode really works.',
+    lessons: ['arrays', 'objects', 'array-methods', 'destructuring', 'maps-sets-json', 'copying-data', 'text-unicode']
   },
   {
     id: 'core',
     title: 'Under the Hood',
-    summary: 'Scope, closures, this, errors, and regular expressions: the ideas that make you a confident developer.',
-    lessons: ['scope-closures', 'higher-order', 'this-keyword', 'errors', 'regex']
+    summary: 'Scope, closures, this, errors, regular expressions, memory and the engine itself: the ideas that make you a confident developer.',
+    lessons: ['scope-closures', 'higher-order', 'this-keyword', 'errors', 'regex', 'memory-gc', 'js-engine']
   },
   {
     id: 'oop',
     title: 'Object-Oriented JavaScript',
-    summary: 'Classes, prototypes, and the advanced features of classes.',
-    lessons: ['classes', 'prototypes', 'class-features']
+    summary: 'Classes, prototypes, advanced class features, composition, and the design principles behind good objects.',
+    lessons: ['classes', 'prototypes', 'class-features', 'composition', 'oop-design']
   },
   {
     id: 'async',
     title: 'Asynchronous JavaScript',
-    summary: 'Timers, the event loop, promises, async/await, and talking to servers with fetch.',
-    lessons: ['event-loop', 'promises', 'async-await', 'fetch-api']
+    summary: 'Timers, the event loop, promises, async/await, fetch, real-world async patterns, streams and web workers.',
+    lessons: ['event-loop', 'promises', 'async-await', 'fetch-api', 'async-patterns', 'async-iteration', 'web-workers']
   },
   {
     id: 'modern',
     title: 'Modern & Advanced JavaScript',
-    summary: 'Modern syntax, generators, functional programming, dates, modules and metaprogramming.',
-    lessons: ['modern-syntax', 'iterators-generators', 'functional', 'dates-intl', 'modules', 'metaprogramming']
+    summary: 'Modern syntax, generators, functional programming, dates, modules, metaprogramming, binary data and immutable data.',
+    lessons: ['modern-syntax', 'iterators-generators', 'functional', 'dates-intl', 'modules', 'metaprogramming', 'binary-data', 'immutable-data']
   },
   {
     id: 'patterns',

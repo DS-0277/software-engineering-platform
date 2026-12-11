@@ -114,4 +114,18 @@
   w('recursion', 'Recursion or a loop', 'recursion-tree-3d', 'The call tree of fib(n), in 3D', 'Each ball is one call. Each call (except the base cases) makes two more.');
   w('hoisting', 'Code runs in two passes', 'hoisting-passes', 'The two passes, step by step');
   w('execution-context', 'Lexical scope', 'context-chains-3d', 'Two different chains', 'Switch between the two views. Same three contexts, different links.');
+
+  // New lessons: chapters 3 to 7
+  w('copying-data', 'Shallow copies', 'deep-copy-3d', 'Shallow vs deep copy, in 3D', 'Switch between the two copies and watch which nested objects are shared.');
+  w('text-unicode', 'Characters, code points', 'code-units', 'Inside a string: code units and code points');
+  w('memory-gc', 'Reachability', 'mark-sweep-3d', 'Mark and sweep, in 3D', 'The garbage collector starts at the roots and follows every reference. Whatever it cannot reach gets freed.');
+  w('js-engine', 'Parsing and the AST', 'ast-explorer', 'Code becomes a tree');
+  w('js-engine', 'Interpreter and JIT', 'engine-pipeline-3d', 'The engine pipeline, in 3D', 'Call <code>add</code> a few times until it gets hot, then pass it a string.');
+  d('composition', 'is-a and has-a', 'compose-vs-inherit', 'Inheritance vs composition', 'A class tree forces every object into one branch. Composition builds each object from the parts it needs.');
+  d('oop-design', 'S and O', 'solid', 'The five SOLID principles', 'One sentence each. The examples below show S and O, then L, I and D.');
+  w('async-patterns', 'Debounce and throttle', 'debounce-timeline', 'Debounce vs throttle on a timeline');
+  w('async-iteration', 'The Streams API', 'stream-chunks', 'A stream delivers data in chunks');
+  w('web-workers', 'Why the page freezes', 'worker-lanes-3d', 'Main thread vs worker, in 3D', 'The spinning cube stands for the page. Run the same heavy job in each place.');
+  w('binary-data', 'Bitwise operators', 'bit-flipper', 'Flip bits, see the number');
+  w('immutable-data', 'Structural sharing', 'structural-sharing-3d', 'Structural sharing, in 3D', 'An immutable update copies only the path to the change. Everything else is reused.');
 })();
