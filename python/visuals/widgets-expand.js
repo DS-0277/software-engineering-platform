@@ -252,4 +252,67 @@
     host.appendChild(msg);
     draw();
   });
+
+  /* ---- 6.6 groupby only groups neighbours ---- */
+  reg('groupby-viz', function (host) {
+    var data = ['cat', 'cow', 'dog', 'cobra', 'duck', 'ant', 'crow', 'deer'];
+    var sorted = false;
+    var COLORS = { a: '#0f7b55', c: '#4f46e5', d: '#c98a00' };
+    var row = el('div', { class: 'w-row', style: 'gap:6px;margin:10px 0;align-items:flex-end' });
+    var out = el('div', { class: 'w-out' });
+    var tog = btn('sorted first: off', function () { sorted = !sorted; tog.textContent = 'sorted first: ' + (sorted ? 'on' : 'off'); draw(); }, true);
+    function draw() {
+      var xs = sorted ? data.slice().sort() : data.slice();
+      var groups = [];
+      xs.forEach(function (w) { var k = w[0]; if (groups.length && groups[groups.length - 1].k === k) groups[groups.length - 1].items.push(w); else groups.push({ k: k, items: [w] }); });
+      row.innerHTML = '';
+      groups.forEach(function (g) {
+        var box = el('div', { style: 'border:2px solid ' + COLORS[g.k] + ';border-radius:10px;padding:4px;display:flex;gap:4px;background:#fff' });
+        g.items.forEach(function (w) { box.appendChild(el('span', { class: 'w-chip small', style: 'background:' + COLORS[g.k] + ';color:#fff;border-color:transparent', text: w })); });
+        row.appendChild(el('div', { style: 'text-align:center' }, [box, el('div', { class: 'w-label', text: "key '" + g.k + "'" })]));
+      });
+      var keys = groups.map(function (g) { return g.k; });
+      var dup = keys.some(function (k, i) { return keys.indexOf(k) !== i; });
+      out.textContent = 'groupby(' + (sorted ? 'sorted(animals)' : 'animals') + ', key=lambda a: a[0])\n→ ' + groups.length + ' groups: ' + keys.join(', ') +
+        (dup ? '\nThe same key appears in several groups, because groupby only joins NEIGHBOURS. Sort by the same key first.' : '\nOne group per key: sorting put equal keys next to each other.');
+    }
+    host.appendChild(el('div', { class: 'w-row' }, [tog]));
+    host.appendChild(row);
+    host.appendChild(out);
+    draw();
+  });
+
+  /* ---- 6.7 one moment, many local times ---- */
+  reg('tz-slider', function (host) {
+    var cities = [['San Francisco', -7], ['São Paulo', -3], ['London', 1], ['Berlin', 2], ['Mumbai', 5.5], ['Tokyo', 9], ['Sydney', 10]];
+    var slider = el('input', { type: 'range', min: '0', max: '47', value: '28', class: 'w-range', style: 'flex:1' });
+    var label = el('b');
+    var rows = el('div', { style: 'margin-top:8px' });
+    var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    function fmt(h) { var m = Math.round((h % 1) * 60); return String(Math.floor(h)).padStart(2, '0') + ':' + String(m).padStart(2, '0'); }
+    function draw() {
+      var utc = +slider.value / 2;    // Tuesday, in UTC hours
+      label.textContent = 'Tue ' + fmt(utc) + ' UTC';
+      rows.innerHTML = '';
+      cities.forEach(function (c) {
+        var t = utc + c[1], day = 1;
+        if (t < 0) { t += 24; day = 0; } else if (t >= 24) { t -= 24; day = 2; }
+        var work = day < 5 && t >= 8 && t < 18;
+        var bar = el('div', { style: 'position:relative;height:14px;background:#eef0fb;border-radius:7px;flex:1' }, [
+          el('div', { style: 'position:absolute;top:0;bottom:0;left:' + (8 / 24 * 100) + '%;width:' + (10 / 24 * 100) + '%;background:#d6f0e4;border-radius:7px' }),
+          el('div', { style: 'position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;background:' + (work ? '#0f7b55' : '#c0352b') + ';left:calc(' + (t / 24 * 100) + '% - 2px)' })
+        ]);
+        rows.appendChild(el('div', { class: 'w-row', style: 'gap:10px;margin:5px 0' }, [
+          el('span', { style: 'min-width:120px', text: c[0] }),
+          el('code', { style: 'min-width:170px', text: DAYS[day] + ' ' + fmt(t) + ' (UTC' + (c[1] >= 0 ? '+' : '') + c[1] + ')' }),
+          bar
+        ]));
+      });
+    }
+    slider.addEventListener('input', draw);
+    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'One moment:' }), slider, label]));
+    host.appendChild(rows);
+    host.appendChild(el('div', { class: 'w-note', text: 'Green band: 08:00 to 18:00. The marker is green when it is working hours there. Notice some cities are already on Wednesday or still on Monday. (Offsets are the ones in use in June.)' }));
+    draw();
+  });
 })();

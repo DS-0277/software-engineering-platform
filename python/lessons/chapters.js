@@ -36,7 +36,7 @@ window.CHAPTERS = [
     id: 'pythonic',
     title: 'Pythonic Power Tools',
     summary: 'The features that make Python code short and elegant: iterators and generators, decorators, context managers, the best standard-library helpers, and type hints.',
-    lessons: ['iterators', 'decorators', 'context-managers', 'stdlib-tools', 'typing']
+    lessons: ['iterators', 'decorators', 'context-managers', 'stdlib-tools', 'typing', 'itertools', 'dates-times']
   },
   {
     id: 'advanced',

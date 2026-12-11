@@ -107,4 +107,8 @@
   // Expansion: new Chapter 5 lessons
   w('attributes', 'The lookup order', 'attr-lookup-3d', 'Attribute lookup in 3D', 'Each shelf is one dictionary. Pick an attribute and watch Python search down the shelves.');
   w('design-patterns', 'Command: actions as objects', 'undo-stacks', 'Undo and redo with two stacks');
+
+  // Expansion: new Chapter 6 lessons
+  w('itertools', 'groupby: runs of equal keys', 'groupby-viz', 'groupby, sorted and unsorted');
+  w('dates-times', 'Time zones', 'tz-slider', 'One moment, seven local times', 'Slide through a day in UTC and watch the local clocks.');
 })();
