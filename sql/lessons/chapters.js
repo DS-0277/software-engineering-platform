@@ -43,5 +43,6 @@ window.CHAPTERS = [
     title: 'Changing Data',
     summary: 'INSERT, UPDATE and DELETE (safely), upserts with ON CONFLICT, and transactions that make several changes all-or-nothing.',
     lessons: ['insert', 'update', 'delete', 'upsert', 'transactions']
-  }
+  },
+  { id: 'advanced', title: 'Advanced Querying', lessons: ['windows', 'frames', 'lag-lead', 'recursive', 'views', 'json'] }
 ];

@@ -30,8 +30,8 @@ function __sqlCoreFactory() {
     return "'" + String(v).replace(/'/g, "''") + "'";
   }
   var TYPES = {
-    sqlite: { int: 'INTEGER', text: 'TEXT', money: 'NUMERIC(10,2)', real: 'REAL', date: 'DATE', timestamp: 'TIMESTAMP', bool: 'BOOLEAN' },
-    postgres: { int: 'INTEGER', text: 'TEXT', money: 'NUMERIC(10,2)', real: 'DOUBLE PRECISION', date: 'DATE', timestamp: 'TIMESTAMP', bool: 'BOOLEAN' }
+    sqlite: { int: 'INTEGER', text: 'TEXT', money: 'NUMERIC(10,2)', real: 'REAL', date: 'DATE', timestamp: 'TIMESTAMP', bool: 'BOOLEAN', json: 'TEXT' },
+    postgres: { int: 'INTEGER', text: 'TEXT', money: 'NUMERIC(10,2)', real: 'DOUBLE PRECISION', date: 'DATE', timestamp: 'TIMESTAMP', bool: 'BOOLEAN', json: 'JSONB' }
   };
   function columnSql(col, engine) {
     var name = col[0], type = col[1], opts = col[2] || '';

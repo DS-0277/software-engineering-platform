@@ -2,7 +2,8 @@
  * The practice databases of the SQL course. Every Run starts from a fresh copy.
  *
  * Each table lists its columns as [name, type, options]:
- *   types:   int, text, money (exact, 2 decimals), real, date, timestamp, bool
+ *   types:   int, text, money (exact, 2 decimals), real, date, timestamp, bool,
+ *            json (TEXT in SQLite, JSONB in PostgreSQL)
  *   options: 'pk' (primary key, numbered automatically), 'not null', 'unique',
  *            'ref table' (a foreign key to that table's id)
  * sqlcore.js turns this into CREATE TABLE and INSERT statements for SQLite or
@@ -318,6 +319,26 @@
           [7, 5, 'family', '2025-01-20', null, 16.99], [8, 6, 'free', '2025-01-28', null, 0],
           [9, 7, 'free', '2024-12-18', null, 0], [10, 8, 'premium', '2025-02-14', null, 10.99],
           [11, 9, 'free', '2025-03-01', null, 0], [12, 10, 'family', '2024-09-09', null, 16.99]
+        ]
+      }
+    ]
+  };
+
+  /* ---------------------------------------------------------------- Profiles */
+  D.profiles = {
+    title: 'App profiles (JSON)',
+    blurb: 'App users whose settings are stored as JSON: device, app version, dark mode and a list of tags.',
+    tables: [
+      {
+        name: 'profiles',
+        columns: [['id', 'int', 'pk'], ['name', 'text', 'not null'], ['settings', 'json']],
+        rows: [
+          [1, 'Amara', '{"device": "phone", "app": {"version": "2.1", "dark_mode": true}, "tags": ["fiction", "sale"]}'],
+          [2, 'Ben', '{"device": "laptop", "app": {"version": "2.0", "dark_mode": false}, "tags": ["history"]}'],
+          [3, 'Chloe', '{"device": "phone", "app": {"version": "2.1", "dark_mode": false}, "tags": []}'],
+          [4, 'Dev', '{"device": "tablet", "app": {"version": "1.9", "dark_mode": true}, "tags": ["fiction", "kids", "sale"]}'],
+          [5, 'Eve', '{"device": "phone", "tags": ["poetry"]}'],
+          [6, 'Femi', '{"device": "laptop", "app": {"version": "2.1", "dark_mode": true}, "tags": ["sale"]}']
         ]
       }
     ]

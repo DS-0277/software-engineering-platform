@@ -59,4 +59,12 @@
   w('delete', 'Removing rows', 'delete-preview', 'Preview a DELETE', 'Red rows would be deleted. Preview with SELECT before you delete.');
   w('upsert', 'Insert or update?', 'upsert-resolver', 'Conflicts, one row at a time', 'Send the incoming rows. Blue rows are new; highlighted rows were updated.');
   w('transactions', 'SAVEPOINT', 'tx-timeline', 'A money transfer, as a transaction', 'Press the buttons in different orders and watch what everyone else can see.');
+
+  // Chapter 8: Advanced querying
+  w('windows', 'Aggregates that keep the rows', 'window-partition', 'Windows with and without partitions', 'Pick a function and a window. These are real queries on your engine.');
+  w('frames', 'The window frame', 'frame-slider', 'The frame slides down the rows', 'Move the current row and the frame size. Green rows are inside the frame.');
+  w('lag-lead', 'Looking at the previous row', 'lag-lead-arrows', 'Where does LAG look?', 'Click a row. The yellow row borrows the price from the green one.');
+  w('recursive', 'Walking a hierarchy', 'recursion-rounds', 'A recursive CTE, round by round', 'Each round feeds only its new rows into the next one.');
+  w('views', 'Views on views', 'view-layers', 'Views stacked in layers', 'Pick a layer to run it. Only the bottom layer stores rows.');
+  w('json', 'Getting a value out', 'json-explorer', 'Find your way into JSON', 'Pick a profile and click into its settings.');
 })();
