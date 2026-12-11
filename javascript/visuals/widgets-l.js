@@ -168,4 +168,61 @@
     }
     draw();
   });
+
+  /* ---- interview prep: predict the output ---- */
+  reg('predict-output', function (host) {
+    var Q = [
+      { topic: 'Event loop', code: 'console.log("A");\nsetTimeout(() => console.log("B"), 0);\nPromise.resolve().then(() => console.log("C"));\nconsole.log("D");',
+        options: ['A B C D', 'A D C B', 'A D B C', 'A C D B'], answer: 1,
+        why: 'Synchronous code runs first (A, D). Then every microtask (the promise callback, C). Only then the next macrotask (the timer, B).' },
+      { topic: 'Closures in loops', code: 'for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}',
+        options: ['0 1 2', '3 3 3', '2 2 2', 'undefined x3'], answer: 1,
+        why: 'var makes one shared i for the whole loop. By the time the timers run, the loop has finished and i is 3. With let, each iteration gets its own i and you see 0 1 2.' },
+      { topic: 'this', code: 'const user = {\n  name: "Ada",\n  hi() { return this.name; }\n};\nconst hi = user.hi;\nconsole.log(hi());',
+        options: ['"Ada"', 'undefined (or a TypeError in strict mode)', '"hi"', 'null'], answer: 1,
+        why: 'this is decided by how a normal function is called. hi() has no object before the dot, so this is undefined in strict mode (modules and classes) and the global object otherwise.' },
+      { topic: 'Coercion', code: 'console.log([] + {});\nconsole.log(1 + "2" - 1);\nconsole.log([] == false);',
+        options: ['"[object Object]", 11, true', 'error', '"{}", "121", false', '0, 2, true'], answer: 0,
+        why: '[] + {} turns both into strings: "" + "[object Object]". 1 + "2" is "12" (string join), then - 1 forces a number: 11. [] == false converts both sides to 0, so it is true.' },
+      { topic: 'Hoisting', code: 'console.log(typeof f, typeof g);\nfunction f() {}\nvar g = function () {};',
+        options: ['"function" "function"', '"function" "undefined"', '"undefined" "undefined"', 'ReferenceError'], answer: 1,
+        why: 'A function declaration is hoisted with its body. var g is hoisted too, but only as undefined: the function is assigned when that line runs.' },
+      { topic: 'Async and await', code: 'async function run() {\n  console.log(1);\n  await null;\n  console.log(3);\n}\nrun();\nconsole.log(2);',
+        options: ['1 2 3', '1 3 2', '2 1 3', '3 2 1'], answer: 0,
+        why: 'An async function runs synchronously until its first await. The rest of it continues later as a microtask, after the current synchronous code (2).' }
+    ];
+    var at = 0, chosen = null, score = 0, answered = {};
+    var head = el('div', { class: 'w-row' });
+    var code = el('pre', { class: 'w-code', style: 'margin:8px 0;white-space:pre' });
+    var opts = el('div', { class: 'w-row', style: 'flex-wrap:wrap' });
+    var msg = el('div', { class: 'w-msg' });
+    function draw() {
+      var q = Q[at];
+      head.innerHTML = '';
+      head.appendChild(el('span', { class: 'w-label', text: 'Question ' + (at + 1) + ' of ' + Q.length + ' · ' + q.topic }));
+      head.appendChild(btn('◀', function () { if (at > 0) { at--; chosen = answered[at]; draw(); } }));
+      head.appendChild(btn('Next ▶', function () { if (at < Q.length - 1) { at++; chosen = answered[at]; draw(); } }, true));
+      head.appendChild(resetBtn(function () { at = 0; chosen = null; score = 0; answered = {}; draw(); }));
+      code.textContent = q.code;
+      opts.innerHTML = '';
+      q.options.forEach(function (o, k) {
+        var done = !(chosen === undefined || chosen === null);
+        var st = !done ? '' : k === q.answer ? 'background:#0f7b55;border-color:#0f7b55;color:#fff' : k === chosen ? 'background:#c0352b;border-color:#c0352b;color:#fff' : 'opacity:.55';
+        opts.appendChild(el('span', { class: 'w-chip', style: st, text: o, onclick: function () {
+          if (answered[at] !== undefined) return;
+          answered[at] = k; chosen = k; if (k === q.answer) score++; draw();
+        } }));
+      });
+      if (chosen === undefined || chosen === null) { msg.className = 'w-msg'; msg.textContent = 'What does it print? Pick an answer.'; }
+      else {
+        msg.className = 'w-msg' + (chosen === q.answer ? ' ok' : ' bad');
+        msg.textContent = (chosen === q.answer ? 'Right. ' : 'Not quite. ') + q.why + '  Score: ' + score + ' / ' + Object.keys(answered).length + '.';
+      }
+    }
+    host.appendChild(head);
+    host.appendChild(code);
+    host.appendChild(opts);
+    host.appendChild(msg);
+    draw();
+  });
 })();

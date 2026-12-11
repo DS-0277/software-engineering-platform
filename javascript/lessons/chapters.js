@@ -68,5 +68,11 @@ window.CHAPTERS = [
     title: 'Capstone Projects',
     summary: 'Bigger programs that combine everything you have learned.',
     lessons: ['capstone-tasks', 'capstone-bank', 'capstone-dashboard', 'capstone-game', 'capstone-notes', 'capstone-spreadsheet']
+  },
+  {
+    id: 'review',
+    title: 'JavaScript Interview Prep',
+    summary: 'Pull it all together: predict the output of tricky snippets, build bind, debounce, Promise.all and an event emitter yourself, and explain how JavaScript works.',
+    lessons: ['interview-prep']
   }
 ];

@@ -19,7 +19,7 @@ window.LIBRARY_SECTIONS = [
     courses: [
       {
         id: 'javascript', title: 'JavaScript', badge: 'JS', color: 0xf7df1e,
-        blurb: 'Variables, functions, objects, async code, the browser and three projects. 38 lessons.',
+        blurb: 'Basics to advanced: functions, objects, async code, the engine, the browser, testing and six projects. 73 lessons.',
         href: '../javascript/index.html', ready: true
       },
       {

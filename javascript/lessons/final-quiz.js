@@ -1,6 +1,6 @@
 window.FINAL_QUIZ = {
   "title": "Final Exam",
-  "summary": "25 mixed questions from every chapter. Take your time!",
+  "summary": "45 mixed questions from every chapter. Take your time!",
   "questions": [
     {
       "q": "Which keyword should you use for a value that will change later, like a score?",
@@ -276,6 +276,226 @@ window.FINAL_QUIZ = {
       ],
       "answer": 1,
       "explain": "localStorage stores strings only. Use JSON.stringify to store arrays and objects."
+    },
+    {
+      "q": "What does <code>\"😀\".length</code> return?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "An error"
+      ],
+      "answer": 1,
+      "explain": "Strings count UTF-16 code units. This emoji needs two of them (a surrogate pair)."
+    },
+    {
+      "q": "What is the difference between <code>structuredClone(obj)</code> and <code>{ ...obj }</code>?",
+      "options": [
+        "None",
+        "structuredClone copies nested objects too; spread copies only the top level",
+        "Spread is deep, structuredClone is shallow",
+        "structuredClone only works on arrays"
+      ],
+      "answer": 1,
+      "explain": "Spread makes a shallow copy: nested objects are still shared."
+    },
+    {
+      "q": "When can the garbage collector free an object?",
+      "options": [
+        "After 60 seconds",
+        "When nothing reachable still refers to it",
+        "When you set it to null once",
+        "Never, JavaScript has no GC"
+      ],
+      "answer": 1,
+      "explain": "Mark-and-sweep frees whatever cannot be reached from the roots."
+    },
+    {
+      "q": "What does a debounced function do?",
+      "options": [
+        "Runs at most once per second",
+        "Waits until calls stop for a set time, then runs once",
+        "Runs twice as fast",
+        "Retries on errors"
+      ],
+      "answer": 1,
+      "explain": "Debounce collapses a burst of calls into one call after the pause."
+    },
+    {
+      "q": "What does <code>[10, 9, 1].sort()</code> return?",
+      "options": [
+        "[1, 9, 10]",
+        "[1, 10, 9]",
+        "[10, 9, 1]",
+        "[9, 10, 1]"
+      ],
+      "answer": 1,
+      "explain": "With no compare function, sort compares items as strings, and \"10\" comes before \"9\". Use <code>.sort((a, b) =&gt; a - b)</code> for numbers."
+    },
+    {
+      "q": "Why use a <code>WeakMap</code> to attach extra data to DOM nodes or objects?",
+      "options": [
+        "It is faster than Map for every key",
+        "Its keys do not keep the objects alive, so they can still be garbage collected",
+        "It can be looped over in order",
+        "It only accepts strings"
+      ],
+      "answer": 1,
+      "explain": "A WeakMap holds its keys weakly: when nothing else uses the object, the entry can disappear with it."
+    },
+    {
+      "q": "After <code>const o = Object.freeze({ inner: { n: 1 } })</code>, what does <code>o.inner.n = 2</code> do?",
+      "options": [
+        "Throws an error",
+        "Changes n to 2: freeze is shallow",
+        "Nothing, the whole object is frozen",
+        "Creates a copy"
+      ],
+      "answer": 1,
+      "explain": "Object.freeze only freezes the top level. Nested objects need their own freeze."
+    },
+    {
+      "q": "What does <code>typeof null</code> return?",
+      "options": [
+        "\"null\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"none\""
+      ],
+      "answer": 1,
+      "explain": "A historical bug kept for compatibility. Check for null with <code>x === null</code>."
+    },
+    {
+      "q": "What is the Observer pattern?",
+      "options": [
+        "A class that can only be created once",
+        "Objects subscribe to events and are notified when they happen",
+        "Copying an object",
+        "Wrapping a function in another function"
+      ],
+      "answer": 1,
+      "explain": "An event emitter is the Observer pattern."
+    },
+    {
+      "q": "Why can reading <code>el.offsetHeight</code> right after changing styles be slow?",
+      "options": [
+        "It downloads the page again",
+        "It forces the browser to recalculate layout immediately",
+        "It clears the cache",
+        "It is never slow"
+      ],
+      "answer": 1,
+      "explain": "Alternating writes and reads causes layout thrashing."
+    },
+    {
+      "q": "Which form of <code>&lt;script&gt;</code> downloads in parallel and runs after the HTML is parsed, in order?",
+      "options": [
+        "A plain &lt;script&gt;",
+        "&lt;script defer&gt;",
+        "&lt;script async&gt;",
+        "&lt;script inline&gt;"
+      ],
+      "answer": 1,
+      "explain": "defer keeps order and waits for parsing; async runs as soon as it arrives."
+    },
+    {
+      "q": "Which is the best way to make a clickable control accessible?",
+      "options": [
+        "A &lt;div&gt; with onclick",
+        "A &lt;button&gt; element",
+        "A &lt;span&gt; with a pointer cursor",
+        "An image"
+      ],
+      "answer": 1,
+      "explain": "A button is focusable, works with Enter and Space, and announces itself to screen readers."
+    },
+    {
+      "q": "What does a <code>SameSite=Lax</code> cookie protect against?",
+      "options": [
+        "Slow pages",
+        "Most cross-site request forgery (CSRF)",
+        "SQL injection",
+        "Memory leaks"
+      ],
+      "answer": 1,
+      "explain": "The browser does not send it on cross-site POST requests."
+    },
+    {
+      "q": "In TDD, what comes first?",
+      "options": [
+        "The code",
+        "A failing test",
+        "The refactor",
+        "The deploy"
+      ],
+      "answer": 1,
+      "explain": "Red, green, refactor: write a failing test, make it pass, then clean up."
+    },
+    {
+      "q": "What does a test double like a fake clock let you do?",
+      "options": [
+        "Skip tests",
+        "Test time-dependent code instantly and predictably",
+        "Run tests on a server",
+        "Make code faster in production"
+      ],
+      "answer": 1,
+      "explain": "Inject the dependency, and the test controls it."
+    },
+    {
+      "q": "What does the version range <code>^1.4.2</code> allow?",
+      "options": [
+        "Only 1.4.2",
+        "1.4.x only",
+        "Any 1.x.x from 1.4.2 up, but not 2.0.0",
+        "Any version"
+      ],
+      "answer": 2,
+      "explain": "Caret allows minor and patch updates within the same major version."
+    },
+    {
+      "q": "What is tree shaking?",
+      "options": [
+        "Deleting node_modules",
+        "Removing exports that nothing imports from the bundle",
+        "Sorting imports",
+        "Minifying variable names"
+      ],
+      "answer": 1,
+      "explain": "Bundlers follow the import graph and drop unused code."
+    },
+    {
+      "q": "In a recursive-descent parser, why does <code>2 + 3 * 4</code> give 14?",
+      "options": [
+        "It evaluates right to left",
+        "The + level calls the * level, so * is grouped first",
+        "It uses eval",
+        "It sorts the operators"
+      ],
+      "answer": 1,
+      "explain": "Each precedence level calls the next tighter one."
+    },
+    {
+      "q": "Why keep game logic as pure functions (state in, new state out)?",
+      "options": [
+        "It is required by the browser",
+        "It is easy to test and to replay without any screen",
+        "It makes the game faster to draw",
+        "It uses less memory"
+      ],
+      "answer": 1,
+      "explain": "The view just draws whatever state the logic returns."
+    },
+    {
+      "q": "What does <code>Promise.race([fetchData(), timeout(5000)])</code> give you?",
+      "options": [
+        "Both results",
+        "The result of whichever settles first, so you can enforce a time limit",
+        "Always the timeout",
+        "An array of errors"
+      ],
+      "answer": 1,
+      "explain": "race settles with the first promise to settle."
     }
   ]
 };

@@ -160,4 +160,7 @@
   w('capstone-game', 'Moving the snake', 'snake-sim', 'Drive the game one step at a time');
   w('capstone-notes', 'Autosave with debounce', 'autosave-timeline', 'Keystrokes vs saves');
   w('capstone-spreadsheet', 'Step 3: cells, ranges and cycles', 'sheet-deps-3d', 'A sheet is a graph, in 3D', 'Formulas point at other cells. Pick a cell to see what has to be recalculated, then create a cycle.');
+
+  // New lessons: chapter 13, review
+  w('interview-prep', 'What does this print?', 'predict-output', 'Predict the output', 'Six classic "what does this print?" questions. Answer each, then read why.');
 })();

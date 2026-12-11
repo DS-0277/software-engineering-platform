@@ -39,7 +39,7 @@ bench("join", () => words.join(","));`
         <p>The fastest code is code that does not run. The common wins:</p>
         <ul>
           <li><b>Move work out of loops</b>: compute things that do not change once, before the loop.</li>
-          <li><b>Pick the right structure</b>: a Set or Map instead of searching an array (Chapter 8).</li>
+          <li><b>Pick the right structure</b>: a Set or Map instead of searching an array (Chapter 3).</li>
           <li><b>Cache results</b> of expensive pure functions (memoization).</li>
           <li><b>Stop early</b>: <code>some</code>, <code>find</code> and <code>break</code> stop at the first match; <code>filter(...).length &gt; 0</code> does not.</li>
           <li><b>Avoid repeated copying</b>: spreading an accumulator in <code>reduce</code> (<code>{ ...acc, [k]: v }</code>) copies everything each time, which is <code>O(n²)</code>.</li>
