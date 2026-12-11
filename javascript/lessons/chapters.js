@@ -6,38 +6,50 @@ window.CHAPTERS = [
   {
     id: 'basics',
     title: 'JavaScript Basics',
-    summary: 'Variables, data types, operators, text, numbers, decisions, and loops. Everything starts here.',
-    lessons: ['start', 'variables', 'operators', 'strings', 'numbers', 'conditions', 'loops']
+    summary: 'Variables, types, operators, text, numbers, decisions, loops and debugging. Everything starts here.',
+    lessons: ['start', 'variables', 'operators', 'strings', 'numbers', 'conditions', 'loops', 'types-coercion', 'switch-ternary', 'debugging']
+  },
+  {
+    id: 'functions',
+    title: 'Functions',
+    summary: 'Package code into functions, master parameters, see how the call stack and recursion work, and look inside hoisting and execution contexts.',
+    lessons: ['functions', 'parameters', 'recursion', 'hoisting', 'execution-context']
   },
   {
     id: 'data',
-    title: 'Functions & Data',
-    summary: 'Package code into functions, and organize information with arrays, objects, Maps, and Sets.',
-    lessons: ['functions', 'arrays', 'objects', 'array-methods', 'destructuring', 'maps-sets-json']
+    title: 'Working with Data',
+    summary: 'Organize information with arrays, objects, Maps, Sets and JSON, copy it safely, and handle text the way Unicode really works.',
+    lessons: ['arrays', 'objects', 'array-methods', 'destructuring', 'maps-sets-json', 'copying-data', 'text-unicode']
   },
   {
     id: 'core',
     title: 'Under the Hood',
-    summary: 'Scope, closures, this, errors, and regular expressions: the ideas that make you a confident developer.',
-    lessons: ['scope-closures', 'higher-order', 'this-keyword', 'errors', 'regex']
+    summary: 'Scope, closures, this, errors, regular expressions, memory and the engine itself: the ideas that make you a confident developer.',
+    lessons: ['scope-closures', 'higher-order', 'this-keyword', 'errors', 'regex', 'memory-gc', 'js-engine']
   },
   {
     id: 'oop',
     title: 'Object-Oriented JavaScript',
-    summary: 'Classes, prototypes, and the advanced features of classes.',
-    lessons: ['classes', 'prototypes', 'class-features']
+    summary: 'Classes, prototypes, advanced class features, composition, and the design principles behind good objects.',
+    lessons: ['classes', 'prototypes', 'class-features', 'composition', 'oop-design']
   },
   {
     id: 'async',
     title: 'Asynchronous JavaScript',
-    summary: 'Timers, the event loop, promises, async/await, and talking to servers with fetch.',
-    lessons: ['event-loop', 'promises', 'async-await', 'fetch-api']
+    summary: 'Timers, the event loop, promises, async/await, fetch, real-world async patterns, streams and web workers.',
+    lessons: ['event-loop', 'promises', 'async-await', 'fetch-api', 'async-patterns', 'async-iteration', 'web-workers']
   },
   {
     id: 'modern',
     title: 'Modern & Advanced JavaScript',
-    summary: 'Modern syntax, generators, functional programming, dates, modules, Proxy, design patterns, and performance.',
-    lessons: ['modern-syntax', 'iterators-generators', 'functional', 'dates-intl', 'modules', 'metaprogramming', 'patterns-performance']
+    summary: 'Modern syntax, generators, functional programming, dates, modules, metaprogramming, binary data and immutable data.',
+    lessons: ['modern-syntax', 'iterators-generators', 'functional', 'dates-intl', 'modules', 'metaprogramming', 'binary-data', 'immutable-data']
+  },
+  {
+    id: 'patterns',
+    title: 'Design Patterns & Clean Code',
+    summary: 'Proven ways to structure code, and how to keep it fast and readable.',
+    lessons: ['patterns-performance']
   },
   {
     id: 'browser',
@@ -48,7 +60,7 @@ window.CHAPTERS = [
   {
     id: 'capstone',
     title: 'Capstone Projects',
-    summary: 'Three bigger programs that combine everything you have learned.',
+    summary: 'Bigger programs that combine everything you have learned.',
     lessons: ['capstone-tasks', 'capstone-bank', 'capstone-dashboard']
   }
 ];

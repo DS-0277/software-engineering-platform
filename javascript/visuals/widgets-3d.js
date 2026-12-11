@@ -573,4 +573,382 @@
       })();
     });
   });
+
+  /* ---- 2.3 recursion: the tree of calls that fib(n) makes ---- */
+  reg('recursion-tree-3d', function (host) {
+    var slider = el('input', { type: 'range', class: 'w-range', min: '2', max: '6', value: '5', 'aria-label': 'n' });
+    var nv = el('b');
+    var play = btn('▶ Play the calls', null, true);
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'fib(n), n =' }), slider, nv, play]));
+    host.appendChild(codeBox('function fib(n) {\n  if (n < 2) return n;                 // base case\n  return fib(n - 1) + fib(n - 2);      // two smaller calls\n}'));
+    var S = scene3d(host, { distance: 18, lookY: 2.5, rotX: 0.15, hint: 'Drag to turn · gold = calls that repeat work already done' });
+    host.appendChild(out);
+    if (!S) return;
+    var nodes = [], run = 0;
+    function build() {
+      run++;
+      S.clear();
+      nodes = [];
+      var n = +slider.value;
+      nv.textContent = n;
+      var leafX = 0;
+      var seen = {};
+      (function make(k, depth, parent) {
+        var node = { n: k, depth: depth, kids: [], parent: parent, dup: !!seen[k] };
+        seen[k] = true;
+        nodes.push(node);
+        if (k >= 2) { node.kids.push(make(k - 1, depth + 1, node)); node.kids.push(make(k - 2, depth + 1, node)); node.x = (node.kids[0].x + node.kids[1].x) / 2; }
+        else { node.x = leafX; leafX += 1.1; }
+        return node;
+      })(n, 0, null);
+      var mid = (leafX - 1.1) / 2;
+      var maxDepth = Math.max.apply(null, nodes.map(function (d) { return d.depth; }));
+      nodes.forEach(function (d) {
+        d.pos = [d.x - mid, (maxDepth - d.depth) * 1.5, (d.depth % 2) * -0.6];
+        d.mesh = S.sphere(0.36, 0xc7cbf3);
+        d.mesh.position.set(d.pos[0], d.pos[1], d.pos[2]);
+        S.label(String(d.n), [d.pos[0], d.pos[1], d.pos[2] + 0.5], 'small');
+        if (d.parent) S.line([d.parent.pos, d.pos], 0x9aa3c7);
+      });
+      S.setDistance(Math.max(12, leafX * 0.95 + 4));
+      S.setTarget(0, maxDepth * 0.75, 0);
+      out.textContent = 'fib(' + n + ') makes ' + nodes.length + ' calls. Press Play to see them in the order they run.';
+    }
+    play.addEventListener('click', function () {
+      var my = ++run, i = 0;
+      nodes.forEach(function (d) { d.mesh.material.color.setHex(0xc7cbf3); d.mesh.scale.set(1, 1, 1); });
+      var dups = nodes.filter(function (d) { return d.dup; }).length;
+      (function step() {
+        if (my !== run || !S.wrap.isConnected) return;
+        if (i >= nodes.length) { out.textContent = nodes.length + ' calls in total, and ' + dups + ' of them (gold) work out a value that was already worked out before. Memoization (later in the course) remembers answers to skip them.'; return; }
+        var d = nodes[i++];
+        d.mesh.material.color.setHex(d.dup ? GOLD : d.n < 2 ? OK : INK);
+        S.tween(260, function (t) { var k = 1 + Math.sin(t * Math.PI) * 0.4; d.mesh.scale.set(k, k, k); });
+        out.textContent = 'call ' + i + ': fib(' + d.n + ')' + (d.n < 2 ? '  → base case, returns ' + d.n : '') + (d.dup ? '   (repeated work!)' : '');
+        setTimeout(step, Math.max(90, 2400 / nodes.length));
+      })();
+    });
+    slider.addEventListener('input', build);
+    build();
+  });
+
+  /* ---- 2.5 execution contexts: the call stack vs the scope chain ---- */
+  reg('context-chains-3d', function (host) {
+    var mode = 'stack';
+    var code = codeBox('const who = "global";\n\nfunction show() {\n  console.log(who);   // which who?\n}\n\nfunction caller() {\n  const who = "caller";\n  show();\n}\n\ncaller();');
+    var b1 = btn('Show the call stack', function () { mode = 'stack'; draw(); }, true);
+    var b2 = btn('Show the scope chain of show()', function () { mode = 'scope'; draw(); });
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(code);
+    host.appendChild(el('div', { class: 'w-row' }, [b1, b2]));
+    var S = scene3d(host, { distance: 15, lookY: 1.8, rotY: -0.35, hint: 'Drag to turn · each slab is one execution context' });
+    host.appendChild(msg);
+    if (!S) return;
+    function draw() {
+      b1.className = 'btn small' + (mode === 'stack' ? ' primary' : '');
+      b2.className = 'btn small' + (mode === 'scope' ? ' primary' : '');
+      S.clear();
+      var ctx = [
+        { name: 'global context', vars: 'who = "global", show, caller', y: 0, color: 0x8f87ff },
+        { name: 'caller() context', vars: 'who = "caller"', y: 1.4, color: 0x4fb38a },
+        { name: 'show() context', vars: '(no local who)', y: 2.8, color: 0xe08a3c }
+      ];
+      ctx.forEach(function (c, i) {
+        var hot = mode === 'scope' ? (i !== 1) : true;
+        var m = S.box(4.8, 0.8, 2.4, hot ? c.color : 0xd9dbe6);
+        m.position.set(0, c.y, 0);
+        S.label(c.name, [0, c.y, 1.3], hot ? '' : 'small');
+        S.label(c.vars, [4.4, c.y, 0], 'small');
+      });
+      if (mode === 'stack') {
+        S.arrow(V(S, -2.9, 0.3, 0), V(S, -2.9, 1.1, 0), INK);
+        S.arrow(V(S, -2.9, 1.7, 0), V(S, -2.9, 2.5, 0), INK);
+        S.label('called', [-3.7, 0.7, 0], 'small');
+        S.label('called', [-3.7, 2.1, 0], 'small');
+        msg.className = 'w-msg';
+        msg.innerHTML = 'The <b>call stack</b>: global called caller(), which called show(). This chain is about <i>who called whom</i>.';
+      } else {
+        var curve = [[-2.6, 2.8, 0.4], [-4.2, 1.4, 1.6], [-2.6, 0, 0.4]];
+        S.line(curve, GOLD);
+        S.arrow(V(S, -3.6, 0.8, 1.2), V(S, -2.7, 0.15, 0.45), GOLD);
+        S.label('outer link', [-4.6, 1.4, 1.6], 'accent');
+        msg.className = 'w-msg ok';
+        msg.innerHTML = 'The <b>scope chain</b>: show() was <i>written</i> at the top level, so its outer link skips caller() and goes straight to global. That is why it prints "global".';
+      }
+    }
+    draw();
+  });
+
+  /* a small helper: draw a tree of nodes { id, label, kids: [...] } at x offset; returns map id -> mesh */
+  function drawTree(S, root, ox, colorOf, labelCls, spacing) {
+    spacing = spacing || 1.7;
+    var meshes = {}, leafX = 0, pos = {};
+    (function place(n, depth) {
+      if (!n.kids || !n.kids.length) { pos[n.id] = { x: leafX, d: depth }; leafX += spacing; return; }
+      n.kids.forEach(function (k) { place(k, depth + 1); });
+      pos[n.id] = { x: (pos[n.kids[0].id].x + pos[n.kids[n.kids.length - 1].id].x) / 2, d: depth };
+    })(root, 0);
+    var mid = (leafX - spacing) / 2;
+    (function drawN(n, parent) {
+      var p = pos[n.id], x = ox + p.x - mid, y = 3.4 - p.d * 1.6;
+      var m = S.box(1.4, 0.7, 0.9, colorOf(n));
+      m.position.set(x, y, 0);
+      meshes[n.id] = m;
+      S.label(n.label, [x, y, 0.55], labelCls ? labelCls(n) : 'small');
+      if (parent) S.line([[parent.x, parent.y - 0.35, 0], [x, y + 0.35, 0]], 0x9aa3c7);
+      (n.kids || []).forEach(function (k) { drawN(k, { x: x, y: y }); });
+    })(root, null);
+    return meshes;
+  }
+
+  /* ---- 3.6 copying: shallow copies share nested objects, deep copies do not ---- */
+  reg('deep-copy-3d', function (host) {
+    var mode = 'shallow';
+    var b1 = btn('const copy = { ...user }', function () { mode = 'shallow'; draw(); }, true);
+    var b2 = btn('const copy = structuredClone(user)', function () { mode = 'deep'; draw(); });
+    var msg = el('div', { class: 'w-msg' });
+    host.appendChild(codeBox('const user = { name: "Ada", tags: ["admin"], address: { city: "London" } };'));
+    host.appendChild(el('div', { class: 'w-row' }, [b1, b2]));
+    var S = scene3d(host, { distance: 15, lookY: 1.6, rotX: 0.25, hint: 'Drag to turn · gold boxes are SHARED by both objects' });
+    host.appendChild(msg);
+    if (!S) return;
+    function draw() {
+      b1.className = 'btn small' + (mode === 'shallow' ? ' primary' : '');
+      b2.className = 'btn small' + (mode === 'deep' ? ' primary' : '');
+      S.clear();
+      var orig = S.box(2.4, 0.9, 1.2, 0x8f87ff); orig.position.set(-3.2, 3.2, 0); S.label('user', [-3.2, 3.2, 0.7]);
+      var cp = S.box(2.4, 0.9, 1.2, 0x4fb38a); cp.position.set(3.2, 3.2, 0); S.label('copy', [3.2, 3.2, 0.7]);
+      S.label('name: "Ada" (a primitive, copied)', [0, 4.3, 0], 'small');
+      if (mode === 'shallow') {
+        var tags = S.box(2.2, 0.8, 1, GOLD); tags.position.set(0, 1.2, 0); S.label('["admin"]', [0, 1.2, 0.6]);
+        var addr = S.box(2.6, 0.8, 1, GOLD); addr.position.set(0, -0.6, 0); S.label('{ city: "London" }', [0, -0.6, 0.6]);
+        [[-3.2, 2.75], [3.2, 2.75]].forEach(function (p) { S.arrow(V(S, p[0], p[1], 0), V(S, p[0] < 0 ? -1.1 : 1.1, 1.3, 0), 0x7d86ad); S.arrow(V(S, p[0], p[1], 0), V(S, p[0] < 0 ? -1.3 : 1.3, -0.5, 0), 0x7d86ad); });
+        msg.className = 'w-msg bad';
+        msg.innerHTML = 'Shallow copy: a new outer object, but <code>tags</code> and <code>address</code> are the SAME objects. <code>copy.tags.push("x")</code> also changes <code>user.tags</code>.';
+      } else {
+        [-3.2, 3.2].forEach(function (x) {
+          var c = x < 0 ? 0x8f87ff : 0x4fb38a;
+          var t = S.box(2, 0.7, 0.9, c); t.position.set(x, 1.4, 0); S.label('["admin"]', [x, 1.4, 0.55], 'small');
+          var a = S.box(2.4, 0.7, 0.9, c); a.position.set(x, -0.3, 0); S.label('{ city: "London" }', [x, -0.3, 0.55], 'small');
+          S.arrow(V(S, x, 2.75, 0), V(S, x, 1.8, 0), 0x7d86ad);
+          S.line([[x - 1.3, 2.75, 0], [x - 1.6, 0.6, 0], [x - 1.2, -0.3, 0]], 0x7d86ad);
+        });
+        msg.className = 'w-msg ok';
+        msg.innerHTML = 'Deep copy: every level is copied. Nothing is shared, so changing anything in <code>copy</code> never touches <code>user</code>.';
+      }
+    }
+    draw();
+  });
+
+  /* ---- 4.6 memory: mark and sweep over an object graph ---- */
+  reg('mark-sweep-3d', function (host) {
+    var nodes, edges, run = 0;
+    var msg = el('div', { class: 'w-msg' });
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 16, lookY: 1.4, rotX: 0.35, hint: 'Drag to turn · roots are the dark boxes on the left' });
+    host.appendChild(msg);
+    if (!S) return;
+    function reset() {
+      nodes = {
+        globals: { p: [-5, 2.5, 0], root: true, label: 'globals' },
+        stack: { p: [-5, 0, 0], root: true, label: 'call stack' },
+        user: { p: [-1.5, 3, 0.5], label: 'user' },
+        cart: { p: [-1.5, 0.6, -0.8], label: 'cart' },
+        items: { p: [2, 0.4, -0.5], label: 'items[]' },
+        cache: { p: [2, 4.4, 0.3], label: 'cache' },
+        a: { p: [5, 2.2, -0.4], label: 'old A' },
+        b: { p: [5, -0.2, 0.6], label: 'old B' }
+      };
+      edges = [['globals', 'user'], ['globals', 'cache'], ['stack', 'cart'], ['cart', 'items'], ['user', 'cart'], ['a', 'b'], ['b', 'a']];
+      draw();
+      msg.className = 'w-msg';
+      msg.textContent = 'old A and old B point at each other, but nothing else points at them. Press "Run the GC".';
+    }
+    function draw(marked, swept) {
+      S.clear();
+      Object.keys(nodes).forEach(function (k) {
+        var n = nodes[k];
+        if (swept && !marked[k]) return;
+        var m = n.root ? S.box(1.6, 1, 1, 0x3a3f8f) : S.sphere(0.5, marked ? (marked[k] ? OK : BAD) : 0xc7cbf3);
+        m.position.set(n.p[0], n.p[1], n.p[2]);
+        n.mesh = m;
+        S.label(n.label, [n.p[0], n.p[1] - (n.root ? 0.8 : 0.85), n.p[2]], 'small');
+      });
+      edges.forEach(function (e) {
+        if (swept && (!marked[e[0]] || !marked[e[1]])) return;
+        var a = V(S, nodes[e[0]].p[0], nodes[e[0]].p[1], nodes[e[0]].p[2]), b = V(S, nodes[e[1]].p[0], nodes[e[1]].p[1], nodes[e[1]].p[2]);
+        var dir = b.clone().sub(a).normalize();
+        S.arrow(a.clone().add(dir.clone().multiplyScalar(0.6)), b.clone().sub(dir.clone().multiplyScalar(0.55)), 0x7d86ad);
+      });
+    }
+    function gc() {
+      var my = ++run, marked = {}, order = [];
+      var queue = Object.keys(nodes).filter(function (k) { return nodes[k].root; });
+      queue.forEach(function (k) { marked[k] = true; });
+      while (queue.length) {
+        var k = queue.shift();
+        order.push(k);
+        edges.forEach(function (e) { if (e[0] === k && nodes[e[1]] && !marked[e[1]]) { marked[e[1]] = true; queue.push(e[1]); } });
+      }
+      var shown = {}, i = 0;
+      msg.className = 'w-msg'; msg.textContent = 'MARK: start at the roots and follow every arrow...';
+      (function step() {
+        if (my !== run) return;
+        if (i < order.length) { shown[order[i++]] = true; draw(Object.assign({}, shown, Object.keys(nodes).reduce(function (o, k) { if (!(k in shown)) o[k] = undefined; return o; }, {}))); colorPending(shown); setTimeout(step, 450); return; }
+        draw(marked);
+        msg.textContent = 'Everything reachable is green. Red objects were never reached, even though they point at each other.';
+        setTimeout(function () {
+          if (my !== run) return;
+          Object.keys(nodes).forEach(function (k) { if (!marked[k]) delete nodes[k]; });
+          edges = edges.filter(function (e) { return nodes[e[0]] && nodes[e[1]]; });
+          draw(marked, true);
+          msg.className = 'w-msg ok';
+          msg.textContent = 'SWEEP: the unreachable objects are freed. Their memory can be used again.';
+        }, 1300);
+      })();
+    }
+    function colorPending(shown) {
+      Object.keys(nodes).forEach(function (k) { if (!nodes[k].root && nodes[k].mesh) nodes[k].mesh.material.color.setHex(shown[k] ? OK : 0xc7cbf3); });
+    }
+    row.appendChild(btn('▶ Run the GC', gc, true));
+    row.appendChild(btn('cut: globals → cache', function () { run++; edges = edges.filter(function (e) { return !(e[0] === 'globals' && e[1] === 'cache'); }); draw(); msg.className = 'w-msg'; msg.textContent = 'cache = null. Now nothing points at the cache object.'; }));
+    row.appendChild(btn('function returned (stack → cart)', function () { run++; edges = edges.filter(function (e) { return e[0] !== 'stack'; }); draw(); msg.className = 'w-msg'; msg.textContent = 'The function returned, so its local variable no longer points at cart. Is cart still reachable another way?'; }));
+    row.appendChild(resetBtn(function () { run++; reset(); }));
+    reset();
+  });
+
+  /* ---- 4.7 engine: source → parser → bytecode → JIT ---- */
+  reg('engine-pipeline-3d', function (host) {
+    var calls = 0, hot = false;
+    var msg = el('div', { class: 'w-out' });
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 19, lookY: 0.6, rotX: 0.3, hint: 'Drag to turn · the ball is a call to add(a, b)' });
+    host.appendChild(msg);
+    if (!S) return;
+    var stations = [
+      { name: 'source text', x: -8, color: 0xb9bdd6 },
+      { name: 'parser → AST', x: -4, color: 0x8f87ff },
+      { name: 'interpreter', x: 0, color: 0xe08a3c },
+      { name: 'JIT compiler', x: 4, color: 0x4fb38a },
+      { name: 'machine code', x: 8, color: 0x0f7b55 }
+    ];
+    var meshes = stations.map(function (s, i) {
+      var m = S.box(2.4, 1.2, 1.6, s.color); m.position.set(s.x, 0, 0);
+      S.label(s.name, [s.x, -1.1, 0.9], 'small');
+      if (i) S.arrow(V(S, stations[i - 1].x + 1.25, 0, 0), V(S, s.x - 1.25, 0, 0), 0x7d86ad);
+      return m;
+    });
+    var deopt = S.line([[8, 0.8, 0], [4, 2.4, 0], [0, 0.8, 0]], BAD);
+    deopt.visible = false;
+    var ball = S.sphere(0.35, GOLD); ball.position.set(-8, 1.2, 0);
+    var busy = false;
+    function travel(path, done) {
+      var i = 0;
+      (function step() {
+        if (i >= path.length) { busy = false; if (done) done(); return; }
+        S.moveTo(ball, path[i], 1.2, 0, 260).then(function () { i++; step(); });
+      })();
+    }
+    function call(kind) {
+      if (busy) return;
+      busy = true;
+      calls++;
+      deopt.visible = false;
+      if (kind === 'string' && hot) {
+        hot = false;
+        deopt.visible = true;
+        meshes[3].material.color.setHex(BAD);
+        travel([8, 4, 0], function () { meshes[3].material.color.setHex(stations[3].color); });
+        msg.textContent = 'add("x", 1)!  The machine code assumed numbers. The guess is wrong, so the engine DEOPTIMIZES and falls back to bytecode.';
+        return;
+      }
+      if (hot) { travel([8]); msg.textContent = 'call #' + calls + ': runs straight from fast machine code.'; return; }
+      var path = calls === 1 ? [-8, -4, 0] : [0];
+      if (calls >= 4) { hot = true; path = [0, 4, 8]; msg.textContent = 'call #' + calls + ': add() is HOT and has only seen numbers. The JIT compiles a fast numbers-only version.'; }
+      else msg.textContent = calls === 1 ? 'call #1: the code is parsed into an AST and turned into bytecode, then interpreted.' : 'call #' + calls + ': interpreted again. The engine counts calls and notes the types it sees (numbers).';
+      travel(path);
+    }
+    row.appendChild(btn('add(2, 3)', function () { call('number'); }, true));
+    row.appendChild(btn('add("x", 1)', function () { call('string'); }));
+    row.appendChild(resetBtn(function () { calls = 0; hot = false; deopt.visible = false; ball.position.set(-8, 1.2, 0); msg.textContent = 'Press add(2, 3) a few times.'; }));
+    msg.textContent = 'Press add(2, 3) a few times.';
+  });
+
+  /* ---- 6.7 workers: main thread vs worker thread ---- */
+  reg('worker-lanes-3d', function (host) {
+    var msg = el('div', { class: 'w-msg' });
+    var row = el('div', { class: 'w-row' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 16, lookY: 0.4, rotX: 0.45, rotY: 0, hint: 'Drag to turn · the spinning cube is the page\'s animation' });
+    host.appendChild(msg);
+    if (!S) return;
+    var main = S.box(11, 0.2, 1.6, 0x9aa3d9); main.position.set(0, 0, 1.4); S.label('main thread', [3.6, 0.4, 2.4], 'small');
+    var wk = S.box(11, 0.2, 1.6, 0x7fcfa9); wk.position.set(0, 0, -1.6); S.label('worker thread', [3.6, 0.4, -0.6], 'small');
+    var spinner = S.box(0.9, 0.9, 0.9, INK); spinner.position.set(-4.5, 1, 1.4);
+    var job = S.box(1.4, 0.8, 1, GOLD); job.visible = false;
+    var frozenUntil = 0;
+    S.onFrame(function (now) { if (now > frozenUntil) { spinner.rotation.y += 0.05; spinner.rotation.x += 0.02; } });
+    var busy = false;
+    function heavyOn(where) {
+      if (busy) return;
+      busy = true;
+      job.visible = true;
+      var z = where === 'main' ? 1.4 : -1.6;
+      job.position.set(-1, 0.6, z);
+      if (where === 'main') {
+        frozenUntil = performance.now() + 2200;
+        msg.className = 'w-msg bad';
+        msg.textContent = 'Heavy work on the main thread: the animation freezes and clicks are ignored until it finishes.';
+      } else {
+        msg.className = 'w-msg ok';
+        msg.textContent = 'postMessage → the worker does the heavy work in parallel. The page keeps animating.';
+      }
+      S.moveTo(job, 4.5, 0.6, z, 2200).then(function () {
+        if (where === 'worker') {
+          S.moveTo(job, 4.5, 0.6, 1.4, 500).then(function () { job.visible = false; busy = false; msg.textContent = 'onmessage: the result arrives back on the main thread, which updates the page.'; });
+        } else { job.visible = false; busy = false; msg.textContent = 'Done. For 2 seconds the page was completely frozen.'; }
+      });
+    }
+    row.appendChild(btn('Heavy work on the main thread', function () { heavyOn('main'); }));
+    row.appendChild(btn('Heavy work in a worker', function () { heavyOn('worker'); }, true));
+  });
+
+  /* ---- 7.8 immutable data: structural sharing between versions ---- */
+  reg('structural-sharing-3d', function (host) {
+    var msg = el('div', { class: 'w-msg' });
+    var pick = el('select', { class: 'w-input', 'aria-label': 'change' }, [
+      el('option', { value: 'theme', text: 'set user.settings.theme = "dark"' }),
+      el('option', { value: 'todo', text: 'toggle todos[1].done' }),
+      el('option', { value: 'none', text: 'no change (return the same state)' })
+    ]);
+    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'Update:' }), pick]));
+    var S = scene3d(host, { distance: 23, lookY: 1.2, rotX: 0.15, hint: 'Drag to turn · gold = reused from the old version, green = newly copied' });
+    host.appendChild(msg);
+    if (!S) return;
+    function tree() {
+      return { id: 'state', label: 'state', kids: [
+        { id: 'user', label: 'user', kids: [{ id: 'name', label: 'name' }, { id: 'settings', label: 'settings', kids: [{ id: 'theme', label: 'theme' }] }] },
+        { id: 'todos', label: 'todos', kids: [{ id: 't0', label: 'todo 0' }, { id: 't1', label: 'todo 1' }] }
+      ] };
+    }
+    function draw() {
+      S.clear();
+      var change = pick.value;
+      var path = change === 'theme' ? ['state', 'user', 'settings', 'theme'] : change === 'todo' ? ['state', 'todos', 't1'] : [];
+      drawTree(S, tree(), -5.5, function () { return 0x9aa3d9; }, null, 2.4);
+      S.label('old version', [-5.5, 4.6, 0], 'small');
+      drawTree(S, tree(), 5.5, function (n) { return path.indexOf(n.id) !== -1 ? OK : GOLD; }, null, 2.4);
+      S.label('new version', [5.5, 4.6, 0], 'small');
+      var copied = path.length, total = 8;
+      msg.className = 'w-msg ok';
+      msg.textContent = change === 'none'
+        ? 'Nothing changed, so the reducer returns the very same object: old === new, and nothing is copied.'
+        : 'Only the ' + copied + ' nodes on the path to the change are new objects. The other ' + (total - copied) + ' are shared with the old version (gold), so the update is cheap, and the old version is still intact.';
+    }
+    pick.addEventListener('change', draw);
+    draw();
+  });
 })();
