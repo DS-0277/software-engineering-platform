@@ -66,13 +66,16 @@ LIMIT 5;` }
     {
       heading: 'Money needs exact numbers',
       html: `
-        <p><code>REAL</code> and <code>DOUBLE PRECISION</code> store numbers in binary, like a calculator, so some decimals cannot be stored exactly. <code>0.1 + 0.2</code> becomes <code>0.30000000000000004</code>. Tiny errors like this add up across millions of payments.</p>
+        <p><code>REAL</code> and <code>DOUBLE PRECISION</code> store numbers in binary, like a calculator, so some decimals cannot be stored exactly. <code>0.1 + 0.2</code> becomes <code>0.30000000000000004</code>. Tiny errors like this add up across millions of payments. (The result grid in this course rounds long decimals to 12 significant digits so they stay readable, but the tiny error is still there, as the example shows.)</p>
         <p>For money use <code>NUMERIC(p, s)</code> (also called <code>DECIMAL</code>): <i>p</i> digits in total, <i>s</i> of them after the point. <code>NUMERIC(10,2)</code> holds up to 99,999,999.99 exactly. The Bookshop's prices are <code>NUMERIC(10,2)</code>.</p>
         <div class="callout only-sqlite"><span class="engine-tag sqlite">SQLite</span> is relaxed about types: it stores a NUMERIC column's decimals as REAL, so tiny errors can still appear. Many SQLite apps store money as whole <b>cents</b> in an INTEGER column (899 instead of 8.99) to be exact.</div>
         <div class="callout only-postgres"><span class="engine-tag postgres">PostgreSQL</span> treats a literal like <code>0.1</code> as an exact NUMERIC, so <code>0.1 + 0.2</code> is exactly 0.3. Cast to <code>DOUBLE PRECISION</code> to see the binary error.</div>`,
       examples: [
-        { code: { sqlite: sql`SELECT 0.1 + 0.2 AS float_sum, 0.1 + 0.2 = 0.3 AS is_equal;`, postgres: sql`SELECT 0.1 + 0.2 AS exact_sum,
-       CAST(0.1 AS DOUBLE PRECISION) + CAST(0.2 AS DOUBLE PRECISION) AS float_sum;` } }
+        { code: { sqlite: sql`SELECT 0.1 + 0.2 = 0.3 AS is_equal,
+       printf('%!.20g', 0.1 + 0.2) AS all_the_digits,
+       (0.1 + 0.2) - 0.3 AS tiny_error;`, postgres: sql`SELECT 0.1 + 0.2 = 0.3 AS exact_equal,
+       CAST(0.1 AS DOUBLE PRECISION) + CAST(0.2 AS DOUBLE PRECISION) = 0.3 AS float_equal,
+       CAST(CAST(0.1 AS DOUBLE PRECISION) + CAST(0.2 AS DOUBLE PRECISION) AS TEXT) AS float_digits;` } }
       ],
       tip: 'Never compare decimals from REAL columns with <code>=</code>. Compare with a small tolerance, <code>ABS(a - b) &lt; 0.0001</code>, or use NUMERIC.'
     },

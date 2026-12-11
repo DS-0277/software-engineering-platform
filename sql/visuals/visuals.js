@@ -33,4 +33,18 @@
   w('having', 'WHERE and HAVING together', 'where-having', 'A two-stage filter', 'WHERE drops rows first; HAVING drops whole groups after counting.');
   w('query-order', 'Written order vs running order', 'query-pipeline', 'Step through a query', 'Press Next to watch the database work through the query in its real order.');
   w('advanced-agg', 'Conditional aggregation', 'pivot-builder', 'Pivot table builder', 'Each status you pick becomes a column, counted with SUM(CASE ...).');
+
+  // Chapter 4: Joining tables
+  w('keys', 'Primary keys and foreign keys', 'key-follow', 'Follow the keys', 'Click an order. Its customer_id points at one customer; order_items rows point back at it.');
+  d('keys', 'Many-to-many and junction tables', 'sql-junction', 'A junction table links two tables', 'Each enrollments row pairs one student with one course, and holds facts about that pairing.');
+  w('inner-join', 'Matching rows with JOIN', 'join-animator', 'Watch a join happen', 'Step through the books; each finds its author by id.');
+  w('outer-joins', 'RIGHT and FULL OUTER JOIN', 'join-compare', 'Four joins, side by side', 'Pick a join type. Green rows matched; blue rows were kept with NULLs.');
+  w('self-cross', 'A table that points at itself', 'org-chart', 'The org chart inside one table', 'Every line in the tree is one manager_id pointing at another row of employees.');
+  w('join-pitfalls', 'Two "many" sides at once', 'fanout-lab', 'Fan-out makes totals wrong', 'Tick and untick the projects join and watch the salary totals.');
+
+  // Chapter 5: Subqueries, sets and CTEs
+  w('subqueries', 'A query inside a query', 'subquery-nest', 'Inside out', 'The inner box runs first; its value drops into the outer query. These are real queries on your engine.');
+  w('in-exists', 'EXISTS', 'exists-stepper', 'EXISTS, one customer at a time', 'Step through the outer loop. Tick NOT EXISTS to flip the test.');
+  w('sets', 'INTERSECT and EXCEPT', 'set-venn', 'Set operations, live', 'Pick an operation; the shaded area is what you get. The rows below come from the real engine.');
+  w('ctes', 'Several steps', 'cte-flow', 'A CTE is a recipe of named steps', 'Click each step to see the table it produces.');
 })();
