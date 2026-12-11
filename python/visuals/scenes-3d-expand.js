@@ -68,4 +68,60 @@
     row.appendChild(resetBtn(reset));
     reset();
   });
+
+  /* ---- 4.6 a folder tree in 3D: glob, rglob and walk ---- */
+  reg('folder-tree-3d', function (host) {
+    var T = { name: 'project', dir: true, kids: [
+      { name: 'README.md' }, { name: 'setup.py' },
+      { name: 'src', dir: true, kids: [{ name: 'app.py' }, { name: 'utils.py' }, { name: 'static', dir: true, kids: [{ name: 'logo.png' }, { name: 'main.css' }] }] },
+      { name: 'tests', dir: true, kids: [{ name: 'test_app.py' }, { name: 'data.json' }] }
+    ] };
+    var row = el('div', { class: 'w-row' });
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 21, lookY: 0.2, rotX: 0.25, rotY: -0.12, hint: 'Drag to turn · boxes are folders, balls are files' });
+    host.appendChild(out);
+    if (!S) return;
+    var nodes = [], walkAt = -1;
+    var leaf = 0;
+    function place(n, depth, parent) {
+      n.depth = depth; n.parent = parent;
+      n.path = parent ? (parent.path + '/' + n.name) : n.name;
+      nodes.push(n);
+      if (n.kids && n.kids.length) {
+        n.kids.forEach(function (k) { place(k, depth + 1, n); });
+        n.x = (n.kids[0].x + n.kids[n.kids.length - 1].x) / 2;
+      } else { n.x = -10 + leaf * 2.85; n.stagger = leaf % 2 ? 0.45 : 0; leaf++; }
+      n.y = 3.4 - depth * 2.3; n.z = 0;
+    }
+    place(T, 0, null);
+    function draw(hit, folder) {
+      S.clear();
+      nodes.forEach(function (n) {
+        var on = hit && hit.indexOf(n) >= 0, cur = folder === n;
+        var m = n.dir ? S.box(1.5, 0.8, 0.9, cur ? GOLD : on ? OK : INK) : S.sphere(0.32, on ? OK : cur ? GOLD : 0xc7cbf3);
+        m.position.set(n.x, n.y, n.z);
+        S.label(n.name + (n.dir ? '/' : ''), [n.x, n.y - (n.dir ? 0.75 : 0.6) - (n.stagger || 0), n.z], 'small');
+        if (n.parent) S.line([[n.parent.x, n.parent.y - 0.4, n.parent.z], [n.x, n.y + 0.4, n.z]], 0x9aa3c7);
+      });
+    }
+    function pick(test) { return nodes.filter(test); }
+    var actions = [
+      ['root.glob("*.py")', function () { var h = pick(function (n) { return n.depth === 1 && /\.py$/.test(n.name); }); draw(h); out.textContent = 'root.glob("*.py") looks only directly inside project/:\n' + h.map(function (n) { return n.path; }).join('\n'); }],
+      ['root.rglob("*.py")', function () { var h = pick(function (n) { return /\.py$/.test(n.name); }); draw(h); out.textContent = 'root.rglob("*.py") searches every folder at every depth:\n' + h.map(function (n) { return n.path; }).join('\n'); }],
+      ['root.iterdir()', function () { var h = T.kids; draw(h); out.textContent = 'root.iterdir() gives everything directly inside, files and folders:\n' + h.map(function (n) { return n.path + (n.dir ? '/' : ''); }).join('\n'); }],
+      ['walk(): next folder ▶', function () {
+        var dirs = nodes.filter(function (n) { return n.dir; });
+        walkAt = (walkAt + 1) % dirs.length;
+        var d = dirs[walkAt];
+        var files = d.kids.filter(function (k) { return !k.dir; }), subs = d.kids.filter(function (k) { return k.dir; });
+        draw(files, d);
+        out.textContent = 'for folder, dirs, files in root.walk():   # visit ' + (walkAt + 1) + ' of ' + dirs.length + '\n  folder = ' + d.path + '\n  dirs   = ' + JSON.stringify(subs.map(function (k) { return k.name; })) + '\n  files  = ' + JSON.stringify(files.map(function (k) { return k.name; }));
+      }]
+    ];
+    actions.forEach(function (a) { row.appendChild(btn(a[0], a[1])); });
+    row.appendChild(resetBtn(function () { walkAt = -1; draw(); out.textContent = 'Pick a way to look inside the folder.'; }));
+    draw();
+    out.textContent = 'Pick a way to look inside the folder.';
+  });
 })();

@@ -99,4 +99,8 @@
   // Expansion: new Chapter 3 lessons
   w('functools', 'cache and lru_cache', 'lru-lab', 'Watch an LRU cache fill and evict', 'Call the function with different numbers and see hits, misses and evictions.');
   w('functional', 'Building pipelines', 'pipe-builder', 'A pipeline of pure steps');
+
+  // Expansion: new Chapter 4 lessons
+  w('pathlib', 'Looking inside folders', 'folder-tree-3d', 'A folder tree in 3D', 'Compare <code>glob</code>, <code>rglob</code>, <code>iterdir</code> and <code>walk</code> on the same folder.');
+  w('logging', 'Loggers, handlers and formatters', 'log-levels', 'One logger, two handlers', 'Each handler has its own level. Change them and see which messages reach the screen and the file.');
 })();

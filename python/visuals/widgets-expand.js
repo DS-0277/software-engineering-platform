@@ -189,4 +189,36 @@
     host.appendChild(flow);
     draw();
   });
+
+  /* ---- 4.7 logging levels, handlers and thresholds ---- */
+  reg('log-levels', function (host) {
+    var LV = ['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'];
+    var COL = ['#8d95b8', '#155e75', '#c98a00', '#c0352b', '#7a1d16'];
+    var msgs = [[0, 'cart has 3 items'], [1, 'order A17 placed'], [0, 'tax computed: 7.90'], [2, 'stock low for "pen"'], [3, 'payment failed: card declined'], [1, 'email sent'], [4, 'database unreachable']];
+    var screenLv = 1, fileLv = 0;
+    var ctl = el('div');
+    var cols = el('div', { style: 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px' });
+    function sel(label, val, set) {
+      var r = el('div', { class: 'w-row' }, [el('span', { class: 'w-label', style: 'min-width:150px', text: label })]);
+      LV.forEach(function (l, i) { r.appendChild(el('span', { class: 'w-chip' + (i === val ? ' on' : ''), text: l, onclick: function () { set(i); draw(); } })); });
+      return r;
+    }
+    function box(title, list) {
+      return el('div', { style: 'border:1px solid #d7dbf0;border-radius:8px;padding:8px;background:#fafbff;font:12.5px/1.5 var(--mono)' }, [el('div', { class: 'w-label', style: 'font-family:var(--sans)', text: title })].concat(list.map(function (m) {
+        return el('div', { style: 'color:' + COL[m[0]], text: LV[m[0]] + ' ' + m[1] });
+      })));
+    }
+    function draw() {
+      ctl.innerHTML = '';
+      ctl.appendChild(sel('screen handler level:', screenLv, function (i) { screenLv = i; }));
+      ctl.appendChild(sel('file handler level:', fileLv, function (i) { fileLv = i; }));
+      cols.innerHTML = '';
+      cols.appendChild(box('your code logs (logger level DEBUG)', msgs));
+      cols.appendChild(box('StreamHandler → screen', msgs.filter(function (m) { return m[0] >= screenLv; })));
+      cols.appendChild(box('FileHandler → app.log', msgs.filter(function (m) { return m[0] >= fileLv; })));
+    }
+    host.appendChild(ctl);
+    host.appendChild(cols);
+    draw();
+  });
 })();

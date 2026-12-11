@@ -24,7 +24,7 @@ window.CHAPTERS = [
     id: 'errors-files',
     title: 'Errors, Files and Modules',
     summary: 'Handle errors gracefully, read and write files, work with JSON and CSV data, organise code into modules and packages, and match text patterns with regular expressions.',
-    lessons: ['exceptions', 'files', 'json-csv', 'modules', 'regex']
+    lessons: ['exceptions', 'files', 'json-csv', 'modules', 'regex', 'pathlib', 'logging']
   },
   {
     id: 'oop',
