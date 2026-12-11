@@ -330,4 +330,247 @@
     }
     ['name', 'bark', 'eat', 'toString', 'fly'].forEach(function (p) { row.appendChild(btn(p, function () { look(p); })); });
   });
+
+  /* ---- 5.1 event loop: call stack, Web APIs and the two queues, in 3D ---- */
+  reg('event-loop-3d', function (host) {
+    var code = ['console.log("A");', 'setTimeout(() => console.log("B"), 0);', 'Promise.resolve().then(() => console.log("C"));', 'console.log("D");'];
+    var steps = [
+      { line: 0, note: 'Press <b>Next step</b>. Guess the order of the four letters before you start!', stack: [], web: [], micro: [], task: [], out: [] },
+      { line: 1, note: 'The script itself runs on the call stack. <code>console.log("A")</code> runs right away.', stack: ['main script', 'log("A")'], web: [], micro: [], task: [], out: ['A'] },
+      { line: 2, note: '<code>setTimeout</code> hands the timer to the browser (Web APIs) and returns at once. The script does NOT wait.', stack: ['main script', 'setTimeout'], web: ['timer 0 ms → B'], micro: [], task: [], out: ['A'] },
+      { line: 2, note: 'The timer is done (0 ms), so its callback moves to the <b>task queue</b>. It still has to wait for the stack to be empty.', stack: ['main script'], web: [], micro: [], task: ['() => log("B")'], out: ['A'] },
+      { line: 3, note: 'The promise is already resolved, so its <code>.then</code> callback goes to the <b>microtask queue</b>.', stack: ['main script', 'then'], web: [], micro: ['() => log("C")'], task: ['() => log("B")'], out: ['A'] },
+      { line: 4, note: '<code>console.log("D")</code> runs. Notice: D comes before B and C, because callbacks only run once the script has finished.', stack: ['main script', 'log("D")'], web: [], micro: ['() => log("C")'], task: ['() => log("B")'], out: ['A', 'D'] },
+      { line: 0, note: 'The script is finished and the stack is empty. The event loop now empties the <b>whole microtask queue first</b>.', stack: [], web: [], micro: ['() => log("C")'], task: ['() => log("B")'], out: ['A', 'D'] },
+      { line: 3, note: 'The microtask runs: C is printed.', stack: ['() => log("C")'], web: [], micro: [], task: ['() => log("B")'], out: ['A', 'D', 'C'] },
+      { line: 2, note: 'Only now does the loop take ONE task from the task queue: B is printed. Final order: <b>A, D, C, B</b>.', stack: ['() => log("B")'], web: [], micro: [], task: [], out: ['A', 'D', 'C', 'B'] }
+    ];
+    var S, out;
+    stepper(host, {
+      code: code, steps: steps, split: false,
+      render: function (box, st) {
+        if (!S) {
+          var holder = box.parentNode.parentNode.appendChild(el('div'));
+          S = scene3d(holder, { distance: 17, lookY: 1.6, rotY: -0.25, hint: 'Drag to turn · stack on the left, browser at the back, queues on the right' });
+          out = holder.appendChild(el('div', { class: 'w-out' }));
+        }
+        if (!S) return;
+        S.clear();
+        var floor = S.box(14, 0.12, 7, 0xe9ecfa); floor.position.set(0, -0.6, 0);
+        // call stack
+        S.label('Call stack', [-5, -1.2, 1.8], 'small');
+        st.stack.forEach(function (f, i) {
+          var top = i === st.stack.length - 1;
+          var m = S.box(3, 0.8, 1.6, top ? INK : 0xc7cbf3); m.position.set(-5, i * 0.9, 0);
+          S.label(f, [-5, i * 0.9, 0.9], top ? 'accent' : 'small');
+        });
+        // web apis
+        var wb = S.box(3.6, 2.2, 1.4, 0xf3c98b, 0.35); wb.position.set(-1.6, 1.4, -2.4);
+        S.label('Web APIs (browser)', [-1.6, 2.9, -2.4], 'small');
+        st.web.forEach(function (w, i) { var m = S.sphere(0.35, GOLD); m.position.set(-2.4, 1.2 + i, -1.8); S.label(w, [-0.8, 1.2 + i, -1.8], 'small'); });
+        // queues
+        function queue(name, items, y, color) {
+          var belt = S.box(6.2, 0.2, 1.4, 0xd9dbe6); belt.position.set(3.6, y, 0.6);
+          S.label(name, [4.4, y + 1.2, 0.6], 'small');
+          items.forEach(function (it, i) { var m = S.box(2.6, 0.7, 1, color); m.position.set(1.9 + i * 2.8, y + 0.45, 0.6); S.label(it, [1.9 + i * 2.8, y + 0.45, 1.2], 'small'); });
+        }
+        queue('Microtask queue (promises) · goes first', st.micro, 2.6, 0x4fb38a);
+        queue('Task queue (timers, events)', st.task, 0, 0xe08a3c);
+        out.textContent = 'Console: ' + (st.out.length ? st.out.join(', ') : '(nothing yet)');
+      }
+    });
+  });
+
+  /* ---- 7.1 DOM: the page is a tree, and selectors pick nodes from it ---- */
+  reg('dom-tree-3d', function (host) {
+    var nodes = [
+      { id: 0, tag: 'html', p: -1 }, { id: 1, tag: 'head', p: 0 }, { id: 2, tag: 'body', p: 0 },
+      { id: 3, tag: 'title', p: 1 }, { id: 4, tag: 'header', p: 2 }, { id: 5, tag: 'main#app', p: 2 }, { id: 6, tag: 'footer', p: 2 },
+      { id: 7, tag: 'h1', p: 4 }, { id: 8, tag: 'ul.list', p: 5 }, { id: 9, tag: 'button', p: 5 }, { id: 10, tag: 'p', p: 6 },
+      { id: 11, tag: 'li', p: 8 }, { id: 12, tag: 'li.done', p: 8 }, { id: 13, tag: 'li', p: 8 }
+    ];
+    var queries = [
+      { q: 'document.querySelector("h1")', hit: [7] },
+      { q: 'document.querySelectorAll("li")', hit: [11, 12, 13] },
+      { q: 'document.querySelector("li")', hit: [11] },
+      { q: 'document.querySelector(".done")', hit: [12] },
+      { q: 'document.getElementById("app")', hit: [5] },
+      { q: 'document.querySelectorAll("#app > *")', hit: [8, 9] },
+      { q: 'li.parentElement', hit: [8] },
+      { q: 'document.body.children', hit: [4, 5, 6] }
+    ];
+    var row = el('div', { class: 'w-row' });
+    var msg = el('div', { class: 'w-out' });
+    host.appendChild(row);
+    var S = scene3d(host, { distance: 17, lookY: 3, rotX: 0.2, hint: 'Drag to turn · each level down is one level deeper in the HTML' });
+    host.appendChild(msg);
+    if (!S) return;
+    var depth = {}, kids = {};
+    nodes.forEach(function (n) { depth[n.id] = n.p < 0 ? 0 : depth[n.p] + 1; (kids[n.p] = kids[n.p] || []).push(n.id); });
+    // lay out: leaves spread along x, parents centred over children; alternate z by depth for a 3D feel
+    var x = 0, pos = {};
+    (function place(id) {
+      var ch = kids[id] || [];
+      if (!ch.length) { pos[id] = x; x += 1.9; return; }
+      ch.forEach(place);
+      pos[id] = (pos[ch[0]] + pos[ch[ch.length - 1]]) / 2;
+    })(0);
+    var mid = (x - 1.9) / 2;
+    var mesh = {};
+    nodes.forEach(function (n) {
+      var y = (4 - depth[n.id]) * 1.7, z = (depth[n.id] % 2) * -0.8;
+      var m = S.box(1.5, 0.7, 0.9, 0xc7cbf3); m.position.set(pos[n.id] - mid, y, z);
+      mesh[n.id] = m;
+      S.label(n.tag, [pos[n.id] - mid, y, z + 0.55], 'small');
+      if (n.p >= 0) S.line([[pos[n.p] - mid, y + 1.7 - 0.35, (depth[n.p] % 2) * -0.8], [pos[n.id] - mid, y + 0.35, z]], 0x9aa3c7);
+    });
+    function pick(q) {
+      nodes.forEach(function (n) { mesh[n.id].material.color.setHex(0xc7cbf3); mesh[n.id].scale.set(1, 1, 1); });
+      q.hit.forEach(function (id) {
+        var p = nodes[id].p;
+        while (p >= 0) { mesh[p].material.color.setHex(0xf3c98b); p = nodes[p].p; }
+      });
+      q.hit.forEach(function (id) { mesh[id].material.color.setHex(INK); mesh[id].scale.set(1.15, 1.3, 1.15); });
+      msg.textContent = q.q + '\n→ ' + (q.hit.length === 1 && !/All|children/.test(q.q) ? 'one element: <' + nodes[q.hit[0]].tag.split(/[#.]/)[0] + '>' : 'a list of ' + q.hit.length + ' elements') + '\n(blue = matched, orange = its ancestors up to <html>)';
+    }
+    queries.forEach(function (q) { row.appendChild(btn(q.q.replace('document.', ''), function () { pick(q); })); });
+    pick(queries[0]);
+  });
+
+  /* ---- 7.2 events: capture down, target, bubble up ---- */
+  reg('event-phases-3d', function (host) {
+    var floors = ['window', 'document', 'body', 'ul#list', 'li', 'button'];
+    var stop = el('input', { type: 'checkbox', 'aria-label': 'stop propagation on ul' });
+    var go = btn('▶ Click the button', null, true);
+    var log = el('div', { class: 'w-out', style: 'max-height:170px;overflow:auto' });
+    host.appendChild(el('div', { class: 'w-row' }, [go, el('label', { class: 'w-note' }, [stop, ' the listener on ul#list calls event.stopPropagation()'])]));
+    var S = scene3d(host, { distance: 15, lookY: 3.3, hint: 'Drag to turn · the event travels down, then back up' });
+    host.appendChild(log);
+    if (!S) return;
+    var slabs = floors.map(function (f, i) {
+      var w = 6 - i * 0.8;
+      var m = S.box(w, 0.35, 3 - i * 0.3, 0xc7cbf3, 0.85);
+      m.position.set(0, (floors.length - 1 - i) * 1.3, 0);
+      S.label(f, [-w / 2 - 0.7, (floors.length - 1 - i) * 1.3, 0], 'small');
+      return m;
+    });
+    var ball = S.sphere(0.35, GOLD); ball.position.set(0.8, (floors.length - 1) * 1.3 + 1.2, 0);
+    var run = 0;
+    go.addEventListener('click', function () {
+      var my = ++run;
+      slabs.forEach(function (m) { m.material.color.setHex(0xc7cbf3); });
+      log.textContent = '';
+      var path = [];
+      floors.forEach(function (f, i) { if (i < floors.length - 1) path.push({ i: i, phase: 'capture' }); });
+      path.push({ i: floors.length - 1, phase: 'target' });
+      for (var k = floors.length - 2; k >= 0; k--) path.push({ i: k, phase: 'bubble' });
+      var j = 0;
+      (function step() {
+        if (my !== run || !S.wrap.isConnected || j >= path.length) return;
+        var p = path[j++];
+        S.moveTo(ball, 0.8, (floors.length - 1 - p.i) * 1.3 + 0.45, 0, 380).then(function () {
+          if (my !== run) return;
+          slabs[p.i].material.color.setHex(p.phase === 'capture' ? 0xf3c98b : p.phase === 'target' ? INK : OK);
+          log.textContent += (log.textContent ? '\n' : '') + p.phase.padEnd(8) + ' ' + floors[p.i] + (p.phase === 'capture' ? '   (capture listeners)' : p.phase === 'bubble' ? '   (normal listeners)' : '');
+          log.scrollTop = log.scrollHeight;
+          if (stop.checked && p.phase === 'bubble' && floors[p.i] === 'ul#list') {
+            log.textContent += '\nstopPropagation(): the event stops here. body, document and window never hear about it.';
+            return;
+          }
+          setTimeout(step, 120);
+        });
+      })();
+    });
+  });
+
+  /* ---- 6.7 Big-O: how the work grows, as 3D bars ---- */
+  reg('big-o-3d', function (host) {
+    var curves = [
+      { name: 'O(1)', f: function () { return 1; }, color: 0x0f7b55 },
+      { name: 'O(log n)', f: function (n) { return Math.log2(n) || 1; }, color: 0x4fb38a },
+      { name: 'O(n)', f: function (n) { return n; }, color: 0x8f87ff },
+      { name: 'O(n log n)', f: function (n) { return n * (Math.log2(n) || 1); }, color: 0xe08a3c },
+      { name: 'O(n²)', f: function (n) { return n * n; }, color: 0xc0352b }
+    ];
+    var slider = el('input', { type: 'range', class: 'w-range', min: '1', max: '64', value: '8', 'aria-label': 'n' });
+    var nv = el('b');
+    var out = el('div', { class: 'w-out' });
+    host.appendChild(el('div', { class: 'w-row' }, [el('span', { class: 'w-label', text: 'Items (n):' }), slider, nv]));
+    var S = scene3d(host, { distance: 16, lookY: 2.5, rotY: -0.6, hint: 'Drag to turn · bar height = steps of work (log scale above 8)' });
+    host.appendChild(out);
+    if (!S) return;
+    var bars = curves.map(function (c, i) {
+      var m = S.box(1.2, 1, 1.2, c.color); m.position.set((i - 2) * 2, 0, 0);
+      var L = S.label(c.name, [(i - 2) * 2, -0.8, 0.8], 'small');
+      return { m: m, c: c };
+    });
+    var vals = bars.map(function (b) { return S.label('', [0, 0, 0], ''); });
+    function h(v) { return v <= 8 ? v * 0.5 : 4 + Math.log2(v / 8) * 1.1; }
+    function draw() {
+      var n = +slider.value;
+      nv.textContent = n;
+      bars.forEach(function (b, i) {
+        var v = b.c.f(n), H = Math.max(0.1, h(v));
+        b.m.scale.y = H; b.m.position.y = H / 2;
+        vals[i].pos.set((i - 2) * 2, H + 0.45, 0); vals[i].set(Math.round(v).toLocaleString());
+      });
+      out.textContent = 'With ' + n + ' items:\n' + curves.map(function (c) { return c.name.padEnd(11) + Math.round(c.f(n)).toLocaleString() + ' steps'; }).join('\n') + '\nDouble n and watch O(n²) jump four times higher.';
+    }
+    slider.addEventListener('input', draw);
+    draw();
+  });
+
+  /* ---- 6.5 modules: a dependency graph, evaluated dependencies first ---- */
+  reg('module-graph-3d', function (host) {
+    var mods = {
+      'main.js': { deps: ['app.js', 'utils.js'], p: [0, 4.6, 0] },
+      'app.js': { deps: ['api.js', 'ui.js'], p: [-2.6, 2.4, 1] },
+      'utils.js': { deps: [], p: [2.8, 0.2, 0] },
+      'api.js': { deps: ['utils.js'], p: [-4, 0.2, -0.6] },
+      'ui.js': { deps: ['utils.js'], p: [-0.6, 0.2, 1.6] }
+    };
+    var go = btn('▶ Run main.js', null, true);
+    var log = el('div', { class: 'w-out', style: 'max-height:170px;overflow:auto' });
+    host.appendChild(el('div', { class: 'w-row' }, [go]));
+    var S = scene3d(host, { distance: 15, lookY: 2.3, hint: 'Drag to turn · arrows point from a file to what it imports' });
+    host.appendChild(log);
+    if (!S) return;
+    var mesh = {};
+    Object.keys(mods).forEach(function (k) {
+      var m = mods[k];
+      mesh[k] = S.sphere(0.6, 0xc7cbf3); mesh[k].position.set(m.p[0], m.p[1], m.p[2]);
+      S.label(k, [m.p[0], m.p[1] - 0.95, m.p[2]]);
+    });
+    Object.keys(mods).forEach(function (k) {
+      mods[k].deps.forEach(function (d) {
+        var a = V(S, mods[k].p[0], mods[k].p[1], mods[k].p[2]), b = V(S, mods[d].p[0], mods[d].p[1], mods[d].p[2]);
+        var dir = b.clone().sub(a).normalize();
+        S.arrow(a.clone().add(dir.clone().multiplyScalar(0.65)), b.clone().sub(dir.clone().multiplyScalar(0.65)), 0x7d86ad);
+      });
+    });
+    var run = 0;
+    go.addEventListener('click', function () {
+      var my = ++run;
+      Object.keys(mesh).forEach(function (k) { mesh[k].material.color.setHex(0xc7cbf3); });
+      log.textContent = '';
+      var order = [], seen = {}, events = [];
+      (function visit(k) {
+        if (seen[k]) { events.push({ k: k, t: 'cached' }); return; }
+        seen[k] = true;
+        events.push({ k: k, t: 'load' });
+        mods[k].deps.forEach(visit);
+        events.push({ k: k, t: 'run' });
+        order.push(k);
+      })('main.js');
+      var i = 0;
+      (function step() {
+        if (my !== run || i >= events.length) { if (my === run) log.textContent += '\n\nEach file ran exactly ONCE, and always after the files it imports.'; return; }
+        var e = events[i++];
+        mesh[e.k].material.color.setHex(e.t === 'run' ? OK : e.t === 'load' ? 0xf3c98b : GOLD);
+        log.textContent += (log.textContent ? '\n' : '') + (e.t === 'load' ? 'read   ' + e.k + ' and its imports' : e.t === 'run' ? 'run    ' + e.k : 'skip   ' + e.k + ' (already loaded, the same module is shared)');
+        log.scrollTop = log.scrollHeight;
+        setTimeout(step, 520);
+      })();
+    });
+  });
 })();

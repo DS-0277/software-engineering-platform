@@ -88,4 +88,21 @@
   w('classes', 'Inheritance', 'super-chain', 'What new and super do, step by step');
   w('prototypes', 'Classes are the friendly', 'proto-tower-3d', 'The prototype chain is a tower', 'Every object has a hidden link to its prototype. When a property is missing, JavaScript climbs the tower until it finds it or reaches <code>null</code>.');
   w('class-features', 'Getters and setters', 'getter-setter', 'A setter that guards its value');
+
+  // Added in the visuals review (2026-12): chapters 5 to 8
+  w('event-loop', 'The event loop and the queues', 'event-loop-3d', 'The event loop, in 3D', 'The same idea as above, as a place you can walk around: the call stack, the browser\'s Web APIs, and the two queues.');
+  w('promises', 'Doing many at once', 'promise-combinators', 'all, allSettled, race and any');
+  w('async-await', 'Two keywords', 'await-timeline', 'Where an async function pauses');
+  w('fetch-api', 'Errors: the surprise', 'fetch-inspector', 'Inside a request and a response');
+  w('iterators-generators', 'Making your own iterable', 'iterator-protocol', 'Call next() by hand');
+  w('dates-intl', 'Intl', 'intl-lab', 'One value, many languages');
+  w('modules', 'Dynamic import', 'module-graph-3d', 'How modules load, in 3D', 'Imports form a graph. JavaScript loads each file once and runs the files a module needs before the module itself.');
+  w('metaprogramming', 'Reflect and a validating proxy', 'proxy-logger', 'Watch the proxy traps fire');
+  w('patterns-performance', 'Big-O', 'big-o-3d', 'Big-O in 3D', 'Drag the slider to grow the input. Each bar is how much work one kind of algorithm does.');
+  w('dom', 'Finding elements', 'dom-tree-3d', 'Selectors pick nodes from the tree', 'Click a selector to see which nodes it finds in this page.');
+  w('events', 'Event delegation', 'event-phases-3d', 'Capture, target, bubble', 'Every click travels down from <code>window</code> to the element you clicked, then bubbles back up. Delegation works because a parent hears its children\'s events on the way up.');
+  w('browser-apis', 'localStorage', 'storage-inspector', 'localStorage only stores strings');
+  w('browser-apis', 'Canvas', 'canvas-grid', 'The canvas coordinate grid');
+  w('capstone-bank', 'Atomic operations', 'bank-rollback', 'A transfer that can roll back');
+  w('capstone-dashboard', 'The "state and render"', 'state-render-loop', 'State in, page out');
 })();
