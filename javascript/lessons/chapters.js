@@ -58,9 +58,21 @@ window.CHAPTERS = [
     lessons: ['dom', 'events', 'browser-apis', 'forms-validation', 'canvas-animation', 'rendering', 'accessibility', 'web-security']
   },
   {
+    id: 'testing',
+    title: 'Testing & Tooling',
+    summary: 'Unit tests, test-driven development and test doubles, Node.js and npm, and the build tools, linters and CI that professional projects run on.',
+    lessons: ['unit-testing', 'tdd-mocks', 'node-npm', 'build-tools']
+  },
+  {
     id: 'capstone',
     title: 'Capstone Projects',
     summary: 'Bigger programs that combine everything you have learned.',
-    lessons: ['capstone-tasks', 'capstone-bank', 'capstone-dashboard']
+    lessons: ['capstone-tasks', 'capstone-bank', 'capstone-dashboard', 'capstone-game', 'capstone-notes', 'capstone-spreadsheet']
+  },
+  {
+    id: 'review',
+    title: 'JavaScript Interview Prep',
+    summary: 'Pull it all together: predict the output of tricky snippets, build bind, debounce, Promise.all and an event emitter yourself, and explain how JavaScript works.',
+    lessons: ['interview-prep']
   }
 ];
