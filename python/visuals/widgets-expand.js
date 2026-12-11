@@ -315,4 +315,40 @@
     host.appendChild(el('div', { class: 'w-note', text: 'Green band: 08:00 to 18:00. The marker is green when it is working hours there. Notice some cities are already on Wednesday or still on Monday. (Offsets are the ones in use in June.)' }));
     draw();
   });
+
+  /* ---- 7.8 which versions does a specifier allow? ---- */
+  reg('version-spec', function (host) {
+    var versions = ['2.28.0', '2.29.0', '2.30.0', '2.31.0', '2.31.1', '2.32.0', '2.32.3', '3.0.0', '3.1.0'];
+    var specs = ['>=2.30', '>=2.30,<3', '~=2.31', '~=2.31.0', '==2.31.1', '>=2.30,<3,!=2.32.3'];
+    var spec = specs[1];
+    var chips = el('div', { class: 'w-row' });
+    var row = el('div', { class: 'w-row', style: 'gap:6px;margin:10px 0' });
+    var out = el('div', { class: 'w-msg' });
+    function V(t) { var p = t.split('.').map(Number); while (p.length < 4) p.push(0); return p; }
+    function cmp(a, b) { for (var i = 0; i < 4; i++) { if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; } return 0; }
+    function ok(v, s) {
+      return s.split(',').every(function (c) {
+        var m = /^(==|!=|>=|<=|~=|>|<)(.+)$/.exec(c), t = m[2], r = cmp(V(v), V(t));
+        if (m[1] === '~=') { var p = t.split('.').map(Number); p.pop(); p[p.length - 1]++; return r >= 0 && cmp(V(v), V(p.join('.'))) < 0; }
+        return { '==': r === 0, '!=': r !== 0, '>=': r >= 0, '<=': r <= 0, '>': r > 0, '<': r < 0 }[m[1]];
+      });
+    }
+    function draw() {
+      chips.innerHTML = '';
+      chips.appendChild(el('span', { class: 'w-label', text: 'requests' }));
+      specs.forEach(function (s) { chips.appendChild(el('span', { class: 'w-chip' + (s === spec ? ' on' : ''), text: s, onclick: function () { spec = s; draw(); } })); });
+      row.innerHTML = '';
+      var allowed = versions.filter(function (v) { return ok(v, spec); });
+      var best = allowed[allowed.length - 1];
+      versions.forEach(function (v) {
+        var good = allowed.indexOf(v) >= 0;
+        row.appendChild(el('div', { class: 'w-cell' + (v === best ? ' on' : good ? ' ok' : ' dim'), style: 'min-width:64px;font-size:13px', text: v }));
+      });
+      out.textContent = allowed.length ? allowed.length + ' versions on PyPI fit "requests' + spec + '". pip installs the newest one: ' + best + '.' : 'No version fits: pip would stop with "No matching distribution found".';
+    }
+    host.appendChild(chips);
+    host.appendChild(row);
+    host.appendChild(out);
+    draw();
+  });
 })();

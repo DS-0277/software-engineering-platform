@@ -42,7 +42,7 @@ window.CHAPTERS = [
     id: 'advanced',
     title: 'Advanced Python',
     summary: 'Look under the hood: how memory and references work, async programming, metaprogramming, testing, performance and Big-O, and threads, processes and the GIL.',
-    lessons: ['memory', 'async', 'metaprogramming', 'testing', 'performance', 'concurrency']
+    lessons: ['memory', 'async', 'metaprogramming', 'testing', 'performance', 'concurrency', 'inside-cpython', 'packaging']
   },
   {
     id: 'capstone',

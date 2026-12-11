@@ -111,4 +111,8 @@
   // Expansion: new Chapter 6 lessons
   w('itertools', 'groupby: runs of equal keys', 'groupby-viz', 'groupby, sorted and unsorted');
   w('dates-times', 'Time zones', 'tz-slider', 'One moment, seven local times', 'Slide through a day in UTC and watch the local clocks.');
+
+  // Expansion: new Chapter 7 lessons
+  w('inside-cpython', 'Reading bytecode with dis', 'bytecode-stack-3d', 'The value stack in 3D', 'Step through CPython-style bytecode (slightly simplified) and watch values go on and off the stack.');
+  w('packaging', 'pip and version specifiers', 'version-spec', 'Which versions does pip pick?');
 })();
