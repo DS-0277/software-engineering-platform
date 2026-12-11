@@ -53,4 +53,10 @@
   w('foreign-keys', 'Deleting a parent row', 'cascade-lab', 'What happens to the children?', 'Pick an ON DELETE rule and delete Ada.');
   w('table-design', 'Many-to-many in SQL', 'er-diagram', 'The practice databases as diagrams', 'Pick a database to see its tables, keys and the links between them.');
   w('alter-table', 'Dropping a column', 'alter-diff', 'Before and after ALTER TABLE', 'Pick a change to see how the customers table would look afterwards.');
+
+  // Chapter 7: Changing data
+  w('update', 'The forgotten WHERE', 'update-preview', 'Which rows will this UPDATE touch?', 'Pick a condition, then tick "forget the WHERE".');
+  w('delete', 'Removing rows', 'delete-preview', 'Preview a DELETE', 'Red rows would be deleted. Preview with SELECT before you delete.');
+  w('upsert', 'Insert or update?', 'upsert-resolver', 'Conflicts, one row at a time', 'Send the incoming rows. Blue rows are new; highlighted rows were updated.');
+  w('transactions', 'SAVEPOINT', 'tx-timeline', 'A money transfer, as a transaction', 'Press the buttons in different orders and watch what everyone else can see.');
 })();

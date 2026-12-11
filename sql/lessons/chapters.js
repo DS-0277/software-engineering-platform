@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Creating Tables',
     summary: 'Design your own tables: types, constraints, foreign keys, tables that work together, and changing a schema safely.',
     lessons: ['create-table', 'constraints', 'foreign-keys', 'table-design', 'alter-table']
+  },
+  {
+    id: 'changing',
+    title: 'Changing Data',
+    summary: 'INSERT, UPDATE and DELETE (safely), upserts with ON CONFLICT, and transactions that make several changes all-or-nothing.',
+    lessons: ['insert', 'update', 'delete', 'upsert', 'transactions']
   }
 ];
