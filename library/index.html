@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Cache-Control" content="no-cache">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Code Library</title>
-  <link rel="stylesheet" href="library.css">
+  <script>document.write('<link rel="stylesheet" href="library.css?v=' + Date.now() + '">');</script>
+  <noscript><link rel="stylesheet" href="library.css"></noscript>
 </head>
 <body data-mode="idle">
   <canvas id="stage" aria-label="3D library room"></canvas>
@@ -108,10 +110,14 @@
   <div id="fade"></div>
 
   <script src="vendor/three.min.js"></script>
-  <script src="courses.js"></script>
-  <script src="angkor-wat.js"></script>
-  <script src="people.js"></script>
-  <script src="room.js"></script>
-  <script src="library.js"></script>
+  <script>
+    // Load the library's own files with a fresh stamp each time, so a browser never
+    // shows an old shelf list or room after an update (no hard refresh needed).
+    (function (v) {
+      ['courses.js', 'angkor-wat.js', 'people.js', 'room.js', 'library.js'].forEach(function (f) {
+        document.write('<script src="' + f + '?v=' + v + '"><\/script>');
+      });
+    })(Date.now());
+  </script>
 </body>
 </html>
