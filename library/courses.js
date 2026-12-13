@@ -58,7 +58,7 @@ window.LIBRARY_SECTIONS = [
     courses: [
       {
         id: 'software-architecture', title: 'Software Architecture', badge: 'SA', color: 0x4338ca,
-        blurb: 'Course 1 of 2. Quality attributes, structure, styles and decisions, with 3D traffic labs, design canvases and simulations. Chapters 1-10 ready; more chapters coming.',
+        blurb: 'Course 1 of 2. Quality attributes, structure, styles and decisions, with 3D traffic labs, design canvases and simulations. All 12 chapters ready.',
         href: '../software-architecture/index.html', ready: true
       },
       {

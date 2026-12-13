@@ -109,4 +109,14 @@
   w('plugin-platform', 'Add and remove plug-ins', 'plugin-board', 'Plug-ins in a sandbox', 'Install and remove plug-ins, try an outdated one and a greedy one, and make one hang.');
   w('event-retail', 'Watch an order flow', 'saga-story', 'An order saga with compensations', 'Step from the old synchronous chain to events, an orchestrated saga, a failure and a duplicate event.');
   w('saas-case', 'Cells: limit the blast radius', 'cells-story', 'From one deployment to cells', 'Step through a noisy neighbour, splitting into cells, a dedicated hospital cell and a bad deploy.');
+
+  // Chapter 11: Architecture interviews and career
+  w('arch-interview', 'A strong answer, minute by minute', 'interview-story', 'A strong 45-minute answer', 'Step through each phase of a strong answer to "our monolith slows three teams down".');
+  w('past-decision', 'Build a strong answer', 'decision-builder', 'Weak or strong?', 'Pick the stronger version of each part of the story and watch the interviewer\'s reaction.');
+  w('design-review', 'Role-play a review', 'review-roleplay', 'Defend the tracking design', 'Answer five questions from the review panel and watch its confidence.');
+  w('mock-interviews', 'Run a timed mock', 'mock-timer', 'Mock interview timer', 'Pick a mock, start the clock and work through each phase. Score yourself at the end.');
+  w('growing-architect', 'Watch the scope widen', 'career-story', 'From senior engineer to architect', 'Step through how the scope of one engineer\'s decisions grows over the years.');
+  w('capstone-ecommerce', 'Watch the platform evolve', 'evolution-story', 'Fernbrook over five years', 'Step through the platform\'s evolution, one decision record at a time.');
+  w('capstone-hospital', 'From events to contexts', 'hospital-story', 'From a sticky-note wall to a secure design', 'Step from event storming to contexts, a context map, security and fitness functions.');
+  w('capstone-learning', 'How a platform like this works', 'platform-story', 'Inside a static learning platform', 'Step through the architecture of a platform like the one you are using.');
 })();
