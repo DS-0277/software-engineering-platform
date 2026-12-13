@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Architecture Styles I: Single-Deployment Styles',
     summary: 'Styles that run as one deployable unit: layered, modular monolith, hexagonal and clean, pipeline, and microkernel, and how to choose between them.',
     lessons: ['layered', 'modular-monolith', 'hexagonal', 'pipeline', 'microkernel', 'compare-single']
+  },
+  {
+    id: 'styles-distributed',
+    title: 'Architecture Styles II: Distributed Styles',
+    summary: 'Styles whose parts run as separate processes over a network: the fallacies that come with that, service-based, SOA, microservices, event-driven, space-based and serverless, and how to choose.',
+    lessons: ['fallacies', 'service-based', 'soa', 'microservices', 'event-driven', 'space-based', 'serverless', 'choosing-style']
   }
 ];

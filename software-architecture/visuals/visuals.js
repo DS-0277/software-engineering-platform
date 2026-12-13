@@ -53,4 +53,18 @@
   w('microkernel', 'A core and its plug-ins', 'plugin-editor', 'An editor core with plug-ins', 'Tick plug-ins on and off. Try the buggy one too.');
   d('microkernel', 'Not just for desktop tools', 'microkernel-pic', 'A claims system as a microkernel', 'Regional rules and extra checks plug into a stable core.');
   w('compare-single', 'Side by side', 'style-ranker', 'Rank the styles by your priorities', 'Set how much each quality matters to you; the ranking updates.');
+
+  // Chapter 5: Distributed styles
+  w('fallacies', 'The eight fallacies', 'fallacy-story', 'From a function call to a network call', 'Step through what changes when one call starts crossing a network.');
+  w('service-based', 'Shared or split database', 'db-split-story', 'Shared database, split schema, separate store', 'Step through what a shared database gives you, what it costs, and the ways to soften it.');
+  w('soa', 'Orchestration and the enterprise', 'esb-story', 'Life with an enterprise service bus', 'Step through how a central bus helps reuse, then slows change and becomes a single point of failure.');
+  w('microservices', 'A city of services', 'city-story', 'A city of independent services', 'Deploy one service while the rest keep serving, lose one without stopping the city, and scale only the busy district.');
+  d('microservices', 'Choreography and orchestration', 'orch-chor', 'Orchestration and choreography', 'Left: one service directs the others in order. Right: services react to an event; no one is in charge.');
+  w('event-driven', 'Events through a broker', 'broker-story', 'From calls to events', 'Step through a slow consumer, a consumer that is down for an hour, and a new listener that needs no change to the publisher.');
+  d('event-driven', 'Broker and mediator', 'eda-topologies', 'Broker and mediator topologies');
+  d('space-based', 'The parts', 'space-parts', 'The parts of a space-based system', 'Requests are served from memory; the database is updated in the background.');
+  w('space-based', 'A ticket spike', 'spike-story', 'Surviving a ticket spike', 'Watch the database wall stop a normal design, then processing units with an in-memory grid scale out around it.');
+  d('serverless', 'Nothing running', 'faas-flow', 'What happens when an event arrives');
+  w('serverless', 'Always-on or pay per use', 'serverless-cost', 'Functions or servers: where the costs cross', 'Prices are illustrative. Switch between steady and spiky traffic and see how the crossover moves.');
+  w('choosing-style', 'A decision tree', 'style-tree', 'A decision tree for a starting style', 'Answer the questions for your system. The tree gives a starting point, not a final answer.');
 })();
