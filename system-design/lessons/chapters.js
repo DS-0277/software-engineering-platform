@@ -13,5 +13,11 @@ window.CHAPTERS = [
     title: 'The Request Path',
     summary: 'What happens between a tap and an answer: DNS, connections and handshakes, CDNs, proxies, and why geography sets a floor on latency.',
     lessons: ['request-life', 'dns', 'cdn', 'proxies', 'geography']
+  },
+  {
+    id: 'scaling',
+    title: 'Scaling the Service Tier',
+    summary: 'Bigger boxes or more boxes, stateless services and sessions, load-balancing algorithms, health checks and failover, autoscaling, and rate limiting.',
+    lessons: ['vertical-horizontal', 'stateless-sessions', 'load-balancing', 'health-checks', 'autoscaling', 'rate-limiting']
   }
 ];

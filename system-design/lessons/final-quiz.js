@@ -15,6 +15,11 @@ window.FINAL_QUIZ = {
     { q: 'Before migrating a record with a 24-hour TTL, you should…', options: ['Lower the TTL a day or more in advance', 'Raise it', 'Delete the record', 'Nothing'], answer: 0, explain: 'So caches pick up the short TTL before the switch.' },
     { q: 'A CDN\'s hit ratio is 30% and URLs carry tracking parameters. The likely fix is…', options: ['Remove those parameters from the cache key', 'A bigger origin', 'A lower TTL', 'Turn off TLS'], answer: 0, explain: 'Each variation is cached separately otherwise.' },
     { q: 'A reverse proxy works on behalf of…', options: ['Your servers', 'The users', 'The DNS root', 'The browser'], answer: 0, explain: 'Load balancers, gateways and CDN edges are reverse proxies.' },
-    { q: 'Light in fibre covers roughly how far per millisecond?', options: ['2 km', '200 km', '20,000 km', '300 km'], answer: 1, explain: 'About two-thirds of light speed in a vacuum.' }
+    { q: 'Light in fibre covers roughly how far per millisecond?', options: ['2 km', '200 km', '20,000 km', '300 km'], answer: 1, explain: 'About two-thirds of light speed in a vacuum.' },
+    { q: 'Why make web servers stateless?', options: ['So any copy can serve any request, enabling scale-out, failover and scale-in', 'To remove the database', 'To avoid TLS', 'To use less memory'], answer: 0, explain: 'Sessions go to a shared store or tokens.' },
+    { q: 'Requests vary from 5 ms to 5 s. Which balancing algorithm fits?', options: ['Least outstanding requests', 'Plain round robin', 'Hashing by IP', 'Alphabetical'], answer: 0, explain: 'It adapts to current load.' },
+    { q: 'Every server\'s health check calls the database. The database pauses for 3 s. Risk?', options: ['All servers are ejected at once', 'Nothing', 'Faster recovery', 'DNS fails'], answer: 0, explain: 'Keep checks local; fail open.' },
+    { q: 'Workers wait on an external API with CPU at 10% while the queue grows. Scale on…', options: ['Queue length or oldest job age', 'CPU', 'Disk', 'Memory'], answer: 0, explain: 'Scale on the real bottleneck signal.' },
+    { q: 'A token bucket of capacity 20 refilling 5/s allows…', options: ['Bursts up to 20, about 5 per second on average', 'Exactly 5 per second, never bursts', '20 per second', '100 per second'], answer: 0, explain: 'Capacity = burst; rate = average.' }
   ]
 };

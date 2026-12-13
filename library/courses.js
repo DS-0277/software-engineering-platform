@@ -63,7 +63,7 @@ window.LIBRARY_SECTIONS = [
       },
       {
         id: 'system-design', title: 'System Design', badge: 'SD', color: 0x0e7490,
-        blurb: 'Course 2 of 2. Scaling, caching, data at scale, queues, reliability and worked case studies, with 3D scenes and live simulations. Take Software Architecture first. Chapters 1-2 ready; more chapters coming.',
+        blurb: 'Course 2 of 2. Scaling, caching, data at scale, queues, reliability and worked case studies, with 3D scenes and live simulations. Take Software Architecture first. Chapters 1-3 ready; more chapters coming.',
         href: '../system-design/index.html', ready: true
       }
     ]
