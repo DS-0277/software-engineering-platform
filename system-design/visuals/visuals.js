@@ -19,4 +19,11 @@
   w('availability', 'Nines in minutes', 'nines-downtime', 'How much downtime is allowed?');
   w('availability', 'Series and parallel', 'chain-builder', 'Build a request path', 'Add parts in series, and run copies side by side, to see the availability of the whole path.');
   w('sd-canvas', 'The building blocks', 'blocks-story', 'The building blocks of system design', 'Step through the blocks, grouped by where they sit.');
+
+  // Chapter 2: The Request Path
+  w('request-life', 'Follow one request', 'request-story', 'One request from Berlin to Virginia', 'Step through each hop. The strip adds up the milliseconds.');
+  w('dns', 'Watch a lookup', 'dns-story', 'A DNS lookup, cold and warm', 'Step through who answers, and what gets cached where.');
+  w('cdn', 'Edges around the world', 'cdn-story', 'Edges, misses and an origin shield', 'Step through cold edges, warm edges, a new file, and the shield.');
+  w('proxies', 'Explore the chain', 'proxy-chain', 'What each layer does', 'Click a layer.');
+  w('geography', 'Pick two places', 'rtt-picker', 'Round trips between two places', 'Pick a user location and a server location.');
 })();
