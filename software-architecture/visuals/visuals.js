@@ -102,4 +102,11 @@
   w('evaluating', 'Build a utility tree', 'utility-tree', 'A utility tree for Lunchbox', 'Place each scenario under its quality attribute, then rate importance (I) and difficulty (D).');
   w('evolutionary', 'Debt with and without guard rails', 'debt-sim', 'Technical debt over two years', 'Change the time spent on debt and switch guard rails on, and watch features per month.');
   w('soft-skills', 'One decision, three audiences', 'pitch-story', 'The same decision, three ways', 'Step through one database decision explained to developers, a product manager and a finance director.');
+
+  // Chapter 10: Architecture case studies
+  w('startup-mvp', 'Which style fits?', 'style-fit', 'Team size, change and style', 'Move the sliders or pick a preset. The fit scores are a rough guide.');
+  w('legacy-modernisation', 'Watch the routes move', 'migration-story', 'Strangling a legacy insurance system', 'Step through four years of moving features off the old system, one reversible slice at a time.');
+  w('plugin-platform', 'Add and remove plug-ins', 'plugin-board', 'Plug-ins in a sandbox', 'Install and remove plug-ins, try an outdated one and a greedy one, and make one hang.');
+  w('event-retail', 'Watch an order flow', 'saga-story', 'An order saga with compensations', 'Step from the old synchronous chain to events, an orchestrated saga, a failure and a duplicate event.');
+  w('saas-case', 'Cells: limit the blast radius', 'cells-story', 'From one deployment to cells', 'Step through a noisy neighbour, splitting into cells, a dedicated hospital cell and a bad deploy.');
 })();

@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'Documenting and Deciding',
     summary: 'Communicating and governing an architecture: the C4 model, views and viewpoints, decision records, design docs and RFCs, evaluating a design, evolving it safely, and the people skills that make it all work.',
     lessons: ['c4-model', 'views', 'adrs', 'design-docs', 'evaluating', 'evolutionary', 'soft-skills']
+  },
+  {
+    id: 'case-studies',
+    title: 'Architecture Case Studies',
+    summary: 'Five end-to-end cases using the whole method (drivers, characteristics, candidate styles, an ADR, C4 diagrams, risks and evolution): a start-up MVP, a legacy modernisation, a plug-in platform, event-driven order processing and a multi-tenant SaaS product.',
+    lessons: ['startup-mvp', 'legacy-modernisation', 'plugin-platform', 'event-retail', 'saas-case']
   }
 ];
