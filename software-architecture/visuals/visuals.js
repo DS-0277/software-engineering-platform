@@ -30,4 +30,27 @@
   w('identifying', 'Reading clues', 'brief-highlighter', 'Find the clues in a brief');
   w('governing', 'Fitness functions in the pipeline', 'fitness-pipeline', 'A fitness function stops a shortcut', 'Press Next step to run three commits through the pipeline.');
   w('tradeoffs', 'Feel the tension', 'tradeoff-board', 'The trade-off board', 'Each slider is a design choice. The radar shows how the qualities react.');
+
+  // Chapter 3: Modularity and components
+  d('cohesion-coupling', 'Coupling: how much', 'coupling-ladder', 'Kinds of coupling, from loose to tight');
+  w('cohesion-coupling', 'Seeing the ripple', 'coupling-islands-3d', 'Modules as islands (3D)', 'Each island is a module, each bridge a dependency. Pick a design, then a change, and watch which islands rise.');
+  w('boundaries', 'Depend toward stability', 'dep-graph', 'Untangle the dependency graph', 'Red arrows are in a cycle; orange arrows point from a stable module to a more volatile one. Can you get everything grey?');
+  d('boundaries', 'Dependency inversion', 'dep-inversion', 'Dependency inversion', 'After: the pricing rules own the interface they need, and the adapter depends on it. A vendor change stops at the adapter.');
+  w('finding-components', 'Two ways to cut', 'partition-compare', 'The same shop, cut two ways', 'Switch between the two partitionings and pick a change request. Red components must change.');
+  w('conway', 'The law cuts both ways', 'conway-anim', 'Reorganise the teams', 'Pick a team structure and watch the code regroup around it.');
+  d('conway', 'Team Topologies', 'team-types', 'The four team types', 'Stream-aligned teams deliver; the other three types exist to make them faster.');
+  d('quantum', 'Static and dynamic coupling', 'quantum-pic', 'Where one quantum ends', 'A shared database binds two services into one quantum. Separate data and asynchronous events give independent quanta.');
+  w('quantum', 'Forces that merge', 'quantum-slider', 'Split a service: what changes?', 'Move the slider and flip the switches. Watch independence, latency, availability and operating work.');
+
+  // Chapter 4: Single-deployment styles
+  w('layered', 'The layers', 'layer-cake-3d', 'Send a request through the layer cake (3D)', 'Pick a request, then send it. Green layers did real work; grey ones only passed it on.');
+  d('layered', 'Closed and open layers', 'closed-open-layers', 'Closed and open layers');
+  w('modular-monolith', 'Same shop, two shapes', 'mono-explorer', 'Calls inside a modular monolith', 'Pick a call. Public APIs are open; internals and other modules\' tables are walled off.');
+  w('hexagonal', 'Driving and driven sides', 'hexagon-swap', 'Swap the adapters', 'Change the adapter on either side, then place an order. Watch what changes in the core.');
+  d('hexagonal', 'Clean architecture', 'clean-rings', 'The clean architecture rings');
+  d('pipeline', 'Pipes and filters', 'pipes-filters', 'A pipeline of filters');
+  w('pipeline', 'Order matters', 'pipeline-run', 'Reorder a log pipeline', 'Find an order that is correct, keeps emails private, and costs the least CPU.');
+  w('microkernel', 'A core and its plug-ins', 'plugin-editor', 'An editor core with plug-ins', 'Tick plug-ins on and off. Try the buggy one too.');
+  d('microkernel', 'Not just for desktop tools', 'microkernel-pic', 'A claims system as a microkernel', 'Regional rules and extra checks plug into a stable core.');
+  w('compare-single', 'Side by side', 'style-ranker', 'Rank the styles by your priorities', 'Set how much each quality matters to you; the ranking updates.');
 })();
