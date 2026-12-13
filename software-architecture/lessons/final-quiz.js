@@ -60,6 +60,13 @@ window.FINAL_QUIZ = {
     { q: 'Many clients with very different screens over the same data suggests…', options: ['gRPC to browsers', 'GraphQL or a BFF per client', 'FTP', 'One giant REST endpoint'], answer: 1, explain: 'Each client gets what it needs.' },
     { q: 'One-way live updates from server to browser are simplest with…', options: ['WebSockets', 'Server-sent events', 'Email', 'Short polling every 100 ms'], answer: 1, explain: 'SSE is one-way and reconnects itself.' },
     { q: 'Which change to a public API is breaking?', options: ['Adding an optional response field', 'Renaming a response field', 'Adding an endpoint', 'Adding an optional query parameter'], answer: 1, explain: 'Old clients read the old name.' },
-    { q: 'A service mesh sidecar typically provides…', options: ['Business rules', 'mTLS, retries, timeouts and call metrics', 'A database', 'The user interface'], answer: 1, explain: 'Without changing service code.' }
+    { q: 'A service mesh sidecar typically provides…', options: ['Business rules', 'mTLS, retries, timeouts and call metrics', 'A database', 'The user interface'], answer: 1, explain: 'Without changing service code.' },
+    { q: 'In STRIDE, credential stuffing is mainly…', options: ['Tampering', 'Spoofing', 'Repudiation', 'Denial of service'], answer: 1, explain: 'Pretending to be the user.' },
+    { q: 'Where should "may this agent refund this order?" be checked?', options: ['Only in the UI', 'In the service that owns orders, on every request', 'Only at login', 'In the CDN'], answer: 1, explain: 'Authorize close to the data.' },
+    { q: 'What does PKCE protect in the authorization code flow?', options: ['The password', 'A stolen authorization code being exchanged by someone else', 'The database', 'Rate limits'], answer: 1, explain: 'Only the app with the verifier can finish.' },
+    { q: 'Zero trust mainly limits…', options: ['Network speed', 'Lateral movement after a breach (blast radius)', 'Number of users', 'Logging'], answer: 1, explain: 'No trusted inside.' },
+    { q: 'Tokenising card numbers with a payment provider means…', options: ['Cards are stored twice', 'Your systems hold tokens, so a breach does not leak cards', 'Faster queries', 'No TLS needed'], answer: 1, explain: 'Keep less.' },
+    { q: 'In a pooled multi-tenant database, isolation is best enforced by…', options: ['Developers remembering WHERE clauses', 'Central enforcement such as row-level security', 'Separate servers', 'Longer passwords'], answer: 1, explain: 'One place, always on.' },
+    { q: 'The cheapest place to drop flood traffic is…', options: ['The database', 'The edge (CDN, DDoS protection, WAF)', 'The application', 'The browser'], answer: 1, explain: 'Reject early.' }
   ]
 };
