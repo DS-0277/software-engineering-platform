@@ -53,7 +53,21 @@ window.LIBRARY_SECTIONS = [
   { id: 'security', title: 'Cybersecurity', blurb: 'Protect systems, data and people.', courses: [] },
   { id: 'pm', title: 'Project Management', blurb: 'Plan work, lead teams and deliver on time.', courses: [] },
   { id: 'design', title: 'UX/UI Design', blurb: 'Design products that are useful, usable and beautiful.', courses: [] },
-  { id: 'architecture', title: 'System Design and Software Architecture', short: 'System Design', blurb: 'Structure large systems that scale and last.', courses: [] },
+  {
+    id: 'architecture', title: 'System Design and Software Architecture', short: 'System Design', blurb: 'Structure large systems that scale and last.',
+    courses: [
+      {
+        id: 'software-architecture', title: 'Software Architecture', badge: 'SA', color: 0x4338ca,
+        blurb: 'Course 1 of 2. Quality attributes, structure, styles and decisions, with 3D traffic labs, design canvases and simulations. Chapters 1-2 ready; more chapters coming.',
+        href: '../software-architecture/index.html', ready: true
+      },
+      {
+        id: 'system-design', title: 'System Design', badge: 'SD', color: 0x0e7490,
+        blurb: 'Course 2 of 2. Scaling, caching, data at scale, queues, reliability and worked case studies. Take Software Architecture first.',
+        href: '../system-design/index.html', ready: false
+      }
+    ]
+  },
   { id: 'business', title: 'Business Concepts', blurb: 'How companies work: strategy, finance, marketing and the products they sell.', courses: [] },
   { id: 'robotics', title: 'Robotics, Drones, IoT & Autonomous Systems', wrap: true, blurb: 'Software that moves, senses and decides: robots, drones, connected devices and self-driving systems.', courses: [] },
   { id: 'misc', title: 'Miscellaneous', blurb: 'Everything else worth learning.', courses: [] }

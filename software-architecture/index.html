@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Architecture Course: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../design-kit/design-kit.css">
+</head>
+<body class="lang-arch">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    window.COURSE = {
+      lang: 'js',
+      langLabel: 'JavaScript',
+      codeLabel: 'JavaScript',
+      logo: 'SA',
+      logoClass: 'arch',
+      name: 'Software Architecture',
+      subtitle: 'Course 1 of 2',
+      title: 'Software Architecture Course',
+      heroTitle: 'Learn software architecture, from first ideas to real decisions',
+      homeLine: 'Every lesson has ideas to explore with interactive diagrams and 3D scenes, practice tasks where you design and decide, a quiz, and a project.',
+      homeNote: '<b>Course 1 of 2</b> on the System Design &amp; Software Architecture shelf. Take this one first, then the System Design course.',
+      storeKey: 'softwarearchitecture.progress.v1',
+      libraryHref: '../library/index.html',
+      printHint: 'Use console.log(...) to see values.',
+      practiceIntro: '<p><b>How this works:</b> most tasks here are not code. You <b>design</b> on a canvas, <b>sort</b> and <b>order</b> cards, <b>estimate</b> numbers, run <b>simulations</b> and <b>write</b> short decisions. Each task tells you how it is checked. A few tasks ask for a little JavaScript, with a Run button and checks, like the language courses. Your work is saved automatically.</p>',
+      projectIntro: '<p><b>Project time!</b> Now you use the whole lesson on a bigger, realistic task. Take it one step at a time; your work is saved as you go.</p>',
+      playgroundLabel: 'Design Studio',
+      playgroundIcon: '◇',
+      playgroundCard: 'Draw any system, then run traffic through it in the 3D lab and break parts of it. No checks, no pressure.',
+      playgroundMeta: 'Your design is saved automatically',
+      renderPlayground: function (page, store) { window.DK.studio(page, store); },
+      playgroundLead: '',
+      playgroundStart: ''
+    };
+  </script>
+  <script src="../runner.js"></script>
+  <script src="../editor.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/design-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/ch01-foundations/01-what-is-architecture.js"></script>
+  <script src="lessons/ch01-foundations/02-architect-role.js"></script>
+  <script src="lessons/ch01-foundations/03-requirements.js"></script>
+  <script src="lessons/ch01-foundations/04-diagrams.js"></script>
+  <script src="lessons/ch01-foundations/05-arch-and-system-design.js"></script>
+  <script src="lessons/ch02-quality/01-quality-map.js"></script>
+  <script src="lessons/ch02-quality/02-operational.js"></script>
+  <script src="lessons/ch02-quality/03-maintainability.js"></script>
+  <script src="lessons/ch02-quality/04-identifying.js"></script>
+  <script src="lessons/ch02-quality/05-governing.js"></script>
+  <script src="lessons/ch02-quality/06-tradeoffs.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script src="../python/visuals/kit.js"></script>
+  <script src="../design-kit/core.js"></script>
+  <script src="../design-kit/canvas.js"></script>
+  <script src="../design-kit/lab.js"></script>
+  <script src="../design-kit/exercises.js"></script>
+  <script src="../design-kit/studio.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/diagrams.js"></script>
+  <script src="visuals/widgets-ch1.js"></script>
+  <script src="visuals/widgets-ch2.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>
