@@ -43,6 +43,16 @@ window.FINAL_QUIZ = {
     { q: 'Exponential backoff with jitter prevents…', options: ['Synchronised retry waves', 'All failures', 'Timeouts', 'Data loss'], answer: 0, explain: 'Spread retries in time.' },
     { q: 'An open circuit breaker should usually be paired with…', options: ['A fallback', 'More retries', 'A longer timeout', 'A restart'], answer: 0, explain: 'Give users something useful.' },
     { q: 'A 3-node consensus cluster tolerates…', options: ['1 failure', '2 failures', '0 failures', '3 failures'], answer: 0, explain: '2 of 3 is still a majority.' },
-    { q: 'RPO is…', options: ['The data loss you can accept, measured in time', 'The downtime you can accept', 'Requests per operation', 'A region name'], answer: 0, explain: 'Recovery point.' }
+    { q: 'RPO is…', options: ['The data loss you can accept, measured in time', 'The downtime you can accept', 'Requests per operation', 'A region name'], answer: 0, explain: 'Recovery point.' },
+    { q: 'Which signal best answers "where did the time go in this request"?', options: ['A trace', 'A metric', 'A log line', 'A backup'], answer: 0, explain: 'Spans across services.' },
+    { q: 'A 99.9% SLO over 30 days allows about…', options: ['43 minutes of downtime', '4 minutes', '7 hours', '3 days'], answer: 0, explain: '0.1% of 43,200 minutes.' },
+    { q: 'A canary release limits damage by…', options: ['Sending a small share of traffic to the new version first', 'Deploying at night', 'Skipping tests', 'Using bigger servers'], answer: 0, explain: 'Compare and promote or roll back.' },
+    { q: 'Capacity planning should be based on…', options: ['Forecast peaks, measured limits and lead time', 'Average traffic', 'Guesses', 'Last week only'], answer: 0, explain: 'Start before you need it.' },
+    { q: 'A good measure of cost efficiency is…', options: ['Cost per order or per active user', 'Total bill only', 'Number of servers', 'Lines of code'], answer: 0, explain: 'Unit cost.' },
+    { q: 'A URL shortener can generate unique codes without coordinating on every request by…', options: ['Giving each server a reserved block of ids', 'Locking a global counter per request', 'Using random 3-character codes', 'Asking the database for the max id'], answer: 0, explain: 'Hand out id ranges once per block.' },
+    { q: 'Three gateways each enforce 100 req/min alone. A client spread across them can get…', options: ['About 300 req/min', '100 req/min', '33 req/min', 'Unlimited'], answer: 0, explain: 'Each sees only a third of the traffic.' },
+    { q: 'The usual fix for the celebrity problem in a news feed is…', options: ['Pull celebrity posts at read time, push the rest', 'Fan out faster', 'Drop celebrity followers', 'Cache nothing'], answer: 0, explain: 'The hybrid model.' },
+    { q: 'Chat messages in one conversation are ordered by…', options: ['A per-conversation sequence number', 'Client clocks', 'Arrival order at any gateway', 'Message size'], answer: 0, explain: 'The server assigns it when storing.' },
+    { q: 'A crawler stays polite mainly by…', options: ['Per-host queues with delays and respecting robots.txt', 'Fetching faster', 'Using more IPs', 'Ignoring errors'], answer: 0, explain: 'Never hammer one site.' }
   ]
 };
