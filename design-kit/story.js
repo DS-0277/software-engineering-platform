@@ -141,7 +141,46 @@
     }
   };
 
-  DK.story = function (host, cfg) {
+  // the colour style of the 3D scenes: 'classic' (warm cream, Chapters 1-5) or 'vivid' (bright, Chapter 6 on).
+  // A learner's choice is saved and used by every scene; without one, each scene uses the style it was made for.
+  DK.theme = {
+    KEY: 'designkit.theme.v1',
+    get: function () { try { var t = localStorage.getItem(DK.theme.KEY); return t === 'vivid' || t === 'classic' ? t : null; } catch (e) { return null; } },
+    set: function (t) { try { localStorage.setItem(DK.theme.KEY, t); } catch (e) { /* private mode */ } window.dispatchEvent(new CustomEvent('dk-theme', { detail: t })); },
+    // a scene made for one style, shown in the other: soften its own colours towards cream
+    soften: function (col) {
+      var a = 0.45, c = 0xf4efe4, ch = function (sh) { return Math.round(((col >> sh) & 255) * (1 - a) + ((c >> sh) & 255) * a) << sh; };
+      return ch(16) | ch(8) | ch(0);
+    },
+    button: function (vivid, onPick) {
+      return el('button', { type: 'button', class: 'dk-st-btn dk-theme-btn', title: vivid ? 'Switch to the classic colours' : 'Switch to the vivid colours', 'aria-label': vivid ? 'Switch to the classic colours' : 'Switch to the vivid colours', text: '🎨', onclick: function () { DK.theme.set(vivid ? 'classic' : 'vivid'); if (onPick) onPick(); } });
+    }
+  };
+
+  // DK.story keeps the scene's settings so it can rebuild itself, on the same step, when the colour style changes
+  DK.story = function (host, cfg0) {
+    var keep = JSON.stringify(cfg0), made = null;
+    function build(start) {
+      var cfg = JSON.parse(keep), own = cfg.theme === 'vivid' ? 'vivid' : 'classic', th = DK.theme.get() || own;
+      cfg.theme = th;
+      if (own === 'vivid' && th === 'classic') {
+        Object.keys(cfg.nodes || {}).forEach(function (id) { if (cfg.nodes[id].color != null) cfg.nodes[id].color = DK.theme.soften(cfg.nodes[id].color); });
+        Object.keys(cfg.zones || {}).forEach(function (id) { if (cfg.zones[id].color != null) cfg.zones[id].color = DK.theme.soften(cfg.zones[id].color); });
+      }
+      var old = made && made.box;
+      made = storyOnce(host, cfg, start || 0);
+      if (old && old.parentNode) { old.parentNode.insertBefore(made.box, old); old.parentNode.removeChild(old); }
+    }
+    function onTheme() {
+      if (!made || !made.box.isConnected) { window.removeEventListener('dk-theme', onTheme); return; }
+      build(made.step);
+    }
+    window.addEventListener('dk-theme', onTheme);
+    build(0);
+    return { go: function (i) { made.go(i); }, get step() { return made.step; } };
+  };
+
+  function storyOnce(host, cfg, start) {
     var steps = cfg.steps || [];
     var cur = 0, paused = false, reframe = null;
     var vivid = cfg.theme === 'vivid';
@@ -173,7 +212,7 @@
       el('span', { html: '<i style="background:#22c55e"></i>response' }),
       el('span', { html: '<i style="background:#ef4444"></i>failed' }),
       el('span', { html: '<i style="background:#ec4899"></i>event' }),
-      el('span', { class: 'dk-st-ctl' }, [replay, pause, full])
+      el('span', { class: 'dk-st-ctl' }, [DK.theme.button(vivid), replay, pause, full])
     ]);
     box.appendChild(legend);
 
@@ -424,7 +463,7 @@
       else if (box.requestFullscreen) box.requestFullscreen();
     });
     if (!S) stage.appendChild(el('p', { class: 'w-note', text: '(3D is not available in this browser; the steps and numbers still work.)' }));
-    go(0);
-    return { go: go, get step() { return cur; } };
+    go(start);
+    return { box: box, go: go, get step() { return cur; } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
