@@ -93,4 +93,13 @@
   w('protecting-data', 'Follow the card number', 'card-flow', 'Where is the card number readable?', 'Switch protections on and off and watch each hop.');
   w('multi-tenancy', 'Compare the models', 'tenancy-compare', 'Silo, bridge or pool', 'Pick a model and move the slider to change the number of tenants. Numbers are illustrative.');
   w('abuse-resistance', 'A flood hits the shop', 'ddos-story', 'Layers against a flood', 'Step through a botnet flood with no protection, then with an edge network and rate limits.');
+
+  // Chapter 9: Documenting and deciding
+  w('c4-model', 'Zoom into Lunchbox', 'c4-story', 'Four zoom levels of one system', 'Step from the system context down to the containers, the components of the API, and the code.');
+  w('views', 'One system, five views', 'view-switcher', 'Lunchbox through each view', 'Switch views. Each one says who reads it and which question it answers.');
+  w('adrs', 'Watch the log evolve', 'adr-log', 'Four years of decision records', 'Step through the Lunchbox decision log as old records are superseded, never rewritten.');
+  w('design-docs', 'Read an annotated design doc', 'design-doc', 'A design doc for group orders', 'Click each part of the document to see why it works and the usual mistake.');
+  w('evaluating', 'Build a utility tree', 'utility-tree', 'A utility tree for Lunchbox', 'Place each scenario under its quality attribute, then rate importance (I) and difficulty (D).');
+  w('evolutionary', 'Debt with and without guard rails', 'debt-sim', 'Technical debt over two years', 'Change the time spent on debt and switch guard rails on, and watch features per month.');
+  w('soft-skills', 'One decision, three audiences', 'pitch-story', 'The same decision, three ways', 'Step through one database decision explained to developers, a product manager and a finance director.');
 })();
