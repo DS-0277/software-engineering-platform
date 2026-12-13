@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Caching',
     summary: 'Cache layers from browser to database, caching patterns, hit rates and eviction, invalidation and stale data, distributed caches and consistent hashing, and how caches fail.',
     lessons: ['cache-layers', 'cache-patterns', 'hit-rate', 'invalidation', 'distributed-cache', 'cache-failures']
+  },
+  {
+    id: 'data-scale',
+    title: 'Data at Scale',
+    summary: 'Storage as infrastructure: choosing stores, index trade-offs, replication, quorums, sharding, rebalancing, CAP and consistency models, and transactions across services with sagas.',
+    lessons: ['choosing-storage', 'indexes-tradeoffs', 'replication', 'quorums', 'sharding', 'rebalancing', 'cap-consistency', 'sagas']
   }
 ];
