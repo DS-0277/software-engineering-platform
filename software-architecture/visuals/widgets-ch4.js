@@ -5,68 +5,39 @@
   'use strict';
   var tabs = function (host, names, onPick, start) { return window.awTabs(host, names, onPick, start); };
 
-  /* -------------------------------------------------- 4.1 the layer cake (3D) */
+  /* -------------------------------------------------- 4.1 the layer cake (step-by-step 3D) */
   reg('layer-cake-3d', function (host) {
-    var LAYERS = [['Presentation', 0x2563eb], ['Business', 0x7c3aed], ['Persistence', 0xd97706], ['Database', 0x059669]];
-    var REQS = [
-      { name: 'Place an order', path: [0, 1, 2, 3], work: [1, 1, 1, 1], text: 'Every layer does real work: the page takes input, business checks stock and prices, persistence saves, the database stores. This is the style working as intended.' },
-      { name: 'Get customer by ID (sinkhole)', path: [0, 1, 2, 3], work: [1, 0, 1, 1], text: 'The business layer only passes the request on. A few of these are normal; if most requests look like this, the layers are costing more than they give.' },
-      { name: 'Shortcut: page reads the database code directly', path: [0, 2, 3], work: [1, 0, 1, 1], skip: true, text: 'The page skips the closed business layer. It is faster to write, but any rule added to the business layer (permissions, hiding blocked customers) is silently bypassed.' }
-    ];
-    var top = el('div');
-    host.appendChild(top);
-    var S = window.scene3d ? window.scene3d(host, { height: 340, distance: 13, rotX: 0.38, rotY: -0.6, sway: false, hint: 'Drag to turn' }) : null;
-    var info = el('div', { class: 'aw-panel' });
-    var go = el('button', { type: 'button', class: 'btn small primary', text: 'Send the request ▶' });
-    host.appendChild(el('div', { class: 'w-row' }, [go]));
-    host.appendChild(info);
-    var slabs = [], ball = null, T = S && S.THREE, cur = 0, running = false;
-    function yOf(i) { return 3 - i * 1.35; }
-    if (S) {
-      LAYERS.forEach(function (L, i) {
-        var m = i === 3 ? new T.Mesh(new T.CylinderGeometry(2.2, 2.2, 0.9, 40), S.mat(L[1]).clone()) : new T.Mesh(new T.BoxGeometry(6, 0.9, 3.4), S.mat(L[1], 0.88).clone());
-        m.position.set(0, yOf(i), 0); S.root.add(m); slabs.push(m);
-        S.label(L[0], [3.9, yOf(i), 0], 'small');
-      });
-      ball = S.sphere(0.32, 0xfacc15); ball.position.set(-4, 4.6, 0);
-      S.setTarget(0, 1, 0);
-    }
-    function reset() {
-      slabs.forEach(function (m, i) { m.material.color.setHex(LAYERS[i][1]); m.material.emissive && m.material.emissive.setHex(0); });
-      if (ball) ball.position.set(-4, 4.6, 0);
-    }
-    function run() {
-      if (running) return;
-      var R = REQS[cur];
-      reset();
-      if (!S) { info.innerHTML = R.text; return; }
-      running = true;
-      var steps = R.path.concat(R.path.slice(0, -1).reverse());
-      var p = Promise.resolve();
-      p = p.then(function () { return S.moveTo(ball, R.skip ? -1.2 : 0, yOf(0) + 0.75, 1.9, 400); });
-      steps.forEach(function (li, k) {
-        p = p.then(function () {
-          var x = R.skip && li === 2 ? 0 : 0;
-          return S.moveTo(ball, x, yOf(li) + (k === 0 ? 0.75 : 0), 1.9, 420);
-        }).then(function () {
-          var did = R.work[li];
-          slabs[li].material.emissive.setHex(did ? 0x1f7a3a : 0x555555);
-          if (!did) slabs[li].material.color.setHex(0x9ca3af);
-          return S.tween(180, function () {});
-        });
-      });
-      if (R.skip) {
-        p = p.then(function () { slabs[1].material.color.setHex(0xfca5a5); });
-      }
-      p.then(function () { return S.moveTo(ball, 4, 4.6, 0, 450); }).then(function () {
-        running = false;
-        var used = R.path.length, worked = R.path.filter(function (i) { return R.work[i]; }).length;
-        info.innerHTML = '<b>' + esc(R.name) + '</b>: passed ' + used + ' of 4 layers; ' + worked + ' did real work.' + (R.skip ? ' <span class="aw-pill bad">Business layer skipped</span>' : '') + '<br>' + R.text;
-      });
-    }
-    go.addEventListener('click', run);
-    tabs(top, REQS.map(function (r) { return r.name; }), function (i) { cur = i; reset(); info.innerHTML = 'Press <b>Send the request</b> and watch which layers light up green (real work) or grey (pass-through).'; });
-    if (!S) host.insertBefore(el('p', { class: 'w-note', text: '(3D is not available in this browser; the explanations still work.)' }), info);
+    var PATH = ['users', 'pres', 'bus', 'pers', 'db'];
+    DK.story(host, {
+      height: 380, minSpan: 12,
+      nodes: {
+        users: { label: 'users', kind: 'crowd', x: -1.5, z: 4.2, scale: 0.8 },
+        pres: { label: 'Presentation', kind: 'slab', color: 0xbfdbfe, x: 0, z: 0, y: 4.2, labelAt: 'right' },
+        bus: { label: 'Business', kind: 'slab', color: 0xddd6fe, x: 0, z: 0, y: 2.8, labelAt: 'right' },
+        pers: { label: 'Persistence', kind: 'slab', color: 0xfde68a, x: 0, z: 0, y: 1.4, labelAt: 'right' },
+        db: { label: 'Database', kind: 'db', x: 0, z: 0, labelAt: 'right' }
+      },
+      links: [['users', 'pres']],
+      stats: [{ id: 'req', label: 'Request', icon: '✉' }, { id: 'passed', label: 'Layers passed', icon: '⇣' }, { id: 'work', label: 'Did real work', icon: '✓' }],
+      steps: [
+        { title: 'Four closed layers', tag: 'SETUP',
+          flows: [{ path: PATH, rate: 1, reply: true }],
+          stats: { req: '–', passed: '4', work: '–' },
+          html: '<p>Each request travels down through every layer and the answer travels back up. The layers are <b>closed</b>: a layer may only call the one directly below it.</p>' },
+        { title: 'Place an order', tag: 'REQUEST 1', state: { pres: 'work', bus: 'work', pers: 'work', db: 'work' },
+          flows: [{ path: PATH, rate: 1.2, reply: true }],
+          stats: { req: 'place an order', passed: '4', work: ['4', 'ok'] },
+          html: '<p>Every layer does real work: the page takes input, business checks stock and prices, persistence saves, the database stores. This is the style working as intended.</p>' },
+        { title: 'Get customer by ID', tag: 'SINKHOLE', state: { pres: 'work', bus: 'pass', pers: 'work', db: 'work' },
+          flows: [{ path: PATH, rate: 1.2, reply: true }],
+          stats: { req: 'get customer by ID', passed: '4', work: ['3', 'warn'] },
+          html: '<p>The business layer only passes the request on. A few of these are normal; if <b>most</b> requests look like this (the <b>sinkhole anti-pattern</b>), the layers cost more than they give.</p>' },
+        { title: 'A shortcut', tag: 'SKIP', state: { pres: 'work', bus: 'bad', pers: 'work', db: 'work' },
+          flows: [{ path: ['users', 'pres', 'pers', 'db'], rate: 1.2, reply: true }],
+          stats: { req: 'page reads data code directly', passed: ['3', 'bad'], work: '3' },
+          html: '<p>The page calls the persistence code directly and <b>skips the closed business layer</b>. Faster to write, but any rule added to the business layer later (permissions, hiding blocked customers) is silently bypassed.</p>' }
+      ]
+    });
   });
 
   /* -------------------------------------------------- 4.2 modular monolith: allowed and blocked calls */

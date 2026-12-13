@@ -167,3 +167,5 @@
 @media (max-width: 640px) { .dk-st-stats { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; } .dk-st-stat { flex-basis: auto; min-width: 0; } .dk-st-stat b { overflow-wrap: anywhere; } .dk-st-card h4 { font-size: 17px; } .dk-st-label { font-size: 10px !important; padding: 1px 5px !important; } }
 svg.dg .b.pink { fill: #fdeef6; stroke: #be185d; }
 @media (max-width: 640px) { .dk-st-label small, .dk-st-label .sub { display: none; } }
+.w3d .w3d-label.dk-st-badge.change { background: #ea580c; } .w3d .w3d-label.dk-st-badge.check { background: #ca8a04; }
+.w3d .w3d-label.dk-st-badge.work { background: #16a34a; } .w3d .w3d-label.dk-st-badge.pass { background: #78716c; } .w3d .w3d-label.dk-st-badge.bad { background: #dc2626; }

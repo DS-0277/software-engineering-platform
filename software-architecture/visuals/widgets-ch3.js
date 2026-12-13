@@ -5,121 +5,46 @@
   'use strict';
   var tabs = function (host, names, onPick, start) { return window.awTabs(host, names, onPick, start); };
 
-  /* -------------------------------------------------- 3.1 modules as islands joined by bridges (3D) */
+  /* -------------------------------------------------- 3.1 modules as islands: how far a change ripples (step-by-step 3D) */
   reg('coupling-islands-3d', function (host) {
-    var ISLES = {
-      checkout: ['Checkout', -5, -2.5], orders: ['Orders', 0, -4], catalogue: ['Catalogue', 5, -2.5],
-      shipping: ['Shipping', -5, 3], billing: ['Billing', 0, 4.5], reports: ['Reports', 5, 3],
-      table: ['Shared orders table', 0, 0.3]
-    };
-    var MODES = [
-      {
-        name: 'Tangled: shared table',
-        text: 'Five modules read and write the same orders table directly (common coupling).',
-        isles: ['checkout', 'orders', 'catalogue', 'shipping', 'billing', 'reports', 'table'],
-        bridges: [['checkout', 'table'], ['orders', 'table'], ['shipping', 'table'], ['billing', 'table'], ['reports', 'table'], ['checkout', 'catalogue'], ['reports', 'billing']],
-        changes: [
-          { name: 'Rename a column in the orders data', hit: { table: 1, checkout: 1, orders: 1, shipping: 1, billing: 1, reports: 1 } },
-          { name: 'Change the tax rules in Billing', hit: { billing: 1, reports: 2 } },
-          { name: 'Add a field to products', hit: { catalogue: 1, checkout: 2 } }
-        ]
+    var ALL = ['checkout', 'orders', 'catalogue', 'shipping', 'billing', 'reports'];
+    DK.story(host, {
+      height: 360, layout: 'screen',
+      nodes: {
+        checkout: { label: 'Checkout', x: -5, z: -2.3 }, orders: { label: 'Orders', x: 0, z: -3.2 }, catalogue: { label: 'Catalogue', x: 5, z: -2.3 },
+        shipping: { label: 'Shipping', x: -5, z: 2.3 }, billing: { label: 'Billing', x: 0, z: 3.2 }, reports: { label: 'Reports', x: 5, z: 2.3 },
+        table: { label: 'Shared orders table', kind: 'db', x: 0, z: 0 }
       },
-      {
-        name: 'Loosened: explicit interface',
-        text: 'The orders data now lives inside Orders. Others call a small Orders interface (data coupling).',
-        isles: ['checkout', 'orders', 'catalogue', 'shipping', 'billing', 'reports'],
-        bridges: [['checkout', 'orders'], ['shipping', 'orders'], ['billing', 'orders'], ['reports', 'orders'], ['checkout', 'catalogue'], ['reports', 'billing']],
-        changes: [
-          { name: 'Rename a column in the orders data', hit: { orders: 1 } },
-          { name: 'Change the tax rules in Billing', hit: { billing: 1, reports: 2 } },
-          { name: 'Add a field to products', hit: { catalogue: 1 } }
-        ]
-      }
-    ];
-    var mode = 0, change = -1;
-    var top = el('div');
-    host.appendChild(top);
-    var S = window.scene3d ? window.scene3d(host, { height: 340, distance: 18, rotX: 0.85, rotY: -0.15, sway: false, hint: 'Drag to turn' }) : null;
-    var changeRow = el('div', { class: 'aw-tabs' });
-    host.appendChild(changeRow);
-    var info = el('div', { class: 'aw-panel' });
-    host.appendChild(info);
-    var meshes = {}, labels = {}, bridgeObjs = [];
-    var T = S && S.THREE;
-    if (S) {
-      var sea = new T.Mesh(new T.PlaneGeometry(80, 60), new T.MeshStandardMaterial({ color: 0xdbeafe, roughness: 1 }));
-      sea.rotation.x = -Math.PI / 2; sea.position.y = -0.3; S.root.add(sea);
-      Object.keys(ISLES).forEach(function (k) {
-        var I = ISLES[k];
-        var r = k === 'table' ? 1.5 : 1.7;
-        var m = new T.Mesh(new T.CylinderGeometry(r, r * 1.15, 0.6, 32), new T.MeshStandardMaterial({ color: k === 'table' ? 0x059669 : 0x7c3aed, roughness: 0.6 }));
-        m.position.set(I[1], 0, I[2]);
-        S.root.add(m);
-        var hut = S.box(0.9, 0.7, 0.9, 0xffffff); hut.position.set(0, 0.65, 0); m.add(hut);
-        meshes[k] = m;
-        labels[k] = S.label(I[0], [I[1], 1.6, I[2]], 'small');
-        labels[k].follow = m; labels[k].offset = new T.Vector3(0, 1.5, 0);
-      });
-    }
-    if (S) {
-      var fit = function () { var w = S.wrap.clientWidth; if (w) S.setDistance(18 * Math.min(2.2, Math.max(1, 1.6 / (w / 340)))); };
-      requestAnimationFrame(fit); setTimeout(fit, 300); window.addEventListener('resize', fit);
-    }
-    var t0 = 0;
-    if (S) S.onFrame(function (now) {
-      var M = MODES[mode], hit = change >= 0 ? M.changes[change].hit : {};
-      Object.keys(meshes).forEach(function (k) {
-        var m = meshes[k], lvl = hit[k] || 0;
-        var goal = lvl === 1 ? 0.9 + Math.sin(now / 160) * 0.12 : lvl === 2 ? 0.45 : 0;
-        m.position.y += (goal - m.position.y) * 0.15;
-      });
-      bridgeObjs.forEach(function (b) {
-        var a = meshes[b.a].position, c = meshes[b.b].position;
-        var mid = new T.Vector3((a.x + c.x) / 2, (a.y + c.y) / 2 + 0.1, (a.z + c.z) / 2);
-        var dir = new T.Vector3().subVectors(c, a), len = dir.length();
-        b.mesh.position.copy(mid);
-        b.mesh.scale.set(1, 1, Math.max(0.01, len - 3));
-        b.mesh.lookAt(c.x, c.y + 0.1, c.z);
-        if (b.strain) b.mesh.position.y += Math.sin(now / 90 + b.phase) * 0.06;
-      });
-      t0 = now;
+      links: [['checkout', 'table'], ['orders', 'table'], ['shipping', 'table'], ['billing', 'table'], ['reports', 'table'], ['checkout', 'catalogue'], ['reports', 'billing'],
+        ['checkout', 'orders'], ['shipping', 'orders'], ['billing', 'orders'], ['reports', 'orders']],
+      stats: [{ id: 'cpl', label: 'Coupling', icon: '⛓' }, { id: 'chg', label: 'Modules that must change', icon: '✎' }, { id: 'chk', label: 'Modules to re-test', icon: '🔍' }],
+      steps: [
+        { title: 'Tangled: one shared table', tag: 'DESIGN A', show: ALL.concat('table'), links: [0, 1, 2, 3, 4, 5, 6],
+          flows: [{ path: ['checkout', 'table'], rate: 0.8, reply: true }, { path: ['shipping', 'table'], rate: 0.8, reply: true }, { path: ['billing', 'table'], rate: 0.8, reply: true }, { path: ['reports', 'table'], rate: 0.6, reply: true }],
+          stats: { cpl: ['common (shared data)', 'bad'], chg: '–', chk: '–' },
+          html: '<p>Five modules read and write the same <b>orders table</b> directly. Each bridge is a dependency. This is <b>common coupling</b>: everyone depends on the shape of one piece of data.</p>' },
+        { title: 'Rename a column', tag: 'CHANGE', show: ALL.concat('table'), links: [0, 1, 2, 3, 4, 5, 6],
+          state: { table: 'change', checkout: 'change', orders: 'change', shipping: 'change', billing: 'change', reports: 'change' },
+          stats: { cpl: ['common (shared data)', 'bad'], chg: ['6', 'bad'], chk: '6' },
+          html: '<p>Someone renames one column. Every module that touches the table <b>must change</b> and be released together. A small change ripples across the whole system.</p>' },
+        { title: 'Change the tax rules', tag: 'CHANGE', show: ALL.concat('table'), links: [0, 1, 2, 3, 4, 5, 6],
+          state: { billing: 'change', reports: 'check' },
+          stats: { cpl: ['common (shared data)', 'bad'], chg: ['1', 'ok'], chk: '1' },
+          html: '<p>Not every change is a disaster: new tax rules only change <b>Billing</b>, and Reports (which reads Billing\'s totals) should be re-tested.</p>' },
+        { title: 'Loosened: one owner, one interface', tag: 'DESIGN B', show: ALL, links: [5, 6, 7, 8, 9, 10], badges: { orders: 'owns the data' }, state: { orders: 'new' },
+          flows: [{ path: ['checkout', 'orders'], rate: 0.8, reply: true }, { path: ['shipping', 'orders'], rate: 0.8, reply: true }, { path: ['billing', 'orders'], rate: 0.8, reply: true }, { path: ['reports', 'orders'], rate: 0.6, reply: true }],
+          stats: { cpl: ['data (small interface)', 'ok'], chg: '–', chk: '–' },
+          html: '<p>The orders data now lives <b>inside Orders</b>. The others call a small Orders interface and get exactly the fields they need: <b>data coupling</b>.</p>' },
+        { title: 'Rename the column again', tag: 'CHANGE', show: ALL, links: [5, 6, 7, 8, 9, 10],
+          state: { orders: 'change' },
+          stats: { cpl: ['data (small interface)', 'ok'], chg: ['1', 'ok'], chk: '1' },
+          html: '<p>The same rename now happens behind the Orders interface. <b>Only Orders changes.</b> The interface stays the same, so nobody else notices.</p>' },
+        { title: 'Add a field to products', tag: 'CHANGE', show: ALL, links: [5, 6, 7, 8, 9, 10],
+          state: { catalogue: 'change', checkout: 'check' },
+          stats: { cpl: ['data (small interface)', 'ok'], chg: ['1', 'ok'], chk: '1' },
+          html: '<p>Catalogue gets a new field. Checkout uses Catalogue, so it is worth a quick re-test, but it does not have to change. Loose coupling keeps ripples short.</p>' }
+      ]
     });
-    function build() {
-      var M = MODES[mode];
-      if (S) {
-        bridgeObjs.forEach(function (b) { S.root.remove(b.mesh); });
-        bridgeObjs = [];
-        Object.keys(meshes).forEach(function (k) {
-          var on = M.isles.indexOf(k) !== -1;
-          meshes[k].visible = on;
-          labels[k].node.style.visibility = on ? 'visible' : 'hidden';
-        });
-        var hit = change >= 0 ? M.changes[change].hit : {};
-        M.bridges.forEach(function (br, i) {
-          var strain = change >= 0 && hit[br[0]] && hit[br[1]];
-          var mesh = new T.Mesh(new T.BoxGeometry(0.35, 0.12, 1), new T.MeshStandardMaterial({ color: strain ? 0xdc2626 : 0xa16207 }));
-          S.root.add(mesh);
-          bridgeObjs.push({ a: br[0], b: br[1], mesh: mesh, strain: strain, phase: i });
-        });
-        Object.keys(meshes).forEach(function (k) {
-          var lvl = hit[k] || 0;
-          meshes[k].material.color.setHex(lvl === 1 ? 0xdc2626 : lvl === 2 ? 0xf59e0b : (k === 'table' ? 0x059669 : 0x7c3aed));
-        });
-      }
-      changeRow.innerHTML = '';
-      M.changes.forEach(function (c, i) {
-        changeRow.appendChild(el('button', { type: 'button', class: 'aw-tab' + (i === change ? ' on' : ''), text: c.name, onclick: function () { change = i; build(); } }));
-      });
-      if (change < 0) { info.innerHTML = M.text + ' Pick a change above to see the ripple.'; return; }
-      var hit2 = M.changes[change].hit;
-      var must = Object.keys(hit2).filter(function (k) { return hit2[k] === 1; }).map(function (k) { return ISLES[k][0]; });
-      var retest = Object.keys(hit2).filter(function (k) { return hit2[k] === 2; }).map(function (k) { return ISLES[k][0]; });
-      info.innerHTML = '<b>' + esc(M.changes[change].name) + '</b><br>Must change: <b>' + must.length + '</b> (' + esc(must.join(', ')) + ')' +
-        (retest.length ? '<br>Should be retested: ' + esc(retest.join(', ')) : '') +
-        '<br><span class="w-note">' + (must.length > 2 ? 'The shared data spreads one change across many teams and releases.' : 'The ripple stays small: the change hides behind an interface.') + '</span>';
-    }
-    tabs(top, MODES.map(function (m) { return m.name; }), function (i) { mode = i; change = -1; build(); });
-    if (!S) host.insertBefore(el('p', { class: 'w-note', text: '(3D is not available in this browser; the change lists still work.)' }), changeRow);
   });
 
   /* -------------------------------------------------- 3.2 dependency graph: cycles and wrong-way arrows */

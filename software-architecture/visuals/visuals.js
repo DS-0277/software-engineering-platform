@@ -9,7 +9,7 @@
 
   // Chapter 1: Foundations
   d('what-is-architecture', 'Four parts', 'four-dimensions', 'Four parts of an architecture', 'Structure alone does not describe an architecture: two systems with the same structure can aim for different qualities and follow different rules.');
-  w('what-is-architecture', 'Zooming in and out', 'arch-zoom-3d', 'Zoom from the landscape to the code', 'Pick a zoom level. Architecture lives mostly in the top three.');
+  w('what-is-architecture', 'Zooming in and out', 'arch-zoom-3d', 'Zoom from the landscape to the code', 'Step in one zoom level at a time. Architecture lives mostly in the first three.');
   d('what-is-architecture', 'Why it matters', 'cost-of-change', 'The cost of changing a decision grows over time', 'Design decisions stay cheap to change. Architecture decisions get more expensive as code, data and people come to depend on them.');
   w('architect-role', 'A week in the life', 'architect-week', 'An architect\'s week', 'Each item hides a decision, and a quality that is at stake.');
   d('architect-role', 'Breadth over depth', 'knowledge-pyramid', 'Three layers of knowledge');
@@ -33,7 +33,7 @@
 
   // Chapter 3: Modularity and components
   d('cohesion-coupling', 'Coupling: how much', 'coupling-ladder', 'Kinds of coupling, from loose to tight');
-  w('cohesion-coupling', 'Seeing the ripple', 'coupling-islands-3d', 'Modules as islands (3D)', 'Each island is a module, each bridge a dependency. Pick a design, then a change, and watch which islands rise.');
+  w('cohesion-coupling', 'Seeing the ripple', 'coupling-islands-3d', 'How far does a change ripple?', 'Each block is a module, each line a dependency. Step through the same changes in a tangled design and a loosened one.');
   w('boundaries', 'Depend toward stability', 'dep-graph', 'Untangle the dependency graph', 'Red arrows are in a cycle; orange arrows point from a stable module to a more volatile one. Can you get everything grey?');
   d('boundaries', 'Dependency inversion', 'dep-inversion', 'Dependency inversion', 'After: the pricing rules own the interface they need, and the adapter depends on it. A vendor change stops at the adapter.');
   w('finding-components', 'Two ways to cut', 'partition-compare', 'The same shop, cut two ways', 'Switch between the two partitionings and pick a change request. Red components must change.');
@@ -43,7 +43,7 @@
   w('quantum', 'Forces that merge', 'quantum-slider', 'Split a service: what changes?', 'Move the slider and flip the switches. Watch independence, latency, availability and operating work.');
 
   // Chapter 4: Single-deployment styles
-  w('layered', 'The layers', 'layer-cake-3d', 'Send a request through the layer cake (3D)', 'Pick a request, then send it. Green layers did real work; grey ones only passed it on.');
+  w('layered', 'The layers', 'layer-cake-3d', 'Requests through the layer cake', 'Step through three requests. Green layers did real work; grey ones only passed it on.');
   d('layered', 'Closed and open layers', 'closed-open-layers', 'Closed and open layers');
   w('modular-monolith', 'Same shop, two shapes', 'mono-explorer', 'Calls inside a modular monolith', 'Pick a call. Public APIs are open; internals and other modules\' tables are walled off.');
   w('hexagonal', 'Driving and driven sides', 'hexagon-swap', 'Swap the adapters', 'Change the adapter on either side, then place an order. Watch what changes in the core.');
