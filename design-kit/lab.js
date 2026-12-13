@@ -26,7 +26,7 @@
     var rps = opts.rps == null ? 40 : opts.rps;
     var killed = {}, down = {};
     var mode = opts.mode || '3d';
-    var box = el('div', { class: 'dk-lab dk-story' });
+    var box = el('div', { class: 'dk-lab dk-story vivid' });
     host.appendChild(box);
     var hud = el('div', { class: 'dk-st-stats dk-lab-stats' });
     box.appendChild(hud);
@@ -47,16 +47,7 @@
     var fixBtn = el('button', { type: 'button', class: 'btn small', text: 'Repair everything', onclick: function () { killed = {}; down = {}; refreshLook(); } });
     if (opts.breakable !== false) row.appendChild(fixBtn);
     row.appendChild(viewBtn);
-    var themeBtn = el('button', { type: 'button', class: 'btn small', onclick: function () { DK.theme.set(vivid() ? 'classic' : 'vivid'); } });
-    if (DK.theme) row.appendChild(themeBtn);
     box.appendChild(row);
-    // labs follow the learner's colour style (classic unless they picked vivid)
-    function vivid() { return !!DK.theme && DK.theme.get() === 'vivid'; }
-    function onTheme() {
-      if (!box.isConnected) { window.removeEventListener('dk-theme', onTheme); return; }
-      build();
-    }
-    window.addEventListener('dk-theme', onTheme);
     var note = el('div', { class: 'w-note', text: opts.hint || (opts.breakable === false ? '' : 'Click a server, cache or database to break it. Click it again to repair it.') });
     box.appendChild(note);
 
@@ -69,9 +60,6 @@
       if (mode === '3d' && window.scene3d) view = make3d();
       if (!view) { mode = '2d'; view = make2d(); }
       viewBtn.textContent = mode === '3d' ? 'Show as a 2D diagram' : 'Show in 3D';
-      box.classList.toggle('vivid', vivid());
-      themeBtn.textContent = vivid() ? '🎨 Classic colours' : '🎨 Vivid colours';
-      themeBtn.style.display = mode === '3d' ? '' : 'none';
       refreshLook();
     }
 
@@ -116,22 +104,19 @@
     /* ---------- 3D (the isometric look shared with DK.story) ---------- */
     var ISO_KIND = { client: 'crowd', person: 'crowd', service: 'hex', worker: 'hex', module: 'hex', lb: 'lb', gateway: 'lb', db: 'db', replica: 'db',
       cache: 'cache', queue: 'queue', stream: 'queue', cdn: 'cloud', dns: 'cloud', webapp: 'box', external: 'tower', system: 'tower', objectstore: 'box', search: 'box', auth: 'box' };
-    var ISO_COLOR = { replica: 0xddd6fe, webapp: 0xbfdbfe, module: 0xc4b5fd, external: 0xd6d3d1, system: 0x93c5fd, objectstore: 0xa7f3d0, search: 0xa7f3d0, auth: 0xe9d5ff, worker: 0xfdba74, gateway: 0xe9a66a };
     function make3d() {
       if (!DK.iso) return null;
       var S = window.scene3d(stage, { height: opts.height || 380, distance: 60, fov: DK.iso.FOV, rotX: DK.iso.RX, rotY: DK.iso.RY, sway: false, hint: 'Drag to turn · click a block to break or repair it' });
       if (!S) return null;
       var T = S.THREE;
-      var viv = vivid();
-      DK.iso.setup(S, viv ? 'vivid' : null);
+      DK.iso.setup(S, 'vivid');
       var xs = design.nodes.map(function (n) { return n.x + NW / 2; }), ys = design.nodes.map(function (n) { return n.y + NH / 2; });
       var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
       var span = Math.max(420, Math.max.apply(null, xs) - Math.min.apply(null, xs), (Math.max.apply(null, ys) - Math.min.apply(null, ys)) * 1.4);
       var scale = 15 / span;
       var pos = {}, parts = {}, badges = {}, pickables = [], tops = {};
       design.nodes.forEach(function (n, ni) {
-        var kind = ISO_KIND[n.type] || 'box', col = ISO_COLOR[n.type];
-        if (viv) col = DK.iso.VIVID_KIND[kind] != null ? DK.iso.VIVID_KIND[kind] : DK.iso.VIVID[ni % DK.iso.VIVID.length];
+        var kind = ISO_KIND[n.type] || 'box', col = DK.iso.VIVID_KIND[kind] != null ? DK.iso.VIVID_KIND[kind] : DK.iso.VIVID[ni % DK.iso.VIVID.length];
         // the 2D canvas position, read as screen position: x across, y down
         var u = (n.x + NW / 2 - cx) * scale, v = (n.y + NH / 2 - cy) * scale * 1.5;
         var p = new T.Vector3((u + v) / Math.SQRT2, 0, (v - u) / Math.SQRT2);
@@ -141,7 +126,7 @@
         if (kind === 'crowd') sc = 0.75;
         var list = [], top = 1;
         for (var i = 0; i < shown; i++) {
-          var made = DK.iso.node(T, kind, col, viv), g = made.g;
+          var made = DK.iso.node(T, kind, col, true), g = made.g;
           top = made.top * sc;
           // replicas stand in a row across the screen, in two rows when there are many
           var per = shown > 4 ? Math.ceil(shown / 2) : shown, row = Math.floor(i / per), colI = i % per;

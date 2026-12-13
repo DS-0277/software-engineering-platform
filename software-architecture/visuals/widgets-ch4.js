@@ -12,9 +12,9 @@
       height: 380, minSpan: 12,
       nodes: {
         users: { label: 'users', kind: 'crowd', x: -1.5, z: 4.2, scale: 0.8 },
-        pres: { label: 'Presentation', kind: 'slab', color: 0xbfdbfe, x: 0, z: 0, y: 4.2, labelAt: 'right' },
-        bus: { label: 'Business', kind: 'slab', color: 0xddd6fe, x: 0, z: 0, y: 2.8, labelAt: 'right' },
-        pers: { label: 'Persistence', kind: 'slab', color: 0xfde68a, x: 0, z: 0, y: 1.4, labelAt: 'right' },
+        pres: { label: 'Presentation', kind: 'slab', color: 0x60a5fa, x: 0, z: 0, y: 4.2, labelAt: 'right' },
+        bus: { label: 'Business', kind: 'slab', color: 0xa78bfa, x: 0, z: 0, y: 2.8, labelAt: 'right' },
+        pers: { label: 'Persistence', kind: 'slab', color: 0xfbbf24, x: 0, z: 0, y: 1.4, labelAt: 'right' },
         db: { label: 'Database', kind: 'db', x: 0, z: 0, labelAt: 'right' }
       },
       links: [['users', 'pres']],

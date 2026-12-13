@@ -50,13 +50,13 @@
         if (l.isHemisphereLight) l.intensity = vivid ? 0.8 : 0.7;
         if (l.isDirectionalLight) { l.intensity = vivid ? 1.05 : 0.95; l.position.set(-6, 12, 4); }
       });
-      var floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: vivid ? 0xeef0fb : 0xf4efe4, roughness: 1 }));
+      var floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: vivid ? 0xf0dfc2 : 0xf4efe4, roughness: 1 }));
       floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; S.root.add(floor);
-      var grid = vivid ? new T.GridHelper(40, 40, 0xd5daf5, 0xe1e5f8) : new T.GridHelper(40, 40, 0xe2d9c6, 0xebe4d6); grid.position.y = -0.01; S.root.add(grid);
+      var grid = vivid ? new T.GridHelper(40, 40, 0xd9bf94, 0xe4cfaa) : new T.GridHelper(40, 40, 0xe2d9c6, 0xebe4d6); grid.position.y = -0.01; S.root.add(grid);
     },
     // the bright palette used by theme 'vivid'
-    VIVID: [0x818cf8, 0xf472b6, 0x2dd4bf, 0xfbbf24, 0xa78bfa, 0x4ade80, 0x38bdf8, 0xfb923c, 0xf87171],
-    VIVID_KIND: { db: 0x8b5cf6, crowd: 0xe0e7ff, queue: 0xf472b6, cloud: 0x7dd3fc, cache: 0xfacc15, lb: 0x60a5fa, slab: 0xa5b4fc, chip: 0xfde047, box: 0x93c5fd, tower: 0x93c5fd },
+    VIVID: [0xfb923c, 0x2dd4bf, 0xf472b6, 0xfbbf24, 0x60a5fa, 0x4ade80, 0xa78bfa, 0xf87171, 0x38bdf8],
+    VIVID_KIND: { db: 0x8b5cf6, crowd: 0xfde7c8, queue: 0xf472b6, cloud: 0x7dd3fc, cache: 0xfacc15, lb: 0x60a5fa, slab: 0xa5b4fc, chip: 0xfde047, box: 0x93c5fd, tower: 0x93c5fd },
     // one block: returns { g (a Group at the origin), body, top (height of its top) }
     node: function (T, kind, col, vivid) {
       var k = kind || 'hex', g = new T.Group(), body, top = 1.25, mat = function (c) { var m = DK.iso.mat(T, c); if (vivid && c !== 0xfff7ed && c !== 0xf5d0b0) { m.emissive = new T.Color(c); m.emissiveIntensity = 0.12; } return m; };
@@ -96,11 +96,11 @@
       }
       g.children.slice().forEach(function (c) {
         if (!c.isMesh || c.userData.people) return;
-        var ln = new T.LineSegments(new T.EdgesGeometry(c.geometry, 30), new T.LineBasicMaterial({ color: vivid ? 0x312e81 : 0x4a3f2c, transparent: true, opacity: vivid ? 0.35 : 0.55 }));
+        var ln = new T.LineSegments(new T.EdgesGeometry(c.geometry, 30), new T.LineBasicMaterial({ color: vivid ? 0x4a2e1a : 0x4a3f2c, transparent: true, opacity: vivid ? 0.4 : 0.55 }));
         ln.position.copy(c.position); ln.rotation.copy(c.rotation); ln.userData.edge = true; g.add(ln);
       });
       if (vivid) {   // a soft shadow under the block
-        var sh = new T.Mesh(new T.CircleGeometry(k === 'crowd' || k === 'slab' ? 1.9 : 1.25, 28), new T.MeshBasicMaterial({ color: 0x1e1b4b, transparent: true, opacity: 0.13, depthWrite: false }));
+        var sh = new T.Mesh(new T.CircleGeometry(k === 'crowd' || k === 'slab' ? 1.9 : 1.25, 28), new T.MeshBasicMaterial({ color: 0x6b4423, transparent: true, opacity: 0.16, depthWrite: false }));
         sh.rotation.x = -Math.PI / 2; sh.position.y = 0.004; sh.userData.edge = true; g.add(sh);
       }
       g.userData.base = col; g.userData.vivid = !!vivid;
@@ -141,49 +141,10 @@
     }
   };
 
-  // the colour style of the 3D scenes: 'classic' (warm cream, Chapters 1-5) or 'vivid' (bright, Chapter 6 on).
-  // A learner's choice is saved and used by every scene; without one, each scene uses the style it was made for.
-  DK.theme = {
-    KEY: 'designkit.theme.v1',
-    get: function () { try { var t = localStorage.getItem(DK.theme.KEY); return t === 'vivid' || t === 'classic' ? t : null; } catch (e) { return null; } },
-    set: function (t) { try { localStorage.setItem(DK.theme.KEY, t); } catch (e) { /* private mode */ } window.dispatchEvent(new CustomEvent('dk-theme', { detail: t })); },
-    // a scene made for one style, shown in the other: soften its own colours towards cream
-    soften: function (col) {
-      var a = 0.45, c = 0xf4efe4, ch = function (sh) { return Math.round(((col >> sh) & 255) * (1 - a) + ((c >> sh) & 255) * a) << sh; };
-      return ch(16) | ch(8) | ch(0);
-    },
-    button: function (vivid, onPick) {
-      return el('button', { type: 'button', class: 'dk-st-btn dk-theme-btn', title: vivid ? 'Switch to the classic colours' : 'Switch to the vivid colours', 'aria-label': vivid ? 'Switch to the classic colours' : 'Switch to the vivid colours', text: '🎨', onclick: function () { DK.theme.set(vivid ? 'classic' : 'vivid'); if (onPick) onPick(); } });
-    }
-  };
-
-  // DK.story keeps the scene's settings so it can rebuild itself, on the same step, when the colour style changes
-  DK.story = function (host, cfg0) {
-    var keep = JSON.stringify(cfg0), made = null;
-    function build(start) {
-      var cfg = JSON.parse(keep), own = cfg.theme === 'vivid' ? 'vivid' : 'classic', th = DK.theme.get() || own;
-      cfg.theme = th;
-      if (own === 'vivid' && th === 'classic') {
-        Object.keys(cfg.nodes || {}).forEach(function (id) { if (cfg.nodes[id].color != null) cfg.nodes[id].color = DK.theme.soften(cfg.nodes[id].color); });
-        Object.keys(cfg.zones || {}).forEach(function (id) { if (cfg.zones[id].color != null) cfg.zones[id].color = DK.theme.soften(cfg.zones[id].color); });
-      }
-      var old = made && made.box;
-      made = storyOnce(host, cfg, start || 0);
-      if (old && old.parentNode) { old.parentNode.insertBefore(made.box, old); old.parentNode.removeChild(old); }
-    }
-    function onTheme() {
-      if (!made || !made.box.isConnected) { window.removeEventListener('dk-theme', onTheme); return; }
-      build(made.step);
-    }
-    window.addEventListener('dk-theme', onTheme);
-    build(0);
-    return { go: function (i) { made.go(i); }, get step() { return made.step; } };
-  };
-
-  function storyOnce(host, cfg, start) {
+  DK.story = function (host, cfg) {
     var steps = cfg.steps || [];
     var cur = 0, paused = false, reframe = null;
-    var vivid = cfg.theme === 'vivid';
+    var vivid = cfg.theme !== 'classic';   // every scene uses the warm, colourful style unless it asks for 'classic'
     var box = el('div', { class: 'dk-story' + (vivid ? ' vivid' : '') });
     host.appendChild(box);
 
@@ -212,7 +173,7 @@
       el('span', { html: '<i style="background:#22c55e"></i>response' }),
       el('span', { html: '<i style="background:#ef4444"></i>failed' }),
       el('span', { html: '<i style="background:#ec4899"></i>event' }),
-      el('span', { class: 'dk-st-ctl' }, [DK.theme.button(vivid), replay, pause, full])
+      el('span', { class: 'dk-st-ctl' }, [replay, pause, full])
     ]);
     box.appendChild(legend);
 
@@ -249,7 +210,7 @@
     function Y(id) { return nodes[id].y || 0; }
     function dotY(id) { var k = nodes[id].kind || 'hex'; return Y(id) + (k === 'slab' || k === 'chip' ? topOf(id) * (nodes[id].scale || 1) + 0.25 * Math.min(1, nodes[id].scale || 1) : 0.45 * Math.min(1, nodes[id].scale || 1)); }
     if (S) {
-      DK.iso.setup(S, cfg.theme);
+      DK.iso.setup(S, vivid ? 'vivid' : 'classic');
       // coloured zones on the floor (for example bounded contexts); x, z, w, d follow the node layout
       var zones = cfg.zones || {};
       Object.keys(zones).forEach(function (zid, zi) {
@@ -293,7 +254,7 @@
       (cfg.links || []).forEach(function (L) {
         var a = P(L[0]), b = P(L[1]);
         var geo = new T.BufferGeometry().setFromPoints([new T.Vector3(a.x, Y(L[0]) + 0.03, a.z), new T.Vector3(b.x, Y(L[1]) + 0.03, b.z)]);
-        var m = L[2] === 'async' ? new T.LineDashedMaterial({ color: vivid ? 0xd946ef : 0xc084fc, dashSize: 0.3, gapSize: 0.2 }) : new T.LineBasicMaterial({ color: vivid ? 0x8b93c9 : 0xb8a98c });
+        var m = L[2] === 'async' ? new T.LineDashedMaterial({ color: vivid ? 0xd946ef : 0xc084fc, dashSize: 0.3, gapSize: 0.2 }) : new T.LineBasicMaterial({ color: vivid ? 0xb08a62 : 0xb8a98c });
         var line = new T.Line(geo, m);
         if (L[2] === 'async') line.computeLineDistances();
         S.root.add(line);
@@ -463,7 +424,7 @@
       else if (box.requestFullscreen) box.requestFullscreen();
     });
     if (!S) stage.appendChild(el('p', { class: 'w-note', text: '(3D is not available in this browser; the steps and numbers still work.)' }));
-    go(start);
-    return { box: box, go: go, get step() { return cur; } };
+    go(0);
+    return { go: go, get step() { return cur; } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
