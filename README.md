@@ -83,6 +83,12 @@ Lessons live in `sql/lessons/chN-*/NN-*.js`, with SQL written as `` sql`...` ``.
 - **The design kit** (`design-kit/`, shared with the System Design course): `core.js` (component types, a seeded traffic simulator that runs in the browser and in Node, rubric checks), `canvas.js` (the design canvas), `lab.js` (the 3D traffic lab with a 2D fallback), `exercises.js` (the design, sim, estimate, scenario, decision and steps exercise kinds), `studio.js` (the Design Studio playground), `design-kit.css`.
 - Lessons live in `software-architecture/lessons/chN-*/NN-*.js`; pictures and widgets in `software-architecture/visuals/`. After adding a file run `node tools/design-index.js`. `node tests/verify-design.js` checks every rubric, simulator target and exercise.
 
+## The System Design course
+`system-design/index.html` opens **System Design**, course 2 of 2 on the same shelf (take Software Architecture first). It teaches how to build systems that scale and stay up. All 12 chapters are ready (Foundations; The Request Path; Scaling; Caching; Data at Scale; Asynchronous and Event-Driven Systems; Reliability; Observability and Operations; Case Studies I: Classic Systems; Case Studies II: Large-Scale Systems; System Design Interview Prep; Capstone Projects), plus a 60-question final exam.
+
+- Built on the same design kit as Software Architecture, plus `system-design/visuals/sd-kit.js` (tabs, sliders, stat tiles and charts for the 2D widgets). Most chapters have 3D step-by-step scenes (`DK.story`) in the shared warm style.
+- Lessons live in `system-design/lessons/chNN-*/NN-*.js`; widgets in `system-design/visuals/widgets-chN.js`, placed by `system-design/visuals/visuals.js`. After adding a file run `node tools/design-index.js`; `node tests/verify-design.js` checks both design courses.
+
 ## Folder layout
 - `Software Engineering Platform.app` - Mac launcher that opens this folder's `library/index.html` in your default browser (keep it inside this folder; it shows an alert if the library is missing)
 - `index.html` - the front door: forwards straight to `library/index.html`, same as the app
@@ -94,7 +100,7 @@ Lessons live in `sql/lessons/chN-*/NN-*.js`, with SQL written as `` sql`...` ``.
 - `python/` - the Python course: `index.html`, `pyrunner.js` (starts Python in a worker), `sandbox.js` (the Python side: output, input, checks, friendly errors), `lessons/`, `visuals/`, `vendor/pyodide/`
 - `typescript/` - the TypeScript course: `index.html`, `tsengine.js` (type-check and compile), `tsrunner.js` (runs it in a worker), `lessons/`, `visuals/`, `vendor/`
 - `sql/` - the SQL course: `index.html`, `sqlcore.js` (runs SQL and checks on either engine), `sqlrunner.js` (the worker, Tables panel and engine switch), `resolve.js` (picks each lesson's SQLite or PostgreSQL version), `data/`, `lessons/`, `visuals/`, `vendor/`
-- `design-kit/` - shared design canvas, simulator, 3D lab and design exercise kinds; `software-architecture/` - the Software Architecture course: `index.html`, `lessons/`, `visuals/`
+- `design-kit/` - shared design canvas, simulator, 3D lab and design exercise kinds; `software-architecture/` and `system-design/` - the two design courses: `index.html`, `lessons/`, `visuals/`
 - `tools/` - `design-index.js` (updates the design courses' script lists), `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `typescript-index.js` (updates the TypeScript course's script list), `build-sqlite.js` and `build-pglite.js` (pack the SQL engines), `sql-index.js` (updates the SQL course's script list)
 - `.github/workflows/` - `verify.yml` runs the tests on every pull request; `pages.yml` runs them on every merge to `main` and then publishes the site to GitHub Pages
 - `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in all four courses (Python with real Python, by `tests/verify-python.js`; TypeScript with the real compiler, by `tests/verify-typescript.js`; SQL on real SQLite and PostgreSQL, by `tests/verify-sql.js`)
