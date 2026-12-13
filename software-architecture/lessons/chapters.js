@@ -67,5 +67,11 @@ window.CHAPTERS = [
     title: 'Architecture Interviews and Career',
     summary: 'Using everything in the course under pressure: what architecture interviews score, telling the story of a past decision, defending a design in review, four timed mock interviews, and growing into the architect role.',
     lessons: ['arch-interview', 'past-decision', 'design-review', 'mock-interviews', 'growing-architect']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone Projects',
+    summary: 'Three capstones that use the whole course: evolve an e-commerce platform over five years, design a hospital platform from event storming to fitness functions, and architect this learning platform and write its design doc.',
+    lessons: ['capstone-ecommerce', 'capstone-hospital', 'capstone-learning']
   }
 ];

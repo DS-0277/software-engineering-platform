@@ -1,5 +1,5 @@
 /*
- * The Software Architecture final exam. It grows as chapters are added (40+ questions when the course is complete).
+ * The Software Architecture final exam. It covers all 12 chapters.
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
