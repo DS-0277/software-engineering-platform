@@ -35,4 +35,11 @@
   w('health-checks', 'Watch a server fail', 'health-story', 'Crashes, zombies, deploys and a database blip', 'Step through how health checks react to each kind of failure.');
   w('autoscaling', 'Tune an autoscaler', 'autoscale-sim', 'One day of traffic', 'Tune the autoscaler. Try to reach zero overloaded minutes at the lowest cost.');
   w('rate-limiting', 'Watch a token bucket', 'token-bucket', 'A token bucket in action', 'Send bursts and watch the bucket drain and refill. Below, four algorithms judge the same traffic.');
+  // Chapter 4: Caching
+  w('cache-layers', 'A cache at every layer', 'cache-layers-story', 'Six layers that can answer', 'Step through a request that is answered earlier and earlier on its way to the database.');
+  w('cache-patterns', 'Step through each pattern', 'pattern-story', 'Cache-aside, read-through, write-through, write-behind, refresh-ahead', 'Watch who talks to whom on a read and on a write.');
+  w('hit-rate', 'Simulate a cache', 'cache-sim', 'A live cache simulator', 'Change the size, the eviction policy and how skewed the traffic is. Popularity shifts every 10,000 requests.');
+  w('invalidation', 'Watch the race', 'race-story', 'How a correct cache serves a stale price', 'Step through the race, then two fixes.');
+  w('distributed-cache', 'Consistent hashing on a ring', 'ring-story', 'Add a node, lose a node', 'See how few keys move on a ring, and how many move with hash mod N.');
+  w('cache-failures', 'Flush the cache at peak', 'stampede-sim', 'Database load after a flush', 'Turn on the defences one by one and watch the database survive.');
 })();

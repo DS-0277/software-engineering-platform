@@ -19,5 +19,11 @@ window.CHAPTERS = [
     title: 'Scaling the Service Tier',
     summary: 'Bigger boxes or more boxes, stateless services and sessions, load-balancing algorithms, health checks and failover, autoscaling, and rate limiting.',
     lessons: ['vertical-horizontal', 'stateless-sessions', 'load-balancing', 'health-checks', 'autoscaling', 'rate-limiting']
+  },
+  {
+    id: 'caching',
+    title: 'Caching',
+    summary: 'Cache layers from browser to database, caching patterns, hit rates and eviction, invalidation and stale data, distributed caches and consistent hashing, and how caches fail.',
+    lessons: ['cache-layers', 'cache-patterns', 'hit-rate', 'invalidation', 'distributed-cache', 'cache-failures']
   }
 ];

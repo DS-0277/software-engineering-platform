@@ -20,6 +20,11 @@ window.FINAL_QUIZ = {
     { q: 'Requests vary from 5 ms to 5 s. Which balancing algorithm fits?', options: ['Least outstanding requests', 'Plain round robin', 'Hashing by IP', 'Alphabetical'], answer: 0, explain: 'It adapts to current load.' },
     { q: 'Every server\'s health check calls the database. The database pauses for 3 s. Risk?', options: ['All servers are ejected at once', 'Nothing', 'Faster recovery', 'DNS fails'], answer: 0, explain: 'Keep checks local; fail open.' },
     { q: 'Workers wait on an external API with CPU at 10% while the queue grows. Scale on…', options: ['Queue length or oldest job age', 'CPU', 'Disk', 'Memory'], answer: 0, explain: 'Scale on the real bottleneck signal.' },
-    { q: 'A token bucket of capacity 20 refilling 5/s allows…', options: ['Bursts up to 20, about 5 per second on average', 'Exactly 5 per second, never bursts', '20 per second', '100 per second'], answer: 0, explain: 'Capacity = burst; rate = average.' }
+    { q: 'A token bucket of capacity 20 refilling 5/s allows…', options: ['Bursts up to 20, about 5 per second on average', 'Exactly 5 per second, never bursts', '20 per second', '100 per second'], answer: 0, explain: 'Capacity = burst; rate = average.' },
+    { q: 'A cache hit ratio goes from 90% to 99%. How much does database read load change?', options: ['It falls to a tenth', 'It falls by 9%', 'No change', 'It doubles'], answer: 0, explain: 'Misses go from 10% to 1% of reads: one tenth of the load.' },
+    { q: 'With cache-aside, after updating the database the app should usually…', options: ['Delete the cached key', 'Leave the cache alone', 'Flush the whole cache', 'Restart the cache'], answer: 0, explain: 'Delete, then let the next read load the fresh value.' },
+    { q: 'Write-behind caching is a poor fit for…', options: ['Payments', 'View counters', 'Like counts', 'Analytics events'], answer: 0, explain: 'Unflushed writes are lost if the cache dies.' },
+    { q: 'Going from 4 to 5 cache nodes with consistent hashing moves roughly…', options: ['1/5 of keys', 'All keys', 'Most keys', 'No keys'], answer: 0, explain: 'Only the arc the new node takes over moves.' },
+    { q: 'A popular key expires and 5,000 requests hit the database at once. The best first fix is…', options: ['Request coalescing (one loader per key)', 'A bigger TTL on every key', 'Turning the cache off', 'More app servers'], answer: 0, explain: 'Let one request load; others wait for its result.' }
   ]
 };
