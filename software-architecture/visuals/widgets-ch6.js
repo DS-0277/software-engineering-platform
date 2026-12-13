@@ -118,7 +118,7 @@
     function cxy(k) { var c = CTX[k], w = c.small ? 120 : BW; return { x: c.x + w / 2, y: c.y + BH / 2, w: w }; }
     function draw() {
       var g = '<svg class="aw-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A context map for an online marketplace">';
-      g += '<defs><linearGradient id="cmbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f3ff"/><stop offset="1" stop-color="#fdf2f8"/></linearGradient></defs>';
+      g += '<defs><linearGradient id="cmbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2c4"/><stop offset="1" stop-color="#eed3b6"/></linearGradient></defs>';
       g += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="16" fill="url(#cmbg)"/>';
       REL.forEach(function (r, i) {
         var A = cxy(r.a), B = cxy(r.b), on = i === pick;

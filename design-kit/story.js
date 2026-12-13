@@ -38,7 +38,7 @@
     pass:   { col: 0xd6d3d1, badge: 'passed it on' },
     bad:    { col: 0xfca5a5, badge: 'bypassed' }
   };
-  var KEEP = [0xfff7ed, 0x8b7fd6];   // lids and rings keep their colour
+  var KEEP = [0xfff7ed, 0xb39a74, 0x8b7fd6];   // lids and rings keep their colour
   DK.iso = {
     KIND_COLOR: KIND_COLOR, DOT: DOT, STATE: STATE,
     RX: 0.62, RY: 0.785, FOV: 13,
@@ -47,20 +47,26 @@
     setup: function (S, theme) {
       var T = S.THREE, vivid = theme === 'vivid';
       S.scene.children.forEach(function (l) {
-        if (l.isHemisphereLight) l.intensity = vivid ? 0.8 : 0.7;
-        if (l.isDirectionalLight) { l.intensity = vivid ? 1.05 : 0.95; l.position.set(-6, 12, 4); }
+        if (l.isHemisphereLight) l.intensity = vivid ? 0.66 : 0.7;
+        if (l.isDirectionalLight) { l.intensity = vivid ? 0.88 : 0.95; l.position.set(-6, 12, 4); }
       });
-      var floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: vivid ? 0xf0dfc2 : 0xf4efe4, roughness: 1 }));
+      var floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: vivid ? 0xb09872 : 0xf4efe4, roughness: 1 }));
       floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; S.root.add(floor);
-      var grid = vivid ? new T.GridHelper(40, 40, 0xd9bf94, 0xe4cfaa) : new T.GridHelper(40, 40, 0xe2d9c6, 0xebe4d6); grid.position.y = -0.01; S.root.add(grid);
+      var grid = vivid ? new T.GridHelper(40, 40, 0x98805c, 0xa38b66) : new T.GridHelper(40, 40, 0xe2d9c6, 0xebe4d6); grid.position.y = -0.01; S.root.add(grid);
     },
-    // the bright palette used by theme 'vivid'
+    // tone a colour towards warm honey-oak, so bright colours stay easy on the eyes
+    warm: function (col) {
+      var a = 0.24, c = 0xc98a4b, ch = function (sh) { return Math.round(((col >> sh) & 255) * (1 - a) + ((c >> sh) & 255) * a) << sh; };
+      return ch(16) | ch(8) | ch(0);
+    },
+    // the colourful palette (warmed by DK.iso.warm when drawn)
     VIVID: [0xfb923c, 0x2dd4bf, 0xf472b6, 0xfbbf24, 0x60a5fa, 0x4ade80, 0xa78bfa, 0xf87171, 0x38bdf8],
-    VIVID_KIND: { db: 0x8b5cf6, crowd: 0xfde7c8, queue: 0xf472b6, cloud: 0x7dd3fc, cache: 0xfacc15, lb: 0x60a5fa, slab: 0xa5b4fc, chip: 0xfde047, box: 0x93c5fd, tower: 0x93c5fd },
+    VIVID_KIND: { db: 0x8b5cf6, crowd: 0xb39a74, queue: 0xf472b6, cloud: 0x7dd3fc, cache: 0xfacc15, lb: 0x60a5fa, slab: 0xa5b4fc, chip: 0xfde047, box: 0x93c5fd, tower: 0x93c5fd },
     // one block: returns { g (a Group at the origin), body, top (height of its top) }
     node: function (T, kind, col, vivid) {
-      var k = kind || 'hex', g = new T.Group(), body, top = 1.25, mat = function (c) { var m = DK.iso.mat(T, c); if (vivid && c !== 0xfff7ed && c !== 0xf5d0b0) { m.emissive = new T.Color(c); m.emissiveIntensity = 0.12; } return m; };
+      var k = kind || 'hex', g = new T.Group(), body, top = 1.25, mat = function (c) { var m = DK.iso.mat(T, c); if (vivid && c !== 0xfff7ed && c !== 0xb39a74 && c !== 0xf5d0b0) { m.emissive = new T.Color(c); m.emissiveIntensity = 0.04; } return m; };
       if (col == null) col = KIND_COLOR[k] != null ? KIND_COLOR[k] : KIND_COLOR.box;
+      if (vivid) col = DK.iso.warm(col);
       if (k === 'db') {
         body = new T.Mesh(new T.CylinderGeometry(0.8, 0.8, 1.2, 28), mat(col)); body.position.y = 0.6; g.add(body);
         [0.35, 0.8].forEach(function (y) { var r = new T.Mesh(new T.TorusGeometry(0.8, 0.03, 6, 28), mat(0x8b7fd6)); r.rotation.x = Math.PI / 2; r.position.y = y; g.add(r); });
@@ -91,7 +97,7 @@
       } else {
         var r = k === 'lb' ? 0.75 : 1.05, h = k === 'lb' ? 0.75 : 1.15;
         body = new T.Mesh(new T.CylinderGeometry(r, r, h, 6), mat(col)); body.position.y = h / 2; body.rotation.y = Math.PI / 6; g.add(body);
-        var lid = new T.Mesh(new T.CylinderGeometry(r * 0.98, r, 0.06, 6), mat(0xfff7ed)); lid.position.y = h + 0.03; lid.rotation.y = Math.PI / 6; g.add(lid);
+        var lid = new T.Mesh(new T.CylinderGeometry(r * 0.98, r, 0.06, 6), mat(vivid ? 0xb39a74 : 0xfff7ed)); lid.position.y = h + 0.03; lid.rotation.y = Math.PI / 6; g.add(lid);
         top = h + 0.1;
       }
       g.children.slice().forEach(function (c) {
@@ -214,7 +220,7 @@
       // coloured zones on the floor (for example bounded contexts); x, z, w, d follow the node layout
       var zones = cfg.zones || {};
       Object.keys(zones).forEach(function (zid, zi) {
-        var z = zones[zid], col = z.color != null ? z.color : DK.iso.VIVID[zi % DK.iso.VIVID.length];
+        var z = zones[zid], col = z.color != null ? z.color : DK.iso.VIVID[zi % DK.iso.VIVID.length]; if (vivid) col = DK.iso.warm(col);
         var w = z.w || 6, d = z.d || 4, grp = new T.Group();
         var plate = new T.Mesh(new T.BoxGeometry(w, 0.12, d * (cfg.layout === 'screen' ? 1.5 : 1)), new T.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.32, roughness: 0.9, depthWrite: false }));
         plate.position.y = 0.06; grp.add(plate);
@@ -299,7 +305,7 @@
     var flows = [], last = 0, acc = [];
     function spawn(f, kind, path) {
       if (movers.length > 90) return;
-      var m = new T.Mesh(new T.SphereGeometry(0.16, 12, 10), new T.MeshStandardMaterial({ color: DOT[kind], emissive: DOT[kind], emissiveIntensity: vivid ? 0.7 : 0.35 }));
+      var m = new T.Mesh(new T.SphereGeometry(0.16, 12, 10), new T.MeshStandardMaterial({ color: DOT[kind], emissive: DOT[kind], emissiveIntensity: vivid ? 0.5 : 0.35 }));
       S.root.add(m);
       if (vivid) {   // a short glowing trail
         m.userData.trail = [0.6, 0.35].map(function (op) { var t = new T.Mesh(new T.SphereGeometry(0.12, 10, 8), new T.MeshBasicMaterial({ color: DOT[kind], transparent: true, opacity: op })); S.root.add(t); return t; });
