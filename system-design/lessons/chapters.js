@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'Case Studies I: Classic Systems',
     summary: 'Seven classic designs worked end to end: a URL shortener, a rate limiter service, a news feed, chat, notifications, typeahead and a web crawler.',
     lessons: ['url-shortener', 'rate-limiter-service', 'news-feed', 'chat', 'notifications', 'typeahead', 'web-crawler']
+  },
+  {
+    id: 'cases-2',
+    title: 'Case Studies II: Large-Scale Systems',
+    summary: 'Eight larger designs: video streaming, ride sharing, payments, ticket booking for a hot event, a collaborative editor, a metrics platform, a distributed key-value store and an LLM chat assistant.',
+    lessons: ['video-streaming', 'ride-sharing', 'payment-system', 'ticket-booking', 'collab-editor', 'metrics-platform', 'kv-store', 'llm-assistant']
   }
 ];

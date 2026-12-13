@@ -85,4 +85,13 @@
   w('notifications', 'High-level design', 'notify-story', 'The notification pipeline', 'Step through accepting, queueing, sending, provider failover and a bulk campaign.');
   w('typeahead', 'Estimates', 'typeahead-sim', 'Keystrokes to server load', 'Change the traffic, debounce and edge caching. How many servers do you need?');
   w('web-crawler', 'The crawl loop', 'crawler-story', 'One turn of the crawl loop', 'Step through scheduling, fetching, storing, parsing and enqueueing.');
+  // Chapter 10: Case Studies II
+  w('video-streaming', 'Adaptive bitrate and the CDN', 'video-story', 'From upload to a viewer on a train', 'Step through uploading, transcoding, edge delivery, adaptive quality and a long-tail miss.');
+  w('ride-sharing', 'Finding nearby drivers', 'ride-story', 'Cars, cells and a match', 'Step through location updates, a nearby search, claiming a car and a node restart.');
+  w('payment-system', 'Idempotency and the state machine', 'payment-story', 'One charge, safely', 'Step through recording the intent, a timeout, a safe retry, the ledger and reconciliation.');
+  w('ticket-booking', 'Waiting room, holds and atomic claims', 'ticket-model', 'One million fans, fifty thousand seats', 'Set the admission rate and hold length. Watch the seat database and the sales curve.');
+  w('collab-editor', 'Making concurrent edits converge', 'collab-anim', 'Two people, one line', 'Step through concurrent edits with and without transformation.');
+  w('metrics-platform', 'Downsampling, retention and queries', 'retention-calc', 'Retention calculator', 'Choose how long to keep each resolution and see the storage.');
+  w('kv-store', 'Quorums and conflicts', 'kv-ring-story', 'A six-node ring', 'Step through routing, a quorum write, a node failure, gossip and a repairing read.');
+  w('llm-assistant', 'Estimates', 'gpu-queue', 'GPU capacity and queue time', 'Change traffic, servers, answer length and model routing.');
 })();
