@@ -5,9 +5,11 @@ Status: **plan only, nothing built yet.** Built with [system-design-prompt.md](s
 - Folder `system-design/`, library shelf 15 "System Design and Software Architecture".
 - **20 chapters, 129 lessons**, 5 capstones, 45-question final exam.
 - About **160 interactive visuals**, roughly a third of them 3D. Legend below.
-- Practice is done with five new exercise kinds instead of code: **design** (canvas scored against a reference rubric), **sim** (tune a live simulation to hit targets), **estimate** (back-of-the-envelope), **scenario** ("what breaks if...?", ordering, matching), **decision** (write an ADR, self-scored against a checklist, then see a model answer).
+- Practice mostly uses five new exercise kinds: **design** (canvas scored against a reference rubric), **sim** (tune a live simulation to hit targets), **estimate** (back-of-the-envelope), **scenario** ("what breaks if...?", ordering, matching), **decision** (write an ADR, self-scored against a checklist, then see a model answer).
 
 Visual legend: **[3D]** Three.js scene on the shared simulator · **[SIM]** 2D live simulation · **[ANIM]** step-through workflow animation (play, pause, step, speed) · **[CLICK]** clickable diagram · **[SLIDER]** live trade-off slider · **[DnD]** drag-and-drop sorting or building.
+
+Code where it helps: most lessons need no code, but a lesson can also use the **code** exercises from the language courses (JavaScript, Run button, checks, solutions) whenever writing or running code teaches the idea better. Likely candidates: retries with backoff and jitter (Ch13), a circuit breaker (Ch13), an idempotent consumer (Ch12), cache-aside with TTL (Ch10), a token-bucket limiter's behaviour (Ch9), outbox and saga steps (Ch11), and small service handlers that the simulator calls in the capstones. The builder adds more where it helps.
 
 Scope guard: no language teaching, no DSA (algorithms only for what they do for the system), no SQL or database theory (storage only as infrastructure).
 

@@ -19,7 +19,8 @@ What the course covers
 - Every lesson teaches trade-offs: what you gain, what you pay, and when the other choice is better. There is rarely one right answer, and the course says so.
 
 Scope: architecture and system design only
-- Do not turn this into a programming-language course. Use code only where a tiny snippet makes a design idea concrete (an API shape, a config, a message), and keep it language-neutral (pseudo-code, JSON, HTTP).
+- Do not turn this into a programming-language course. Most lessons need no code. Where a snippet makes a design idea concrete (an API shape, a config, a message), keep it short and language-neutral (pseudo-code, JSON, HTTP).
+- Runnable code is allowed whenever it teaches the idea better. If a lesson would be clearer with code the learner runs or writes (for example a retry with backoff and jitter, a circuit breaker, an idempotent message handler, a cache-aside wrapper, or a tiny service that a simulation calls), use the existing code exercises from the language courses in JavaScript: the same Run button, starter code, checks and solutions, checked by tests/verify.js. The code serves the design lesson; it never becomes a lesson about the language.
 - Do not teach data structures and algorithms. Big-O, trees, graphs, sorting, dynamic programming and interview coding patterns belong to the separate Data Structures & Algorithms course. Mention an algorithm only for what it does for the system (for example: consistent hashing moves few keys when a node joins; a token bucket allows short bursts), never how to implement it.
 - Do not teach database theory or SQL. Storage, indexes, replication and sharding appear only as infrastructure: what each kind of store is good at, what it costs, and how it behaves under load and failure. Normalisation, query writing and storage-engine internals belong to the separate database courses.
 - Networking, cloud, security and DevOps have their own shelves in the library. Teach only what a system designer needs from them, and say where to go deeper.
@@ -27,7 +28,7 @@ Scope: architecture and system design only
 Structure
 - Put it in its own folder, system-design/, with its own index.html, reusing the shared app.js, styles.css and visuals/core.js through window.COURSE, like python/, typescript/ and sql/. Use the store key systemdesign.progress.v1 so saved progress is separate from the other courses.
 - At least 8 chapters and 40+ lessons is a floor, not a cap. The outline has about 130 lessons. End with capstone projects and a 40+ question final exam.
-- Every lesson has four parts: Learn, Practice, Quiz and Project. In this course "Practice" and "Project" use the new exercise kinds below instead of code editors.
+- Every lesson has four parts: Learn, Practice, Quiz and Project. In this course "Practice" and "Project" mostly use the new exercise kinds below, plus code exercises where they help.
 - Saved progress, offline use (from file:// and from GitHub Pages) and the existing look and feel all keep working. No build step, no server, no network calls.
 
 New exercise kinds (extend app.js, keep the old kinds working)
@@ -36,6 +37,7 @@ New exercise kinds (extend app.js, keep the old kinds working)
 - estimate: back-of-the-envelope questions (requests per second, storage per year, bandwidth, number of servers) with an accepted range, a step-by-step worked answer and a reminder of the numbers to remember.
 - scenario: "what breaks if...?" and "what would you do?" questions about a diagram: pick the failure, order the steps of a failover, match symptoms to causes, classify (drag-and-drop) requirements as functional or quality attributes, and so on. Each option explains why it is right or wrong.
 - decision: write a short Architecture Decision Record or design-doc section in a text box, then score it yourself against a checklist (context, options, decision, consequences, trade-offs named). Saved like other drafts. Show a model answer after the learner submits.
+- code: the existing code exercise and project kinds from the language courses (JavaScript, run in the browser with checks), used wherever writing or running code teaches the idea better.
 - Projects and capstones combine these: requirements, estimates, a design canvas, a simulation run, a failure drill and an ADR or short design doc.
 
 Interactive visuals (very important for this course)
@@ -56,7 +58,7 @@ Content
 - Interview prep teaches a repeatable framework, timed mock interviews with a scoring rubric, and how to talk about trade-offs out loud. Architecture interviews (explaining a past decision, an ADR walk-through) are included, not only "design X".
 
 Quality
-- tests/verify.js checks this course too: every lesson belongs to a chapter; every widget and diagram a lesson names exists; every quiz, scenario and estimate has a valid answer; every design exercise's reference design passes its own rubric and the empty starter does not; every sim exercise's reference settings meet the targets and the starting settings do not; the simulator gives the same result for the same seed. All existing courses must keep passing.
+- tests/verify.js checks this course too: every lesson belongs to a chapter; every widget and diagram a lesson names exists; every quiz, scenario and estimate has a valid answer; every design exercise's reference design passes its own rubric and the empty starter does not; every sim exercise's reference settings meet the targets and the starting settings do not; every code example runs and every code exercise solution passes its checks while its starter does not; the simulator gives the same result for the same seed. All existing courses must keep passing.
 - Check the visuals in a real browser (Playwright, already installed in the container): each widget renders without console errors, at desktop and phone sizes, with and without WebGL.
 - List the course as ready on the "System Design and Software Architecture" shelf in the 3D Code Library (library/courses.js), and update the README.
 
