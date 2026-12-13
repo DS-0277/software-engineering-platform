@@ -53,6 +53,11 @@ window.FINAL_QUIZ = {
     { q: 'Three gateways each enforce 100 req/min alone. A client spread across them can get…', options: ['About 300 req/min', '100 req/min', '33 req/min', 'Unlimited'], answer: 0, explain: 'Each sees only a third of the traffic.' },
     { q: 'The usual fix for the celebrity problem in a news feed is…', options: ['Pull celebrity posts at read time, push the rest', 'Fan out faster', 'Drop celebrity followers', 'Cache nothing'], answer: 0, explain: 'The hybrid model.' },
     { q: 'Chat messages in one conversation are ordered by…', options: ['A per-conversation sequence number', 'Client clocks', 'Arrival order at any gateway', 'Message size'], answer: 0, explain: 'The server assigns it when storing.' },
-    { q: 'A crawler stays polite mainly by…', options: ['Per-host queues with delays and respecting robots.txt', 'Fetching faster', 'Using more IPs', 'Ignoring errors'], answer: 0, explain: 'Never hammer one site.' }
+    { q: 'A crawler stays polite mainly by…', options: ['Per-host queues with delays and respecting robots.txt', 'Fetching faster', 'Using more IPs', 'Ignoring errors'], answer: 0, explain: 'Never hammer one site.' },
+    { q: 'Video players switch quality per segment. This is called…', options: ['Adaptive bitrate streaming', 'Transcoding on read', 'Sharding', 'Read repair'], answer: 0, explain: 'Based on measured bandwidth.' },
+    { q: 'A payment processor call times out. The safe next step is…', options: ['Retry with the same idempotency key, or check the status', 'Charge again with a new key', 'Mark it failed and forget it', 'Refund immediately'], answer: 0, explain: 'The outcome is unknown.' },
+    { q: 'A virtual waiting room exists to…', options: ['Admit users at a rate the backend can serve', 'Store tickets', 'Cache seat maps', 'Replace payments'], answer: 0, explain: 'Metering, not scaling.' },
+    { q: 'In a ring-based key-value store with N = 3, W = 2, R = 2…', options: ['Every read overlaps the latest acknowledged write', 'Reads may always be stale', 'One node failure blocks writes', 'No replication happens'], answer: 0, explain: 'W + R > N.' },
+    { q: 'An LLM assistant should limit users by…', options: ['Tokens or cost', 'Requests only', 'Page views', 'IP address only'], answer: 0, explain: 'Cost follows tokens.' }
   ]
 };
