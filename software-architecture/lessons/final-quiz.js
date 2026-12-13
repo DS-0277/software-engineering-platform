@@ -74,6 +74,11 @@ window.FINAL_QUIZ = {
     { q: 'What are non-goals in a design doc for?', options: ['Listing bugs', 'Saying what the work deliberately will not do', 'Listing reviewers', 'Budget'], answer: 1, explain: 'They keep scope under control.' },
     { q: 'In ATAM, a decision that improves one quality but harms another is a…', options: ['Sensitivity point', 'Trade-off point', 'Non-risk', 'Fitness function'], answer: 1, explain: 'Qualities in tension.' },
     { q: 'Which decision is a one-way door?', options: ['A feature behind a flag', 'Publishing a public API used by hundreds of partners', 'An internal refactor', 'A new log format'], answer: 1, explain: 'Hard to undo; slow down and document.' },
-    { q: 'Explaining a migration to a finance director, you should lead with…', options: ['Replication details', 'Money at risk, cost and payback', 'Class diagrams', 'Framework versions'], answer: 1, explain: 'Start from their goal.' }
+    { q: 'Explaining a migration to a finance director, you should lead with…', options: ['Replication details', 'Money at risk, cost and payback', 'Class diagrams', 'Framework versions'], answer: 1, explain: 'Start from their goal.' },
+    { q: 'For a five-person start-up whose product may pivot, which style usually fits best?', options: ['Microservices', 'A modular monolith', 'Space-based', 'A service mesh'], answer: 1, explain: 'Cheap to run and easy to reshape.' },
+    { q: 'When replacing a legacy system, which slice should usually go first?', options: ['Billing', 'Something valuable but low-risk, such as quotes', 'Everything at once', 'The most entangled part'], answer: 1, explain: 'Earn trust with low-risk value.' },
+    { q: 'In a plug-in platform, what stops a plug-in from freezing the editor?', options: ['Code review only', 'A sandbox with time and memory budgets', 'A faster computer', 'Nothing can'], answer: 1, explain: 'Isolation plus budgets.' },
+    { q: 'Shipping fails after payment was captured in an order saga. What happens?', options: ['A distributed rollback', 'Compensations: refund the payment and release the stock', 'Nothing', 'Ship anyway'], answer: 1, explain: 'Undo completed steps.' },
+    { q: 'What does splitting a SaaS product into cells mainly limit?', options: ['Code size', 'The blast radius of noisy tenants and bad deploys', 'The number of tenants', 'Licence costs'], answer: 1, explain: 'One cell, not everyone.' }
   ]
 };
