@@ -76,4 +76,13 @@
   w('deployment', 'Run a canary', 'canary-story', 'A canary release', 'Step through 1%, 10%, an automatic rollback and a clean release.');
   w('capacity-planning', 'Forecast when you run out', 'capacity-planner', 'Capacity planner', 'Set growth, capacity, headroom and lead time.');
   w('cost-aware', 'Where the money goes', 'cost-dashboard', 'A monthly cloud bill', 'Change the design choices and watch the bill, the cost per order and the SLO.');
+  // Chapter 9: Case Studies I
+  w('url-shortener', 'High-level design', 'url-story', 'A URL shortener, request by request', 'Step through creating a link, cached and uncached redirects, a viral link and a database outage.');
+  w('url-shortener', 'Bottlenecks, failures and 10x', 'url-lab', 'Redirect traffic lab', 'Raise the traffic, then break the cache and watch the database.');
+  w('rate-limiter-service', 'High-level design', 'rl-gateways-story', 'Counting across many gateways', 'Step through local counting, a shared store, the hybrid and a store outage.');
+  w('news-feed', 'Fan-out on write or on read?', 'feed-story', 'Fan-out and the celebrity problem', 'Step through push, a feed read, a celebrity post and the hybrid.');
+  w('chat', 'Connections and routing', 'chat-story', 'A message from Alice to Bob', 'Step through connections, sending, routing, offline delivery and a gateway crash.');
+  w('notifications', 'High-level design', 'notify-story', 'The notification pipeline', 'Step through accepting, queueing, sending, provider failover and a bulk campaign.');
+  w('typeahead', 'Estimates', 'typeahead-sim', 'Keystrokes to server load', 'Change the traffic, debounce and edge caching. How many servers do you need?');
+  w('web-crawler', 'The crawl loop', 'crawler-story', 'One turn of the crawl loop', 'Step through scheduling, fetching, storing, parsing and enqueueing.');
 })();

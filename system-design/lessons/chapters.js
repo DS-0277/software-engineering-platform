@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'Observability and Operations',
     summary: 'Logs, metrics and traces, distributed tracing, SLOs and alerting, deployment strategies, capacity planning, and cost-aware architecture.',
     lessons: ['logs-metrics-traces', 'tracing', 'slos-alerts', 'deployment', 'capacity-planning', 'cost-aware']
+  },
+  {
+    id: 'cases-1',
+    title: 'Case Studies I: Classic Systems',
+    summary: 'Seven classic designs worked end to end: a URL shortener, a rate limiter service, a news feed, chat, notifications, typeahead and a web crawler.',
+    lessons: ['url-shortener', 'rate-limiter-service', 'news-feed', 'chat', 'notifications', 'typeahead', 'web-crawler']
   }
 ];
