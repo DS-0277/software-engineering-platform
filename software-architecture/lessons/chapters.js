@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Architecture Case Studies',
     summary: 'Five end-to-end cases using the whole method (drivers, characteristics, candidate styles, an ADR, C4 diagrams, risks and evolution): a start-up MVP, a legacy modernisation, a plug-in platform, event-driven order processing and a multi-tenant SaaS product.',
     lessons: ['startup-mvp', 'legacy-modernisation', 'plugin-platform', 'event-retail', 'saas-case']
+  },
+  {
+    id: 'career',
+    title: 'Architecture Interviews and Career',
+    summary: 'Using everything in the course under pressure: what architecture interviews score, telling the story of a past decision, defending a design in review, four timed mock interviews, and growing into the architect role.',
+    lessons: ['arch-interview', 'past-decision', 'design-review', 'mock-interviews', 'growing-architect']
   }
 ];

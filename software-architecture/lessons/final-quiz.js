@@ -79,6 +79,10 @@ window.FINAL_QUIZ = {
     { q: 'When replacing a legacy system, which slice should usually go first?', options: ['Billing', 'Something valuable but low-risk, such as quotes', 'Everything at once', 'The most entangled part'], answer: 1, explain: 'Earn trust with low-risk value.' },
     { q: 'In a plug-in platform, what stops a plug-in from freezing the editor?', options: ['Code review only', 'A sandbox with time and memory budgets', 'A faster computer', 'Nothing can'], answer: 1, explain: 'Isolation plus budgets.' },
     { q: 'Shipping fails after payment was captured in an order saga. What happens?', options: ['A distributed rollback', 'Compensations: refund the payment and release the stock', 'Nothing', 'Ship anyway'], answer: 1, explain: 'Undo completed steps.' },
-    { q: 'What does splitting a SaaS product into cells mainly limit?', options: ['Code size', 'The blast radius of noisy tenants and bad deploys', 'The number of tenants', 'Licence costs'], answer: 1, explain: 'One cell, not everyone.' }
+    { q: 'What does splitting a SaaS product into cells mainly limit?', options: ['Code size', 'The blast radius of noisy tenants and bad deploys', 'The number of tenants', 'Licence costs'], answer: 1, explain: 'One cell, not everyone.' },
+    { q: 'What do architecture interviews mainly score?', options: ['Memorised technologies', 'Reasoning about drivers, options, trade-offs and decisions, and communication', 'Coding speed', 'Certificates'], answer: 1, explain: 'How you think.' },
+    { q: 'In a "tell me about a decision" answer, what does hindsight add?', options: ['Nothing', 'What you would change, showing honesty and learning', 'More context', 'The team list'], answer: 1, explain: 'Perfect stories sound rehearsed.' },
+    { q: 'A design review panel proposes a better idea. The strongest response is…', options: ['Defend your design anyway', 'Acknowledge it and update the design and ADR', 'Ignore it', 'Ask to stop the review'], answer: 1, explain: 'Changing your mind gracefully builds trust.' },
+    { q: 'What most clearly marks architecture work, whatever the job title?', options: ['Drawing diagrams', 'Owning hard-to-change decisions across teams or systems', 'Not coding', 'Attending meetings'], answer: 1, explain: 'Scope of decisions.' }
   ]
 };
