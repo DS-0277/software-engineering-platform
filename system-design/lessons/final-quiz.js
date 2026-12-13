@@ -25,6 +25,12 @@ window.FINAL_QUIZ = {
     { q: 'With cache-aside, after updating the database the app should usually…', options: ['Delete the cached key', 'Leave the cache alone', 'Flush the whole cache', 'Restart the cache'], answer: 0, explain: 'Delete, then let the next read load the fresh value.' },
     { q: 'Write-behind caching is a poor fit for…', options: ['Payments', 'View counters', 'Like counts', 'Analytics events'], answer: 0, explain: 'Unflushed writes are lost if the cache dies.' },
     { q: 'Going from 4 to 5 cache nodes with consistent hashing moves roughly…', options: ['1/5 of keys', 'All keys', 'Most keys', 'No keys'], answer: 0, explain: 'Only the arc the new node takes over moves.' },
-    { q: 'A popular key expires and 5,000 requests hit the database at once. The best first fix is…', options: ['Request coalescing (one loader per key)', 'A bigger TTL on every key', 'Turning the cache off', 'More app servers'], answer: 0, explain: 'Let one request load; others wait for its result.' }
+    { q: 'A popular key expires and 5,000 requests hit the database at once. The best first fix is…', options: ['Request coalescing (one loader per key)', 'A bigger TTL on every key', 'Turning the cache off', 'More app servers'], answer: 0, explain: 'Let one request load; others wait for its result.' },
+    { q: 'Profile photos uploaded by users should be stored in…', options: ['Object storage, served through a CDN', 'A relational table', 'A search index', 'A time-series store'], answer: 0, explain: 'Cheap, unlimited, built for large files.' },
+    { q: 'A user saves a change and the next page shows the old value. The likely cause is…', options: ['Reading from a lagging follower', 'A DNS failure', 'Too many indexes', 'A CDN outage'], answer: 0, explain: 'Replication lag breaks read-your-writes.' },
+    { q: 'With N = 3, which settings guarantee fresh reads?', options: ['W = 2, R = 2', 'W = 1, R = 1', 'W = 1, R = 2', 'W = 2, R = 1'], answer: 0, explain: 'W + R must exceed N.' },
+    { q: 'Sharding a messages table by created date tends to…', options: ['Put all new writes on one shard', 'Spread writes evenly', 'Make chats load from one shard', 'Remove the need for replicas'], answer: 0, explain: 'Sequential keys create a hot spot.' },
+    { q: 'During a network partition, a seat-booking system should usually choose…', options: ['Consistency (refuse if unsure)', 'Availability (always answer)', 'Neither', 'Both'], answer: 0, explain: 'Double-booking is worse than an error.' },
+    { q: 'The outbox pattern solves…', options: ['Updating the database and publishing an event atomically', 'Slow DNS', 'Large images', 'Hot keys'], answer: 0, explain: 'Event written in the same local transaction.' }
   ]
 };

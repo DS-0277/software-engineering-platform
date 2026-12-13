@@ -42,4 +42,13 @@
   w('invalidation', 'Watch the race', 'race-story', 'How a correct cache serves a stale price', 'Step through the race, then two fixes.');
   w('distributed-cache', 'Consistent hashing on a ring', 'ring-story', 'Add a node, lose a node', 'See how few keys move on a ring, and how many move with hash mod N.');
   w('cache-failures', 'Flush the cache at peak', 'stampede-sim', 'Database load after a flush', 'Turn on the defences one by one and watch the database survive.');
+  // Chapter 5: Data at Scale
+  w('choosing-storage', 'The families', 'storage-picker', 'Storage picker', 'Answer four questions about your data and watch the shortlist change.');
+  w('indexes-tradeoffs', 'Feel the trade-off', 'index-tradeoff', 'Indexes against the read/write mix', 'Move the mix and the index count. The green mark shows the best count for this mix.');
+  w('replication', 'Explore replication', 'replication-story', 'A leader and followers in three regions', 'Step through a write spreading, lag, a broken read-your-writes, a partition and a failover.');
+  w('quorums', 'Try N, W and R', 'quorum-lab', 'Quorum lab', 'Set N, W and R, then take replicas down.');
+  w('sharding', 'Explore shards', 'shard-story', 'Choosing a shard key', 'Step through three shard keys for a chat app, and one celebrity chat.');
+  w('rebalancing', 'Watch partitions move', 'rebalance-story', 'Adding a node three ways', 'Count how much data moves with fixed partitions, naive hashing and splitting.');
+  w('cap-consistency', 'Cut the network', 'cap-story', 'Two regions, one seat, one broken link', 'Step through what Alice and Bob see when the system chooses availability or consistency.');
+  w('sagas', 'Watch a saga roll back', 'saga-story', 'An order saga with a failing step', 'Step through the saga, the failure and the compensations.');
 })();
