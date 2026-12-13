@@ -94,4 +94,10 @@
   w('metrics-platform', 'Downsampling, retention and queries', 'retention-calc', 'Retention calculator', 'Choose how long to keep each resolution and see the storage.');
   w('kv-store', 'Quorums and conflicts', 'kv-ring-story', 'A six-node ring', 'Step through routing, a quorum write, a node failure, gossip and a repairing read.');
   w('llm-assistant', 'Estimates', 'gpu-queue', 'GPU capacity and queue time', 'Change traffic, servers, answer length and model routing.');
+  // Chapter 11: Interview Prep
+  w('interview-framework', 'The 45-minute plan', 'interview-story', 'A news feed design, minute by minute', 'Step through the six phases and watch the design grow.');
+  w('clarify-estimate', 'Estimation drills', 'estimate-drill', 'Estimation drill machine', 'Sixty seconds per drill. Say your answer, then reveal the worked one.');
+  w('building-blocks', 'The block library', 'block-library', 'Building-block library', 'Search or filter by category.');
+  w('tradeoffs-talk', 'Answering "what if this fails?"', 'failure-cards', 'Failure drill cards', 'Answer each question out loud, then reveal the model answer.');
+  w('sd-mocks', 'Run the clock', 'mock-timer', 'Mock interview timer', 'Start the clock and follow the phase prompts.');
 })();

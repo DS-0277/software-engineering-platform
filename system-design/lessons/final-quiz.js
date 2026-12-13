@@ -58,6 +58,9 @@ window.FINAL_QUIZ = {
     { q: 'A payment processor call times out. The safe next step is…', options: ['Retry with the same idempotency key, or check the status', 'Charge again with a new key', 'Mark it failed and forget it', 'Refund immediately'], answer: 0, explain: 'The outcome is unknown.' },
     { q: 'A virtual waiting room exists to…', options: ['Admit users at a rate the backend can serve', 'Store tickets', 'Cache seat maps', 'Replace payments'], answer: 0, explain: 'Metering, not scaling.' },
     { q: 'In a ring-based key-value store with N = 3, W = 2, R = 2…', options: ['Every read overlaps the latest acknowledged write', 'Reads may always be stale', 'One node failure blocks writes', 'No replication happens'], answer: 0, explain: 'W + R > N.' },
-    { q: 'An LLM assistant should limit users by…', options: ['Tokens or cost', 'Requests only', 'Page views', 'IP address only'], answer: 0, explain: 'Cost follows tokens.' }
+    { q: 'An LLM assistant should limit users by…', options: ['Tokens or cost', 'Requests only', 'Page views', 'IP address only'], answer: 0, explain: 'Cost follows tokens.' },
+    { q: 'In a 45-minute design interview, the deep dive should get about…', options: ['10-15 minutes on the hardest part', 'The first 5 minutes', 'No time', '40 minutes'], answer: 0, explain: 'After a complete high-level design.' },
+    { q: 'Every estimate should end with…', options: ['What it means for the design ("so…")', 'An exact figure to three decimals', 'An apology', 'A new question'], answer: 0, explain: 'Numbers drive decisions.' },
+    { q: 'A strong answer to "why this choice?" names…', options: ['The requirement, an alternative, its cost and the risk', 'Only the tool', 'A famous company', 'Nothing'], answer: 0, explain: 'The decision pattern.' }
   ]
 };
