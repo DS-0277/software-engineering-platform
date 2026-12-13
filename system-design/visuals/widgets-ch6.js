@@ -134,7 +134,7 @@
       links: [['prod', 'p0'], ['prod', 'p1'], ['prod', 'p2'], ['prod', 'p3'], ['p0', 'c1', 'async'], ['p1', 'c1', 'async'], ['p2', 'c2', 'async'], ['p3', 'c2', 'async'], ['p1', 'c3', 'async'], ['p3', 'c3', 'async'], ['p2', 'c1', 'async']],
       stats: [{ id: 'key', label: 'Key', icon: '🔑' }, { id: 'order', label: 'Order per key', icon: '🔢' }, { id: 'par', label: 'Busy consumers', icon: '⚙️' }],
       steps: [
-        { title: 'Keyed by order id', tag: 'PARTITIONS', show: base, links: [0, 1, 2, 3], badges: { p0: 'offset 1,204', p1: 'offset 988', p2: 'order 81: Placed, Paid', p3: 'offset 1,512' },
+        { title: 'Keyed by order id', tag: 'PARTITIONS', show: base, zones: [], links: [0, 1, 2, 3], badges: { p0: 'offset 1,204', p1: 'offset 988', p2: 'order 81: Placed, Paid', p3: 'offset 1,512' },
           flows: [{ path: ['prod', 'p2'], kind: 'evt', rate: 1 }, { path: ['prod', 'p0'], kind: 'evt', rate: 0.6 }, { path: ['prod', 'p1'], kind: 'evt', rate: 0.6 }, { path: ['prod', 'p3'], kind: 'evt', rate: 0.6 }],
           stats: { key: 'order id', order: ['kept', 'ok'], par: '–' },
           html: '<p>Each event goes to a partition by hash of its key. All of order 81\'s events share a key, so they land in partition 2, in order. Events are appended and kept; nothing is deleted when read.</p>' },
@@ -150,7 +150,7 @@
           flows: [{ path: ['prod', 'p0'], kind: 'evt', rate: 0.8 }, { path: ['prod', 'p2'], kind: 'evt', rate: 0.8 }, { path: ['prod', 'p3'], kind: 'evt', rate: 0.8 }, { path: ['p2', 'c2'], kind: 'fail', rate: 0.9 }],
           stats: { key: 'random UUID', order: ['lost', 'bad'], par: '2 of 2' },
           html: '<p>Keyed by a random id, one order\'s events scatter across partitions read in parallel, so "Shipped" can be handled before "Placed". Order exists only within a partition.</p>' },
-        { title: 'Replay from the start', tag: 'REPLAY', show: base.concat(['c1']), links: [4, 5, 10], state: { c1: 'work' }, badges: { c1: 'new search index: offset → 0', p0: 'kept 14 days', p1: '', p2: '', p3: '' },
+        { title: 'Replay from the start', tag: 'REPLAY', show: base.concat(['c1']), zones: [], links: [4, 5, 10], state: { c1: 'work' }, badges: { c1: 'new search index: offset → 0', p0: 'kept 14 days', p1: '', p2: '', p3: '' },
           flows: [{ path: ['p0', 'c1'], kind: 'evt', rate: 1.6 }, { path: ['p1', 'c1'], kind: 'evt', rate: 1.6 }, { path: ['p2', 'c1'], kind: 'evt', rate: 1.6 }],
           stats: { key: 'order id', order: ['kept', 'ok'], par: 'new group, from offset 0' },
           html: '<p>A new search-index service starts a new group at offset 0 and replays two weeks of history to build its data, without asking any other service.</p>' }

@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Asynchronous Processing and Event Streaming',
     summary: 'Message queues, publish/subscribe, event streaming logs, delivery guarantees and idempotency, back-pressure and dead-letter queues, event sourcing and CQRS, and batch versus stream processing.',
     lessons: ['message-queues', 'pub-sub', 'event-logs', 'idempotency', 'backpressure-dlq', 'event-sourcing', 'batch-stream']
+  },
+  {
+    id: 'reliability',
+    title: 'Reliability and Resilience',
+    summary: 'How systems fail and cascade, redundancy and single points of failure, timeouts and retries, circuit breakers and bulkheads, load shedding, consensus and leader election, disaster recovery, and chaos engineering.',
+    lessons: ['how-systems-fail', 'redundancy', 'timeouts-retries', 'circuit-breakers', 'load-shedding', 'consensus', 'disaster-recovery', 'chaos-engineering']
   }
 ];

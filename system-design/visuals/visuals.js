@@ -60,4 +60,13 @@
   w('backpressure-dlq', 'Poison messages', 'poison-sim', 'One bad message in an ordered queue', 'Inject a poison message, then turn on a retry limit and a dead-letter queue.');
   w('event-sourcing', 'Rebuild state from events', 'eventsourcing-story', 'Events, state and read models', 'Step through appending, replaying, a lagging read model and a new projection.');
   w('batch-stream', 'Freshness against cost and complexity', 'freshness-slider', 'From daily batch to streaming', 'Slide from batch to streaming and compare.');
+  // Chapter 7: Reliability and Resilience
+  w('how-systems-fail', 'Watch a cascade', 'cascade-story', 'How one slow query took down checkout', 'Step through a cascading failure, then what would have stopped it.');
+  w('redundancy', 'Find the single points of failure', 'spof-finder', 'Spot the SPOFs', 'Click every single point of failure, then check.');
+  w('timeouts-retries', 'Retry storms', 'retry-storm', 'A 30-second outage, four retry policies', 'Switch between policies and watch the load on the dependency and how fast it recovers.');
+  w('circuit-breakers', 'Watch the breaker work', 'breaker-story', 'Closed, open, half-open', 'Step through a breaker protecting a product page.');
+  w('load-shedding', 'Shed load, keep goodput', 'shed-chart', 'Goodput under overload', 'Raise the load past capacity, then turn on shedding and priorities.');
+  w('consensus', 'Watch an election', 'raft-story', 'A five-node consensus cluster', 'Step through a leader failure, an election, a network split and fencing.');
+  w('disaster-recovery', 'Lose a region', 'dr-story', 'Region A goes dark', 'Step through how each recovery strategy copes.');
+  w('chaos-engineering', 'Run a chaos panel', 'chaos-panel', 'Chaos panel', 'Choose defences and failures to inject. Which experiments keep the steady state?');
 })();

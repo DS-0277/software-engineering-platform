@@ -37,6 +37,12 @@ window.FINAL_QUIZ = {
     { q: 'In an event log, ordering is guaranteed…', options: ['Within one partition', 'Across the whole topic', 'Never', 'Only after replay'], answer: 0, explain: 'Key related events together.' },
     { q: 'A client retries a payment after a timeout. What prevents a double charge?', options: ['An idempotency key sent with every attempt', 'A longer timeout', 'More servers', 'A CDN'], answer: 0, explain: 'The server returns the stored result.' },
     { q: 'A message that fails every time should end up…', options: ['In a dead-letter queue after a few attempts', 'Retried forever', 'Silently deleted', 'At the front of the queue'], answer: 0, explain: 'With an alert and a redrive tool.' },
-    { q: 'In CQRS, read models are usually…', options: ['Eventually consistent with the write side', 'Strongly consistent', 'The source of truth', 'Never updated'], answer: 0, explain: 'They follow events.' }
+    { q: 'In CQRS, read models are usually…', options: ['Eventually consistent with the write side', 'Strongly consistent', 'The source of truth', 'Never updated'], answer: 0, explain: 'They follow events.' },
+    { q: 'One slow dependency takes down unrelated pages. The pattern that would contain it is…', options: ['Bulkheads (separate pools)', 'A bigger shared pool', 'More retries', 'Longer timeouts'], answer: 0, explain: 'Keep failures in their compartment.' },
+    { q: 'Peak needs 8 servers across 2 zones; to survive losing a zone you run…', options: ['16', '8', '9', '10'], answer: 0, explain: 'Each zone must carry the full peak.' },
+    { q: 'Exponential backoff with jitter prevents…', options: ['Synchronised retry waves', 'All failures', 'Timeouts', 'Data loss'], answer: 0, explain: 'Spread retries in time.' },
+    { q: 'An open circuit breaker should usually be paired with…', options: ['A fallback', 'More retries', 'A longer timeout', 'A restart'], answer: 0, explain: 'Give users something useful.' },
+    { q: 'A 3-node consensus cluster tolerates…', options: ['1 failure', '2 failures', '0 failures', '3 failures'], answer: 0, explain: '2 of 3 is still a majority.' },
+    { q: 'RPO is…', options: ['The data loss you can accept, measured in time', 'The downtime you can accept', 'Requests per operation', 'A region name'], answer: 0, explain: 'Recovery point.' }
   ]
 };
