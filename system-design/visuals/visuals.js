@@ -69,4 +69,11 @@
   w('consensus', 'Watch an election', 'raft-story', 'A five-node consensus cluster', 'Step through a leader failure, an election, a network split and fencing.');
   w('disaster-recovery', 'Lose a region', 'dr-story', 'Region A goes dark', 'Step through how each recovery strategy copes.');
   w('chaos-engineering', 'Run a chaos panel', 'chaos-panel', 'Chaos panel', 'Choose defences and failures to inject. Which experiments keep the steady state?');
+  // Chapter 8: Observability and Operations
+  w('logs-metrics-traces', 'One incident, three views', 'signals-incident', 'The same incident through each signal', 'Switch between metrics, a trace and logs.');
+  w('tracing', 'Watch a trace build', 'trace-story', 'A checkout trace, span by span', 'Step through the request and watch the waterfall grow.');
+  w('slos-alerts', 'Tune burn-rate alerts', 'burn-chart', 'Error budget burn', 'Pick an incident, then tune the page threshold and window.');
+  w('deployment', 'Run a canary', 'canary-story', 'A canary release', 'Step through 1%, 10%, an automatic rollback and a clean release.');
+  w('capacity-planning', 'Forecast when you run out', 'capacity-planner', 'Capacity planner', 'Set growth, capacity, headroom and lead time.');
+  w('cost-aware', 'Where the money goes', 'cost-dashboard', 'A monthly cloud bill', 'Change the design choices and watch the bill, the cost per order and the SLO.');
 })();

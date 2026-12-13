@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'Reliability and Resilience',
     summary: 'How systems fail and cascade, redundancy and single points of failure, timeouts and retries, circuit breakers and bulkheads, load shedding, consensus and leader election, disaster recovery, and chaos engineering.',
     lessons: ['how-systems-fail', 'redundancy', 'timeouts-retries', 'circuit-breakers', 'load-shedding', 'consensus', 'disaster-recovery', 'chaos-engineering']
+  },
+  {
+    id: 'operations',
+    title: 'Observability and Operations',
+    summary: 'Logs, metrics and traces, distributed tracing, SLOs and alerting, deployment strategies, capacity planning, and cost-aware architecture.',
+    lessons: ['logs-metrics-traces', 'tracing', 'slos-alerts', 'deployment', 'capacity-planning', 'cost-aware']
   }
 ];
