@@ -60,6 +60,20 @@ window.FINAL_QUIZ = {
     { q: 'Many clients with very different screens over the same data suggests…', options: ['gRPC to browsers', 'GraphQL or a BFF per client', 'FTP', 'One giant REST endpoint'], answer: 1, explain: 'Each client gets what it needs.' },
     { q: 'One-way live updates from server to browser are simplest with…', options: ['WebSockets', 'Server-sent events', 'Email', 'Short polling every 100 ms'], answer: 1, explain: 'SSE is one-way and reconnects itself.' },
     { q: 'Which change to a public API is breaking?', options: ['Adding an optional response field', 'Renaming a response field', 'Adding an endpoint', 'Adding an optional query parameter'], answer: 1, explain: 'Old clients read the old name.' },
-    { q: 'A service mesh sidecar typically provides…', options: ['Business rules', 'mTLS, retries, timeouts and call metrics', 'A database', 'The user interface'], answer: 1, explain: 'Without changing service code.' }
+    { q: 'A service mesh sidecar typically provides…', options: ['Business rules', 'mTLS, retries, timeouts and call metrics', 'A database', 'The user interface'], answer: 1, explain: 'Without changing service code.' },
+    { q: 'In STRIDE, credential stuffing is mainly…', options: ['Tampering', 'Spoofing', 'Repudiation', 'Denial of service'], answer: 1, explain: 'Pretending to be the user.' },
+    { q: 'Where should "may this agent refund this order?" be checked?', options: ['Only in the UI', 'In the service that owns orders, on every request', 'Only at login', 'In the CDN'], answer: 1, explain: 'Authorize close to the data.' },
+    { q: 'What does PKCE protect in the authorization code flow?', options: ['The password', 'A stolen authorization code being exchanged by someone else', 'The database', 'Rate limits'], answer: 1, explain: 'Only the app with the verifier can finish.' },
+    { q: 'Zero trust mainly limits…', options: ['Network speed', 'Lateral movement after a breach (blast radius)', 'Number of users', 'Logging'], answer: 1, explain: 'No trusted inside.' },
+    { q: 'Tokenising card numbers with a payment provider means…', options: ['Cards are stored twice', 'Your systems hold tokens, so a breach does not leak cards', 'Faster queries', 'No TLS needed'], answer: 1, explain: 'Keep less.' },
+    { q: 'In a pooled multi-tenant database, isolation is best enforced by…', options: ['Developers remembering WHERE clauses', 'Central enforcement such as row-level security', 'Separate servers', 'Longer passwords'], answer: 1, explain: 'One place, always on.' },
+    { q: 'The cheapest place to drop flood traffic is…', options: ['The database', 'The edge (CDN, DDoS protection, WAF)', 'The application', 'The browser'], answer: 1, explain: 'Reject early.' },
+    { q: 'Which C4 diagram shows the separately running apps, APIs and databases inside one system?', options: ['System context', 'Container', 'Component', 'Code'], answer: 1, explain: 'Containers run or store data on their own.' },
+    { q: 'Which 4+1 view answers "what runs on which machines and zones"?', options: ['Logical', 'Development', 'Process', 'Physical'], answer: 3, explain: 'The deployment view.' },
+    { q: 'An accepted ADR turns out to be wrong. What should happen to it?', options: ['Edit it', 'Delete it', 'Leave it as written and supersede it with a new ADR', 'Hide it'], answer: 2, explain: 'Records are immutable; the history matters.' },
+    { q: 'What are non-goals in a design doc for?', options: ['Listing bugs', 'Saying what the work deliberately will not do', 'Listing reviewers', 'Budget'], answer: 1, explain: 'They keep scope under control.' },
+    { q: 'In ATAM, a decision that improves one quality but harms another is a…', options: ['Sensitivity point', 'Trade-off point', 'Non-risk', 'Fitness function'], answer: 1, explain: 'Qualities in tension.' },
+    { q: 'Which decision is a one-way door?', options: ['A feature behind a flag', 'Publishing a public API used by hundreds of partners', 'An internal refactor', 'A new log format'], answer: 1, explain: 'Hard to undo; slow down and document.' },
+    { q: 'Explaining a migration to a finance director, you should lead with…', options: ['Replication details', 'Money at risk, cost and payback', 'Class diagrams', 'Framework versions'], answer: 1, explain: 'Start from their goal.' }
   ]
 };

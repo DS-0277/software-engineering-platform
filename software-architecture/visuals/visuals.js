@@ -85,4 +85,21 @@
   w('api-gateways', 'From direct calls to a gateway', 'bff-story', 'From direct calls to gateway and BFFs', 'Step from apps calling every service to a gateway, rate limits and one backend per frontend.');
   w('api-evolution', 'Roll out a change', 'breaking-change', 'Which clients break?', 'Pick a change to the order API and see which clients keep working.');
   w('service-mesh', 'Sidecars in action', 'mesh-story', 'Discovery, sidecars and mTLS', 'Step through hard-coded addresses, a registry, a mesh of sidecars, mutual TLS and an instance being routed around.');
+
+  // Chapter 8: Security architecture
+  w('threat-modelling', 'Walk a login flow', 'threat-board', 'STRIDE a login flow', 'Click each part to see its threats and defences, then show where trust changes.');
+  w('authn-authz', 'Step through the code flow', 'oauth-story', 'The authorization code flow with PKCE', 'Follow each message between the app, the identity provider and the API. The app never sees the password.');
+  w('zero-trust', 'An attacker gets in', 'breach-story', 'The same break-in, twice', 'Step through a breach in a flat, trusting network, then in a segmented zero-trust one.');
+  w('protecting-data', 'Follow the card number', 'card-flow', 'Where is the card number readable?', 'Switch protections on and off and watch each hop.');
+  w('multi-tenancy', 'Compare the models', 'tenancy-compare', 'Silo, bridge or pool', 'Pick a model and move the slider to change the number of tenants. Numbers are illustrative.');
+  w('abuse-resistance', 'A flood hits the shop', 'ddos-story', 'Layers against a flood', 'Step through a botnet flood with no protection, then with an edge network and rate limits.');
+
+  // Chapter 9: Documenting and deciding
+  w('c4-model', 'Zoom into Lunchbox', 'c4-story', 'Four zoom levels of one system', 'Step from the system context down to the containers, the components of the API, and the code.');
+  w('views', 'One system, five views', 'view-switcher', 'Lunchbox through each view', 'Switch views. Each one says who reads it and which question it answers.');
+  w('adrs', 'Watch the log evolve', 'adr-log', 'Four years of decision records', 'Step through the Lunchbox decision log as old records are superseded, never rewritten.');
+  w('design-docs', 'Read an annotated design doc', 'design-doc', 'A design doc for group orders', 'Click each part of the document to see why it works and the usual mistake.');
+  w('evaluating', 'Build a utility tree', 'utility-tree', 'A utility tree for Lunchbox', 'Place each scenario under its quality attribute, then rate importance (I) and difficulty (D).');
+  w('evolutionary', 'Debt with and without guard rails', 'debt-sim', 'Technical debt over two years', 'Change the time spent on debt and switch guard rails on, and watch features per month.');
+  w('soft-skills', 'One decision, three audiences', 'pitch-story', 'The same decision, three ways', 'Step through one database decision explained to developers, a product manager and a finance director.');
 })();

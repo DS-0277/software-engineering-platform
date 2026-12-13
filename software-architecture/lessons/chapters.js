@@ -43,5 +43,17 @@ window.CHAPTERS = [
     title: 'Communication and Integration Between Components',
     summary: 'How components talk: synchronous calls and messages, REST, gRPC and GraphQL, real-time push, API gateways and BFFs, evolving APIs without breaking clients, and service discovery and meshes.',
     lessons: ['sync-async', 'rest-apis', 'grpc-graphql', 'realtime', 'api-gateways', 'api-evolution', 'service-mesh']
+  },
+  {
+    id: 'security',
+    title: 'Security Architecture',
+    summary: 'Security as a property of the design: threat modelling, authentication and authorization, zero trust and segmentation, protecting data, multi-tenancy, and resisting floods and bots.',
+    lessons: ['threat-modelling', 'authn-authz', 'zero-trust', 'protecting-data', 'multi-tenancy', 'abuse-resistance']
+  },
+  {
+    id: 'documenting',
+    title: 'Documenting and Deciding',
+    summary: 'Communicating and governing an architecture: the C4 model, views and viewpoints, decision records, design docs and RFCs, evaluating a design, evolving it safely, and the people skills that make it all work.',
+    lessons: ['c4-model', 'views', 'adrs', 'design-docs', 'evaluating', 'evolutionary', 'soft-skills']
   }
 ];
