@@ -174,6 +174,13 @@ async function checkTask(task, label) {
     console.log('\n---- SQL course ----');
     failures += await require('./verify-sql').verifySql();
   }
+  // the design courses (software-architecture/, system-design/), built on the shared design kit
+  for (const c of ['software-architecture', 'system-design']) {
+    if (fs.existsSync(path.join(root, c, 'index.html'))) {
+      console.log(`\n---- ${c} course ----`);
+      failures += await require('./verify-design').verifyDesignCourse(c);
+    }
+  }
   // the front door and the 3D Code Library: every ready course must open
   {
     console.log('\n---- Entry points ----');

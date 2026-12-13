@@ -287,7 +287,7 @@
     nav.appendChild(h('div', { class: 'no-match', hidden: true, text: 'No lesson matches that.' }));
     nav.appendChild(h('div', { class: 'nav-label', text: 'More' }));
     nav.appendChild(navLink('#/final', finalDone() ? '✓' : '★', 'Final exam', '', route.page === 'final', finalDone()));
-    nav.appendChild(navLink('#/playground', '</>', 'Playground', '', route.page === 'playground', false));
+    nav.appendChild(navLink('#/playground', COURSE.playgroundIcon || '</>', COURSE.playgroundLabel || 'Playground', '', route.page === 'playground', false));
     sidebar.appendChild(nav);
     if (ENGINE && ENGINE.sidebarExtra) sidebar.appendChild(ENGINE.sidebarExtra());
 
@@ -537,6 +537,7 @@
   /* ------------------------------------------- exercises and project tasks */
   function renderExercise(ex, index, ctx, opts) {
     opts = opts || {};
+    if (ex.kind && window.EXERCISE_KINDS && window.EXERCISE_KINDS[ex.kind]) return renderKind(ex, index, ctx, opts);
     var isDom = ex.kind === 'dom';
     var done = !!state.exercises[ex.id];
     var card = h('section', { class: 'card ex' + (done ? ' done' : '') });
@@ -695,6 +696,55 @@
       solBtn.textContent = 'Hide solution';
     });
 
+    return card;
+  }
+
+  // exercises that are not code (design canvases, simulations, estimates...): drawn by window.EXERCISE_KINDS
+  function renderKind(ex, index, ctx, opts) {
+    var done = !!state.exercises[ex.id];
+    var card = h('section', { class: 'card ex kind-' + ex.kind + (done ? ' done' : '') });
+    var badge = h('span', { class: 'badge', text: done ? '✓' : (opts.project ? '★' : String(index + 1)) });
+    var status = h('span', { class: 'status', text: done ? 'Completed' : '' });
+    card.appendChild(h('div', { class: 'ex-head' }, [badge, h('h2', { text: ex.title }), status]));
+    if (ex.instructions) card.appendChild(h('div', { class: 'prose', html: ex.instructions }));
+    var body = h('div', { class: 'kind-body' });
+    card.appendChild(body);
+    var timers = {};
+    function setDraftOf(id, v) {
+      clearTimeout(timers[id]);
+      timers[id] = setTimeout(function () {
+        if (v == null) delete state.drafts[id]; else state.drafts[id] = v;
+        save();
+      }, 300);
+    }
+    var ui = {
+      isDone: function () { return !!state.exercises[ex.id]; },
+      markDone: function () {
+        if (state.exercises[ex.id]) return;
+        state.exercises[ex.id] = true;
+        save();
+        card.classList.add('done');
+        badge.textContent = '✓';
+        status.textContent = 'Completed';
+        refreshChrome();
+      },
+      draft: function () { return state.drafts[ex.id]; },
+      setDraft: function (v) { setDraftOf(ex.id, v); },
+      draftOf: function (id) { return state.drafts[id]; },
+      setDraftOf: setDraftOf,
+      stateOf: function (id) { return !!state.exercises[id]; },
+      markIdDone: function (id) { if (!state.exercises[id]) { state.exercises[id] = true; save(); refreshChrome(); } },
+      successLink: function () {
+        var next = ctx.cards[index + 1];
+        var target = ctx.after;
+        return h('a', {
+          href: next ? '#' : target.href, text: next ? 'Next exercise ↓' : target.label,
+          onclick: function (e) { if (next) { e.preventDefault(); next.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+        });
+      }
+    };
+    try { window.EXERCISE_KINDS[ex.kind](ex, body, ui); }
+    catch (err) { body.appendChild(h('div', { class: 'empty', text: 'This exercise could not be shown: ' + err.message })); }
     return card;
   }
 
@@ -989,7 +1039,7 @@
 
     if (tab === 'practice') {
       body.appendChild(h('div', { class: 'card' }, [
-        h('div', { class: 'prose', html: '<p><b>How this works:</b> write your code in the editor. Press <b>Run</b> to see what it prints. Press <b>Check my answer</b> to test it. If something fails, the red notes tell you what to fix. Your code is saved automatically.</p>' })
+        h('div', { class: 'prose', html: COURSE.practiceIntro || '<p><b>How this works:</b> write your code in the editor. Press <b>Run</b> to see what it prints. Press <b>Check my answer</b> to test it. If something fails, the red notes tell you what to fix. Your code is saved automatically.</p>' })
       ]));
       var ctx = { lesson: lesson, cards: [], after: after };
       lesson.exercises.forEach(function (ex, i) {
@@ -1010,7 +1060,7 @@
     if (tab === 'project') {
       var p = lesson.project;
       body.appendChild(h('div', { class: 'card project-intro' }, [
-        h('div', { class: 'prose', html: '<p><b>Project time!</b> Now you put the lesson to work in a small real program. It is bigger than an exercise, so take it one piece at a time. You can use <b>Run</b> as often as you like, and <b>Check my answer</b> when you are ready.</p>' })
+        h('div', { class: 'prose', html: COURSE.projectIntro || '<p><b>Project time!</b> Now you put the lesson to work in a small real program. It is bigger than an exercise, so take it one piece at a time. You can use <b>Run</b> as often as you like, and <b>Check my answer</b> when you are ready.</p>' })
       ]));
       if (p.kind === 'selfcheck') {
         body.appendChild(renderSelfCheck(p, lesson));
@@ -1058,12 +1108,13 @@
     var heroText = h('div', null, [
       h('h1', { text: COURSE.heroTitle }),
       h('p', { text: step
-        ? CHAPTERS.length + ' chapters and ' + lessonCount + ' lessons. Every lesson has concepts to read, exercises to code, a quiz, and a project to build.'
-        : 'You finished the whole course. Amazing work! Keep experimenting in the Playground.' })
+        ? CHAPTERS.length + ' chapters and ' + lessonCount + ' lessons. ' + (COURSE.homeLine || 'Every lesson has concepts to read, exercises to code, a quiz, and a project to build.')
+        : 'You finished the whole course. Amazing work! Keep experimenting in the ' + (COURSE.playgroundLabel || 'Playground') + '.' })
     ]);
     if (step) {
       var label = !started ? 'Start learning →' : 'Continue' + (step.lesson ? ': ' + step.lesson.title : ': Final exam') + ' →';
-      heroText.appendChild(h('div', { style: 'margin-top:16px' }, [h('a', { class: 'btn primary', href: step.href, text: label })]));
+      if (COURSE.homeNote) heroText.appendChild(h('p', { class: 'home-note', html: COURSE.homeNote }));
+    heroText.appendChild(h('div', { style: 'margin-top:16px' }, [h('a', { class: 'btn primary', href: step.href, text: label })]));
     }
     page.appendChild(h('div', { class: 'hero' }, [
       heroText,
@@ -1104,9 +1155,9 @@
         h('div', { class: 'meta', text: fq ? 'Best score: ' + fq.best + '/' + FINAL.questions.length : 'Not taken yet' })
       ]),
       h('a', { class: 'lcard', href: '#/playground' }, [
-        h('div', { class: 'top' }, [h('span', { class: 'num', text: '</>' }), h('h3', { text: 'Playground' })]),
-        h('p', { text: 'A free editor to try anything you like. No checks, no pressure.' }),
-        h('div', { class: 'meta', text: 'Your code is saved automatically' })
+        h('div', { class: 'top' }, [h('span', { class: 'num', text: COURSE.playgroundIcon || '</>' }), h('h3', { text: COURSE.playgroundLabel || 'Playground' })]),
+        h('p', { text: COURSE.playgroundCard || 'A free editor to try anything you like. No checks, no pressure.' }),
+        h('div', { class: 'meta', text: COURSE.playgroundMeta || 'Your code is saved automatically' })
       ])
     ]));
   }
@@ -1126,6 +1177,14 @@
   var PLAYGROUND_START = COURSE.playgroundStart;
 
   function renderPlayground(page) {
+    // a course can bring its own free-practice page (the design courses' Design Studio)
+    if (COURSE.renderPlayground) {
+      COURSE.renderPlayground(page, {
+        draft: function (k) { return state.drafts[k]; },
+        setDraft: function (k, v) { if (v == null) delete state.drafts[k]; else state.drafts[k] = v; save(); }
+      });
+      return;
+    }
     page.appendChild(h('div', { class: 'eyebrow', text: 'Free practice' }));
     page.appendChild(h('h1', { text: 'Playground' }));
     page.appendChild(h('p', { class: 'lead', text: COURSE.playgroundLead }));
@@ -1192,7 +1251,7 @@
       title = 'Final exam · ' + title;
     } else if (route.page === 'playground') {
       renderPlayground(page);
-      title = 'Playground · ' + title;
+      title = (COURSE.playgroundLabel || 'Playground') + ' · ' + title;
     } else {
       renderHome(page);
     }
