@@ -1,46 +1,52 @@
-# Software Architecture & System Design: course outline (draft for review)
+# Software Architecture and System Design: two-course outline (draft for review)
 
 Status: **plan only, nothing built yet.** Built with [system-design-prompt.md](system-design-prompt.md).
 
-- Folder `system-design/`, library shelf 15 "System Design and Software Architecture".
-- **20 chapters, 129 lessons**, 5 capstones, 45-question final exam.
-- About **160 interactive visuals**, roughly a third of them 3D. Legend below.
+Two separate courses, both on library shelf 15 "System Design and Software Architecture". Take them in this order:
+
+| Order | Course | Folder | Saved-progress key | Size |
+|---|---|---|---|---|
+| 1 | **Software Architecture** | `software-architecture/` | `softwarearchitecture.progress.v1` | 12 chapters, 68 lessons, 3 capstones, 40-question final |
+| 2 | **System Design** | `system-design/` | `systemdesign.progress.v1` | 12 chapters, 78 lessons, 4 capstones, 40-question final |
+
+- Software Architecture is about **structure and decisions**: quality attributes, modularity, styles, DDD, integration, security architecture, documentation, case studies and architecture interviews.
+- System Design is about **scale and failure**: estimation, the request path, scaling, caching, data at scale, async processing, reliability, operations, 15 worked case studies and system design interviews.
+- Both use one **shared kit** in a root folder `design-kit/`: the simulation core, its 3D and 2D renderers, the design canvas and the new exercise kinds. Saved designs use the same format in both courses.
+- About **180 interactive visuals** across the two courses, roughly a third of them 3D. Legend below.
 - Practice mostly uses five new exercise kinds: **design** (canvas scored against a reference rubric), **sim** (tune a live simulation to hit targets), **estimate** (back-of-the-envelope), **scenario** ("what breaks if...?", ordering, matching), **decision** (write an ADR, self-scored against a checklist, then see a model answer).
+
+Code where it helps: most lessons need no code, but a lesson can also use the **code** exercises from the language courses (JavaScript, Run button, checks, solutions) whenever writing or running code teaches the idea better. Likely candidates: a token-bucket limiter's behaviour, cache-aside with TTL, an idempotent consumer, outbox and saga steps, retries with backoff and jitter, a circuit breaker (all in System Design), ports-and-adapters swaps and fitness functions as checks (in Software Architecture), and small service handlers that the simulator calls in capstones. The builder adds more where it helps.
 
 Visual legend: **[3D]** Three.js scene on the shared simulator · **[SIM]** 2D live simulation · **[ANIM]** step-through workflow animation (play, pause, step, speed) · **[CLICK]** clickable diagram · **[SLIDER]** live trade-off slider · **[DnD]** drag-and-drop sorting or building.
 
-Code where it helps: most lessons need no code, but a lesson can also use the **code** exercises from the language courses (JavaScript, Run button, checks, solutions) whenever writing or running code teaches the idea better. Likely candidates: retries with backoff and jitter (Ch13), a circuit breaker (Ch13), an idempotent consumer (Ch12), cache-aside with TTL (Ch10), a token-bucket limiter's behaviour (Ch9), outbox and saga steps (Ch11), and small service handlers that the simulator calls in the capstones. The builder adds more where it helps.
-
-Scope guard: no language teaching, no DSA (algorithms only for what they do for the system), no SQL or database theory (storage only as infrastructure).
+Scope guard: no language teaching, no DSA (algorithms only for what they do for the system), no SQL or database theory (storage only as infrastructure). Topics are not repeated across the two courses: System Design links back to Software Architecture where they meet (for example API design, sagas, security).
 
 ---
 
-## Part A — Thinking like an architect
+# Course 1: Software Architecture
 
-### Chapter 1. Foundations (6 lessons)
-What architecture and system design are, how designers think, and the tools used across the course.
+### Chapter 1. Foundations of Software Architecture (5 lessons)
+
+What architecture is, what architects do, and the notation and design canvas used across both courses.
 
 | # | Lesson | Covers | Visuals | Practice / project |
 |---|---|---|---|---|
 | 1 | What Is Software Architecture? | Architecture vs design, "the decisions that are hard to change", the two laws (everything is a trade-off; why matters more than how) | [3D] "Zoom levels": fly from a city (system landscape) down to a building (container) and a room (component) | scenario: architecture or design decision? (DnD sort) |
-| 2 | What Is System Design? | Designing for scale, failure and change; how it relates to architecture; the roles involved | [CLICK] one app drawn at three sizes (100, 100k, 100M users) | scenario: what changes first as users grow? |
-| 3 | The Design Process | Requirements, estimates, API, data, high level, deep dive, bottlenecks, iterate | [ANIM] the process as a loop, with one example system drawn step by step | decision: list questions you would ask before designing a parking app |
-| 4 | Requirements: Functional and Quality | Functional requirements vs quality attributes, constraints, assumptions | [DnD] sort 20 requirement cards | scenario: spot the hidden quality requirement |
-| 5 | Back-of-the-Envelope Estimation | Powers of ten, latency numbers, QPS, peak vs average, storage, bandwidth | [3D] latency "distance" scene: one CPU cycle vs RAM vs SSD vs a trip across the ocean, scaled to walking distance; [SLIDER] estimator calculator | estimate ×5 (photo app storage, chat QPS, ...) |
-| 6 | Reading and Drawing System Diagrams | The course's notation, boxes and arrows, sync vs async lines, trust boundaries | [CLICK] the legend; first use of the **design canvas** | design: draw a simple web app (client, server, database) |
+| 2 | The Architect's Role and Thinking | What architects do, architecture vs design decisions, breadth vs depth, staying hands-on | [CLICK] a week in the life of an architect: click each meeting or task to see the decision behind it | scenario: whose decision is this? |
+| 3 | Requirements: Functional and Quality | Functional requirements vs quality attributes, constraints, assumptions | [DnD] sort 20 requirement cards | scenario: spot the hidden quality requirement |
+| 4 | Reading and Drawing Architecture Diagrams | The course's notation, boxes and arrows, sync vs async lines, trust boundaries | [CLICK] the legend; first use of the **design canvas** | design: draw a simple web app (client, server, database) |
+| 5 | Architecture and System Design | How this course and the System Design course fit together; one app drawn at three sizes (100, 100k, 100M users) | [CLICK] the same app at three scales, with the decisions each scale forces | scenario: architecture question or system design question? |
 
-### Chapter 2. Quality Attributes (7 lessons)
-The "-ilities": what each means, how to measure it, how they fight each other.
+### Chapter 2. Quality Attributes (Architecture Characteristics) (6 lessons)
 
 | # | Lesson | Covers | Visuals | Practice / project |
 |---|---|---|---|---|
 | 1 | The Quality Attribute Map | ISO/IEC 25010:2023 tour (9 characteristics), explicit vs implicit, "pick the top 3" | [CLICK] radial map, click a characteristic to see its sub-characteristics and examples | DnD: match characteristic to scenario |
-| 2 | Performance: Latency and Throughput | Latency vs throughput, percentiles (p50, p95, p99), tail latency, Little's law | [SIM] request histogram that grows live, with draggable percentile markers; [3D] queue at a server rack filling up as load grows | estimate: Little's law questions |
-| 3 | Scalability and Elasticity | Scale up vs out, elastic vs static, scalability limits (Amdahl, shared bottlenecks) | [SLIDER] load vs throughput curve that bends when a shared resource saturates | scenario: where is the bottleneck? |
-| 4 | Availability and Reliability | Nines, MTBF/MTTR, serial vs parallel availability, SLI, SLO, SLA, error budgets | [SLIDER] "nines" calculator showing downtime per year; [CLICK] chain-of-components availability calculator | estimate: availability of a 4-service chain |
-| 5 | Maintainability, Testability, Deployability | Change cost over time, modifiability, release frequency, operability | [SIM] two teams' change cost over 3 years with different architecture choices | scenario |
-| 6 | Measuring and Governing Characteristics | Operational, structural and process metrics, fitness functions | [ANIM] a fitness function failing a build when a dependency rule is broken | decision: write 3 fitness functions for a store |
-| 7 | Trade-offs Between Attributes | Conflicts (security vs usability, consistency vs latency, cost vs availability), the architecture "star" chart | [SLIDER] trade-off board: raise one attribute and watch others move | project: rank attributes for 3 product briefs and justify |
+| 2 | Operational Characteristics | Performance, scalability, elasticity, availability and reliability as architecture drivers (the numbers are taught in depth in System Design) | [SLIDER] load vs throughput curve that bends when a shared resource saturates; [CLICK] nines calculator | scenario: which characteristic does this requirement drive? |
+| 3 | Maintainability, Testability, Deployability | Change cost over time, modifiability, release frequency, operability | [SIM] two teams' change cost over 3 years with different architecture choices | scenario |
+| 4 | Identifying Characteristics | Reading them out of requirements, domain concerns and implicit needs; limiting to the few that matter | [DnD] highlight phrases in a product brief and turn them into characteristics | project: characteristics worksheet for a product brief |
+| 5 | Measuring and Governing Characteristics | Operational, structural and process metrics, fitness functions | [ANIM] a fitness function failing a build when a dependency rule is broken | decision: write 3 fitness functions for a store |
+| 6 | Trade-offs Between Attributes | Conflicts (security vs usability, consistency vs latency, cost vs availability), the architecture "star" chart | [SLIDER] trade-off board: raise one attribute and watch others move | project: rank attributes for 3 product briefs and justify |
 
 ### Chapter 3. Modularity and Components (5 lessons)
 
@@ -77,6 +83,7 @@ The "-ilities": what each means, how to measure it, how they fight each other.
 | 8 | Choosing an Architecture Style | Decision criteria, the "distributed big ball of mud", migration paths | [CLICK] decision tree you walk through | project: style decision with ADR for a fintech startup |
 
 ### Chapter 6. Domain-Driven Design for Architects (5 lessons)
+
 Strategic DDD only, no code-level patterns.
 
 | # | Lesson | Covers | Visuals | Practice / project |
@@ -87,7 +94,7 @@ Strategic DDD only, no code-level patterns.
 | 4 | Event Storming | Domain events, commands, policies, finding boundaries on a timeline | [DnD] sticky-note event storming board | project: event-storm a food delivery flow |
 | 5 | Breaking Up a Monolith | Strangler fig, branch by abstraction, anti-corruption layer, data migration | [ANIM] strangler fig: routes move one by one from monolith to services | design: migration plan in 4 steps |
 
-### Chapter 7. Communication Between Components (7 lessons)
+### Chapter 7. Communication and Integration Between Components (7 lessons)
 
 | # | Lesson | Covers | Visuals | Practice / project |
 |---|---|---|---|---|
@@ -99,11 +106,81 @@ Strategic DDD only, no code-level patterns.
 | 6 | API Evolution and Contracts | Versioning, backwards compatibility, deprecation, consumer-driven contracts | [ANIM] a breaking change rolling out and which clients break | scenario: is this change breaking? |
 | 7 | Service Discovery and Service Mesh | Registries, client vs server-side discovery, sidecars, mTLS, retries in the mesh | [3D] sidecars next to each service, traffic routed through them | scenario |
 
+### Chapter 8. Security Architecture (6 lessons)
+
+Architecture-level security; the Cybersecurity shelf goes deeper.
+
+| # | Lesson | Covers | Visuals | Practice / project |
+|---|---|---|---|---|
+| 1 | Threat Modelling | Assets, trust boundaries, STRIDE, attack surface | [CLICK] diagram where you mark trust boundaries and threats | scenario: STRIDE a login flow |
+| 2 | Authentication and Authorization | Sessions vs tokens, OAuth 2.0 and OpenID Connect flows, RBAC/ABAC, service-to-service auth | [ANIM] OAuth authorization-code flow with PKCE, step by step | DnD: order the flow |
+| 3 | Zero Trust and Network Segmentation | Perimeter vs zero trust, private networks, mTLS, least privilege | [3D] network zones with walls; an attacker who gets in can only reach what policy allows | design: segment a system |
+| 4 | Protecting Data | Encryption in transit and at rest, key management, secrets, tokenisation, PII and data residency | [CLICK] data flow diagram highlighting where data is plain or encrypted | scenario |
+| 5 | Multi-Tenancy | Silo, pool and bridge models, noisy neighbours, tenant isolation | [SLIDER] isolation vs cost across models | decision: tenancy model ADR |
+| 6 | Abuse and Attack Resistance | DDoS layers, WAF, bot protection, quotas | [SIM] DDoS against a design with and without edge protection | design |
+
+### Chapter 9. Documenting and Deciding (7 lessons)
+
+| # | Lesson | Covers | Visuals | Practice / project |
+|---|---|---|---|---|
+| 1 | The C4 Model | Context, container, component, code; audience for each | [3D] zoomable C4 model of one system, level by level | design: C4 context and container diagrams |
+| 2 | Views and Viewpoints | 4+1 views, deployment and runtime views, sequence diagrams | [CLICK] one system shown through each view | scenario: which view answers this? |
+| 3 | Architecture Decision Records | Context, options, decision, consequences, status; keeping a decision log | [ANIM] an ADR log evolving as decisions are superseded | decision: write an ADR |
+| 4 | Design Docs and RFCs | Structure, alternatives considered, review process; arc42 template overview | [CLICK] annotated example design doc | decision: write a design doc summary |
+| 5 | Evaluating an Architecture | ATAM, quality attribute scenarios, utility trees, risk storming | [DnD] build a utility tree and rate scenarios | project: risk-storm a reference design |
+| 6 | Evolutionary Architecture | Fitness functions, incremental change, reversibility, technical debt as a design choice | [SIM] technical debt "interest" over time with and without fitness functions | decision |
+| 7 | The Architect's Soft Skills | Negotiation, explaining trade-offs to business, leading without authority, governance that helps | [ANIM] the same decision explained to an engineer, a manager and a CFO | scenario: respond to a stakeholder push-back |
+
+### Chapter 10. Architecture Case Studies (5 lessons)
+
+Each case: context and drivers → characteristics → candidate styles → decision with ADR → C4 diagrams → risks → how it evolves. Practice is a design exercise plus a decision (ADR) scored against the reference.
+
+1. **Choosing an Architecture for a Startup MVP** — modular monolith vs microservices for a 5-person team, with the ADR; [SLIDER] team size and change rate vs style fit.
+2. **Modernising a Legacy Insurance System** — strangler fig, anti-corruption layer, data migration; [ANIM] routes moving off the old system step by step.
+3. **A Plug-in Platform** — an editor or app store with third-party extensions: microkernel, contracts, sandboxing, versioning; [CLICK] add and remove plug-ins.
+4. **Event-Driven Order Processing for a Retailer** — choreography vs orchestration, failures and compensations; [3D] events moving between services.
+5. **A Multi-Tenant SaaS Product** — tenancy model, tenant isolation, per-tenant customisation, noisy neighbours; [SLIDER] isolation vs cost.
+
+### Chapter 11. Architecture Interviews and Career (5 lessons)
+
+1. **The Architecture Interview** — what is scored, how it differs from a "design X" interview; [ANIM] timeline of a strong answer.
+2. **Explaining a Past Decision** — context, options, trade-offs, outcome, what you would change; decision exercises.
+3. **ADR and Design Review Walkthroughs** — defend a design under questioning; scenario role-play.
+4. **Mock Architecture Interviews** — 4 timed mocks (style choice, decomposition, migration, quality trade-offs) on the design canvas, scored with a rubric.
+5. **Growing into the Architect Role** — from senior engineer to architect, influence, building a decision log and portfolio.
+
+### Chapter 12. Capstone Projects (3 lessons)
+
+Each capstone: drivers and characteristics, a scored design on the canvas, C4 diagrams, ADRs for key decisions, a risk-storming review and an "evolve it" step.
+
+1. **Evolving an E-commerce Platform** — monolith to modular monolith to services, with a strangler-fig migration plan, ADRs and C4 at every step.
+2. **A Hospital Platform** — event storming, bounded contexts and context map, style choice, security and compliance, fitness functions.
+3. **Architect This Learning Platform** — design the architecture of a platform like this one (courses, progress, plug-in visuals, offline), and write the design doc.
+
+### Final exam (Software Architecture)
+40 questions mixing multiple choice, scenarios, a style choice and a short ADR.
+
 ---
 
-## Part B — Building blocks of large systems
+# Course 2: System Design
 
-### Chapter 8. The Request Path (5 lessons)
+### Chapter 1. Foundations of System Design (8 lessons)
+
+The design method, the numbers, and the canvas used in every later chapter. Starts with a short recap of the Software Architecture course's notation.
+
+| # | Lesson | Covers | Visuals | Practice / project |
+|---|---|---|---|---|
+| 1 | What Is System Design? | Designing for scale, failure and change; how it relates to architecture; the roles involved | [CLICK] one app drawn at three sizes (100, 100k, 100M users) | scenario: what changes first as users grow? |
+| 2 | The Design Process | Requirements, estimates, API, data, high level, deep dive, bottlenecks, iterate | [ANIM] the process as a loop, with one example system drawn step by step | decision: list questions you would ask before designing a parking app |
+| 3 | Requirements and Scale | Functional scope, read/write ratio, users and growth, data size, latency and availability targets | [DnD] sort requirement cards for a photo app into functional, scale and quality | scenario: which question changes the design most? |
+| 4 | Back-of-the-Envelope Estimation | Powers of ten, latency numbers, QPS, peak vs average, storage, bandwidth | [3D] latency "distance" scene: one CPU cycle vs RAM vs SSD vs a trip across the ocean, scaled to walking distance; [SLIDER] estimator calculator | estimate ×5 (photo app storage, chat QPS, ...) |
+| 5 | Performance: Latency and Throughput | Latency vs throughput, percentiles (p50, p95, p99), tail latency, Little's law | [SIM] request histogram that grows live, with draggable percentile markers; [3D] queue at a server rack filling up as load grows | estimate: Little's law questions |
+| 6 | Scalability and Elasticity | Scale up vs out, elastic vs static, scalability limits (Amdahl, shared bottlenecks) | [SLIDER] load vs throughput curve that bends when a shared resource saturates | scenario: where is the bottleneck? |
+| 7 | Availability and Reliability | Nines, MTBF/MTTR, serial vs parallel availability, SLI, SLO, SLA, error budgets | [SLIDER] "nines" calculator showing downtime per year; [CLICK] chain-of-components availability calculator | estimate: availability of a 4-service chain |
+| 8 | System Diagrams and the Design Canvas | Recap of the shared notation, plus the system-level parts (CDN, queues, replicas, regions) | [CLICK] the legend; first use of the **design canvas** | design: draw a simple web app (client, server, database) |
+
+### Chapter 2. The Request Path (5 lessons)
+
 Only what a designer needs from networking; the Networking shelf goes deeper.
 
 | # | Lesson | Covers | Visuals | Practice / project |
@@ -114,7 +191,7 @@ Only what a designer needs from networking; the Networking shelf goes deeper.
 | 4 | Proxies and Reverse Proxies | Forward vs reverse proxy, TLS termination, compression, buffering | [CLICK] proxy chain diagram | scenario |
 | 5 | Latency and Geography | Speed of light, regions, edge compute, why "move it closer" works | [SLIDER] pick user and server regions, see round-trip times | estimate |
 
-### Chapter 9. Scaling the Service Tier (6 lessons)
+### Chapter 3. Scaling the Service Tier (6 lessons)
 
 | # | Lesson | Covers | Visuals | Practice / project |
 |---|---|---|---|---|
@@ -125,7 +202,7 @@ Only what a designer needs from networking; the Networking shelf goes deeper.
 | 5 | Autoscaling | Metrics-based, scheduled and predictive scaling, warm-up, flapping | [SIM] daily traffic curve with autoscaler settings you tune | sim: meet SLO at lowest cost over a day |
 | 6 | Rate Limiting and Throttling | Why limit, token bucket, leaky bucket, fixed and sliding windows (behaviour only), where to enforce | [ANIM] token bucket filling and draining as bursts arrive; [SLIDER] compare algorithms on the same traffic | design: rate limiter for a public API |
 
-### Chapter 10. Caching (6 lessons)
+### Chapter 4. Caching (6 lessons)
 
 | # | Lesson | Covers | Visuals | Practice / project |
 |---|---|---|---|---|
@@ -136,7 +213,8 @@ Only what a designer needs from networking; the Networking shelf goes deeper.
 | 5 | Distributed Caches | Partitioned cache clusters, replication, consistent hashing for keys, hot keys | [3D] cache ring: add or remove a node and watch which keys move | scenario |
 | 6 | Cache Failure Modes | Stampede/thundering herd, cold start, penetration, avalanche; request coalescing, jittered TTLs | [SIM] cache flush at peak: database melts, then retry with coalescing and jitter | sim: survive a cache restart |
 
-### Chapter 11. Data at Scale (as Infrastructure) (8 lessons)
+### Chapter 5. Data at Scale (as Infrastructure) (8 lessons)
+
 How storage behaves under load and failure. No SQL, no storage-engine internals.
 
 | # | Lesson | Covers | Visuals | Practice / project |
@@ -150,7 +228,7 @@ How storage behaves under load and failure. No SQL, no storage-engine internals.
 | 7 | CAP, PACELC and Consistency Models | Partitions are inevitable, CP vs AP, latency vs consistency, strong, linearizable, causal, eventual, read-your-writes | **[SLIDER] CAP/PACELC slider**: cut the network, choose C or A, see what users experience on each side | scenario: classify systems |
 | 8 | Transactions Across Services | Why distributed transactions are hard, two-phase commit, sagas (orchestrated and choreographed), outbox pattern | [ANIM] saga with a failing step and compensations rolling back | design: order saga for shop checkout |
 
-### Chapter 12. Asynchronous Processing and Event Streaming (7 lessons)
+### Chapter 6. Asynchronous Processing and Event Streaming (7 lessons)
 
 | # | Lesson | Covers | Visuals | Practice / project |
 |---|---|---|---|---|
@@ -162,7 +240,7 @@ How storage behaves under load and failure. No SQL, no storage-engine internals.
 | 6 | Event Sourcing and CQRS | Events as source of truth, projections, separate read and write models, costs | [ANIM] rebuild an account balance from events; a read model catching up | decision: should this system use event sourcing? |
 | 7 | Batch vs Stream Processing | Batch jobs, stream processing, windows, late data, lambda and kappa (overview; Data Engineering shelf goes deeper) | [SLIDER] freshness vs cost vs complexity | scenario |
 
-### Chapter 13. Reliability and Resilience (8 lessons)
+### Chapter 7. Reliability and Resilience (8 lessons)
 
 | # | Lesson | Covers | Visuals | Practice / project |
 |---|---|---|---|---|
@@ -175,7 +253,7 @@ How storage behaves under load and failure. No SQL, no storage-engine internals.
 | 7 | Multi-Region and Disaster Recovery | RPO, RTO, backup/restore, pilot light, warm standby, active-active | [3D] globe: take a region offline and watch traffic and data fail over | estimate: RPO/RTO for each strategy |
 | 8 | Chaos Engineering and Game Days | Hypotheses, blast radius, steady state, running a game day | [SIM] chaos panel: inject failures into a reference system and score its resilience | project: run a game day on your own design |
 
-### Chapter 14. Observability and Operations (6 lessons)
+### Chapter 8. Observability and Operations (6 lessons)
 
 | # | Lesson | Covers | Visuals | Practice / project |
 |---|---|---|---|---|
@@ -186,41 +264,10 @@ How storage behaves under load and failure. No SQL, no storage-engine internals.
 | 5 | Capacity Planning | Forecasting, headroom, load testing, saturation points | [SLIDER] growth forecast vs capacity, with the date you run out | estimate |
 | 6 | Cost-Aware Architecture | Cost as a quality attribute, unit economics, egress, reserved vs on-demand, FinOps | [SLIDER] cost dashboard for a design; change choices and watch the monthly bill | sim: cut cost 30% without breaking the SLO |
 
-### Chapter 15. Security Architecture (6 lessons)
-Architecture-level security; the Cybersecurity shelf goes deeper.
-
-| # | Lesson | Covers | Visuals | Practice / project |
-|---|---|---|---|---|
-| 1 | Threat Modelling | Assets, trust boundaries, STRIDE, attack surface | [CLICK] diagram where you mark trust boundaries and threats | scenario: STRIDE a login flow |
-| 2 | Authentication and Authorization | Sessions vs tokens, OAuth 2.0 and OpenID Connect flows, RBAC/ABAC, service-to-service auth | [ANIM] OAuth authorization-code flow with PKCE, step by step | DnD: order the flow |
-| 3 | Zero Trust and Network Segmentation | Perimeter vs zero trust, private networks, mTLS, least privilege | [3D] network zones with walls; an attacker who gets in can only reach what policy allows | design: segment a system |
-| 4 | Protecting Data | Encryption in transit and at rest, key management, secrets, tokenisation, PII and data residency | [CLICK] data flow diagram highlighting where data is plain or encrypted | scenario |
-| 5 | Multi-Tenancy | Silo, pool and bridge models, noisy neighbours, tenant isolation | [SLIDER] isolation vs cost across models | decision: tenancy model ADR |
-| 6 | Abuse and Attack Resistance | DDoS layers, WAF, bot protection, quotas | [SIM] DDoS against a design with and without edge protection | design |
-
----
-
-## Part C — Deciding, documenting and evolving
-
-### Chapter 16. Documenting and Deciding (7 lessons)
-
-| # | Lesson | Covers | Visuals | Practice / project |
-|---|---|---|---|---|
-| 1 | The C4 Model | Context, container, component, code; audience for each | [3D] zoomable C4 model of one system, level by level | design: C4 context and container diagrams |
-| 2 | Views and Viewpoints | 4+1 views, deployment and runtime views, sequence diagrams | [CLICK] one system shown through each view | scenario: which view answers this? |
-| 3 | Architecture Decision Records | Context, options, decision, consequences, status; keeping a decision log | [ANIM] an ADR log evolving as decisions are superseded | decision: write an ADR |
-| 4 | Design Docs and RFCs | Structure, alternatives considered, review process; arc42 template overview | [CLICK] annotated example design doc | decision: write a design doc summary |
-| 5 | Evaluating an Architecture | ATAM, quality attribute scenarios, utility trees, risk storming | [DnD] build a utility tree and rate scenarios | project: risk-storm a reference design |
-| 6 | Evolutionary Architecture | Fitness functions, incremental change, reversibility, technical debt as a design choice | [SIM] technical debt "interest" over time with and without fitness functions | decision |
-| 7 | The Architect's Soft Skills | Negotiation, explaining trade-offs to business, leading without authority, governance that helps | [ANIM] the same decision explained to an engineer, a manager and a CFO | scenario: respond to a stakeholder push-back |
-
----
-
-## Part D — Case studies, interviews and capstones
+### Chapter 9. Case Studies I: Classic Systems (7 lessons)
 
 Every case study uses the same method and the same visual kit: requirements → estimates → API → data (infrastructure level) → high-level design ([CLICK] full diagram) → deep dives ([ANIM] key flows) → bottlenecks and failure drills ([3D]/[SIM] on the shared simulator) → trade-offs → "what changes at 10x". Each lesson's Practice is a **design** exercise scored against that case's reference design, plus estimates and what-breaks-if scenarios.
 
-### Chapter 17. Case Studies I: Classic Systems (7 lessons)
 1. **URL Shortener** — ID generation, read-heavy caching, redirects; [SIM] cache vs no cache at 100k reads/s.
 2. **Distributed Rate Limiter Service** — shared counters, accuracy vs latency; [ANIM] limits across many gateways.
 3. **News Feed** — fan-out on write vs read, celebrity problem; [3D] post fanning out to followers' feeds.
@@ -229,7 +276,16 @@ Every case study uses the same method and the same visual kit: requirements → 
 6. **Typeahead / Search Autocomplete** — precomputed suggestions, caching at the edge, update pipelines; [SIM] keystroke traffic.
 7. **Web Crawler** — frontier, politeness, dedup, distributed workers; [ANIM] the crawl loop.
 
-### Chapter 18. Case Studies II: Large-Scale Systems (8 lessons)
+1. **URL Shortener** — ID generation, read-heavy caching, redirects; [SIM] cache vs no cache at 100k reads/s.
+2. **Distributed Rate Limiter Service** — shared counters, accuracy vs latency; [ANIM] limits across many gateways.
+3. **News Feed** — fan-out on write vs read, celebrity problem; [3D] post fanning out to followers' feeds.
+4. **Chat and Messaging** — WebSocket gateways, presence, delivery and read receipts, ordering; [3D] messages between connected clients across gateways.
+5. **Notification System** — channels (push, email, SMS), priorities, retries, user preferences; [ANIM] pub/sub to channel workers.
+6. **Typeahead / Search Autocomplete** — precomputed suggestions, caching at the edge, update pipelines; [SIM] keystroke traffic.
+7. **Web Crawler** — frontier, politeness, dedup, distributed workers; [ANIM] the crawl loop.
+
+### Chapter 10. Case Studies II: Large-Scale Systems (8 lessons)
+
 1. **Video Streaming Platform** — upload, transcoding pipeline, adaptive bitrate, CDN; [3D] globe delivering video segments from edges.
 2. **Ride Sharing and Proximity** — location updates at scale, geospatial partitioning (geohash/cells as infrastructure), matching; [3D] city map with drivers and riders.
 3. **Payment System** — ledger, idempotency, exactly-once effects, reconciliation, PCI scope; [ANIM] payment saga with failures.
@@ -239,41 +295,54 @@ Every case study uses the same method and the same visual kit: requirements → 
 7. **Distributed Key-Value Store** — putting replication, quorums, partitioning and failure detection together; [3D] ring cluster with failure drills.
 8. **An LLM Chat Assistant** — model serving tiers, streaming responses, retrieval as a service, response caching, rate limits and cost per request, guardrails (architecture only; the AI Engineering shelf goes deeper); [SIM] GPU capacity vs queue time.
 
-### Chapter 19. System Design Interview Prep (6 lessons)
+1. **Video Streaming Platform** — upload, transcoding pipeline, adaptive bitrate, CDN; [3D] globe delivering video segments from edges.
+2. **Ride Sharing and Proximity** — location updates at scale, geospatial partitioning (geohash/cells as infrastructure), matching; [3D] city map with drivers and riders.
+3. **Payment System** — ledger, idempotency, exactly-once effects, reconciliation, PCI scope; [ANIM] payment saga with failures.
+4. **Ticket Booking for a Hot Event** — contention, reservations with expiry, queues, fairness; [SIM] 1M users for 50k seats.
+5. **Collaborative Document Editor** — real-time sync, operational transforms vs CRDTs (concept), presence; [ANIM] two cursors editing the same line.
+6. **Metrics and Monitoring Platform** — write-heavy ingestion, time-series storage, downsampling, alerting; [SIM] ingestion pipeline.
+7. **Distributed Key-Value Store** — putting replication, quorums, partitioning and failure detection together; [3D] ring cluster with failure drills.
+8. **An LLM Chat Assistant** — model serving tiers, streaming responses, retrieval as a service, response caching, rate limits and cost per request, guardrails (architecture only; the AI Engineering shelf goes deeper); [SIM] GPU capacity vs queue time.
+
+### Chapter 11. System Design Interview Prep (5 lessons)
+
 1. **The Interview Framework** — the 45-minute plan, what interviewers score; [ANIM] timeline of a strong interview.
 2. **Clarifying Requirements and Estimating Fast** — question bank, quick estimation drills (timed estimate exercises).
 3. **Building-Block Cheat Sheet** — when to reach for each block, with one-line trade-offs; [CLICK] searchable block library.
 4. **Talking About Trade-offs** — phrasing, naming alternatives, handling "what if it fails?"; scenario drills.
 5. **Mock Interviews** — 6 timed mocks (design canvas + written answers) scored with a rubric, then the model answer walkthrough.
-6. **Architecture and Behavioural Interviews** — explain a past decision, ADR walk-through, design review role-play; decision exercises.
 
-### Chapter 20. Capstone Projects (5 lessons)
-Each capstone: requirements, estimates, C4 diagrams on the design canvas (scored), a sim run against targets, a chaos/failure drill, ADRs for the key decisions, and an "evolve it" step.
-1. **Evolving an E-commerce Platform** — from monolith to modular monolith to services, with a strangler-fig migration plan.
-2. **A Global Photo-Sharing App for 100M Users** — uploads, feeds, CDN, multi-region.
-3. **A Real-Time Multiplayer Game Backend** — matchmaking, low-latency sessions, leaderboards, cheating and abuse.
-4. **An IoT Telemetry Platform** — millions of devices, ingestion, streaming, alerts, device commands (links to the Robotics shelf).
-5. **A Digital Banking Core** — strong consistency where it matters, ledgers, audit, security and compliance, DR.
+### Chapter 12. Capstone Projects (4 lessons)
 
-### Final exam
-45 questions mixing multiple choice, scenarios, estimates and two short design tasks.
+Each capstone: requirements, estimates, a scored design on the canvas, a simulation run against targets, a chaos/failure drill, ADRs for the key decisions, and an "evolve it" step.
+
+1. **A Global Photo-Sharing App for 100M Users** — uploads, feeds, CDN, multi-region.
+2. **A Real-Time Multiplayer Game Backend** — matchmaking, low-latency sessions, leaderboards, cheating and abuse.
+3. **An IoT Telemetry Platform** — millions of devices, ingestion, streaming, alerts, device commands (links to the Robotics shelf).
+4. **A Digital Banking Core** — strong consistency where it matters, ledgers, audit, security and compliance, DR.
+
+### Final exam (System Design)
+40 questions mixing multiple choice, scenarios, estimates and two short design tasks.
 
 ---
 
-## Shared building blocks to build first (PR 1)
-1. **Simulation core** (`system-design/sim/`): pure JS, seeded RNG, nodes with capacity/latency/queue/failure, caches, replicas, regions. Runs in Node too, so `tests/verify.js` can score designs and sim exercises.
+## Shared kit to build first (`design-kit/`, in PR 1)
+1. **Simulation core**: pure JS, seeded RNG, nodes with capacity/latency/queue/failure, caches, replicas, regions. Runs in Node too, so `tests/verify.js` can score designs and sim exercises.
 2. **3D renderer** for the sim (Three.js): server racks, cache blocks, database cylinders, queues as tubes, regions on a globe; packets as glowing dots; click to kill/slow/restart; orbit camera; 2D SVG fallback.
 3. **Design canvas** with the component palette and rubric checker (also reused by widgets).
-4. **New exercise kinds** in app.js: design, sim, estimate, scenario, decision.
-5. Course shell (`system-design/index.html`, chapters, README, library shelf entry, verify checks) plus Chapters 1-2.
+4. **New exercise kinds** in app.js: design, sim, estimate, scenario, decision. The existing code exercises keep working and can be used in both courses.
 
 ## Pull request plan (after approval, one or two chapters each)
-PR 1 engine + shell + Ch1-2 · PR 2 Ch3-4 · PR 3 Ch5-6 · PR 4 Ch7-8 · PR 5 Ch9-10 · PR 6 Ch11 · PR 7 Ch12-13 · PR 8 Ch14-15 · PR 9 Ch16 + final exam draft · PR 10 Ch17 · PR 11 Ch18 · PR 12 Ch19-20 + final exam + library "ready".
+Software Architecture first:
+PR 1 shared kit + course shell + Ch1-2 · PR 2 Ch3-4 · PR 3 Ch5-6 · PR 4 Ch7-8 · PR 5 Ch9-10 · PR 6 Ch11-12 + final exam + library "ready".
 
-## Open questions for Dara
-1. **Size:** 129 lessons is the biggest course so far (JS has 73). Keep it all, or trim to about 95 by merging Chapters 3 and 6, folding Chapter 8 into Chapter 9, and cutting each case-study chapter to 5?
-2. **LLM chat assistant case study** (Ch18 #8): keep it here as architecture-only, or leave all AI systems to the AI Engineering shelf?
-3. **Course name in the library:** "System Design & Software Architecture" (matches the shelf) or "Software Architecture & System Design"?
+Then System Design:
+PR 7 course shell + Ch1-2 · PR 8 Ch3-4 · PR 9 Ch5 · PR 10 Ch6-7 · PR 11 Ch8-9 · PR 12 Ch10 · PR 13 Ch11-12 + final exam + library "ready".
+
+## Decided with Dara (2026-12-13)
+- Two courses, Software Architecture first, then System Design, both on the one shelf. No trimming.
+- The LLM chat assistant case study stays, architecture only.
+- Runnable code exercises are allowed wherever they teach better.
 
 ## Research sources (for accuracy; content will be in our own words)
 - [System Design Primer (donnemartin)](https://github.com/donnemartin/system-design-primer)
