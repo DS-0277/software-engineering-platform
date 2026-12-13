@@ -51,4 +51,13 @@
   w('rebalancing', 'Watch partitions move', 'rebalance-story', 'Adding a node three ways', 'Count how much data moves with fixed partitions, naive hashing and splitting.');
   w('cap-consistency', 'Cut the network', 'cap-story', 'Two regions, one seat, one broken link', 'Step through what Alice and Bob see when the system chooses availability or consistency.');
   w('sagas', 'Watch a saga roll back', 'saga-story', 'An order saga with a failing step', 'Step through the saga, the failure and the compensations.');
+  // Chapter 6: Asynchronous Processing and Event Streaming
+  w('message-queues', 'See a queue absorb a spike', 'queue-story', 'A queue during a flash sale', 'Step through a spike, a crashed worker and autoscaling on queue age.');
+  w('message-queues', 'Size the workers', 'queue-drain', 'Worker sizing lab', 'Choose the number of workers and their speed. Watch the queue over a day with a lunch rush.');
+  w('pub-sub', 'Watch events fan out', 'pubsub-story', 'One event, many subscribers', 'Step through fan-out, a new subscriber, a slow subscriber and a filter.');
+  w('event-logs', 'Partitions and consumer groups', 'partition-story', 'Partitions, a consumer group and replay', 'Step through keys, a rebalance, lost ordering and a replay from offset 0.');
+  w('idempotency', 'Watch a duplicate charge', 'idempotency-story', 'A retry that charges twice, then the fix', 'Step through the lost reply and the idempotency key.');
+  w('backpressure-dlq', 'Poison messages', 'poison-sim', 'One bad message in an ordered queue', 'Inject a poison message, then turn on a retry limit and a dead-letter queue.');
+  w('event-sourcing', 'Rebuild state from events', 'eventsourcing-story', 'Events, state and read models', 'Step through appending, replaying, a lagging read model and a new projection.');
+  w('batch-stream', 'Freshness against cost and complexity', 'freshness-slider', 'From daily batch to streaming', 'Slide from batch to streaming and compare.');
 })();

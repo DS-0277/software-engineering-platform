@@ -31,6 +31,12 @@ window.FINAL_QUIZ = {
     { q: 'With N = 3, which settings guarantee fresh reads?', options: ['W = 2, R = 2', 'W = 1, R = 1', 'W = 1, R = 2', 'W = 2, R = 1'], answer: 0, explain: 'W + R must exceed N.' },
     { q: 'Sharding a messages table by created date tends to…', options: ['Put all new writes on one shard', 'Spread writes evenly', 'Make chats load from one shard', 'Remove the need for replicas'], answer: 0, explain: 'Sequential keys create a hot spot.' },
     { q: 'During a network partition, a seat-booking system should usually choose…', options: ['Consistency (refuse if unsure)', 'Availability (always answer)', 'Neither', 'Both'], answer: 0, explain: 'Double-booking is worse than an error.' },
-    { q: 'The outbox pattern solves…', options: ['Updating the database and publishing an event atomically', 'Slow DNS', 'Large images', 'Hot keys'], answer: 0, explain: 'Event written in the same local transaction.' }
+    { q: 'The outbox pattern solves…', options: ['Updating the database and publishing an event atomically', 'Slow DNS', 'Large images', 'Hot keys'], answer: 0, explain: 'Event written in the same local transaction.' },
+    { q: 'Sending a receipt email belongs…', options: ['In a background queue', 'Inside the checkout request', 'In the CDN', 'In DNS'], answer: 0, explain: 'The user does not wait for it.' },
+    { q: 'Pub/sub differs from a work queue because each message goes to…', options: ['Every subscriber', 'One worker', 'No one', 'The database'], answer: 0, explain: 'Fan-out.' },
+    { q: 'In an event log, ordering is guaranteed…', options: ['Within one partition', 'Across the whole topic', 'Never', 'Only after replay'], answer: 0, explain: 'Key related events together.' },
+    { q: 'A client retries a payment after a timeout. What prevents a double charge?', options: ['An idempotency key sent with every attempt', 'A longer timeout', 'More servers', 'A CDN'], answer: 0, explain: 'The server returns the stored result.' },
+    { q: 'A message that fails every time should end up…', options: ['In a dead-letter queue after a few attempts', 'Retried forever', 'Silently deleted', 'At the front of the queue'], answer: 0, explain: 'With an alert and a redrive tool.' },
+    { q: 'In CQRS, read models are usually…', options: ['Eventually consistent with the write side', 'Strongly consistent', 'The source of truth', 'Never updated'], answer: 0, explain: 'They follow events.' }
   ]
 };

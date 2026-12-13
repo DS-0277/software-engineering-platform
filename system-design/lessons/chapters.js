@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Data at Scale',
     summary: 'Storage as infrastructure: choosing stores, index trade-offs, replication, quorums, sharding, rebalancing, CAP and consistency models, and transactions across services with sagas.',
     lessons: ['choosing-storage', 'indexes-tradeoffs', 'replication', 'quorums', 'sharding', 'rebalancing', 'cap-consistency', 'sagas']
+  },
+  {
+    id: 'async',
+    title: 'Asynchronous Processing and Event Streaming',
+    summary: 'Message queues, publish/subscribe, event streaming logs, delivery guarantees and idempotency, back-pressure and dead-letter queues, event sourcing and CQRS, and batch versus stream processing.',
+    lessons: ['message-queues', 'pub-sub', 'event-logs', 'idempotency', 'backpressure-dlq', 'event-sourcing', 'batch-stream']
   }
 ];
