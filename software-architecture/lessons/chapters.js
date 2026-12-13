@@ -13,5 +13,23 @@ window.CHAPTERS = [
     title: 'Quality Attributes (Architecture Characteristics)',
     summary: 'The "-ilities": the ISO 25010 map, operational and structural characteristics, how to find the ones that matter, how to measure and protect them, and how they trade off.',
     lessons: ['quality-map', 'operational', 'maintainability', 'identifying', 'governing', 'tradeoffs']
+  },
+  {
+    id: 'modularity',
+    title: 'Modularity and Components',
+    summary: 'Cohesion and coupling, dependency direction and cycles, how to find components, how teams shape architecture (Conway\'s Law), and how big a deployable unit should be.',
+    lessons: ['cohesion-coupling', 'boundaries', 'finding-components', 'conway', 'quantum']
+  },
+  {
+    id: 'styles-single',
+    title: 'Architecture Styles I: Single-Deployment Styles',
+    summary: 'Styles that run as one deployable unit: layered, modular monolith, hexagonal and clean, pipeline, and microkernel, and how to choose between them.',
+    lessons: ['layered', 'modular-monolith', 'hexagonal', 'pipeline', 'microkernel', 'compare-single']
+  },
+  {
+    id: 'styles-distributed',
+    title: 'Architecture Styles II: Distributed Styles',
+    summary: 'Styles whose parts run as separate processes over a network: the fallacies that come with that, service-based, SOA, microservices, event-driven, space-based and serverless, and how to choose.',
+    lessons: ['fallacies', 'service-based', 'soa', 'microservices', 'event-driven', 'space-based', 'serverless', 'choosing-style']
   }
 ];

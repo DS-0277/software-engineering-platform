@@ -26,9 +26,11 @@
     var rps = opts.rps == null ? 40 : opts.rps;
     var killed = {}, down = {};
     var mode = opts.mode || '3d';
-    var box = el('div', { class: 'dk-lab' });
+    var box = el('div', { class: 'dk-lab dk-story' });
     host.appendChild(box);
-    var stage = el('div', { class: 'dk-lab-stage' });
+    var hud = el('div', { class: 'dk-st-stats dk-lab-stats' });
+    box.appendChild(hud);
+    var stage = el('div', { class: 'dk-lab-stage dk-st-stage' });
     box.appendChild(stage);
 
     // controls
@@ -46,8 +48,6 @@
     if (opts.breakable !== false) row.appendChild(fixBtn);
     row.appendChild(viewBtn);
     box.appendChild(row);
-    var hud = el('div', { class: 'dk-hud' });
-    box.appendChild(hud);
     var note = el('div', { class: 'w-note', text: opts.hint || (opts.breakable === false ? '' : 'Click a server, cache or database to break it. Click it again to repair it.') });
     box.appendChild(note);
 
@@ -101,95 +101,91 @@
       };
     }
 
-    /* ---------- 3D ---------- */
+    /* ---------- 3D (the isometric look shared with DK.story) ---------- */
+    var ISO_KIND = { client: 'crowd', person: 'crowd', service: 'hex', worker: 'hex', module: 'hex', lb: 'lb', gateway: 'lb', db: 'db', replica: 'db',
+      cache: 'cache', queue: 'queue', stream: 'queue', cdn: 'cloud', dns: 'cloud', webapp: 'box', external: 'tower', system: 'tower', objectstore: 'box', search: 'box', auth: 'box' };
+    var ISO_COLOR = { replica: 0xddd6fe, webapp: 0xbfdbfe, module: 0xc4b5fd, external: 0xd6d3d1, system: 0x93c5fd, objectstore: 0xa7f3d0, search: 0xa7f3d0, auth: 0xe9d5ff, worker: 0xfdba74, gateway: 0xe9a66a };
     function make3d() {
-      var S = window.scene3d(stage, { height: opts.height || 380, distance: opts.distance || 20, rotX: 0.75, rotY: -0.25, sway: false, hint: 'Drag to turn · click a box to break or repair it' });
+      if (!DK.iso) return null;
+      var S = window.scene3d(stage, { height: opts.height || 380, distance: 60, fov: DK.iso.FOV, rotX: DK.iso.RX, rotY: DK.iso.RY, sway: false, hint: 'Drag to turn · click a block to break or repair it' });
       if (!S) return null;
       var T = S.THREE;
+      DK.iso.setup(S);
       var xs = design.nodes.map(function (n) { return n.x + NW / 2; }), ys = design.nodes.map(function (n) { return n.y + NH / 2; });
       var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
-      var span = Math.max(300, Math.max.apply(null, xs) - Math.min.apply(null, xs), (Math.max.apply(null, ys) - Math.min.apply(null, ys)) * 1.6);
-      var scale = 14 / span;
-      function fitCam() {
-        var w = S.wrap.clientWidth || stage.clientWidth;
-        if (!w) return;
-        var asp = w / (opts.height || 380);
-        S.setDistance((opts.distance || 15) * Math.min(2.4, Math.max(1, 1.7 / asp)));
-      }
-      S.setDistance(opts.distance || 15);
-      requestAnimationFrame(fitCam);
-      setTimeout(fitCam, 300);
-      window.addEventListener('resize', fitCam);
-      var pos = {}, parts = {}, bars = {}, pickables = [];
-      var floor = new T.Mesh(new T.PlaneGeometry(140, 100), new T.MeshStandardMaterial({ color: 0xeef0fb, roughness: 0.95 }));
-      floor.rotation.x = -Math.PI / 2;
-      floor.position.y = -0.02;
-      S.root.add(floor);
-
-      function mesh(geo, color) { var m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: color, roughness: 0.5, metalness: 0.1 })); S.root.add(m); return m; }
+      var span = Math.max(420, Math.max.apply(null, xs) - Math.min.apply(null, xs), (Math.max.apply(null, ys) - Math.min.apply(null, ys)) * 1.4);
+      var scale = 15 / span;
+      var pos = {}, parts = {}, badges = {}, pickables = [], tops = {};
       design.nodes.forEach(function (n) {
-        var ty = DK.typeOf(n.type);
-        var col = parseInt(ty.color.slice(1), 16);
-        var p = new T.Vector3((n.x + NW / 2 - cx) * scale, 0, (n.y + NH / 2 - cy) * scale);
+        var kind = ISO_KIND[n.type] || 'box', col = ISO_COLOR[n.type];
+        // the 2D canvas position, read as screen position: x across, y down
+        var u = (n.x + NW / 2 - cx) * scale, v = (n.y + NH / 2 - cy) * scale * 1.5;
+        var p = new T.Vector3((u + v) / Math.SQRT2, 0, (v - u) / Math.SQRT2);
         pos[n.id] = p;
-        var list = [];
         var inst = DK.SCALED[n.type] ? Math.max(1, Math.round((n.props && n.props.replicas) || 1)) : 1;
-        for (var i = 0; i < inst; i++) {
-          var off = (i - (inst - 1) / 2) * 0.75;
-          var m;
-          switch (ty.shape) {
-            case 'rack': m = mesh(new T.BoxGeometry(0.6, 1.3, 0.7), col); m.position.set(p.x + off, 0.65, p.z); break;
-            case 'cylinder': m = mesh(new T.CylinderGeometry(0.45, 0.45, 0.9, 24), col); m.position.set(p.x + off * 1.2, 0.45, p.z); break;
-            case 'cube': m = mesh(new T.BoxGeometry(0.7, 0.7, 0.7), col); m.position.set(p.x + off, 0.35, p.z); break;
-            case 'diamond': m = mesh(new T.OctahedronGeometry(0.55), col); m.position.set(p.x + off, 0.6, p.z); break;
-            case 'tube': m = mesh(new T.CylinderGeometry(0.3, 0.3, 1.6, 20), col); m.rotation.z = Math.PI / 2; m.position.set(p.x + off, 0.32, p.z); break;
-            case 'globe': m = mesh(new T.SphereGeometry(0.55, 20, 14), col); m.material.wireframe = false; m.material.transparent = true; m.material.opacity = 0.85; m.position.set(p.x + off, 0.6, p.z); break;
-            case 'bucket': m = mesh(new T.CylinderGeometry(0.55, 0.4, 0.8, 24), col); m.position.set(p.x + off, 0.4, p.z); break;
-            case 'person':
-              m = mesh(new T.SphereGeometry(0.22, 16, 12), col); m.position.set(p.x + off, 1.0, p.z);
-              var body = mesh(new T.CylinderGeometry(0.22, 0.32, 0.7, 16), col); body.position.set(p.x + off, 0.4, p.z);
-              [-0.55, 0.55].forEach(function (dx) {
-                var h2 = mesh(new T.SphereGeometry(0.16, 14, 10), col); h2.position.set(p.x + dx, 0.75, p.z - 0.3);
-                var b2 = mesh(new T.CylinderGeometry(0.16, 0.24, 0.5, 14), col); b2.position.set(p.x + dx, 0.27, p.z - 0.3);
-              });
-              break;
-            case 'screen': m = mesh(new T.BoxGeometry(1.2, 0.8, 0.1), col); m.position.set(p.x + off, 0.6, p.z); break;
-            default: m = mesh(new T.BoxGeometry(1.1, 0.7, 0.8), col);
-              m.position.set(p.x + off, 0.35, p.z);
-          }
-          m.userData = { id: n.id, idx: i, baseColor: col, baseY: m.position.y };
-          list.push(m);
-          pickables.push(m);
+        var shown = Math.min(inst, 8), sc = shown === 1 ? 0.8 : shown <= 3 ? 0.55 : 0.42;
+        if (kind === 'crowd') sc = 0.75;
+        var list = [], top = 1;
+        for (var i = 0; i < shown; i++) {
+          var made = DK.iso.node(T, kind, col), g = made.g;
+          top = made.top * sc;
+          // replicas stand in a row across the screen, in two rows when there are many
+          var per = shown > 4 ? Math.ceil(shown / 2) : shown, row = Math.floor(i / per), colI = i % per;
+          var off = (colI - (Math.min(per, shown - row * per) - 1) / 2) * 1.9 * sc, dep = shown > 4 ? (row - 0.5) * 1.9 * sc * 1.2 : 0;
+          var ou = off, ov = dep;
+          g.position.set(p.x + (ou + ov) / Math.SQRT2, 0, p.z + (ov - ou) / Math.SQRT2);
+          g.scale.set(sc, sc, sc);
+          g.userData.id = n.id; g.userData.idx = i;
+          g.traverse(function (c) { if (c.isMesh) { c.userData.pick = g; pickables.push(c); } });
+          S.root.add(g);
+          list.push(g);
         }
         parts[n.id] = list;
+        tops[n.id] = top;
+        var lab = S.label(n.label || DK.typeOf(n.type).label, [p.x, top + 0.5 + (shown > 4 ? 0.4 : 0), p.z], 'dk-st-label');
+        if (inst > 1) lab.node.innerHTML = '<b>' + esc(n.label || DK.typeOf(n.type).label) + '</b><small>' + inst + ' copies</small>';
         if (n.type !== 'client' && n.type !== 'person') {
-          var back = mesh(new T.BoxGeometry(1, 0.08, 0.08), 0xd8dbee);
-          back.position.set(p.x, 1.75, p.z);
-          var bar = mesh(new T.BoxGeometry(1, 0.1, 0.1), 0x10b981);
-          bar.position.set(p.x, 1.75, p.z);
-          bars[n.id] = bar;
+          var bd = S.label('', [p.x, top + 1.25 + (shown > 4 ? 0.4 : 0), p.z], 'dk-st-badge');
+          bd.node.style.visibility = 'hidden';
+          badges[n.id] = bd;
         }
-        S.label(n.label || ty.label, [p.x, -0.05, p.z + 0.95], 'small');
       });
-      var G = DK.graph(design);
       design.edges.forEach(function (e) {
         var a = pos[e.from], b = pos[e.to];
         if (!a || !b) return;
-        var l = S.line([[a.x, 0.15, a.z], [b.x, 0.15, b.z]], e.mode === 'async' ? 0xbe185d : 0x8a91c8);
-        if (e.mode === 'async') { l.material = new T.LineDashedMaterial({ color: 0xbe185d, dashSize: 0.25, gapSize: 0.18 }); l.computeLineDistances(); }
+        var geo = new T.BufferGeometry().setFromPoints([new T.Vector3(a.x, 0.03, a.z), new T.Vector3(b.x, 0.03, b.z)]);
+        var l = e.mode === 'async' ? new T.Line(geo, new T.LineDashedMaterial({ color: 0xc084fc, dashSize: 0.3, gapSize: 0.2 })) : new T.Line(geo, new T.LineBasicMaterial({ color: 0xb8a98c }));
+        if (e.mode === 'async') l.computeLineDistances();
+        S.root.add(l);
       });
+      // frame the camera on everything
+      var tg = DK.iso.centre(design.nodes.map(function (n) { return pos[n.id]; })), pts = [];
+      design.nodes.forEach(function (n) {
+        var p = pos[n.id], r = 1.6 + (parts[n.id].length > 1 ? parts[n.id].length * 0.35 : 0);
+        [[-r, 0, 0], [r, 0, 0], [0, 0, -r], [0, 0, r], [0, tops[n.id] + 1.6, 0]].forEach(function (o) { pts.push([p.x + o[0] - tg[0], o[1] - tg[1], p.z + o[2] - tg[2]]); });
+      });
+      S.setTarget(tg[0], tg[1], tg[2]);
+      function fitCam() {
+        var w = S.wrap.clientWidth || stage.clientWidth || 700, hh = opts.height || 380;
+        hh = Math.round(Math.max(w < 520 ? 240 : 280, Math.min(hh, w * DK.iso.distance(pts, 1).shape * 1.15))); S.wrap.style.height = hh + 'px';
+        S.setDistance(DK.iso.distance(pts, w / hh).d);
+      }
+      requestAnimationFrame(fitCam);
+      setTimeout(fitCam, 300);
+      window.addEventListener('resize', fitCam);
 
-      // packets
-      var pGeo = new T.SphereGeometry(0.11, 10, 8);
-      var okMat = new T.MeshBasicMaterial({ color: 0x22d3ee }), badMat = new T.MeshBasicMaterial({ color: 0xef4444 });
+      // packets: orange on the way, red when they fail
+      var pGeo = new T.SphereGeometry(0.15, 12, 10);
+      var okMat = new T.MeshStandardMaterial({ color: DK.iso.DOT.req, emissive: DK.iso.DOT.req, emissiveIntensity: 0.35 });
+      var badMat = new T.MeshStandardMaterial({ color: DK.iso.DOT.fail, emissive: DK.iso.DOT.fail, emissiveIntensity: 0.35 });
       var live = [];
       function launch(tr, delay) {
-        var pts = tr.hops.map(function (h) { return pos[h.id]; }).filter(Boolean);
-        if (!pts.length) return;
+        var ptsP = tr.hops.map(function (h) { return pos[h.id]; }).filter(Boolean);
+        if (!ptsP.length) return;
         var m = new T.Mesh(pGeo, okMat);
         m.visible = false;
         S.root.add(m);
-        live.push({ m: m, pts: pts, t0: performance.now() + delay, leg: 380, ok: tr.ok });
+        live.push({ m: m, pts: ptsP, t0: performance.now() + delay, leg: 420, ok: tr.ok });
       }
       S.onFrame(function (now) {
         for (var i = live.length - 1; i >= 0; i--) {
@@ -201,7 +197,7 @@
           var k = Math.min(p.pts.length - 1, Math.floor(el2 / p.leg));
           var f = Math.min(1, (el2 - k * p.leg) / p.leg);
           var A = p.pts[k], B = p.pts[Math.min(p.pts.length - 1, k + 1)];
-          p.m.position.set(A.x + (B.x - A.x) * f, 0.35 + Math.sin(f * Math.PI) * 0.4, A.z + (B.z - A.z) * f);
+          p.m.position.set(A.x + (B.x - A.x) * f, 0.45 + Math.sin(f * Math.PI) * 0.35, A.z + (B.z - A.z) * f);
           if (!p.ok && k >= p.pts.length - 2 && f > 0.5) p.m.material = badMat;
         }
       });
@@ -215,28 +211,30 @@
         var r = S.wrap.getBoundingClientRect();
         ray.setFromCamera(new T.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), S.camera);
         var hit = ray.intersectObjects(pickables)[0];
-        if (hit) toggle(hit.object.userData.id, hit.object.userData.idx);
+        if (hit) { var g = hit.object.userData.pick; toggle(g.userData.id, g.userData.idx); }
       });
 
       return {
         look: function () {
           design.nodes.forEach(function (n) {
             var list = parts[n.id] || [];
-            var k = killed[n.id] || 0;
-            list.forEach(function (m, i) {
-              var dead = down[n.id] || (DK.SCALED[n.type] && i >= list.length - k);
-              m.material.color.setHex(dead ? 0x9ca3af : m.userData.baseColor);
-              m.position.y = dead ? m.userData.baseY * 0.35 : m.userData.baseY;
-              m.rotation.x = dead ? 0.35 : 0;
+            var inst = DK.SCALED[n.type] ? Math.max(1, Math.round((n.props && n.props.replicas) || 1)) : 1;
+            var k = killed[n.id] || 0, shownDead = Math.round(k * list.length / inst);
+            list.forEach(function (g, i) {
+              var dead = down[n.id] || (DK.SCALED[n.type] && i >= list.length - shownDead);
+              DK.iso.paint(g, dead ? 'down' : null);
+              g.rotation.z = dead ? 0.3 : 0;
+              g.position.y = dead ? -0.15 : 0;
             });
-            var bar = bars[n.id];
-            if (bar) {
-              var u = last && last.nodes[n.id] ? last.nodes[n.id].util : 0;
-              if (n.type === 'cdn' || n.type === 'dns') u = 0;
-              bar.scale.x = Math.max(0.02, u);
-              bar.position.x = pos[n.id].x - 0.5 + 0.5 * Math.max(0.02, u);
-              bar.material.color.setHex(u < 0.6 ? 0x10b981 : u < 0.85 ? 0xf59e0b : 0xef4444);
-            }
+            var bd = badges[n.id];
+            if (!bd) return;
+            var u = last && last.nodes[n.id] ? last.nodes[n.id].util : 0;
+            if (n.type === 'cdn' || n.type === 'dns') u = 0;
+            var allDead = down[n.id] || (DK.SCALED[n.type] && k >= inst);
+            var txt = allDead ? '✕ down' : k ? (inst - k) + ' of ' + inst + ' up' : u > 0.005 ? Math.round(Math.min(1, u) * 100) + '% busy' : '';
+            bd.node.textContent = txt;
+            bd.node.className = 'w3d-label dk-st-badge ' + (allDead ? 'down' : k ? 'hot' : u < 0.6 ? 'work' : u < 0.85 ? 'check' : 'down');
+            bd.node.style.visibility = txt ? 'visible' : 'hidden';
           });
         },
         packets: function (res) {
@@ -268,16 +266,15 @@
     function showHud() {
       var tg = opts.targets || {};
       function cell(label, value, good) {
-        return el('div', { class: 'dk-stat' + (good == null ? '' : good ? ' ok' : ' bad') }, [el('b', { text: value }), el('span', { text: label })]);
+        return el('div', { class: 'dk-st-stat' + (good == null ? '' : good ? ' ok' : ' bad') }, [el('small', { text: label }), el('b', { text: value })]);
       }
       hud.innerHTML = '';
-      hud.appendChild(cell('handled per second', Math.round(ema.throughput) + ' req/s'));
-      hud.appendChild(cell('typical wait (p50)', Math.round(ema.p50) + ' ms'));
-      hud.appendChild(cell('slowest 1% (p99)', Math.round(ema.p99) + ' ms', tg.p99Max == null ? null : ema.p99 <= tg.p99Max));
-      hud.appendChild(cell('requests failed', pctText(ema.errorRate), tg.errorMax == null ? (ema.errorRate > 0.01 ? false : null) : ema.errorRate <= tg.errorMax));
-      hud.appendChild(cell('cost per month', '$' + Math.round(ema.cost).toLocaleString('en-US'), tg.costMax == null ? null : ema.cost <= tg.costMax));
+      hud.appendChild(cell('Handled per second', Math.round(ema.throughput) + ' req/s'));
+      hud.appendChild(cell('Typical wait (p50)', Math.round(ema.p50) + ' ms'));
+      hud.appendChild(cell('Slowest 1% (p99)', Math.round(ema.p99) + ' ms', tg.p99Max == null ? null : ema.p99 <= tg.p99Max));
+      hud.appendChild(cell('Requests failed', pctText(ema.errorRate), tg.errorMax == null ? (ema.errorRate > 0.01 ? false : null) : ema.errorRate <= tg.errorMax));
+      hud.appendChild(cell('Cost per month', '$' + Math.round(ema.cost).toLocaleString('en-US'), tg.costMax == null ? null : ema.cost <= tg.costMax));
     }
-
     build();
     step(true);
     var timer = setInterval(function () { step(false); }, 1000);

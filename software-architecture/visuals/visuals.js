@@ -9,7 +9,7 @@
 
   // Chapter 1: Foundations
   d('what-is-architecture', 'Four parts', 'four-dimensions', 'Four parts of an architecture', 'Structure alone does not describe an architecture: two systems with the same structure can aim for different qualities and follow different rules.');
-  w('what-is-architecture', 'Zooming in and out', 'arch-zoom-3d', 'Zoom from the landscape to the code', 'Pick a zoom level. Architecture lives mostly in the top three.');
+  w('what-is-architecture', 'Zooming in and out', 'arch-zoom-3d', 'Zoom from the landscape to the code', 'Step in one zoom level at a time. Architecture lives mostly in the first three.');
   d('what-is-architecture', 'Why it matters', 'cost-of-change', 'The cost of changing a decision grows over time', 'Design decisions stay cheap to change. Architecture decisions get more expensive as code, data and people come to depend on them.');
   w('architect-role', 'A week in the life', 'architect-week', 'An architect\'s week', 'Each item hides a decision, and a quality that is at stake.');
   d('architect-role', 'Breadth over depth', 'knowledge-pyramid', 'Three layers of knowledge');
@@ -30,4 +30,41 @@
   w('identifying', 'Reading clues', 'brief-highlighter', 'Find the clues in a brief');
   w('governing', 'Fitness functions in the pipeline', 'fitness-pipeline', 'A fitness function stops a shortcut', 'Press Next step to run three commits through the pipeline.');
   w('tradeoffs', 'Feel the tension', 'tradeoff-board', 'The trade-off board', 'Each slider is a design choice. The radar shows how the qualities react.');
+
+  // Chapter 3: Modularity and components
+  d('cohesion-coupling', 'Coupling: how much', 'coupling-ladder', 'Kinds of coupling, from loose to tight');
+  w('cohesion-coupling', 'Seeing the ripple', 'coupling-islands-3d', 'How far does a change ripple?', 'Each block is a module, each line a dependency. Step through the same changes in a tangled design and a loosened one.');
+  w('boundaries', 'Depend toward stability', 'dep-graph', 'Untangle the dependency graph', 'Red arrows are in a cycle; orange arrows point from a stable module to a more volatile one. Can you get everything grey?');
+  d('boundaries', 'Dependency inversion', 'dep-inversion', 'Dependency inversion', 'After: the pricing rules own the interface they need, and the adapter depends on it. A vendor change stops at the adapter.');
+  w('finding-components', 'Two ways to cut', 'partition-compare', 'The same shop, cut two ways', 'Switch between the two partitionings and pick a change request. Red components must change.');
+  w('conway', 'The law cuts both ways', 'conway-anim', 'Reorganise the teams', 'Pick a team structure and watch the code regroup around it.');
+  d('conway', 'Team Topologies', 'team-types', 'The four team types', 'Stream-aligned teams deliver; the other three types exist to make them faster.');
+  d('quantum', 'Static and dynamic coupling', 'quantum-pic', 'Where one quantum ends', 'A shared database binds two services into one quantum. Separate data and asynchronous events give independent quanta.');
+  w('quantum', 'Forces that merge', 'quantum-slider', 'Split a service: what changes?', 'Move the slider and flip the switches. Watch independence, latency, availability and operating work.');
+
+  // Chapter 4: Single-deployment styles
+  w('layered', 'The layers', 'layer-cake-3d', 'Requests through the layer cake', 'Step through three requests. Green layers did real work; grey ones only passed it on.');
+  d('layered', 'Closed and open layers', 'closed-open-layers', 'Closed and open layers');
+  w('modular-monolith', 'Same shop, two shapes', 'mono-explorer', 'Calls inside a modular monolith', 'Pick a call. Public APIs are open; internals and other modules\' tables are walled off.');
+  w('hexagonal', 'Driving and driven sides', 'hexagon-swap', 'Swap the adapters', 'Change the adapter on either side, then place an order. Watch what changes in the core.');
+  d('hexagonal', 'Clean architecture', 'clean-rings', 'The clean architecture rings');
+  d('pipeline', 'Pipes and filters', 'pipes-filters', 'A pipeline of filters');
+  w('pipeline', 'Order matters', 'pipeline-run', 'Reorder a log pipeline', 'Find an order that is correct, keeps emails private, and costs the least CPU.');
+  w('microkernel', 'A core and its plug-ins', 'plugin-editor', 'An editor core with plug-ins', 'Tick plug-ins on and off. Try the buggy one too.');
+  d('microkernel', 'Not just for desktop tools', 'microkernel-pic', 'A claims system as a microkernel', 'Regional rules and extra checks plug into a stable core.');
+  w('compare-single', 'Side by side', 'style-ranker', 'Rank the styles by your priorities', 'Set how much each quality matters to you; the ranking updates.');
+
+  // Chapter 5: Distributed styles
+  w('fallacies', 'The eight fallacies', 'fallacy-story', 'From a function call to a network call', 'Step through what changes when one call starts crossing a network.');
+  w('service-based', 'Shared or split database', 'db-split-story', 'Shared database, split schema, separate store', 'Step through what a shared database gives you, what it costs, and the ways to soften it.');
+  w('soa', 'Orchestration and the enterprise', 'esb-story', 'Life with an enterprise service bus', 'Step through how a central bus helps reuse, then slows change and becomes a single point of failure.');
+  w('microservices', 'A city of services', 'city-story', 'A city of independent services', 'Deploy one service while the rest keep serving, lose one without stopping the city, and scale only the busy district.');
+  d('microservices', 'Choreography and orchestration', 'orch-chor', 'Orchestration and choreography', 'Left: one service directs the others in order. Right: services react to an event; no one is in charge.');
+  w('event-driven', 'Events through a broker', 'broker-story', 'From calls to events', 'Step through a slow consumer, a consumer that is down for an hour, and a new listener that needs no change to the publisher.');
+  d('event-driven', 'Broker and mediator', 'eda-topologies', 'Broker and mediator topologies');
+  d('space-based', 'The parts', 'space-parts', 'The parts of a space-based system', 'Requests are served from memory; the database is updated in the background.');
+  w('space-based', 'A ticket spike', 'spike-story', 'Surviving a ticket spike', 'Watch the database wall stop a normal design, then processing units with an in-memory grid scale out around it.');
+  d('serverless', 'Nothing running', 'faas-flow', 'What happens when an event arrives');
+  w('serverless', 'Always-on or pay per use', 'serverless-cost', 'Functions or servers: where the costs cross', 'Prices are illustrative. Switch between steady and spiky traffic and see how the crossover moves.');
+  w('choosing-style', 'A decision tree', 'style-tree', 'A decision tree for a starting style', 'Answer the questions for your system. The tree gives a starting point, not a final answer.');
 })();

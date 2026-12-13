@@ -20,73 +20,52 @@
   }
   window.awTabs = tabs;
 
-  /* -------------------------------------------------- 1.1 zoom from landscape to code (3D) */
+  /* -------------------------------------------------- 1.1 zoom from landscape to code (step-by-step 3D) */
   reg('arch-zoom-3d', function (host) {
-    var LEVELS = [
-      { name: 'Landscape', text: '<b>The landscape.</b> All of a company\'s systems: shop, warehouse, accounting, email. Decisions here: which systems exist, who owns them, how they share data.', dist: 30, target: [0, 0, 0] },
-      { name: 'System', text: '<b>One system</b> (the shop) with its users and neighbours. Decisions: what the shop is responsible for, which outside systems it relies on.', dist: 15, target: [0, 1, 0] },
-      { name: 'Containers', text: '<b>Containers</b>: the web app, the API and the database inside the shop. Decisions: how many deployable parts, how they talk, where data lives.', dist: 10, target: [0, 1.2, 0] },
-      { name: 'Components', text: '<b>Components</b> inside the API: orders, payments, catalogue. Decisions: module boundaries and dependency rules.', dist: 6.5, target: [0.9, 1.4, 0] },
-      { name: 'Code', text: '<b>Code</b>: classes and functions inside one component. Mostly design, not architecture: cheap to change, local in effect.', dist: 3.8, target: [0.9, 1.6, 0] }
-    ];
-    var info = el('div', { class: 'aw-panel' });
-    var S = window.scene3d ? window.scene3d(host, { height: 360, distance: 30, rotX: 0.62, rotY: -0.5, sway: false, hint: 'Drag to turn' }) : null;
-    var groups = [];
-    if (S) {
-      var T = S.THREE;
-      var ground = new T.Mesh(new T.PlaneGeometry(40, 30), new T.MeshStandardMaterial({ color: 0xe9ecfa }));
-      ground.rotation.x = -Math.PI / 2;
-      S.root.add(ground);
-      // other systems in the landscape
-      var others = [[-9, -6, 0x94a3b8, 'Warehouse'], [9, -5, 0x94a3b8, 'Accounting'], [-8, 7, 0x94a3b8, 'Email'], [8, 7, 0x94a3b8, 'Payments (external)']];
-      var land = [];
-      others.forEach(function (o) {
-        var b = S.box(3.4, 2.4 + Math.abs(o[0]) * 0.1, 3, o[2]);
-        b.position.set(o[0], 1.3, o[1]);
-        land.push(b);
-        land.push(S.label(o[3], [o[0], 3.2, o[1]], 'small'));
-      });
-      [[-9, -6], [9, -5], [-8, 7], [8, 7]].forEach(function (p) { land.push(S.line([[0, 0.1, 0], [p[0], 0.1, p[1]]], 0x9aa3cf)); });
-      // the shop building (transparent shell)
-      var shell = S.box(5, 3.6, 4, 0x1e3a8a, 0.9);
-      shell.position.set(0, 1.8, 0);
-      var shopLabel = S.label('Shop system', [0, 4.1, 0], 'accent');
-      var person = S.sphere(0.35, 0x0e7490); person.position.set(-4.5, 1.1, 2.5);
-      var body = S.box(0.5, 0.8, 0.4, 0x0e7490); body.position.set(-4.5, 0.4, 2.5);
-      var custLabel = S.label('Customer', [-4.5, 1.8, 2.5], 'small');
-      // containers
-      var web = S.box(1.4, 1, 1.2, 0x2563eb); web.position.set(-1.4, 0.6, 0);
-      var api = S.box(1.8, 1.6, 1.6, 0x2563eb, 0.55); api.position.set(0.9, 0.9, 0);
-      var dbm = new T.Mesh(new T.CylinderGeometry(0.6, 0.6, 1.1, 24), new T.MeshStandardMaterial({ color: 0x059669 })); dbm.position.set(0.9, 0.55, -1.9); S.root.add(dbm);
-      var cLabels = [S.label('Web app', [-1.4, 1.45, 0.7], 'small'), S.label('API', [0.9, 2.0, 0.9], 'small'), S.label('Database', [0.9, 1.4, -1.9], 'small')];
-      // components inside the API
-      var comps = [], compLabels = [];
-      [['Orders', 0.45, 1.25, 0x7c3aed], ['Payments', 1.35, 1.25, 0x7c3aed], ['Catalogue', 0.9, 0.55, 0x7c3aed]].forEach(function (c) {
-        var m = S.box(0.62, 0.42, 0.62, c[3]); m.position.set(c[1], c[2], 0.1); comps.push(m);
-        compLabels.push(S.label(c[0], [c[1], c[2] + 0.36, 0.5], 'small'));
-      });
-      // code lines inside Orders
-      var code = [];
-      for (var i = 0; i < 6; i++) { var ln = S.box(0.08 + (i % 3) * 0.12, 0.03, 0.02, 0xfacc15); ln.position.set(0.3 + ((i % 3) * 0.12) / 2, 1.38 - i * 0.05, 0.43); code.push(ln); }
-      groups = [land, [shell, shopLabel, person, body, custLabel], [web, api, dbm].concat(cLabels), comps.concat(compLabels), code];
-    }
-    function vis(o, v) { if (o.node) o.node.style.display = v ? '' : 'none'; else o.visible = v; }
-    tabs(host, LEVELS.map(function (l) { return l.name; }), function (i) {
-      var L = LEVELS[i];
-      info.innerHTML = L.text;
-      if (!S) return;
-      S.setDistance(L.dist);
-      S.setTarget(L.target[0], L.target[1], L.target[2]);
-      groups[1][0].material.opacity = i >= 2 ? 0.12 : 0.9;
-      groups[2][1].material.opacity = i >= 3 ? 0.25 : 0.95;
-      groups.forEach(function (g, k) {
-        var on = k === 0 ? i <= 1 : k === 1 ? true : k === 2 ? i >= 2 : k === 3 ? i >= 3 : i >= 4;
-        g.forEach(function (o) { if (o.node) { o.node.hidden = !on; o.node.style.visibility = on ? 'visible' : 'hidden'; } else o.visible = on; });
-      });
+    DK.story(host, {
+      height: 360, layout: 'screen',
+      nodes: {
+        shop: { label: 'Shop system', kind: 'tower', color: 0x93c5fd, x: 0, z: 0 },
+        wh: { label: 'Warehouse', kind: 'tower', color: 0xd6d3d1, x: -6, z: -2.4 },
+        acc: { label: 'Accounting', kind: 'tower', color: 0xd6d3d1, x: 6, z: -2.4 },
+        mail: { label: 'Email', kind: 'tower', color: 0xd6d3d1, x: -6, z: 2.4 },
+        pay: { label: 'Payments', sub: 'external', kind: 'tower', color: 0xd6d3d1, x: 6, z: 2.4 },
+        cust: { label: 'Customers', kind: 'crowd', x: -3.6, z: 0, scale: 0.6 },
+        web: { label: 'Web app', kind: 'box', color: 0xbfdbfe, x: -1.5, z: 0, scale: 0.5 },
+        api: { label: 'API', x: 0.2, z: 0, scale: 0.5 },
+        db: { label: 'Database', kind: 'db', x: 1.9, z: 0, scale: 0.5 },
+        orders: { label: 'Orders', color: 0xc4b5fd, x: -0.15, z: -0.45, scale: 0.26 },
+        payc: { label: 'Payments', color: 0xc4b5fd, x: 0.55, z: -0.45, scale: 0.26 },
+        cat: { label: 'Catalogue', color: 0xc4b5fd, x: 0.2, z: 0.22, scale: 0.26 },
+        f1: { label: 'placeOrder()', kind: 'chip', color: 0xfde68a, x: -0.55, z: -0.75, scale: 0.4 },
+        f2: { label: 'checkStock()', kind: 'chip', color: 0xfde68a, x: 0.3, z: -0.75, scale: 0.4 },
+        f3: { label: 'total()', kind: 'chip', color: 0xfde68a, x: -0.12, z: -0.2, scale: 0.4 }
+      },
+      links: [['shop', 'wh'], ['shop', 'acc'], ['shop', 'mail'], ['shop', 'pay'], ['cust', 'shop'], ['cust', 'web'], ['web', 'api'], ['api', 'db'], ['orders', 'payc'], ['orders', 'cat'], ['f1', 'f2'], ['f1', 'f3']],
+      stats: [{ id: 'lvl', label: 'Zoom level', icon: '🔍' }, { id: 'see', label: 'What you see', icon: '👁' }, { id: 'dec', label: 'Typical decision', icon: '⚖' }, { id: 'cost', label: 'Cost to change later', icon: '$' }],
+      steps: [
+        { title: 'The landscape', tag: 'ARCHITECTURE', show: ['shop', 'wh', 'acc', 'mail', 'pay'],
+          flows: [{ path: ['shop', 'wh'], kind: 'evt', rate: 0.6 }, { path: ['shop', 'pay'], rate: 0.6, reply: true }, { path: ['shop', 'acc'], kind: 'evt', rate: 0.4 }],
+          stats: { lvl: '1 of 5', see: 'all systems', dec: 'which systems exist', cost: ['very high', 'bad'] },
+          html: '<p><b>All of a company\'s systems</b>: shop, warehouse, accounting, email, an outside payment provider. Decisions here: which systems exist, who owns them, and how they share data.</p>' },
+        { title: 'One system', tag: 'ARCHITECTURE', show: ['shop', 'cust', 'mail', 'pay'], minSpan: 8,
+          flows: [{ path: ['cust', 'shop'], rate: 1.4, reply: true }, { path: ['shop', 'pay'], rate: 0.7, reply: true }, { path: ['shop', 'mail'], kind: 'evt', rate: 0.5 }],
+          stats: { lvl: '2 of 5', see: 'shop + neighbours', dec: 'what the shop is responsible for', cost: ['high', 'bad'] },
+          html: '<p><b>One system</b>, the shop, with its users and the neighbours it relies on. Decisions: what the shop is responsible for, and which outside systems it depends on.</p>' },
+        { title: 'Containers', tag: 'ARCHITECTURE', show: ['cust', 'web', 'api', 'db'], minSpan: 5,
+          flows: [{ path: ['cust', 'web', 'api', 'db'], rate: 1.4, reply: true }],
+          stats: { lvl: '3 of 5', see: 'deployable parts', dec: 'how many parts, how they talk', cost: ['high', 'warn'] },
+          html: '<p>Inside the shop: a <b>web app</b>, an <b>API</b> and a <b>database</b>, each deployed and run separately. Decisions: how many deployable parts, how they talk, where data lives.</p>' },
+        { title: 'Components', tag: 'ARCHITECTURE', show: ['orders', 'payc', 'cat'], focus: ['orders', 'payc', 'cat'], minSpan: 2.4,
+          flows: [{ path: ['orders', 'payc'], rate: 1, reply: true }, { path: ['orders', 'cat'], rate: 1, reply: true }],
+          stats: { lvl: '4 of 5', see: 'modules in the API', dec: 'boundaries, dependency rules', cost: ['medium', 'warn'] },
+          html: '<p>Inside the API: <b>components</b> such as Orders, Payments and Catalogue. Decisions: module boundaries and which module may depend on which.</p>' },
+        { title: 'Code', tag: 'DESIGN', show: ['f1', 'f2', 'f3'], minSpan: 1.4,
+          flows: [{ path: ['f1', 'f2'], rate: 1.2, reply: true }, { path: ['f1', 'f3'], rate: 1.2, reply: true }],
+          stats: { lvl: '5 of 5', see: 'functions and classes', dec: 'names, algorithms', cost: ['low', 'ok'] },
+          html: '<p>Inside Orders: <b>functions and classes</b>. This is mostly design, not architecture: cheap to change and local in effect. Architecture lives mostly in the first three levels.</p>' }
+      ]
     });
-    host.insertBefore(host.lastChild, host.firstChild);   // tabs above the scene
-    host.appendChild(info);
-    if (!S) info.insertAdjacentHTML('beforebegin', '<p class="w-note">(3D is not available in this browser; the descriptions still work.)</p>');
   });
 
   /* -------------------------------------------------- 1.2 a week in the life */
