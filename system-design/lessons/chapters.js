@@ -61,5 +61,17 @@ window.CHAPTERS = [
     title: 'Case Studies II: Large-Scale Systems',
     summary: 'Eight larger designs: video streaming, ride sharing, payments, ticket booking for a hot event, a collaborative editor, a metrics platform, a distributed key-value store and an LLM chat assistant.',
     lessons: ['video-streaming', 'ride-sharing', 'payment-system', 'ticket-booking', 'collab-editor', 'metrics-platform', 'kv-store', 'llm-assistant']
+  },
+  {
+    id: 'sd-interview',
+    title: 'System Design Interview Prep',
+    summary: 'The 45-minute framework, clarifying and fast estimation, a building-block cheat sheet, talking about trade-offs and failures, and six timed mock interviews.',
+    lessons: ['interview-framework', 'clarify-estimate', 'building-blocks', 'tradeoffs-talk', 'sd-mocks']
+  },
+  {
+    id: 'sd-capstones',
+    title: 'Capstone Projects',
+    summary: 'Four end-to-end designs, each with requirements, estimates, a scored design, a simulation against targets, a failure drill, decision records and an "evolve it" step: a global photo app, a multiplayer game backend, an IoT telemetry platform and a digital banking core.',
+    lessons: ['capstone-photos', 'capstone-game', 'capstone-iot', 'capstone-bank']
   }
 ];
