@@ -54,6 +54,12 @@ window.FINAL_QUIZ = {
     { q: 'Why keep aggregates small?', options: ['Fewer files', 'Fewer conflicts and locks: only what must be consistent changes together', 'Databases require it', 'To avoid events'], answer: 1, explain: 'A big aggregate makes unrelated changes collide.' },
     { q: 'How should one aggregate refer to another?', options: ['By holding the whole object', 'By id', 'By sharing a table', 'It cannot'], answer: 1, explain: 'Reference by id; change others through events.' },
     { q: 'In event storming, orange notes are…', options: ['Commands', 'Domain events in the past tense', 'Hot spots', 'Read models'], answer: 1, explain: '"Order placed", "Payment taken".' },
-    { q: 'The safest way to replace a large monolith is usually…', options: ['A big rewrite with a switch-over date', 'The strangler fig: route one piece at a time to new services', 'Freezing all features for a year', 'Splitting by technical layer'], answer: 1, explain: 'Every step is live and you can stop at any time.' }
+    { q: 'The safest way to replace a large monolith is usually…', options: ['A big rewrite with a switch-over date', 'The strangler fig: route one piece at a time to new services', 'Freezing all features for a year', 'Splitting by technical layer'], answer: 1, explain: 'Every step is live and you can stop at any time.' },
+    { q: 'In a synchronous chain of services, latency and availability…', options: ['Both stay the same', 'Latency adds and availability multiplies', 'Both improve', 'Latency multiplies'], answer: 1, explain: 'Keep chains short.' },
+    { q: 'What makes retrying POST /payments safe?', options: ['A longer timeout', 'An idempotency key the server remembers', 'GET instead of POST', 'HTTP/2'], answer: 1, explain: 'Same key, same result.' },
+    { q: 'Many clients with very different screens over the same data suggests…', options: ['gRPC to browsers', 'GraphQL or a BFF per client', 'FTP', 'One giant REST endpoint'], answer: 1, explain: 'Each client gets what it needs.' },
+    { q: 'One-way live updates from server to browser are simplest with…', options: ['WebSockets', 'Server-sent events', 'Email', 'Short polling every 100 ms'], answer: 1, explain: 'SSE is one-way and reconnects itself.' },
+    { q: 'Which change to a public API is breaking?', options: ['Adding an optional response field', 'Renaming a response field', 'Adding an endpoint', 'Adding an optional query parameter'], answer: 1, explain: 'Old clients read the old name.' },
+    { q: 'A service mesh sidecar typically provides…', options: ['Business rules', 'mTLS, retries, timeouts and call metrics', 'A database', 'The user interface'], answer: 1, explain: 'Without changing service code.' }
   ]
 };

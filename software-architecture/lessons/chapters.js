@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Domain-Driven Design for Architects',
     summary: 'Strategic DDD: a shared language, core and generic subdomains, bounded contexts and context maps, aggregates as consistency boundaries, event storming, and breaking up a monolith safely.',
     lessons: ['subdomains', 'bounded-contexts', 'aggregates', 'event-storming', 'breaking-monolith']
+  },
+  {
+    id: 'communication',
+    title: 'Communication and Integration Between Components',
+    summary: 'How components talk: synchronous calls and messages, REST, gRPC and GraphQL, real-time push, API gateways and BFFs, evolving APIs without breaking clients, and service discovery and meshes.',
+    lessons: ['sync-async', 'rest-apis', 'grpc-graphql', 'realtime', 'api-gateways', 'api-evolution', 'service-mesh']
   }
 ];

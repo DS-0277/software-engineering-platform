@@ -76,4 +76,13 @@
   w('event-storming', 'From timeline to boundaries', 'storm-story', 'From a messy wall to bounded contexts', 'Watch the notes move from chaos to a timeline, then into contexts.');
   w('event-storming', 'Try the board', 'storm-board', 'Put the events in order', 'Click the notes in the order they happen, then check your timeline.');
   w('breaking-monolith', 'The strangler fig', 'strangler-story', 'Strangling a shop monolith', 'Step through moving routes one at a time from the monolith to new services behind a facade.');
+
+  // Chapter 7: Communication and integration
+  w('sync-async', 'Watch a chain slow down', 'chain-story', 'A checkout chain, then a queue', 'Step through one slow service taking down a synchronous chain, then the same flow with the slow parts behind a queue.');
+  w('rest-apis', 'Try the booking API', 'api-explorer', 'A pretend hotel-booking API', 'Click requests on the left. Try booking twice with the same idempotency key, then as a retry without one.');
+  w('grpc-graphql', 'One screen, three ways', 'fetch-compare', 'Loading an order screen three ways', 'Switch between REST, GraphQL and gRPC. Bars are round trips on a 180 ms mobile network.');
+  w('realtime', 'Watch the connections grow', 'connections-story', 'Polling, SSE and WebSockets', 'Step through the ways to push news to 100,000 phones, and what happens when a gateway restarts.');
+  w('api-gateways', 'From direct calls to a gateway', 'bff-story', 'From direct calls to gateway and BFFs', 'Step from apps calling every service to a gateway, rate limits and one backend per frontend.');
+  w('api-evolution', 'Roll out a change', 'breaking-change', 'Which clients break?', 'Pick a change to the order API and see which clients keep working.');
+  w('service-mesh', 'Sidecars in action', 'mesh-story', 'Discovery, sidecars and mTLS', 'Step through hard-coded addresses, a registry, a mesh of sidecars, mutual TLS and an instance being routed around.');
 })();
