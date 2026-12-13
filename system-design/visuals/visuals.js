@@ -1,0 +1,29 @@
+/*
+ * Which picture or widget appears where in the System Design course.
+ *   lesson: lesson id        after: the start of a section heading
+ *   kind:   'widget' (interactive) or 'diagram' (a picture)
+ */
+(function () {
+  function w(lesson, after, name, title, intro) { VIS.list.push({ lesson: lesson, after: after, kind: 'widget', name: name, title: title, intro: intro }); }
+  function d(lesson, after, name, title, caption) { VIS.list.push({ lesson: lesson, after: after, kind: 'diagram', name: name, title: title, caption: caption }); }
+
+  // Chapter 1: Foundations of System Design
+  w('what-is-system-design', 'Watch an app grow', 'growth-story', 'One photo app, from 100 users to 100 million', 'Step through the growth. At each size, watch which part becomes the bottleneck.');
+  w('design-process', 'Watch the loop on one example', 'process-story', 'The design method on a parking app', 'Each step of the method adds to, or changes, the design.');
+  w('requirements-scale', 'Sort the requirements', 'req-sorter', 'Sort a photo app\'s requirements');
+  w('estimation', 'Latency numbers to feel', 'latency-walk', 'If one nanosecond took one second', 'Step through the operations. Each badge is how long it would feel if computers ran at human speed.');
+  w('estimation', 'Storage and bandwidth', 'estimator', 'Back-of-the-envelope calculator', 'Move the sliders. The numbers update as you go.');
+  w('latency-throughput', 'Percentiles and the long tail', 'latency-histogram', 'A latency histogram, filling live', 'Each bar counts requests of that duration. Switch the traffic pattern and watch the tail.');
+  w('latency-throughput', 'Why latency explodes near capacity', 'queue-lab', 'Fill a server up (3D)', 'Raise the traffic step by step. Click a server to break it.');
+  w('scalability', 'Why the curve bends', 'scale-curve', 'Ideal and real scaling', 'Each slider adds one reason real systems stop scaling linearly.');
+  w('availability', 'Nines in minutes', 'nines-downtime', 'How much downtime is allowed?');
+  w('availability', 'Series and parallel', 'chain-builder', 'Build a request path', 'Add parts in series, and run copies side by side, to see the availability of the whole path.');
+  w('sd-canvas', 'The building blocks', 'blocks-story', 'The building blocks of system design', 'Step through the blocks, grouped by where they sit.');
+
+  // Chapter 2: The Request Path
+  w('request-life', 'Follow one request', 'request-story', 'One request from Berlin to Virginia', 'Step through each hop. The strip adds up the milliseconds.');
+  w('dns', 'Watch a lookup', 'dns-story', 'A DNS lookup, cold and warm', 'Step through who answers, and what gets cached where.');
+  w('cdn', 'Edges around the world', 'cdn-story', 'Edges, misses and an origin shield', 'Step through cold edges, warm edges, a new file, and the shield.');
+  w('proxies', 'Explore the chain', 'proxy-chain', 'What each layer does', 'Click a layer.');
+  w('geography', 'Pick two places', 'rtt-picker', 'Round trips between two places', 'Pick a user location and a server location.');
+})();
