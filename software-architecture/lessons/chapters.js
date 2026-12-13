@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Architecture Styles II: Distributed Styles',
     summary: 'Styles whose parts run as separate processes over a network: the fallacies that come with that, service-based, SOA, microservices, event-driven, space-based and serverless, and how to choose.',
     lessons: ['fallacies', 'service-based', 'soa', 'microservices', 'event-driven', 'space-based', 'serverless', 'choosing-style']
+  },
+  {
+    id: 'ddd',
+    title: 'Domain-Driven Design for Architects',
+    summary: 'Strategic DDD: a shared language, core and generic subdomains, bounded contexts and context maps, aggregates as consistency boundaries, event storming, and breaking up a monolith safely.',
+    lessons: ['subdomains', 'bounded-contexts', 'aggregates', 'event-storming', 'breaking-monolith']
   }
 ];

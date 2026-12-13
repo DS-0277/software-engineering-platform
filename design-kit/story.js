@@ -44,19 +44,22 @@
     RX: 0.62, RY: 0.785, FOV: 13,
     mat: function (T, color) { return new T.MeshStandardMaterial({ color: color, roughness: 0.75, metalness: 0, flatShading: true }); },
     // lights, a cream floor and a faint grid
-    setup: function (S) {
-      var T = S.THREE;
+    setup: function (S, theme) {
+      var T = S.THREE, vivid = theme === 'vivid';
       S.scene.children.forEach(function (l) {
-        if (l.isHemisphereLight) l.intensity = 0.7;
-        if (l.isDirectionalLight) { l.intensity = 0.95; l.position.set(-6, 12, 4); }
+        if (l.isHemisphereLight) l.intensity = vivid ? 0.8 : 0.7;
+        if (l.isDirectionalLight) { l.intensity = vivid ? 1.05 : 0.95; l.position.set(-6, 12, 4); }
       });
-      var floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: 0xf4efe4, roughness: 1 }));
+      var floor = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: vivid ? 0xeef0fb : 0xf4efe4, roughness: 1 }));
       floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; S.root.add(floor);
-      var grid = new T.GridHelper(40, 40, 0xe2d9c6, 0xebe4d6); grid.position.y = -0.01; S.root.add(grid);
+      var grid = vivid ? new T.GridHelper(40, 40, 0xd5daf5, 0xe1e5f8) : new T.GridHelper(40, 40, 0xe2d9c6, 0xebe4d6); grid.position.y = -0.01; S.root.add(grid);
     },
+    // the bright palette used by theme 'vivid'
+    VIVID: [0x818cf8, 0xf472b6, 0x2dd4bf, 0xfbbf24, 0xa78bfa, 0x4ade80, 0x38bdf8, 0xfb923c, 0xf87171],
+    VIVID_KIND: { db: 0x8b5cf6, crowd: 0xe0e7ff, queue: 0xf472b6, cloud: 0x7dd3fc, cache: 0xfacc15, lb: 0x60a5fa, slab: 0xa5b4fc, chip: 0xfde047, box: 0x93c5fd, tower: 0x93c5fd },
     // one block: returns { g (a Group at the origin), body, top (height of its top) }
-    node: function (T, kind, col) {
-      var k = kind || 'hex', g = new T.Group(), body, top = 1.25, mat = function (c) { return DK.iso.mat(T, c); };
+    node: function (T, kind, col, vivid) {
+      var k = kind || 'hex', g = new T.Group(), body, top = 1.25, mat = function (c) { var m = DK.iso.mat(T, c); if (vivid && c !== 0xfff7ed && c !== 0xf5d0b0) { m.emissive = new T.Color(c); m.emissiveIntensity = 0.12; } return m; };
       if (col == null) col = KIND_COLOR[k] != null ? KIND_COLOR[k] : KIND_COLOR.box;
       if (k === 'db') {
         body = new T.Mesh(new T.CylinderGeometry(0.8, 0.8, 1.2, 28), mat(col)); body.position.y = 0.6; g.add(body);
@@ -93,15 +96,20 @@
       }
       g.children.slice().forEach(function (c) {
         if (!c.isMesh || c.userData.people) return;
-        var ln = new T.LineSegments(new T.EdgesGeometry(c.geometry, 30), new T.LineBasicMaterial({ color: 0x4a3f2c, transparent: true, opacity: 0.55 }));
+        var ln = new T.LineSegments(new T.EdgesGeometry(c.geometry, 30), new T.LineBasicMaterial({ color: vivid ? 0x312e81 : 0x4a3f2c, transparent: true, opacity: vivid ? 0.35 : 0.55 }));
         ln.position.copy(c.position); ln.rotation.copy(c.rotation); ln.userData.edge = true; g.add(ln);
       });
-      g.userData.base = col;
+      if (vivid) {   // a soft shadow under the block
+        var sh = new T.Mesh(new T.CircleGeometry(k === 'crowd' || k === 'slab' ? 1.9 : 1.25, 28), new T.MeshBasicMaterial({ color: 0x1e1b4b, transparent: true, opacity: 0.13, depthWrite: false }));
+        sh.rotation.x = -Math.PI / 2; sh.position.y = 0.004; sh.userData.edge = true; g.add(sh);
+      }
+      g.userData.base = col; g.userData.vivid = !!vivid;
       return { g: g, body: body, top: top };
     },
     // recolour a block for a state ('down', 'hot', ...) or back to its own colour (null)
     paint: function (g, state) {
-      var st = STATE[state], base = g.userData.base;
+      // vivid blocks keep their own colour for good states; the ring and badge show the state
+      var st = g.userData.vivid && ['new', 'pass', 'work', 'check'].indexOf(state) !== -1 ? null : STATE[state], base = g.userData.base;
       g.traverse(function (c) {
         if (!c.isMesh || c.userData.edge || c.userData.people) return;
         if (c.userData.keep == null) c.userData.keep = c.material.color.getHex();
@@ -136,7 +144,8 @@
   DK.story = function (host, cfg) {
     var steps = cfg.steps || [];
     var cur = 0, paused = false, reframe = null;
-    var box = el('div', { class: 'dk-story' });
+    var vivid = cfg.theme === 'vivid';
+    var box = el('div', { class: 'dk-story' + (vivid ? ' vivid' : '') });
     host.appendChild(box);
 
     // stats strip
@@ -188,7 +197,7 @@
     });
 
     /* ---------- build the scene ---------- */
-    var objs = {}, linkObjs = [], movers = [], T = S && S.THREE;
+    var objs = {}, linkObjs = [], movers = [], zoneObjs = {}, rings = [], T = S && S.THREE;
     // layout 'screen': x runs left to right and z top to bottom on the screen, instead of along the floor grid
     if (cfg.layout === 'screen') Object.keys(cfg.nodes).forEach(function (id) {
       var n = cfg.nodes[id], u = n.x, v = n.z * 1.5;
@@ -201,10 +210,34 @@
     function Y(id) { return nodes[id].y || 0; }
     function dotY(id) { var k = nodes[id].kind || 'hex'; return Y(id) + (k === 'slab' || k === 'chip' ? topOf(id) * (nodes[id].scale || 1) + 0.25 * Math.min(1, nodes[id].scale || 1) : 0.45 * Math.min(1, nodes[id].scale || 1)); }
     if (S) {
-      DK.iso.setup(S);
+      DK.iso.setup(S, cfg.theme);
+      // coloured zones on the floor (for example bounded contexts); x, z, w, d follow the node layout
+      var zones = cfg.zones || {};
+      Object.keys(zones).forEach(function (zid, zi) {
+        var z = zones[zid], col = z.color != null ? z.color : DK.iso.VIVID[zi % DK.iso.VIVID.length];
+        var w = z.w || 6, d = z.d || 4, grp = new T.Group();
+        var plate = new T.Mesh(new T.BoxGeometry(w, 0.12, d * (cfg.layout === 'screen' ? 1.5 : 1)), new T.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.32, roughness: 0.9, depthWrite: false }));
+        plate.position.y = 0.06; grp.add(plate);
+        var rim = new T.LineSegments(new T.EdgesGeometry(plate.geometry), new T.LineBasicMaterial({ color: col }));
+        rim.position.copy(plate.position); grp.add(rim);
+        var cx = z.x || 0, cz = z.z || 0;
+        if (cfg.layout === 'screen') { var u = cx, v = cz * 1.5; cx = (u + v) / Math.SQRT2; cz = (v - u) / Math.SQRT2; grp.rotation.y = Math.PI / 4; }
+        grp.position.set(cx, 0, cz);
+        S.root.add(grp);
+        // the name sits on the far corner of the zone
+        var corner = cfg.layout === 'screen' ? [cx + (-w / 2 * Math.cos(Math.PI / 4)) + (-(d * 1.5) / 2 * Math.sin(Math.PI / 4)), cz + (w / 2 * Math.sin(Math.PI / 4)) + (-(d * 1.5) / 2 * Math.cos(Math.PI / 4))] : [cx - w / 2, cz - d / 2];
+        var zl = S.label(z.label, [corner[0], 0.2, corner[1]], 'dk-st-zone');
+        zl.node.style.background = '#' + ('000000' + col.toString(16)).slice(-6);
+        var D2 = d * (cfg.layout === 'screen' ? 1.5 : 1) / 2, rot = cfg.layout === 'screen' ? Math.PI / 4 : 0;
+        var corners = [[-w / 2, -D2], [w / 2, -D2], [w / 2, D2], [-w / 2, D2]].map(function (c) { return [cx + c[0] * Math.cos(rot) + c[1] * Math.sin(rot), cz - c[0] * Math.sin(rot) + c[1] * Math.cos(rot)]; });
+        zoneObjs[zid] = { g: grp, lab: zl, goal: 1, s: 1, corners: corners };
+      });
+      var nextCol = 0;
       Object.keys(nodes).forEach(function (id) {
         var n = nodes[id], sc = n.scale || 1;
-        var made = DK.iso.node(T, n.kind, n.color), g = made.g;
+        var col = n.color;
+        if (col == null && vivid) col = n.zone && zones[n.zone] && zones[n.zone].color != null ? zones[n.zone].color : DK.iso.VIVID_KIND[n.kind] != null ? DK.iso.VIVID_KIND[n.kind] : DK.iso.VIVID[nextCol++ % DK.iso.VIVID.length];
+        var made = DK.iso.node(T, n.kind, col, vivid), g = made.g;
         tops[id] = made.top;
         g.scale.set(sc, sc, sc);
         g.position.set(n.x, Y(id), n.z);
@@ -216,12 +249,12 @@
         else lab.offset = new T.Vector3(0, made.top * sc + 0.55, 0);
         var badge = S.label('', [n.x, Y(id) + made.top * sc + 1.25, n.z], 'dk-st-badge');
         badge.node.style.visibility = 'hidden'; badge.follow = g; badge.offset = n.labelAt === 'right' ? new T.Vector3(-lab.offset.x, lab.offset.y, -lab.offset.z) : new T.Vector3(0, made.top * sc + 1.25, 0);
-        objs[id] = { g: g, body: made.body, lab: lab, badge: badge, base: g.userData.base, scale: 1, goal: 1, rise: 0, riseGoal: 0 };
+        objs[id] = { g: g, body: made.body, lab: lab, badge: badge, base: g.userData.base, scale: 1, goal: 1, rise: 0, riseGoal: 0, hx: n.x, hz: n.z, tx: n.x, tz: n.z };
       });
       (cfg.links || []).forEach(function (L) {
         var a = P(L[0]), b = P(L[1]);
         var geo = new T.BufferGeometry().setFromPoints([new T.Vector3(a.x, Y(L[0]) + 0.03, a.z), new T.Vector3(b.x, Y(L[1]) + 0.03, b.z)]);
-        var m = L[2] === 'async' ? new T.LineDashedMaterial({ color: 0xc084fc, dashSize: 0.3, gapSize: 0.2 }) : new T.LineBasicMaterial({ color: 0xb8a98c });
+        var m = L[2] === 'async' ? new T.LineDashedMaterial({ color: vivid ? 0xd946ef : 0xc084fc, dashSize: 0.3, gapSize: 0.2 }) : new T.LineBasicMaterial({ color: vivid ? 0x8b93c9 : 0xb8a98c });
         var line = new T.Line(geo, m);
         if (L[2] === 'async') line.computeLineDistances();
         S.root.add(line);
@@ -230,17 +263,21 @@
       // fit the camera to the nodes and the stage width
       // the camera follows the nodes shown in each step: it aims at their middle and moves back just far enough
       // to see all of them with room for labels
-      var frame = function (ids, minSpan) {
-        var list = ids.map(function (id) { var n = nodes[id]; return { x: n.x, y: Y(id), z: n.z }; });
+      var frame = function (ids, minSpan, zids) {
+        var XZ = function (id) { var o = objs[id]; return o ? [o.tx, o.tz] : [nodes[id].x, nodes[id].z]; };
+        var list = ids.map(function (id) { var q = XZ(id); return { x: q[0], y: Y(id), z: q[1] }; });
+        var zc = [];   // corners of the zones shown, so a zone and its name stay in view
+        (zids || []).forEach(function (zid) { if (zoneObjs[zid]) zoneObjs[zid].corners.forEach(function (c) { zc.push(c); list.push({ x: c[0], y: 0, z: c[1] }); }); });
         var tg = DK.iso.centre(list), pts = [], half = (minSpan || 9) / 2, rt = [Math.cos(DK.iso.RY), 0, -Math.sin(DK.iso.RY)];
         ids.forEach(function (id) {
-          var n = nodes[id], sc = n.scale || 1, r = 1.3 * sc, w = (n.kind === 'slab' ? 1.9 : 1) * r, y0 = Y(id);
-          [[-w, 0, 0], [w, 0, 0], [0, 0, -w], [0, 0, w], [0, topOf(id) * sc + 1.3 * Math.max(sc, 0.3), 0]].concat(n.labelAt === 'right' ? [[Math.cos(DK.iso.RY) * 4.6 * sc, 0, -Math.sin(DK.iso.RY) * 4.6 * sc], [-Math.cos(DK.iso.RY) * 4.2 * sc, 0, Math.sin(DK.iso.RY) * 4.2 * sc]] : []).forEach(function (o) { pts.push([n.x + o[0] - tg[0], y0 + o[1] - tg[1], n.z + o[2] - tg[2]]); });
+          var n = nodes[id], q = XZ(id), sc = n.scale || 1, r = 1.3 * sc, w = (n.kind === 'slab' ? 1.9 : 1) * r, y0 = Y(id);
+          [[-w, 0, 0], [w, 0, 0], [0, 0, -w], [0, 0, w], [0, topOf(id) * sc + 1.3 * Math.max(sc, 0.3), 0]].concat(n.labelAt === 'right' ? [[Math.cos(DK.iso.RY) * 4.6 * sc, 0, -Math.sin(DK.iso.RY) * 4.6 * sc], [-Math.cos(DK.iso.RY) * 4.2 * sc, 0, Math.sin(DK.iso.RY) * 4.2 * sc]] : []).forEach(function (o) { pts.push([q[0] + o[0] - tg[0], y0 + o[1] - tg[1], q[1] + o[2] - tg[2]]); });
         });
+        zc.forEach(function (c) { pts.push([c[0] - tg[0], 0.6 - tg[1], c[1] - tg[2]]); });
         pts.push([half * rt[0], 0, half * rt[2]], [-half * rt[0], 0, -half * rt[2]]);
         return { tg: tg, pts: pts };
       };
-      var all = frame(Object.keys(nodes), cfg.minSpan), view = all, goalT = all.tg.slice(), curT = all.tg.slice();
+      var all = frame(Object.keys(nodes), cfg.minSpan, Object.keys(zoneObjs)), view = all, goalT = all.tg.slice(), curT = all.tg.slice();
       S.setTarget(curT[0], curT[1], curT[2]);
       var fit = function () {
         var w = S.wrap.clientWidth || 700, hh = cfg.height || 360;
@@ -249,7 +286,7 @@
         }
         S.setDistance(DK.iso.distance(view.pts, w / hh).d * (cfg.zoom || 1));
       };
-      reframe = function (ids, minSpan) { view = frame(ids.filter(function (id) { return nodes[id]; }), minSpan || cfg.minSpan); goalT = view.tg; fit(); };
+      reframe = function (ids, minSpan, zids) { view = frame(ids.filter(function (id) { return nodes[id]; }), minSpan || cfg.minSpan, zids); goalT = view.tg; fit(); };
       S.onFrame(function () {
         var moved = false;
         for (var k = 0; k < 3; k++) { var dlt = goalT[k] - curT[k]; if (Math.abs(dlt) > 0.002) { curT[k] += dlt * 0.12; moved = true; } }
@@ -262,8 +299,12 @@
     var flows = [], last = 0, acc = [];
     function spawn(f, kind, path) {
       if (movers.length > 90) return;
-      var m = new T.Mesh(new T.SphereGeometry(0.16, 12, 10), new T.MeshStandardMaterial({ color: DOT[kind], emissive: DOT[kind], emissiveIntensity: 0.35 }));
+      var m = new T.Mesh(new T.SphereGeometry(0.16, 12, 10), new T.MeshStandardMaterial({ color: DOT[kind], emissive: DOT[kind], emissiveIntensity: vivid ? 0.7 : 0.35 }));
       S.root.add(m);
+      if (vivid) {   // a short glowing trail
+        m.userData.trail = [0.6, 0.35].map(function (op) { var t = new T.Mesh(new T.SphereGeometry(0.12, 10, 8), new T.MeshBasicMaterial({ color: DOT[kind], transparent: true, opacity: op })); S.root.add(t); return t; });
+        m.userData.hist = [];
+      }
       var pts = path.map(function (id) { var p = P(id); return new T.Vector3(p.x, dotY(id) + (objs[id] ? objs[id].rise : 0), p.z); });
       var ds = Math.min.apply(null, path.map(function (id) { return Math.min(1, nodes[id].scale || 1); }));
       m.scale.setScalar(ds);
@@ -280,7 +321,20 @@
         var vis = o.goal > 0.5 && o.scale > 0.6;
         o.lab.node.style.visibility = vis ? 'visible' : 'hidden';
         o.rise += (o.riseGoal - o.rise) * 0.12;
-        o.g.position.y = Y(id) + o.rise + (o.hot ? Math.abs(Math.sin(now / 140)) * 0.12 : 0);
+        o.g.position.x += (o.tx - o.g.position.x) * 0.08; o.g.position.z += (o.tz - o.g.position.z) * 0.08;
+        nodes[id].x = o.g.position.x; nodes[id].z = o.g.position.z;
+        o.g.position.y = Y(id) + o.rise + (o.hot ? Math.abs(Math.sin(now / 140)) * 0.12 : vivid && nodes[id].kind !== 'crowd' && nodes[id].kind !== 'slab' ? Math.sin(now / 700 + id.length) * 0.04 : 0);
+      });
+      Object.keys(zoneObjs).forEach(function (zid) {
+        var z = zoneObjs[zid]; z.s += (z.goal - z.s) * 0.15;
+        z.g.scale.set(Math.max(0.001, z.s), 1, Math.max(0.001, z.s)); z.g.visible = z.s > 0.02;
+        z.lab.node.style.visibility = z.goal > 0.5 && z.s > 0.6 ? 'visible' : 'hidden';
+      });
+      rings.forEach(function (r) {
+        var o = objs[r.id], ph = ((now / 1300) + r.off) % 1;
+        r.m.visible = o.goal > 0.5 && o.scale > 0.6;
+        r.m.position.set(o.g.position.x, o.g.position.y + 0.05, o.g.position.z);
+        r.m.scale.setScalar((0.8 + ph * 1.2) * (nodes[r.id].scale || 1)); r.m.material.opacity = 0.55 * (1 - ph);
       });
       if (paused) return;
       flows.forEach(function (f, i) {
@@ -292,7 +346,7 @@
         mv.t += dt * 1.6 / 1;
         var seg = Math.floor(mv.t), u = mv.t - seg;
         if (seg >= segs) {
-          S.root.remove(mv.m); mv.m.geometry.dispose(); mv.m.material.dispose(); movers.splice(k, 1);
+          S.root.remove(mv.m); mv.m.geometry.dispose(); mv.m.material.dispose(); (mv.m.userData.trail || []).forEach(function (t) { S.root.remove(t); t.geometry.dispose(); t.material.dispose(); }); movers.splice(k, 1);
           if (mv.f.reply && mv.kind === 'req' && mv.f.kind !== 'fail') spawn(mv.f, 'res', mv.path.slice().reverse());
           continue;
         }
@@ -300,6 +354,10 @@
         var a = mv.pts[seg], b = mv.pts[seg + 1];
         mv.m.position.set(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u + Math.sin(u * Math.PI) * 0.35 * mv.ds, a.z + (b.z - a.z) * u);
         if (mv.kind === 'fail' && u > 0.85) mv.m.scale.setScalar(mv.ds * (1 + (u - 0.85) * 8));
+        if (mv.m.userData.trail) {
+          var hist = mv.m.userData.hist; hist.unshift(mv.m.position.clone()); if (hist.length > 8) hist.pop();
+          mv.m.userData.trail.forEach(function (t, j) { var hp = hist[Math.min(hist.length - 1, 3 + j * 3)]; t.position.copy(hp); t.scale.setScalar(mv.ds * (0.9 - j * 0.25)); if (mv.kind === 'fail') t.material.color.setHex(DOT.fail); });
+        }
       }
     });
 
@@ -314,11 +372,12 @@
       cur = Math.max(0, Math.min(steps.length - 1, i));
       var st = steps[cur];
       var show = st.show || Object.keys(nodes);
-      if (reframe) reframe(st.focus || show, st.minSpan);
       if (S) {
         Object.keys(objs).forEach(function (id) {
           var o = objs[id], on = show.indexOf(id) !== -1, state = (st.state || {})[id];
           o.goal = on ? 1 : 0;
+          var at = st.at && st.at[id];
+          if (at) { var ax = at[0], az = at[1]; if (cfg.layout === 'screen') { var au = ax, av = az * 1.5; ax = (au + av) / Math.SQRT2; az = (av - au) / Math.SQRT2; } o.tx = ax; o.tz = az; } else { o.tx = o.hx; o.tz = o.hz; }
           var SD = STATE[state] || {};
           o.hot = !!SD.bob;
           o.riseGoal = SD.rise || 0;
@@ -328,11 +387,19 @@
           o.badge.node.className = 'w3d-label dk-st-badge ' + (state || '');
           o.badge.node.style.visibility = badge && on ? 'visible' : 'hidden';
         });
+        Object.keys(zoneObjs).forEach(function (zid) { zoneObjs[zid].goal = !st.zones || st.zones.indexOf(zid) !== -1 ? 1 : 0; });
+        rings.forEach(function (r) { S.root.remove(r.m); }); rings = [];
+        if (vivid) Object.keys(st.state || {}).forEach(function (id) {
+          var sd = STATE[st.state[id]]; if (!sd || !objs[id] || st.state[id] === 'dim' || st.state[id] === 'pass') return;
+          var m = new T.Mesh(new T.RingGeometry(1.05, 1.25, 40), new T.MeshBasicMaterial({ color: sd.col, transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false }));
+          m.rotation.x = -Math.PI / 2; S.root.add(m); rings.push({ m: m, id: id, off: Math.random() });
+        });
         (cfg.links || []).forEach(function (L, k) {
           var on = st.links ? st.links.indexOf(k) !== -1 : (show.indexOf(L[0]) !== -1 && show.indexOf(L[1]) !== -1);
           linkObjs[k].visible = on;
         });
-        movers.forEach(function (mv) { S.root.remove(mv.m); }); movers.length = 0; acc = [];
+        if (reframe) reframe(st.focus || show, st.minSpan, st.focus ? [] : (st.zones || Object.keys(zoneObjs)));
+        movers.forEach(function (mv) { S.root.remove(mv.m); (mv.m.userData.trail || []).forEach(function (t) { S.root.remove(t); }); }); movers.length = 0; acc = [];
         flows = (st.flows || []).filter(function (f) { return f.path.every(function (id) { return nodes[id]; }); });
       }
       Object.keys(statEls).forEach(function (id) { setStat(id, st.stats && st.stats[id] != null ? st.stats[id] : '–'); });

@@ -67,4 +67,13 @@
   d('serverless', 'Nothing running', 'faas-flow', 'What happens when an event arrives');
   w('serverless', 'Always-on or pay per use', 'serverless-cost', 'Functions or servers: where the costs cross', 'Prices are illustrative. Switch between steady and spiky traffic and see how the crossover moves.');
   w('choosing-style', 'A decision tree', 'style-tree', 'A decision tree for a starting style', 'Answer the questions for your system. The tree gives a starting point, not a final answer.');
+
+  // Chapter 6: Domain-Driven Design
+  w('subdomains', 'Map a delivery company', 'subdomain-story', 'Core, supporting and generic in a delivery company', 'Step through the company\'s capabilities and see where the best people, the budget and the build-or-buy choice go.');
+  w('bounded-contexts', 'The same word', 'context-story', 'One Patient, three contexts', 'Step from one giant shared model to three small ones kept in step by events, with a translator in front of the old lab system.');
+  w('bounded-contexts', 'Context map patterns', 'context-map', 'A context map for a marketplace', 'Each line is a relationship between two teams\' models. Click its label.');
+  w('aggregates', 'Two orders racing', 'aggregate-story', 'Two shoppers, one pair of trainers', 'Compare one big Store aggregate with one small aggregate per product while three people buy at once.');
+  w('event-storming', 'From timeline to boundaries', 'storm-story', 'From a messy wall to bounded contexts', 'Watch the notes move from chaos to a timeline, then into contexts.');
+  w('event-storming', 'Try the board', 'storm-board', 'Put the events in order', 'Click the notes in the order they happen, then check your timeline.');
+  w('breaking-monolith', 'The strangler fig', 'strangler-story', 'Strangling a shop monolith', 'Step through moving routes one at a time from the monolith to new services behind a facade.');
 })();
