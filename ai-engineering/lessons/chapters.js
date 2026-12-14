@@ -67,5 +67,11 @@ window.CHAPTERS = [
     title: 'Production and LLMOps',
     summary: 'Running AI features for real traffic: serving architecture with a gateway, caches and queues, latency and streaming UX, cost optimisation, tracing and observability, rollouts with A/B tests and rollback, and self-hosting open models.',
     lessons: ['serving-architecture', 'latency-streaming', 'cost-optimisation', 'observability', 'rollouts', 'self-hosting']
+  },
+  {
+    id: 'multimodal',
+    title: 'Multimodal and Voice',
+    summary: 'Building apps that see and listen: images and vision input, documents and OCR grounding, voice loops with speech to text, text to speech and turn-taking, and evaluating multimodal apps by field, word error rate and slice.',
+    lessons: ['vision-input', 'documents-ocr', 'voice-loops', 'multimodal-evals']
   }
 ];
