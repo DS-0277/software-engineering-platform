@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 and 2 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 4 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -31,6 +31,28 @@ window.FINAL_QUIZ = {
     { q: 'Top-p of 0.9 keeps…', options: ['The smallest set of top tokens whose probabilities add up to 90%', 'The top 9 tokens', '90% of the vocabulary', 'Only tokens above 90%'], answer: 0, explain: 'Nucleus sampling cuts the long tail.' },
     { q: 'A request\'s input is 7,900 tokens in an 8,000-token window. The problem?', options: ['None', 'The input is too short', 'The model will run faster', 'Only 100 tokens are left for the answer'], answer: 3, explain: 'Input and output share the window.' },
     { q: 'Which best reduces hallucination when answering about company policy?', options: ['Raise temperature', 'Ask the model to be careful', 'Retrieve the policy, answer only from it, verify citations, allow "I don\'t know"', 'Use a longer context window'], answer: 2, explain: 'Ground, permit abstaining, and check.' },
-    { q: '"Lost in the middle" suggests you should…', options: ['Always fill the window', 'Put key information near the start or end, and send less irrelevant text', 'Repeat the question 10 times', 'Use smaller tokens'], answer: 1, explain: 'Long context is not perfect memory.' }
+    { q: '"Lost in the middle" suggests you should…', options: ['Always fill the window', 'Put key information near the start or end, and send less irrelevant text', 'Repeat the question 10 times', 'Use smaller tokens'], answer: 1, explain: 'Long context is not perfect memory.' },
+    // Chapter 3: Calling Models through APIs
+    { q: 'A reply has stop_reason "max_tokens". What should your app do?', options: ['Treat it as complete', 'Show it as truncated, or retry with more room', 'Retry with a higher temperature', 'Switch API keys'], answer: 1, explain: 'The answer was cut off by your limit.' },
+    { q: 'Why does a 30-turn chat cost more per turn near the end?', options: ['Providers charge more later in the day', 'The model gets tired', 'Every call re-sends the whole history as input', 'Output tokens get pricier'], answer: 2, explain: 'Calls are stateless; history is input every time.' },
+    { q: 'Which error should your client retry with backoff?', options: ['529 overloaded', '400 invalid request', '401 bad key', '404 model not found'], answer: 0, explain: 'Temporary capacity problems are retryable; request errors are not.' },
+    { q: 'Thousands of clients fail at once and retry after exactly 1, 2, 4 seconds. What goes wrong?', options: ['Nothing', 'They retry in synchronised waves; jitter spreads them out', 'They never retry', 'The key expires'], answer: 1, explain: 'Without jitter, retries arrive in lock-step.' },
+    { q: 'Your limit is 300,000 input tokens per minute and each prompt is 15,000 tokens. Max requests per minute?', options: ['300', '15', '2,000', '20'], answer: 3, explain: '300,000 ÷ 15,000 = 20.' },
+    { q: 'Streaming mostly improves…', options: ['Perceived speed: users read while the model writes', 'Total cost', 'Accuracy', 'The context window'], answer: 0, explain: 'Same total time, much earlier first words.' },
+    { q: 'A stream ends without a stop event. The answer is…', options: ['Complete', 'Cached', 'Incomplete: mark it as interrupted', 'A tool call'], answer: 2, explain: 'Only the stop event confirms the end.' },
+    { q: '400,000 calls × 2,000 input tokens at $1/M, plus 400,000 × 250 output tokens at $4/M. Monthly cost?', options: ['$1,200', '$800', '$400', '$2,000'], answer: 0, explain: '$800 input + $400 output.' },
+    { q: 'In a cascade, the cheap model costs $0.002 and the large $0.03; 10% escalate. Average cost?', options: ['$0.030', '$0.003', '$0.005', '$0.032'], answer: 2, explain: '$0.002 + 0.1 × $0.03 = $0.005.' },
+    { q: 'What does an adapter layer let you do?', options: ['Skip evaluation', 'Switch or mix providers without touching the rest of the app', 'Use any key in the browser', 'Avoid rate limits'], answer: 1, explain: 'One internal interface, one adapter per provider.' },
+    // Chapter 4: Prompt and Context Engineering
+    { q: 'Which instruction is strongest?', options: ['"Don\'t be long."', '"Be concise!!!"', '"As short as possible."', '"At most 3 sentences, because it appears in a small phone bubble."'], answer: 3, explain: 'Specific, positive, and with a reason.' },
+    { q: 'Why wrap a customer email in <email> tags in a prompt?', options: ['To separate data from instructions', 'To reduce tokens', 'To make it bold', 'It is required JSON'], answer: 0, explain: 'A first defence against confusing data with orders.' },
+    { q: 'Four of five few-shot examples are "billing". The likely effect?', options: ['Better calibration', 'The model over-predicts billing', 'Lower cost', 'No effect'], answer: 1, explain: 'Label imbalance biases the output.' },
+    { q: 'A strict JSON schema guarantees…', options: ['Correct values', 'No hallucination', 'The output\'s shape', 'A short answer'], answer: 2, explain: 'Shape, not truth: still validate values in code.' },
+    { q: 'An extraction schema forces a phone number string; emails without one get invented numbers. Fix?', options: ['Make the field nullable and cross-check numbers against the text', 'Raise temperature', 'Remove the schema', 'Use capitals in the prompt'], answer: 0, explain: 'Give the model a legal way to say "missing".' },
+    { q: 'A reasoning model answers a 200-token reply after 3,800 thinking tokens. Output tokens billed?', options: ['200', '3,800', '4,000', '0'], answer: 2, explain: 'Thinking tokens are billed as output.' },
+    { q: 'Which task suits a fast model with thinking off?', options: ['Planning a data migration', 'Detecting the language of a message', 'Debugging a race condition', 'Checking a rota against 12 rules'], answer: 1, explain: 'Simple, high-volume tasks do not need thinking.' },
+    { q: 'In context engineering, which part should never be trimmed?', options: ['Old turns', 'Low-scoring documents', 'Verbose tool output', 'The instructions and the latest user message'], answer: 3, explain: 'Without them the call is meaningless.' },
+    { q: 'The system prompt starts with the current time, and caching never hits. Why?', options: ['Caches match from the first token, and that token changes every call', 'Caching needs temperature 0', 'Times are not allowed', 'The prompt is too long'], answer: 0, explain: 'Put changing content last.' },
+    { q: 'Why version prompts and log the version with every call?', options: ['Providers require it', 'It lowers latency', 'To trace answers to the prompt that produced them and roll back safely', 'To make caching work'], answer: 2, explain: 'Treat prompts like code.' }
   ]
 };

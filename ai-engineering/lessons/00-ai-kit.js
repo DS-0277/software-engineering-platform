@@ -177,6 +177,62 @@
       if (out.length > max) { text = out.slice(0, max).join(''); stop = 'max_tokens'; out = out.slice(0, max); }
       return Promise.resolve({ model: req.model || 'balanced-m', text: text, stopReason: stop, usage: { input: AI.countTokens(all), output: out.length } });
     };
+
+    /* ---------- streaming ---------- */
+    // for await (const ev of AI.stream(req)) { ... }
+    // events: { type: 'start', model } then { type: 'delta', text } for each token, then { type: 'stop', stopReason, usage }
+    // Waits use setTimeout, so in the course's sandbox they run on a virtual clock (instant, but in order).
+    AI.stream = async function* (req) {
+      var reply = await AI.chat(req);
+      var m = AI.model(reply.model) || AI.models[1];
+      var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+      await wait(m.ttftMs);
+      yield { type: 'start', model: reply.model };
+      var toks = AI.tokenize(reply.text);
+      for (var i = 0; i < toks.length; i++) {
+        if (i) await wait(Math.round(1000 / m.speed));
+        yield { type: 'delta', text: toks[i] };
+      }
+      yield { type: 'stop', stopReason: reply.stopReason, usage: reply.usage };
+    };
+
+    /* ---------- an unreliable provider, for practising retries ---------- */
+    // AI.flaky(['429', '500', 'ok']) returns a chat function that fails the first calls as listed, then works.
+    // Codes: '400' bad request, '401' bad key, '429' rate limited (retryAfter seconds), '500' server error,
+    // '529' overloaded, 'timeout'. Each error has .status (0 for a timeout) and .retryable.
+    AI.apiError = function (code, retryAfter) {
+      var info = {
+        '400': ['invalid_request_error: messages must not be empty', false], '401': ['authentication_error: invalid API key', false],
+        '429': ['rate_limit_error: too many requests', true], '500': ['api_error: internal server error', true],
+        '529': ['overloaded_error: the model is overloaded', true], 'timeout': ['request timed out', true]
+      }[code] || ['api_error', true];
+      var e = new Error((code === 'timeout' ? '' : code + ' ') + info[0]);
+      e.status = code === 'timeout' ? 0 : +code;
+      e.retryable = info[1];
+      if (code === '429') e.retryAfter = retryAfter == null ? 2 : retryAfter;
+      return e;
+    };
+    AI.flaky = function (plan, opts) {
+      var queue = (plan || []).slice(), calls = 0;
+      var fn = function (req) {
+        calls++;
+        var next = queue.length ? queue.shift() : 'ok';
+        if (next === 'ok') return AI.chat(req);
+        var e = AI.apiError(next, opts && opts.retryAfter);
+        return new Promise(function (_, reject) { setTimeout(function () { reject(e); }, next === 'timeout' ? 30000 : 50); });
+      };
+      fn.calls = function () { return calls; };
+      return fn;
+    };
+
+    /* ---------- prices ---------- */
+    // usage: { input, output, cachedInput } ; returns dollars. Cached input tokens cost 10% of normal input.
+    AI.cost = function (modelId, usage) {
+      var m = AI.model(modelId);
+      if (!m) throw new Error('unknown model ' + modelId);
+      var cached = usage.cachedInput || 0, fresh = (usage.input || 0) - cached;
+      return (fresh * m.inPrice + cached * m.inPrice * 0.1 + (usage.output || 0) * m.outPrice) / 1e6;
+    };
     return AI;
   }
 

@@ -27,4 +27,22 @@
   w('decoding-sampling', 'Temperature', 'sampling-dial', 'Sampling dials', 'Change temperature, top-k and top-p, then sample and watch the results.');
   w('context-hallucination', 'The model only knows what is in the window', 'context-window', 'Fill the context window', 'Add history, documents and answer room, and choose what happens when it overflows.');
   w('context-hallucination', 'Why models hallucinate', 'grounding-lab', 'Grounding lab', 'Ask the toy model a question with and without documents, and check its answer.');
+
+  // Chapter 3: Calling Models through APIs
+  w('chat-request', 'The response', 'request-builder', 'Build a request, read the response', 'Pick a case, or edit the system prompt, message and max_tokens. The toy model answers for real.');
+  w('roles-parameters', 'Writing the assistant', 'conversation-growth', 'A conversation, call by call', 'Press Next turn and watch what is sent each time, and how the input grows.');
+  w('streaming', 'Why stream', 'stream-race', 'Streaming versus waiting', 'Send the same question twice: once waiting for the whole answer, once streamed.');
+  w('streaming', 'How it works on the wire', 'sse-story', 'A streamed answer, event by event', 'Step through a stream from request to stop, then a cancel and a failure halfway.');
+  w('errors-retries', 'Exponential backoff with jitter', 'retry-storm-3d', 'The retry storm', 'Twenty-four clients hit a struggling provider at once. Pick a retry strategy and press Run.');
+  w('tokens-cost', 'Estimating a feature', 'cost-calculator', 'Monthly cost calculator', 'Set the workload and quality bar. Bars show each model\'s monthly bill; the green one is the cheapest that passes.');
+  w('adapters-routing', 'What adapters must hide', 'adapter-translate', 'One request, three provider styles', 'Switch the provider style. Your app\'s request and reply stay the same; only the adapter changes.');
+  w('adapters-routing', 'Routing: the right model', 'router-story', 'A router in front of the models', 'Step through per-feature routing, a cascade, a fallback and the logs.');
+
+  // Chapter 4: Prompt and Context Engineering
+  w('clear-instructions', 'Treat prompts like code', 'prompt-workbench', 'Prompt workbench', 'Start with the vague prompt and improve it. Each check turns green when the prompt covers that part.');
+  w('few-shot', 'The traps', 'fewshot-lab', 'Few-shot lab', 'Add and remove examples and watch a pretend classifier\'s accuracy and label mix change.');
+  w('structured-output', 'How constrained decoding works', 'constrained-decoding', 'Constrained decoding, token by token', 'Step through a model writing JSON, with and without a strict schema.');
+  w('reasoning-models', 'Reasoning models', 'thinking-race', 'Fast model versus thinking model', 'Pick a question and a thinking effort, then race them. Compare time, cost and correctness.');
+  w('context-engineering', 'The shelf: parts of a context', 'context-shelf-3d', 'The context shelf', 'The shelf is your working budget. Add documents and turns, then switch on summarising and budgets.');
+  w('caching-templates', 'Prefix rules', 'cache-prefix-3d', 'Watching the prompt cache', 'Send requests one by one and see which tokens come from the cache. Then break it two ways.');
 })();
