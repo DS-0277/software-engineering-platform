@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 to 11 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 12 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -134,6 +134,14 @@ window.FINAL_QUIZ = {
     { q: 'Why assign canary users with a stable hash rather than per request?', options: ['It is cheaper', 'So nobody switches versions in the middle of a conversation', 'Providers require it', 'It reduces latency'], answer: 1, explain: 'Consistent experience and a clean comparison.' },
     { q: 'Why pin a model version in production?', options: ['A "latest" alias can change behaviour outside your release process', 'Pinned models are faster', 'Aliases are more expensive', 'It is required by law'], answer: 0, explain: 'Upgrade on purpose, with evals and a canary.' },
     { q: 'What often limits how many users one self-hosted GPU can serve?', options: ['Disk space', 'The KV cache for concurrent requests', 'The number of CPU cores', 'The API key'], answer: 1, explain: 'It grows with context length times users.' },
-    { q: 'Your GPUs are busy 25% of the time. What happens to cost per token?', options: ['Nothing', 'It halves', 'It is about 4× that of a fully used GPU', 'It becomes zero'], answer: 2, explain: 'You pay for idle hours too.' }
+    { q: 'Your GPUs are busy 25% of the time. What happens to cost per token?', options: ['Nothing', 'It halves', 'It is about 4× that of a fully used GPU', 'It becomes zero'], answer: 2, explain: 'You pay for idle hours too.' },
+    { q: 'Why crop or downscale a photo before sending it to a vision model?', options: ['Models reject large images', 'Image tokens, cost and latency grow with resolution', 'It improves colour accuracy', 'It removes the need for validation'], answer: 1, explain: 'Pay only for the detail the task needs.' },
+    { q: 'Which vision task most needs a check before acting on it?', options: ['Is this a sofa or a chair?', 'Describe the style of this table', 'How long is the scratch, in millimetres?', 'What colour is the cushion?'], answer: 2, explain: 'Measurements from photos are unreliable.' },
+    { q: 'A PDF exported from accounting software needs its total extracted. First step?', options: ['OCR the page image', 'Read its text layer directly', 'Ask a person', 'Send it to a speech model'], answer: 1, explain: 'Digital PDFs already hold exact text.' },
+    { q: 'An extracted invoice field appears nowhere on the page. What should happen?', options: ['Accept it', 'Flag it: no evidence, so review', 'Round it', 'Delete the invoice'], answer: 1, explain: 'Ground every field to a page region.' },
+    { q: 'In a voice assistant, which delay is often the largest and is a setting you choose?', options: ['DNS lookup', 'End-of-turn detection', 'Logging', 'Image encoding'], answer: 1, explain: 'The wait for silence before replying.' },
+    { q: 'A caller interrupts the assistant mid-reply. What must the system track?', options: ['Nothing', 'How much of the reply was actually played', 'The caller\'s location', 'The TTS voice name'], answer: 1, explain: 'The caller did not hear the rest.' },
+    { q: 'What is word error rate?', options: ['Wrong answers ÷ questions', 'Word substitutions, deletions and insertions ÷ reference words', 'Seconds of silence per turn', 'Share of calls transferred'], answer: 1, explain: 'Normalise text before computing it.' },
+    { q: 'A new speech model lowers average WER but raises it sharply for one accent. What should the release gate do?', options: ['Ship: the average improved', 'Block: a slice dropped more than allowed', 'Ignore accents', 'Switch to text only'], answer: 1, explain: 'Gate on the worst slice, not only the average.' }
   ]
 };

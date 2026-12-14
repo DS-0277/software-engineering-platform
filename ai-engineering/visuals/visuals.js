@@ -101,4 +101,9 @@
   w('observability', 'Debugging from a trace', 'trace-viewer', 'Find the faulty span', 'Pick a trace and click the span that explains the problem.');
   w('rollouts', 'Canary rollouts', 'canary-rollout', 'A canary with automatic rollback', 'Pick a version and start the rollout. The judge compares canary with control at each stage.');
   w('self-hosting', 'Throughput versus latency', 'batch-tradeoff', 'Batch size on one GPU', 'Slide the batch size. Watch speed per user, total throughput and cost per token.');
+  // Chapter 12: Multimodal and Voice
+  w('vision-input', 'One model, many inputs', 'multimodal-flow-3d', 'A photo, a page and a voice into one model', 'Pick an input and watch it pass through its encoder into the shared context window.');
+  w('documents-ocr', 'Grounding fields to the page', 'field-grounding', 'Link each field to its page region', 'Click a field to find it on the scanned invoice, or check every field at once.');
+  w('voice-loops', 'The latency budget', 'voice-turn-timeline', 'Where a spoken turn spends its time', 'Pick an architecture, slide the end-of-turn wait, and add a tool call. Watch the silence the caller hears.');
+  w('multimodal-evals', 'Slices and robustness', 'slice-gate-mm', 'An average that hides a broken slice', 'Pick a metric and slide the allowed drop. Compare an average-only gate with a slice gate.');
 })();
