@@ -77,4 +77,12 @@
   w('agent-memory', 'When the context fills up', 'context-compaction', 'Fill the context window', 'Pick a strategy and add steps. The dashed line is the 70% compaction threshold.');
   w('multi-agent', 'Lead and subagents', 'multi-agent-story', 'A lead agent and three subagents', 'Step through a research task split across subagents, including a poisoned page.');
   w('bounding-agents', 'Spotting loops and drift', 'loop-guard', 'A loop guard at work', 'Pick a run. Turn the guard off to see what happens without it.');
+
+  // Chapter 9: Evaluation
+  w('why-evals', 'Vibes do not scale', 'prompt-whack', 'Fix one case, break two', 'Step through three versions of a ticket classifier and see what each one fixed and broke.');
+  w('golden-datasets', 'How many cases?', 'sample-size', 'Can the eval tell them apart?', 'Change the number of cases and the two versions\' pass rates. The bands are the 95% margins.');
+  w('eval-metrics', 'Classification: precision and recall', 'threshold-pr', 'Move the threshold', 'Each square is a ticket with its urgency score. Slide the threshold and watch precision and recall trade off.');
+  w('llm-judge', 'Judges have biases', 'judge-bias', 'Position bias in a pairwise judge', 'The same judge on the same ten pairs, shown in different orders.');
+  w('human-review', 'Slices: averages hide groups', 'slice-explorer', 'Find the hidden drop', 'Prompt v8 against v7, overall and by slice. Switch views to find the group that got worse.');
+  w('evals-in-ci', 'Evals as tests', 'eval-harness-3d', 'An eval gate in CI', 'Pick a branch and run the 50 cases. Changed cases jump out; the light is the gate.');
 })();

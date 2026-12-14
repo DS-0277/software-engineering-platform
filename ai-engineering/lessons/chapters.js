@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'Agents',
     summary: 'When to let a model direct a multi-step task: what an agent is and when not to build one, the agent loop, workflow patterns, memory and resumable state, multi-agent systems, and bounding agents with budgets, permissions and guards.',
     lessons: ['what-is-an-agent', 'agent-loop', 'workflow-patterns', 'agent-memory', 'multi-agent', 'bounding-agents']
+  },
+  {
+    id: 'evaluation',
+    title: 'Evaluation',
+    summary: 'Measuring AI features the way tests measure code: why evals matter, building golden datasets, metrics for classification, retrieval and generation, LLM-as-judge, human review and slices, and running evals as gates in CI.',
+    lessons: ['why-evals', 'golden-datasets', 'eval-metrics', 'llm-judge', 'human-review', 'evals-in-ci']
   }
 ];
