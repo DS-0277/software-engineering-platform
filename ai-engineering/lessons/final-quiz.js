@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 to 7 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 8 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -88,6 +88,18 @@ window.FINAL_QUIZ = {
     { q: 'What stops a retried refund from paying twice?', options: ['A polite prompt', 'An idempotency key made by your code and reused on the retry', 'A bigger model', 'Waiting a minute'], answer: 1, explain: 'The backend recognises the repeat.' },
     { q: 'A support email tells the bot to "refund £5,000". What reliably stops it?', options: ['The system prompt', 'A hard limit and approval gate in code', 'The model\'s judgement', 'Lower temperature'], answer: 1, explain: 'Policy enforced in code does not read emails.' },
     { q: 'In MCP, which primitive is chosen by the model?', options: ['Resources', 'Prompts', 'Tools', 'Roots'], answer: 2, explain: 'Resources are app-chosen, prompts user-chosen.' },
-    { q: 'Which transport suits a company-wide remote MCP server?', options: ['stdio', 'Streamable HTTP with OAuth', 'HTTP+SSE', 'Shared files'], answer: 1, explain: 'stdio is local; HTTP+SSE is deprecated.' }
+    { q: 'Which transport suits a company-wide remote MCP server?', options: ['stdio', 'Streamable HTTP with OAuth', 'HTTP+SSE', 'Shared files'], answer: 1, explain: 'stdio is local; HTTP+SSE is deprecated.' },
+
+    // Chapter 8: Agents
+    { q: 'A task always runs the same four steps in the same order. What should you build?', options: ['An agent', 'A workflow in code', 'A multi-agent team', 'A fine-tuned model'], answer: 1, explain: 'Fixed paths belong in code.' },
+    { q: 'Each step is right 95% of the time. Roughly how often is a 20-step run right throughout?', options: ['95%', '75%', '36%', '5%'], answer: 2, explain: '0.95^20 ≈ 0.36.' },
+    { q: 'What is the main use of a finish tool?', options: ['Saving tokens', 'A clear, structured end signal', 'Faster streaming', 'Calling other agents'], answer: 1, explain: 'Explicit done beats guessing.' },
+    { q: 'Which pattern drafts, grades against criteria and revises?', options: ['Routing', 'Evaluator–optimizer', 'Sectioning', 'Chaining'], answer: 1, explain: 'Keep the best draft and cap rounds.' },
+    { q: 'An orchestrator plans 5 sub-tasks of 4 s each, run in parallel, with 2 s to plan and 3 s to combine. How long does it take?', options: ['25 s', '9 s', '4 s', '20 s'], answer: 1, explain: '2 + 4 + 3.' },
+    { q: 'A refund is waiting overnight for approval. Where does that state live?', options: ['The context window', 'A saved checkpoint', 'Long-term memory', 'The system prompt'], answer: 1, explain: 'It must survive restarts.' },
+    { q: 'What should compaction never remove?', options: ['Old tool results', 'The rules and the goal', 'Duplicate searches', 'Cleared placeholders'], answer: 1, explain: 'They define the task.' },
+    { q: 'What is the best reason to use subagents?', options: ['They are cheaper', 'Separate clean contexts and parallel work on a wide task', 'They never fail', 'They need no prompts'], answer: 1, explain: 'At a real token cost.' },
+    { q: 'An agent calls search_help with the same query a third time. What should catch it first?', options: ['The token budget', 'A repetition guard', 'The user', 'Nothing'], answer: 1, explain: 'Monitors act before budgets.' },
+    { q: 'Where must an agent\'s budgets and permissions be enforced?', options: ['In its prompt', 'In code outside the model', 'In long-term memory', 'In the model\'s settings'], answer: 1, explain: 'The model cannot change code.' }
   ]
 };

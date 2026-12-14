@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'Tool Use and MCP',
     summary: 'Letting models act through your code: how tool calling works, designing tool contracts a model can use, the tool loop and its errors, side effects with idempotency and approval gates, and the Model Context Protocol for connecting tools and data across applications.',
     lessons: ['tool-calling', 'tool-contracts', 'tool-loop', 'side-effects', 'mcp']
+  },
+  {
+    id: 'agents',
+    title: 'Agents',
+    summary: 'When to let a model direct a multi-step task: what an agent is and when not to build one, the agent loop, workflow patterns, memory and resumable state, multi-agent systems, and bounding agents with budgets, permissions and guards.',
+    lessons: ['what-is-an-agent', 'agent-loop', 'workflow-patterns', 'agent-memory', 'multi-agent', 'bounding-agents']
   }
 ];
