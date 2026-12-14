@@ -79,5 +79,11 @@ window.CHAPTERS = [
     title: 'Customising Models',
     summary: 'When and how to change the model itself: choosing between prompting, retrieval and fine-tuning, fine-tuning and distillation in practice with LoRA and clean data, and evaluating a tuned model before it ships.',
     lessons: ['prompt-rag-or-tune', 'tuning-in-practice', 'evaluating-tuned']
+  },
+  {
+    id: 'interview',
+    title: 'Interview Prep',
+    summary: 'Getting ready for AI engineering interviews: answering concept questions with depth, working through AI system design questions such as a support bot and a code assistant, debugging scenarios, and running mock interviews that turn into a study plan.',
+    lessons: ['concept-questions', 'ai-system-design', 'debugging-scenarios', 'mock-interview']
   }
 ];

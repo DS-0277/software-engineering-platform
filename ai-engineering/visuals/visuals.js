@@ -110,4 +110,9 @@
   w('prompt-rag-or-tune', 'The real cost of a tuned model', 'tune-breakeven', 'When does a tuned model pay off?', 'Slide the monthly volume and the accuracy bar. The cheapest option that is accurate enough is highlighted.');
   w('tuning-in-practice', 'LoRA: tuning a tiny part', 'lora-adapter-3d', 'A frozen matrix and its adapter', 'Switch between LoRA, QLoRA and full fine-tuning, and slide the rank. Watch what trains and how much memory it needs.');
   w('evaluating-tuned', 'Reading training curves', 'tune-curves', 'Pick the right checkpoint', 'Slide the number of epochs. Watch the two loss curves and the eval suites at each checkpoint.');
+  // Chapter 14: Interview Prep
+  w('concept-questions', 'Strong and weak answers', 'concept-flashcards', 'Concept flashcards', 'Answer out loud in four parts, reveal the outline, and be honest about what you missed.');
+  w('ai-system-design', 'A framework you can reuse', 'design-board-3d', 'Build a design step by step', 'Press Next to add each layer of a support assistant design, with what to say at each step.');
+  w('debugging-scenarios', 'Six classic scenarios', 'debug-detective', 'Find the root cause', 'Pick a case, read the evidence, and choose the root cause.');
+  w('mock-interview', 'Running a mock round', 'mock-timer', 'A timed mock round', 'Start the timer, answer the question out loud, then score yourself on the rubric.');
 })();
