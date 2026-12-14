@@ -115,4 +115,10 @@
   w('ai-system-design', 'A framework you can reuse', 'design-board-3d', 'Build a design step by step', 'Press Next to add each layer of a support assistant design, with what to say at each step.');
   w('debugging-scenarios', 'Six classic scenarios', 'debug-detective', 'Find the root cause', 'Pick a case, read the evidence, and choose the root cause.');
   w('mock-interview', 'Running a mock round', 'mock-timer', 'A timed mock round', 'Start the timer, answer the question out loud, then score yourself on the rubric.');
+
+  // Chapter 15: Capstones and Final Exam
+  w('policy-capstone', 'The pipeline', 'policy-lab', 'Tune the policy assistant', 'Pick a question from the frozen evaluation and move the relevance bar. Watch what gets cited, what abstains, and how the scores change.');
+  w('support-agent-capstone', 'Approval and retries', 'approval-desk', 'The approval desk', 'Step through each case. The agent proposes tool calls; the gate in code allows, denies or holds them for you.');
+  w('shipping-capstone', 'A streaming protocol you can trust', 'stream-player', 'Watch the stream', 'Send a request and watch NDJSON events arrive, then try dropping the connection or cancelling halfway.');
+  w('course-review', 'Check yourself', 'readiness-3d', 'How ready are you?', 'Rate each area from 1 to 4. The pillars show your shape, and the plan lists lessons to revisit.');
 })();
