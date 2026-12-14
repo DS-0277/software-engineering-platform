@@ -106,4 +106,8 @@
   w('documents-ocr', 'Grounding fields to the page', 'field-grounding', 'Link each field to its page region', 'Click a field to find it on the scanned invoice, or check every field at once.');
   w('voice-loops', 'The latency budget', 'voice-turn-timeline', 'Where a spoken turn spends its time', 'Pick an architecture, slide the end-of-turn wait, and add a tool call. Watch the silence the caller hears.');
   w('multimodal-evals', 'Slices and robustness', 'slice-gate-mm', 'An average that hides a broken slice', 'Pick a metric and slide the allowed drop. Compare an average-only gate with a slice gate.');
+  // Chapter 13: Customising Models
+  w('prompt-rag-or-tune', 'The real cost of a tuned model', 'tune-breakeven', 'When does a tuned model pay off?', 'Slide the monthly volume and the accuracy bar. The cheapest option that is accurate enough is highlighted.');
+  w('tuning-in-practice', 'LoRA: tuning a tiny part', 'lora-adapter-3d', 'A frozen matrix and its adapter', 'Switch between LoRA, QLoRA and full fine-tuning, and slide the rank. Watch what trains and how much memory it needs.');
+  w('evaluating-tuned', 'Reading training curves', 'tune-curves', 'Pick the right checkpoint', 'Slide the number of epochs. Watch the two loss curves and the eval suites at each checkpoint.');
 })();

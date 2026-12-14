@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 to 12 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 13 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -142,6 +142,12 @@ window.FINAL_QUIZ = {
     { q: 'In a voice assistant, which delay is often the largest and is a setting you choose?', options: ['DNS lookup', 'End-of-turn detection', 'Logging', 'Image encoding'], answer: 1, explain: 'The wait for silence before replying.' },
     { q: 'A caller interrupts the assistant mid-reply. What must the system track?', options: ['Nothing', 'How much of the reply was actually played', 'The caller\'s location', 'The TTS voice name'], answer: 1, explain: 'The caller did not hear the rest.' },
     { q: 'What is word error rate?', options: ['Wrong answers ÷ questions', 'Word substitutions, deletions and insertions ÷ reference words', 'Seconds of silence per turn', 'Share of calls transferred'], answer: 1, explain: 'Normalise text before computing it.' },
-    { q: 'A new speech model lowers average WER but raises it sharply for one accent. What should the release gate do?', options: ['Ship: the average improved', 'Block: a slice dropped more than allowed', 'Ignore accents', 'Switch to text only'], answer: 1, explain: 'Gate on the worst slice, not only the average.' }
+    { q: 'A new speech model lowers average WER but raises it sharply for one accent. What should the release gate do?', options: ['Ship: the average improved', 'Block: a slice dropped more than allowed', 'Ignore accents', 'Switch to text only'], answer: 1, explain: 'Gate on the worst slice, not only the average.' },
+    { q: 'Your prices change weekly and the assistant quotes old ones. Which lever fits?', options: ['Fine-tune every week', 'Retrieval of current prices', 'A higher temperature', 'Distillation'], answer: 1, explain: 'RAG for knowledge, tuning for behaviour.' },
+    { q: 'When is fine-tuning a good candidate?', options: ['Before any prompt work', 'A stable, measured behaviour or format gap on a narrow task with plenty of good examples', 'To teach facts that change', 'To avoid writing evals'], answer: 1, explain: 'Measure first, then tune.' },
+    { q: 'What does LoRA train?', options: ['Every weight', 'Small low-rank adapter matrices while the base model stays frozen', 'Only the tokenizer', 'The system prompt'], answer: 1, explain: 'Often under 1% of the parameters.' },
+    { q: 'Why filter a large model\'s outputs before distilling them into a small model?', options: ['To save disk space', 'The student learns the teacher\'s mistakes too', 'Filtering is required by law', 'It makes training slower'], answer: 1, explain: 'Keep only checked outputs.' },
+    { q: 'Training loss keeps falling while validation loss rises. Which checkpoint should you evaluate?', options: ['The last one', 'The one with the lowest validation loss', 'The first one', 'Any of them'], answer: 1, explain: 'Later ones are memorising.' },
+    { q: 'A tuned model scores far above every baseline. What should you check first?', options: ['Nothing, ship it', 'Leakage: near-duplicates of test items in the training data', 'The font size', 'The learning rate name'], answer: 1, explain: 'Too good is often leakage.' }
   ]
 };
