@@ -1,5 +1,5 @@
 /*
- * Checks the design courses (software-architecture/, later system-design/), which use the shared design kit (design-kit/).
+ * Checks the design courses (software-architecture/, system-design/, ai-engineering/), which use the shared design kit (design-kit/).
  *   - index.html loads every lesson file and every visuals file
  *   - every lesson is in a chapter, ids are unique, every quiz question has a valid answer and an explanation
  *   - code exercises: the solution passes every check and the starter does not (same sandbox as the JavaScript course)
@@ -70,6 +70,7 @@ async function verifyDesignCourse(folder) {
     if (html.indexOf('src="' + rel + '"') === -1) fail(`${folder}/index.html does not load ${rel} (run node tools/design-index.js)`);
   }
   const lessons = ctx.window.LESSONS;
+  const PRELUDE = ctx.window.COURSE_PRELUDE || '';   // the AI course's toy model kit (ai-engineering/lessons/00-ai-kit.js)
   const chapters = ctx.window.CHAPTERS || [];
   const finalQuiz = ctx.window.FINAL_QUIZ;
   const checked = { exercises: 0, projects: 0, questions: 0, kinds: {} };
@@ -93,12 +94,12 @@ async function verifyDesignCourse(folder) {
     if (kind !== 'steps' && !t.hint) fail(`${t.id}: add a hint`);
     if (!t.instructions) fail(`${t.id}: needs instructions`);
     if (kind === 'code') {
-      const good = await sandboxRun({ code: t.solution, tests: t.tests });
+      const good = await sandboxRun({ code: t.solution, tests: t.tests, prelude: PRELUDE });
       const failed = good.results.filter((r) => !r.pass);
       if (good.error) fail(`${t.id}: solution has an error: ${good.error}`);
       else if (!good.results.length) fail(`${t.id}: has no checks`);
       else if (failed.length) fail(`${t.id}: solution fails "${failed[0].name}": ${failed[0].message}`);
-      const bad = await sandboxRun({ code: t.starter, tests: t.tests });
+      const bad = await sandboxRun({ code: t.starter, tests: t.tests, prelude: PRELUDE });
       if (!bad.error && bad.results.length && bad.results.every((r) => r.pass)) fail(`${t.id}: the starter already passes every check`);
     } else if (kind === 'design') {
       if (!Array.isArray(t.rubric) || !t.rubric.length) fail(`${t.id}: needs a rubric`);
@@ -173,7 +174,7 @@ async function verifyDesignCourse(folder) {
       if (!section.heading || !section.html) fail(`${lesson.id}: every section needs a heading and html`);
       for (const [i, ex] of (section.examples || []).entries()) {
         if (ex.noRun) continue;
-        const res = await sandboxRun({ code: ex.code, tests: '' });
+        const res = await sandboxRun({ code: ex.code, tests: '', prelude: PRELUDE });
         if (ex.expectError ? !res.error : res.error) fail(`${lesson.id}: example ${i + 1} in "${section.heading}": ${res.error || 'expected an error'}`);
       }
     }
@@ -238,7 +239,7 @@ module.exports = { verifyDesignCourse };
 if (require.main === module) {
   (async () => {
     let f = 0;
-    for (const c of ['software-architecture', 'system-design']) {
+    for (const c of ['software-architecture', 'system-design', 'ai-engineering']) {
       if (fs.existsSync(path.join(root, c, 'index.html'))) { console.log(`---- ${c} ----`); f += await verifyDesignCourse(c); }
     }
     if (f) { console.log(f + ' problem(s) found.'); process.exit(1); }
