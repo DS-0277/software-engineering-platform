@@ -273,3 +273,12 @@
 .ai-slices .bars em { position: absolute; right: 4px; top: -1px; font: 700 11px var(--mono); font-style: normal; color: #fff; }
 .ai-slices .st { font: 700 12.5px var(--mono); text-align: right; } .ai-slices .row.fail .st { color: #b0352f; } .ai-slices .row:not(.fail) .st { color: #2a7a4f; }
 .ai-legend .sl-b::before { background: #b9a88c; } .ai-legend .sl-c::before { background: #c8693a; }
+/* Chapter 13 */
+.ai-curves svg { width: 100%; max-width: 640px; display: block; margin: 6px auto; }
+.ai-curves .ax { font: 11px var(--mono); fill: #6b4423; }
+.ai-curves .base { stroke: #dfc39a; stroke-width: 1.5; }
+.ai-curves .tr { fill: none; stroke: #2a9d8f; stroke-width: 3; stroke-linejoin: round; }
+.ai-curves .va { fill: none; stroke: #c8693a; stroke-width: 3; stroke-linejoin: round; }
+.ai-curves .best { fill: #fbf0dc; stroke: #4caf7a; stroke-width: 3; }
+.ai-curves .bl { font: 700 11.5px var(--sans, inherit); fill: #2a7a4f; }
+.ai-legend .tc-t::before { background: #2a9d8f; } .ai-legend .tc-v::before { background: #c8693a; }

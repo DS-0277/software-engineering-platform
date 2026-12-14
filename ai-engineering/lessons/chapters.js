@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Multimodal and Voice',
     summary: 'Building apps that see and listen: images and vision input, documents and OCR grounding, voice loops with speech to text, text to speech and turn-taking, and evaluating multimodal apps by field, word error rate and slice.',
     lessons: ['vision-input', 'documents-ocr', 'voice-loops', 'multimodal-evals']
+  },
+  {
+    id: 'customising',
+    title: 'Customising Models',
+    summary: 'When and how to change the model itself: choosing between prompting, retrieval and fine-tuning, fine-tuning and distillation in practice with LoRA and clean data, and evaluating a tuned model before it ships.',
+    lessons: ['prompt-rag-or-tune', 'tuning-in-practice', 'evaluating-tuned']
   }
 ];
