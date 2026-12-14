@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 to 13 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 14 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -148,6 +148,12 @@ window.FINAL_QUIZ = {
     { q: 'What does LoRA train?', options: ['Every weight', 'Small low-rank adapter matrices while the base model stays frozen', 'Only the tokenizer', 'The system prompt'], answer: 1, explain: 'Often under 1% of the parameters.' },
     { q: 'Why filter a large model\'s outputs before distilling them into a small model?', options: ['To save disk space', 'The student learns the teacher\'s mistakes too', 'Filtering is required by law', 'It makes training slower'], answer: 1, explain: 'Keep only checked outputs.' },
     { q: 'Training loss keeps falling while validation loss rises. Which checkpoint should you evaluate?', options: ['The last one', 'The one with the lowest validation loss', 'The first one', 'Any of them'], answer: 1, explain: 'Later ones are memorising.' },
-    { q: 'A tuned model scores far above every baseline. What should you check first?', options: ['Nothing, ship it', 'Leakage: near-duplicates of test items in the training data', 'The font size', 'The learning rate name'], answer: 1, explain: 'Too good is often leakage.' }
+    { q: 'A tuned model scores far above every baseline. What should you check first?', options: ['Nothing, ship it', 'Leakage: near-duplicates of test items in the training data', 'The font size', 'The learning rate name'], answer: 1, explain: 'Too good is often leakage.' },
+    { q: 'Which answer shape works well for "explain X" interview questions?', options: ['Define, mechanism, trade-off, example', 'Buzzwords, then a joke', 'History of the field', 'Read the documentation aloud'], answer: 0, explain: 'Then stop and let the interviewer steer.' },
+    { q: 'In an AI system design interview, what comes first?', options: ['Choosing a vector database', 'Clarifying users, tasks, scale and constraints', 'Writing code', 'Fine-tuning'], answer: 1, explain: 'Understand the problem before drawing.' },
+    { q: '100,000 calls a day with 2,500 input tokens each at £3 per million input tokens costs about how much a day for input?', options: ['£75', '£750', '£7,500', '£7.50'], answer: 1, explain: '250 million tokens × £3 per million.' },
+    { q: 'An AI feature broke suddenly. What is the first question to ask?', options: ['Which model is best?', 'What changed, since when, for whom?', 'Can we retrain?', 'Who is to blame?'], answer: 1, explain: 'Most sudden breaks follow a change.' },
+    { q: 'Cost per request jumped after adding today\'s date to the top of the system prompt. Why?', options: ['Dates are expensive tokens', 'The changing prefix stopped prompt caching from working', 'The model got slower', 'More users'], answer: 1, explain: 'Keep the stable prefix first and identical.' },
+    { q: 'In a STAR behavioural answer, where should most of the time go?', options: ['Situation', 'Task', 'Action: what you did', 'Result'], answer: 2, explain: 'Specific actions are what interviewers assess.' }
   ]
 };
