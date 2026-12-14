@@ -85,4 +85,12 @@
   w('llm-judge', 'Judges have biases', 'judge-bias', 'Position bias in a pairwise judge', 'The same judge on the same ten pairs, shown in different orders.');
   w('human-review', 'Slices: averages hide groups', 'slice-explorer', 'Find the hidden drop', 'Prompt v8 against v7, overall and by slice. Switch views to find the group that got worse.');
   w('evals-in-ci', 'Evals as tests', 'eval-harness-3d', 'An eval gate in CI', 'Pick a branch and run the 50 cases. Changed cases jump out; the light is the gate.');
+
+  // Chapter 10: Safety, Security and Governance
+  w('prompt-injection', 'Layered defences', 'injection-guards-3d', 'An injection meets layered guards', 'Pick an attack hidden in content the assistant reads and send it through. Switch layers off to see what the next one catches.');
+  w('guardrails', 'Guardrails around the model', 'guard-pipeline', 'Six messages through the guards', 'Pick a message and see which guard acts at each stage, and what the customer gets.');
+  w('privacy-pii', 'Retention and deletion', 'deletion-trace', 'Delete one customer everywhere', 'Ana asks to be deleted. Compare a system where only the chat log is tagged with one where everything is.');
+  w('hallucinations', 'Make "I don', 'abstain-tradeoff', 'When should the bot answer?', 'Each square is a question with the bot\'s grounding confidence. Raise the threshold and watch wrong answers and handoffs trade off.');
+  w('responsible-ai', 'Accessible AI interfaces', 'stream-announcer', 'Streaming and screen readers', 'Stream the same reply three ways and compare what a screen-reader user hears.');
+  w('release-gates', 'What an AI incident looks like', 'incident-story', 'An incident from release to lesson', 'Step through a bad prompt change: detection, containment, assessment and the fix.');
 })();
