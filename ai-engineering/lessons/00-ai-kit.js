@@ -22,6 +22,12 @@
  *   AI.rng(seed)                 a repeatable random number generator: () => 0..1
  *   AI.models                    a catalogue of pretend models with prices and speeds
  *   AI.chat(request)             a pretend chat model (async), see below
+ *   AI.stream, AI.apiError, AI.flaky, AI.cost   streaming, provider errors and prices (chapter 3)
+ *   AI.docs                      20 help-centre articles for Oak & Linen, a pretend furniture shop
+ *   AI.terms(text)               lower-case words without stop words, plurals trimmed
+ *   AI.embedText(text), AI.dims  a 12-number sentence embedding (8 meaning dimensions + 4 word dimensions)
+ *   AI.bm25(docs, query)         keyword ranking: [{ id, score }]
+ *   AI.vectorSearch(docs, q, k)  cosine ranking with AI.embedText: [{ id, score }]
  */
 (function () {
   function kit() {
@@ -154,7 +160,7 @@
     // With no passages it guesses confidently (a hallucination), which is exactly what real models can do.
     // reply: { text, stopReason: 'end' | 'max_tokens', usage: { input, output } }
     var STOP = { the: 1, a: 1, an: 1, is: 1, are: 1, of: 1, to: 1, and: 1, or: 1, in: 1, on: 1, i: 1, my: 1, can: 1, do: 1, you: 1, it: 1, for: 1, what: 1, how: 1, after: 1, be: 1, with: 1, within: 1 };
-    function keywords(text) { return (String(text).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return !STOP[w]; }).map(function (w) { return w.replace(/s$/, ''); }); }
+    function keywords(text) { return (String(text).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return !STOP[w]; }).map(function (w) { return w.length > 5 ? w.slice(0, 5) : w.replace(/s$/, ''); }); }
     AI.chat = function (req) {
       req = req || {};
       var msgs = req.messages || [];
@@ -232,6 +238,96 @@
       if (!m) throw new Error('unknown model ' + modelId);
       var cached = usage.cachedInput || 0, fresh = (usage.input || 0) - cached;
       return (fresh * m.inPrice + cached * m.inPrice * 0.1 + (usage.output || 0) * m.outPrice) / 1e6;
+    };
+
+    /* ---------- a small help centre to search ---------- */
+    // AI.docs: [{ id, title, text, category, region, updated }] for Oak & Linen, a pretend furniture shop.
+    AI.docs = [
+      ['RET-01', 'Returning unwanted items', 'Unused items in their original packaging can be returned within 30 days of delivery for a full refund.', 'returns', 'all', '2026-09-01'],
+      ['RET-02', 'Items that cannot be returned', 'Made-to-order sofas, mattresses with the seal removed and gift cards cannot be returned unless they are faulty.', 'returns', 'all', '2026-09-01'],
+      ['RET-03', 'How to send an item back', 'Book a collection from your account page; the courier collects large furniture, and small items go back by post with a free label.', 'returns', 'all', '2026-10-12'],
+      ['RET-04', 'Refund timing', 'Refunds go back to the original payment method within 5 working days of the warehouse receiving the item.', 'returns', 'all', '2026-10-12'],
+      ['RET-05', 'Returns in Ireland', 'Customers in Ireland have 45 days to send back unwanted items, and collection is free.', 'returns', 'ie', '2026-11-20'],
+      ['SHP-01', 'Delivery times', 'Standard delivery takes 3 to 5 working days; large furniture is delivered by a two-person team within 10 working days.', 'delivery', 'all', '2026-08-15'],
+      ['SHP-02', 'Tracking a parcel', 'Your tracking link arrives by email when the parcel is dispatched, and shows the courier and the arrival window.', 'delivery', 'all', '2026-08-15'],
+      ['SHP-03', 'Late or missing deliveries', 'If an order arrives late we refund the delivery fee; if it is missing after 10 working days we send a replacement.', 'delivery', 'all', '2026-11-02'],
+      ['SHP-04', 'Express delivery', 'Express delivery costs 12 pounds and arrives the next working day for orders placed before 2pm.', 'delivery', 'uk', '2026-07-30'],
+      ['PAY-01', 'Ways to pay', 'We accept debit and credit cards, PayPal, and paying in three interest-free instalments.', 'payment', 'all', '2026-06-01'],
+      ['PAY-02', 'Charged twice', 'A double charge is usually a pending authorisation that disappears within 3 days; if it stays, we refund it.', 'payment', 'all', '2026-10-05'],
+      ['PAY-03', 'VAT invoices', 'You can download a VAT invoice for any order from your account page under Orders.', 'payment', 'uk', '2026-05-18'],
+      ['ACC-01', 'Resetting your password', 'Use the Forgot password link on the sign-in page; the reset email expires after 30 minutes.', 'account', 'all', '2026-04-02'],
+      ['ACC-02', 'Changing your email', 'You can change the email on your account in Profile settings after confirming your password.', 'account', 'all', '2026-04-02'],
+      ['PRD-01', 'Sofa assembly', 'Sofas arrive with the legs packed underneath; screw them in by hand, no tools are needed.', 'products', 'all', '2026-03-11'],
+      ['PRD-02', 'Caring for linen covers', 'Linen sofa covers can be machine washed at 30 degrees and dried flat; do not tumble dry.', 'products', 'all', '2026-03-11'],
+      ['PRD-03', 'Caring for oak furniture', 'Wipe oak tables with a damp cloth and oil them twice a year to protect the wood from stains.', 'products', 'all', '2026-03-11'],
+      ['WAR-01', 'Warranty', 'Furniture frames have a 10-year guarantee and fabrics a 2-year guarantee against manufacturing faults.', 'warranty', 'all', '2026-02-20'],
+      ['WAR-02', 'Damaged on arrival', 'If something arrives damaged or broken, send photos within 48 hours and we repair, replace or refund it.', 'warranty', 'all', '2026-11-02'],
+      ['WAR-03', 'Repairs after the warranty', 'After the guarantee ends we can still repair torn fabric or scratched wood for a fixed fee.', 'warranty', 'all', '2026-02-20']
+    ].map(function (d) { return { id: d[0], title: d[1], text: d[2], category: d[3], region: d[4], updated: d[5] }; });
+
+    // A word-level helper: lower-case words without stop words, plurals trimmed.
+    var SSTOP = { the: 1, a: 1, an: 1, is: 1, are: 1, of: 1, to: 1, and: 1, or: 1, in: 1, on: 1, i: 1, my: 1, me: 1, can: 1, do: 1, does: 1, you: 1, your: 1, it: 1, its: 1, for: 1, what: 1, how: 1, be: 1, with: 1, we: 1, if: 1, by: 1, from: 1, at: 1, after: 1, when: 1, there: 1, this: 1, that: 1, they: 1, them: 1, will: 1, get: 1, have: 1, has: 1, any: 1, no: 1, not: 1, our: 1, us: 1, so: 1, then: 1, than: 1, as: 1, up: 1, want: 1, still: 1, unless: 1, under: 1, within: 1, into: 1, out: 1, which: 1 };
+    AI.terms = function (text) {
+      return (String(text).toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return !SSTOP[w]; }).map(function (w) { return w.length > 3 ? w.replace(/(ies)$/, 'y').replace(/([^s])s$/, '$1') : w; });
+    };
+
+    // A small "sentence embedding" model: 8 meaning dimensions plus 4 dimensions from the exact words.
+    // Words with similar meaning (refund, money, reimburse) point the same way, so it finds matches
+    // that share no words, which keyword search cannot.
+    var CONCEPTS = ['returns', 'refund', 'delivery', 'payment', 'account', 'furniture', 'care', 'damage'];
+    var LEX = {
+      returns: ['return', 'returned', 'returning', 'exchange', 'unwanted', 'unused', 'unworn', 'collection', 'collect', 'send', 'back'],
+      refund: ['refund', 'refunded', 'money', 'reimburse', 'reimbursement', 'credit', 'repay'],
+      delivery: ['delivery', 'deliver', 'delivered', 'shipping', 'ship', 'shipped', 'courier', 'parcel', 'arrive', 'arrived', 'arrival', 'tracking', 'track', 'dispatched', 'late', 'missing', 'express', 'post'],
+      payment: ['payment', 'pay', 'paying', 'paid', 'card', 'charged', 'charge', 'invoice', 'billing', 'bill', 'instalment', 'paypal', 'vat', 'price', 'cost', 'fee', 'debit', 'credit'],
+      account: ['account', 'password', 'email', 'sign', 'login', 'log', 'profile', 'reset', 'username'],
+      furniture: ['sofa', 'couch', 'chair', 'table', 'bed', 'lamp', 'cushion', 'mattress', 'wardrobe', 'furniture', 'leg', 'assembly', 'assemble', 'frame', 'item'],
+      care: ['clean', 'cleaning', 'stain', 'wash', 'washed', 'care', 'caring', 'oil', 'linen', 'oak', 'wood', 'cover', 'cloth', 'dry', 'spill'],
+      damage: ['warranty', 'guarantee', 'faulty', 'fault', 'broken', 'broke', 'damaged', 'damage', 'defect', 'repair', 'torn', 'scratch', 'scratched', 'ripped', 'cracked', 'wobbly']
+    };
+    var WORDDIM = {};
+    CONCEPTS.forEach(function (c, i) { LEX[c].forEach(function (w) { (WORDDIM[w] = WORDDIM[w] || []).push(i); }); });
+    function hash(w) { var h = 2166136261; for (var i = 0; i < w.length; i++) { h ^= w.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    AI.dims = CONCEPTS.concat(['word-a', 'word-b', 'word-c', 'word-d']);
+    AI.embedText = function (text) {
+      var v = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      (String(text).toLowerCase().match(/[a-z]+/g) || []).forEach(function (w) {
+        if (SSTOP[w]) return;
+        var d = WORDDIM[w] || WORDDIM[w.replace(/s$/, '')];
+        if (d) d.forEach(function (i) { v[i] += 1 / d.length; });
+        var h = hash(w.replace(/s$/, ''));
+        v[8 + (h % 4)] += 0.18;
+      });
+      var len = AI.norm(v);
+      return len ? v.map(function (x) { return Math.round(x / len * 10000) / 10000; }) : v;
+    };
+
+    // BM25 keyword scoring. docs: [{ id, text }] ; returns [{ id, score }] sorted, best first, score > 0 only.
+    AI.bm25 = function (docs, query, opts) {
+      opts = opts || {};
+      var k1 = opts.k1 == null ? 1.2 : opts.k1, b = opts.b == null ? 0.75 : opts.b;
+      var toks = docs.map(function (d) { return AI.terms((d.title ? d.title + ' ' : '') + d.text); });
+      var avg = toks.reduce(function (s, t) { return s + t.length; }, 0) / (docs.length || 1);
+      var df = {};
+      toks.forEach(function (t) { Object.keys(t.reduce(function (o, w) { o[w] = 1; return o; }, {})).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
+      var q = AI.terms(query).filter(function (w, i, a) { return a.indexOf(w) === i; });
+      return docs.map(function (d, i) {
+        var score = 0;
+        q.forEach(function (w) {
+          var tf = toks[i].filter(function (x) { return x === w; }).length;
+          if (!tf) return;
+          var idf = Math.log(1 + (docs.length - df[w] + 0.5) / (df[w] + 0.5));
+          score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * toks[i].length / avg));
+        });
+        return { id: d.id, score: Math.round(score * 1000) / 1000 };
+      }).filter(function (r) { return r.score > 0; }).sort(function (x, y) { return y.score - x.score; });
+    };
+
+    // Vector search over docs with AI.embedText. Returns [{ id, score }] best first.
+    AI.vectorSearch = function (docs, query, k) {
+      var q = AI.embedText(query);
+      return docs.map(function (d) { return { id: d.id, score: Math.round(AI.cosine(q, AI.embedText((d.title ? d.title + ' ' : '') + d.text)) * 1000) / 1000 }; })
+        .sort(function (x, y) { return y.score - x.score; }).slice(0, k || docs.length);
     };
     return AI;
   }

@@ -45,4 +45,20 @@
   w('reasoning-models', 'Reasoning models', 'thinking-race', 'Fast model versus thinking model', 'Pick a question and a thinking effort, then race them. Compare time, cost and correctness.');
   w('context-engineering', 'The shelf: parts of a context', 'context-shelf-3d', 'The context shelf', 'The shelf is your working budget. Add documents and turns, then switch on summarising and budgets.');
   w('caching-templates', 'Prefix rules', 'cache-prefix-3d', 'Watching the prompt cache', 'Send requests one by one and see which tokens come from the cache. Then break it two ways.');
+
+  // Chapter 5: Embeddings and Vector Search
+  w('embedding-models', 'What an embedding model does', 'embedding-bars', 'Two texts, two vectors', 'Pick a pair or type your own. Each column is one number of the vector; the closer the patterns, the higher the cosine.');
+  w('similarity-measures', 'Three ways to measure closeness', 'similarity-compass', 'Cosine, dot product and distance', 'Change the angle and the lengths. Watch which measures move, then normalise both vectors.');
+  w('vector-indexes', 'HNSW: a graph with express lanes', 'hnsw-3d', 'Searching an HNSW graph', 'Pick a query and press Search. Watch it hop across the sparse top layer, then refine below.');
+  w('vector-databases', 'Filtering: before or after the search', 'filter-search', 'Pre-filter versus post-filter', 'Pick a question and a filter. Compare filtering after the top-k search with filtering before it.');
+  w('hybrid-search', 'Fusing two ranked lists', 'hybrid-fusion', 'Keyword, vector and fused', 'Pick a query. The right article is highlighted in each list; see which search finds it and where fusion puts it.');
+
+  // Chapter 6: Retrieval-Augmented Generation
+  w('rag-pipeline', 'Two halves: indexing and answering', 'rag-story', 'A RAG system, end to end', 'Step through indexing a document, answering a question, and updating a policy.');
+  w('chunking', 'Chunking strategies', 'chunker', 'Chunk a help article', 'Switch strategies and change the size. Watch where chunks are cut and which ones carry their heading.');
+  w('retrieval-reranking', 'Reranking the candidates', 'rerank-funnel', 'Rerank ten candidates', 'Pick a question and press Rerank. Only the top 3 reach the prompt; the right passage is outlined.');
+  w('grounded-answers', 'Checking citations', 'citation-checker', 'Check a draft answer', 'Pick a draft. Each sentence is checked against the passages the model was given.');
+  w('advanced-rag', 'Rewriting the question', 'rewrite-lab', 'Rewrite a follow-up', 'Pick a conversation, then switch the rewrite on and off. Watch what search receives and what comes back.');
+  w('advanced-rag', 'Multi-hop questions', 'multihop-story', 'A two-part question', 'Step through one search failing, then the question split into two.');
+  w('rag-failures', 'The failure map', 'rag-failure-3d', 'Where did it break?', 'Pick a case and send the question through. A broken stage turns red; the panel shows the trace and the fix.');
 })();

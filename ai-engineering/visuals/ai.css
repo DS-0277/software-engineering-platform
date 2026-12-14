@@ -54,3 +54,56 @@
 .ai-storm { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 90px; padding: 6px 8px 0; background: #fbf0dc; border: 1.5px solid #dfc39a; border-radius: 10px; }
 .ai-storm span { flex: 1; min-width: 6px; background: #e0a64f; border-radius: 4px 4px 0 0; transition: opacity .3s; }
 .ai-storm .cap { position: absolute; left: 8px; right: 8px; border-top: 2px dashed #3f9a5a; pointer-events: none; }
+
+/* chapter 5: embedding bars */
+.ai-emb { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; padding: 10px 8px 4px; background: #fbf0dc; border: 1.5px solid #dfc39a; border-radius: 12px; }
+.ai-emb .col { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.ai-emb .h { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 58px; border-bottom: 1.5px solid #c9a06a; }
+.ai-emb .h.b { align-items: flex-start; border-bottom: 0; margin-bottom: 4px; }
+.ai-emb .h span { display: block; width: 70%; min-height: 2px; border-radius: 4px 4px 0 0; transition: height .35s; }
+.ai-emb .h.b span { border-radius: 0 0 4px 4px; opacity: .6; }
+.ai-emb small { font: 600 10.5px var(--mono); color: #6b4423; writing-mode: vertical-rl; transform: rotate(180deg); height: 64px; overflow: hidden; }
+/* similarity compass */
+.ai-compass { background: #fbf0dc; border: 1.5px solid #dfc39a; border-radius: 12px; padding: 6px; }
+.ai-compass svg { display: block; width: 100%; max-width: 520px; margin: 0 auto; font-family: var(--sans); }
+/* ranked lists in cards */
+.ai-list { margin: 6px 0 2px; padding-left: 20px; font-size: 13.5px; }
+.ai-list li { margin: 3px 0; }
+.ai-list li small { color: #8a6a44; }
+.ai-list li.want { background: #e3f0d8; border-radius: 6px; outline: 1.5px solid #8fc27a; }
+.ai-card.pick { background: #e6f3ef; border-color: #7cc0b2; }
+.ai-three { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+/* chapter 6: chunker */
+.ai-chunks { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; max-height: 420px; overflow: auto; }
+.ai-chunks .ck { border-radius: 10px; padding: 7px 10px; font-size: 14px; color: #3b2a1a; border: 1px solid rgba(59, 42, 26, .15); line-height: 1.45; }
+.ai-chunks .ck small { display: block; font: 600 11.5px var(--mono); color: #6b4423; margin-bottom: 2px; }
+.ai-chunks .ck small b { color: #b4492f; }
+.ai-chunks .ck .hd { display: block; font-style: normal; font-weight: 700; color: #2a6f66; }
+.ai-chunks mark { background: #f3a86b; color: #3b2a1a; border-radius: 3px; padding: 0 2px; }
+/* rerank funnel */
+.ai-funnel { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.ai-funnel .fr { display: grid; grid-template-columns: 30px 70px 1fr 60px; gap: 8px; align-items: center; background: #fbf0dc; border: 1.5px solid #dfc39a; border-radius: 10px; padding: 5px 10px; font-size: 14px; color: #3b2a1a; transition: opacity .4s, background .3s; }
+.ai-funnel .fr .rk { font: 700 13px var(--mono); color: #8a6a44; }
+.ai-funnel .fr .sc { font: 700 13px var(--mono); text-align: right; }
+.ai-funnel .fr.want { outline: 2px solid #2a9d8f; }
+.ai-funnel .fr.scoring { background: #f9e09a; }
+.ai-funnel .fr.keep { background: #e3f0d8; border-color: #8fc27a; }
+.ai-funnel .fr.cut { opacity: .45; }
+/* citation checker */
+.ai-card .src { font-size: 13.5px; margin-top: 4px; }
+.ai-sents { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.ai-sents .sent { border-radius: 10px; padding: 7px 10px; border: 1.5px solid #dfc39a; background: #fbf0dc; font-size: 14.5px; color: #3b2a1a; }
+.ai-sents .sent small { display: block; margin-top: 2px; font-size: 12.5px; color: #6b4423; }
+.ai-sents .sent.ok { background: #e3f0d8; border-color: #8fc27a; }
+.ai-sents .sent.warn { background: #f9e6c4; border-color: #e0a64f; }
+.ai-sents .sent.bad { background: #f6d9cf; border-color: #d9826c; }
+/* rewrite lab chat */
+.ai-chat { display: flex; flex-direction: column; gap: 5px; margin: 6px 0; }
+.ai-chat div { max-width: 80%; padding: 6px 11px; border-radius: 12px; font-size: 14px; color: #3b2a1a; }
+.ai-chat .u { align-self: flex-end; background: #f6c89f; }
+.ai-chat .a { align-self: flex-start; background: #fbf0dc; border: 1px solid #dfc39a; }
+.ai-chat .u.new { outline: 2px solid #c8611f; }
+.ai-card code.q { display: block; margin: 4px 0; font: 600 13.5px var(--mono); white-space: pre-wrap; }
+.ai-bar .track { position: relative; }
+.ai-bar .track .lbl { position: absolute; left: 8px; top: 0; font-size: 11.5px; line-height: 16px; color: #3b2a1a; white-space: nowrap; }
