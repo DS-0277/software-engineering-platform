@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'Evaluation',
     summary: 'Measuring AI features the way tests measure code: why evals matter, building golden datasets, metrics for classification, retrieval and generation, LLM-as-judge, human review and slices, and running evals as gates in CI.',
     lessons: ['why-evals', 'golden-datasets', 'eval-metrics', 'llm-judge', 'human-review', 'evals-in-ci']
+  },
+  {
+    id: 'safety',
+    title: 'Safety, Security and Governance',
+    summary: 'Keeping AI features safe when the model is fooled or wrong: prompt injection and trust boundaries, jailbreaks and guardrails, privacy and personal data, reducing hallucinations, responsible and accessible AI, and release gates and incident response.',
+    lessons: ['prompt-injection', 'guardrails', 'privacy-pii', 'hallucinations', 'responsible-ai', 'release-gates']
   }
 ];
