@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'Interview Prep',
     summary: 'Getting ready for AI engineering interviews: answering concept questions with depth, working through AI system design questions such as a support bot and a code assistant, debugging scenarios, and running mock interviews that turn into a study plan.',
     lessons: ['concept-questions', 'ai-system-design', 'debugging-scenarios', 'mock-interview']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstones and Final Exam',
+    summary: 'Three end-to-end builds that bring the course together: a policy assistant with retrieval, citations and abstention; a support agent whose refunds pass a policy gate and human approval; and a real local Node.js service with streaming, limits, logs and a rollback drill. Then a review of the whole course and the final exam.',
+    lessons: ['policy-capstone', 'support-agent-capstone', 'shipping-capstone', 'course-review']
   }
 ];
