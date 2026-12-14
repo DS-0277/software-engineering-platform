@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Safety, Security and Governance',
     summary: 'Keeping AI features safe when the model is fooled or wrong: prompt injection and trust boundaries, jailbreaks and guardrails, privacy and personal data, reducing hallucinations, responsible and accessible AI, and release gates and incident response.',
     lessons: ['prompt-injection', 'guardrails', 'privacy-pii', 'hallucinations', 'responsible-ai', 'release-gates']
+  },
+  {
+    id: 'production',
+    title: 'Production and LLMOps',
+    summary: 'Running AI features for real traffic: serving architecture with a gateway, caches and queues, latency and streaming UX, cost optimisation, tracing and observability, rollouts with A/B tests and rollback, and self-hosting open models.',
+    lessons: ['serving-architecture', 'latency-streaming', 'cost-optimisation', 'observability', 'rollouts', 'self-hosting']
   }
 ];
