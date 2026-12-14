@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 to 10 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 11 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -123,6 +123,17 @@ window.FINAL_QUIZ = {
     { q: 'Which change most reduces confident wrong answers about policies?', options: ['A higher temperature', 'Grounding in retrieved sources with a "not in sources" option', 'A longer answer', 'A bigger font'], answer: 1, explain: 'Give it the facts and an honest exit.' },
     { q: 'How should streamed replies reach screen-reader users?', options: ['Announce every token', 'A polite live region updated per sentence or at the end', 'Not at all', 'As an image'], answer: 1, explain: 'Readable chunks, not fragments.' },
     { q: 'What comes first when an AI feature starts making harmful promises?', options: ['A full root-cause analysis', 'A new model', 'Containment: the kill switch or a rollback', 'A press release'], answer: 2, explain: 'Stop the harm, then investigate.' },
-    { q: 'A release sign-off was given for model m-1. The release now uses m-2. What is the sign-off worth?', options: ['It still counts', 'It counts if it is under 30 days old', 'It is stale and must be redone', 'It counts double'], answer: 2, explain: 'Sign-offs cover specific versions.' }
+    { q: 'A release sign-off was given for model m-1. The release now uses m-2. What is the sign-off worth?', options: ['It still counts', 'It counts if it is under 30 days old', 'It is stale and must be redone', 'It counts double'], answer: 2, explain: 'Sign-offs cover specific versions.' },
+    // Chapter 11: Production and LLMOps
+    { q: 'Why should every model call go through one AI gateway?', options: ['Keys, quotas, routing, fallbacks, caching and logging are handled once, in one place', 'It makes the model smarter', 'Providers require it', 'It removes the need for evals'], answer: 0, explain: 'Shared concerns belong in one service.' },
+    { q: 'Which answer must never be served from a shared semantic cache?', options: ['Opening hours', 'The returns period', '"Where is my order?" for one customer', 'Delivery zones'], answer: 2, explain: 'Personal answers need the user in the cache scope, or no caching.' },
+    { q: 'What usually dominates the time of a long reply?', options: ['DNS lookup', 'The output guard', 'Writing the output tokens (decode)', 'Logging'], answer: 2, explain: 'Output length is the main latency lever.' },
+    { q: 'Why report latency at p95 rather than the average?', options: ['The average hides the slow tail many users still hit', 'p95 is always smaller', 'Averages cannot be computed', 'Providers bill by p95'], answer: 0, explain: 'One user in twenty waits that long.' },
+    { q: '70% of the bill is a long system prompt resent every turn. First lever?', options: ['Shorter answers', 'Cheaper embeddings', 'Prompt caching for the stable prefix and trimming what is sent', 'Buying GPUs'], answer: 2, explain: 'Start with the biggest line item.' },
+    { q: 'The right documents were retrieved but the answer is wrong. Where is the fault?', options: ['Retrieval', 'The cache key', 'The prompt or the model', 'The network'], answer: 2, explain: 'The facts arrived and were not used well.' },
+    { q: 'Why assign canary users with a stable hash rather than per request?', options: ['It is cheaper', 'So nobody switches versions in the middle of a conversation', 'Providers require it', 'It reduces latency'], answer: 1, explain: 'Consistent experience and a clean comparison.' },
+    { q: 'Why pin a model version in production?', options: ['A "latest" alias can change behaviour outside your release process', 'Pinned models are faster', 'Aliases are more expensive', 'It is required by law'], answer: 0, explain: 'Upgrade on purpose, with evals and a canary.' },
+    { q: 'What often limits how many users one self-hosted GPU can serve?', options: ['Disk space', 'The KV cache for concurrent requests', 'The number of CPU cores', 'The API key'], answer: 1, explain: 'It grows with context length times users.' },
+    { q: 'Your GPUs are busy 25% of the time. What happens to cost per token?', options: ['Nothing', 'It halves', 'It is about 4× that of a fully used GPU', 'It becomes zero'], answer: 2, explain: 'You pay for idle hours too.' }
   ]
 };

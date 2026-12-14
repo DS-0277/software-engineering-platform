@@ -93,4 +93,12 @@
   w('hallucinations', 'Make "I don', 'abstain-tradeoff', 'When should the bot answer?', 'Each square is a question with the bot\'s grounding confidence. Raise the threshold and watch wrong answers and handoffs trade off.');
   w('responsible-ai', 'Accessible AI interfaces', 'stream-announcer', 'Streaming and screen readers', 'Stream the same reply three ways and compare what a screen-reader user hears.');
   w('release-gates', 'What an AI incident looks like', 'incident-story', 'An incident from release to lesson', 'Step through a bad prompt change: detection, containment, assessment and the fix.');
+
+  // Chapter 11: Production and LLMOps
+  w('serving-architecture', 'Under load', 'gateway-load-3d', 'A gateway under load', 'Pick a scenario and watch requests flow through the cache, router, models and queue.');
+  w('latency-streaming', 'Interfaces that feel fast', 'perceived-speed', 'The same reply, three ways', 'Press Play. All three replies take exactly 6 seconds; watch when each one gives the user something.');
+  w('cost-optimisation', 'The main levers', 'cost-levers', 'Cut a monthly bill', 'Switch levers on and off and watch the bill, and the checks each lever needs.');
+  w('observability', 'Debugging from a trace', 'trace-viewer', 'Find the faulty span', 'Pick a trace and click the span that explains the problem.');
+  w('rollouts', 'Canary rollouts', 'canary-rollout', 'A canary with automatic rollback', 'Pick a version and start the rollout. The judge compares canary with control at each stage.');
+  w('self-hosting', 'Throughput versus latency', 'batch-tradeoff', 'Batch size on one GPU', 'Slide the batch size. Watch speed per user, total throughput and cost per token.');
 })();
