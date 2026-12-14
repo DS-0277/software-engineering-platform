@@ -1,0 +1,249 @@
+/*
+ * Warm theme for every course: Japandi + Scandinavian warmth (linen, oat, oak, walnut)
+ * with colourful touches. Each course keeps its own accent colour (body.course-*),
+ * so JavaScript stays golden, Python and TypeScript blue, SQL teal, and so on.
+ * Loaded after styles.css (and design-kit.css) by each course's index.html.
+ */
+body.theme-warm { --accent: #a4572d; --accent-dark: #83411d; }
+body.theme-warm.course-js   { --accent: #a87710; --accent-dark: #84600c; }
+body.theme-warm.course-py   { --accent: #3b6f9e; --accent-dark: #2c5680; }
+body.theme-warm.course-ts   { --accent: #2f6fb3; --accent-dark: #245a94; }
+body.theme-warm.course-sql  { --accent: #0e7490; --accent-dark: #0b5c72; }
+body.theme-warm.course-arch { --accent: #5b4bc4; --accent-dark: #46389f; }
+body.theme-warm.course-sysd { --accent: #0f7f8c; --accent-dark: #0b6470; }
+body.theme-warm.course-ai   { --accent: #a4572d; --accent-dark: #83411d; }
+body.theme-warm { --accent-soft: color-mix(in srgb, var(--accent) 17%, #efe5d3); }
+
+body.theme-warm {
+  --bg: #e6dccb;          /* warm linen */
+  --card: #f1e8d8;        /* oat paper */
+  --ink: #3a2f25;         /* charcoal-brown */
+  --muted: #7a6a58;
+  --line: #d6c6ab;
+  --ok: #5b7a4a;          /* sage */
+  --ok-soft: #dfe5cf;
+  --bad: #a3442f;
+  --bad-soft: #f0d8ca;
+  --warn: #8f611f;
+  --warn-soft: #f0e0bf;
+  --code-bg: #2d251e;     /* walnut */
+  --code-bg-2: #382e25;
+  --code-ink: #efe3cf;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(196, 150, 96, .18), transparent 60%),
+    linear-gradient(180deg, #e9e0cf 0%, #e3d7c3 100%);
+  background-attachment: fixed;
+}
+:where(body.theme-warm) ::selection { background: #d9b48c; color: #2d251e; }
+
+/* sidebar: a pale oak panel */
+:where(body.theme-warm) .sidebar {
+  background: linear-gradient(180deg, #e0d2b8 0%, #d9c9ac 100%);
+  border-right: 1px solid #c9b592;
+  box-shadow: inset -6px 0 12px -8px rgba(91, 58, 30, .18);
+}
+:where(body.theme-warm) .nav a { color: var(--ink); }
+:where(body.theme-warm) .nav a:hover { background: rgba(241, 232, 216, .65); }
+:where(body.theme-warm) .nav a.active { background: #f1e8d8; color: var(--accent-dark); box-shadow: inset 3px 0 0 var(--accent); }
+:where(body.theme-warm) .side-search { background: #efe5d3; border-color: #cbb895; color: var(--ink); }
+:where(body.theme-warm) .side-search:focus { background: #f4ecde; }
+:where(body.theme-warm) .bar { background: #cdbb9b; }
+
+/* cards: paper on linen, soft shadow, no glare */
+:where(body.theme-warm) .card {
+  background: var(--card);
+  border: 1px solid #d9c8aa;
+  box-shadow: 0 1px 0 rgba(255, 248, 235, .6) inset, 0 6px 18px rgba(91, 58, 30, .07);
+}
+:where(body.theme-warm) .callout { background: #ead9c3; border-left-color: var(--accent); color: var(--ink); }
+:where(body.theme-warm) .note { background: var(--warn-soft); color: #5e4214; }
+:where(body.theme-warm) code { background: #e6d6bd; color: #6b3a1c; }
+:where(body.theme-warm) .prose table.tbl th { background: #e3cfb4; color: #5e3d24; }
+:where(body.theme-warm) .prose table.tbl td { background: rgba(244, 236, 222, .5); }
+:where(body.theme-warm) .recap { background: #e4e6d2; border-left-color: var(--ok); }
+:where(body.theme-warm) .mistakes { background: #f0e2c6; border-left-color: #b98535; }
+:where(body.theme-warm) .project-intro { background: #ead9c3; border-color: #d7bd9a; }
+:where(body.theme-warm) .checklist { background: #efe5d3; border-color: #c9ad86; }
+:where(body.theme-warm) .ai-cover { border-color: #cfb995; }
+
+/* buttons and tabs */
+:where(body.theme-warm) .btn { background: #efe5d3; border-color: #cdb891; color: var(--ink); }
+:where(body.theme-warm) .btn:hover { background: #e7dac3; }
+:where(body.theme-warm) .btn.primary { background: var(--accent); border-color: var(--accent); color: #f7ecdc; }
+:where(body.theme-warm) .btn.primary:hover { background: var(--accent-dark); }
+:where(body.theme-warm) .btn.success { background: var(--ok); border-color: var(--ok); color: #f2f0e3; }
+:where(body.theme-warm) .btn.ghost { background: transparent; border-color: transparent; }
+:where(body.theme-warm) .tabs { border-bottom-color: #cdb891; }
+:where(body.theme-warm) .tab:hover { background: #ece1cd; }
+:where(body.theme-warm) .tab.active { color: var(--accent-dark); border-bottom-color: var(--accent); }
+:where(body.theme-warm) .tab .pill { background: #e6d8bf; border-color: #cdb891; }
+
+/* dashboard */
+:where(body.theme-warm) .hero { background: linear-gradient(135deg, #6f4a2e 0%, #8d5f3a 55%, #a4703f 100%); color: #f4e9d6; box-shadow: 0 10px 26px rgba(91, 58, 30, .18); }
+:where(body.theme-warm) .hero h1 { color: #f7ecdc; }
+:where(body.theme-warm) .hero .btn.primary { background: #f1e3cb; color: #5e3d24; border-color: #f1e3cb; }
+:where(body.theme-warm) .lcard { background: var(--card); border-color: #d9c8aa; }
+:where(body.theme-warm) .lcard:hover { border-color: #c4a77d; box-shadow: 0 10px 22px rgba(91, 58, 30, .12); }
+
+/* quiz */
+:where(body.theme-warm) .opt { background: #f1e8d8; border-color: #d6c6ab; }
+:where(body.theme-warm) .opt .letter { background: #e3d5bc; }
+:where(body.theme-warm) .opt.right .letter { background: var(--ok); color: #f2f0e3; }
+:where(body.theme-warm) .opt.wrong .letter { background: var(--bad); color: #f7ecdc; }
+:where(body.theme-warm) .explain { background: #ece1cd; }
+
+/* inputs, editors, previews */
+:where(body.theme-warm) .input-box, :where(body.theme-warm) .w-select, :where(body.theme-warm) .ai-textarea { background: #f3ebdd; border-color: #cdb891; color: var(--ink); }
+:where(body.theme-warm) .pv-host, :where(body.theme-warm) .pv-frame { background: #f3ebdd; }
+
+/* design-kit pieces that are white by default */
+:where(body.theme-warm) .w3d { background: linear-gradient(180deg, #efe3cd, #e2d1b3); }
+:where(body.theme-warm) .dk-canvas, :where(body.theme-warm) .dk-order li, :where(body.theme-warm) .dk-zone,
+:where(body.theme-warm) .dk-card, :where(body.theme-warm) .aw-tab, :where(body.theme-warm) .aw-tile,
+:where(body.theme-warm) .aw-brief, :where(body.theme-warm) .dk-pal-btn { background: #f3ebdd; border-color: #d2bc98; color: var(--ink); }
+:where(body.theme-warm) .dk-palette, :where(body.theme-warm) .dk-tools, :where(body.theme-warm) .dk-tray,
+:where(body.theme-warm) .aw-panel, :where(body.theme-warm) .dk-stat { background: #ebdfca; border-color: #d2bc98; }
+:where(body.theme-warm) .dk-step { background: #efe5d3; border-color: #d6c6ab; }
+:where(body.theme-warm) .dk-step.done { background: #e4e6d2; border-color: #a9b98f; }
+:where(body.theme-warm) .aw-tab.on { background: var(--accent); border-color: var(--accent); color: #f7ecdc; }
+:where(body.theme-warm) .ww-tabs .aw-tab.on { background: var(--accent); border-color: var(--accent); color: #f7ecdc; }
+:where(body.theme-warm) .dk-story { background: #ece0ca; border-color: #d2bc98; }
+:where(body.theme-warm) .dk-st-stat, :where(body.theme-warm) .dk-st-steps, :where(body.theme-warm) .dk-st-card,
+:where(body.theme-warm) .dk-st-btn, :where(body.theme-warm) .dk-st-dot { background: #f3ebdd; }
+:where(body.theme-warm) .dk-box { fill: #f3ebdd; }
+:where(body.theme-warm) .dk-edge-label { stroke: #f1e8d8; }
+
+/* ------------------------------------------------------------------
+ * Colourful touches on the warm base (like the 3D scenes): a rotating
+ * palette of soft, earthy-but-bright colours. Each card, nav number and
+ * tab gets its own colour; nothing neon, nothing on large areas.
+ * ------------------------------------------------------------------ */
+body.theme-warm {
+  --c1: #e07a3f;  /* persimmon */
+  --c2: #2a9d8f;  /* teal */
+  --c3: #d9608a;  /* rose */
+  --c4: #d9a52b;  /* mustard */
+  --c5: #4f8fcf;  /* lake blue */
+  --c6: #6fa35a;  /* moss */
+  --c7: #8b6bbf;  /* plum */
+}
+
+/* each section card gets a coloured top stripe and heading dot */
+:where(body.theme-warm) .page section.card { --cc: var(--c1); position: relative; border-top: 4px solid var(--cc); }
+:where(body.theme-warm) .page section.card:nth-of-type(7n+2) { --cc: var(--c2); }
+:where(body.theme-warm) .page section.card:nth-of-type(7n+3) { --cc: var(--c3); }
+:where(body.theme-warm) .page section.card:nth-of-type(7n+4) { --cc: var(--c4); }
+:where(body.theme-warm) .page section.card:nth-of-type(7n+5) { --cc: var(--c5); }
+:where(body.theme-warm) .page section.card:nth-of-type(7n+6) { --cc: var(--c6); }
+:where(body.theme-warm) .page section.card:nth-of-type(7n+7) { --cc: var(--c7); }
+:where(body.theme-warm) .page section.card > h2:first-child::before {
+  content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 10px;
+  background: var(--cc); vertical-align: 2px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc) 22%, transparent);
+}
+:where(body.theme-warm) .page section.card.recap { border-top-color: var(--c6); }
+:where(body.theme-warm) .page section.card.mistakes { border-top-color: var(--c4); }
+:where(body.theme-warm) .page section.card .prose b { color: color-mix(in srgb, var(--cc) 55%, #3a2f25); }
+
+/* "Try it yourself" widgets: a colourful tag and a soft tinted frame */
+:where(body.theme-warm) section.card.is-widget { background: linear-gradient(180deg, color-mix(in srgb, var(--cc) 9%, #f1e8d8) 0%, #f1e8d8 140px); }
+:where(body.theme-warm) .v-tag { background: linear-gradient(90deg, #f6c89f, #f3c4d8, #c9d8f5); color: #5e3d24; border: 0; }
+
+/* callouts and tips pick up the card colour */
+:where(body.theme-warm) .page section.card .callout { border-left-color: var(--cc); background: color-mix(in srgb, var(--cc) 13%, #efe5d3); }
+:where(body.theme-warm) .page section.card .callout b { color: color-mix(in srgb, var(--cc) 60%, #3a2f25); }
+
+/* sidebar: coloured lesson-number pebbles */
+:where(body.theme-warm) .nav a .num { color: #fff8ec; border: 0; background: var(--c1); }
+:where(body.theme-warm) .nav details.chap a:nth-of-type(7n+2) .num { background: var(--c2); }
+:where(body.theme-warm) .nav details.chap a:nth-of-type(7n+3) .num { background: var(--c3); }
+:where(body.theme-warm) .nav details.chap a:nth-of-type(7n+4) .num { background: var(--c4); }
+:where(body.theme-warm) .nav details.chap a:nth-of-type(7n+5) .num { background: var(--c5); }
+:where(body.theme-warm) .nav details.chap a:nth-of-type(7n+6) .num { background: var(--c6); }
+:where(body.theme-warm) .nav details.chap a:nth-of-type(7n+7) .num { background: var(--c7); }
+:where(body.theme-warm) .bar > i { background: linear-gradient(90deg, var(--c1), var(--c4), var(--c6), var(--c2), var(--c5)); }
+
+/* lesson tabs: each step its own colour */
+:where(body.theme-warm) .tabs .tab:nth-child(1).active { color: #b4561f; border-bottom-color: var(--c1); }
+:where(body.theme-warm) .tabs .tab:nth-child(2).active { color: #1f7a6f; border-bottom-color: var(--c2); }
+:where(body.theme-warm) .tabs .tab:nth-child(3).active { color: #a8436a; border-bottom-color: var(--c3); }
+:where(body.theme-warm) .tabs .tab:nth-child(4).active { color: #5b3f94; border-bottom-color: var(--c7); }
+
+/* eyebrow and title */
+:where(body.theme-warm) .eyebrow { background: linear-gradient(90deg, var(--c1), var(--c3), var(--c7)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* tab pills inside widgets: alternate soft colours when not selected */
+:where(body.theme-warm) .ww-tabs .aw-tab:nth-child(6n+1):not(.on) { background: #f6dcc4; border-color: #e3aa7c; }
+:where(body.theme-warm) .ww-tabs .aw-tab:nth-child(6n+2):not(.on) { background: #cfe7e1; border-color: #86c2b7; }
+:where(body.theme-warm) .ww-tabs .aw-tab:nth-child(6n+3):not(.on) { background: #f3d3de; border-color: #dc9ab3; }
+:where(body.theme-warm) .ww-tabs .aw-tab:nth-child(6n+4):not(.on) { background: #f3e2b4; border-color: #d9b45c; }
+:where(body.theme-warm) .ww-tabs .aw-tab:nth-child(6n+5):not(.on) { background: #d5e1f2; border-color: #93b3dc; }
+:where(body.theme-warm) .ww-tabs .aw-tab:nth-child(6n+6):not(.on) { background: #dfe8d2; border-color: #9fc08c; }
+
+/* stats tiles: coloured left edges */
+:where(body.theme-warm) .ww-stats span:nth-child(5n+1) { border-left-color: var(--c1); }
+:where(body.theme-warm) .ww-stats span:nth-child(5n+2) { border-left-color: var(--c2); }
+:where(body.theme-warm) .ww-stats span:nth-child(5n+3) { border-left-color: var(--c3); }
+:where(body.theme-warm) .ww-stats span:nth-child(5n+4) { border-left-color: var(--c5); }
+:where(body.theme-warm) .ww-stats span:nth-child(5n+5) { border-left-color: var(--c7); }
+
+/* dashboard hero: wood with a colourful glow */
+:where(body.theme-warm) .hero { background:
+  radial-gradient(400px 200px at 90% 10%, rgba(217, 96, 138, .30), transparent 70%),
+  radial-gradient(420px 220px at 10% 100%, rgba(42, 157, 143, .26), transparent 70%),
+  linear-gradient(135deg, color-mix(in srgb, var(--accent-dark) 72%, #4a3020) 0%, color-mix(in srgb, var(--accent) 70%, #8d5f3a) 60%, color-mix(in srgb, var(--accent) 45%, #b5824f) 100%); }
+
+/* ------------------------------------------------------------------
+ * Pieces of the older courses that are white or cool grey by default.
+ * ------------------------------------------------------------------ */
+:where(body.theme-warm) code { background: color-mix(in srgb, var(--accent) 12%, #eadcc4); color: color-mix(in srgb, var(--accent) 65%, #3a2f25); }
+:where(body.theme-warm) .toolbar .btn { background: #4a3c30; border-color: #4a3c30; color: #f4e9d6; }
+:where(body.theme-warm) .toolbar .btn:hover { background: #5b4a3b; }
+:where(body.theme-warm) .toolbar .btn.run { background: #5b7a4a; border-color: #5b7a4a; }
+:where(body.theme-warm) .toolbar .btn.check { background: var(--accent); border-color: var(--accent); }
+:where(body.theme-warm) .static-code .btn { background: #4a3c30; border-color: #4a3c30; color: #f4e9d6; }
+:where(body.theme-warm) .result-grid th { background: #3e3329; color: #efd9b8; border-color: #54463a; }
+:where(body.theme-warm) .result-grid td { border-color: #4a3c30; }
+:where(body.theme-warm) .card-mini .row:nth-child(even), :where(body.theme-warm) .w-tbl, :where(body.theme-warm) .sql-table-card,
+:where(body.theme-warm) .sql-db-pick, :where(body.theme-warm) .engine-switch, :where(body.theme-warm) .engine-btn.on,
+:where(body.theme-warm) .w-cell, :where(body.theme-warm) .w-obj, :where(body.theme-warm) .w-chip, :where(body.theme-warm) .w-stage .st,
+:where(body.theme-warm) .w-bucket, :where(body.theme-warm) .w-org-name, :where(body.theme-warm) .w-nest-box, :where(body.theme-warm) .panel,
+:where(body.theme-warm) .nest, :where(body.theme-warm) .pill-btn, :where(body.theme-warm) .cell .v, :where(body.theme-warm) .opt,
+:where(body.theme-warm) .tab:hover { background: #f3ebdd; }
+:where(body.theme-warm) .sql-schema, :where(body.theme-warm) .engine-row, :where(body.theme-warm) .pool, :where(body.theme-warm) .w-layer.tables { background: #e9dec9; }
+:where(body.theme-warm) .drop, :where(body.theme-warm) .checklist { background: #efe5d3; }
+:where(body.theme-warm) .w-cell, :where(body.theme-warm) .w-chip, :where(body.theme-warm) .w-stage .st, :where(body.theme-warm) .w-bucket,
+:where(body.theme-warm) .w-org-name, :where(body.theme-warm) .w-nest-box, :where(body.theme-warm) .dk-stack { border-color: #d2bc98; }
+:where(body.theme-warm) .w-org ul { border-left-color: #d2bc98; }
+:where(body.theme-warm) .dk-stack { fill: #ebdfca; stroke: #d2bc98; }
+:where(body.theme-warm) .dk-node.down .dk-box { fill: #e6dccb; }
+
+/* inline colours written by widget scripts: swap cool whites for warm paper */
+:where(body.theme-warm) [style*="background:#fff;"], :where(body.theme-warm) [style*="background: #fff;"],
+:where(body.theme-warm) [style*="background:#ffffff"], :where(body.theme-warm) [style*="background:#fafbff"],
+:where(body.theme-warm) [style*="background:#f7f8ff"], :where(body.theme-warm) [style*="background:#f4f5fa"],
+:where(body.theme-warm) [style*="background:#f6f7fd"] { background: #f3ebdd !important; }
+:where(body.theme-warm) [style*="background:#eceafd"] { background: var(--accent-soft) !important; }
+:where(body.theme-warm) svg rect[fill="#fff"], :where(body.theme-warm) svg rect[fill="#ffffff"],
+:where(body.theme-warm) svg rect[fill="#fafbff"], :where(body.theme-warm) svg rect[fill="#f4f5fa"],
+:where(body.theme-warm) svg rect[fill="#f7f8ff"] { fill: #f3ebdd; }
+:where(body.theme-warm) svg rect[fill="#eceafd"] { fill: var(--accent-soft); }
+
+/* form fields everywhere: warm paper instead of white */
+:where(body.theme-warm) textarea:not(.ed-ta), :where(body.theme-warm) select,
+:where(body.theme-warm) input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]) { background-color: #f5ede0; border-color: #cdb891; color: var(--ink); }
+:where(body.theme-warm) input[type=range] { background: transparent; accent-color: var(--accent); }
+:where(body.theme-warm) [style*="background: rgb(255, 255, 255)"], :where(body.theme-warm) [style*="background:#fff\""],
+:where(body.theme-warm) [style$="background:#fff"], :where(body.theme-warm) [style*="background-color: rgb(255, 255, 255)"] { background: #f3ebdd !important; }
+:where(body.theme-warm) .chip { background: #f3ebdd; }
+:where(body.theme-warm) .chip:hover { background: var(--accent-soft); }
+:where(body.theme-warm) .chip.picked { background: var(--accent); color: #f7ecdc; }
+:where(body.theme-warm) .chip.locked { background: var(--ok-soft); }
+:where(body.theme-warm) .zone { background: #efe5d3; border-color: #cdb891; }
+:where(body.theme-warm) .w3d-label:not(.ai-pt):not(.dk-st-label):not(.dk-st-badge):not(.accent) { background: rgba(245, 237, 224, .92); color: var(--ink); border-color: #cdb891; }
+:where(body.theme-warm) [style*="background:#f6f7fb"], :where(body.theme-warm) [style*="background:#f6f7fc"] { background: #efe5d3 !important; }
+:where(body.theme-warm) .w-layer, :where(body.theme-warm) .w-chain-step, :where(body.theme-warm) .w-dialect { background: #f3ebdd; border-color: #d2bc98; }
+:where(body.theme-warm) .w-layer span { color: var(--muted); }
+:where(body.theme-warm) .w-json { background: #efe5d3; border-color: #d6c6ab; }
+:where(body.theme-warm) .w-chain-step.on { background: var(--accent-soft); }
+:where(body.theme-warm) .w-dialect.mine, :where(body.theme-warm) .w-layer.on, :where(body.theme-warm) .w-chain-step.on { border-color: var(--accent); }
