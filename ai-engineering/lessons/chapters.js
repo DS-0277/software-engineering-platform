@@ -25,5 +25,17 @@ window.CHAPTERS = [
     title: 'Prompt and Context Engineering',
     summary: 'Writing instructions models follow, few-shot examples, structured output and validation, reasoning models and thinking, deciding what goes into the context window, and prompt caching with versioned templates.',
     lessons: ['clear-instructions', 'few-shot', 'structured-output', 'reasoning-models', 'context-engineering', 'caching-templates']
+  },
+  {
+    id: 'vector-search',
+    title: 'Embeddings and Vector Search',
+    summary: 'How search by meaning works and how to run it at scale: embedding models, similarity measures and top-k search, vector indexes (flat, IVF, HNSW), vector databases with metadata filters and tenant isolation, and hybrid search with BM25 and rerankers.',
+    lessons: ['embedding-models', 'similarity-measures', 'vector-indexes', 'vector-databases', 'hybrid-search']
+  },
+  {
+    id: 'rag',
+    title: 'Retrieval-Augmented Generation',
+    summary: 'Building assistants that answer from your documents: the RAG pipeline, ingestion and chunking, retrieval, reranking and context assembly, grounded answers with checked citations, advanced techniques for follow-ups and multi-hop questions, and diagnosing failures stage by stage.',
+    lessons: ['rag-pipeline', 'chunking', 'retrieval-reranking', 'grounded-answers', 'advanced-rag', 'rag-failures']
   }
 ];

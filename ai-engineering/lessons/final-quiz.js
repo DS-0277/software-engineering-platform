@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 to 4 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 6 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -53,6 +53,29 @@ window.FINAL_QUIZ = {
     { q: 'Which task suits a fast model with thinking off?', options: ['Planning a data migration', 'Detecting the language of a message', 'Debugging a race condition', 'Checking a rota against 12 rules'], answer: 1, explain: 'Simple, high-volume tasks do not need thinking.' },
     { q: 'In context engineering, which part should never be trimmed?', options: ['Old turns', 'Low-scoring documents', 'Verbose tool output', 'The instructions and the latest user message'], answer: 3, explain: 'Without them the call is meaningless.' },
     { q: 'The system prompt starts with the current time, and caching never hits. Why?', options: ['Caches match from the first token, and that token changes every call', 'Caching needs temperature 0', 'Times are not allowed', 'The prompt is too long'], answer: 0, explain: 'Put changing content last.' },
-    { q: 'Why version prompts and log the version with every call?', options: ['Providers require it', 'It lowers latency', 'To trace answers to the prompt that produced them and roll back safely', 'To make caching work'], answer: 2, explain: 'Treat prompts like code.' }
+    { q: 'Why version prompts and log the version with every call?', options: ['Providers require it', 'It lowers latency', 'To trace answers to the prompt that produced them and roll back safely', 'To make caching work'], answer: 2, explain: 'Treat prompts like code.' },
+    // Chapter 5: Embeddings and Vector Search
+    { q: '"I want my money back" and "How do I get a refund?" share no words. Which search finds one from the other?', options: ['Vector search with an embedding model', 'BM25 only', 'An exact-match filter', 'None'], answer: 0, explain: 'Embeddings match meaning, not words.' },
+    { q: 'You switch to a new embedding model. What must happen to the stored vectors?', options: ['Nothing', 'Re-embed every document with the new model', 'Average them with the new ones', 'Only new documents change'], answer: 1, explain: 'Different models live in different spaces.' },
+    { q: 'For vectors normalised to length 1, cosine similarity equals…', options: ['Euclidean distance', 'Zero', 'The dot product', 'The vector length'], answer: 2, explain: 'Dividing by lengths of 1 changes nothing.' },
+    { q: 'Recall@5 is 0.6 on your golden set. What does it mean?', options: ['60% of answers are correct', 'The model is 60% sure', 'Search is 60% faster', '40% of questions never get their right passage into the top 5'], answer: 3, explain: 'Missing evidence caps answer quality.' },
+    { q: 'In HNSW, raising efSearch…', options: ['Raises recall and slows queries', 'Shrinks memory', 'Rebuilds the graph', 'Changes the embeddings'], answer: 0, explain: 'More candidates kept during the search.' },
+    { q: 'Ten thousand chunks need searching. Which index?', options: ['IVF with product quantization', 'Flat (brute force)', 'A graph database', 'A custom HNSW cluster'], answer: 1, explain: 'Small enough to be exact and fast.' },
+    { q: 'Post-filtering the top 10 by a rare region returned 1 result, though 30 matching articles exist. Fix?', options: ['Lower the temperature', 'Use a bigger model', 'Pre-filter, or fetch many more candidates before filtering', 'Remove the filter'], answer: 2, explain: 'Filter before the search, not after.' },
+    { q: 'Who should set the tenant filter on a vector search?', options: ['The model', 'The request body', 'The user', 'Server code, from the signed-in account'], answer: 3, explain: 'Never trust a filter others can change.' },
+    { q: 'Which query is keyword search better at than vector search?', options: ['"Error E-1043 at checkout"', '"the couch arrived ripped"', '"I want my money back"', '"how do I look after wood"'], answer: 0, explain: 'Exact codes and identifiers.' },
+    { q: 'With k = 60, a document ranked 1st by BM25 and 1st by vector search has an RRF score of…', options: ['1/60', '2/61', '2', '1/121'], answer: 1, explain: '1/61 + 1/61.' },
+
+    // Chapter 6: Retrieval-Augmented Generation
+    { q: 'Policies change monthly and answers must cite sources. Best approach?', options: ['Fine-tune monthly', 'Paste every policy into each prompt', 'RAG with citations', 'Raise the temperature'], answer: 2, explain: 'Instant updates and checkable sources.' },
+    { q: 'Why give a RAG prompt a way out such as "say you could not find it"?', options: ['So the model declines instead of answering from the closest wrong passage', 'To save tokens', 'For caching', 'It is required by the API'], answer: 0, explain: 'Without it, the model answers anyway.' },
+    { q: 'A 300,000-token manual is cut into 500-token chunks with 100 tokens of overlap. About how many chunks?', options: ['600', '3,000', '750', '1,500'], answer: 2, explain: 'Each chunk starts 400 tokens after the last: 300,000 ÷ 400.' },
+    { q: 'A chunk reads "You have 45 days." What would most help retrieval and answers?', options: ['A larger embedding model', 'Prepending its heading path, e.g. "Returns in Ireland › Time limits"', 'Removing it', 'Higher top-k'], answer: 1, explain: 'Give each chunk back its context.' },
+    { q: 'The top 5 passages are near-copies of one paragraph. Which technique adds variety?', options: ['Maximal marginal relevance', 'Higher temperature', 'Fewer candidates', 'BM25 only'], answer: 0, explain: 'MMR balances relevance against similarity to what is chosen.' },
+    { q: 'An answer cites [RET-09], but only RET-01 and RET-04 were retrieved. What is it?', options: ['A cache hit', 'Fine, if the text sounds right', 'A reranker error', 'A fabricated citation; do not show it as verified'], answer: 3, explain: 'Check cited ids against what you sent.' },
+    { q: 'A customer writes "What about in Ireland?" after a returns question. Before searching you should…', options: ['Search the message as it is', 'Rewrite it into a standalone question', 'Ask a bigger model', 'Skip retrieval'], answer: 1, explain: 'Condensing adds the missing topic.' },
+    { q: 'The right passage was in the prompt, but the answer contradicts it. Which stage failed?', options: ['Retrieval', 'Content', 'Generation', 'Ranking'], answer: 2, explain: 'The model had it and did not use it.' },
+    { q: 'Which should you fix first in a struggling RAG system?', options: ['Content and ingestion', 'The model', 'The temperature', 'The prompt wording'], answer: 0, explain: 'Nothing downstream fixes missing or mangled text.' },
+    { q: 'Why include unanswerable questions in a RAG golden set?', options: ['To raise recall', 'They make it longer', 'To check the system declines instead of guessing', 'To test caching'], answer: 2, explain: 'Otherwise guessing is never caught.' }
   ]
 };
