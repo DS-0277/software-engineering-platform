@@ -49,3 +49,8 @@
 .w3d-label.ai-pt.hit { background: #c8611f; color: #fff; }
 .w3d-label.ai-pt.q { background: #2a9d8f; color: #fff; font-weight: 700; }
 .w3d-label.ai-pt.grp { font: 700 11px var(--sans); letter-spacing: .6px; background: rgba(107, 68, 35, .78); color: #fff8ec; }
+
+/* chapter 3: retry storm load chart */
+.ai-storm { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 90px; padding: 6px 8px 0; background: #fbf0dc; border: 1.5px solid #dfc39a; border-radius: 10px; }
+.ai-storm span { flex: 1; min-width: 6px; background: #e0a64f; border-radius: 4px 4px 0 0; transition: opacity .3s; }
+.ai-storm .cap { position: absolute; left: 8px; right: 8px; border-top: 2px dashed #3f9a5a; pointer-events: none; }

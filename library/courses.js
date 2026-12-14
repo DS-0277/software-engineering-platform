@@ -45,7 +45,7 @@ window.LIBRARY_SECTIONS = [
     courses: [
       {
         id: 'ai-engineering', title: 'AI Engineering', badge: 'AI', color: 0xc8611f,
-        blurb: 'Build real products on large language models: how they work, prompting, retrieval, tools, agents, evaluation and shipping, with 3D scenes, live widgets and a built-in toy model (no API key needed). Chapters 1 and 2 ready.',
+        blurb: 'Build real products on large language models: how they work, prompting, retrieval, tools, agents, evaluation and shipping, with 3D scenes, live widgets and a built-in toy model (no API key needed). Chapters 1 to 4 ready.',
         href: '../ai-engineering/index.html', ready: true
       }
     ]
