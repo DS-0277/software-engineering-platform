@@ -107,3 +107,23 @@
 .ai-card code.q { display: block; margin: 4px 0; font: 600 13.5px var(--mono); white-space: pre-wrap; }
 .ai-bar .track { position: relative; }
 .ai-bar .track .lbl { position: absolute; left: 8px; top: 0; font-size: 11.5px; line-height: 16px; color: #3b2a1a; white-space: nowrap; }
+/* chapter 7: tool definitions, picks, message log, JSON-RPC panes */
+.ai-tooldefs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px; margin: 6px 0; }
+.ai-tooldefs .td { background: #fbf0dc; border: 1.5px solid #dfc39a; border-radius: 10px; padding: 6px 10px; font-size: 13.5px; color: #3b2a1a; }
+.ai-tooldefs .td code { font-weight: 700; color: #8a4b1f; }
+.ai-picks td { font-size: 13.5px; vertical-align: top; }
+.ai-picks tr.ok td:nth-child(2) { background: #e3f0d8; }
+.ai-picks tr.bad td:nth-child(2) { background: #f6d9cf; }
+.ai-msgs { display: flex; flex-direction: column; gap: 5px; margin: 6px 0; }
+.ai-msgs .m { border-radius: 10px; padding: 6px 11px; font-size: 13.5px; color: #3b2a1a; border: 1.5px solid #dfc39a; background: #fbf0dc; overflow-wrap: anywhere; }
+.ai-msgs .m b { display: block; font: 700 11.5px var(--mono); text-transform: uppercase; letter-spacing: .03em; color: #8a6a44; margin-bottom: 2px; }
+.ai-msgs .m.user { background: #f6c89f; border-color: #e0a26c; align-self: flex-end; max-width: 85%; }
+.ai-msgs .m.call { background: #dbe8f6; border-color: #9cbbe0; max-width: 92%; }
+.ai-msgs .m.tool { background: #e7f1ea; border-color: #9fc9a9; max-width: 92%; margin-left: 18px; }
+.ai-msgs .m.tool.err { background: #f6d9cf; border-color: #d9826c; }
+.ai-msgs .m.final { background: #e3f0d8; border-color: #8fc27a; max-width: 92%; }
+.ai-json { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0; }
+.ai-json .lbl { font: 700 12px var(--mono); color: #6b4423; margin-bottom: 3px; }
+.ai-json pre { margin: 0; font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 120px; }
+.ai-json pre.bad { outline: 2px solid #d9826c; }
+@media (max-width: 720px) { .ai-json { grid-template-columns: 1fr; } }

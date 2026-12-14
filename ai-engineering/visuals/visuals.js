@@ -61,4 +61,12 @@
   w('advanced-rag', 'Rewriting the question', 'rewrite-lab', 'Rewrite a follow-up', 'Pick a conversation, then switch the rewrite on and off. Watch what search receives and what comes back.');
   w('advanced-rag', 'Multi-hop questions', 'multihop-story', 'A two-part question', 'Step through one search failing, then the question split into two.');
   w('rag-failures', 'The failure map', 'rag-failure-3d', 'Where did it break?', 'Pick a case and send the question through. A broken stage turns red; the panel shows the trace and the fix.');
+
+  // Chapter 7: Tool Use and MCP
+  w('tool-calling', 'The round trip', 'tool-round-trip', 'One tool call, hop by hop', 'Step through a question about an order: what the model sees, what it asks for, and who actually acts.');
+  w('tool-contracts', 'Names and descriptions are prompts', 'tool-picker', 'Vague tools or clear tools?', 'The same four tools and the same code behind them. Switch the names and descriptions and see which tools the model calls.');
+  w('tool-loop', 'From one round to a loop', 'tool-loop-stepper', 'Step through the tool loop', 'Real toy-model calls against the pretend shop. Press Next step and watch the conversation grow.');
+  w('side-effects', 'The approval gate', 'approval-gate-3d', 'The approval gate', 'Pick a call and send it. Reads pass, small refunds pass, big ones wait for you, and an injected £5,000 refund bounces.');
+  w('mcp', 'One plug instead of many cables', 'mcp-story', 'Plugging servers into a host', 'Step through connecting three MCP servers, signing in, routing a call, and spotting a poisoned tool.');
+  w('mcp', 'Messages on the wire', 'jsonrpc-inspector', 'MCP messages, side by side', 'Pick an exchange to see the JSON-RPC request and the server\'s response.');
 })();

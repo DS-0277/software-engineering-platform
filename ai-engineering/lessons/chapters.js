@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Retrieval-Augmented Generation',
     summary: 'Building assistants that answer from your documents: the RAG pipeline, ingestion and chunking, retrieval, reranking and context assembly, grounded answers with checked citations, advanced techniques for follow-ups and multi-hop questions, and diagnosing failures stage by stage.',
     lessons: ['rag-pipeline', 'chunking', 'retrieval-reranking', 'grounded-answers', 'advanced-rag', 'rag-failures']
+  },
+  {
+    id: 'tools',
+    title: 'Tool Use and MCP',
+    summary: 'Letting models act through your code: how tool calling works, designing tool contracts a model can use, the tool loop and its errors, side effects with idempotency and approval gates, and the Model Context Protocol for connecting tools and data across applications.',
+    lessons: ['tool-calling', 'tool-contracts', 'tool-loop', 'side-effects', 'mcp']
   }
 ];
