@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 to 8 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 9 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -100,6 +100,18 @@ window.FINAL_QUIZ = {
     { q: 'What should compaction never remove?', options: ['Old tool results', 'The rules and the goal', 'Duplicate searches', 'Cleared placeholders'], answer: 1, explain: 'They define the task.' },
     { q: 'What is the best reason to use subagents?', options: ['They are cheaper', 'Separate clean contexts and parallel work on a wide task', 'They never fail', 'They need no prompts'], answer: 1, explain: 'At a real token cost.' },
     { q: 'An agent calls search_help with the same query a third time. What should catch it first?', options: ['The token budget', 'A repetition guard', 'The user', 'Nothing'], answer: 1, explain: 'Monitors act before budgets.' },
-    { q: 'Where must an agent\'s budgets and permissions be enforced?', options: ['In its prompt', 'In code outside the model', 'In long-term memory', 'In the model\'s settings'], answer: 1, explain: 'The model cannot change code.' }
+    { q: 'Where must an agent\'s budgets and permissions be enforced?', options: ['In its prompt', 'In code outside the model', 'In long-term memory', 'In the model\'s settings'], answer: 1, explain: 'The model cannot change code.' },
+
+    // Chapter 9: Evaluation
+    { q: 'Someone fixes a reported failure by editing the prompt. What must happen before it ships?', options: ['Nothing', 'Re-run every eval case and compare with the previous run', 'Ask the model if it is better', 'Raise the temperature'], answer: 1, explain: 'Fixes often break other cases.' },
+    { q: 'Which four parts make up an eval?', options: ['Cases, system under test, scorers, report', 'GPU, model, prompt, cache', 'Logs, metrics, traces, alerts', 'Train, test, tune, deploy'], answer: 0, explain: 'Inputs, the thing tested, grading and results.' },
+    { q: 'At 80% on 100 cases, about how big is the 95% margin of error?', options: ['±1 point', '±8 points', '±25 points', '±0.1 points'], answer: 1, explain: '1.96 × √(0.16/100).' },
+    { q: 'Why keep the test set apart from the set you tune prompts on?', options: ['Disk space', 'Tuning on it makes its score optimistic', 'Speed', 'Licensing'], answer: 1, explain: 'Keep one honest measurement.' },
+    { q: 'Missing urgent tickets is costly; false alarms are cheap. Which metric must be high?', options: ['Precision', 'Recall', 'BLEU', 'Accuracy'], answer: 1, explain: 'Catch them all.' },
+    { q: 'Only the top 3 passages reach the prompt. Which retrieval metric matters most?', options: ['Recall@3', 'Recall@50', 'BLEU', 'Accuracy'], answer: 0, explain: 'Measure at the k you use.' },
+    { q: 'How do you cancel position bias in a pairwise judge?', options: ['Show the new version first', 'Judge both orders; a win counts only if both agree', 'Use a longer rubric', 'Average scores across models'], answer: 1, explain: 'Disagreement becomes a tie.' },
+    { q: 'How do you know a judge can be trusted?', options: ['It is a large model', 'Measure its agreement and kappa against human labels', 'It gives high scores', 'It explains itself'], answer: 1, explain: 'Evaluate the judge like a classifier.' },
+    { q: 'Overall pass rate rose 0.7 points after a change. What could still be wrong?', options: ['Nothing', 'A slice, such as one language, may have dropped sharply', 'The font', 'The CI server'], answer: 1, explain: 'Averages hide groups.' },
+    { q: 'The eval gate fails at random on unchanged code. What helps?', options: ['Delete failing cases', 'Pin versions, repeat cases, and set margins above measured noise', 'Turn off the gate', 'Use BLEU'], answer: 1, explain: 'Make the gate trustworthy.' }
   ]
 };
