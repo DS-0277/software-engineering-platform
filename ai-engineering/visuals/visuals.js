@@ -69,4 +69,12 @@
   w('side-effects', 'The approval gate', 'approval-gate-3d', 'The approval gate', 'Pick a call and send it. Reads pass, small refunds pass, big ones wait for you, and an injected £5,000 refund bounces.');
   w('mcp', 'One plug instead of many cables', 'mcp-story', 'Plugging servers into a host', 'Step through connecting three MCP servers, signing in, routing a call, and spotting a poisoned tool.');
   w('mcp', 'Messages on the wire', 'jsonrpc-inspector', 'MCP messages, side by side', 'Pick an exchange to see the JSON-RPC request and the server\'s response.');
+
+  // Chapter 8: Agents
+  w('what-is-an-agent', 'Errors compound', 'compounding-errors', 'How errors compound', 'Change how reliable each step is, how many steps there are, and how many errors a check catches.');
+  w('agent-loop', 'Every step costs more than the last', 'agent-loop-3d', 'The agent loop and its budget', 'Pick a run and press Run. Each lap is think, act, observe; the meter on the right is the step budget.');
+  w('workflow-patterns', 'Orchestrator and workers', 'orchestrator-lanes', 'One lane or parallel lanes', 'The same orchestrator job run one worker at a time, then in parallel. Press Play to watch the clock.');
+  w('agent-memory', 'When the context fills up', 'context-compaction', 'Fill the context window', 'Pick a strategy and add steps. The dashed line is the 70% compaction threshold.');
+  w('multi-agent', 'Lead and subagents', 'multi-agent-story', 'A lead agent and three subagents', 'Step through a research task split across subagents, including a poisoned page.');
+  w('bounding-agents', 'Spotting loops and drift', 'loop-guard', 'A loop guard at work', 'Pick a run. Turn the guard off to see what happens without it.');
 })();
