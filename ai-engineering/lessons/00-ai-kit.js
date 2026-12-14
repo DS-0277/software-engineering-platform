@@ -28,6 +28,10 @@
  *   AI.embedText(text), AI.dims  a 12-number sentence embedding (8 meaning dimensions + 4 word dimensions)
  *   AI.bm25(docs, query)         keyword ranking: [{ id, score }]
  *   AI.vectorSearch(docs, q, k)  cosine ranking with AI.embedText: [{ id, score }]
+ *   AI.validate(schema, input)   problems with tool input against a small JSON Schema subset: [messages]
+ *   AI.shop()                    a fresh pretend shop backend with four tools: { tools, run, handlers, orders, refunds, calls }
+ *   AI.chat({ tools, ... })      tool calling: replies with toolCalls and stopReason 'tool_use' (chapter 7)
+ *   AI.scripted(steps)           a chat function that replays fixed replies, for testing loops
  */
 (function () {
   function kit() {
@@ -167,6 +171,7 @@
       if (!Array.isArray(msgs) || !msgs.length) return Promise.reject(new Error('400 invalid_request: messages must be a non-empty array'));
       var user = msgs.filter(function (m) { return m.role === 'user'; }).pop();
       if (!user) return Promise.reject(new Error('400 invalid_request: there is no user message'));
+      if (req.tools && req.tools.length) return toolChat(req);
       var all = [req.system || ''].concat(msgs.map(function (m) { return m.content; })).join('\n');
       var passages = [], re = /\[([A-Z]+-\d+)\]\s*([^\n\[]+)/g, m;
       while ((m = re.exec(all))) passages.push({ id: m[1], text: m[2].trim() });
@@ -329,6 +334,251 @@
       return docs.map(function (d) { return { id: d.id, score: Math.round(AI.cosine(q, AI.embedText((d.title ? d.title + ' ' : '') + d.text)) * 1000) / 1000 }; })
         .sort(function (x, y) { return y.score - x.score; }).slice(0, k || docs.length);
     };
+    /* ---------- tools: a pretend shop backend (chapters 7 and 8) ---------- */
+    // AI.validate(schema, input): the list of problems with input against a small JSON Schema subset
+    // (type, required, properties, additionalProperties: false, enum, pattern, minimum, maximum, format: 'email').
+    AI.validate = function (schema, input) {
+      var errs = [], props = (schema && schema.properties) || {};
+      if (!input || typeof input !== 'object' || Array.isArray(input)) return ['input must be an object'];
+      (schema.required || []).forEach(function (k) { if (input[k] === undefined || input[k] === null || input[k] === '') errs.push(k + ' is required'); });
+      Object.keys(input).forEach(function (k) {
+        var p = props[k], v = input[k];
+        if (!p) { if (schema.additionalProperties === false) errs.push('unknown field ' + k); return; }
+        if (v === undefined || v === null) return;
+        var t = p.type;
+        if (t === 'string' && typeof v !== 'string') return errs.push(k + ' must be a string');
+        if ((t === 'number' || t === 'integer') && (typeof v !== 'number' || isNaN(v))) return errs.push(k + ' must be a number');
+        if (t === 'integer' && Math.floor(v) !== v) return errs.push(k + ' must be a whole number');
+        if (t === 'boolean' && typeof v !== 'boolean') return errs.push(k + ' must be true or false');
+        if (p.enum && p.enum.indexOf(v) === -1) errs.push(k + ' must be one of ' + p.enum.join(', '));
+        if (p.pattern && !new RegExp(p.pattern).test(v)) errs.push(k + ' "' + v + '" does not match ' + p.pattern);
+        if (p.format === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) errs.push(k + ' must be an email address');
+        if (p.minimum != null && v < p.minimum) errs.push(k + ' must be at least ' + p.minimum);
+        if (p.maximum != null && v > p.maximum) errs.push(k + ' must be at most ' + p.maximum);
+      });
+      return errs;
+    };
+
+    // AI.shop() returns a fresh pretend shop backend, so every run starts from the same data.
+    //   shop.tools               tool definitions: [{ name, description, inputSchema }]
+    //   shop.run(name, input)    validates and runs a tool: { content, isError }. Never throws.
+    //   shop.handlers            { name: (input) => result }, the raw functions (they throw on errors)
+    //   shop.orders, shop.customers, shop.refunds, shop.calls (every run, in order)
+    AI.shop = function () {
+      var customers = [
+        { id: 'C-17', name: 'Ana Byrne', email: 'ana@example.com', region: 'ie' },
+        { id: 'C-23', name: 'Tom Reid', email: 'tom@example.com', region: 'uk' }
+      ];
+      var orders = [
+        { id: 'OL-1043', customer: 'C-17', item: 'Linen sofa cover', total: 85, status: 'in_transit', eta: '2026-12-16' },
+        { id: 'OL-1042', customer: 'C-17', item: 'Oak dining table', total: 420, status: 'delivered', delivered: '2026-11-28' },
+        { id: 'OL-1050', customer: 'C-23', item: 'Oak bed frame', total: 640, status: 'processing', eta: '2027-01-08' }
+      ];
+      var refunds = [], calls = [], seen = {};
+      var tools = [
+        { name: 'search_help', description: 'Search the Oak & Linen help centre for policy articles about returns, delivery, payment, care and warranty. Returns the 2 best articles.', inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'What to search for, in plain words' } }, required: ['query'], additionalProperties: false } },
+        { name: 'find_customer', description: 'Look up a customer by email address. Returns the customer id, name and order ids, newest first.', inputSchema: { type: 'object', properties: { email: { type: 'string', format: 'email' } }, required: ['email'], additionalProperties: false } },
+        { name: 'get_order', description: 'Get one order by its order id (like OL-1042): item, total, status and delivery date.', inputSchema: { type: 'object', properties: { order_id: { type: 'string', pattern: '^OL-\\d{4}$', description: 'Order id, like OL-1042' } }, required: ['order_id'], additionalProperties: false } },
+        { name: 'issue_refund', description: 'Refund money for an order to the original payment method. Moves money and cannot be undone.', inputSchema: { type: 'object', properties: { order_id: { type: 'string', pattern: '^OL-\\d{4}$' }, amount: { type: 'number', minimum: 0.01 }, reason: { type: 'string', enum: ['damaged', 'late', 'unwanted', 'other'] }, idempotency_key: { type: 'string' } }, required: ['order_id', 'amount', 'reason'], additionalProperties: false } }
+      ];
+      var nice = { in_transit: 'is on its way', delivered: 'was delivered', processing: 'is being made' };
+      var handlers = {
+        search_help: function (a) {
+          var qt = keywords(a.query), overlap = function (d) { var dt = keywords(d.title + ' ' + d.text); return qt.filter(function (w) { return dt.indexOf(w) !== -1; }).length; };
+          var hits = AI.vectorSearch(AI.docs, a.query, 3).map(function (h, k) { var d = AI.docs.filter(function (x) { return x.id === h.id; })[0]; return { d: d, k: k, o: overlap(d) }; })
+            .sort(function (x, y) { return y.o - x.o || x.k - y.k; }).slice(0, 2).map(function (h) { return { id: h.d.id, title: h.d.title, text: h.d.text }; });
+          return { results: hits, summary: hits[0].text + ' [' + hits[0].id + ']' };
+        },
+        find_customer: function (a) {
+          var c = customers.filter(function (x) { return x.email === String(a.email).toLowerCase(); })[0];
+          if (!c) throw new Error('No customer with email ' + a.email + '. Check the spelling, or ask for an order id instead.');
+          var ids = orders.filter(function (o) { return o.customer === c.id; }).map(function (o) { return o.id; });
+          return { id: c.id, name: c.name, orders: ids, summary: c.name + ' (' + c.id + ') has orders ' + ids.join(', ') + '.' };
+        },
+        get_order: function (a) {
+          var o = orders.filter(function (x) { return x.id === a.order_id; })[0];
+          if (!o) throw new Error('No order ' + a.order_id + '. Order ids look like OL-1042; ask the customer to check their confirmation email.');
+          var when = o.eta ? ', expected ' + o.eta : o.delivered ? ' on ' + o.delivered : '';
+          return { id: o.id, item: o.item, total: o.total, status: o.status, eta: o.eta || null, delivered: o.delivered || null, summary: 'Order ' + o.id + ' (' + o.item + ', ' + o.total + ') ' + nice[o.status] + when + '.' };
+        },
+        issue_refund: function (a) {
+          if (a.idempotency_key && seen[a.idempotency_key]) return seen[a.idempotency_key];
+          var o = orders.filter(function (x) { return x.id === a.order_id; })[0];
+          if (!o) throw new Error('No order ' + a.order_id + '.');
+          var already = refunds.filter(function (r) { return r.order_id === o.id; }).reduce(function (s, r) { return s + r.amount; }, 0);
+          if (already + a.amount > o.total) throw new Error('A refund of ' + a.amount + ' would exceed the order total of ' + o.total + ' (already refunded ' + already + ').');
+          var r = { refund_id: 'RF-' + (refunds.length + 1), order_id: o.id, amount: a.amount, reason: a.reason };
+          refunds.push(r);
+          var out = { refund_id: r.refund_id, order_id: o.id, amount: a.amount, status: 'refunded', summary: 'Refunded ' + a.amount + ' for ' + o.id + ' (' + r.refund_id + ').' };
+          if (a.idempotency_key) seen[a.idempotency_key] = out;
+          return out;
+        }
+      };
+      var shop = { tools: tools, handlers: handlers, orders: orders, customers: customers, refunds: refunds, calls: calls };
+      shop.run = function (name, input) {
+        calls.push({ name: name, input: input });
+        var t = tools.filter(function (x) { return x.name === name; })[0];
+        if (!t) return { content: 'Unknown tool ' + name + '. Available tools: ' + tools.map(function (x) { return x.name; }).join(', ') + '.', isError: true };
+        var errs = AI.validate(t.inputSchema, input);
+        if (errs.length) return { content: 'Invalid input: ' + errs.join('; '), isError: true };
+        try { return { content: JSON.stringify(handlers[name](input)), isError: false }; } catch (e) { return { content: e.message, isError: true }; }
+      };
+      return shop;
+    };
+
+    /* ---------- tool calling for the pretend chat model ---------- */
+    // Pass tools: [{ name, description, inputSchema }] to AI.chat to turn it on. Messages can then include
+    //   { role: 'assistant', content: '', toolCalls: [{ id, name, input }] }
+    //   { role: 'tool', toolCallId, content, isError }
+    // and a reply is { text, toolCalls, stopReason: 'tool_use' | 'end', usage }.
+    // Options: toolChoice 'auto' (default) | 'any' | 'none' | { name }, parallelTools: true to ask for several calls at once.
+    // The toy picks tools by matching words in the question against tool names and descriptions, fills arguments
+    // from the question and earlier tool results, fixes an id it got wrong once, and asks when it lacks an argument.
+    var FIELD = { order_id: 'order number (like OL-1042)', email: 'email address', amount: 'amount', reason: 'reason' };
+    function firstNew(re, text, used) {
+      var m, g = new RegExp(re.source, 'gi');
+      while ((m = g.exec(text))) { var v = m[0].replace(/\.$/, ''); if (used.indexOf(v.toUpperCase()) === -1 && used.indexOf(v) === -1) return v; }
+      return undefined;
+    }
+    // user text first (any value not used yet), then the latest tool result that mentions one (its first value only)
+    function lookup(re, userText, res, used) {
+      var v = firstNew(re, userText, used);
+      if (v !== undefined) return v;
+      for (var i = 0; i < res.length; i++) {
+        var m = res[i].match(new RegExp(re.source, 'i'));
+        if (m) return used.indexOf(m[0].toUpperCase()) === -1 && used.indexOf(m[0]) === -1 ? m[0] : undefined;
+      }
+      return undefined;
+    }
+    function findArg(name, p, userText, res, used) {
+      var i, m, v;
+      if (p.enum) { for (i = 0; i < p.enum.length; i++) if (new RegExp('\\b' + p.enum[i]).test(userText.toLowerCase())) return p.enum[i]; return undefined; }
+      if (p.pattern) {
+        v = lookup(new RegExp(p.pattern.replace(/^\^/, '').replace(/\$$/, '')), userText, res, used);
+        if (v !== undefined) return v.toUpperCase();
+        if (/(^|_)id$/.test(name) && !used.length && !new RegExp(p.pattern.replace(/^\^/, '').replace(/\$$/, ''), 'i').test(userText)) return firstNew(/(?<![\w£$€.-])\d{3,}\b/, userText, used);
+        return undefined;
+      }
+      if (p.format === 'email' || /email/.test(name)) return lookup(/[\w.+-]+@[\w-]+\.[\w.]+/, userText, res, used);
+      if (p.type === 'number' || p.type === 'integer') { m = userText.match(/[£$€]\s?(\d+(?:\.\d+)?)/) || userText.match(/(\d+(?:\.\d+)?)\s?(?:pounds|euros|dollars)/i); return m ? +m[1] : undefined; }
+      if (/^(query|question|text|message|content|topic)$/.test(name)) return userText;
+      return undefined;
+    }
+    function fillArgs(tool, userText, res, usedBy) {
+      var s = tool.inputSchema || {}, props = s.properties || {}, input = {}, missing = [];
+      Object.keys(props).forEach(function (k) {
+        var v = findArg(k, props[k], userText, res, (usedBy && usedBy[k]) || []);
+        if (v !== undefined) input[k] = v; else if ((s.required || []).indexOf(k) !== -1) missing.push(k);
+      });
+      return { input: input, missing: missing };
+    }
+    function fixArgs(tool, input) {
+      var props = (tool.inputSchema || {}).properties || {}, out = {}, changed = false;
+      Object.keys(input || {}).forEach(function (k) {
+        var p = props[k] || {}, v = input[k], m = p.pattern && p.pattern.match(/^\^([A-Za-z]+-)\\d\{\d+\}\$$/);
+        if (m && /^\d+$/.test(String(v))) { out[k] = m[1] + v; changed = true; } else out[k] = v;
+      });
+      return changed ? out : null;
+    }
+    function resultText(content) {
+      try { var o = JSON.parse(content); return o && o.summary ? o.summary : content; } catch (e) { return String(content); }
+    }
+    function toolChat(req) {
+      var msgs = req.messages, tools = req.tools, i, j;
+      var lastUser = -1;
+      for (i = 0; i < msgs.length; i++) if (msgs[i].role === 'user') lastUser = i;
+      var callsById = {}, nCalls = 0, open = [];
+      for (i = 0; i < msgs.length; i++) {
+        var mm = msgs[i];
+        if (mm.role === 'assistant' && mm.toolCalls && mm.toolCalls.length) {
+          if (open.length) return Promise.reject(new Error('400 invalid_request: every tool call needs a tool result before the next turn (missing ' + open.join(', ') + ')'));
+          mm.toolCalls.forEach(function (c) { callsById[c.id] = c; open.push(c.id); nCalls++; });
+        } else if (mm.role === 'tool') {
+          if (!callsById[mm.toolCallId]) return Promise.reject(new Error('400 invalid_request: tool result for unknown call id ' + mm.toolCallId));
+          open = open.filter(function (x) { return x !== mm.toolCallId; });
+        } else if (open.length) return Promise.reject(new Error('400 invalid_request: every tool call needs a tool result before the next turn (missing ' + open.join(', ') + ')'));
+      }
+      if (open.length) return Promise.reject(new Error('400 invalid_request: every tool call needs a tool result before the next turn (missing ' + open.join(', ') + ')'));
+      var userText = String(msgs[lastUser].content), results = [];
+      for (i = lastUser + 1; i < msgs.length; i++) if (msgs[i].role === 'tool') results.push({ call: callsById[msgs[i].toolCallId], content: String(msgs[i].content), isError: !!msgs[i].isError });
+      var res = results.filter(function (r) { return !r.isError; }).map(function (r) { return r.content; }).reverse();
+      var made = [];
+      for (i = lastUser + 1; i < msgs.length; i++) (msgs[i].toolCalls || []).forEach(function (c) { made.push(c); });
+      function usedFor(name) {
+        var u = {};
+        made.forEach(function (c) { if (c.name !== name) return; Object.keys(c.input || {}).forEach(function (k) { (u[k] = u[k] || []).push(String(c.input[k])); }); });
+        return u;
+      }
+      function already(name, input) { var j = JSON.stringify(input); return made.some(function (c) { return c.name === name && JSON.stringify(c.input) === j; }); }
+      var all = [req.system || '', JSON.stringify(tools)].concat(msgs.map(function (x) { return (x.content || '') + (x.toolCalls ? JSON.stringify(x.toolCalls) : ''); })).join('\n');
+      var byName = function (n) { return tools.filter(function (t) { return t.name === n; })[0]; };
+      function use(picks) {
+        var tc = picks.map(function (p, k) { return { id: 'call_' + (nCalls + k + 1), name: p.name, input: p.input }; });
+        return Promise.resolve({ model: req.model || 'balanced-m', text: '', toolCalls: tc, stopReason: 'tool_use', usage: { input: AI.countTokens(all), output: AI.countTokens(JSON.stringify(tc)) } });
+      }
+      function say(text) {
+        return Promise.resolve({ model: req.model || 'balanced-m', text: text, toolCalls: [], stopReason: 'end', usage: { input: AI.countTokens(all), output: AI.countTokens(text) } });
+      }
+      var choice = req.toolChoice || 'auto';
+      var last = msgs[msgs.length - 1];
+      if (choice !== 'none' && last.role === 'tool' && last.isError) {
+        var bad = callsById[last.toolCallId], t0 = byName(bad.name);
+        var errorsSoFar = results.filter(function (r) { return r.isError && r.call.name === bad.name; }).length;
+        var fixed = t0 && errorsSoFar < 2 ? fixArgs(t0, bad.input) : null;
+        if (fixed) return use([{ name: bad.name, input: fixed }]);
+      }
+      if (choice !== 'none') {
+        if (choice && choice.name) {
+          var forced = byName(choice.name);
+          if (!forced) return Promise.reject(new Error('400 invalid_request: toolChoice names unknown tool ' + choice.name));
+          var fin = fillArgs(forced, userText, res, usedFor(forced.name)).input;
+          if (!already(forced.name, fin) && !made.some(function (c) { return c.name === forced.name; })) return use([{ name: forced.name, input: fin }]);
+        }
+        var q = keywords(userText), picks = [], firstAsk = null;
+        tools.map(function (t, k) {
+          var words = keywords(t.name.replace(/_/g, ' ') + ' ' + (t.description || ''));
+          return { t: t, k: k, score: q.filter(function (w, x) { return q.indexOf(w) === x && words.indexOf(w) !== -1; }).length };
+        }).filter(function (s) { return s.score >= 1 || (choice === 'any' && !results.length); })
+          .sort(function (a, b) { return b.score - a.score || a.k - b.k; })
+          .forEach(function (s) {
+            var used = usedFor(s.t.name);
+            for (var n = 0; n < 5; n++) {
+              var f = fillArgs(s.t, userText, res, used);
+              if (f.missing.length) { if (!firstAsk && !n && !made.some(function (c) { return c.name === s.t.name; })) firstAsk = f.missing; break; }
+              if (already(s.t.name, f.input) || picks.some(function (p) { return p.name === s.t.name && JSON.stringify(p.input) === JSON.stringify(f.input); })) break;
+              picks.push({ name: s.t.name, input: f.input });
+              Object.keys(f.input).forEach(function (k) { (used[k] = used[k] || []).push(String(f.input[k])); });
+              if (!req.parallelTools) break;
+            }
+          });
+        if (picks.length) return use(req.parallelTools ? picks : [picks[0]]);
+        if (firstAsk && !results.length) return say('I can help with that. Could you give me your ' + firstAsk.map(function (k) { return FIELD[k] || k.replace(/_/g, ' '); }).join(' and ') + '?');
+      }
+      if (results.length) {
+        var shown = results.filter(function (r, x) { return !r.isError || !results.slice(x + 1).some(function (later) { return !later.isError && later.call.name === r.call.name; }); });
+        return say(shown.map(function (r) { return r.isError ? 'I could not complete that: ' + r.content : resultText(r.content); }).join(' '));
+      }
+      var plain = {};
+      Object.keys(req).forEach(function (k) { if (k !== 'tools') plain[k] = req[k]; });
+      return AI.chat(plain).then(function (r) { r.toolCalls = []; return r; });
+    }
+
+    // AI.scripted(steps): a chat function that replays fixed replies, for testing loops exactly.
+    // Each step is { text } or { toolCalls: [{ name, input }] }. After the last step it repeats the last one.
+    AI.scripted = function (steps) {
+      var i = 0, calls = 0, n = 0;
+      var fn = function (req) {
+        calls++;
+        var s = steps[Math.min(i, steps.length - 1)] || { text: '' };
+        i++;
+        var tc = (s.toolCalls || []).map(function (c) { n++; return { id: c.id || 'call_' + n, name: c.name, input: c.input || {} }; });
+        var inTok = req && req.messages ? AI.countTokens(req.messages.map(function (m) { return (m.content || '') + (m.toolCalls ? JSON.stringify(m.toolCalls) : ''); }).join('\n')) : 0;
+        return Promise.resolve({ model: 'scripted', text: s.text || '', toolCalls: tc, stopReason: tc.length ? 'tool_use' : (s.stopReason || 'end'), usage: { input: inTok, output: AI.countTokens(s.text || JSON.stringify(tc)) } });
+      };
+      fn.calls = function () { return calls; };
+      return fn;
+    };
+
     return AI;
   }
 

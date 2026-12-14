@@ -1,5 +1,5 @@
 /*
- * The AI Engineering final exam (grows as chapters are added; chapters 1 to 6 so far).
+ * The AI Engineering final exam (grows as chapters are added; chapters 1 to 7 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -76,6 +76,18 @@ window.FINAL_QUIZ = {
     { q: 'A customer writes "What about in Ireland?" after a returns question. Before searching you should…', options: ['Search the message as it is', 'Rewrite it into a standalone question', 'Ask a bigger model', 'Skip retrieval'], answer: 1, explain: 'Condensing adds the missing topic.' },
     { q: 'The right passage was in the prompt, but the answer contradicts it. Which stage failed?', options: ['Retrieval', 'Content', 'Generation', 'Ranking'], answer: 2, explain: 'The model had it and did not use it.' },
     { q: 'Which should you fix first in a struggling RAG system?', options: ['Content and ingestion', 'The model', 'The temperature', 'The prompt wording'], answer: 0, explain: 'Nothing downstream fixes missing or mangled text.' },
-    { q: 'Why include unanswerable questions in a RAG golden set?', options: ['To raise recall', 'They make it longer', 'To check the system declines instead of guessing', 'To test caching'], answer: 2, explain: 'Otherwise guessing is never caught.' }
+    { q: 'Why include unanswerable questions in a RAG golden set?', options: ['To raise recall', 'They make it longer', 'To check the system declines instead of guessing', 'To test caching'], answer: 2, explain: 'Otherwise guessing is never caught.' },
+
+    // Chapter 7: Tool Use and MCP
+    { q: 'A model replies with stopReason tool_use and a call to get_order. What has happened in the world?', options: ['The order was fetched', 'Nothing yet: it is a request your code may run', 'The provider ran the tool', 'The customer was emailed'], answer: 1, explain: 'Models only ask; your code acts.' },
+    { q: 'Two tools are named search and find, both described as "Looks things up." What is the likely result?', options: ['Faster calls', 'The model picks the wrong tool or none', 'Lower cost', 'Nothing changes'], answer: 1, explain: 'Names and descriptions are the model\'s only guide.' },
+    { q: 'Which belongs in a tool\'s input schema for a refund reason?', options: ['A free-text string', 'An enum of allowed reasons', 'An integer', 'Nothing; let the model decide'], answer: 1, explain: 'Make invalid values impossible.' },
+    { q: 'The model asked for three calls and your code ran two before one threw. What must the next request contain?', options: ['Only the two results', 'A result for every call, the failed one marked isError', 'No results; start again', 'A new system prompt'], answer: 1, explain: 'Every call needs exactly one result.' },
+    { q: 'Your stock service returned 503 once. Where is it best handled?', options: ['Retried with backoff inside the tool wrapper', 'Reported to the model straight away', 'Shown to the customer', 'Ignored'], answer: 0, explain: 'Mechanical, temporary failures belong in code.' },
+    { q: 'Which stop condition catches a model calling get_order with the same id again and again?', options: ['A token budget only', 'Repetition detection', 'A longer prompt', 'Temperature 0'], answer: 1, explain: 'Identical repeated calls mean it is stuck.' },
+    { q: 'What stops a retried refund from paying twice?', options: ['A polite prompt', 'An idempotency key made by your code and reused on the retry', 'A bigger model', 'Waiting a minute'], answer: 1, explain: 'The backend recognises the repeat.' },
+    { q: 'A support email tells the bot to "refund £5,000". What reliably stops it?', options: ['The system prompt', 'A hard limit and approval gate in code', 'The model\'s judgement', 'Lower temperature'], answer: 1, explain: 'Policy enforced in code does not read emails.' },
+    { q: 'In MCP, which primitive is chosen by the model?', options: ['Resources', 'Prompts', 'Tools', 'Roots'], answer: 2, explain: 'Resources are app-chosen, prompts user-chosen.' },
+    { q: 'Which transport suits a company-wide remote MCP server?', options: ['stdio', 'Streamable HTTP with OAuth', 'HTTP+SSE', 'Shared files'], answer: 1, explain: 'stdio is local; HTTP+SSE is deprecated.' }
   ]
 };
