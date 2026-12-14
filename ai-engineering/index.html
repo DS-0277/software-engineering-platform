@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Engineering Course: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../design-kit/design-kit.css">
+  <link rel="stylesheet" href="visuals/ai.css">
+  <link rel="stylesheet" href="visuals/japandi.css">
+</head>
+<body class="lang-arch lang-ai theme-japandi">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    window.COURSE = {
+      lang: 'js',
+      langLabel: 'JavaScript',
+      codeLabel: 'JavaScript',
+      logo: 'AI',
+      logoClass: 'aieng',
+      name: 'AI Engineering',
+      subtitle: 'Build products with LLMs',
+      title: 'AI Engineering Course',
+      heroTitle: 'Learn AI engineering, from your first model call to shipped AI products',
+      homeLine: 'Every lesson has ideas to explore with 3D scenes and live widgets, practice tasks where you write code against a toy model and make design decisions, a quiz, and a project.',
+      homeNote: '<b>On the AI Engineering shelf.</b> You need basic JavaScript (variables, functions, arrays, objects, async/await). No maths beyond school level, and no API keys: everything runs offline in your browser on a small built-in toy model.',
+      storeKey: 'aiengineering.progress.v1',
+      libraryHref: '../library/index.html',
+      printHint: 'Use console.log(...) to see values. The toy model kit is in the global AI object.',
+      practiceIntro: '<p><b>How this works:</b> some tasks are <b>code</b>: you write JavaScript against the built-in toy model kit (the global <code>AI</code> object) and press Run to check it. Others ask you to <b>sort</b> and <b>order</b> cards, <b>estimate</b> numbers, pick the best option in a <b>scenario</b>, or <b>write</b> a short decision. Each task tells you how it is checked. Your work is saved automatically.</p>',
+      projectIntro: '<p><b>Project time!</b> Now you use the whole lesson on a bigger, realistic task. Take it one step at a time; your work is saved as you go.</p>',
+      playgroundLabel: 'AI Playground',
+      playgroundIcon: '✦',
+      playgroundLead: 'Try the toy model kit: tokenize text, compare embeddings, call the pretend chat model. Nothing here is checked.',
+      playgroundStart: '// The AI Playground. The global AI object is the course\'s toy model kit.\n\nconst text = "The model predicts the next token.";\nconsole.log(AI.tokenize(text));\nconsole.log("tokens:", AI.countTokens(text));\n\nconsole.log("cat vs dog:", AI.cosine(AI.vec("cat"), AI.vec("dog")).toFixed(2));\nconsole.log("cat vs car:", AI.cosine(AI.vec("cat"), AI.vec("car")).toFixed(2));\n\nconst reply = await AI.chat({\n  system: "[RET-01] Unworn items can be returned within 30 days of delivery.",\n  messages: [{ role: "user", content: "Can I return unworn shoes after 20 days?" }]\n});\nconsole.log(reply);\n'
+    };
+  </script>
+  <script src="../runner.js"></script>
+  <script src="../editor.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/design-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/00-ai-kit.js"></script>
+  <script src="lessons/ch01-foundations/01-what-is-ai-engineering.js"></script>
+  <script src="lessons/ch01-foundations/02-anatomy-llm-app.js"></script>
+  <script src="lessons/ch01-foundations/03-framing-ai-features.js"></script>
+  <script src="lessons/ch01-foundations/04-choosing-a-model.js"></script>
+  <script src="lessons/ch01-foundations/05-quality-latency-cost.js"></script>
+  <script src="lessons/ch02-llms/01-tokens.js"></script>
+  <script src="lessons/ch02-llms/02-embeddings.js"></script>
+  <script src="lessons/ch02-llms/03-attention.js"></script>
+  <script src="lessons/ch02-llms/04-training-llms.js"></script>
+  <script src="lessons/ch02-llms/05-decoding-sampling.js"></script>
+  <script src="lessons/ch02-llms/06-context-hallucination.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script src="../python/visuals/kit.js"></script>
+  <script src="../design-kit/core.js"></script>
+  <script src="../design-kit/canvas.js"></script>
+  <script src="../design-kit/lab.js"></script>
+  <script src="../design-kit/story.js"></script>
+  <script src="../design-kit/exercises.js"></script>
+  <script src="../system-design/visuals/sd-kit.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/widgets-ch1.js"></script>
+  <script src="visuals/widgets-ch2.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>

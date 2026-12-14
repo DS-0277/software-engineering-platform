@@ -40,7 +40,16 @@ window.LIBRARY_SECTIONS = [
       }
     ]
   },
-  { id: 'ai', title: 'AI Engineering', blurb: 'Build products with large language models: prompts, tools, retrieval and evaluation.', courses: [] },
+  {
+    id: 'ai', title: 'AI Engineering', blurb: 'Build products with large language models: prompts, tools, retrieval and evaluation.',
+    courses: [
+      {
+        id: 'ai-engineering', title: 'AI Engineering', badge: 'AI', color: 0xc8611f,
+        blurb: 'Build real products on large language models: how they work, prompting, retrieval, tools, agents, evaluation and shipping, with 3D scenes, live widgets and a built-in toy model (no API key needed). Chapters 1 and 2 ready.',
+        href: '../ai-engineering/index.html', ready: true
+      }
+    ]
+  },
   { id: 'ml', title: 'Machine Learning Engineering', short: 'Machine Learning', blurb: 'Train, ship and monitor machine learning models.', courses: [] },
   { id: 'data-science', title: 'Data Analytics & Data Science', short: 'Data Analytics & Science', blurb: 'Ask questions of data, find patterns and tell the story.', courses: [] },
   { id: 'data-eng', title: 'Data Engineering', blurb: 'Pipelines, warehouses and the plumbing that moves data.', courses: [] },

@@ -11,10 +11,12 @@
  *     but the ORDER of events is exactly like a real browser
  *   - Date.now() and performance.now() that follow that virtual clock
  *   - fetch() that talks to a pretend server at https://api.example.com
+ *   - a course's prelude (window.COURSE_PRELUDE), run just before the learner's code
  */
 function __sandboxRun(payload) {
   var code = payload.code;
   var tests = payload.tests || '';
+  var prelude = payload.prelude || '';   // a course's own helpers (for example the AI course's toy model kit), defined before the learner's code
   var logs = [];
   var markIndex = null;
   var started = false;
@@ -407,7 +409,7 @@ function __sandboxRun(payload) {
       atBarrier = true;
       return new Promise(function (resolve) { barrierResolve = resolve; });
     };
-    var body = code;
+    var body = (prelude ? prelude + '\n;' : '') + code;
     if (tests) {
       body += '\n;await __h.barrier();\n;await (async function(){ var test=__h.test, assertEqual=__h.assertEqual, assert=__h.assert, assertThrows=__h.assertThrows, assertRejects=__h.assertRejects, output=__h.output, source=__h.source, sleep=__h.sleep;\n' +
         tests + '\n;await __h.flush();\n})();';
@@ -453,7 +455,7 @@ function __sandboxRun(payload) {
 /* Browser side: run inside a Web Worker with a 3 second time limit. */
 function runCode(code, tests, timeLimit) {
   if (typeof timeLimit !== 'number') timeLimit = 3000;   // app.js passes an options object here
-  var payload = { code: code, tests: tests || '' };
+  var payload = { code: code, tests: tests || '', prelude: (typeof window !== 'undefined' && window.COURSE_PRELUDE) || '' };
   return new Promise(function (resolve) {
     var worker = null, url = null, done = false, timer = null;
     function finish(res) {
