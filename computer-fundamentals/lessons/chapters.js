@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'The CPU',
     summary: 'How a processor really works: the parts of a core and the fetch, decode and execute cycle, clock speed, IPC, boost, power, heat and throttling, cores, threads and hyper-threading with Amdahl\'s law, the L1, L2 and L3 caches, pipelining and branch prediction, and the x86, ARM, Apple Silicon and RISC-V instruction sets.',
     lessons: ['inside-the-cpu', 'clock-and-performance', 'cores-and-threads', 'cpu-cache', 'pipelining', 'instruction-sets']
+  },
+  {
+    id: 'processing-units',
+    title: 'Other Processing Units',
+    summary: 'The specialists beside the CPU: the GPU and its graphics pipeline, VRAM, integrated versus dedicated graphics and unified memory, GPUs for AI and other general computing, NPUs, TPUs and low-precision AI maths, and systems on a chip, FPGAs and ASICs.',
+    lessons: ['the-gpu', 'vram-and-graphics', 'gpu-computing', 'npus-and-accelerators', 'soc-fpga-asic']
   }
 ];

@@ -48,4 +48,13 @@
   w('pipelining', 'Branch prediction', 'branch-predictor', 'A 2-bit branch predictor', 'Pick a branch pattern and step through. Watch the counter learn, and see which patterns fool it.');
   w('instruction-sets', 'CISC and RISC', 'isa-compare', 'One function, three instruction sets', 'The same C function compiled for x86-64, ARM64 and RISC-V, with the real machine-code bytes.');
   w('instruction-sets', 'RISC-V and encoding', 'riscv-encoder', 'Build a RISC-V instruction', 'Pick an operation and registers, and watch the 32 bits being assembled.');
+  // Chapter 5: Other Processing Units
+  w('the-gpu', 'CPU versus GPU', 'cpu-gpu-race', 'CPU versus GPU: colour every pixel', 'Both must colour the same image. Who finishes first?');
+  w('the-gpu', 'The graphics pipeline', 'graphics-pipeline', 'From triangle to pixels', 'Step through the pipeline on a tiny 16 × 16 screen.');
+  w('vram-and-graphics', 'What fills VRAM', 'vram-budget', 'Will it fit in VRAM?', 'Pick a resolution and a card, then turn up the textures or add an AI model.');
+  w('vram-and-graphics', 'Anatomy of a graphics card', 'gpu-card-3d', 'Inside a graphics card', 'Slide to take it apart, then click the parts.');
+  w('gpu-computing', 'Why AI runs on GPUs', 'matmul-grid', 'Multiplying matrices', 'Compare one core, eight cores and a GPU filling the result matrix.');
+  w('gpu-computing', 'When the GPU is not worth it', 'gpu-offload', 'When does the GPU win?', 'Change the copy cost and see where the GPU starts to beat the CPU.');
+  w('npus-and-accelerators', 'Low precision and quantisation', 'quantize-lab', 'Quantisation lab', 'Switch formats to see the size of a 7-billion-parameter model and how far the weights move.');
+  w('soc-fpga-asic', 'What is inside an SoC', 'soc-3d', 'A phone chip at work', 'Pick a task to see which blocks wake up. Click a block for details.');
 })();
