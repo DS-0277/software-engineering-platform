@@ -19,5 +19,11 @@ window.CHAPTERS = [
     title: 'Logic and Circuits',
     summary: 'How switches become a computer: Boolean logic and truth tables, transistors and the CMOS gates built from them, adders that do arithmetic with gates, and latches, flip-flops and registers that remember, kept in step by the clock.',
     lessons: ['boolean-logic', 'transistors-and-gates', 'adders', 'memory-circuits']
+  },
+  {
+    id: 'cpu',
+    title: 'The CPU',
+    summary: 'How a processor really works: the parts of a core and the fetch, decode and execute cycle, clock speed, IPC, boost, power, heat and throttling, cores, threads and hyper-threading with Amdahl\'s law, the L1, L2 and L3 caches, pipelining and branch prediction, and the x86, ARM, Apple Silicon and RISC-V instruction sets.',
+    lessons: ['inside-the-cpu', 'clock-and-performance', 'cores-and-threads', 'cpu-cache', 'pipelining', 'instruction-sets']
   }
 ];

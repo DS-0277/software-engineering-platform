@@ -35,4 +35,17 @@
   w('adders', 'Ripple-carry adders', 'ripple-adder-3d', 'An 8-bit ripple-carry adder', 'Choose two numbers and press Add. Watch the carry travel from right to left.');
   w('memory-circuits', 'Feedback: a circuit that remembers', 'sr-latch', 'An SR latch', 'Set, release, reset and release. The value stays when both inputs are 0.');
   w('memory-circuits', 'Flip-flops', 'clock-timing', 'Latch or flip-flop?', 'Click the D row to change the data. Compare when each one changes.');
+  // Chapter 4: The CPU
+  w('inside-the-cpu', 'The parts of a CPU core', 'register-cpu', 'A register CPU with flags', 'Pick a program and step through it. Watch the PC, the registers and the Z and N flags change.');
+  w('inside-the-cpu', 'A real processor chip', 'cpu-die-3d', 'Inside a processor package', 'Lift the lid, then click a block on the die.');
+  w('clock-and-performance', 'Instructions per cycle', 'perf-calculator', 'Clock × IPC: which chip wins?', 'Set the clock, IPC and cores of two chips, and switch between a one-thread job and a job that uses every core.');
+  w('clock-and-performance', 'Power and heat', 'thermal-throttle', 'Boost, heat and throttling', 'The same chip with three kinds of cooling. Watch how long it can hold its boost clock.');
+  w('cores-and-threads', 'Hyper-threading', 'cores-threads-3d', 'Four cores, with and without SMT', 'Switch SMT on and off. The small cubes are each core\'s execution units.');
+  w('cores-and-threads', "Amdahl's law", 'amdahl-lab', "Amdahl's law", 'Change how much of the job is parallel and how many cores you have.');
+  w('cpu-cache', 'Levels: L1, L2 and L3', 'cache-ladder-3d', 'How far away is the data?', 'Send a request to each level and compare the round trips, in real time and on a human scale.');
+  w('cpu-cache', 'How a cache finds data', 'cache-sim', 'A cache, access by access', 'Pick an access pattern and a cache shape, then step through. Green squares are hits, orange are misses.');
+  w('pipelining', 'A five-stage pipeline', 'pipeline-lab', 'Pipeline lab', 'Compare no pipelining with a five-stage pipeline, and switch forwarding on and off.');
+  w('pipelining', 'Branch prediction', 'branch-predictor', 'A 2-bit branch predictor', 'Pick a branch pattern and step through. Watch the counter learn, and see which patterns fool it.');
+  w('instruction-sets', 'CISC and RISC', 'isa-compare', 'One function, three instruction sets', 'The same C function compiled for x86-64, ARM64 and RISC-V, with the real machine-code bytes.');
+  w('instruction-sets', 'RISC-V and encoding', 'riscv-encoder', 'Build a RISC-V instruction', 'Pick an operation and registers, and watch the 32 bits being assembled.');
 })();
