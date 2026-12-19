@@ -57,4 +57,11 @@
   w('gpu-computing', 'When the GPU is not worth it', 'gpu-offload', 'When does the GPU win?', 'Change the copy cost and see where the GPU starts to beat the CPU.');
   w('npus-and-accelerators', 'Low precision and quantisation', 'quantize-lab', 'Quantisation lab', 'Switch formats to see the size of a 7-billion-parameter model and how far the weights move.');
   w('soc-fpga-asic', 'What is inside an SoC', 'soc-3d', 'A phone chip at work', 'Pick a task to see which blocks wake up. Click a block for details.');
+  // Chapter 6: Memory
+  w('ram', 'Channels and bandwidth', 'ram-bandwidth', 'Speed, channels and latency', 'Pick a memory kit and how many channels are filled.');
+  w('ram', 'How RAM is packaged', 'dimm-3d', 'Memory modules', 'Switch between a desktop stick, a laptop stick and soldered memory. Click the parts.');
+  w('memory-hierarchy', 'The levels', 'memory-pyramid', 'The memory pyramid', 'Switch what the labels show, and click a level.');
+  w('virtual-memory', 'The page table, the MMU and the TLB', 'page-table-sim', 'Two processes, one RAM', 'Choose a process and slide the virtual address. Watch the page table and the TLB.');
+  w('swap-and-oom', 'When RAM fills up', 'memory-pressure', 'Fill up the RAM', 'Open apps on an 8 GB laptop and watch compression, swap and memory pressure.');
+  w('stack-and-heap', 'The heap', 'stack-heap-viz', 'Stack, heap and garbage', 'Step through a small program and watch frames and objects come and go.');
 })();

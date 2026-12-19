@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Other Processing Units',
     summary: 'The specialists beside the CPU: the GPU and its graphics pipeline, VRAM, integrated versus dedicated graphics and unified memory, GPUs for AI and other general computing, NPUs, TPUs and low-precision AI maths, and systems on a chip, FPGAs and ASICs.',
     lessons: ['the-gpu', 'vram-and-graphics', 'gpu-computing', 'npus-and-accelerators', 'soc-fpga-asic']
+  },
+  {
+    id: 'memory',
+    title: 'Memory',
+    summary: 'Working memory from the chip to the program: RAM types, DDR speeds, channels and latency, the memory hierarchy from registers to the cloud, virtual memory, pages and page tables, swap, compression and running out of memory, and how programs use the stack and the heap (and leak memory).',
+    lessons: ['ram', 'memory-hierarchy', 'virtual-memory', 'swap-and-oom', 'stack-and-heap']
   }
 ];
