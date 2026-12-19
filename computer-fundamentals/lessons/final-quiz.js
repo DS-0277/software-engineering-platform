@@ -1,5 +1,5 @@
 /*
- * The Computer Fundamentals final exam (grows as chapters are added; Chapters 1 and 2 so far).
+ * The Computer Fundamentals final exam (grows as chapters are added; Chapters 1 to 3 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -30,6 +30,15 @@ window.FINAL_QUIZ = {
     { q: 'A raw 1000 × 1000 image with 3 bytes per pixel is about…', options: ['3 KB', '1 MB', '3 MB', '3 GB'], answer: 2, explain: '3,000,000 bytes.' },
     { q: 'Which format would you use for a screenshot of text?', options: ['JPEG', 'MP3', 'PNG', 'H.264'], answer: 2, explain: 'Lossless keeps sharp edges.' },
     { q: 'In 8-bit two\'s complement, 10000000 is…', options: ['128', '−0', '−128', '−1'], answer: 2, explain: 'The top bit is worth −128.' },
-    { q: 'Why should money not be stored in floating point?', options: ['Floats are slow', 'Decimal fractions like 0.1 cannot be stored exactly, so totals drift', 'Floats cannot be negative', 'Banks forbid it'], answer: 1, explain: 'Use integer cents or a decimal type.' }
+    { q: 'Why should money not be stored in floating point?', options: ['Floats are slow', 'Decimal fractions like 0.1 cannot be stored exactly, so totals drift', 'Floats cannot be negative', 'Banks forbid it'], answer: 1, explain: 'Use integer cents or a decimal type.' },
+    // Chapter 3: Logic and Circuits
+    { q: 'A XOR B is 1 when…', options: ['Both are 1', 'The inputs are different', 'Both are 0', 'Always'], answer: 1, explain: 'Exclusive or.' },
+    { q: 'NOT (A AND B) is the same as…', options: ['NOT A AND NOT B', 'NOT A OR NOT B', 'A OR B', 'A XOR B'], answer: 1, explain: 'De Morgan\'s law.' },
+    { q: 'An nMOS transistor conducts when its gate is…', options: ['0', '1', 'Disconnected', 'Hot'], answer: 1, explain: 'pMOS is the opposite.' },
+    { q: 'Why is NAND the favourite gate in chips?', options: ['It is the only gate', 'It is cheap (4 transistors) and can build every other gate', 'It never switches', 'It stores data'], answer: 1, explain: 'Universal and cheap in CMOS.' },
+    { q: 'A half adder\'s outputs are…', options: ['sum = A AND B, carry = A OR B', 'sum = A XOR B, carry = A AND B', 'sum = A OR B, carry = NOT A', 'sum = NOT B, carry = A'], answer: 1, explain: 'Compare with the truth table of one binary column.' },
+    { q: 'What makes a circuit able to remember a bit?', options: ['A faster clock', 'Feedback: outputs wired back into inputs, as in a latch', 'More XOR gates', 'A bigger power supply'], answer: 1, explain: 'Cross-coupled gates hold their state.' },
+    { q: 'A D flip-flop captures its input…', options: ['Continuously', 'On the rising edge of the clock', 'Only at power-on', 'When the output is 0'], answer: 1, explain: 'Like a photo taken on the beat.' },
+    { q: 'Main memory (RAM sticks) uses…', options: ['SRAM: 6 transistors per bit', 'DRAM: 1 transistor and a capacitor per bit, refreshed regularly', 'Flip-flops', 'Flash'], answer: 1, explain: 'Dense and cheap; caches use SRAM.' }
   ]
 };

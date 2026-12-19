@@ -26,4 +26,13 @@
   w('media-encoding', 'Sound as samples', 'sampling-lab', 'The sampling lab', 'Change how often and how precisely the wave is measured. The orange line is what a computer would store.');
   w('negative-and-decimal-numbers', "Negative numbers: two's complement", 'number-wheel', 'The 4-bit number wheel', 'Step around the wheel and watch where it overflows. Switch between signed and unsigned.');
   w('negative-and-decimal-numbers', 'Why 0.1 + 0.2 is not 0.3', 'float-explorer', 'Inside a floating-point number', 'Pick a sample or type a number. See its 64 bits and the value that is really stored.');
+
+  // Chapter 3: Logic and Circuits
+  w('boolean-logic', 'Truth tables', 'gate-playground', 'Gate playground', 'Pick a gate and flip the inputs. The truth table highlights the row you are on. The last tab checks De Morgan\'s law.');
+  w('transistors-and-gates', 'A switch controlled by electricity', 'transistor-3d', 'A transistor, close up', 'Slide the gate voltage and watch the channel open. Switch between the two kinds.');
+  w('transistors-and-gates', 'Two kinds, working as a pair', 'cmos-gates', 'Gates made of transistors', 'Flip the inputs and see which transistors conduct.');
+  w('adders', 'The full adder', 'full-adder-circuit', 'A full adder', 'Flip A, B and the carry-in. Orange wires carry a 1.');
+  w('adders', 'Ripple-carry adders', 'ripple-adder-3d', 'An 8-bit ripple-carry adder', 'Choose two numbers and press Add. Watch the carry travel from right to left.');
+  w('memory-circuits', 'Feedback: a circuit that remembers', 'sr-latch', 'An SR latch', 'Set, release, reset and release. The value stays when both inputs are 0.');
+  w('memory-circuits', 'Flip-flops', 'clock-timing', 'Latch or flip-flop?', 'Click the D row to change the data. Compare when each one changes.');
 })();
