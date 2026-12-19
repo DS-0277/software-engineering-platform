@@ -89,6 +89,12 @@ Lessons live in `sql/lessons/chN-*/NN-*.js`, with SQL written as `` sql`...` ``.
 - Built on the same design kit as Software Architecture, plus `system-design/visuals/sd-kit.js` (tabs, sliders, stat tiles and charts for the 2D widgets). Most chapters have 3D step-by-step scenes (`DK.story`) in the shared warm style.
 - Lessons live in `system-design/lessons/chNN-*/NN-*.js`; widgets in `system-design/visuals/widgets-chN.js`, placed by `system-design/visuals/visuals.js`. After adding a file run `node tools/design-index.js`; `node tests/verify-design.js` checks both design courses.
 
+## The Computer Fundamentals course
+`computer-fundamentals/index.html` opens **Computer Fundamentals**, on the "Miscellaneous" shelf. It teaches how computers really work, from bits and transistors to operating systems and browsers, for complete beginners. Chapters 1 and 2 are ready (How a Computer Works; Binary and Data); 17 chapters and a final exam are planned. Databases and networking are only touched lightly, since they get their own courses.
+
+- Built on the design-course engine (design kit exercise kinds, `DK.story` 3D scenes, `sd-kit.js` tabs and sliders) in the warm theme. `computer-fundamentals/lessons/00-cf-kit.js` is the toy computer kit: a 100-cell stored-program machine with its own assembly language, plus text and byte helpers, available as the global `CF` in learner code and as `window.CFKIT` in widgets. `computer-fundamentals/visuals/cf-3d.js` has the course's 3D helpers.
+- Lessons live in `computer-fundamentals/lessons/chNN-*/NN-*.js`; widgets in `computer-fundamentals/visuals/widgets-chN.js`, placed by `computer-fundamentals/visuals/visuals.js`. After adding a file run `node tools/design-index.js`; `node tests/verify-design.js` checks it with the other design-engine courses.
+
 ## Folder layout
 - `Software Engineering Platform.app` - Mac launcher that opens this folder's `library/index.html` in your default browser (keep it inside this folder; it shows an alert if the library is missing)
 - `index.html` - the front door: forwards straight to `library/index.html`, same as the app

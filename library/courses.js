@@ -79,5 +79,14 @@ window.LIBRARY_SECTIONS = [
   },
   { id: 'business', title: 'Business Concepts', blurb: 'How companies work: strategy, finance, marketing and the products they sell.', courses: [] },
   { id: 'robotics', title: 'Robotics, Drones, IoT & Autonomous Systems', wrap: true, blurb: 'Software that moves, senses and decides: robots, drones, connected devices and self-driving systems.', courses: [] },
-  { id: 'misc', title: 'Miscellaneous', blurb: 'Everything else worth learning.', courses: [] }
+  {
+    id: 'misc', title: 'Miscellaneous', blurb: 'Everything else worth learning.',
+    courses: [
+      {
+        id: 'computer-fundamentals', title: 'Computer Fundamentals', badge: 'CF', color: 0x5d7a34,
+        blurb: 'How computers really work: bits and binary, the CPU, memory, storage, operating systems, compilers, virtual machines and browsers, with 3D scenes, live widgets and a toy computer you can program. Chapters 1 and 2 ready.',
+        href: '../computer-fundamentals/index.html', ready: true
+      }
+    ]
+  }
 ];
