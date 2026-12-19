@@ -64,4 +64,14 @@
   w('virtual-memory', 'The page table, the MMU and the TLB', 'page-table-sim', 'Two processes, one RAM', 'Choose a process and slide the virtual address. Watch the page table and the TLB.');
   w('swap-and-oom', 'When RAM fills up', 'memory-pressure', 'Fill up the RAM', 'Open apps on an 8 GB laptop and watch compression, swap and memory pressure.');
   w('stack-and-heap', 'The heap', 'stack-heap-viz', 'Stack, heap and garbage', 'Step through a small program and watch frames and objects come and go.');
+  // Chapter 7: Storage
+  w('hdd-and-ssd', 'How a hard disk works', 'hdd-3d', 'A hard disk at work', 'Compare reading eight small scattered files with one file stored in a continuous run.');
+  w('hdd-and-ssd', 'How an SSD works', 'ssd-3d', 'Inside an SSD', 'Switch between an M.2 NVMe stick and a 2.5-inch SATA SSD. Click the parts.');
+  w('flash-memory', 'SLC, MLC, TLC and QLC', 'cell-levels', 'How many levels can one cell hold?', 'Switch the cell type and add wear. Watch the gaps between levels shrink.');
+  w('flash-memory', 'Pages, blocks and erase', 'flash-blocks', 'Pages, blocks and garbage collection', 'Write, edit and delete files, then clean up. Try it with TRIM on and off.');
+  w('storage-speed', 'Sequential versus random', 'drive-compare', 'Five drives, three jobs', 'Pick a job and race the drives.');
+  w('storage-speed', 'IOPS, latency and queue depth', 'iops-lab', 'Block size and queue depth', 'Slide the block size and the number of requests in flight.');
+  w('file-systems', 'Fragmentation', 'fs-blocks', 'Files, blocks and fragments', 'Save, grow and delete files, then defragment. Switch between a hard disk and an SSD.');
+  w('partitions-and-raid', 'RAID levels', 'raid-lab', 'RAID: fail a drive', 'Pick a RAID level, then click drives to make them fail.');
+  w('backups', 'The 3-2-1 rule', 'backup-scenarios', 'Which copy survives?', 'Pick a backup setup and a disaster.');
 })();

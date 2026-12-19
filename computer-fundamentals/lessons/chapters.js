@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Memory',
     summary: 'Working memory from the chip to the program: RAM types, DDR speeds, channels and latency, the memory hierarchy from registers to the cloud, virtual memory, pages and page tables, swap, compression and running out of memory, and how programs use the stack and the heap (and leak memory).',
     lessons: ['ram', 'memory-hierarchy', 'virtual-memory', 'swap-and-oom', 'stack-and-heap']
+  },
+  {
+    id: 'storage',
+    title: 'Storage',
+    summary: 'Where files live when the power is off: hard disks and SSDs, SATA and NVMe, how flash memory stores bits and wears out, sequential and random speed, IOPS and queue depth, file systems (NTFS, APFS, ext4, FAT32, exFAT), partitions, formatting and RAID, and backups that actually save you.',
+    lessons: ['hdd-and-ssd', 'flash-memory', 'storage-speed', 'file-systems', 'partitions-and-raid', 'backups']
   }
 ];
