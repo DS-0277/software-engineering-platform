@@ -31,5 +31,41 @@ window.CHAPTERS = [
     title: 'Other Processing Units',
     summary: 'The specialists beside the CPU: the GPU and its graphics pipeline, VRAM, integrated versus dedicated graphics and unified memory, GPUs for AI and other general computing, NPUs, TPUs and low-precision AI maths, and systems on a chip, FPGAs and ASICs.',
     lessons: ['the-gpu', 'vram-and-graphics', 'gpu-computing', 'npus-and-accelerators', 'soc-fpga-asic']
+  },
+  {
+    id: 'memory',
+    title: 'Memory',
+    summary: 'Working memory from the chip to the program: RAM types, DDR speeds, channels and latency, the memory hierarchy from registers to the cloud, virtual memory, pages and page tables, swap, compression and running out of memory, and how programs use the stack and the heap (and leak memory).',
+    lessons: ['ram', 'memory-hierarchy', 'virtual-memory', 'swap-and-oom', 'stack-and-heap']
+  },
+  {
+    id: 'storage',
+    title: 'Storage',
+    summary: 'Where files live when the power is off: hard disks and SSDs, SATA and NVMe, how flash memory stores bits and wears out, sequential and random speed, IOPS and queue depth, file systems (NTFS, APFS, ext4, FAT32, exFAT), partitions, formatting and RAID, and backups that actually save you.',
+    lessons: ['hdd-and-ssd', 'flash-memory', 'storage-speed', 'file-systems', 'partitions-and-raid', 'backups']
+  },
+  {
+    id: 'motherboard',
+    title: 'Motherboard, Buses and Ports',
+    summary: 'How the parts connect and start: the motherboard and its form factors, buses and PCI Express lanes, BIOS, UEFI, Secure Boot and the boot sequence, USB, USB-C and Thunderbolt, HDMI, DisplayPort, Ethernet and audio ports, and power supplies, chargers and batteries.',
+    lessons: ['the-motherboard', 'pcie-and-buses', 'firmware-and-boot', 'usb-and-thunderbolt', 'video-network-audio', 'power']
+  },
+  {
+    id: 'devices',
+    title: 'Input, Output and Devices',
+    summary: 'How the computer meets the world: keyboards, mice and touchpads, displays from pixels to OLED and refresh rates, touchscreens, cameras and phone sensors, printers, speakers and other output, and how the operating system talks to every device with drivers, interrupts and DMA.',
+    lessons: ['keyboards-and-mice', 'displays', 'touch-and-sensors', 'printers-and-output', 'drivers-and-interrupts']
+  },
+  {
+    id: 'os-core',
+    title: 'Operating System Core Concepts',
+    summary: 'What the operating system really does: the kernel, user mode and system calls, processes and threads, scheduling and context switches, the file tree, users and permissions, race conditions, locks and deadlock, and the shell and terminal.',
+    lessons: ['what-an-os-does', 'processes-and-threads', 'scheduling', 'users-and-permissions', 'concurrency', 'shell-and-terminal']
+  },
+  {
+    id: 'os-tour',
+    title: 'A Tour of Operating Systems',
+    summary: 'The systems you will actually meet: the Unix and Windows NT families, then Windows, macOS, Linux, Android and iOS in turn, with their folders, apps, settings, security and tools, and how to work across them and choose between them.',
+    lessons: ['os-family-tree', 'windows-tour', 'macos-tour', 'linux-tour', 'mobile-os', 'choosing-an-os']
   }
 ];

@@ -33,6 +33,7 @@
       o.material.transparent = opacity < 1;
       o.material.opacity = opacity;
       o.material.depthWrite = opacity >= 1;
+      o.material.needsUpdate = true;
     });
   };
   CFV.picker = function (S, list, onPick) {

@@ -57,4 +57,56 @@
   w('gpu-computing', 'When the GPU is not worth it', 'gpu-offload', 'When does the GPU win?', 'Change the copy cost and see where the GPU starts to beat the CPU.');
   w('npus-and-accelerators', 'Low precision and quantisation', 'quantize-lab', 'Quantisation lab', 'Switch formats to see the size of a 7-billion-parameter model and how far the weights move.');
   w('soc-fpga-asic', 'What is inside an SoC', 'soc-3d', 'A phone chip at work', 'Pick a task to see which blocks wake up. Click a block for details.');
+  // Chapter 6: Memory
+  w('ram', 'Channels and bandwidth', 'ram-bandwidth', 'Speed, channels and latency', 'Pick a memory kit and how many channels are filled.');
+  w('ram', 'How RAM is packaged', 'dimm-3d', 'Memory modules', 'Switch between a desktop stick, a laptop stick and soldered memory. Click the parts.');
+  w('memory-hierarchy', 'The levels', 'memory-pyramid', 'The memory pyramid', 'Switch what the labels show, and click a level.');
+  w('virtual-memory', 'The page table, the MMU and the TLB', 'page-table-sim', 'Two processes, one RAM', 'Choose a process and slide the virtual address. Watch the page table and the TLB.');
+  w('swap-and-oom', 'When RAM fills up', 'memory-pressure', 'Fill up the RAM', 'Open apps on an 8 GB laptop and watch compression, swap and memory pressure.');
+  w('stack-and-heap', 'The heap', 'stack-heap-viz', 'Stack, heap and garbage', 'Step through a small program and watch frames and objects come and go.');
+  // Chapter 7: Storage
+  w('hdd-and-ssd', 'How a hard disk works', 'hdd-3d', 'A hard disk at work', 'Compare reading eight small scattered files with one file stored in a continuous run.');
+  w('hdd-and-ssd', 'How an SSD works', 'ssd-3d', 'Inside an SSD', 'Switch between an M.2 NVMe stick and a 2.5-inch SATA SSD. Click the parts.');
+  w('flash-memory', 'SLC, MLC, TLC and QLC', 'cell-levels', 'How many levels can one cell hold?', 'Switch the cell type and add wear. Watch the gaps between levels shrink.');
+  w('flash-memory', 'Pages, blocks and erase', 'flash-blocks', 'Pages, blocks and garbage collection', 'Write, edit and delete files, then clean up. Try it with TRIM on and off.');
+  w('storage-speed', 'Sequential versus random', 'drive-compare', 'Five drives, three jobs', 'Pick a job and race the drives.');
+  w('storage-speed', 'IOPS, latency and queue depth', 'iops-lab', 'Block size and queue depth', 'Slide the block size and the number of requests in flight.');
+  w('file-systems', 'Fragmentation', 'fs-blocks', 'Files, blocks and fragments', 'Save, grow and delete files, then defragment. Switch between a hard disk and an SSD.');
+  w('partitions-and-raid', 'RAID levels', 'raid-lab', 'RAID: fail a drive', 'Pick a RAID level, then click drives to make them fail.');
+  w('backups', 'The 3-2-1 rule', 'backup-scenarios', 'Which copy survives?', 'Pick a backup setup and a disaster.');
+  // Chapter 8: Motherboard, buses and ports
+  w('the-motherboard', 'The main parts', 'motherboard-3d', 'A motherboard, part by part', 'Switch between ATX, Micro-ATX and Mini-ITX. Click any part.');
+  w('pcie-and-buses', 'From parallel to serial', 'serial-parallel', 'Why fast links are serial', 'Turn up the clock speed and watch the parallel bits drift apart.');
+  w('pcie-and-buses', 'Slots and lane budgets', 'lane-map', 'Sharing out the CPU\'s lanes', 'Pick a PCIe generation, then add a second SSD or graphics card.');
+  w('firmware-and-boot', 'The boot sequence', 'boot-sequence', 'From power button to login', 'Pick a problem, press the power button, and see where the start-up stops.');
+  w('usb-and-thunderbolt', 'USB speeds and names', 'usb-chain', 'The slowest link wins', 'Choose the port, the cable and the drive, and see how long a copy takes.');
+  w('usb-and-thunderbolt', 'Power Delivery and charging', 'pd-charger', 'How USB-C chargers negotiate', 'Pick a charger, a device and a cable.');
+  w('video-network-audio', 'How much bandwidth a screen needs', 'display-bandwidth', 'Will this screen fit down the cable?', 'Pick a resolution, refresh rate and colour depth.');
+  w('power', 'Sizing and efficiency', 'psu-builder', 'Plan a power supply', 'Pick a CPU, a graphics card and an efficiency rating.');
+  // Chapter 9: Input, output and devices
+  w('keyboards-and-mice', 'Inside a keyboard', 'key-matrix', 'A key matrix being scanned', 'Click keys to hold them. Switch layouts, and try three corners of a rectangle with no diodes.');
+  w('displays', 'Pixels and subpixels', 'subpixel-zoom', 'Zoom into a screen', 'Mix a colour with the three subpixels, and zoom in and out.');
+  w('displays', 'Refresh rate and the framebuffer', 'tearing-sim', 'Tearing, V-Sync and adaptive sync', 'Change the game\'s frame rate and the sync mode.');
+  w('displays', 'Panel types', 'panel-3d', 'Inside LCD and OLED panels', 'Pull the layers apart and click them.');
+  w('touch-and-sensors', 'Capacitive touchscreens', 'touch-grid', 'Where is the finger?', 'Click to place fingers on the sensor grid.');
+  w('touch-and-sensors', 'Camera sensors', 'bayer-demo', 'From light to a colour photo', 'Step from the scene to the raw sensor numbers and back to a photo.');
+  w('printers-and-output', 'RGB for screens, CMYK for paper', 'cmyk-mixer', 'Light versus ink', 'Mix a colour and see it as light and as ink.');
+  w('drivers-and-interrupts', 'Polling and interrupts', 'interrupt-vs-poll', 'Checking versus being told', 'Compare polling at different intervals with interrupts.');
+  w('what-an-os-does', 'Kernel and user space', 'syscall-3d', 'A request through the layers', 'Pick a request and watch it cross from the app into the kernel and down to the hardware.');
+  w('processes-and-threads', 'Process states', 'process-states', 'The life of a process', 'Step a process through ready, running, waiting and done.');
+  w('processes-and-threads', 'Creating processes', 'process-tree', 'The process family tree', 'Click a process to see its parent, then end it and see what happens to its children.');
+  w('scheduling', 'Scheduling strategies', 'scheduler-sim', 'Who runs next?', 'Compare three schedulers on the same jobs. Change job lengths, the time slice and the switch cost.');
+  w('users-and-permissions', 'Unix permissions', 'permission-bits', 'rwx, bit by bit', 'Click the boxes to build a permission and see its chmod number.');
+  w('concurrency', 'Race conditions', 'race-sim', 'The lost update', 'Step two threads by hand, then run a thousand random runs with and without a lock.');
+  w('concurrency', 'Deadlock', 'deadlock-sim', 'Stuck forever', 'Two threads, two locks. Try opposite and same lock order.');
+  w('shell-and-terminal', 'Moving around and handling files', 'terminal-sim', 'A safe practice terminal', 'Type real commands into a pretend file system: cd, ls, cat, grep, pipes and >.');
+  w('os-family-tree', 'The Unix branch', 'family-timeline', 'Fifty years of operating systems', 'Click a system to see where it came from. Dashed lines mean shared ideas rather than shared code.');
+  w('os-family-tree', 'Kernel versus the rest', 'os-stack-3d', 'Six systems, three kernels', 'Each stack is kernel, libraries and what you see. Pick a kernel to find the systems built on it.');
+  w('windows-tour', 'Drives, paths and system folders', 'folder-map', 'The main folders on each system', 'Click a folder to see its full path and what lives there.');
+  w('macos-tour', 'Apps, bundles and installing', 'app-bundle', 'Inside a Mac app', 'Open an app bundle like Finder\'s Show Package Contents, then uninstall it and see what stays behind.');
+  w('linux-tour', 'Package managers and dependencies', 'apt-sim', 'A package manager at work', 'Install, remove and autoremove packages and watch the dependency graph.');
+  w('mobile-os', 'Sandboxes and permissions', 'phone-sandbox-3d', 'Every app in its own box', 'Pick what an app tries to do and see the sandbox and permissions decide.');
+  w('mobile-os', 'Battery and background limits', 'battery-sim', 'Why phones stop apps in the background', 'A rough model of a day\'s battery: compare apps polling with push notifications and deep sleep.');
+  w('choosing-an-os', 'The same task, five ways', 'same-task', 'One task, five systems', 'Pick a task and see how to do it on each system.');
+  w('choosing-an-os', 'Small differences, real bugs', 'portability-check', 'Will this file name work everywhere?', 'Type a file name (and optionally another file in the same folder) and check it on each system.');
 })();
