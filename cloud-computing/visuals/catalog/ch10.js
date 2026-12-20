@@ -52,4 +52,30 @@ window.cloudLabs.push({
     6,
     "Smaller media saves $4.80 on this delivery leg before encoding costs."
   ]
+}, {
+  id: "finops",
+  title: "FinOps: tagging, budgets and rightsizing",
+  scene: "fleet",
+  x: "Instances",
+  y: "Idle or unused (%)",
+  unit: "wasted instances",
+  a: 50,
+  b: 30,
+  maxA: 120,
+  maxB: 100,
+  path: ["Tag", "Find waste", "Rightsize"],
+  expr: "a*b/100",
+  rule: "Multiply the inputs and divide by 100",
+  tryIt: "Start with 50 instances, 30% idle. Schedule dev machines off at night and bring idle down to 10%.",
+  guide: [
+    "Tags tell you who owns each instance.",
+    "Utilization shows which ones sit idle.",
+    "Rightsizing and schedules turn waste into savings."
+  ],
+  trial: [
+    "Schedule dev off",
+    50,
+    10,
+    "At 10% idle only 5 instances’ worth is wasted, saving 10 instances of spend every hour."
+  ]
 });

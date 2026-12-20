@@ -52,4 +52,30 @@ window.cloudLabs.push({
     5,
     "The larger allowance permits five times as many failures in the same window."
   ]
+}, {
+  id: "alerting",
+  title: "Alerting, on-call and incident response",
+  scene: "orbit",
+  x: "Observed failures per thousand",
+  y: "Allowed failures per thousand",
+  unit: "× burn rate",
+  a: 10,
+  b: 1,
+  maxA: 50,
+  maxB: 10,
+  path: ["Symptom", "Burn rate", "Page"],
+  expr: "a/b",
+  rule: "Divide the first input by the second",
+  tryIt: "Start with 10 failures per thousand against an allowance of 1. Then relax the SLO to 5 per thousand and see the burn rate fall.",
+  guide: [
+    "Users feel failures; the alert watches that symptom.",
+    "Burn rate compares the pace of failures with the allowance.",
+    "A high, sustained burn rate pages a human."
+  ],
+  trial: [
+    "Relax the SLO",
+    10,
+    5,
+    "Against a 99.5% target the same failures burn at only 2×. The SLO you choose decides how urgent an incident is."
+  ]
 });

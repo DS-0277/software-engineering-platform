@@ -52,19 +52,19 @@ window.CHAPTERS = [
     id: "cc-9",
     title: "Operating a cloud service",
     summary: "Interpret telemetry, use a reliability target to guide releases and respond to incidents.",
-    lessons: ["traces", "budget"]
+    lessons: ["traces", "budget", "alerting"]
   },
   {
     id: "cc-10",
     title: "Cost and efficiency",
     summary: "Calculate usage charges, compare billing models, avoid waste and run FinOps as a habit.",
-    lessons: ["spend", "egress"]
+    lessons: ["spend", "egress", "finops"]
   },
   {
     id: "cc-11",
     title: "Advanced cloud architecture",
     summary: "Move live systems, reason about consistency across regions, weigh multi-cloud and review designs.",
-    lessons: ["migration", "quorum"]
+    lessons: ["migration", "quorum", "multicloud", "wellarchitected"]
   },
   {
     id: "cc-12",
