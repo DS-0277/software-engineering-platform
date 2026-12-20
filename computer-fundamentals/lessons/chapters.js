@@ -67,5 +67,11 @@ window.CHAPTERS = [
     title: 'A Tour of Operating Systems',
     summary: 'The systems you will actually meet: the Unix and Windows NT families, then Windows, macOS, Linux, Android and iOS in turn, with their folders, apps, settings, security and tools, and how to work across them and choose between them.',
     lessons: ['os-family-tree', 'windows-tour', 'macos-tour', 'linux-tour', 'mobile-os', 'choosing-an-os']
+  },
+  {
+    id: 'translators',
+    title: 'Translators, Compilers and Interpreters',
+    summary: 'How the code people write becomes something a CPU can run: machine code and assembly, assemblers, the stages of a compiler, interpreters and bytecode virtual machines, JIT compilers and garbage collection, and linking, loading and build tools. You will build an assembler, a tiny compiler and a stack VM for the toy computer.',
+    lessons: ['levels-of-language', 'assembly-and-assemblers', 'how-compilers-work', 'interpreters-and-bytecode', 'jit-and-runtimes', 'linking-and-loading']
   }
 ];

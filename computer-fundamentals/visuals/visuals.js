@@ -109,4 +109,13 @@
   w('mobile-os', 'Battery and background limits', 'battery-sim', 'Why phones stop apps in the background', 'A rough model of a day\'s battery: compare apps polling with push notifications and deep sleep.');
   w('choosing-an-os', 'The same task, five ways', 'same-task', 'One task, five systems', 'Pick a task and see how to do it on each system.');
   w('choosing-an-os', 'Small differences, real bugs', 'portability-check', 'Will this file name work everywhere?', 'Type a file name (and optionally another file in the same folder) and check it on each system.');
+  w('levels-of-language', 'Levels of language', 'language-ladder-3d', 'The ladder of languages', 'The same program at four levels, from Python down to the numbers the CPU runs.');
+  w('levels-of-language', 'Three ways to translate', 'translate-race', 'Compile first, or start at once?', 'A rough model of total time for compiled, interpreted and JIT code as the job grows.');
+  w('assembly-and-assemblers', 'How an assembler works', 'assembler-stepper', 'Watch a two-pass assembler', 'Step through pass 1 (symbol table) and pass 2 (machine code), then run the result on the toy computer.');
+  w('how-compilers-work', 'Lexing and parsing', 'parse-tree', 'Tokens and the syntax tree', 'Type an expression and see its tokens and tree, or the error the lexer or parser reports.');
+  w('how-compilers-work', 'Optimisation', 'optimiser', 'What the optimiser does', 'Switch optimisations on and off and watch the loop get cheaper.');
+  w('interpreters-and-bytecode', 'Bytecode and virtual machines', 'stack-vm', 'A stack machine at work', 'An expression is compiled to bytecode; step the virtual machine and watch the stack.');
+  w('jit-and-runtimes', 'Guessing and backing out', 'jit-warmup', 'Warm-up and deoptimisation', 'Time per call for one function under a JIT, and what happens when its types change.');
+  w('jit-and-runtimes', 'Garbage collection', 'gc-heap-3d', 'Mark and sweep', 'Allocate objects, drop a variable, then mark and sweep the heap.');
+  w('linking-and-loading', 'From many files to one program', 'linker-sim', 'The linker joins the pieces', 'Switch object files and libraries in and out and see which links succeed.');
 })();
