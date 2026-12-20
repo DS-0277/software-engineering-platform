@@ -127,6 +127,14 @@ window.FINAL_QUIZ = {
     { q: 'An HttpOnly cookie…', options: ['Is only sent over http', 'Cannot be read by page JavaScript', 'Is deleted at once', 'Is a third-party cookie'], answer: 1, explain: 'Protects session ids from injected scripts.' },
     { q: 'sessionStorage differs from localStorage because…', options: ['It holds more data', 'It belongs to one tab and is deleted when the tab closes', 'It is sent to the server', 'It stores images only'], answer: 1, explain: 'localStorage is shared by tabs and survives restarts.' },
     { q: 'A 304 Not Modified response means…', options: ['The page is missing', 'The browser\'s cached copy is still right, so it reuses it', 'The server crashed', 'Access denied'], answer: 1, explain: 'Checked with an ETag, no download needed.' },
-    { q: 'Progress saved in localStorage will NOT be there when you…', options: ['Restart the computer', 'Open the same site in a different browser or on another device', 'Open a second tab', 'Close the tab'], answer: 1, explain: 'Storage is per browser, per device and per origin.' }
+    { q: 'Progress saved in localStorage will NOT be there when you…', options: ['Restart the computer', 'Open the same site in a different browser or on another device', 'Open a second tab', 'Close the tab'], answer: 1, explain: 'Storage is per browser, per device and per origin.' },
+    { q: 'The internet is…', options: ['The same thing as the web', 'A network of networks that moves packets; the web is one service on it', 'A single company\'s network', 'A satellite system'], answer: 1, explain: 'Email, calls and games use it too.' },
+    { q: 'Why is data sent as packets?', options: ['To make files bigger', 'So links can be shared and packets can route around failures', 'Because of DNS', 'For colours'], answer: 1, explain: 'Packet switching.' },
+    { q: 'What does DNS do?', options: ['Encrypts traffic', 'Turns names like example.com into IP addresses', 'Assigns Wi-Fi channels', 'Stores cookies'], answer: 1, explain: 'Answers are cached for their TTL.' },
+    { q: 'Your laptop has the address 192.168.1.23. Websites see…', options: ['192.168.1.23', 'Your router\'s public address, thanks to NAT', 'No address', 'Your MAC address'], answer: 1, explain: 'Private addresses stay inside the home.' },
+    { q: 'Which suits a live video call better?', options: ['TCP, because every byte must arrive', 'UDP, because late data is useless', 'FTP', 'DNS'], answer: 1, explain: 'TCP suits downloads and pages.' },
+    { q: 'Latency is…', options: ['Data per second', 'The round-trip time for a packet', 'The size of a page', 'Wi-Fi channel width'], answer: 1, explain: 'Limited by distance and the speed of light.' },
+    { q: 'A 404 status code means…', options: ['Server crashed', 'Not found: check the address', 'Success', 'Log in first'], answer: 1, explain: '4xx: check what you sent; 5xx: the server failed.' },
+    { q: 'The HTTPS padlock means…', options: ['The site is honest', 'The connection is encrypted to the site named in the address bar', 'The site is virus-free', 'Nothing'], answer: 1, explain: 'Phishing sites can have padlocks too.' }
   ]
 };

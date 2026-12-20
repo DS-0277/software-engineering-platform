@@ -138,4 +138,13 @@
   w('web-storage', 'localStorage and sessionStorage', 'tabs-storage', 'Two tabs, two kinds of storage', 'Save values in one tab and see what the other tab can read.');
   w('browser-cache', 'Checking: ETags and 304', 'http-cache-sim', 'The cache on your next visit', 'Change the time since your last visit, deploy a new version, and compare fingerprinted names with plain ones.');
   w('saving-progress', 'This course is the example', 'progress-inspector', 'Your own saved progress', 'Read this course\'s real saved data (read only), then see how the loader copes with broken or old data.');
+  w('what-is-the-internet', 'The physical internet', 'internet-path-3d', 'A packet\'s journey', 'Send a photo across the world in packets, then cut an undersea cable and watch them reroute.');
+  w('what-is-the-internet', 'Packets: data in small pieces', 'packet-split', 'Split, send, reassemble', 'Type a message, split it into packets, send them (shuffled, one lost) and put them back together.');
+  w('ip-addresses-and-dns', 'Private addresses and NAT', 'nat-sim', 'Many devices, one public address', 'Send requests from devices at home and watch the router\'s NAT table, then try connecting in from outside.');
+  w('ip-addresses-and-dns', 'DNS: names to numbers', 'dns-lookup', 'A DNS lookup, step by step', 'Follow a lookup from your laptop to the root, .com and example.com servers, then see the cache at work.');
+  w('packets-and-protocols', 'Protocols and layers', 'layers-3d', 'Envelopes inside envelopes', 'Wrap a web request in TCP, IP and Wi-Fi layers, one at a time.');
+  w('packets-and-protocols', 'Bandwidth and latency', 'latency-bandwidth', 'Bandwidth or latency?', 'Change the line speed and the distance to the server and see what each kind of job is waiting on.');
+  w('http-and-https', 'Requests and responses', 'http-explorer', 'Requests and responses', 'Pick a situation and read the real HTTP request and response, with its status code.');
+  w('http-and-https', 'HTTPS: private and proven', 'https-view', 'What HTTPS hides', 'Compare what a snooper on café Wi-Fi sees with HTTP and HTTPS, and check four certificates.');
+  w('home-networks', 'Ethernet and Wi-Fi', 'wifi-house', 'Wi-Fi around the house', 'Choose a band, move the router and add a mesh node to get signal into every room.');
 })();
