@@ -1,0 +1,55 @@
+// 3D labs for chapter 6 · Identity and data protection. The engine is visuals/labs.js; visuals/visuals.js places each lab.
+window.cloudLabs = window.cloudLabs || [];
+window.cloudLabs.push({
+  id: "identity",
+  title: "Roles and temporary access",
+  scene: "orbit",
+  x: "Workloads",
+  y: "Allowed resources each",
+  unit: "access pairs",
+  a: 10,
+  b: 3,
+  maxA: 20,
+  maxB: 10,
+  path: ["Identity", "Role", "Resources"],
+  expr: "a*b",
+  rule: "Multiply the two inputs",
+  tryIt: "Reduce allowed stores while keeping workers fixed. Count distinct identities with equal grants. This measures scope for one action, not overall risk.",
+  guide: [
+    "A workload presents its identity.",
+    "The role grants one action over a set of resources.",
+    "Each permitted identity and resource forms one pair."
+  ],
+  trial: [
+    "Limit the scope",
+    10,
+    1,
+    "Granting one resource per workload removes 20 workload-resource pairs."
+  ]
+}, {
+  id: "recovery",
+  title: "Encryption, backups and recovery",
+  scene: "stack",
+  x: "Snapshot interval (min)",
+  y: "Intervals since last good copy",
+  unit: "minutes of exposure",
+  a: 15,
+  b: 2,
+  maxA: 60,
+  maxB: 6,
+  path: ["Backup", "Gap", "Restore"],
+  expr: "a*b",
+  rule: "Multiply the two inputs",
+  tryIt: "Try one interval and then two. Compare each with a 20-minute RPO assuming no change log.",
+  guide: [
+    "Take a usable snapshot.",
+    "Missing a scheduled copy increases the exposed window.",
+    "The restore point determines which changes survive."
+  ],
+  trial: [
+    "Repair the schedule",
+    15,
+    1,
+    "One interval of exposure fits a 20-minute recovery point objective. Two would exceed it."
+  ]
+});

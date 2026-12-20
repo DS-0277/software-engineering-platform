@@ -175,7 +175,7 @@ async function checkTask(task, label) {
     failures += await require('./verify-sql').verifySql();
   }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
-  for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals']) {
+  for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {
       console.log(`\n---- ${c} course ----`);
       failures += await require('./verify-design').verifyDesignCourse(c);

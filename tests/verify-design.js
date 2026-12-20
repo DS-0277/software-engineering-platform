@@ -1,5 +1,5 @@
 /*
- * Checks the design-engine courses (software-architecture/, system-design/, ai-engineering/, computer-fundamentals/), which use the shared design kit (design-kit/).
+ * Checks the design-engine courses (software-architecture/, system-design/, ai-engineering/, computer-fundamentals/, cloud-computing/), which use the shared design kit (design-kit/).
  *   - index.html loads every lesson file and every visuals file
  *   - every lesson is in a chapter, ids are unique, every quiz question has a valid answer and an explanation
  *   - code exercises: the solution passes every check and the starter does not (same sandbox as the JavaScript course)
@@ -239,7 +239,7 @@ module.exports = { verifyDesignCourse };
 if (require.main === module) {
   (async () => {
     let f = 0;
-    for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals']) {
+    for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing']) {
       if (fs.existsSync(path.join(root, c, 'index.html'))) { console.log(`---- ${c} ----`); f += await verifyDesignCourse(c); }
     }
     if (f) { console.log(f + ' problem(s) found.'); process.exit(1); }
