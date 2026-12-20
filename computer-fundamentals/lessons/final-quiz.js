@@ -71,6 +71,14 @@ window.FINAL_QUIZ = {
     { q: 'The everyday case that makes a computer feel fast is mostly…', options: ['Sequential speed with huge files', 'Random reads of small blocks at low queue depth', 'The drive\'s capacity', 'The drive\'s colour'], answer: 1, explain: 'Latency matters more than the headline MB/s.' },
     { q: 'Which file system works for read and write on Windows, macOS and Linux and allows files over 4 GB?', options: ['FAT32', 'NTFS', 'APFS', 'exFAT'], answer: 3, explain: 'FAT32 is limited to 4 GB files.' },
     { q: 'Four 8 TB drives in RAID 5 give how much usable space?', options: ['32 TB', '24 TB', '16 TB', '8 TB'], answer: 1, explain: 'One drive\'s worth goes to parity.' },
-    { q: 'Why is a synced cloud folder not a backup?', options: ['It is too slow', 'Deletions and ransomware changes sync to every copy', 'It cannot store photos', 'It only keeps one file'], answer: 1, explain: 'A backup keeps its own history.' }
+    { q: 'Why is a synced cloud folder not a backup?', options: ['It is too slow', 'Deletions and ransomware changes sync to every copy', 'It cannot store photos', 'It only keeps one file'], answer: 1, explain: 'A backup keeps its own history.' },
+    { q: 'Which motherboard part converts 12 V into the CPU\'s roughly 1 V?', options: ['The chipset', 'The VRMs', 'The coin battery', 'The M.2 slot'], answer: 1, explain: 'Voltage regulator modules.' },
+    { q: 'A PCIe 4.0 SSD in a PCIe 3.0 slot…', options: ['Does not fit', 'Works at PCIe 3.0 speed', 'Damages the board', 'Runs at PCIe 4.0 anyway'], answer: 1, explain: 'PCIe is compatible; the link uses the lower generation.' },
+    { q: 'Why are modern links like PCIe and USB serial?', options: ['Serial is older', 'Parallel wires suffer skew and interference at high speeds', 'Serial uses more wires', 'Parallel cannot carry numbers'], answer: 1, explain: 'One fast stream per lane avoids skew.' },
+    { q: 'What runs first when you press the power button?', options: ['The operating system kernel', 'The firmware (UEFI) on the motherboard', 'The login screen', 'The web browser'], answer: 1, explain: 'Then POST, the boot loader and the kernel.' },
+    { q: 'Secure Boot checks…', options: ['Your password', 'The signatures of boot loaders and kernels', 'The internet connection', 'The battery health'], answer: 1, explain: 'It blocks bootkits.' },
+    { q: 'USB-C describes…', options: ['A speed', 'A connector shape', 'A charging wattage', 'A brand'], answer: 1, explain: 'Protocols like USB 2.0 or Thunderbolt run over it.' },
+    { q: 'About how much bandwidth does 4K at 60 Hz with 8-bit colour need?', options: ['About 1.4 Gbit/s', 'About 14 Gbit/s', 'About 140 Gbit/s', 'About 1,400 Gbit/s'], answer: 1, explain: '3840 × 2160 × 60 × 24 × 1.2.' },
+    { q: 'A 60 Wh laptop battery at an average of 10 W lasts about…', options: ['6 hours', '60 hours', '0.6 hours', '600 hours'], answer: 0, explain: 'Wh ÷ W = hours.' }
   ]
 };

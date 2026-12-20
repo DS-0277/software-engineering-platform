@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'Storage',
     summary: 'Where files live when the power is off: hard disks and SSDs, SATA and NVMe, how flash memory stores bits and wears out, sequential and random speed, IOPS and queue depth, file systems (NTFS, APFS, ext4, FAT32, exFAT), partitions, formatting and RAID, and backups that actually save you.',
     lessons: ['hdd-and-ssd', 'flash-memory', 'storage-speed', 'file-systems', 'partitions-and-raid', 'backups']
+  },
+  {
+    id: 'motherboard',
+    title: 'Motherboard, Buses and Ports',
+    summary: 'How the parts connect and start: the motherboard and its form factors, buses and PCI Express lanes, BIOS, UEFI, Secure Boot and the boot sequence, USB, USB-C and Thunderbolt, HDMI, DisplayPort, Ethernet and audio ports, and power supplies, chargers and batteries.',
+    lessons: ['the-motherboard', 'pcie-and-buses', 'firmware-and-boot', 'usb-and-thunderbolt', 'video-network-audio', 'power']
   }
 ];

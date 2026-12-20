@@ -74,4 +74,13 @@
   w('file-systems', 'Fragmentation', 'fs-blocks', 'Files, blocks and fragments', 'Save, grow and delete files, then defragment. Switch between a hard disk and an SSD.');
   w('partitions-and-raid', 'RAID levels', 'raid-lab', 'RAID: fail a drive', 'Pick a RAID level, then click drives to make them fail.');
   w('backups', 'The 3-2-1 rule', 'backup-scenarios', 'Which copy survives?', 'Pick a backup setup and a disaster.');
+  // Chapter 8: Motherboard, buses and ports
+  w('the-motherboard', 'The main parts', 'motherboard-3d', 'A motherboard, part by part', 'Switch between ATX, Micro-ATX and Mini-ITX. Click any part.');
+  w('pcie-and-buses', 'From parallel to serial', 'serial-parallel', 'Why fast links are serial', 'Turn up the clock speed and watch the parallel bits drift apart.');
+  w('pcie-and-buses', 'Slots and lane budgets', 'lane-map', 'Sharing out the CPU\'s lanes', 'Pick a PCIe generation, then add a second SSD or graphics card.');
+  w('firmware-and-boot', 'The boot sequence', 'boot-sequence', 'From power button to login', 'Pick a problem, press the power button, and see where the start-up stops.');
+  w('usb-and-thunderbolt', 'USB speeds and names', 'usb-chain', 'The slowest link wins', 'Choose the port, the cable and the drive, and see how long a copy takes.');
+  w('usb-and-thunderbolt', 'Power Delivery and charging', 'pd-charger', 'How USB-C chargers negotiate', 'Pick a charger, a device and a cable.');
+  w('video-network-audio', 'How much bandwidth a screen needs', 'display-bandwidth', 'Will this screen fit down the cable?', 'Pick a resolution, refresh rate and colour depth.');
+  w('power', 'Sizing and efficiency', 'psu-builder', 'Plan a power supply', 'Pick a CPU, a graphics card and an efficiency rating.');
 })();
