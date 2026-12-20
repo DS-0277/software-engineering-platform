@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Computing · Interactive Course</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../design-kit/design-kit.css">
+  <link rel="stylesheet" href="../theme-warm.css">
+  <link rel="stylesheet" href="cloud.css">
+</head>
+<body class="lang-arch theme-warm course-cloud">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    window.COURSE = {
+      lang: 'js',
+      langLabel: 'JavaScript',
+      codeLabel: 'JavaScript',
+      logo: 'CC', logoClass: 'sysd', name: 'Cloud Computing', subtitle: 'Foundations to advanced',
+      title: 'Cloud Computing',
+      heroTitle: 'Cloud Computing',
+      homeLine: 'Rent your first virtual machine, trace requests around the world, secure and pay for what you build, and recover a service after a regional outage.',
+      homeNote: '<b>31 interactive lessons · 12 chapters · 2 capstones</b><br>Start with no cloud account. Every lesson has a 3D lab. Chapters 1 to 4 also compare AWS, Azure and Google Cloud, with common mistakes and best practices; the rest are being expanded. The labs use simplified models and illustrative prices. Finish with two capstones and a final exam.',
+      storeKey: 'cloudcomputing.progress.v1', libraryHref: '../library/index.html',
+      practiceIntro: '<p>Work out a number and arrange the operations in order. Check each answer for feedback.</p>',
+      projectIntro: '<p>Write a short engineering decision. Check your reasoning against the rubric and compare with the worked proposal. Your draft is saved locally.</p>',
+      playgroundLabel: 'Cloud Lab', playgroundIcon: '◎',
+      playgroundCard: 'Orbit a network, tune the traffic or take a zone offline. Explore all 31 simulations.',
+      playgroundMeta: 'Free exploration · saved settings',
+      renderPlayground: function(page,store){ window.cloudStudio(page,store); }
+    };
+  </script>
+  <script src="../runner.js"></script>
+  <script src="../editor.js"></script>
+  <!-- lessons:start -->
+  <script src="lessons/ch01-foundations/01-meter.js"></script>
+  <script src="lessons/ch01-foundations/02-history.js"></script>
+  <script src="lessons/ch01-foundations/03-layers.js"></script>
+  <script src="lessons/ch01-foundations/04-providers.js"></script>
+  <script src="lessons/ch02-geography/01-regions.js"></script>
+  <script src="lessons/ch02-geography/02-zones.js"></script>
+  <script src="lessons/ch02-geography/03-availability.js"></script>
+  <script src="lessons/ch03-compute/01-instances.js"></script>
+  <script src="lessons/ch03-compute/02-packing.js"></script>
+  <script src="lessons/ch03-compute/03-containers.js"></script>
+  <script src="lessons/ch03-compute/04-functions.js"></script>
+  <script src="lessons/ch04-networking/01-subnets.js"></script>
+  <script src="lessons/ch04-networking/02-connectivity.js"></script>
+  <script src="lessons/ch04-networking/03-loadbalancing.js"></script>
+  <script src="lessons/ch04-networking/04-edge.js"></script>
+  <script src="lessons/ch05-storage/01-storage.js"></script>
+  <script src="lessons/ch05-storage/02-reads.js"></script>
+  <script src="lessons/ch06-identity/01-identity.js"></script>
+  <script src="lessons/ch06-identity/02-recovery.js"></script>
+  <script src="lessons/ch07-elastic/01-scaling.js"></script>
+  <script src="lessons/ch07-elastic/02-queue.js"></script>
+  <script src="lessons/ch08-delivery/01-infra.js"></script>
+  <script src="lessons/ch08-delivery/02-rollout.js"></script>
+  <script src="lessons/ch09-operations/01-traces.js"></script>
+  <script src="lessons/ch09-operations/02-budget.js"></script>
+  <script src="lessons/ch10-cost/01-spend.js"></script>
+  <script src="lessons/ch10-cost/02-egress.js"></script>
+  <script src="lessons/ch11-architecture/01-migration.js"></script>
+  <script src="lessons/ch11-architecture/02-quorum.js"></script>
+  <script src="lessons/ch12-capstones/01-launch.js"></script>
+  <script src="lessons/ch12-capstones/02-failover.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script src="../design-kit/core.js"></script>
+  <script src="../design-kit/exercises.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/catalog/ch01.js"></script>
+  <script src="visuals/catalog/ch02.js"></script>
+  <script src="visuals/catalog/ch03.js"></script>
+  <script src="visuals/catalog/ch04.js"></script>
+  <script src="visuals/catalog/ch05.js"></script>
+  <script src="visuals/catalog/ch06.js"></script>
+  <script src="visuals/catalog/ch07.js"></script>
+  <script src="visuals/catalog/ch08.js"></script>
+  <script src="visuals/catalog/ch09.js"></script>
+  <script src="visuals/catalog/ch10.js"></script>
+  <script src="visuals/catalog/ch11.js"></script>
+  <script src="visuals/catalog/ch12.js"></script>
+  <script src="visuals/labs.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@ function walk(dir, d) {
   }
   return out;
 }
-for (const name of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals']) {
+for (const name of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing']) {
   const dir = path.join(__dirname, '..', name);
   if (!fs.existsSync(path.join(dir, 'index.html'))) continue;
   const lessons = walk(dir, path.join(dir, 'lessons')).filter((f) => !/chapters\.js$|final-quiz\.js$/.test(f));

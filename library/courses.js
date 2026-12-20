@@ -53,7 +53,13 @@ window.LIBRARY_SECTIONS = [
   { id: 'ml', title: 'Machine Learning Engineering', short: 'Machine Learning', blurb: 'Train, ship and monitor machine learning models.', courses: [] },
   { id: 'data-science', title: 'Data Analytics & Data Science', short: 'Data Analytics & Science', blurb: 'Ask questions of data, find patterns and tell the story.', courses: [] },
   { id: 'data-eng', title: 'Data Engineering', blurb: 'Pipelines, warehouses and the plumbing that moves data.', courses: [] },
-  { id: 'cloud', title: 'Cloud Computing', blurb: 'Build, run and design systems on cloud platforms.', courses: [] },
+  { id: 'cloud', title: 'Cloud Computing', blurb: 'Build, run and design systems on cloud platforms.', courses: [
+    {
+      id: 'cloud-computing', title: 'Cloud Computing', badge: 'CC', color: 0x087f8c,
+      blurb: 'From your first virtual machine to global delivery, cost and regional recovery, with AWS, Azure and Google Cloud side by side. 12 chapters, 31 lessons with 3D labs, two capstones and a final exam. No cloud account needed.',
+      href: '../cloud-computing/index.html', ready: true
+    }
+  ] },
   { id: 'devops', title: 'DevOps Engineering', blurb: 'Build, test, deploy and operate software automatically.', courses: [] },
   { id: 'networking', title: 'Networking Engineering', short: 'Networking', blurb: 'How computers talk: IP, DNS, routing, HTTP and more.', courses: [] },
   { id: 'math', title: 'Mathematics & Science', blurb: 'The maths and science behind computing.', courses: [] },
