@@ -100,4 +100,13 @@
   w('concurrency', 'Race conditions', 'race-sim', 'The lost update', 'Step two threads by hand, then run a thousand random runs with and without a lock.');
   w('concurrency', 'Deadlock', 'deadlock-sim', 'Stuck forever', 'Two threads, two locks. Try opposite and same lock order.');
   w('shell-and-terminal', 'Moving around and handling files', 'terminal-sim', 'A safe practice terminal', 'Type real commands into a pretend file system: cd, ls, cat, grep, pipes and >.');
+  w('os-family-tree', 'The Unix branch', 'family-timeline', 'Fifty years of operating systems', 'Click a system to see where it came from. Dashed lines mean shared ideas rather than shared code.');
+  w('os-family-tree', 'Kernel versus the rest', 'os-stack-3d', 'Six systems, three kernels', 'Each stack is kernel, libraries and what you see. Pick a kernel to find the systems built on it.');
+  w('windows-tour', 'Drives, paths and system folders', 'folder-map', 'The main folders on each system', 'Click a folder to see its full path and what lives there.');
+  w('macos-tour', 'Apps, bundles and installing', 'app-bundle', 'Inside a Mac app', 'Open an app bundle like Finder\'s Show Package Contents, then uninstall it and see what stays behind.');
+  w('linux-tour', 'Package managers and dependencies', 'apt-sim', 'A package manager at work', 'Install, remove and autoremove packages and watch the dependency graph.');
+  w('mobile-os', 'Sandboxes and permissions', 'phone-sandbox-3d', 'Every app in its own box', 'Pick what an app tries to do and see the sandbox and permissions decide.');
+  w('mobile-os', 'Battery and background limits', 'battery-sim', 'Why phones stop apps in the background', 'A rough model of a day\'s battery: compare apps polling with push notifications and deep sleep.');
+  w('choosing-an-os', 'The same task, five ways', 'same-task', 'One task, five systems', 'Pick a task and see how to do it on each system.');
+  w('choosing-an-os', 'Small differences, real bugs', 'portability-check', 'Will this file name work everywhere?', 'Type a file name (and optionally another file in the same folder) and check it on each system.');
 })();

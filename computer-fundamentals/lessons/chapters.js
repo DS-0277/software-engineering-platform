@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Operating System Core Concepts',
     summary: 'What the operating system really does: the kernel, user mode and system calls, processes and threads, scheduling and context switches, the file tree, users and permissions, race conditions, locks and deadlock, and the shell and terminal.',
     lessons: ['what-an-os-does', 'processes-and-threads', 'scheduling', 'users-and-permissions', 'concurrency', 'shell-and-terminal']
+  },
+  {
+    id: 'os-tour',
+    title: 'A Tour of Operating Systems',
+    summary: 'The systems you will actually meet: the Unix and Windows NT families, then Windows, macOS, Linux, Android and iOS in turn, with their folders, apps, settings, security and tools, and how to work across them and choose between them.',
+    lessons: ['os-family-tree', 'windows-tour', 'macos-tour', 'linux-tour', 'mobile-os', 'choosing-an-os']
   }
 ];
