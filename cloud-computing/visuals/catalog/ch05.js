@@ -27,6 +27,32 @@ window.cloudLabs.push({
     "An extra full version adds 50 GB even when traffic stays flat."
   ]
 }, {
+  id: "storageclasses",
+  title: "Storage classes and lifecycle rules",
+  scene: "stack",
+  x: "Data stored (GB)",
+  y: "Cents per GB-month",
+  unit: "$ per month",
+  a: 5000,
+  b: 2,
+  maxA: 20000,
+  maxB: 5,
+  path: ["Hot", "Cool", "Archive"],
+  expr: "a*b/100",
+  rule: "Multiply the inputs and divide by 100",
+  tryIt: "Start at 5,000 GB and 2 cents. Move the data to a 1-cent class and compare the bill.",
+  guide: [
+    "New data lands in the hot class.",
+    "Lifecycle rules move older layers to cheaper classes.",
+    "Archive is cheapest to keep but slow and costly to read."
+  ],
+  trial: [
+    "Move to a cool class",
+    5000,
+    1,
+    "At 1 cent per GB-month the same data costs $50, not $100, if you rarely read it."
+  ]
+}, {
   id: "reads",
   title: "Managed databases and read replicas",
   scene: "network",
@@ -51,5 +77,58 @@ window.cloudLabs.push({
     600,
     2,
     "Two replicas now carry the same 600 reads per second. Each receives 50% more work."
+  ]
+}, {
+  id: "nosql",
+  title: "Managed NoSQL databases",
+  scene: "network",
+  nodes: "b",
+  x: "Requests/s",
+  y: "Partitions",
+  unit: "requests/s per partition",
+  a: 3000,
+  b: 6,
+  maxA: 9000,
+  maxB: 9,
+  path: ["App", "Hash", "Partitions"],
+  expr: "a/b",
+  rule: "Divide the first input by the second",
+  tryIt: "Start at 3,000 requests per second over 6 partitions. Then imagine a bad key that uses only one partition.",
+  guide: [
+    "The app sends each item with its partition key.",
+    "The key is hashed to choose a partition.",
+    "An even spread gives each partition an equal share."
+  ],
+  trial: [
+    "Use a bad key",
+    3000,
+    1,
+    "With a date as the key, one partition takes all 3,000 requests per second and gets throttled while the others idle."
+  ]
+}, {
+  id: "caching",
+  title: "Managed caches",
+  scene: "stack",
+  x: "Reads/s",
+  y: "Cache hit (%)",
+  unit: "database reads/s",
+  a: 10000,
+  b: 95,
+  maxA: 40000,
+  maxB: 100,
+  path: ["App", "Cache", "Database"],
+  expr: "a*(100-b)/100",
+  rule: "Multiply reads by the miss fraction",
+  tryIt: "Start at 10,000 reads per second and a 95% hit rate. Flush the cache to 0% and see the full load hit the database.",
+  guide: [
+    "The app asks the cache first.",
+    "Hits return from memory; misses continue down.",
+    "Only misses reach the database."
+  ],
+  trial: [
+    "Flush the cache",
+    10000,
+    0,
+    "With a cold cache all 10,000 reads hit the database, 20 times the warm load. This is why cold-cache tests matter."
   ]
 });

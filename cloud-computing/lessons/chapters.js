@@ -28,25 +28,25 @@ window.CHAPTERS = [
     id: "cc-5",
     title: "Storage and databases",
     summary: "Separate durable files, live volumes and records, then pick storage classes, NoSQL and caches.",
-    lessons: ["storage", "reads"]
+    lessons: ["storage", "storageclasses", "reads", "nosql", "caching"]
   },
   {
     id: "cc-6",
     title: "Identity and data protection",
     summary: "Scope access, guard secrets and keys, and rehearse recovery before a failure.",
-    lessons: ["identity", "recovery"]
+    lessons: ["identity", "secrets", "recovery"]
   },
   {
     id: "cc-7",
     title: "Elastic workloads",
     summary: "Scale services, absorb bursts without duplicating work and fan events out to many consumers.",
-    lessons: ["scaling", "queue"]
+    lessons: ["scaling", "queue", "events"]
   },
   {
     id: "cc-8",
     title: "Automated delivery",
     summary: "Review infrastructure changes, build pipelines and roll out new software gradually.",
-    lessons: ["infra", "rollout"]
+    lessons: ["infra", "pipelines", "rollout"]
   },
   {
     id: "cc-9",

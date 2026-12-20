@@ -1,7 +1,7 @@
 // Cloud Computing · final exam
 window.FINAL_QUIZ = {
   title: "Cloud Computing final exam",
-  summary: "58 questions across all 12 chapters. Use the same simplified assumptions as the labs. Round to two decimals when needed.",
+  summary: "71 questions across all 12 chapters. Use the same simplified assumptions as the labs. Round to two decimals when needed.",
   questions: [
     {
       q: "Which observation demonstrates metered service?",
@@ -406,6 +406,88 @@ window.FINAL_QUIZ = {
       options: ["Layer 7", "Layer 4", "DNS only"],
       answer: 0,
       explain: "Only HTTP-aware balancers see paths."
+    },
+    {
+      q: "Which interface fits storing millions of photos accessed by key over HTTP?",
+      options: ["Object storage", "Block storage", "A shared file system"],
+      answer: 0,
+      explain: "Object storage is built for blobs by key."
+    },
+    {
+      q: "A user books a seat and immediately sees “no booking”. What is the likely cause?",
+      options: ["Reading from a lagging replica", "Too much cache", "A slow CDN"],
+      answer: 0,
+      explain: "Read your own writes from the primary."
+    },
+    {
+      q: "Which partition key best avoids hot partitions for a busy orders table?",
+      options: ["Order ID", "Order date", "Country"],
+      answer: 0,
+      explain: "High-cardinality keys spread evenly."
+    },
+    {
+      q: "At 5,000 reads/s and 98% cache hits, how many reads reach the database?",
+      options: ["100", "980", "4,900"],
+      answer: 0,
+      explain: "2% of 5,000 = 100."
+    },
+    {
+      q: "Which grants a VM cloud access without stored keys?",
+      options: ["An attached role or managed identity", "An access key in the image", "A shared password"],
+      answer: 0,
+      explain: "Attached identities supply rotating tokens."
+    },
+    {
+      q: "Which DR strategy keeps a scaled-down copy running to take over quickly?",
+      options: ["Warm standby", "Backup and restore", "Cold archive"],
+      answer: 0,
+      explain: "Warm standby balances cost and RTO."
+    },
+    {
+      q: "An API key was pushed to a public repo. First action?",
+      options: ["Rotate it", "Rename the repo", "Wait and see"],
+      answer: 0,
+      explain: "Treat it as leaked."
+    },
+    {
+      q: "A service is slow because it waits on a database, but CPU is low. What should autoscaling track?",
+      options: ["Requests per target or latency", "CPU", "Disk size"],
+      answer: 0,
+      explain: "Scale on what users feel."
+    },
+    {
+      q: "Why must queue consumers be idempotent?",
+      options: [
+        "At-least-once delivery can repeat messages",
+        "Queues lose all messages",
+        "It speeds up DNS"
+      ],
+      answer: 0,
+      explain: "Duplicates happen."
+    },
+    {
+      q: "100 events/s fan out to 4 subscribers. Deliveries per second?",
+      options: ["25", "104", "400"],
+      answer: 2,
+      explain: "100 × 4."
+    },
+    {
+      q: "An IaC plan shows a database will be replaced. What does that mean?",
+      options: ["It will be deleted and recreated", "It will be renamed in place", "Nothing changes"],
+      answer: 0,
+      explain: "Replacement can lose data."
+    },
+    {
+      q: "Which release strategy keeps the old environment running for instant rollback?",
+      options: ["Blue-green", "Big bang", "Recreate"],
+      answer: 0,
+      explain: "Blue stays warm while green takes traffic."
+    },
+    {
+      q: "Why build one artifact and promote it?",
+      options: ["Production runs exactly what was tested", "It uses more storage", "It avoids tests"],
+      answer: 0,
+      explain: "Build once, deploy many."
     }
   ]
 };

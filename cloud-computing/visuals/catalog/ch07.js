@@ -52,4 +52,30 @@ window.cloudLabs.push({
     10,
     "With the same starting backlog, halving net capacity doubles the wait."
   ]
+}, {
+  id: "events",
+  title: "Event-driven architecture and pub/sub",
+  scene: "stream",
+  x: "Events/s",
+  y: "Subscribers",
+  unit: "deliveries/s",
+  a: 200,
+  b: 5,
+  maxA: 1000,
+  maxB: 20,
+  path: ["Publisher", "Topic", "Subscribers"],
+  expr: "a*b",
+  rule: "Multiply the two inputs",
+  tryIt: "Start at 200 events per second with 5 subscribers. Add a sixth subscriber and see deliveries grow without touching the publisher.",
+  guide: [
+    "The publisher emits each event once.",
+    "The topic copies it to every subscription.",
+    "Each subscriber processes its own copy."
+  ],
+  trial: [
+    "Add a subscriber",
+    200,
+    6,
+    "A sixth subscriber adds 200 deliveries per second. The publisher did not change at all."
+  ]
 });

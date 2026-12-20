@@ -27,6 +27,32 @@ window.cloudLabs.push({
     "A new environment brings four more managed objects into the review."
   ]
 }, {
+  id: "pipelines",
+  title: "CI/CD pipelines",
+  scene: "stream",
+  x: "Deploys per day",
+  y: "Minutes per pipeline",
+  unit: "pipeline minutes per day",
+  a: 20,
+  b: 15,
+  maxA: 100,
+  maxB: 60,
+  path: ["Commit", "Pipeline", "Production"],
+  expr: "a*b",
+  rule: "Multiply the two inputs",
+  tryIt: "Start at 20 deploys a day and 15-minute pipelines. Cache dependencies to cut runs to 8 minutes.",
+  guide: [
+    "Each commit enters the pipeline.",
+    "Build, test and deploy stages run in order.",
+    "The same artifact reaches production."
+  ],
+  trial: [
+    "Add caching",
+    20,
+    8,
+    "Cutting runs to 8 minutes saves 140 pipeline minutes a day and gives developers feedback almost twice as fast."
+  ]
+}, {
   id: "rollout",
   title: "Kubernetes and canary releases",
   scene: "network",

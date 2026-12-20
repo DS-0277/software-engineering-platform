@@ -27,6 +27,32 @@ window.cloudLabs.push({
     "Granting one resource per workload removes 20 workload-resource pairs."
   ]
 }, {
+  id: "secrets",
+  title: "Secrets, keys and rotation",
+  scene: "orbit",
+  x: "Secrets",
+  y: "Rotations per year",
+  unit: "rotations per year",
+  a: 20,
+  b: 4,
+  maxA: 100,
+  maxB: 12,
+  path: ["Vault", "Rotation", "Apps"],
+  expr: "a*b",
+  rule: "Multiply the two inputs",
+  tryIt: "Start with 20 secrets rotated 4 times a year. Rotate monthly instead and count the work.",
+  guide: [
+    "The vault at the center holds every secret.",
+    "Rotation creates new versions on a schedule.",
+    "Apps pick up the current version through their role."
+  ],
+  trial: [
+    "Rotate monthly",
+    20,
+    12,
+    "Monthly rotation means 240 rotations a year. Only automation makes that practical."
+  ]
+}, {
   id: "recovery",
   title: "Encryption, backups and recovery",
   scene: "stack",
