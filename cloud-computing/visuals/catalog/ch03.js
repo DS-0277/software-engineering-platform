@@ -25,6 +25,10 @@ window.cloudLabs.push({
     200,
     40,
     "A smaller 40% discount saves $80 a day, not $140. Scarce types are discounted less and interrupted more."
+  ],
+  tags: { s: "Spare capacity pool", m: "Spot pool", f: "batch jobs" },
+  warn: [
+    [(a, b, n) => b >= 85, (a, b, n) => `With a ${b}% discount you are on spare capacity that can be reclaimed with 2 minutes’ notice. Keep only interruptible, checkpointed work here.`]
   ]
 }, {
   id: "packing",
@@ -46,7 +50,12 @@ window.cloudLabs.push({
     "Each replica must fit its whole request.",
     "Leftover memory may be too small for another copy."
   ],
-  trial: ["Add 1 GiB", 15, 3, "The spare 2 GiB can now support a fifth replica with 1 GiB more."]
+  trial: ["Add 1 GiB", 15, 3, "The spare 2 GiB can now support a fifth replica with 1 GiB more."],
+  tags: { s: "Scheduler", m: "Replicas", d: "Host", f: "placements" },
+  warn: [
+    [(a, b, n) => n === 0, (a, b, n) => `Each replica asks for ${b} GiB but the host has only ${a}. The scheduler cannot place any.`],
+    [(a, b, n) => (a - n * b) / a > 0.25, (a, b, n) => `${a - n * b} GiB of ${a} is stranded: too small for another ${b} GiB replica. Resize requests or hosts.`]
+  ]
 }, {
   id: "containers",
   title: "Running containers: managed services and Kubernetes basics",
@@ -72,6 +81,11 @@ window.cloudLabs.push({
     4,
     8,
     "One node fewer leaves room for 32 Pods. If 40 were running, 8 cannot be rescheduled. Keep spare capacity."
+  ],
+  tags: { s: "Control plane", m: "Node", f: "Pod schedules" },
+  warn: [
+    [(a, b, n) => a === 1, (a, b, n) => `One node only: if it fails, every Pod stops. Run at least two nodes.`],
+    [(a, b, n) => b >= 25, (a, b, n) => `${b} Pods per node: losing one node displaces ${b} Pods at once. Keep spare room on the other nodes.`]
   ]
 }, {
   id: "functions",
@@ -98,5 +112,9 @@ window.cloudLabs.push({
     40,
     8,
     "The arrival rate is unchanged, but slower code holds 32 execution slots on average."
+  ],
+  tags: { s: "Event source", f: "events" },
+  warn: [
+    [(a, b, n) => n > 100, (a, b, n) => `${n.toLocaleString('en-US')} functions in flight passes the 100 concurrency limit, so new events get throttled. Speed up the handler or raise the limit.`]
   ]
 });

@@ -25,6 +25,10 @@ window.cloudLabs.push({
     8,
     32,
     "Eight /27 ranges occupy the same raw address space as four /26 ranges. Reserved addresses may differ."
+  ],
+  tags: { s: "Internet gateway", m: "Subnet", d: "Workloads", f: "packets" },
+  warn: [
+    [(a, b, n) => b <= 8, (a, b, n) => `A ${b}-address block leaves ${Math.max(0, b - 5)} usable after the 5 addresses AWS reserves. Use 16 addresses (/28) or more.`]
   ]
 }, {
   id: "connectivity",
@@ -52,6 +56,10 @@ window.cloudLabs.push({
     12,
     10,
     "12 networks need 66 links: $660 a month, more than four times the 6-network cost. Hub-and-spoke would need 12 attachments."
+  ],
+  tags: { s: "Shared services", m: "Network", d: "On-premises", f: "traffic" },
+  warn: [
+    [(a, b, n) => a >= 10, (a, b, n) => `${a} networks in a full mesh need ${a * (a - 1) / 2} peering links. Switch to a hub (transit gateway) with ${a} attachments.`]
   ]
 }, {
   id: "loadbalancing",
@@ -79,6 +87,11 @@ window.cloudLabs.push({
     1200,
     3,
     "With one target out, each survivor carries 400 requests per second instead of 300. Make sure that still fits."
+  ],
+  tags: { s: "Load balancer", m: "Target", d: "Database", f: "requests" },
+  warn: [
+    [(a, b, n) => b === 1, (a, b, n) => `A single target: one failure drops every request. Keep two or more healthy targets.`],
+    [(a, b, n) => n > 400, (a, b, n) => `Each target now gets ${Math.round(n).toLocaleString('en-US')} requests/s, above the 400 it can serve. Add targets.`]
   ]
 }, {
   id: "edge",
@@ -105,5 +118,9 @@ window.cloudLabs.push({
     1000,
     90,
     "A ten-point improvement halves origin load. Compare the second arc with the first."
+  ],
+  tags: { s: "Reader", m: "Edge location", d: "Origin", f: "reads" },
+  warn: [
+    [(a, b, n) => n > 500, (a, b, n) => `The origin gets ${Math.round(n).toLocaleString('en-US')} reads/s, above the 500 it can serve. Raise the cache hit rate.`]
   ]
 });
