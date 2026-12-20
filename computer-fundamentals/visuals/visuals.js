@@ -26,4 +26,35 @@
   w('media-encoding', 'Sound as samples', 'sampling-lab', 'The sampling lab', 'Change how often and how precisely the wave is measured. The orange line is what a computer would store.');
   w('negative-and-decimal-numbers', "Negative numbers: two's complement", 'number-wheel', 'The 4-bit number wheel', 'Step around the wheel and watch where it overflows. Switch between signed and unsigned.');
   w('negative-and-decimal-numbers', 'Why 0.1 + 0.2 is not 0.3', 'float-explorer', 'Inside a floating-point number', 'Pick a sample or type a number. See its 64 bits and the value that is really stored.');
+
+  // Chapter 3: Logic and Circuits
+  w('boolean-logic', 'Truth tables', 'gate-playground', 'Gate playground', 'Pick a gate and flip the inputs. The truth table highlights the row you are on. The last tab checks De Morgan\'s law.');
+  w('transistors-and-gates', 'A switch controlled by electricity', 'transistor-3d', 'A transistor, close up', 'Slide the gate voltage and watch the channel open. Switch between the two kinds.');
+  w('transistors-and-gates', 'Two kinds, working as a pair', 'cmos-gates', 'Gates made of transistors', 'Flip the inputs and see which transistors conduct.');
+  w('adders', 'The full adder', 'full-adder-circuit', 'A full adder', 'Flip A, B and the carry-in. Orange wires carry a 1.');
+  w('adders', 'Ripple-carry adders', 'ripple-adder-3d', 'An 8-bit ripple-carry adder', 'Choose two numbers and press Add. Watch the carry travel from right to left.');
+  w('memory-circuits', 'Feedback: a circuit that remembers', 'sr-latch', 'An SR latch', 'Set, release, reset and release. The value stays when both inputs are 0.');
+  w('memory-circuits', 'Flip-flops', 'clock-timing', 'Latch or flip-flop?', 'Click the D row to change the data. Compare when each one changes.');
+  // Chapter 4: The CPU
+  w('inside-the-cpu', 'The parts of a CPU core', 'register-cpu', 'A register CPU with flags', 'Pick a program and step through it. Watch the PC, the registers and the Z and N flags change.');
+  w('inside-the-cpu', 'A real processor chip', 'cpu-die-3d', 'Inside a processor package', 'Lift the lid, then click a block on the die.');
+  w('clock-and-performance', 'Instructions per cycle', 'perf-calculator', 'Clock × IPC: which chip wins?', 'Set the clock, IPC and cores of two chips, and switch between a one-thread job and a job that uses every core.');
+  w('clock-and-performance', 'Power and heat', 'thermal-throttle', 'Boost, heat and throttling', 'The same chip with three kinds of cooling. Watch how long it can hold its boost clock.');
+  w('cores-and-threads', 'Hyper-threading', 'cores-threads-3d', 'Four cores, with and without SMT', 'Switch SMT on and off. The small cubes are each core\'s execution units.');
+  w('cores-and-threads', "Amdahl's law", 'amdahl-lab', "Amdahl's law", 'Change how much of the job is parallel and how many cores you have.');
+  w('cpu-cache', 'Levels: L1, L2 and L3', 'cache-ladder-3d', 'How far away is the data?', 'Send a request to each level and compare the round trips, in real time and on a human scale.');
+  w('cpu-cache', 'How a cache finds data', 'cache-sim', 'A cache, access by access', 'Pick an access pattern and a cache shape, then step through. Green squares are hits, orange are misses.');
+  w('pipelining', 'A five-stage pipeline', 'pipeline-lab', 'Pipeline lab', 'Compare no pipelining with a five-stage pipeline, and switch forwarding on and off.');
+  w('pipelining', 'Branch prediction', 'branch-predictor', 'A 2-bit branch predictor', 'Pick a branch pattern and step through. Watch the counter learn, and see which patterns fool it.');
+  w('instruction-sets', 'CISC and RISC', 'isa-compare', 'One function, three instruction sets', 'The same C function compiled for x86-64, ARM64 and RISC-V, with the real machine-code bytes.');
+  w('instruction-sets', 'RISC-V and encoding', 'riscv-encoder', 'Build a RISC-V instruction', 'Pick an operation and registers, and watch the 32 bits being assembled.');
+  // Chapter 5: Other Processing Units
+  w('the-gpu', 'CPU versus GPU', 'cpu-gpu-race', 'CPU versus GPU: colour every pixel', 'Both must colour the same image. Who finishes first?');
+  w('the-gpu', 'The graphics pipeline', 'graphics-pipeline', 'From triangle to pixels', 'Step through the pipeline on a tiny 16 × 16 screen.');
+  w('vram-and-graphics', 'What fills VRAM', 'vram-budget', 'Will it fit in VRAM?', 'Pick a resolution and a card, then turn up the textures or add an AI model.');
+  w('vram-and-graphics', 'Anatomy of a graphics card', 'gpu-card-3d', 'Inside a graphics card', 'Slide to take it apart, then click the parts.');
+  w('gpu-computing', 'Why AI runs on GPUs', 'matmul-grid', 'Multiplying matrices', 'Compare one core, eight cores and a GPU filling the result matrix.');
+  w('gpu-computing', 'When the GPU is not worth it', 'gpu-offload', 'When does the GPU win?', 'Change the copy cost and see where the GPU starts to beat the CPU.');
+  w('npus-and-accelerators', 'Low precision and quantisation', 'quantize-lab', 'Quantisation lab', 'Switch formats to see the size of a 7-billion-parameter model and how far the weights move.');
+  w('soc-fpga-asic', 'What is inside an SoC', 'soc-3d', 'A phone chip at work', 'Pick a task to see which blocks wake up. Click a block for details.');
 })();

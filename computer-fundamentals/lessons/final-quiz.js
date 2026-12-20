@@ -1,5 +1,5 @@
 /*
- * The Computer Fundamentals final exam (grows as chapters are added; Chapters 1 and 2 so far).
+ * The Computer Fundamentals final exam (grows as chapters are added; Chapters 1 to 3 so far).
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -30,6 +30,31 @@ window.FINAL_QUIZ = {
     { q: 'A raw 1000 × 1000 image with 3 bytes per pixel is about…', options: ['3 KB', '1 MB', '3 MB', '3 GB'], answer: 2, explain: '3,000,000 bytes.' },
     { q: 'Which format would you use for a screenshot of text?', options: ['JPEG', 'MP3', 'PNG', 'H.264'], answer: 2, explain: 'Lossless keeps sharp edges.' },
     { q: 'In 8-bit two\'s complement, 10000000 is…', options: ['128', '−0', '−128', '−1'], answer: 2, explain: 'The top bit is worth −128.' },
-    { q: 'Why should money not be stored in floating point?', options: ['Floats are slow', 'Decimal fractions like 0.1 cannot be stored exactly, so totals drift', 'Floats cannot be negative', 'Banks forbid it'], answer: 1, explain: 'Use integer cents or a decimal type.' }
+    { q: 'Why should money not be stored in floating point?', options: ['Floats are slow', 'Decimal fractions like 0.1 cannot be stored exactly, so totals drift', 'Floats cannot be negative', 'Banks forbid it'], answer: 1, explain: 'Use integer cents or a decimal type.' },
+    // Chapter 3: Logic and Circuits
+    { q: 'A XOR B is 1 when…', options: ['Both are 1', 'The inputs are different', 'Both are 0', 'Always'], answer: 1, explain: 'Exclusive or.' },
+    { q: 'NOT (A AND B) is the same as…', options: ['NOT A AND NOT B', 'NOT A OR NOT B', 'A OR B', 'A XOR B'], answer: 1, explain: 'De Morgan\'s law.' },
+    { q: 'An nMOS transistor conducts when its gate is…', options: ['0', '1', 'Disconnected', 'Hot'], answer: 1, explain: 'pMOS is the opposite.' },
+    { q: 'Why is NAND the favourite gate in chips?', options: ['It is the only gate', 'It is cheap (4 transistors) and can build every other gate', 'It never switches', 'It stores data'], answer: 1, explain: 'Universal and cheap in CMOS.' },
+    { q: 'A half adder\'s outputs are…', options: ['sum = A AND B, carry = A OR B', 'sum = A XOR B, carry = A AND B', 'sum = A OR B, carry = NOT A', 'sum = NOT B, carry = A'], answer: 1, explain: 'Compare with the truth table of one binary column.' },
+    { q: 'What makes a circuit able to remember a bit?', options: ['A faster clock', 'Feedback: outputs wired back into inputs, as in a latch', 'More XOR gates', 'A bigger power supply'], answer: 1, explain: 'Cross-coupled gates hold their state.' },
+    { q: 'A D flip-flop captures its input…', options: ['Continuously', 'On the rising edge of the clock', 'Only at power-on', 'When the output is 0'], answer: 1, explain: 'Like a photo taken on the beat.' },
+    { q: 'Main memory (RAM sticks) uses…', options: ['SRAM: 6 transistors per bit', 'DRAM: 1 transistor and a capacitor per bit, refreshed regularly', 'Flip-flops', 'Flash'], answer: 1, explain: 'Dense and cheap; caches use SRAM.' },
+    { q: 'What does the program counter hold?', options: ['The number of running programs', 'The last result', 'The address of the next instruction', 'The clock speed'], answer: 2, explain: 'A jump writes a new address into it.' },
+    { q: 'A core at 3 GHz with an IPC of 4 runs how many instructions per second?', options: ['7 billion', '12 billion', '3 billion', '0.75 billion'], answer: 1, explain: 'IPC × clock = 4 × 3 billion.' },
+    { q: 'Why does a thin laptop often slow down during a long video export?', options: ['The SSD fills up', 'Video export only uses one core', 'The battery runs out of threads', 'Thermal throttling: it reaches its temperature limit and lowers its clock'], answer: 3, explain: 'Cooling sets the sustained speed.' },
+    { q: '"8 cores, 16 threads" means…', options: ['8 physical cores, each running 2 threads with SMT (hyper-threading)', '16 physical cores', '8 cores and 8 GPUs', '16 cores with half disabled'], answer: 0, explain: 'SMT adds roughly 15 to 30%, not double.' },
+    { q: 'A job is 75% parallel. What is the most any number of cores can speed it up?', options: ['75×', '4×', '7.5×', 'Unlimited'], answer: 1, explain: '1 ÷ (1 − 0.75) = 4 (Amdahl\'s law).' },
+    { q: 'Which is usually the fastest and smallest cache?', options: ['L2', 'L3', 'L1', 'RAM'], answer: 2, explain: 'L1 is per core and about 1 ns away.' },
+    { q: 'What happens when the branch predictor guesses wrong?', options: ['The program gives a wrong result', 'The CPU restarts', 'Nothing', 'The wrongly started work is flushed and the right path fetched, costing time'], answer: 3, explain: 'Only time is lost, about 15 to 20 cycles.' },
+    { q: 'Why can\'t an app built only for x86-64 run natively on an Apple Silicon Mac?', options: ['Apple Silicon uses the ARM instruction set, so the machine code means something different; Rosetta 2 translates it', 'Macs block all old apps', 'x86 apps need more RAM', 'Apple Silicon has no registers'], answer: 0, explain: 'Different ISAs, different machine code.' },
+    { q: 'Why is a GPU much faster than a CPU at drawing a frame?', options: ['It has a higher clock speed', 'Thousands of simple cores colour independent pixels at the same time', 'It has a bigger L1 cache', 'It runs the operating system'], answer: 1, explain: 'Throughput over latency.' },
+    { q: 'At 60 fps, how long does the GPU have for each frame?', options: ['60 ms', '1 ms', 'About 16.7 ms', '1 second'], answer: 2, explain: '1000 ÷ 60.' },
+    { q: 'What mostly fills a graphics card\'s VRAM in a modern game?', options: ['Textures', 'Sound effects', 'Save files', 'The game\'s code'], answer: 0, explain: 'Texture quality is the main VRAM setting.' },
+    { q: 'Unified memory means…', options: ['RAM that cannot fail', 'Two separate pools, one for the CPU and one for the GPU', 'One memory pool shared by the CPU, GPU and NPU, with no copying', 'Memory on the SSD'], answer: 2, explain: 'Phones and Apple Silicon.' },
+    { q: 'Why does AI work run so well on GPUs?', options: ['It needs lots of branching', 'It is mostly huge matrix multiplications whose outputs are independent', 'GPUs store more files', 'AI only uses one thread'], answer: 1, explain: 'Perfectly parallel maths.' },
+    { q: 'Quantising a model from FP16 to INT8…', options: ['Halves its size, at a small cost in accuracy', 'Doubles its size', 'Makes it more accurate', 'Encrypts it'], answer: 0, explain: '2 bytes to 1 byte per weight.' },
+    { q: 'Which block of a phone\'s SoC turns raw camera sensor data into a photo?', options: ['The modem', 'The secure enclave', 'The DSP', 'The ISP (image signal processor)'], answer: 3, explain: 'Image signal processing.' },
+    { q: 'An FPGA is best described as…', options: ['A fixed single-purpose chip', 'A chip whose circuits can be reconfigured by loading a new design', 'A kind of GPU', 'A storage controller'], answer: 1, explain: 'Rewireable hardware; ASICs are the fixed kind.' }
   ]
 };

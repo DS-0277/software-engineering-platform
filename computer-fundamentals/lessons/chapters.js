@@ -13,5 +13,23 @@ window.CHAPTERS = [
     title: 'Binary and Data',
     summary: 'Bits and bytes, binary, hexadecimal and octal, units like KB, KiB and Mbps (and why a 1 TB drive shows 931 GB), how text is stored (ASCII, Unicode, UTF-8), how images, sound and video become numbers, and negative and decimal numbers (two\'s complement and floating point).',
     lessons: ['bits-and-bytes', 'number-systems', 'data-units', 'text-encoding', 'media-encoding', 'negative-and-decimal-numbers']
+  },
+  {
+    id: 'logic-circuits',
+    title: 'Logic and Circuits',
+    summary: 'How switches become a computer: Boolean logic and truth tables, transistors and the CMOS gates built from them, adders that do arithmetic with gates, and latches, flip-flops and registers that remember, kept in step by the clock.',
+    lessons: ['boolean-logic', 'transistors-and-gates', 'adders', 'memory-circuits']
+  },
+  {
+    id: 'cpu',
+    title: 'The CPU',
+    summary: 'How a processor really works: the parts of a core and the fetch, decode and execute cycle, clock speed, IPC, boost, power, heat and throttling, cores, threads and hyper-threading with Amdahl\'s law, the L1, L2 and L3 caches, pipelining and branch prediction, and the x86, ARM, Apple Silicon and RISC-V instruction sets.',
+    lessons: ['inside-the-cpu', 'clock-and-performance', 'cores-and-threads', 'cpu-cache', 'pipelining', 'instruction-sets']
+  },
+  {
+    id: 'processing-units',
+    title: 'Other Processing Units',
+    summary: 'The specialists beside the CPU: the GPU and its graphics pipeline, VRAM, integrated versus dedicated graphics and unified memory, GPUs for AI and other general computing, NPUs, TPUs and low-precision AI maths, and systems on a chip, FPGAs and ASICs.',
+    lessons: ['the-gpu', 'vram-and-graphics', 'gpu-computing', 'npus-and-accelerators', 'soc-fpga-asic']
   }
 ];

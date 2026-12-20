@@ -63,3 +63,4 @@ body.theme-warm.course-cf { --accent: #5d7a34; --accent-dark: #476025; }
 .cf-timeline { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; }
 .cf-timeline button { flex: 0 0 auto; border: 1.5px solid #dfc39a; background: #f6ead6; color: #3b2a1a; border-radius: 10px; padding: 6px 10px; font: 600 13px var(--sans); cursor: pointer; border-bottom: 4px solid var(--cfc, #c8611f); }
 .cf-timeline button.on { background: #f1dcb8; box-shadow: 0 0 0 2px var(--cfc, #c8611f) inset; }
+.cf-card .w-row .w-label { min-width: 120px !important; }
