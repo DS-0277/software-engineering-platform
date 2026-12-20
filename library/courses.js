@@ -84,7 +84,7 @@ window.LIBRARY_SECTIONS = [
     courses: [
       {
         id: 'computer-fundamentals', title: 'Computer Fundamentals', badge: 'CF', color: 0x5d7a34,
-        blurb: 'How computers really work: bits and binary, the CPU, memory, storage, operating systems, compilers, virtual machines and browsers, with 3D scenes, live widgets and a toy computer you can program. Chapters 1 to 17 ready.',
+        blurb: 'How computers really work: bits and binary, the CPU, memory, storage, operating systems, compilers, virtual machines and browsers, with 3D scenes, live widgets and a toy computer you can program. All 18 chapters ready, with capstones and a final exam.',
         href: '../computer-fundamentals/index.html', ready: true
       }
     ]

@@ -1,5 +1,5 @@
 /*
- * The Computer Fundamentals final exam (grows as chapters are added; Chapters 1 to 3 so far).
+ * The Computer Fundamentals final exam: questions from all 18 chapters.
  */
 window.FINAL_QUIZ = {
   title: 'Final exam',
@@ -151,6 +151,15 @@ window.FINAL_QUIZ = {
     { q: 'Why change only one thing at a time when troubleshooting?', options: ['To go slowly', 'So you know which change fixed or broke it', 'Computers prefer it', 'It is required by law'], answer: 1, explain: 'Undo changes that did not help.' },
     { q: 'Your phone loads websites on the home Wi-Fi but your laptop does not. The fault is most likely…', options: ['The provider', 'The laptop or its Wi-Fi connection', 'The website', 'The router'], answer: 1, explain: 'The phone test rules out the network.' },
     { q: 'A program finishes with exit code 0. That means…', options: ['Failure', 'Success', 'It is frozen', 'Permission denied'], answer: 1, explain: 'Non-zero codes mean failure.' },
-    { q: 'In a log, where is the cause of an error often found?', options: ['Only in the last line', 'In the lines just before the first error', 'Nowhere', 'In the file name'], answer: 1, explain: 'e.g. "Disk 97% full" before "no space left".' }
+    { q: 'In a log, where is the cause of an error often found?', options: ['Only in the last line', 'In the lines just before the first error', 'Nowhere', 'In the file name'], answer: 1, explain: 'e.g. "Disk 97% full" before "no space left".' },
+    // Chapter 18: Capstones
+    { q: 'When choosing a computer for someone, what comes first?', options: ['The brand', 'Their tasks, budget and where they use it', 'The fastest CPU available', 'The colour'], answer: 1, explain: 'Needs first, then parts.' },
+    { q: 'Which person most needs lots of RAM?', options: ['Someone who only checks email', 'A developer running several virtual machines', 'A person who reads e-books', 'Someone who plays music'], answer: 1, explain: 'Each VM needs its own memory.' },
+    { q: 'On the toy computer, how do you test whether a is larger than b?', options: ['GREATER a b', 'Compute b − a and use JNEG', 'Use OUT', 'It is impossible'], answer: 1, explain: 'Subtract, then branch on the sign.' },
+    { q: 'The toy sum loop costs 5 steps per number, 2 for the final 0 and 3 to finish. How many steps for 4 numbers?', options: ['20', '25', '23', '9'], answer: 1, explain: '4 × 5 + 2 + 3 = 25.' },
+    { q: 'What should you do first on a brand-new computer?', options: ['Install games', 'Install all updates on a trusted network', 'Turn off the firewall', 'Share the admin password'], answer: 1, explain: 'Patch before anything else.' },
+    { q: 'Where should a disk-encryption recovery key be kept?', options: ['Only on the same laptop', 'Somewhere safe and separate from the laptop', 'In a public post', 'Nowhere'], answer: 1, explain: 'Otherwise it is lost with the laptop.' },
+    { q: 'When you press Enter on a web address, what happens first?', options: ['The DNS lookup', 'The keyboard sends a scan code and the CPU gets an interrupt', 'The GPU draws the page', 'The server replies'], answer: 1, explain: 'Input comes before everything else.' },
+    { q: 'Loading a page from a distant server, where does most of the time usually go?', options: ['The keyboard', 'Network round trips', 'The CPU decoding instructions', 'The screen refresh'], answer: 1, explain: 'Milliseconds of network versus nanoseconds of CPU.' }
   ]
 };
