@@ -147,4 +147,15 @@
   w('http-and-https', 'Requests and responses', 'http-explorer', 'Requests and responses', 'Pick a situation and read the real HTTP request and response, with its status code.');
   w('http-and-https', 'HTTPS: private and proven', 'https-view', 'What HTTPS hides', 'Compare what a snooper on café Wi-Fi sees with HTTP and HTTPS, and check four certificates.');
   w('home-networks', 'Ethernet and Wi-Fi', 'wifi-house', 'Wi-Fi around the house', 'Choose a band, move the router and add a mesh node to get signal into every room.');
+  w('security-basics', 'Threats, vulnerabilities and risk', 'risk-matrix', 'Rank the risks', 'Move each threat\'s likelihood and impact and watch the ranking change.');
+  w('security-basics', 'Defence in depth', 'defence-layers-3d', 'Layers of defence', 'Launch four kinds of attack, then switch layers off and see which ones get through.');
+  w('passwords-and-mfa', 'What makes a password strong', 'password-meter', 'How long to crack?', 'Type a password and compare online guessing with an attacker holding stolen hashes.');
+  w('passwords-and-mfa', 'How sites store passwords: salted hashes', 'hash-salt-demo', 'Plain, hashed, salted', 'See what a stolen database reveals with each way of storing passwords.');
+  w('encryption', 'Scrambling with a key', 'caesar-wheel', 'Break the Caesar cipher', 'Change the key, then watch letter counts and brute force give the message away.');
+  w('encryption', 'Symmetric and public-key encryption', 'keys-3d', 'One key or a padlock?', 'Step through sending a locked box with a shared key, then with a public padlock.');
+  w('malware-and-updates', 'Updates: closing the holes', 'worm-spread-3d', 'A worm meets your patches', 'Set how many machines are patched, release the worm and watch it spread.');
+  w('malware-and-updates', 'Backups beat ransomware', 'ransomware-sim', 'Which backups survive?', 'Pick your backups, let ransomware strike and try to restore.');
+  w('phishing-and-scams', 'Reading a web address', 'url-inspector', 'Who is this site really?', 'Type or pick an address and see which part decides who owns it.');
+  w('web-and-app-security', 'Injection: when data becomes code', 'injection-lab', 'Data becomes code', 'Try attack inputs on a login box and a comment box, then turn on the fix.');
+  w('web-and-app-security', 'Firewalls and exposed services', 'firewall-sim', 'First match wins', 'Turn rules on and off and see which connections get through.');
 })();
