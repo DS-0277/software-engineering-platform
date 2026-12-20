@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Translators, Compilers and Interpreters',
     summary: 'How the code people write becomes something a CPU can run: machine code and assembly, assemblers, the stages of a compiler, interpreters and bytecode virtual machines, JIT compilers and garbage collection, and linking, loading and build tools. You will build an assembler, a tiny compiler and a stack VM for the toy computer.',
     lessons: ['levels-of-language', 'assembly-and-assemblers', 'how-compilers-work', 'interpreters-and-bytecode', 'jit-and-runtimes', 'linking-and-loading']
+  },
+  {
+    id: 'virtualization',
+    title: 'Virtualization and Containers',
+    summary: 'How one physical computer is shared: virtual machines and hypervisors (type 1 and type 2), trap and emulate, hardware support, snapshots and network modes, then containers with namespaces and cgroups, Docker images, layers and Compose, and where it all leads: cloud VMs, Kubernetes, serverless, microVMs and WSL 2.',
+    lessons: ['virtualization-basics', 'hypervisors', 'using-vms', 'containers', 'docker-basics', 'cloud-and-orchestration']
   }
 ];

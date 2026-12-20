@@ -118,4 +118,14 @@
   w('jit-and-runtimes', 'Guessing and backing out', 'jit-warmup', 'Warm-up and deoptimisation', 'Time per call for one function under a JIT, and what happens when its types change.');
   w('jit-and-runtimes', 'Garbage collection', 'gc-heap-3d', 'Mark and sweep', 'Allocate objects, drop a variable, then mark and sweep the heap.');
   w('linking-and-loading', 'From many files to one program', 'linker-sim', 'The linker joins the pieces', 'Switch object files and libraries in and out and see which links succeed.');
+  w('virtualization-basics', 'Two kinds of hypervisor', 'hypervisor-stack-3d', 'Type 1 and type 2 hypervisors', 'Switch between bare-metal and hosted hypervisors and click a layer to see what it does.');
+  w('virtualization-basics', 'Sharing the hardware', 'consolidation', 'Many VMs on one server', 'Pack VMs onto a 32-core server and see when overcommitting CPU stops working.');
+  w('hypervisors', 'Run directly, trap the dangerous parts', 'trap-emulate', 'Trap and emulate', 'Step through guest code: most instructions run directly; a few cause costly VM exits.');
+  w('hypervisors', 'Live migration', 'migration-sim', 'Moving a running VM', 'Memory is copied in rounds while the VM runs; each round is smaller, until a short pause finishes the job.');
+  w('using-vms', 'Snapshots and clones', 'snapshot-layers', 'Snapshots are layers', 'Write to the disk, take snapshots and revert, and watch the copy-on-write layers.');
+  w('using-vms', 'Network modes', 'net-modes', 'NAT, bridged and host-only', 'Pick a network mode and see who can reach whom.');
+  w('containers', 'Namespaces: what a process can see', 'namespace-view', 'One machine, three views', 'The same processes seen from the host and from inside two containers.');
+  w('containers', 'Containers versus VMs', 'vm-vs-container-3d', 'VMs and containers side by side', 'The same apps as VMs and as containers: count the layers, memory and start time.');
+  w('docker-basics', 'Layers and the build cache', 'layer-cache-3d', 'Which layers rebuild?', 'Change a file and rebuild: cached layers fade, rebuilt ones slide in. Then try the slow order.');
+  w('cloud-and-orchestration', 'Orchestration: running many containers', 'reconcile-sim', 'An orchestrator at work', 'Crash pods, kill a node, scale up or deploy a new version, then reconcile until actual matches desired.');
 })();
