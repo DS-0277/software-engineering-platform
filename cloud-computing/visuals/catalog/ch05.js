@@ -25,6 +25,11 @@ window.cloudLabs.push({
     50,
     4,
     "An extra full version adds 50 GB even when traffic stays flat."
+  ],
+  tags: { s: "New upload", m: "Versions", d: "Lifecycle rule", f: "writes" },
+  warn: [
+    [(a, b, n) => b === 1, (a, b, n) => `Only one version is kept: an accidental overwrite or ransomware leaves nothing to restore.`],
+    [(a, b, n) => n > 1000, (a, b, n) => `${n.toLocaleString('en-US')} GB retained and growing. Add a lifecycle rule that expires old versions.`]
   ]
 }, {
   id: "storageclasses",
@@ -51,6 +56,10 @@ window.cloudLabs.push({
     5000,
     1,
     "At 1 cent per GB-month the same data costs $50, not $100, if you rarely read it."
+  ],
+  tags: { s: "Hot tier", m: "Stored data", d: "Archive tier", f: "lifecycle moves" },
+  warn: [
+    [(a, b, n) => n > 400, (a, b, n) => `$${n.toFixed(2)} a month for storage. Move rarely read data to a cooler class.`]
   ]
 }, {
   id: "reads",
@@ -77,6 +86,10 @@ window.cloudLabs.push({
     600,
     2,
     "Two replicas now carry the same 600 reads per second. Each receives 50% more work."
+  ],
+  tags: { s: "App readers", m: "Read replica", d: "Primary", f: "reads" },
+  warn: [
+    [(a, b, n) => n > 300, (a, b, n) => `Each replica serves ${Math.round(n).toLocaleString('en-US')} reads/s, above its 300 limit. Add a replica.`]
   ]
 }, {
   id: "nosql",
@@ -104,6 +117,10 @@ window.cloudLabs.push({
     3000,
     1,
     "With a date as the key, one partition takes all 3,000 requests per second and gets throttled while the others idle."
+  ],
+  tags: { s: "App", m: "Partition", d: "Table storage", f: "requests" },
+  warn: [
+    [(a, b, n) => n > 1000, (a, b, n) => `Each partition gets ${Math.round(n).toLocaleString('en-US')} requests/s, above the 1,000 it can take, so requests are throttled. Spread keys over more partitions.`]
   ]
 }, {
   id: "caching",
@@ -130,5 +147,9 @@ window.cloudLabs.push({
     10000,
     0,
     "With a cold cache all 10,000 reads hit the database, 20 times the warm load. This is why cold-cache tests matter."
+  ],
+  tags: { s: "App", m: "Cache", d: "Database", f: "reads" },
+  warn: [
+    [(a, b, n) => n > 2000, (a, b, n) => `${Math.round(n).toLocaleString('en-US')} reads/s reach the database, above the 2,000 it can serve. Warm the cache or raise the hit rate.`]
   ]
 });
