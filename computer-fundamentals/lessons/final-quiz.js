@@ -79,6 +79,14 @@ window.FINAL_QUIZ = {
     { q: 'Secure Boot checks…', options: ['Your password', 'The signatures of boot loaders and kernels', 'The internet connection', 'The battery health'], answer: 1, explain: 'It blocks bootkits.' },
     { q: 'USB-C describes…', options: ['A speed', 'A connector shape', 'A charging wattage', 'A brand'], answer: 1, explain: 'Protocols like USB 2.0 or Thunderbolt run over it.' },
     { q: 'About how much bandwidth does 4K at 60 Hz with 8-bit colour need?', options: ['About 1.4 Gbit/s', 'About 14 Gbit/s', 'About 140 Gbit/s', 'About 1,400 Gbit/s'], answer: 1, explain: '3840 × 2160 × 60 × 24 × 1.2.' },
-    { q: 'A 60 Wh laptop battery at an average of 10 W lasts about…', options: ['6 hours', '60 hours', '0.6 hours', '600 hours'], answer: 0, explain: 'Wh ÷ W = hours.' }
+    { q: 'A 60 Wh laptop battery at an average of 10 W lasts about…', options: ['6 hours', '60 hours', '0.6 hours', '600 hours'], answer: 0, explain: 'Wh ÷ W = hours.' },
+    { q: 'A keyboard sends the computer…', options: ['Letters', 'Scan codes for key positions, turned into characters by the OS layout', 'Fonts', 'Pixels'], answer: 1, explain: 'That is why layouts can change in Settings.' },
+    { q: 'An optical mouse measures movement by…', options: ['Comparing thousands of small pictures of the surface', 'GPS', 'A spinning ball only', 'Air pressure'], answer: 0, explain: 'DPI is counts per inch.' },
+    { q: 'Each pixel on a normal screen is made of…', options: ['Cyan, magenta and yellow dots', 'Red, green and blue subpixels', 'One white light', 'Ink'], answer: 1, explain: 'Additive colour.' },
+    { q: 'Screen tearing is fixed by…', options: ['A brighter screen', 'V-Sync or adaptive sync', 'More storage', 'A higher DPI mouse'], answer: 1, explain: 'Swaps happen between refreshes.' },
+    { q: 'Why can an OLED show true black?', options: ['It has a stronger backlight', 'Each subpixel makes its own light and can switch off', 'It uses black ink', 'It has more pixels'], answer: 1, explain: 'No backlight to leak.' },
+    { q: 'A camera sensor gets colour from…', options: ['Each photosite measuring all colours', 'A Bayer filter of red, green and blue plus demosaicing', 'The lens', 'The screen'], answer: 1, explain: 'Photosites only measure brightness.' },
+    { q: 'Printers use CMYK because…', options: ['Paper and ink absorb light (subtractive colour)', 'It is the same as RGB', 'It has more pixels', 'Lasers need it'], answer: 0, explain: 'Screens add light; ink removes it.' },
+    { q: 'What does DMA let a device do?', options: ['Copy data to or from RAM without the CPU moving every byte', 'Run apps', 'Charge faster', 'Change the keyboard layout'], answer: 0, explain: 'The CPU gets one interrupt at the end.' }
   ]
 };

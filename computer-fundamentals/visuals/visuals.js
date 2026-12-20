@@ -83,4 +83,13 @@
   w('usb-and-thunderbolt', 'Power Delivery and charging', 'pd-charger', 'How USB-C chargers negotiate', 'Pick a charger, a device and a cable.');
   w('video-network-audio', 'How much bandwidth a screen needs', 'display-bandwidth', 'Will this screen fit down the cable?', 'Pick a resolution, refresh rate and colour depth.');
   w('power', 'Sizing and efficiency', 'psu-builder', 'Plan a power supply', 'Pick a CPU, a graphics card and an efficiency rating.');
+  // Chapter 9: Input, output and devices
+  w('keyboards-and-mice', 'Inside a keyboard', 'key-matrix', 'A key matrix being scanned', 'Click keys to hold them. Switch layouts, and try three corners of a rectangle with no diodes.');
+  w('displays', 'Pixels and subpixels', 'subpixel-zoom', 'Zoom into a screen', 'Mix a colour with the three subpixels, and zoom in and out.');
+  w('displays', 'Refresh rate and the framebuffer', 'tearing-sim', 'Tearing, V-Sync and adaptive sync', 'Change the game\'s frame rate and the sync mode.');
+  w('displays', 'Panel types', 'panel-3d', 'Inside LCD and OLED panels', 'Pull the layers apart and click them.');
+  w('touch-and-sensors', 'Capacitive touchscreens', 'touch-grid', 'Where is the finger?', 'Click to place fingers on the sensor grid.');
+  w('touch-and-sensors', 'Camera sensors', 'bayer-demo', 'From light to a colour photo', 'Step from the scene to the raw sensor numbers and back to a photo.');
+  w('printers-and-output', 'RGB for screens, CMYK for paper', 'cmyk-mixer', 'Light versus ink', 'Mix a colour and see it as light and as ink.');
+  w('drivers-and-interrupts', 'Polling and interrupts', 'interrupt-vs-poll', 'Checking versus being told', 'Compare polling at different intervals with interrupts.');
 })();

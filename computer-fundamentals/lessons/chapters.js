@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'Motherboard, Buses and Ports',
     summary: 'How the parts connect and start: the motherboard and its form factors, buses and PCI Express lanes, BIOS, UEFI, Secure Boot and the boot sequence, USB, USB-C and Thunderbolt, HDMI, DisplayPort, Ethernet and audio ports, and power supplies, chargers and batteries.',
     lessons: ['the-motherboard', 'pcie-and-buses', 'firmware-and-boot', 'usb-and-thunderbolt', 'video-network-audio', 'power']
+  },
+  {
+    id: 'devices',
+    title: 'Input, Output and Devices',
+    summary: 'How the computer meets the world: keyboards, mice and touchpads, displays from pixels to OLED and refresh rates, touchscreens, cameras and phone sensors, printers, speakers and other output, and how the operating system talks to every device with drivers, interrupts and DMA.',
+    lessons: ['keyboards-and-mice', 'displays', 'touch-and-sensors', 'printers-and-output', 'drivers-and-interrupts']
   }
 ];
