@@ -143,6 +143,14 @@ window.FINAL_QUIZ = {
     { q: 'What best protects you from ransomware?', options: ['Paying quickly', 'Versioned or disconnected backups, plus updates', 'A plugged-in USB backup only', 'Cloud sync with no versions'], answer: 1, explain: 'Anything the infected machine can write to can be encrypted.' },
     { q: 'In https://paypal.com.login-check.net/, who owns the site?', options: ['paypal.com', 'login-check.net', 'PayPal and login-check together', 'Nobody'], answer: 1, explain: 'Read the registered domain from the right.' },
     { q: 'Escaping user text before putting it in a page mainly prevents…', options: ['CSRF', 'Cross-site scripting (XSS)', 'Phishing', 'Worms'], answer: 1, explain: 'The browser shows the characters instead of running them.' },
-    { q: 'Why must the server re-check data the browser already validated?', options: ['It need not', 'Anyone can edit or bypass code running in their browser', 'Browsers are slow', 'To use more CPU'], answer: 1, explain: 'Never trust the client.' }
+    { q: 'Why must the server re-check data the browser already validated?', options: ['It need not', 'Anyone can edit or bypass code running in their browser', 'Browsers are slow', 'To use more CPU'], answer: 1, explain: 'Never trust the client.' },
+    { q: 'A task spends 15 s reading the disk and 5 s computing. Which upgrade helps most?', options: ['A faster CPU', 'A faster disk (SSD)', 'More monitors', 'A new mouse'], answer: 1, explain: 'Speed up the bottleneck first.' },
+    { q: 'Roughly how does a RAM read compare with an SSD read?', options: ['The same', 'RAM is hundreds of times faster', 'The SSD is faster', 'RAM is twice as fast'], answer: 1, explain: 'About 100 ns vs 50 µs.' },
+    { q: 'Which best shows a computer is short of RAM?', options: ['"Memory used" at 90%', 'High memory pressure and heavy swapping', 'Many processes listed', 'A full Recycle Bin'], answer: 1, explain: 'Spare RAM is used as cache.' },
+    { q: 'Which shortcut opens Task Manager on Windows?', options: ['Ctrl+Shift+Esc', 'Ctrl+Z', 'Alt+Tab', 'Win+D'], answer: 0, explain: 'Activity Monitor is the Mac equivalent.' },
+    { q: 'Why change only one thing at a time when troubleshooting?', options: ['To go slowly', 'So you know which change fixed or broke it', 'Computers prefer it', 'It is required by law'], answer: 1, explain: 'Undo changes that did not help.' },
+    { q: 'Your phone loads websites on the home Wi-Fi but your laptop does not. The fault is most likely…', options: ['The provider', 'The laptop or its Wi-Fi connection', 'The website', 'The router'], answer: 1, explain: 'The phone test rules out the network.' },
+    { q: 'A program finishes with exit code 0. That means…', options: ['Failure', 'Success', 'It is frozen', 'Permission denied'], answer: 1, explain: 'Non-zero codes mean failure.' },
+    { q: 'In a log, where is the cause of an error often found?', options: ['Only in the last line', 'In the lines just before the first error', 'Nowhere', 'In the file name'], answer: 1, explain: 'e.g. "Disk 97% full" before "no space left".' }
   ]
 };

@@ -97,5 +97,11 @@ window.CHAPTERS = [
     title: 'Security Fundamentals',
     summary: 'Keeping computers, data and people safe: threats, risk and defence in depth, passwords, password managers, MFA and passkeys, encryption, hashing and signatures, malware, updates and ransomware-proof backups, phishing and scams, and a light first look at web and app security.',
     lessons: ['security-basics', 'passwords-and-mfa', 'encryption', 'malware-and-updates', 'phishing-and-scams', 'web-and-app-security']
+  },
+  {
+    id: 'performance',
+    title: 'Performance and Troubleshooting',
+    summary: 'Making computers fast and fixing them when they break: bottlenecks and the speed ladder, Task Manager, Activity Monitor and htop, practical speed-ups and upgrades, a step-by-step troubleshooting method, fixes for everyday problems, and reading error messages and logs.',
+    lessons: ['why-computers-slow-down', 'monitoring-tools', 'speeding-things-up', 'troubleshooting-method', 'common-problems', 'errors-and-logs']
   }
 ];
