@@ -1,7 +1,7 @@
 // Cloud Computing · final exam
 window.FINAL_QUIZ = {
   title: "Cloud Computing final exam",
-  summary: "71 questions across all 12 chapters. Use the same simplified assumptions as the labs. Round to two decimals when needed.",
+  summary: "81 questions across all 12 chapters. Use the same simplified assumptions as the labs. Round to two decimals when needed.",
   questions: [
     {
       q: "Which observation demonstrates metered service?",
@@ -488,6 +488,74 @@ window.FINAL_QUIZ = {
       options: ["Production runs exactly what was tested", "It uses more storage", "It avoids tests"],
       answer: 0,
       explain: "Build once, deploy many."
+    },
+    {
+      q: "Which signal best shows which downstream call made one request slow?",
+      options: ["A trace", "A CPU metric", "A billing report"],
+      answer: 0,
+      explain: "Traces break time down by span."
+    },
+    {
+      q: "The SLO allows 2 failures per thousand and you see 20. Burn rate?",
+      options: ["10", "18", "40"],
+      answer: 0,
+      explain: "20 ÷ 2 = 10."
+    },
+    {
+      q: "What is the first priority in an incident?",
+      options: ["Mitigate user impact", "Assign blame", "Upgrade every library"],
+      answer: 0,
+      explain: "Stop the bleeding, then investigate."
+    },
+    {
+      q: "Which costs are usually free on major clouds?",
+      options: ["Data ingress", "Internet egress", "Inter-region replication"],
+      answer: 0,
+      explain: "Incoming data is generally not charged."
+    },
+    {
+      q: "What makes cost data actionable for teams?",
+      options: ["Tags that assign every resource an owner", "A larger invoice", "More regions"],
+      answer: 0,
+      explain: "Ownership enables showback and action."
+    },
+    {
+      q: "A commitment should usually cover…",
+      options: ["The steady baseline", "The highest peak", "Nothing"],
+      answer: 0,
+      explain: "Unused commitment is wasted money."
+    },
+    {
+      q: "Moving a self-managed database to a managed database service is which migration strategy?",
+      options: ["Replatform", "Retire", "Rehost"],
+      answer: 0,
+      explain: "A small change to a managed component."
+    },
+    {
+      q: "Why are odd numbers of voters common?",
+      options: [
+        "An extra even voter does not add failure tolerance",
+        "Even numbers are illegal",
+        "Odd numbers are faster to type"
+      ],
+      answer: 0,
+      explain: "3 and 4 both tolerate one failure."
+    },
+    {
+      q: "What is the strongest reason for multi-cloud among these?",
+      options: [
+        "A concrete business driver such as an acquisition",
+        "Fashion",
+        "To double every pipeline"
+      ],
+      answer: 0,
+      explain: "Have a clear reason."
+    },
+    {
+      q: "Which is a Well-Architected pillar about environmental impact?",
+      options: ["Sustainability", "Gravity", "Velocity"],
+      answer: 0,
+      explain: "Sustainability focuses on efficiency and footprint."
     }
   ]
 };

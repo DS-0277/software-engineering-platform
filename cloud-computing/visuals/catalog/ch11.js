@@ -52,4 +52,56 @@ window.cloudLabs.push({
     3,
     "Only two voters remain reachable. The commit path stops until a majority returns."
   ]
+}, {
+  id: "multicloud",
+  title: "Multi-cloud and hybrid strategies",
+  scene: "globe",
+  x: "Shared capabilities",
+  y: "Cloud providers",
+  unit: "integrations to maintain",
+  a: 8,
+  b: 2,
+  maxA: 15,
+  maxB: 4,
+  path: ["Capabilities", "Providers", "Integrations"],
+  expr: "a*b",
+  rule: "Multiply the two inputs",
+  tryIt: "Start with 8 capabilities on 2 providers. Add a third provider and count the extra integrations.",
+  guide: [
+    "Each capability, such as logging or identity, is needed everywhere.",
+    "Every provider needs its own integration.",
+    "Work grows with capabilities times providers."
+  ],
+  trial: [
+    "Add a third cloud",
+    8,
+    3,
+    "A third provider adds 8 more integrations to build, secure and keep running: 24 in total."
+  ]
+}, {
+  id: "wellarchitected",
+  title: "Well-Architected reviews",
+  scene: "orbit",
+  x: "Risks found",
+  y: "Fixes per sprint",
+  unit: "sprints",
+  a: 24,
+  b: 4,
+  maxA: 60,
+  maxB: 10,
+  path: ["Review", "Rank", "Improve"],
+  expr: "Math.ceil(a/b)",
+  rule: "Divide risks by fixes per sprint and round up",
+  tryIt: "Start with 24 risks at 4 fixes per sprint. Find one more risk and see whether the plan grows.",
+  guide: [
+    "The review gathers risks from every pillar.",
+    "Rank them by impact and likelihood.",
+    "Fix a few each sprint and review again."
+  ],
+  trial: [
+    "Find one more risk",
+    25,
+    4,
+    "One extra risk needs a seventh sprint because the last partial sprint still counts. Rank so the riskiest land first."
+  ]
 });

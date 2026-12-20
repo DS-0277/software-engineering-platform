@@ -13,14 +13,31 @@ window.LESSONS.push({
       html: `<p>A 99.9% success target allows one bad request per thousand. Over 200,000 valid requests the error budget is 200. If 160 fail, 40 remain. Decide which requests count and what success means before measuring.</p><p><strong>Allowed failures</strong> · Multiply the two inputs.</p>`
     },
     {
+      heading: "Under the hood",
+      html: `<p>Good SLIs measure what users feel: the share of valid requests that succeed, and the share that complete faster than a threshold (for example 95% under 300 ms). They are measured at the load balancer or from synthetic and real user monitoring, not from CPU graphs.</p><p>Windows are usually rolling 28 or 30 days. The <b>error budget policy</b> is an agreement written in advance: when the budget is healthy, ship freely; when it is nearly spent, slow releases and prioritize reliability work; when it is exhausted, freeze risky changes until it recovers.</p><p>Setting a target of 100% is a mistake: it is impossible, it blocks all change, and users cannot tell the difference between 99.99% and 100% because their own networks fail more often.</p>`
+    },
+    {
       heading: "Operational checklist",
       html: `<ol><li>Define eligible requests and success</li><li>Measure the indicator</li><li>Compare failures with the allowed budget</li><li>Apply the agreed release policy</li></ol><p>Request-based budgets count events. Converting them directly to minutes assumes traffic is uniform and failures affect all requests equally.</p><p>Further reading online · <a href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener">Google SRE · Service level objectives</a></p>`
+    },
+    {
+      heading: "On AWS, Azure and Google Cloud",
+      html: `<p>SLO tooling.</p><table class="tbl"><tr><th>Idea</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr><tr><td>Define SLOs</td><td>CloudWatch Application Signals SLOs</td><td>Azure Monitor SLOs (via workbooks / Application Insights)</td><td>Cloud Monitoring service monitoring SLOs</td></tr><tr><td>Synthetic checks</td><td>CloudWatch Synthetics</td><td>Application Insights availability tests</td><td>Uptime checks</td></tr><tr><td>Real user monitoring</td><td>CloudWatch RUM</td><td>Application Insights browser SDK</td><td>Firebase Performance / third-party</td></tr></table><p class="note">Names change over time and every provider has extra variants. Treat this as a map for finding the right documentation, not as a feature-by-feature match.</p>`
+    },
+    {
+      heading: "Common mistakes",
+      html: `<ul><li><b>SLIs based on server CPU.</b> Users do not feel CPU. Measure request success and latency.</li><li><b>A 100% target.</b> Impossible and blocks all releases.</li><li><b>An SLO with no policy.</b> Without agreed consequences the number is decoration.</li><li><b>Too many SLOs.</b> Start with two or three per user journey.</li></ul>`
+    },
+    {
+      heading: "Best practices",
+      html: `<ol><li>Pick SLIs per critical user journey: availability and latency.</li><li>Set the SLO slightly below what users truly need and what you can sustain.</li><li>Write and agree an error budget policy before you need it.</li><li>Review SLOs quarterly with product owners.</li></ol>`
     }
   ],
   recap: [
     "An objective attaches a threshold and a window to the measurement.",
     "Reducing change risk protects the customer while the service recovers.",
-    "Multiply the two inputs to estimate allowed failures."
+    "Multiply the two inputs to estimate allowed failures.",
+    "An error budget policy agreed in advance turns an SLO into decisions."
   ],
   exercises: [
     {
@@ -48,6 +65,17 @@ window.LESSONS.push({
       ],
       hint: "Begin with this step — Define eligible requests and success.",
       explain: "Request-based budgets count events. Converting them directly to minutes assumes traffic is uniform and failures affect all requests equally."
+    },
+    {
+      kind: "estimate",
+      id: "budget-latency",
+      title: "Latency budget",
+      instructions: `<p>An SLO says 95% of requests must finish under 300 ms. Out of 40,000 requests, how many may be slower?</p>`,
+      unit: "requests",
+      answer: 2000,
+      range: [1999.99, 2000.01],
+      steps: "5% of 40,000 = 2,000.",
+      hint: "The budget is the 5% that may miss."
     }
   ],
   quiz: [
@@ -88,6 +116,24 @@ window.LESSONS.push({
       options: ["A sampled request", "A list of Pods", "A customer commitment with defined consequences"],
       answer: 2,
       explain: "An agreement formalizes service commitments."
+    },
+    {
+      q: "Which is a good SLI?",
+      options: ["Share of valid requests that succeed", "Average CPU", "Number of servers"],
+      answer: 0,
+      explain: "Measure what users experience."
+    },
+    {
+      q: "What happens when the error budget is exhausted under a typical policy?",
+      options: ["Freeze risky releases and focus on reliability", "Ship faster", "Delete monitoring"],
+      answer: 0,
+      explain: "The policy guides priorities."
+    },
+    {
+      q: "Why not target 100%?",
+      options: ["It is impossible and blocks all change", "It is too cheap", "Users demand downtime"],
+      answer: 0,
+      explain: "Some failure is inevitable."
     }
   ],
   project: {
