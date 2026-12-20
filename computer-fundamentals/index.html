@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer Fundamentals Course: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../design-kit/design-kit.css">
+  <link rel="stylesheet" href="../theme-warm.css">
+  <link rel="stylesheet" href="visuals/cf.css">
+</head>
+<body class="lang-arch lang-cf theme-warm course-cf">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    window.COURSE = {
+      lang: 'js',
+      langLabel: 'JavaScript',
+      codeLabel: 'JavaScript',
+      logo: 'CF',
+      logoClass: 'cfund',
+      name: 'Computer Fundamentals',
+      subtitle: 'How computers really work',
+      title: 'Computer Fundamentals Course',
+      heroTitle: 'Learn how computers really work, from bits and transistors to operating systems and browsers',
+      homeLine: 'Every lesson has ideas to explore with 3D scenes and live widgets, practice tasks (sorting, ordering, estimating, real scenarios and small JavaScript programs), a quiz, and a project.',
+      homeNote: '<b>On the Miscellaneous shelf.</b> No experience needed. A few practice tasks ask you to write a little JavaScript; each one explains what you need. Databases and networking are only touched lightly here, because they get their own courses.',
+      storeKey: 'computerfundamentals.progress.v1',
+      libraryHref: '../library/index.html',
+      printHint: 'Use console.log(...) to see values. The toy computer kit is in the global CF object.',
+      practiceIntro: '<p><b>How this works:</b> some tasks ask you to <b>sort</b> and <b>order</b> cards, <b>estimate</b> a number, pick the best option in a <b>scenario</b>, or <b>write</b> a short answer. Others are small <b>code</b> tasks in JavaScript: press Run to check them. Each task tells you how it is checked. Your work is saved automatically.</p>',
+      projectIntro: '<p><b>Project time!</b> Now you use the whole lesson on a bigger, realistic task. Take it one step at a time; your work is saved as you go.</p>',
+      playgroundLabel: 'Toy Computer Playground',
+      playgroundIcon: '▣',
+      playgroundLead: 'Program the course\'s toy computer, convert numbers between bases, and look at the bytes inside text. Nothing here is checked.',
+      playgroundStart: '// The Toy Computer Playground. The global CF object is the course\'s toy computer kit.\n\n// 1. A program for the toy computer: read two numbers, add them, print the sum.\nconst program = `\n  IN          // ACC = first input\n  STORE a     // remember it in cell "a"\n  IN          // ACC = second input\n  ADD a       // ACC = ACC + a\n  OUT         // print ACC\n  HALT\na DAT 0       // a data cell, right next to the program\n`;\nconst result = CF.run(program, { inputs: [19, 23] });\nconsole.log("output:", result.outputs, "in", result.steps, "steps");\n\n// 2. Numbers in other bases\nconsole.log((42).toString(2), (42).toString(16), parseInt("ff", 16));\n\n// 3. The bytes inside text\nconsole.log(CF.utf8("Hi €"));\n'
+    };
+  </script>
+  <script src="../runner.js"></script>
+  <script src="../editor.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/design-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/00-cf-kit.js"></script>
+  <script src="lessons/ch01-how-computers-work/01-what-is-a-computer.js"></script>
+  <script src="lessons/ch01-how-computers-work/02-ipos-cycle.js"></script>
+  <script src="lessons/ch01-how-computers-work/03-von-neumann.js"></script>
+  <script src="lessons/ch01-how-computers-work/04-history-of-computers.js"></script>
+  <script src="lessons/ch01-how-computers-work/05-layers-of-abstraction.js"></script>
+  <script src="lessons/ch02-binary-data/01-bits-and-bytes.js"></script>
+  <script src="lessons/ch02-binary-data/02-number-systems.js"></script>
+  <script src="lessons/ch02-binary-data/03-data-units.js"></script>
+  <script src="lessons/ch02-binary-data/04-text-encoding.js"></script>
+  <script src="lessons/ch02-binary-data/05-media-encoding.js"></script>
+  <script src="lessons/ch02-binary-data/06-negative-and-decimal-numbers.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script src="../python/visuals/kit.js"></script>
+  <script src="../design-kit/core.js"></script>
+  <script src="../design-kit/canvas.js"></script>
+  <script src="../design-kit/lab.js"></script>
+  <script src="../design-kit/story.js"></script>
+  <script src="../design-kit/exercises.js"></script>
+  <script src="../system-design/visuals/sd-kit.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/cf-3d.js"></script>
+  <script src="visuals/widgets-ch1.js"></script>
+  <script src="visuals/widgets-ch2.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>

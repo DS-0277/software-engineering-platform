@@ -1,0 +1,35 @@
+/*
+ * The Computer Fundamentals final exam (grows as chapters are added; Chapters 1 and 2 so far).
+ */
+window.FINAL_QUIZ = {
+  title: 'Final exam',
+  summary: 'Questions from every chapter, mixing ideas, scenarios and numbers. You need 70% to pass, and you can retake it as often as you like.',
+  questions: [
+    // Chapter 1: How a Computer Works
+    { q: 'What makes a computer different from a pocket calculator?', options: ['It is faster', 'It runs a stored program that can be swapped, so it can do any job', 'It has a screen', 'It uses electricity'], answer: 1, explain: 'General-purpose because the program is stored and replaceable.' },
+    { q: 'The UEFI that starts a PC is an example of…', options: ['Hardware', 'Application software', 'Firmware', 'A driver'], answer: 2, explain: 'Software stored in a chip on the motherboard.' },
+    { q: 'You type for an hour without saving and the power goes off. Your typing was lost because it was only in…', options: ['The SSD', 'RAM', 'The GPU', 'The keyboard'], answer: 1, explain: 'RAM is volatile; Save copies to storage.' },
+    { q: 'Which is an input device?', options: ['A speaker', 'A printer', 'A microphone', 'A monitor'], answer: 2, explain: 'It brings data in.' },
+    { q: 'In the stored-program design, where do instructions live?', options: ['In a separate wired panel', 'In the same memory as the data', 'Only on the hard drive', 'Inside the keyboard'], answer: 1, explain: 'Von Neumann\'s key idea.' },
+    { q: 'Which register holds the address of the next instruction?', options: ['Accumulator', 'Program counter', 'Instruction register', 'Stack'], answer: 1, explain: 'Fetch reads from the address in the PC.' },
+    { q: 'On the course\'s toy computer, what does 620 do?', options: ['ADD cell 20', 'Jump to cell 20 if ACC is zero', 'Output 620', 'Store into cell 20'], answer: 1, explain: '6 = JZ.' },
+    { q: 'The von Neumann bottleneck is eased mainly by…', options: ['Bigger screens', 'Caches close to the CPU', 'More USB ports', 'Larger SSDs'], answer: 1, explain: 'Most memory accesses then stay inside the CPU.' },
+    { q: 'What did the transistor replace?', options: ['Punched cards', 'Vacuum tubes', 'Hard drives', 'Keyboards'], answer: 1, explain: 'Smaller, cooler, more reliable switches.' },
+    { q: 'Moore\'s law is about…', options: ['Clock speeds doubling', 'Transistor counts doubling about every two years', 'Prices doubling', 'Screens doubling in size'], answer: 1, explain: 'An observation that held for about 50 years.' },
+    { q: 'Why did CPUs become multi-core around 2005?', options: ['Software demanded it', 'Raising clock speed further made chips too hot, so extra transistors went into more cores', 'Moore\'s law stopped', 'Cores are cheaper than transistors'], answer: 1, explain: 'Dennard scaling ended.' },
+    { q: 'Which layer is the contract between hardware and software?', options: ['The application', 'The instruction set', 'The file system', 'The transistor'], answer: 1, explain: 'Chips that share an ISA run the same software.' },
+    // Chapter 2: Binary and Data
+    { q: 'How many patterns can 10 bits make?', options: ['10', '100', '1,024', '2,048'], answer: 2, explain: '2¹⁰.' },
+    { q: 'What is 11001 in decimal?', options: ['25', '19', '11001', '13'], answer: 0, explain: '16 + 8 + 1.' },
+    { q: 'What is 0xFF in decimal?', options: ['15', '16', '255', '256'], answer: 2, explain: '15 × 16 + 15.' },
+    { q: 'One hex digit stands for exactly…', options: ['2 bits', '4 bits', '8 bits', '16 bits'], answer: 1, explain: 'That is why a byte is two hex digits.' },
+    { q: 'A file of 400 MB on a 40 Mbps connection takes at least…', options: ['10 s', '80 s', '16 s', '400 s'], answer: 1, explain: '400 × 8 = 3,200 Mb ÷ 40 = 80 s.' },
+    { q: 'A "512 GB" SSD shows as 476 GB in Windows. Why?', options: ['It is faulty', 'Windows counts in 1,024s but still says GB', 'Windows hides 36 GB', 'The SSD shrinks over time'], answer: 1, explain: '512 × 10⁹ ÷ 2³⁰ ≈ 476.' },
+    { q: 'How many bytes does "€" take in UTF-8?', options: ['1', '2', '3', '4'], answer: 2, explain: 'U+20AC is in the 3-byte range.' },
+    { q: '"naïve" shows as "naÃ¯ve". The fix is to…', options: ['Change the font', 'Read the text as UTF-8, the encoding it was written in', 'Use a bigger screen', 'Delete the accent'], answer: 1, explain: 'Mojibake comes from decoding with the wrong encoding.' },
+    { q: 'A raw 1000 × 1000 image with 3 bytes per pixel is about…', options: ['3 KB', '1 MB', '3 MB', '3 GB'], answer: 2, explain: '3,000,000 bytes.' },
+    { q: 'Which format would you use for a screenshot of text?', options: ['JPEG', 'MP3', 'PNG', 'H.264'], answer: 2, explain: 'Lossless keeps sharp edges.' },
+    { q: 'In 8-bit two\'s complement, 10000000 is…', options: ['128', '−0', '−128', '−1'], answer: 2, explain: 'The top bit is worth −128.' },
+    { q: 'Why should money not be stored in floating point?', options: ['Floats are slow', 'Decimal fractions like 0.1 cannot be stored exactly, so totals drift', 'Floats cannot be negative', 'Banks forbid it'], answer: 1, explain: 'Use integer cents or a decimal type.' }
+  ]
+};
