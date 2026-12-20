@@ -92,4 +92,12 @@
   w('touch-and-sensors', 'Camera sensors', 'bayer-demo', 'From light to a colour photo', 'Step from the scene to the raw sensor numbers and back to a photo.');
   w('printers-and-output', 'RGB for screens, CMYK for paper', 'cmyk-mixer', 'Light versus ink', 'Mix a colour and see it as light and as ink.');
   w('drivers-and-interrupts', 'Polling and interrupts', 'interrupt-vs-poll', 'Checking versus being told', 'Compare polling at different intervals with interrupts.');
+  w('what-an-os-does', 'Kernel and user space', 'syscall-3d', 'A request through the layers', 'Pick a request and watch it cross from the app into the kernel and down to the hardware.');
+  w('processes-and-threads', 'Process states', 'process-states', 'The life of a process', 'Step a process through ready, running, waiting and done.');
+  w('processes-and-threads', 'Creating processes', 'process-tree', 'The process family tree', 'Click a process to see its parent, then end it and see what happens to its children.');
+  w('scheduling', 'Scheduling strategies', 'scheduler-sim', 'Who runs next?', 'Compare three schedulers on the same jobs. Change job lengths, the time slice and the switch cost.');
+  w('users-and-permissions', 'Unix permissions', 'permission-bits', 'rwx, bit by bit', 'Click the boxes to build a permission and see its chmod number.');
+  w('concurrency', 'Race conditions', 'race-sim', 'The lost update', 'Step two threads by hand, then run a thousand random runs with and without a lock.');
+  w('concurrency', 'Deadlock', 'deadlock-sim', 'Stuck forever', 'Two threads, two locks. Try opposite and same lock order.');
+  w('shell-and-terminal', 'Moving around and handling files', 'terminal-sim', 'A safe practice terminal', 'Type real commands into a pretend file system: cd, ls, cat, grep, pipes and >.');
 })();

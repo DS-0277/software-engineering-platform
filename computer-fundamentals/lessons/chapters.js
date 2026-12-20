@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'Input, Output and Devices',
     summary: 'How the computer meets the world: keyboards, mice and touchpads, displays from pixels to OLED and refresh rates, touchscreens, cameras and phone sensors, printers, speakers and other output, and how the operating system talks to every device with drivers, interrupts and DMA.',
     lessons: ['keyboards-and-mice', 'displays', 'touch-and-sensors', 'printers-and-output', 'drivers-and-interrupts']
+  },
+  {
+    id: 'os-core',
+    title: 'Operating System Core Concepts',
+    summary: 'What the operating system really does: the kernel, user mode and system calls, processes and threads, scheduling and context switches, the file tree, users and permissions, race conditions, locks and deadlock, and the shell and terminal.',
+    lessons: ['what-an-os-does', 'processes-and-threads', 'scheduling', 'users-and-permissions', 'concurrency', 'shell-and-terminal']
   }
 ];
