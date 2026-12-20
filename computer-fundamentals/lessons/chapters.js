@@ -91,5 +91,11 @@ window.CHAPTERS = [
     title: 'Internet Basics',
     summary: 'A light tour of how the internet works, ahead of the full networking course: a network of networks and its cables, packets, IP addresses, NAT and DNS, protocol layers, TCP and UDP, ports, bandwidth and latency, HTTP and HTTPS, and your home network and Wi-Fi.',
     lessons: ['what-is-the-internet', 'ip-addresses-and-dns', 'packets-and-protocols', 'http-and-https', 'home-networks']
+  },
+  {
+    id: 'security',
+    title: 'Security Fundamentals',
+    summary: 'Keeping computers, data and people safe: threats, risk and defence in depth, passwords, password managers, MFA and passkeys, encryption, hashing and signatures, malware, updates and ransomware-proof backups, phishing and scams, and a light first look at web and app security.',
+    lessons: ['security-basics', 'passwords-and-mfa', 'encryption', 'malware-and-updates', 'phishing-and-scams', 'web-and-app-security']
   }
 ];

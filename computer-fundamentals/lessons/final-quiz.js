@@ -135,6 +135,14 @@ window.FINAL_QUIZ = {
     { q: 'Which suits a live video call better?', options: ['TCP, because every byte must arrive', 'UDP, because late data is useless', 'FTP', 'DNS'], answer: 1, explain: 'TCP suits downloads and pages.' },
     { q: 'Latency is…', options: ['Data per second', 'The round-trip time for a packet', 'The size of a page', 'Wi-Fi channel width'], answer: 1, explain: 'Limited by distance and the speed of light.' },
     { q: 'A 404 status code means…', options: ['Server crashed', 'Not found: check the address', 'Success', 'Log in first'], answer: 1, explain: '4xx: check what you sent; 5xx: the server failed.' },
-    { q: 'The HTTPS padlock means…', options: ['The site is honest', 'The connection is encrypted to the site named in the address bar', 'The site is virus-free', 'Nothing'], answer: 1, explain: 'Phishing sites can have padlocks too.' }
+    { q: 'The HTTPS padlock means…', options: ['The site is honest', 'The connection is encrypted to the site named in the address bar', 'The site is virus-free', 'Nothing'], answer: 1, explain: 'Phishing sites can have padlocks too.' },
+    { q: 'Risk is best described as…', options: ['Any bug', 'Likelihood of harm times its impact', 'The number of users', 'Encryption strength'], answer: 1, explain: 'Deal with high-likelihood, high-impact risks first.' },
+    { q: 'Which makes a password hardest to crack?', options: ['Swapping o for 0', 'Length and unpredictability, e.g. a long random passphrase', 'Adding ! at the end', 'Your pet\'s name plus a year'], answer: 1, explain: 'Attackers try common words with simple tweaks first.' },
+    { q: 'Why do sites add a salt before hashing passwords?', options: ['To encrypt them', 'So identical passwords get different hashes and each must be cracked separately', 'To make login faster', 'To make passwords shorter'], answer: 1, explain: 'Real systems also use slow hashes like bcrypt or Argon2.' },
+    { q: 'In public-key encryption, what can anyone have?', options: ['The private key', 'The public key', 'Both keys', 'Neither'], answer: 1, explain: 'Only the owner\'s private key decrypts.' },
+    { q: 'What best protects you from ransomware?', options: ['Paying quickly', 'Versioned or disconnected backups, plus updates', 'A plugged-in USB backup only', 'Cloud sync with no versions'], answer: 1, explain: 'Anything the infected machine can write to can be encrypted.' },
+    { q: 'In https://paypal.com.login-check.net/, who owns the site?', options: ['paypal.com', 'login-check.net', 'PayPal and login-check together', 'Nobody'], answer: 1, explain: 'Read the registered domain from the right.' },
+    { q: 'Escaping user text before putting it in a page mainly prevents…', options: ['CSRF', 'Cross-site scripting (XSS)', 'Phishing', 'Worms'], answer: 1, explain: 'The browser shows the characters instead of running them.' },
+    { q: 'Why must the server re-check data the browser already validated?', options: ['It need not', 'Anyone can edit or bypass code running in their browser', 'Browsers are slow', 'To use more CPU'], answer: 1, explain: 'Never trust the client.' }
   ]
 };
