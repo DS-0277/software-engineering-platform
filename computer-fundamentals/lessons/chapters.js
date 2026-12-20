@@ -103,5 +103,11 @@ window.CHAPTERS = [
     title: 'Performance and Troubleshooting',
     summary: 'Making computers fast and fixing them when they break: bottlenecks and the speed ladder, Task Manager, Activity Monitor and htop, practical speed-ups and upgrades, a step-by-step troubleshooting method, fixes for everyday problems, and reading error messages and logs.',
     lessons: ['why-computers-slow-down', 'monitoring-tools', 'speeding-things-up', 'troubleshooting-method', 'common-problems', 'errors-and-logs']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstones and Final Exam',
+    summary: 'Pull the whole course together: choose the right computer for real people, write programs for the toy computer, set up and secure a new machine from first boot, and follow a key press all the way to a web page. Then take the final exam, with questions from every chapter.',
+    lessons: ['choose-a-computer', 'program-the-toy-computer', 'set-up-a-new-computer', 'the-whole-journey']
   }
 ];

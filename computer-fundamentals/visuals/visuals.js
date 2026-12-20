@@ -168,4 +168,8 @@
   w('common-problems', 'No internet', 'network-doctor', 'The no-internet doctor', 'Answer a few questions and follow the path to the likely fault.');
   w('errors-and-logs', 'Logs and log levels', 'log-explorer', 'Read a log', 'Filter by level and search to find the first error and the clue just before it.');
   w('errors-and-logs', 'Error codes', 'error-decoder', 'Decode an error', 'Pick or type an error code to see what it means and what to try.');
+  w('choose-a-computer', 'From needs to a specification', 'pc-builder-3d', 'Build it for them', 'Pick a person, then choose each part to fit their tasks and budget.');
+  w('program-the-toy-computer', 'The machine, one more time', 'toy-ide', 'The toy computer workbench', 'Edit a program, set the inputs, then step through it or run it to the end.');
+  w('set-up-a-new-computer', 'Protect the accounts', 'setup-shield', 'Which threats are covered?', 'Switch set-up steps on and see which threats each one defends against.');
+  w('the-whole-journey', 'Pressing the key', 'journey-3d', 'From key press to web page', 'Follow one press of Enter through every layer of the course, with the time each step adds.');
 })();
