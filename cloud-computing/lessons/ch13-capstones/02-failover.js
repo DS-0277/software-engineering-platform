@@ -1,4 +1,4 @@
-// Cloud Computing · Chapter 12 · Capstone · Recover a regional service
+// Cloud Computing · Chapter 13 · Capstone · Recover a regional service
 window.LESSONS.push({
   id: "failover",
   title: "Capstone · Recover a regional service",
@@ -15,6 +15,18 @@ window.LESSONS.push({
     {
       heading: "Operational checklist",
       html: `<ol><li>Fence the old writer</li><li>Replay the available log to the validated point</li><li>Promote and test the standby</li><li>Redirect production traffic</li></ol><p>Failback is another migration. Rebuild the old region from the new source of truth and verify consistency before moving writes again.</p>`
+    },
+    {
+      heading: "Reference architecture",
+      html: `<p>A primary region runs the full service; a recovery region runs a warm standby: a smaller container fleet, an asynchronous database replica, replicated object storage and the same infrastructure code. Global DNS or a global load balancer can move traffic. A runbook, partly automated, fences the old writer, promotes the replica, scales the standby, validates and shifts traffic.</p><p>Practice matters more than diagrams. Run the drill on a schedule, measure detection, fencing, promotion, validation and traffic time separately, and compare the total with the RTO. Measure lost data against the RPO.</p>`
+    },
+    {
+      heading: "On AWS, Azure and Google Cloud",
+      html: `<p>Regional recovery building blocks.</p><table class="tbl"><tr><th>Idea</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr><tr><td>Database replica in another region</td><td>Aurora Global Database, RDS cross-region replica</td><td>Azure SQL failover groups</td><td>Cloud SQL cross-region replica</td></tr><tr><td>Global traffic steering</td><td>Route 53 failover records, Global Accelerator</td><td>Front Door, Traffic Manager</td><td>Global external load balancer, Cloud DNS</td></tr><tr><td>Orchestrated recovery</td><td>Application Recovery Controller</td><td>Azure Site Recovery</td><td>Backup and DR Service</td></tr><tr><td>Storage replication</td><td>S3 Cross-Region Replication</td><td>Geo-redundant storage (GRS)</td><td>Dual- and multi-region buckets</td></tr></table><p class="note">Names change over time and every provider has extra variants. Treat this as a map for finding the right documentation, not as a feature-by-feature match.</p>`
+    },
+    {
+      heading: "Common mistakes",
+      html: `<ul><li><b>Never rehearsing failover.</b> The first real attempt fails on a missing permission or quota.</li><li><b>Standby region quotas too low to scale up.</b> Raise quotas in the recovery region in advance.</li><li><b>Automatic failover without fencing.</b> Two writers cause split-brain data corruption.</li></ul>`
     }
   ],
   recap: [
@@ -92,6 +104,18 @@ window.LESSONS.push({
       ],
       answer: 1,
       explain: "Fast recovery cannot restore missing records."
+    },
+    {
+      q: "Why raise quotas in the recovery region in advance?",
+      options: ["The standby must scale up during a real failover", "Quotas lower costs", "It speeds DNS"],
+      answer: 0,
+      explain: "Scaling can fail on low limits."
+    },
+    {
+      q: "What must happen before promoting the replica?",
+      options: ["Fence the old writer", "Delete backups", "Rename the region"],
+      answer: 0,
+      explain: "Prevent two writers."
     }
   ],
   project: {

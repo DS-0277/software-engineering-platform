@@ -1,55 +1,108 @@
-// 3D labs for chapter 12 · Capstone projects. The engine is visuals/labs.js; visuals/visuals.js places each lab.
+// 3D labs for chapter 12 · Cloud security and compliance. The engine is visuals/labs.js; visuals/visuals.js places each lab.
 window.cloudLabs = window.cloudLabs || [];
 window.cloudLabs.push({
-  id: "launch",
-  title: "Capstone · Launch a photo platform",
-  scene: "globe",
-  x: "Viewer reads/s",
-  y: "Edge hits (%)",
-  unit: "origin workers",
-  a: 2000,
-  b: 90,
-  maxA: 5000,
+  id: "shared-security",
+  title: "Security in the cloud: shared responsibility and misconfiguration",
+  scene: "stack",
+  x: "Controls needed",
+  y: "Provider-owned (%)",
+  unit: "team-owned controls",
+  a: 40,
+  b: 60,
+  maxA: 100,
   maxB: 100,
-  path: ["Viewers", "CDN", "Workers"],
-  expr: "Math.ceil(a*(100-b)/100/50)",
-  rule: "Divide misses per second by 50 and round up",
-  tryIt: "Drop hits to 60% at the same demand. Size the new origin pool, then decide how many to deploy across three zones to tolerate one outage.",
+  path: ["Provider", "Line", "Customer"],
+  expr: "a*(100-b)/100",
+  rule: "Multiply controls by the share you keep",
+  tryIt: "Start with 40 controls and 60% provider-owned. Switch to raw VMs at 30% and count how many controls come back to your team.",
   guide: [
-    "Start with all gallery reads.",
-    "Hits stop here, misses continue to the worker fleet.",
-    "One worker handles 50 misses per second. Zone redundancy is extra."
+    "Lower layers are run by the provider.",
+    "The responsibility line depends on the service model.",
+    "Everything above the line is your team’s job."
   ],
   trial: [
-    "Flush the cache",
-    2000,
-    0,
-    "All requests reach the origin. The service needs ten times the warm worker count."
+    "Move to raw VMs",
+    40,
+    30,
+    "On VMs your team owns 28 controls instead of 16, including OS patching and hardening."
   ]
 }, {
-  id: "failover",
-  title: "Capstone · Recover a regional service",
+  id: "network-security",
+  title: "Network security: firewalls, WAF, DDoS and zero trust",
   scene: "network",
-  x: "Unapplied orders",
-  y: "Replay orders/s",
-  unit: "seconds of replay",
-  a: 1200,
-  b: 60,
-  maxA: 3600,
-  maxB: 120,
-  path: ["Old region", "Log", "Standby"],
-  expr: "a/b",
-  rule: "Divide the first input by the second",
-  tryIt: "Set 1,200 orders and a rate of 60. Halve replay throughput. How much of a 90-second recovery window remains for all other operations?",
+  nodes: "a",
+  x: "Open ports",
+  y: "Allowed source ranges",
+  unit: "port-source openings",
+  a: 5,
+  b: 4,
+  maxA: 9,
+  maxB: 20,
+  path: ["Internet", "Rules", "Workloads"],
+  expr: "a*b",
+  rule: "Multiply the two inputs",
+  tryIt: "Start with 5 ports open to 4 source ranges. Close 3 unused ports and narrow sources to 1.",
   guide: [
-    "Stop the old writer before promotion.",
-    "Only records already copied to the standby can be replayed.",
-    "Add validation and cutover to replay time for the full recovery estimate."
+    "Traffic arrives from many sources.",
+    "Each open port is a door in the rules.",
+    "Every door times every allowed source is surface to defend."
   ],
   trial: [
-    "Slow the standby",
-    1200,
-    30,
-    "Replay consumes 40 seconds of a 90-second window, leaving 50 for everything else."
+    "Close and narrow",
+    2,
+    1,
+    "Two ports from one source range leaves 2 openings instead of 20: a 90% smaller attack surface."
+  ]
+}, {
+  id: "compliance",
+  title: "Compliance, privacy and data residency",
+  scene: "stack",
+  x: "Audit logs per day (GB)",
+  y: "Retention (days)",
+  unit: "GB retained",
+  a: 20,
+  b: 365,
+  maxA: 100,
+  maxB: 2555,
+  path: ["Collect", "Retain", "Prove"],
+  expr: "a*b",
+  rule: "Multiply the two inputs",
+  tryIt: "Start at 20 GB a day for 365 days. Some rules require 7 years; set 2,555 days and see the archive grow.",
+  guide: [
+    "Every account sends its audit logs to one place.",
+    "Logs are locked for the retention period.",
+    "Auditors can trace any action back in time."
+  ],
+  trial: [
+    "Keep 7 years",
+    20,
+    2555,
+    "Seven years means about 51,000 GB. Move older logs to archive storage to keep the cost low."
+  ]
+}, {
+  id: "detection",
+  title: "Threat detection and incident response",
+  scene: "orbit",
+  x: "Alerts per day",
+  y: "False positives (%)",
+  unit: "real alerts per day",
+  a: 200,
+  b: 90,
+  maxA: 1000,
+  maxB: 100,
+  path: ["Logs", "Detection", "Response"],
+  expr: "a*(100-b)/100",
+  rule: "Multiply alerts by the true share",
+  tryIt: "Start with 200 alerts and 90% false positives. Tune rules down to 50 alerts a day with 60% false positives and compare.",
+  guide: [
+    "Audit, flow and DNS logs stream in.",
+    "Detection turns patterns into alerts.",
+    "People and playbooks respond to the real ones."
+  ],
+  trial: [
+    "Tune the rules",
+    50,
+    60,
+    "Now 20 of 50 alerts are real: the same real alerts, with 150 fewer distractions for analysts."
   ]
 });
