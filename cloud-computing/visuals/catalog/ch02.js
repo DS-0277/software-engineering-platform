@@ -20,7 +20,11 @@ window.cloudLabs.push({
     "Each dependent exchange waits for a reply.",
     "The final reply completes the sequence."
   ],
-  trial: ["Batch requests", 2, 80, "Two serial trips save 240 ms compared with five on this path."]
+  trial: ["Batch requests", 2, 80, "Two serial trips save 240 ms compared with five on this path."],
+  tags: { s: "Client", m: "Cloud region", d: "Dependency", f: "round trips" },
+  warn: [
+    [(a, b, n) => n >= 600, (a, b, n) => `${n.toLocaleString('en-US')} ms spent just waiting on ${a} serial round trips. Batch the calls or move the region closer to users.`]
+  ]
 }, {
   id: "zones",
   title: "Surviving a zone outage",
@@ -46,6 +50,11 @@ window.cloudLabs.push({
     2,
     4,
     "Four workers disappear together. The remaining eight must handle the peak."
+  ],
+  tags: { s: "Region", m: "Zone", f: "traffic" },
+  warn: [
+    [(a, b, n) => a === 1, (a, b, n) => `Only one zone is online. A single zone outage now takes the whole service down.`],
+    [(a, b, n) => n < 9, (a, b, n) => `Only ${n.toLocaleString('en-US')} workers left, but the peak needs 9. Add workers per zone or keep more zones online.`]
   ]
 }, {
   id: "availability",
@@ -73,5 +82,9 @@ window.cloudLabs.push({
     3,
     43,
     "Making one dependency optional removes 43 minutes of monthly downtime from checkout."
+  ],
+  tags: { s: "User", m: "Component", d: "Checkout", f: "requests" },
+  warn: [
+    [(a, b, n) => n > 216, (a, b, n) => `${n.toLocaleString('en-US')} minutes down a month is about ${(100 - n / 432).toFixed(2)}% availability, below a 99.5% target. Make a dependency optional or more reliable.`]
   ]
 });

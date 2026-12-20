@@ -25,6 +25,10 @@ window.cloudLabs.push({
     8,
     2,
     "Twice as many machines run for the same duration. The compute meter doubles."
+  ],
+  tags: { s: "Cloud provider", m: "Machine pool", f: "render jobs" },
+  warn: [
+    [(a, b, n) => b >= 20, (a, b, n) => `${a} machines left running ${b} hours bill ${n.toLocaleString('en-US')} machine-hours. Release machines when the render finishes, or the meter keeps running.`]
   ]
 }, {
   id: "history",
@@ -51,6 +55,10 @@ window.cloudLabs.push({
     40,
     20,
     "At 20% idle only 8 servers’ worth sits unused, compared with 30 before. Pooling demand is why providers can run busier."
+  ],
+  tags: { s: "Your server room", m: "Owned servers", d: "Shared cloud pool", f: "workloads" },
+  warn: [
+    [(a, b, n) => b >= 60, (a, b, n) => `${Math.round(n).toLocaleString('en-US')} of ${a} owned servers sit idle (${b}%), but you paid for all of them. Pool demand so the fleet runs busier.`]
   ]
 }, {
   id: "layers",
@@ -77,6 +85,10 @@ window.cloudLabs.push({
     6,
     2,
     "Moving one responsibility per app removes six recurring tasks from the team."
+  ],
+  tags: { s: "Your app", f: "operations tasks" },
+  warn: [
+    [(a, b, n) => b >= 5, (a, b, n) => `Your team still does ${b} jobs for every app, ${n.toLocaleString('en-US')} tasks in all. Hand runtime and OS work to a managed service.`]
   ]
 }, {
   id: "providers",
@@ -103,5 +115,10 @@ window.cloudLabs.push({
     6,
     4,
     "A fourth environment adds six more containers, one per team. Automate account creation before it becomes a chore."
+  ],
+  tags: { s: "Organization", f: "policies" },
+  warn: [
+    [(a, b, n) => b === 1, (a, b, n) => `One environment per team means testing happens next to production. Give each team at least separate dev and prod.`],
+    [(a, b, n) => n > 60, (a, b, n) => `${n.toLocaleString('en-US')} accounts created by hand is slow and error-prone. Automate account creation with a landing zone.`]
   ]
 });

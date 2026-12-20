@@ -19,7 +19,7 @@ window.mountCloud=function(host,s,store){
  const key='lab-'+s.id, options=s.id==='subnets'?[1,2,4,8,16,32,64,128,256]:null;
  let [a,b]=JSON.parse(store?.draft(key)||'null')||[s.a,s.b], phase=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const root=document.createElement('div');root.className='cc-lab';host.append(root);
- root.innerHTML='<div class="cc-sky"><div class="cc-tools"><strong>◉ &nbsp;'+descriptions[s.scene]+'</strong><div><button type="button" class="cc-play"></button> <button type="button" class="cc-reset">Reset</button></div></div><canvas role="img" aria-label="'+s.path.join(' to ')+'"></canvas><div class="cc-flow">'+s.path.map(p=>'<button type="button">'+p+'</button>').join(' → ')+'</div></div><div class="cc-status"><div aria-live="polite"><div class="cc-value"></div><small>'+s.unit+'</small></div><div><svg viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29H300" stroke="#ffffff35"/><path fill="none" stroke="#65eac9" stroke-width="2.3"/><circle r="4" fill="#ffcc82"/></svg><small>Output as '+s.y.toLowerCase()+' increases →</small></div></div><div class="cc-note"></div><div class="cc-fields">'+[s.x,s.y].map(x=>'<label><output></output>'+x+'<input aria-label="'+x+'" type="range"></label>').join('')+'</div><div class="cc-foot"><small>Drag to rotate · Select a stage</small><button type="button">Next stage →</button></div>';
+ root.innerHTML='<div class="cc-sky"><div class="cc-tools"><strong>◉ &nbsp;'+descriptions[s.scene]+'</strong><div><button type="button" class="cc-play"></button> <button type="button" class="cc-reset">Reset</button></div></div><canvas role="img" aria-label="'+s.path.join(' to ')+'"></canvas><div class="cc-alert" hidden><b></b><span></span><button type="button" aria-label="Dismiss warning">×</button></div><div class="cc-flow">'+s.path.map(p=>'<button type="button">'+p+'</button>').join(' → ')+'</div></div><div class="cc-status"><div aria-live="polite"><div class="cc-value"></div><small>'+s.unit+'</small></div><div><svg viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29H300" stroke="#ffffff35"/><path fill="none" stroke="#65eac9" stroke-width="2.3"/><circle r="4" fill="#ffcc82"/></svg><small>Output as '+s.y.toLowerCase()+' increases →</small></div></div><div class="cc-note"></div><div class="cc-fields">'+[s.x,s.y].map(x=>'<label><output></output>'+x+'<input aria-label="'+x+'" type="range"></label>').join('')+'</div><div class="cc-foot"><small>Drag to rotate · Select a stage</small><button type="button">Next stage →</button></div>';
  const trial=s.trial;
  const $=q=>root.querySelector(q), buttons=[...root.querySelectorAll('.cc-flow button')],fields=[...root.querySelectorAll('input')],calc=formulas[s.expr];
  const experiment=document.createElement('button');
@@ -27,6 +27,30 @@ window.mountCloud=function(host,s,store){
  $('.cc-foot').insertBefore(experiment,$('.cc-foot button'));
  const nextButton=$('.cc-foot button:last-child');
  const baseline=document.createElement('small');$('.cc-status>div').append(baseline);
+ // Red warning when a setting breaks the flow: s.warn is a list of [test(a,b,n), message] pairs.
+ const alertBox=$('.cc-alert'),warn=s.warn||[];
+ let issue=null,dismissed=null,okTimer=0;
+ alertBox.querySelector('button').onclick=()=>{dismissed=issue&&issue[1];alertBox.hidden=true};
+ function check(n){
+  const found=warn.find(([test])=>test(a,b,n))||null,was=issue;issue=found;
+  root.classList.toggle('cc-bad',!!found);
+  clearTimeout(okTimer);
+  if(found){
+   const text=typeof found[1]==='function'?found[1](a,b,n):found[1];
+   alertBox.className='cc-alert';alertBox.setAttribute('role','alert');
+   alertBox.querySelector('b').textContent='⚠ Flow broken:';
+   alertBox.querySelector('span').textContent=text;
+   alertBox.hidden=dismissed===found[1];
+  }else{
+   dismissed=null;
+   if(was){
+    alertBox.className='cc-alert cc-ok';alertBox.setAttribute('role','status');
+    alertBox.querySelector('b').textContent='✓ Flow healthy again';alertBox.querySelector('span').textContent='';
+    alertBox.hidden=false;okTimer=setTimeout(()=>{alertBox.hidden=true},2600);
+   }else alertBox.hidden=true;
+  }
+  return !!found
+ }
  let view;
  try{view=renderScene($('canvas'),s)}catch(err){$('canvas').hidden=true;$('.cc-foot small').textContent='3D unavailable · Use the controls below';console.warn(err)}
  function refresh(){
@@ -58,7 +82,8 @@ window.mountCloud=function(host,s,store){
   if(s.id==='regions')note+=' Each exchange takes '+b+' ms.';
   if(s.id==='rollout')note+=' '+fmt(a-n)+' stable requests/s.';
   $('.cc-note').textContent=(a===trial[1]&&b===trial[2]&&phase===(s.id==='meter'?1:2))?trial[3]:note;
-  view?.set({a,b,n,phase,paused});
+  const bad=check(n);
+  view?.set({a,b,n,phase,paused,bad});
   if(store)store.setDraft(key,JSON.stringify([a,b]));
  }
  fields.forEach((f,i)=>f.oninput=()=>{if(i)b=options?options[+f.value]:+f.value;else a=+f.value;if(s.id==='quorum')b=Math.min(a,b);refresh()});
@@ -105,7 +130,7 @@ function renderScene(canvas,s){
    const mid=start.clone().lerp(end,.5);mid.y+=h;
    const line=new T.QuadraticBezierCurve3(start.clone(),mid,end.clone());
    const tube=mesh(new T.TubeGeometry(line,48,.018,6,false),color,V(0,0,0),group,false);
-   const beads=Array.from({length:count},(_,i)=>ball(start,i===0?.105:.067,i%2?0xffffff:gold,group,false));
+   const beads=Array.from({length:count},(_,i)=>{const c=i%2?0xffffff:gold,o=ball(start,i===0?.105:.067,c,group,false);o.userData.c=c;return o});
    routes.push({line,beads,tube,color});return line
  }
  function cloud(x,y,z,r){
@@ -118,6 +143,15 @@ function renderScene(canvas,s){
  stars.setAttribute('position',new T.Float32BufferAttribute(coords,3));
  world.add(new T.Points(stars,new T.PointsMaterial({size:1.2,color:0xb3f1ff,opacity:.35,transparent:true})));
  const markers=[],model=s.scene;
+ // Name tags (s.tags: s = source, m = middle or repeated item, d = destination, f = what the moving dots are)
+ const names=s.tags||{},tags=[],layer=document.createElement('div');layer.className='cc-tags';layer.setAttribute('aria-hidden','true');canvas.after(layer);
+ function tag(obj,text,kind){
+   if(!text||!obj)return;
+   const el=document.createElement('span');el.className='cc-tag'+(kind?' cc-tag-'+kind:'');el.textContent=text;el.hidden=true;layer.append(el);tags.push({obj,el})
+ }
+ function anchor(p,parent=group){const o=new T.Object3D();o.position.copy(p);parent.add(o);return o}
+ const itemName=i=>Array.isArray(names.m)?names.m[i]:names.m+' '+(i+1);
+ if(names.f){const legend=document.createElement('span');legend.className='cc-legend';legend.innerHTML='<i></i>Moving dots: '+names.f;layer.append(legend)}
  function stage(p){markers.push(ring(p,.46,gold,.035))}
  if(model==='globe'){
    ball(V(0,0,0),2.1,0x093453);
@@ -131,13 +165,13 @@ function renderScene(canvas,s){
    }
    const earth=new T.BufferGeometry();earth.setAttribute('position',new T.Float32BufferAttribute(land,3));group.add(new T.Points(earth,new T.PointsMaterial({color:mint,size:2.35})));
    const nodes=[gps(-1.08,.49,2.15),gps(-.03,.92,2.16),gps(1.05,.25,2.15)];
-   nodes.forEach((p,i)=>{ball(p,.115,[mint,gold,lilac][i],group,false);stage(p);markers[i].lookAt(p.clone().multiplyScalar(2))});
+   nodes.forEach((p,i)=>{ball(p,.115,[mint,gold,lilac][i],group,false);stage(p);markers[i].lookAt(p.clone().multiplyScalar(2));tag(anchor(p),[names.s,names.m,names.d][i])});
    arc(nodes[0],nodes[1],2.5,mint);arc(nodes[1],nodes[2],2.4,lilac,10);
    if(s.id==='regions')arc(nodes[2],nodes[0],5.6,ice);
    spinners.push(ring(V(0,0,0),2.72,ice,.012));spinners[0].rotation.x=1.15;
    cloud(-3.3,-.7,-1,.59);cloud(3.1,.52,-1,.54)
  }else if(model==='fleet'){
-   const center=V(0,1.72,-.36);cloud(0,1.67,-.55,.93);
+   const center=V(0,1.72,-.36);cloud(0,1.67,-.55,.93);tag(anchor(V(0,2.45,-.55)),names.s);
    for(let i=0;i<6;i++){
      const p=V((i%3-1)*2.85,i<3?-.71:-1.4,i<3?-.94:1.32);
      const g=new T.Group();group.add(g);hubs.push(g);
@@ -150,6 +184,7 @@ function renderScene(canvas,s){
        units.push(pod)
      }
      const children=group.children.slice(start);children.forEach(o=>g.add(o));
+     tag(anchor(p.clone().add(V(0,1.3,0)),g),itemName(i),'item');
      arc(center,p.clone().add(V(0,.53,0)),.45,[mint,ice,lilac][i%3]);
    }
    stage(center);stage(V(0,.52,0));stage(V(0,-1.32,1.32));
@@ -161,6 +196,7 @@ function renderScene(canvas,s){
    }
    const p=V(-3.48,.37,0),q=V(3.48,.37,0);
    cloud(-3.48,.37,0,.67);ball(q,.44,gold);spinners.push(ring(q,.8,ice));
+   tag(anchor(V(-3.48,1.05,0)),names.s);tag(anchor(V(0,2.3,0)),names.m);tag(anchor(V(3.48,1.3,0)),names.d);
    arc(p,V(0,1.84,0),1.8);arc(V(0,-1.68,0),q,1.6,gold);
    stage(p);stage(V(0,1.87,0));stage(q)
  }else if(model==='network'){
@@ -168,23 +204,26 @@ function renderScene(canvas,s){
    [src,dst].forEach((p,i)=>{ball(p,.48,i?gold:mint);spinners.push(ring(p,.74,i?gold:mint,.028))});
    for(let j=0;j<9;j++){
      const p=V(0,0,0);
-     const node=mesh(new T.IcosahedronGeometry(.34,1),mint,p);units.push(node);
+     const node=mesh(new T.IcosahedronGeometry(.34,1),mint,p);units.push(node);tag(node,itemName(j),'item');
      arc(src,p,.44,ice,s.id==='rollout'?12:3);arc(p,dst,.44,mint,s.id==='rollout'?12:3)
    }
-   stage(src);stage(V(0,0,0));stage(dst)
+   stage(src);stage(V(0,0,0));stage(dst);
+   tag(anchor(V(-3.45,1.25,0)),names.s);tag(anchor(V(3.45,1.25,0)),names.d);
  }else if(model==='stream'){
    const p=V(-3.6,0,0),q=V(3.6,0,0);
    cloud(-3.6,0,0,.61);ball(q,.5,gold);
+   tag(anchor(V(-3.6,.85,0)),names.s);tag(anchor(V(-.6,1.25,0)),names.m);tag(anchor(V(3.6,.85,0)),names.d);
    for(let i=0;i<4;i++){const r=ring(V(-1.75+i*1.15,0,0),.96, i%2?lilac:ice,.045);r.rotation.y=1.18;r.rotation.x=0}
    arc(p,q,0,mint,24);const pts=[];
    for(let i=0;i<=80;i++){const t=i/80;pts.push(V(t*7.2-3.6,Math.sin(t*19)*.68*Math.sin(t*Math.PI),Math.cos(t*19)*.68))}
    const spiral=new T.CatmullRomCurve3(pts);routes[0].line=spiral;routes[0].tube.geometry.dispose();routes[0].tube.geometry=new T.TubeGeometry(spiral,120,.02,6,false);
    stage(p);stage(V(0,0,0));stage(q)
  }else{
-   ball(V(0,0,0),.87,deep);cloud(0,.06,.69,.54);
+   ball(V(0,0,0),.87,deep);cloud(0,.06,.69,.54);tag(anchor(V(0,.95,.69)),names.s);
    for(let i=0;i<3;i++){
      const r=ring(V(0,0,0),2.02+i*.39,[mint,ice,lilac][i],.025);r.rotation.set(1.17,.14,(i-1)*.84);r.rotateX((i-1)*.54);spinners.push(r);
      for(let j=0;j<8;j++){const p=j*Math.PI/4,rad=2.02+i*.39;units.push(ball(V(rad*Math.cos(p),rad*Math.sin(p),0),.126,[mint,ice,gold][i],r))}
+     const t=i*2.1+.4,rad2=2.02+i*.39;tag(anchor(V(rad2*Math.cos(t),rad2*Math.sin(t),0),r),[s.x,s.y,s.unit][i],'ring');
      stage(V(0,0,0));markers[i].visible=false
    }
  }
@@ -249,9 +288,12 @@ function renderScene(canvas,s){
      plate.scale.x=plate.scale.z=edge.scale.x=edge.scale.y=.67+.42*a/s.maxA
    });
    if(model==='orbit')units.forEach((u,i)=>{u.visible=i%8<1+Math.round(7*(i<8?a/s.maxA:i<16?b/s.maxB:n/Math.max(1e-9,formulas[s.expr](s.maxA,s.maxB))))});
+   layer.classList.toggle('cc-tags-bad',!!state.bad);
+   markers.forEach(r=>r.material=mat(state.bad?coral:gold,false));
    routes.forEach((route,i)=>{
      route.tube.visible=route.enabled!==false;
-     route.tube.material=mat(route.blocked?coral:route.color,false);
+     route.tube.material=mat(route.blocked||state.bad?coral:route.color,false);
+     route.beads.forEach(o=>o.material=mat(state.bad?coral:o.userData.c,false));
      let share=s.id==='meter'&&phase===2?0:1;
      if(s.id==='regions')share=state.a/s.maxA;
      if(s.id==='rollout')share=(i<2?100-b:b)/100;
@@ -259,7 +301,8 @@ function renderScene(canvas,s){
      if(s.id==='traces')share=b/100;
      if(model==='stream'&&s.id!=='traces')share=a/s.maxA;
      route.beads.forEach((o,k)=>o.visible=route.tube.visible&&!route.blocked&&k<Math.ceil(share*route.beads.length));
-   })
+   });
+   placeTags()
  }
  function frame(now){
    if(!canvas.isConnected){
@@ -280,7 +323,22 @@ function renderScene(canvas,s){
      if(model==='orbit'){r.rotation.z=(i-1)*.84+time*(i+1)*.12;r.material=mat(i===state.phase?gold:ice,false)}
      else r.rotation.y=time*.52+i
    });
-   R.render(world,cam)
+   R.render(world,cam);
+   placeTags()
+ }
+ const at=new T.Vector3();
+ function shown(o){for(;o;o=o.parent)if(!o.visible)return false;return true}
+ function placeTags(){
+   const w=canvas.clientWidth,h=canvas.clientHeight,x0=canvas.offsetLeft,y0=canvas.offsetTop;
+   group.updateMatrixWorld();
+   tags.forEach(({obj,el})=>{
+     obj.getWorldPosition(at).project(cam);
+     const on=shown(obj)&&at.z<1&&Math.abs(at.x)<1.02&&Math.abs(at.y)<1.05;
+     el.hidden=!on;
+     if(on)el.style.transform='translate('+(x0+(at.x+1)/2*w).toFixed(1)+'px,'+(y0+(1-at.y)/2*h).toFixed(1)+'px) translate(-50%,-135%)'
+   });
+   const legend=layer.querySelector('.cc-legend');
+   if(legend)legend.style.top=(y0+6)+'px'
  }
  requestAnimationFrame(frame);
  return {set,reset(){angle=0;time=0;dirty=true}}

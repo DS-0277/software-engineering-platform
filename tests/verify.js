@@ -181,6 +181,36 @@ async function checkTask(task, label) {
       failures += await require('./verify-design').verifyDesignCourse(c);
     }
   }
+  // Cloud Computing 3D labs: name tags and red warnings must make sense on their own sliders
+  if (fs.existsSync(path.join(root, 'cloud-computing', 'visuals', 'labs.js'))) {
+    console.log('\n---- Cloud Computing lab warnings ----');
+    const win = { cloudLabs: [] }, cat = path.join(root, 'cloud-computing', 'visuals', 'catalog');
+    for (const f of fs.readdirSync(cat).sort()) new Function('window', fs.readFileSync(path.join(cat, f), 'utf8'))(win);
+    const engine = fs.readFileSync(path.join(root, 'cloud-computing', 'visuals', 'labs.js'), 'utf8');
+    const formulas = new Function(engine.match(/const formulas=(\{[\s\S]*?\n\});/)[0] + 'return formulas;')();
+    let checked = 0;
+    for (const l of win.cloudLabs) {
+      if (!l.warn) continue;
+      checked++;
+      const calc = formulas[l.expr], name = 'cloud lab ' + l.id;
+      if (!l.tags || !l.tags.s || !l.tags.f) fail(name + ': needs tags with at least s (source) and f (moving dots)');
+      if (['fleet', 'network'].includes(l.scene) && !l.tags.m) fail(name + ': ' + l.scene + ' scenes need tags.m for the repeated items');
+      const minB = l.y.includes('%') || l.id === 'quorum' ? 0 : 1;
+      const bs = l.id === 'subnets' ? [1, 2, 4, 8, 16, 32, 64, 128, 256] : Array.from({ length: l.maxB - minB + 1 }, (_, i) => minB + i);
+      let red = 0, green = 0;
+      for (let a = 1; a <= l.maxA; a++) for (const b of bs) {
+        if (l.id === 'quorum' && b > a) continue;
+        const n = calc(a, b), hit = l.warn.find(([t]) => t(a, b, n));
+        if (!hit) { green++; continue; }
+        red++;
+        const msg = hit[1](a, b, n);
+        if (typeof msg !== 'string' || msg.length < 20 || /NaN|undefined|Infinity/.test(msg)) fail(name + ': bad warning text at a=' + a + ', b=' + b + ': ' + msg);
+      }
+      if (!red) fail(name + ': no slider setting triggers its warning');
+      if (!green) fail(name + ': every slider setting shows a warning');
+    }
+    console.log('Checked name tags and warnings for ' + checked + ' of ' + win.cloudLabs.length + ' labs.');
+  }
   // the front door and the 3D Code Library: every ready course must open
   {
     console.log('\n---- Entry points ----');
