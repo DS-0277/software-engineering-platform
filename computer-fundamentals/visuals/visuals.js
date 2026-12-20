@@ -128,4 +128,14 @@
   w('containers', 'Containers versus VMs', 'vm-vs-container-3d', 'VMs and containers side by side', 'The same apps as VMs and as containers: count the layers, memory and start time.');
   w('docker-basics', 'Layers and the build cache', 'layer-cache-3d', 'Which layers rebuild?', 'Change a file and rebuild: cached layers fade, rebuilt ones slide in. Then try the slow order.');
   w('cloud-and-orchestration', 'Orchestration: running many containers', 'reconcile-sim', 'An orchestrator at work', 'Crash pods, kill a node, scale up or deploy a new version, then reconcile until actual matches desired.');
+  w('loading-a-page', 'Layout, paint and composite', 'render-pipeline-3d', 'The rendering pipeline', 'Pick a change to a page and see which stages the browser must run again.');
+  w('loading-a-page', 'Scripts that block', 'load-waterfall', 'Blocking, defer and async', 'The same page loaded three ways: watch when the first paint happens.');
+  w('devtools', 'Two ways to look at a page', 'source-vs-dom', 'View Page Source vs Inspect', 'Run the page\'s JavaScript and click around: the live DOM changes, the source never does.');
+  w('devtools', 'Elements and Console', 'devtools-tour', 'A quick DevTools tour', 'What the Elements, Console, Network and Application panels show.');
+  w('cookies', 'Sessions and logins', 'cookie-flow', 'A login session, step by step', 'Follow the cookie from login to logout, and see what HttpOnly hides from scripts.');
+  w('cookies', 'First-party and third-party', 'tracking-sim', 'How third-party cookies track you', 'Visit sites that embed the same ad company and watch it build a profile, then block third-party cookies.');
+  w('web-storage', 'Each site gets its own box: the origin', 'storage-3d', 'Every origin has its own drawers', 'Close tabs, restart, clear cookies or clear site data, and see which drawers empty.');
+  w('web-storage', 'localStorage and sessionStorage', 'tabs-storage', 'Two tabs, two kinds of storage', 'Save values in one tab and see what the other tab can read.');
+  w('browser-cache', 'Checking: ETags and 304', 'http-cache-sim', 'The cache on your next visit', 'Change the time since your last visit, deploy a new version, and compare fingerprinted names with plain ones.');
+  w('saving-progress', 'This course is the example', 'progress-inspector', 'Your own saved progress', 'Read this course\'s real saved data (read only), then see how the loader copes with broken or old data.');
 })();
