@@ -147,7 +147,7 @@ function renderScene(canvas,s){
  const names=s.tags||{},tags=[],layer=document.createElement('div');layer.className='cc-tags';layer.setAttribute('aria-hidden','true');canvas.after(layer);
  function tag(obj,text,kind){
    if(!text||!obj)return;
-   const el=document.createElement('span');el.className='cc-tag'+(kind?' cc-tag-'+kind:'');el.textContent=text;layer.append(el);tags.push({obj,el})
+   const el=document.createElement('span');el.className='cc-tag'+(kind?' cc-tag-'+kind:'');el.textContent=text;el.hidden=true;layer.append(el);tags.push({obj,el})
  }
  function anchor(p,parent=group){const o=new T.Object3D();o.position.copy(p);parent.add(o);return o}
  const itemName=i=>Array.isArray(names.m)?names.m[i]:names.m+' '+(i+1);
@@ -301,7 +301,8 @@ function renderScene(canvas,s){
      if(s.id==='traces')share=b/100;
      if(model==='stream'&&s.id!=='traces')share=a/s.maxA;
      route.beads.forEach((o,k)=>o.visible=route.tube.visible&&!route.blocked&&k<Math.ceil(share*route.beads.length));
-   })
+   });
+   placeTags()
  }
  function frame(now){
    if(!canvas.isConnected){
