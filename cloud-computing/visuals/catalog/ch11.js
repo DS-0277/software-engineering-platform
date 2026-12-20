@@ -25,6 +25,10 @@ window.cloudLabs.push({
     200,
     25,
     "Net progress falls from 50 to 25 GB per hour. The cutover window must grow."
+  ],
+  tags: { s: "Source database", m: "Change log", d: "Cloud database", f: "changes" },
+  warn: [
+    [(a, b, n) => n > 6, (a, b, n) => `Catching up takes ${Number(n.toFixed(1))} hours, longer than the 6-hour cutover window. Speed up replication.`]
   ]
 }, {
   id: "quorum",
@@ -51,6 +55,11 @@ window.cloudLabs.push({
     5,
     3,
     "Only two voters remain reachable. The commit path stops until a majority returns."
+  ],
+  tags: { s: "Leader", m: "Voter", d: "Commit", f: "votes" },
+  warn: [
+    [(a, b, n) => n < 0, (a, b, n) => `Only ${a - b} of ${a} voters are reachable but ${Math.floor(a / 2) + 1} are needed. Writes are blocked.`],
+    [(a, b, n) => a % 2 === 0, (a, b, n) => `${a} voters tolerate no more failures than ${a - 1}. Use an odd number of voters.`]
   ]
 }, {
   id: "multicloud",
@@ -77,6 +86,10 @@ window.cloudLabs.push({
     8,
     3,
     "A third provider adds 8 more integrations to build, secure and keep running: 24 in total."
+  ],
+  tags: { s: "AWS", m: "Azure", d: "Google Cloud", f: "integrations" },
+  warn: [
+    [(a, b, n) => n > 30, (a, b, n) => `${n.toLocaleString('en-US')} integrations to build, secure and run. Use a second cloud only where a capability really needs it.`]
   ]
 }, {
   id: "wellarchitected",
@@ -103,5 +116,9 @@ window.cloudLabs.push({
     25,
     4,
     "One extra risk needs a seventh sprint because the last partial sprint still counts. Rank so the riskiest land first."
+  ],
+  tags: { s: "Workload", f: "findings" },
+  warn: [
+    [(a, b, n) => n > 8, (a, b, n) => `${n.toLocaleString('en-US')} sprints to clear ${a} risks. Rank them and fix the high risks first.`]
   ]
 });
