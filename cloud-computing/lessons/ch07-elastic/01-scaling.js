@@ -13,14 +13,31 @@ window.LESSONS.push({
       html: `<p>Divide peak demand by tested safe throughput and round up. At 241 requests per second and 60 per worker, four fall short by one. Five are needed. A target below saturation leaves headroom while new workers start.</p><p><strong>Workers required</strong> · Divide demand by safe capacity and round up.</p>`
     },
     {
+      heading: "Under the hood",
+      html: `<p>An autoscaler is a control loop. Every minute or so it reads a metric, compares it to a target and changes the desired count. <b>Target tracking</b> keeps a metric near a value (“average CPU 60%” or “100 requests per target”). <b>Step scaling</b> adds a fixed number at thresholds. <b>Scheduled scaling</b> changes capacity at known times. <b>Predictive scaling</b> forecasts daily patterns from history and scales ahead of them.</p><p>Scaling in is deliberately slower than scaling out: a <b>cooldown</b> or stabilization window stops the fleet from flapping up and down. New instances need time to boot, pull images and warm caches, so readiness checks keep them out of traffic until they are truly ready.</p><p>Not everything scales horizontally. A single database, a third-party API with a rate limit or a license cap can become the bottleneck. Autoscaling the web tier just moves the queue downstream.</p>`
+    },
+    {
       heading: "Operational checklist",
       html: `<ol><li>Benchmark safe throughput</li><li>Calculate desired count</li><li>Provision and warm new workers</li><li>Admit ready workers to traffic</li></ol><p>A scale-out decision precedes actual capacity. Warm-up time, quotas and downstream limits can dominate a sudden burst.</p>`
+    },
+    {
+      heading: "On AWS, Azure and Google Cloud",
+      html: `<p>Autoscaling on each provider.</p><table class="tbl"><tr><th>Idea</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr><tr><td>VM fleets</td><td>EC2 Auto Scaling groups</td><td>Virtual Machine Scale Sets</td><td>Managed instance groups with autoscaler</td></tr><tr><td>Containers</td><td>ECS Service Auto Scaling, EKS (Karpenter, HPA)</td><td>Container Apps scale rules (KEDA), AKS</td><td>Cloud Run autoscaling, GKE autoscalers</td></tr><tr><td>Predictive</td><td>Predictive scaling policies</td><td>Predictive autoscale for VMSS</td><td>Predictive autoscaling for MIGs</td></tr><tr><td>Scale on queue length</td><td>Custom metric / target tracking</td><td>KEDA scalers</td><td>Cloud Monitoring custom metrics</td></tr></table><p class="note">Names change over time and every provider has extra variants. Treat this as a map for finding the right documentation, not as a feature-by-feature match.</p>`
+    },
+    {
+      heading: "Common mistakes",
+      html: `<ul><li><b>Scaling on CPU for an I/O-bound service.</b> CPU stays low while requests queue. Scale on requests per target or latency.</li><li><b>Minimum of one instance.</b> One failure leaves zero. Keep at least two, in different zones.</li><li><b>No maximum.</b> A bug or attack can scale you into a huge bill. Set a sensible cap and alert on it.</li><li><b>Forgetting warm-up time.</b> Scale out earlier or keep headroom for sudden spikes.</li></ul>`
+    },
+    {
+      heading: "Best practices",
+      html: `<ol><li>Scale on the metric closest to user experience: requests per target or queue depth.</li><li>Set minimum, maximum and desired counts deliberately.</li><li>Use scheduled or predictive scaling for known peaks.</li><li>Load test the scale-out path, including downstream limits.</li></ol>`
     }
   ],
   recap: [
     "A replacement worker can retrieve the session.",
     "Instances must start and pass readiness checks.",
-    "Divide demand by safe capacity and round up to estimate workers required."
+    "Divide demand by safe capacity and round up to estimate workers required.",
+    "An autoscaler is a control loop: read a metric, compare with a target, adjust the count."
   ],
   exercises: [
     {
@@ -48,6 +65,29 @@ window.LESSONS.push({
       ],
       hint: "Begin with this step — Benchmark safe throughput.",
       explain: "A scale-out decision precedes actual capacity. Warm-up time, quotas and downstream limits can dominate a sudden burst."
+    },
+    {
+      kind: "scenario",
+      type: "choice",
+      id: "scaling-metric",
+      title: "Pick a scaling metric",
+      instructions: `<p>An API spends most time waiting on a database. CPU stays at 20% even when users see slow pages. What should it scale on?</p>`,
+      options: [
+        {
+          text: "CPU utilization",
+          why: "CPU stays low, so it will never scale."
+        },
+        {
+          text: "Requests per target or latency",
+          why: "Correct. These track what users feel."
+        },
+        {
+          text: "Disk size",
+          why: "Unrelated to request load."
+        }
+      ],
+      answer: 1,
+      hint: "What actually rises under load?"
     }
   ],
   quiz: [
@@ -88,6 +128,28 @@ window.LESSONS.push({
       options: ["The database bottleneck", "The application logo", "Number of DNS aliases"],
       answer: 0,
       explain: "Scaling one tier cannot remove a different tier’s limit."
+    },
+    {
+      q: "Why is scale-in slower than scale-out?",
+      options: ["To avoid flapping", "To save electricity", "It is a bug"],
+      answer: 0,
+      explain: "Stabilization windows prevent oscillation."
+    },
+    {
+      q: "Which scaling uses history to scale before a daily peak?",
+      options: ["Predictive", "Step", "Manual"],
+      answer: 0,
+      explain: "Predictive scaling forecasts load."
+    },
+    {
+      q: "Why set a maximum instance count?",
+      options: [
+        "To cap cost if something goes wrong",
+        "It improves latency",
+        "It is required for health checks"
+      ],
+      answer: 0,
+      explain: "Runaway scaling can be expensive."
     }
   ],
   project: {

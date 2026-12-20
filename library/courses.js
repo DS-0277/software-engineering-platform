@@ -56,7 +56,7 @@ window.LIBRARY_SECTIONS = [
   { id: 'cloud', title: 'Cloud Computing', blurb: 'Build, run and design systems on cloud platforms.', courses: [
     {
       id: 'cloud-computing', title: 'Cloud Computing', badge: 'CC', color: 0x087f8c,
-      blurb: 'From your first virtual machine to global delivery, cost and regional recovery, with AWS, Azure and Google Cloud side by side. 12 chapters, 31 lessons with 3D labs, two capstones and a final exam. No cloud account needed.',
+      blurb: 'From your first virtual machine to global delivery, cost and regional recovery, with AWS, Azure and Google Cloud side by side. 12 chapters, 37 lessons with 3D labs, two capstones and a final exam. No cloud account needed.',
       href: '../cloud-computing/index.html', ready: true
     }
   ] },
