@@ -25,6 +25,10 @@ window.cloudLabs.push({
     400,
     20,
     "At this volume the flexible bill falls below the illustrative $120 commitment."
+  ],
+  tags: { s: "Billing meter", m: "Worker pool", f: "billed hours" },
+  warn: [
+    [(a, b, n) => n > 150, (a, b, n) => `$${n.toFixed(2)} is over the $150 budget. Turn off idle workers or commit to a discount.`]
   ]
 }, {
   id: "egress",
@@ -51,6 +55,10 @@ window.cloudLabs.push({
     120,
     6,
     "Smaller media saves $4.80 on this delivery leg before encoding costs."
+  ],
+  tags: { s: "Origin", m: "Edge", d: "Viewers", f: "outbound data" },
+  warn: [
+    [(a, b, n) => n > 50, (a, b, n) => `$${n.toFixed(2)} of data transfer, over the $50 budget. Compress media or serve it from the edge.`]
   ]
 }, {
   id: "finops",
@@ -77,5 +85,9 @@ window.cloudLabs.push({
     50,
     10,
     "At 10% idle only 5 instances’ worth is wasted, saving 10 instances of spend every hour."
+  ],
+  tags: { s: "Cost report", m: "Account", f: "spend" },
+  warn: [
+    [(a, b, n) => b >= 25, (a, b, n) => `${Math.round(n).toLocaleString('en-US')} instances (${b}%) sit idle but still bill. Schedule dev off at night or rightsize.`]
   ]
 });

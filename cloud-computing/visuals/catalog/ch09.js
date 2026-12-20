@@ -25,6 +25,11 @@ window.cloudLabs.push({
     5000,
     1,
     "Keeping one request in a hundred reduces volume but may miss rare latency spikes."
+  ],
+  tags: { s: "Requests", m: "Sampler", d: "Trace store", f: "traces" },
+  warn: [
+    [(a, b, n) => b === 0, (a, b, n) => `Sampling 0% keeps no traces, so you are blind during an incident.`],
+    [(a, b, n) => n > 1500, (a, b, n) => `${Math.round(n).toLocaleString('en-US')} traces/s is costly to store and search. Lower the sample rate.`]
   ]
 }, {
   id: "budget",
@@ -51,6 +56,10 @@ window.cloudLabs.push({
     200,
     5,
     "The larger allowance permits five times as many failures in the same window."
+  ],
+  tags: { s: "Service", f: "requests" },
+  warn: [
+    [(a, b, n) => b >= 8, (a, b, n) => `Allowing ${b} failures per thousand is a ${(100 - b / 10).toFixed(1)}% target. Users will notice. Tighten the SLO.`]
   ]
 }, {
   id: "alerting",
@@ -77,5 +86,9 @@ window.cloudLabs.push({
     10,
     5,
     "Against a 99.5% target the same failures burn at only 2×. The SLO you choose decides how urgent an incident is."
+  ],
+  tags: { s: "Error budget", f: "failures" },
+  warn: [
+    [(a, b, n) => n >= 6, (a, b, n) => `The budget is burning ${Number(n.toFixed(1))}× too fast: a 30-day budget would be gone in ${(30 / n).toFixed(1)} days. Page the on-call engineer now.`]
   ]
 });
