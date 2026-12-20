@@ -25,6 +25,11 @@ window.cloudLabs.push({
     40,
     30,
     "On VMs your team owns 28 controls instead of 16, including OS patching and hardening."
+  ],
+  tags: { s: "Cloud provider", m: "Security controls", d: "Your team", f: "responsibilities" },
+  warn: [
+    [(a, b, n) => b >= 90, (a, b, n) => `No service takes over everything. You always own identities, data and configuration.`],
+    [(a, b, n) => n > 25, (a, b, n) => `Your team now owns ${Math.round(n).toLocaleString('en-US')} controls, including OS patching. Use managed services or automate hardening.`]
   ]
 }, {
   id: "network-security",
@@ -52,6 +57,10 @@ window.cloudLabs.push({
     2,
     1,
     "Two ports from one source range leaves 2 openings instead of 20: a 90% smaller attack surface."
+  ],
+  tags: { s: "Internet", m: "Firewall rule", d: "Workloads", f: "connections" },
+  warn: [
+    [(a, b, n) => n > 8, (a, b, n) => `${n.toLocaleString('en-US')} port-and-source openings widen the attack surface. Close unused ports and narrow the sources.`]
   ]
 }, {
   id: "compliance",
@@ -78,6 +87,10 @@ window.cloudLabs.push({
     20,
     2555,
     "Seven years means about 51,000 GB. Move older logs to archive storage to keep the cost low."
+  ],
+  tags: { s: "Audit logs", m: "Log archive", d: "Auditor", f: "log data" },
+  warn: [
+    [(a, b, n) => b < 365, (a, b, n) => `Keeping logs for ${b} day${b === 1 ? '' : 's'} fails audits that need 12 months, such as PCI DSS.`]
   ]
 }, {
   id: "detection",
@@ -104,5 +117,9 @@ window.cloudLabs.push({
     50,
     60,
     "Now 20 of 50 alerts are real: the same real alerts, with 150 fewer distractions for analysts."
+  ],
+  tags: { s: "Security logs", f: "alerts" },
+  warn: [
+    [(a, b, n) => a * b / 100 > 100, (a, b, n) => `${Math.round(a * b / 100).toLocaleString('en-US')} false alarms a day. Analysts will start ignoring alerts. Tune the rules.`]
   ]
 });

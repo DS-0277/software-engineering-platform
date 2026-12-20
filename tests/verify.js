@@ -190,7 +190,7 @@ async function checkTask(task, label) {
     const formulas = new Function(engine.match(/const formulas=(\{[\s\S]*?\n\});/)[0] + 'return formulas;')();
     let checked = 0;
     for (const l of win.cloudLabs) {
-      if (!l.warn) continue;
+      if (!l.warn) { fail('cloud lab ' + l.id + ': needs name tags and warning rules (tags, warn)'); continue; }
       checked++;
       const calc = formulas[l.expr], name = 'cloud lab ' + l.id;
       if (!l.tags || !l.tags.s || !l.tags.f) fail(name + ': needs tags with at least s (source) and f (moving dots)');

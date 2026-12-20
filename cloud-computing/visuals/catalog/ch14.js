@@ -25,6 +25,10 @@ window.cloudLabs.push({
     30,
     70,
     "Thirty VMs cost $2,100 a month. Mention that autoscaling and commitments could lower it: interviewers love the follow-up."
+  ],
+  tags: { s: "Estimate", m: "VM group", f: "costs" },
+  warn: [
+    [(a, b, n) => n > 15000, (a, b, n) => `$${n.toLocaleString('en-US')} a month. Sanity-check the inputs and mention reserved pricing and autoscaling.`]
   ]
 }, {
   id: "interview-design",
@@ -51,6 +55,10 @@ window.cloudLabs.push({
     5000,
     20,
     "Ten times the users means about 1,160 requests per second on average, and peaks several times higher: time to talk about caching and autoscaling."
+  ],
+  tags: { s: "Users", m: "Edge", d: "Service", f: "requests" },
+  warn: [
+    [(a, b, n) => n > 1000, (a, b, n) => `About ${Math.round(n).toLocaleString('en-US')} requests/s on average, with peaks several times higher. One server will not do: add caching, autoscaling and more zones.`]
   ]
 }, {
   id: "interview-troubleshoot",
@@ -78,5 +86,9 @@ window.cloudLabs.push({
     4,
     1,
     "With 1-second timeouts and fallbacks the worst case drops from 20 to 4 seconds. Fail fast, degrade gracefully."
+  ],
+  tags: { s: "User", m: "Dependency", d: "Response", f: "calls" },
+  warn: [
+    [(a, b, n) => n > 10, (a, b, n) => `Worst case ${n.toLocaleString('en-US')} s: the user gives up. Shorten timeouts and add fallbacks.`]
   ]
 });

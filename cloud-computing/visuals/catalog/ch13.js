@@ -25,6 +25,10 @@ window.cloudLabs.push({
     2000,
     0,
     "All requests reach the origin. The service needs ten times the warm worker count."
+  ],
+  tags: { s: "Viewers", m: "CDN edge", d: "Origin workers", f: "requests" },
+  warn: [
+    [(a, b, n) => n > 12, (a, b, n) => `The origin now needs ${n.toLocaleString('en-US')} workers. A cold cache like this can overwhelm it. Warm the cache or scale up first.`]
   ]
 }, {
   id: "failover",
@@ -51,6 +55,10 @@ window.cloudLabs.push({
     1200,
     30,
     "Replay consumes 40 seconds of a 90-second window, leaving 50 for everything else."
+  ],
+  tags: { s: "Old region", m: "Replay worker", d: "Standby region", f: "orders" },
+  warn: [
+    [(a, b, n) => n > 60, (a, b, n) => `Replay alone takes ${Math.round(n).toLocaleString('en-US')} s of the 90-second recovery window. Speed up replay.`]
   ]
 }, {
   id: "modernize",
@@ -77,5 +85,9 @@ window.cloudLabs.push({
     60,
     40,
     "Retiring or replacing 40% leaves 36 VMs to move instead of 45: less work, less risk and a smaller bill."
+  ],
+  tags: { s: "Migration plan", m: "Wave", f: "VMs" },
+  warn: [
+    [(a, b, n) => n > 100, (a, b, n) => `${Math.round(n).toLocaleString('en-US')} VMs to move is too many for a safe plan. Retire or replace more first.`]
   ]
 });
