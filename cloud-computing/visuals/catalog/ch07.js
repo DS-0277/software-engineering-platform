@@ -25,6 +25,10 @@ window.cloudLabs.push({
     240,
     60,
     "Four workers now fit the exact load. A single extra request per second needed a fifth."
+  ],
+  tags: { s: "Load balancer", m: "Worker pool", f: "requests" },
+  warn: [
+    [(a, b, n) => n > 20, (a, b, n) => `This needs ${n.toLocaleString('en-US')} workers but the group’s maximum is 20, so requests will queue and fail. Raise the maximum or make workers faster.`]
   ]
 }, {
   id: "queue",
@@ -51,6 +55,10 @@ window.cloudLabs.push({
     600,
     10,
     "With the same starting backlog, halving net capacity doubles the wait."
+  ],
+  tags: { s: "Producer", m: "Queue", d: "Workers", f: "jobs" },
+  warn: [
+    [(a, b, n) => n > 120, (a, b, n) => `The backlog takes ${Math.round(n).toLocaleString('en-US')} s to clear, past a 2-minute target. Add workers.`]
   ]
 }, {
   id: "events",
@@ -77,5 +85,9 @@ window.cloudLabs.push({
     200,
     6,
     "A sixth subscriber adds 200 deliveries per second. The publisher did not change at all."
+  ],
+  tags: { s: "Publisher", m: "Topic", d: "Subscribers", f: "events" },
+  warn: [
+    [(a, b, n) => n > 5000, (a, b, n) => `${n.toLocaleString('en-US')} deliveries/s passes the topic’s 5,000/s quota. Filter events per subscriber or ask for more quota.`]
   ]
 });

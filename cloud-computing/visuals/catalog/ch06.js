@@ -25,6 +25,10 @@ window.cloudLabs.push({
     10,
     1,
     "Granting one resource per workload removes 20 workload-resource pairs."
+  ],
+  tags: { s: "Workload identity", f: "access checks" },
+  warn: [
+    [(a, b, n) => b >= 6, (a, b, n) => `Each workload can reach ${b} resources, close to admin access. Grant only what each one needs.`]
   ]
 }, {
   id: "secrets",
@@ -51,6 +55,10 @@ window.cloudLabs.push({
     20,
     12,
     "Monthly rotation means 240 rotations a year. Only automation makes that practical."
+  ],
+  tags: { s: "Secrets vault", f: "rotations" },
+  warn: [
+    [(a, b, n) => b === 1, (a, b, n) => `Rotated once a year: a leaked secret stays valid for months. Rotate at least every quarter.`]
   ]
 }, {
   id: "recovery",
@@ -77,5 +85,9 @@ window.cloudLabs.push({
     15,
     1,
     "One interval of exposure fits a 20-minute recovery point objective. Two would exceed it."
+  ],
+  tags: { s: "Live database", m: "Snapshots", d: "Restore point", f: "backups" },
+  warn: [
+    [(a, b, n) => n > 20, (a, b, n) => `Up to ${n.toLocaleString('en-US')} minutes of data could be lost, past the 20-minute recovery point objective. Snapshot more often or ship logs.`]
   ]
 });

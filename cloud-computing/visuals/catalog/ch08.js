@@ -25,6 +25,10 @@ window.cloudLabs.push({
     4,
     4,
     "A new environment brings four more managed objects into the review."
+  ],
+  tags: { s: "Module code", m: "Environments", d: "Cloud resources", f: "plans" },
+  warn: [
+    [(a, b, n) => n > 60, (a, b, n) => `One state file holds ${n.toLocaleString('en-US')} resources. Split it so a single plan cannot change everything at once.`]
   ]
 }, {
   id: "pipelines",
@@ -51,6 +55,10 @@ window.cloudLabs.push({
     20,
     8,
     "Cutting runs to 8 minutes saves 140 pipeline minutes a day and gives developers feedback almost twice as fast."
+  ],
+  tags: { s: "Commit", m: "Pipeline stages", d: "Production", f: "builds" },
+  warn: [
+    [(a, b, n) => b > 30, (a, b, n) => `${b}-minute pipelines give slow feedback, so developers start batching changes. Cache and parallelize to get near 10 minutes.`]
   ]
 }, {
   id: "rollout",
@@ -77,5 +85,10 @@ window.cloudLabs.push({
     2000,
     25,
     "One in four requests now reaches the candidate. Compare errors by version before promoting."
+  ],
+  tags: { s: "Router", m: ["Stable version","Canary"], d: "Users", f: "requests" },
+  warn: [
+    [(a, b, n) => b === 0, (a, b, n) => `The canary gets no traffic, so you learn nothing before promoting it.`],
+    [(a, b, n) => b >= 50 && b < 100, (a, b, n) => `The canary takes ${b}% of traffic: a bad release would hit most users. Grow it in steps from 1–10%.`]
   ]
 });
