@@ -43,7 +43,7 @@
     }
     function partMesh(joint, parts) {
       var m = new THREE.Mesh(mergeParts(parts), personMat);
-      m.userData.noMerge = true;
+      m.userData.noMerge = true; m.receiveShadow = true;
       joint.add(m);
     }
     function M4(x, y, z, rx, ry, rz, sx, sy, sz) {
@@ -74,7 +74,83 @@
     }
     var BOOK_BASE = M4(0, 0.2, 0.3, -0.95, 0, 0);
 
-    /* ------------------------------------------------------------ a person */
+    // Cross sections from bottom to top: height, half width, depth, forward offset.
+    // Share the smooth shapes between figures while retaining the original skeleton.
+    function contours(rows, cloth) {
+      var pos=[], faces=[], n=20;
+      rows.forEach(function(row,i) {
+        for(var j=0;j<n;j++) {
+          var a=j*2*Math.PI/n, k=i*n+j, next=i*n+(j+1)%n;
+          var fold=cloth ? 1+.025*Math.sin(7*a+i*.6)+.013*Math.sin(4*a-i) : 1;
+          pos.push(row[1]*Math.sin(a)*fold,row[0],(row[3]||0)+row[2]*Math.cos(a)*fold);
+          if(i) faces.push(k-n,next-n,k, k,next-n,next);
+        }
+      });
+      var last=(rows.length-1)*n;
+      for(var j=1;j<n-1;j++) faces.push(0,j+1,j,last,last+j,last+j+1);
+      var geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+      geo.setIndex(faces); geo.computeVertexNormals(); return geo;
+    }
+    var skull=contours([[.04,.022,.034,.052],[.052,.043,.057,.032],[.079,.063,.076,.016],
+      [.104,.073,.094,.004],[.136,.081,.099,0],[.157,.079,.097,-.002],[.175,.081,.102,-.002],
+      [.206,.082,.099,-.004],[.238,.073,.091,-.007],[.261,.053,.063,-.009],[.273,.018,.028,-.01]]);
+    var shirt=contours([[.047,.181,.116],[.068,.186,.12],[.085,.178,.115],[.103,.19,.121],
+      [.131,.179,.117],[.18,.168,.108],[.24,.17,.111],[.34,.192,.122,.007],[.41,.212,.12],
+      [.463,.218,.101],[.488,.186,.088],[.507,.127,.079],[.53,.068,.065]],true);
+    var sleeve=contours([[-.332,.029,.032],[-.31,.053,.052],[-.285,.059,.061],[-.267,.055,.056],
+      [-.245,.061,.063],[-.14,.065,.067],[-.043,.075,.078],[.006,.066,.069],[.03,.039,.05],[.035,.01,.01]],true);
+    var forearm=contours([[-.227,.038,.04],[-.194,.041,.043],[-.18,.048,.05],[-.16,.046,.047],
+      [-.09,.059,.06],[-.051,.056,.059],[-.03,.061,.061],[.016,.048,.049]],true);
+    var thigh=contours([[-.49,.045,.047],[-.451,.068,.072],[-.412,.069,.078],[-.389,.065,.073],
+      [-.335,.074,.08],[-.19,.088,.099],[-.09,.098,.109],[.039,.095,.104]],true);
+    var shin=contours([[-.44,.058,.057],[-.419,.065,.063],[-.402,.058,.059],[-.381,.065,.063],
+      [-.352,.058,.059],[-.18,.069,.078,-.009],[-.11,.071,.077,-.009],[-.056,.065,.069],[.022,.067,.071]],true);
+
+    // Local -Y follows the forearm. Bend each digit toward the palm (-side X).
+    // Each ring follows the previous one so there are no gaps between joints.
+    function handParts(side,skin,holding,typing) {
+      var palm=contours([[-.095,.009,.026],[-.086,.014,.036],[-.073,.017,.039],
+        [-.05,.019,.038],[-.028,.02,.033],[-.009,.022,.028],[.014,.024,.029],[.042,.028,.031]]);
+      var parts=[colored(palm,skin)];
+      function digit(start,steps,radii) {
+        var path=[start];
+        steps.forEach(function(d){ path.push(path[path.length-1].clone().add(d)); });
+        var positions=[],indices=[],n=9;
+        path.forEach(function(p,i) {
+          var axis=path[Math.min(i+1,path.length-1)].clone().sub(path[Math.max(i-1,0)]).normalize();
+          var u=new V3().crossVectors(axis,new V3(0,0,1)).normalize();
+          var v=new V3().crossVectors(axis,u);
+          for(var j=0;j<n;j++) {
+            var a=j*2*Math.PI/n, k=i*n+j, next=i*n+(j+1)%n;
+            var point=p.clone().addScaledVector(u,radii[i]*Math.cos(a)).addScaledVector(v,radii[i]*Math.sin(a));
+            positions.push(point.x,point.y,point.z);
+            if(i) indices.push(k-n,next-n,k,k,next-n,next);
+          }
+        });
+        var geo=new THREE.BufferGeometry();
+        geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+        geo.setIndex(indices); geo.computeVertexNormals(); parts.push(colored(geo,skin));
+      }
+      [.064,.077,.083,.076].forEach(function(len,j) {
+        var radius=[.0076,.0086,.009,.0088][j];
+        var curl=holding?1.32:typing ? .72:.87-j*.12;
+        var steps=[.41,.31,.19,.065,.025].map(function(f,k) {
+          var a=curl*[.17,.76,1.26,1.35,1.35][k];
+          return new V3(-side*Math.sin(a),-Math.cos(a),(j-1.5)*.028).multiplyScalar(len*f);
+        });
+        digit(new V3(0,j===0?-.072:-.08,(j-1.5)*.018),steps,
+          [radius*1.13,radius,radius*.89,radius*.79,radius*.55,0]);
+      });
+      // Opposed thumb and the pad at the base of the thumb.
+      parts.push(colored(sph,skin,M4(-side*.011,-.044,.021,-.4,0,0,.014,.031,.017)));
+      digit(new V3(-side*.012,-.036,.021),[
+        new V3(-side*.012,-.02,.018),new V3(-side*.009,-.021,.009),
+        new V3(-side*.004,-.019,holding?-.011:-.002),new V3(0,-.006,-.002),new V3(0,-.002,0)],
+        [.015,.013,.011,.009,.006,0]);
+      return parts;
+    }
+
     var personSeed = 300;
     function makePerson(opts) {
       var r = seeded(personSeed++);
@@ -92,9 +168,9 @@
       // torso: hips, chest and rounded shoulders (and a book for readers)
       var torso = [
         colored(cap(0.12, 0.16), pants, M4(0, 0.03, 0, 0, 0, Math.PI / 2, 1, 1, 0.85)),
-        colored(cap(0.15, 0.24), top, M4(0, 0.3, 0, 0, 0, 0, 1.12, 1, 0.72)),
-        colored(sph, top, M4(0.18, 0.45, 0, 0, 0, 0, 0.065, 0.06, 0.07)),
-        colored(sph, top, M4(-0.18, 0.45, 0, 0, 0, 0, 0.065, 0.06, 0.07))
+        colored(shirt,top),
+        colored(tube,darker(top,.68),M4(0,.532,0,0,0,0,.069,.02,.065)),
+        colored(tube,darker(top,.8),M4(0,.062,0,0,0,0,.183,.026,.12))
       ];
       if (opts.book) torso = torso.concat(heldBook(BOOK_BASE, pick(BOOKS)));
       partMesh(J.spine, torso);
@@ -102,39 +178,43 @@
       // head with a face: eyes, brows, nose, mouth and ears
       J.head = new THREE.Group(); J.head.position.y = 0.53; J.spine.add(J.head);
       var hp = [
-        colored(tube, skin, M4(0, 0.03, 0, 0, 0, 0, 0.045, 0.1, 0.045)),
-        colored(sph, skin, M4(0, 0.16, 0, 0, 0, 0, 0.1, 0.118, 0.106)),
-        colored(sph, skin, M4(0, 0.1, 0.028, 0, 0, 0, 0.075, 0.062, 0.072)),
-        colored(sph, skinShade, M4(0, 0.145, 0.104, -0.25, 0, 0, 0.014, 0.03, 0.02)),
-        colored(cube, darker(skin, 0.62), M4(0, 0.113, 0.1, 0, 0, 0, 0.032, 0.006, 0.008))
+        colored(tube,skinShade,M4(0,.042,0,0,0,0,.051,.101,.05)),
+        colored(skull,skin),
+        colored(sph,skin,M4(0,.142,.099,-.32,0,0,.010,.027,.012)),
+        colored(sph,skinShade,M4(0,.123,.106,0,0,0,.014,.008,.011)),
+        colored(sph,darker(skin,.54),M4(0,.092,.096,0,0,0,.021,.0027,.004)),
+        colored(sph,new THREE.Color(skin).lerp(new THREE.Color('#933828'),.38),M4(0,.088,.095,0,0,0,.018,.003,.004)),
+        colored(sph,hair,M4(0,.192,-.026,0,0,0,.091,.098,.098)),
+        colored(sph,hair,M4(0,.24,.021,0,0,-.15,.084,.054,.083))
       ];
-      [1, -1].forEach(function (s) {
-        hp.push(colored(sph, skinShade, M4(s * 0.103, 0.155, -0.005, 0, 0, 0, 0.017, 0.03, 0.022)));   // ear
-        hp.push(colored(sph, '#f6f1ea', M4(s * 0.036, 0.168, 0.092, 0, 0, 0, 0.02, 0.012, 0.01)));     // eye
-        hp.push(colored(sph, eye, M4(s * 0.036, 0.168, 0.1, 0, 0, 0, 0.0095, 0.0105, 0.006)));          // iris
-        hp.push(colored(cube, hair, M4(s * 0.037, 0.193, 0.098, 0, 0, -s * 0.12, 0.034, 0.007, 0.01))); // brow
+      [1,-1].forEach(function(s){
+        hp.push(colored(sph,skinShade,M4(s*.08,.139,-.009,0,0,0,.012,.029,.016)));
+        hp.push(colored(sph,'#dbcac0',M4(s*.031,.152,.087,0,s*.37,0,.015,.0055,.006)));
+        hp.push(colored(sph,eye,M4(s*.031,.152,.092,0,s*.37,0,.005,.005,.002)));
+        hp.push(colored(sph,darker(hair,.53),M4(s*.031,.157,.089,0,s*.37,.035*s,.016,.0016,.004)));
+        hp.push(colored(sph,hair,M4(s*.032,.172,.09,0,s*.42,-s*.095,.021,.0035,.004)));
+        hp.push(colored(sph,hair,M4(s*.077,.193,.018,.22,0,0,.012,.045,.039)));
       });
-      hp.push(colored(sph, hair, M4(0, 0.195, -0.018, 0, 0, 0, 0.107, 0.104, 0.108)));
-      if (hairStyle === 1) hp.push(colored(sph, hair, M4(0, 0.27, -0.075, 0, 0, 0, 0.05, 0.05, 0.05)));
-      if (hairStyle === 2) hp.push(colored(cap(0.09, 0.16), hair, M4(0, 0.11, -0.065, 0, 0, 0, 1.12, 1, 0.6)));
+      for(var lock=-4;lock<=4;lock++) {
+        hp.push(colored(sph,darker(hair,.88+.16*Math.cos(lock*3)),M4(lock*.016,.251-.0016*lock*lock,.036,
+          .19,-lock*.09,-.5,.022,.043,.066)));
+      }
+      if(hairStyle===1) hp.push(colored(sph,hair,M4(0,.239,-.107,0,0,0,.055,.049,.051)));
+      if(hairStyle===2) hp.push(colored(cap(.09,.148),hair,M4(0,.11,-.074,0,0,0,1.08,1,.62)));
       partMesh(J.head, hp);
 
       [1, -1].forEach(function (s) {
         var side = s > 0 ? 'L' : 'R';
         var sh = new THREE.Group(); sh.position.set(s * 0.2, 0.46, 0); J.spine.add(sh);
-        partMesh(sh, [colored(cap(0.048, 0.2), top, M4(0, -0.14, 0))]);
+        partMesh(sh, [colored(sleeve,top)]);
         var el = new THREE.Group(); el.position.y = -0.29; sh.add(el);
-        partMesh(el, [colored(cap(0.042, 0.17), top, M4(0, -0.11, 0)), colored(tube, skin, M4(0, -0.235, 0, 0, 0, 0, 0.03, 0.04, 0.03))]);
+        partMesh(el, [colored(forearm,top), colored(tube,darker(top,.76),M4(0,-.212,0,0,0,0,.041,.033,.043))]);
         var wr = new THREE.Group(); wr.position.y = -0.25; el.add(wr);
-        partMesh(wr, [                                                          // hand: palm, fingers, thumb
-          colored(sph, skin, M4(0, -0.05, 0.004, 0, 0, 0, 0.024, 0.055, 0.045)),
-          colored(cap(0.017, 0.045), skin, M4(0, -0.112, 0.004, 0.15, 0, 0, 0.95, 1, 1.75)),
-          colored(cap(0.014, 0.03), skin, M4(-s * 0.012, -0.045, 0.046, -0.55, 0, 0))
-        ]);
+        partMesh(wr, handParts(s,skin,opts.book,opts.typing));
         var hip = new THREE.Group(); hip.position.x = s * 0.09; J.pelvis.add(hip);
-        partMesh(hip, [colored(cap(0.068, 0.3), pants, M4(0, -0.22, 0))]);
+        partMesh(hip, [colored(thigh,pants)]);
         var kn = new THREE.Group(); kn.position.y = -0.44; hip.add(kn);
-        partMesh(kn, [colored(cap(0.055, 0.33), pants, M4(0, -0.22, 0))]);
+        partMesh(kn, [colored(shin,pants)]);
         var an = new THREE.Group(); an.position.y = -0.44; kn.add(an);
         partMesh(an, [                                                          // shoe: upper and sole
           colored(cap(0.045, 0.14), shoe, M4(0, -0.036, 0.05, Math.PI / 2, 0, 0, 1.1, 1, 0.75)),
@@ -240,7 +320,7 @@
       var st = seatNear(x, z);
       if (!st) return;
       st.taken = true;
-      var p = makePerson({ book: act === 'read' });
+      var p = makePerson({ book: act === 'read', typing: act === 'type' });
       p.root.position.set(st.pos.x, 0, st.pos.z);
       p.root.rotation.y = st.yaw;
       scene.add(p.root);
@@ -278,6 +358,33 @@
     var w2 = loopA.slice(7).concat(loopA.slice(0, 7));
     stander(w2[0].x, w2[0].z, 0, 'walk', w2);
     stander(-13, -3, 0, 'walk', loopB);
+    // Walkers on the path outside the left window.
+    stander(-26.2, 0.2, 0, 'walk', [{x:-26.2, z:50}]); people[people.length - 1].recycle = -50;
+    stander(-26.8, 18, Math.PI, 'walk', [{x:-26.8, z:-50}]); people[people.length - 1].recycle = 50;
+    var dogWalker = people[people.length - 1], dog = new THREE.Group(), dogLegs = [];
+    dog.position.set(0.65, 0, 0.35); dogWalker.p.root.add(dog); blob(dog);
+    var fur = new THREE.MeshStandardMaterial({color:0xa97c50, roughness:1}), darkFur = new THREE.MeshStandardMaterial({color:0x594132, roughness:1});
+    function dogPart(parent, mat, x, y, z, sx, sy, sz) { var m = new THREE.Mesh(sph, mat); m.position.set(x,y,z); m.scale.set(sx,sy,sz); m.userData.noMerge = true; parent.add(m); return m; }
+    dogPart(dog, fur, 0, .43, 0, .20, .21, .39);
+    dogPart(dog, fur, 0, .48, .20, .21, .22, .23);
+    dogPart(dog, fur, 0, .64, .39, .14, .14, .16);
+    dogPart(dog, fur, 0, .60, .56, .10, .075, .17); dogPart(dog, darkFur, 0, .61, .72, .07, .05, .045);
+    dogPart(dog, darkFur, -.125, .62, .37, .045, .115, .075); dogPart(dog, darkFur, .125, .62, .37, .045, .115, .075);
+    dogPart(dog, darkFur, -.105, .69, .51, .018, .018, .018); dogPart(dog, darkFur, .105, .69, .51, .018, .018, .018);
+    dogPart(dog, fur, 0, .48, -.43, .05, .055, .24).rotation.x = -.6;
+    [[-.14,-.24],[.14,-.24],[-.14,.24],[.14,.24]].forEach(function(v) { var leg = new THREE.Group(); leg.position.set(v[0], .34, v[1]); dog.add(leg); dogPart(leg, fur, 0, -.10, 0, .065, .14, .07); dogPart(leg, fur, 0, -.24, 0, .045, .13, .05); dogPart(leg, fur, 0, -.32, .04, .065, .04, .10); dogLegs.push(leg); });
+    dogWalker.dogLegs = dogLegs;
+    var leash = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(.27,.95,.1), new V3(.65,.5,.72)]), new THREE.LineBasicMaterial({color:0x594132})); leash.userData.noMerge = true; dogWalker.p.root.add(leash);
+    stander(-26.2, -19, 0, 'walk', [{x:-26.2, z:50}]); people[people.length - 1].recycle = -50;
+    stander(-26.8, 34, Math.PI, 'walk', [{x:-26.8, z:-50}]); people[people.length - 1].recycle = 50;
+    stander(-26.2, -38, 0, 'walk', [{x:-26.2, z:50}]); people[people.length - 1].recycle = -50;
+    stander(-26.8, 50, Math.PI, 'walk', [{x:-26.8, z:-50}]); people[people.length - 1].recycle = 50;
+    // A child plays with a ball on the grass beside the path.
+    stander(-24.3, 1.3, 0, 'walk', [{x:-24.3, z:50}]); people[people.length - 1].recycle = -50;
+    var player = people[people.length - 1], ball = new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 12), new THREE.MeshStandardMaterial({color:0xe78d56, roughness:.6}));
+    player.p.root.scale.setScalar(.76); ball.position.set(.22, .22, .65); ball.userData.noMerge = true; player.p.root.add(ball); player.ball = ball;
+
+
 
     /* ------------------------------------------------------------ updating */
     function wrap(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
@@ -292,7 +399,7 @@
           var tap = busy ? 0.012 * Math.max(0, Math.sin(t * (14 + k * 3) + s + k)) : 0;
           v1.copy(st.pos).addScaledVector(st.dir, reach).addScaledVector(lat, side * 0.11);
           v1.y = st.table + 0.035 + tap;
-          armWorld(p, side, v1, side * 1.45);
+          armWorld(p, side, v1, side * -1.48);
         });
       } else if (o.act === 'read') {
         var turn = Math.max(0, Math.sin(t * 0.9 + s * 3) - 0.92) * 6;       // now and then a page turns
@@ -301,12 +408,12 @@
       } else if (o.act === 'talk') {
         var speaking = o.speaking;
         p.pelvis.updateWorldMatrix(true, false);
-        v1.set(0.11, 0.1, 0.3); p.pelvis.localToWorld(v1); armWorld(p, 1, v1, 1.4);  // hand on the knee
+        v1.set(0.105, 0.115, 0.255); p.pelvis.localToWorld(v1); armWorld(p, 1, v1, -1.48);  // hand on the knee
         if (speaking) {
           armLocal(p, -1, v1.set(-0.2, 0.3 + 0.07 * Math.sin(t * 2.1 + s), 0.32 + 0.05 * Math.sin(t * 2.7 + s)), -0.8);
         } else {
           p.pelvis.updateWorldMatrix(true, false);
-          v1.set(-0.11, 0.1, 0.3); p.pelvis.localToWorld(v1); armWorld(p, -1, v1, -1.4);
+          v1.set(-0.105, 0.115, 0.255); p.pelvis.localToWorld(v1); armWorld(p, -1, v1, 1.48);
         }
       }
     }
@@ -353,6 +460,7 @@
         }
 
         // walkers
+        if (o.recycle !== undefined && Math.abs(pos.z - o.path[0].z) < 0.05) pos.z = o.recycle;
         var wp = o.path[o.wp];
         var noticing = o.lookT > 0 && viewer;
         var dxv = viewer ? viewer.x - pos.x : 0, dzv = viewer ? viewer.z - pos.z : 0;
@@ -379,6 +487,8 @@
           o.phase += step * Math.PI / 0.72;
         }
         walkPose(p, o.phase, o.amp);
+        if (o.ball) { o.ball.position.y = .22 + .12 * Math.abs(Math.sin(o.phase * 2)) * o.amp; o.ball.rotation.x += dt * 4 * o.amp; }
+        if (o.dogLegs) o.dogLegs.forEach(function(leg, k) { leg.rotation.x = Math.sin(o.phase * 2 + (k === 0 || k === 3 ? 0 : Math.PI)) * .45 * o.amp; });
         if (o.pause > 0 && o.amp < 0.3) browseArms(p, t, s);
         lookAt(o, viewer);
       });
