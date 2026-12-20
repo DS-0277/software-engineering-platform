@@ -158,4 +158,14 @@
   w('phishing-and-scams', 'Reading a web address', 'url-inspector', 'Who is this site really?', 'Type or pick an address and see which part decides who owns it.');
   w('web-and-app-security', 'Injection: when data becomes code', 'injection-lab', 'Data becomes code', 'Try attack inputs on a login box and a comment box, then turn on the fix.');
   w('web-and-app-security', 'Firewalls and exposed services', 'firewall-sim', 'First match wins', 'Turn rules on and off and see which connections get through.');
+  w('why-computers-slow-down', 'The bottleneck', 'bottleneck-pipe-3d', 'The narrowest pipe', 'Make one stage at a time four times faster and see which upgrade really helps.');
+  w('why-computers-slow-down', 'How far apart the speeds are', 'latency-ladder', 'The speed ladder', 'Compare cache, RAM, SSD, hard drive and network, in real time and at human scale.');
+  w('monitoring-tools', 'Reading CPU usage', 'task-manager-sim', 'A task manager', 'Pick a situation, sort by each resource to find the culprit, and try ending tasks.');
+  w('monitoring-tools', 'Disk, network and energy', 'activity-graphs', 'Four graphs, five situations', 'Watch CPU, memory, disk and network change with what the computer is doing.');
+  w('speeding-things-up', 'Start-up apps and background helpers', 'startup-trimmer', 'Trim the start-up list', 'Switch start-up apps off and watch the boot time and memory shrink.');
+  w('speeding-things-up', 'The browser is usually the heaviest app', 'browser-tabs-ram', 'Tabs, extensions and RAM', 'Open more tabs and extensions, turn on sleeping tabs, and see when the computer starts swapping.');
+  w('troubleshooting-method', 'Divide and conquer', 'divide-conquer-3d', 'Halve the suspects', 'A fault is hidden somewhere between the browser and the website. Find it in as few tests as possible.');
+  w('common-problems', 'No internet', 'network-doctor', 'The no-internet doctor', 'Answer a few questions and follow the path to the likely fault.');
+  w('errors-and-logs', 'Logs and log levels', 'log-explorer', 'Read a log', 'Filter by level and search to find the first error and the clue just before it.');
+  w('errors-and-logs', 'Error codes', 'error-decoder', 'Decode an error', 'Pick or type an error code to see what it means and what to try.');
 })();
