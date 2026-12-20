@@ -1,4 +1,4 @@
-// Cloud Computing · Chapter 12 · Capstone · Launch a photo platform
+// Cloud Computing · Chapter 13 · Capstone · Launch a photo platform
 window.LESSONS.push({
   id: "launch",
   title: "Capstone · Launch a photo platform",
@@ -15,6 +15,18 @@ window.LESSONS.push({
     {
       heading: "Operational checklist",
       html: `<ol><li>Measure peak reads and minimum expected hit rate</li><li>Size the surviving origin pool</li><li>Add zone redundancy</li><li>Run a cold-cache failure rehearsal</li></ol><p>The lab sizes only the read path. Private uploads need scoped permissions, independent limits and idempotent processing. Test cold keys as well as warm ones.</p>`
+    },
+    {
+      heading: "Reference architecture",
+      html: `<p>Put the whole course together. Viewers resolve the gallery name through managed DNS to a CDN with a WAF. Static images come from a private object storage bucket that only the CDN can read. Dynamic pages and authorized originals go to a layer 7 load balancer in front of a container service spread across three zones. Uploads go straight to storage with short-lived signed URLs; an upload event lands on a queue, and functions build thumbnails idempotently. Metadata lives in a managed database with multi-zone high availability; a cache absorbs hot reads.</p><p>Operations: everything is defined as code and deployed by a pipeline with canary releases; SLOs on gallery load success and latency drive burn-rate alerts; budgets and tags track cost per thousand views; posture management and threat detection run in every account.</p>`
+    },
+    {
+      heading: "On AWS, Azure and Google Cloud",
+      html: `<p>One possible build on each provider.</p><table class="tbl"><tr><th>Idea</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr><tr><td>Edge</td><td>Route 53, CloudFront, AWS WAF</td><td>Azure DNS, Front Door with WAF</td><td>Cloud DNS, Cloud CDN, Cloud Armor</td></tr><tr><td>Compute</td><td>ECS on Fargate behind an ALB</td><td>Container Apps</td><td>Cloud Run</td></tr><tr><td>Storage and data</td><td>S3, RDS Multi-AZ, ElastiCache</td><td>Blob Storage, Azure Database for PostgreSQL (zone-redundant), Azure Managed Redis</td><td>Cloud Storage, Cloud SQL HA, Memorystore</td></tr><tr><td>Events</td><td>SQS + Lambda</td><td>Storage queues / Event Grid + Functions</td><td>Pub/Sub + Cloud Run functions</td></tr></table><p class="note">Names change over time and every provider has extra variants. Treat this as a map for finding the right documentation, not as a feature-by-feature match.</p>`
+    },
+    {
+      heading: "Common mistakes",
+      html: `<ul><li><b>Sizing only for a warm cache.</b> A deploy that changes cache keys or a cold region can multiply origin load.</li><li><b>Letting upload bursts share the read path.</b> Separate queues and limits keep viewers fast during a burst.</li><li><b>Making the bucket public to simplify the CDN.</b> Use origin access control so only the CDN can read it.</li></ul>`
     }
   ],
   recap: [
@@ -92,6 +104,18 @@ window.LESSONS.push({
       ],
       answer: 2,
       explain: "During a cold start, misses can overwhelm a normally healthy origin."
+    },
+    {
+      q: "How should viewers’ browsers upload photos in this design?",
+      options: ["Directly to storage with short-lived signed URLs", "Through the database", "By email"],
+      answer: 0,
+      explain: "Signed URLs keep workers out of the upload path."
+    },
+    {
+      q: "Who should be able to read the image bucket directly?",
+      options: ["Only the CDN", "Everyone", "Every VM in the account"],
+      answer: 0,
+      explain: "Origin access control keeps it private."
     }
   ],
   project: {

@@ -1,7 +1,7 @@
 // Cloud Computing · final exam
 window.FINAL_QUIZ = {
   title: "Cloud Computing final exam",
-  summary: "81 questions across all 12 chapters. Use the same simplified assumptions as the labs. Round to two decimals when needed.",
+  summary: "91 questions across all 14 chapters. Use the same simplified assumptions as the labs. Round to two decimals when needed.",
   questions: [
     {
       q: "Which observation demonstrates metered service?",
@@ -556,6 +556,66 @@ window.FINAL_QUIZ = {
       options: ["Sustainability", "Gravity", "Velocity"],
       answer: 0,
       explain: "Sustainability focuses on efficiency and footprint."
+    },
+    {
+      q: "Who is responsible for a storage bucket accidentally made public?",
+      options: ["The customer", "The provider", "The CDN"],
+      answer: 0,
+      explain: "Configuration is the customer’s side of shared responsibility."
+    },
+    {
+      q: "What does a WAF primarily protect against?",
+      options: ["Web attacks such as injection", "Disk failure", "High bills"],
+      answer: 0,
+      explain: "It filters HTTP requests."
+    },
+    {
+      q: "Which framework applies to storing card numbers?",
+      options: ["PCI DSS", "HIPAA", "GDPR only"],
+      answer: 0,
+      explain: "PCI DSS covers cardholder data."
+    },
+    {
+      q: "A compromised instance is found. What comes before terminating it?",
+      options: ["Isolating it and snapshotting its disks", "Rebooting it", "Nothing"],
+      answer: 0,
+      explain: "Preserve evidence first."
+    },
+    {
+      q: "What does zero trust replace?",
+      options: ["Trust based on network location", "Encryption", "Logging"],
+      answer: 0,
+      explain: "Every request is verified."
+    },
+    {
+      q: "What should exist before the first workload is migrated?",
+      options: ["A landing zone", "A finished postmortem", "A second CDN"],
+      answer: 0,
+      explain: "The foundation comes first."
+    },
+    {
+      q: "In a regional failover, what prevents two writers?",
+      options: ["Fencing the old writer before promotion", "A larger cache", "Longer TTLs"],
+      answer: 0,
+      explain: "Fencing avoids split-brain."
+    },
+    {
+      q: "In a design interview, what comes before drawing the architecture?",
+      options: ["Clarifying requirements and estimating scale", "Choosing colors", "Writing code"],
+      answer: 0,
+      explain: "Scope and numbers first."
+    },
+    {
+      q: "A private VM cannot reach the internet. Which is a likely cause?",
+      options: ["No route to a NAT gateway", "Too much free disk", "Low CPU"],
+      answer: 0,
+      explain: "Check routes, NAT, rules and DNS."
+    },
+    {
+      q: "About how many requests per second is 8.64 million requests per day?",
+      options: ["100", "1,000", "10"],
+      answer: 0,
+      explain: "8,640,000 ÷ 86,400 = 100."
     }
   ]
 };

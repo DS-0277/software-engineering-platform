@@ -68,8 +68,20 @@ window.CHAPTERS = [
   },
   {
     id: "cc-12",
+    title: "Cloud security and compliance",
+    summary: "Own your half of security, lock down networks, meet compliance rules and detect attacks.",
+    lessons: ["shared-security", "network-security", "compliance", "detection"]
+  },
+  {
+    id: "cc-13",
     title: "Capstone projects",
     summary: "Combine network, compute, storage, security and operations in three launch rehearsals.",
-    lessons: ["launch", "failover"]
+    lessons: ["launch", "failover", "modernize"]
+  },
+  {
+    id: "cc-14",
+    title: "Cloud interview prep",
+    summary: "Answer core cloud questions, design on a whiteboard and troubleshoot out loud.",
+    lessons: ["interview-concepts", "interview-design", "interview-troubleshoot"]
   }
 ];
