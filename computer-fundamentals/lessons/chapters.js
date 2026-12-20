@@ -79,5 +79,17 @@ window.CHAPTERS = [
     title: 'Virtualization and Containers',
     summary: 'How one physical computer is shared: virtual machines and hypervisors (type 1 and type 2), trap and emulate, hardware support, snapshots and network modes, then containers with namespaces and cgroups, Docker images, layers and Compose, and where it all leads: cloud VMs, Kubernetes, serverless, microVMs and WSL 2.',
     lessons: ['virtualization-basics', 'hypervisors', 'using-vms', 'containers', 'docker-basics', 'cloud-and-orchestration']
+  },
+  {
+    id: 'browsers',
+    title: 'How Browsers Work',
+    summary: 'What happens inside the browser: loading and drawing a page, DevTools and the difference between Inspect and View Page Source, cookies and sessions, localStorage, sessionStorage and IndexedDB, the HTTP cache and service workers, and how web apps (this course included) save your progress.',
+    lessons: ['loading-a-page', 'devtools', 'cookies', 'web-storage', 'browser-cache', 'saving-progress']
+  },
+  {
+    id: 'internet',
+    title: 'Internet Basics',
+    summary: 'A light tour of how the internet works, ahead of the full networking course: a network of networks and its cables, packets, IP addresses, NAT and DNS, protocol layers, TCP and UDP, ports, bandwidth and latency, HTTP and HTTPS, and your home network and Wi-Fi.',
+    lessons: ['what-is-the-internet', 'ip-addresses-and-dns', 'packets-and-protocols', 'http-and-https', 'home-networks']
   }
 ];
