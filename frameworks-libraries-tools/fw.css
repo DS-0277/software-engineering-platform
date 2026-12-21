@@ -273,3 +273,21 @@ pre.fw-hlattrs{font-size:11px}
 .fw-tkbadge{display:inline-block;margin-left:10px;min-width:26px;text-align:center;border-radius:13px;background:var(--tk-text);color:var(--tk-bg);font-weight:700;padding:3px 6px}
 .fw-tkbadge.pop{animation:fwpop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes fwpop{0%{transform:scale(.4) rotate(-20deg)}60%{transform:scale(1.5) rotate(8deg)}100%{transform:none}}
+/* ch14 */
+.fw-rmquick button{font-family:var(--mono,monospace);font-size:12px}
+.fw-rmtree{background:#f3e8d6;border:1px solid #e0cfb3;border-radius:10px;padding:10px 12px}
+.fw-rmlvl{padding:4px 8px;margin:4px 0;border-left:3px solid #b5562a;background:#efe2cf;border-radius:6px}
+.fw-rcrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:6px 10px;margin:5px 0;background:#f3e8d6;border:1px solid #e0cfb3;border-radius:8px;font-size:13px}
+.fw-rcrow b{font-variant-numeric:tabular-nums;color:#5f8a2e}.fw-rcrow.hot b{color:#b0453f}
+.fw-qpentry{background:#f3e8d6;border:1px solid #e0cfb3;border-radius:10px;padding:10px 12px;line-height:1.7;font-size:13.5px}
+.fw-sform{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.fw-sform label{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.fw-sform label.row{flex-direction:row;align-items:center;gap:6px}
+.fw-sform input:not([type=checkbox]){padding:6px 8px;border:1px solid #d6c3a3;border-radius:6px;background:#fbf4e8;color:#2b2219}
+.fw-sform input[aria-invalid=true]{border-color:#b0453f;box-shadow:0 0 0 2px #b0453f22}
+.fw-sform button{align-self:flex-start}
+svg.fw-chsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;border-radius:10px}
+.fw-chlab{font:600 13px system-ui;fill:#2b2219}.fw-chtick{font:11px system-ui;fill:#7a6650}
+svg.fw-chanim circle,svg.fw-chanim rect{animation:fwpop .5s ease both}
+.fw-w input.fw-rmin{width:100%;max-width:420px;font-family:var(--mono,monospace)}
+.fw-sform .fw-err{color:#b0453f;font-size:12.5px}
