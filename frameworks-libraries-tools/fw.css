@@ -348,3 +348,11 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-w .be-rt td,.fw-w .be-rt th{text-align:center}.fw-w .be-rt td:first-child,.fw-w .be-rt th:first-child{text-align:left}
 .fw-w .be-c2{color:#24553a;font-weight:800}.fw-w .be-c1{color:#9a6a00;font-weight:800}.fw-w .be-c0{color:#8a2219;font-weight:800}
 .fw-w .be-tok{word-break:break-all}
+/* ch18 widgets */
+.fw-w .be-drf{border:1px solid #d9c6a6;border-radius:12px;overflow:hidden}
+.fw-w .be-drfbar{background:#2f5d50;color:#f3e6d2;font-weight:800;padding:8px 12px;font-size:13.5px}
+.fw-w .be-drfbody{padding:10px 12px}
+.fw-w .be-sliders{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-bottom:8px}
+@media (max-width:760px){.fw-w .be-sliders{grid-template-columns:1fr}}
+.fw-w .be-sliders label{display:flex;align-items:center;gap:8px}
+.fw-w .be-sliders input{flex:1}
