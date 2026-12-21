@@ -313,3 +313,25 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-dlrow{display:grid;grid-template-columns:210px 1fr 70px;gap:4px 10px;align-items:center;margin:8px 0;font-size:13px}
 .fw-dlrow small{grid-column:1/-1;margin-top:-2px}
 .fw-dlbar{height:14px;background:#e8d9bf;border-radius:7px;overflow:hidden}.fw-dlbar div{height:100%;background:#d99a12;border-radius:7px}.fw-dlbar div.best{background:#5f8a2e}
+/* ch16 backend widgets */
+.fw-w .be-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+@media (max-width:760px){.fw-w .be-cols{grid-template-columns:1fr}}
+.fw-w .be-h{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5a36;margin-bottom:4px}
+.fw-w .be-raw{background:#2b2219;color:#f3e6d2;border-radius:12px;padding:10px 12px;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0;min-height:60px}
+.fw-w .be-raw.be-bad{background:#4a1f18;color:#ffd9cf}
+.fw-w .be-stages,.fw-w .be-steps,.fw-w .be-tl{margin:10px 0 4px;padding-left:22px;font-size:13.5px;line-height:1.7;color:#2b2219}
+.fw-w .be-stages b{color:#7a4a8c}
+.fw-w .be-routes,.fw-w .be-body{width:100%;box-sizing:border-box}
+.fw-w .be-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fw-w .be-chip.server{border-color:#9fc4a9}.fw-w .be-chip.client{border-color:#e2b56a}
+.fw-w .be-chip.on{background:#17807a;border-color:#17807a;color:#fffaf2}
+.fw-w .be-card p{margin:6px 0}
+.fw-w .be-bar{height:12px;border-radius:6px}
+.fw-w .be-nq tbody tr{cursor:pointer}.fw-w .be-nq tbody tr:hover{background:#f6ecdc}
+.fw-w .be-sql{margin-top:8px}
+.fw-w .be-mwlist{padding-left:22px;font-size:13.5px;line-height:2}
+.fw-w .be-mwlist button{padding:1px 7px;margin-left:4px;font-size:12px}
+.fw-w .be-out p{margin:6px 0}
+.fw-w .be-tree{background:#f6ecdc;border-radius:12px;padding:10px 14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;margin-top:8px}
+.fw-w .be-dir{color:#7a5a36;font-weight:700}
+.fw-w .be-file{color:#5a4a3a}.fw-w .be-file.on{color:#2b2219;background:#f4c98a;border-radius:4px;display:inline-block;min-width:60%}
