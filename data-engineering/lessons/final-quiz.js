@@ -1,7 +1,7 @@
-// Data Engineering · final exam (five questions from each chapter).
+// Data Engineering · final exam (five questions from each of the 22 chapters).
 window.FINAL_QUIZ = {
   title: 'Data Engineering final exam',
-  summary: 'Questions from every chapter. Pass with 70% or more.',
+  summary: '110 questions from every chapter. Pass with 70% or more.',
   questions: [
     // 1 Foundations
     { q: "A table has one row per order line. What does COUNT(*) count?", options: ["Order lines", "Orders", "Customers"], answer: 0, explain: "COUNT(*) counts rows, and each row is a line." },
@@ -92,6 +92,48 @@ window.FINAL_QUIZ = {
     { q: "MVCC lets readers:", options: ["See a consistent snapshot without blocking writers", "Lock every row", "Skip transactions"], answer: 0, explain: "Multiple versions." },
     { q: "Write skew is prevented by:", options: ["Read committed", "Serializable isolation", "More indexes"], answer: 1, explain: "Chapter 15." },
     { q: "Deadlocks are avoided by:", options: ["Taking locks in a consistent order", "Using longer transactions", "Disabling logs"], answer: 0, explain: "And retrying victims." },
-    { q: "Optimistic concurrency detects conflicts by:", options: ["Checking a version at update time", "Locking at read time", "Never checking"], answer: 0, explain: "Compare-and-swap." }
+    { q: "Optimistic concurrency detects conflicts by:", options: ["Checking a version at update time", "Locking at read time", "Never checking"], answer: 0, explain: "Compare-and-swap." },
+    // 16 Administration and security
+    { q: "Transaction pooling in PgBouncer breaks:", options: ["Simple SELECTs", "Session state like temp tables and SET", "INSERTs"], answer: 1, explain: "Connections are shared per transaction." },
+    { q: "Least privilege means:", options: ["Everyone is admin", "No passwords", "Each role gets only the permissions it needs"], answer: 2, explain: "Limits damage." },
+    { q: "Expand and contract migrations keep:", options: ["Tables small", "Old and new code versions working during change", "Backups fresh"], answer: 1, explain: "Zero-downtime changes." },
+    { q: "lock_timeout on DDL prevents:", options: ["Slow SELECTs", "A waiting migration from blocking all traffic", "Data loss"], answer: 1, explain: "Give up and retry." },
+    { q: "Multi-AZ deployments protect against:", options: ["An availability zone outage", "Bad SQL", "Accidental deletes"], answer: 0, explain: "Standby elsewhere." },
+    // 17 Performance
+    { q: "pg_stat_statements should be sorted by:", options: ["Query length", "Total execution time", "Name"], answer: 1, explain: "Database time." },
+    { q: "Autovacuum defaults on very large tables often:", options: ["Start too late and run too slowly", "Run too often", "Never run"], answer: 0, explain: "Tune per table." },
+    { q: "The best retention method on a time-partitioned table is:", options: ["DELETE row by row", "Dropping old partitions", "VACUUM FULL"], answer: 1, explain: "Instant." },
+    { q: "An N+1 query pattern is:", options: ["A join type", "One query for a list plus one per item", "An index"], answer: 1, explain: "Batch it." },
+    { q: "In a tuning playbook, hardware comes:", options: ["Last, after query and access fixes", "First", "Never"], answer: 0, explain: "Fix waste first." },
+    // 18 Backup and HA
+    { q: "RPO measures:", options: ["How much data loss is acceptable", "How long recovery may take", "Backup size"], answer: 0, explain: "Recovery point." },
+    { q: "Point-in-time recovery needs:", options: ["Only nightly dumps", "A read replica", "A base backup plus continuous WAL archiving"], answer: 2, explain: "Replay to a target." },
+    { q: "Asynchronous replication can:", options: ["Never lose data", "Lose recent commits on failover", "Double write speed"], answer: 1, explain: "RPO > 0." },
+    { q: "Logical replication is the right tool for:", options: ["An identical HA standby", "Copying indexes byte for byte", "Upgrading across major versions"], answer: 2, explain: "Row-level, cross-version." },
+    { q: "What proves a backup works?", options: ["The job's exit code", "The file size", "A successful restore test"], answer: 2, explain: "Test restores." },
+    // 19 Distributed data
+    { q: "A good shard key:", options: ["Spreads load and appears in most queries", "Is always a timestamp", "Changes often"], answer: 0, explain: "Balance and routing." },
+    { q: "During a network partition, CAP says you choose:", options: ["Speed or cost", "Consistency or availability", "SQL or NoSQL"], answer: 1, explain: "Partitions happen." },
+    { q: "A 5-node Raft cluster tolerates:", options: ["2 failures", "1 failure", "4 failures"], answer: 0, explain: "Majority of 3." },
+    { q: "Sagas undo completed steps with:", options: ["Two-phase rollback", "Backups", "Compensating actions"], answer: 2, explain: "Semantic undo." },
+    { q: "The safest way to sync a new database during migration is:", options: ["Application dual writes", "CDC from the old database", "Nightly dumps"], answer: 1, explain: "Ordered and complete." },
+    // 20 Governance and operations
+    { q: "Column-level lineage helps with:", options: ["Precise impact analysis of schema changes", "Compression", "Sharding"], answer: 0, explain: "Who uses a field." },
+    { q: "Crypto-shredding deletes data by:", options: ["Destroying the encryption key", "Overwriting disks", "Dropping tables"], answer: 0, explain: "Covers immutable copies." },
+    { q: "Why are job success alerts not enough?", options: ["They are too slow", "Jobs can succeed while loading wrong data", "They cost money"], answer: 1, explain: "Monitor the data." },
+    { q: "In FinOps, commitments should be bought:", options: ["First", "After removing waste, for the steady baseline", "Never"], answer: 1, explain: "Don't discount waste." },
+    { q: "An error budget for a 99% daily SLO over 100 days allows:", options: ["10 bad days", "1 bad day", "0 bad days"], answer: 1, explain: "1% of 100." },
+    // 21 Capstones
+    { q: "Revenue by the region customers lived in at order time needs:", options: ["A wide table with today's region", "SCD Type 2 customers", "No dimensions"], answer: 1, explain: "As-was reporting." },
+    { q: "Totals too high after consumer restarts point to:", options: ["Small files", "Bad indexes", "A non-idempotent sink"], answer: 2, explain: "Replays duplicate." },
+    { q: "Low CPU with all connections busy during an outage suggests:", options: ["Sessions waiting on locks", "CPU-bound queries", "A full disk"], answer: 0, explain: "Check pg_locks." },
+    { q: "In a lakehouse, bronze data should be:", options: ["Aggregated", "Raw and replayable", "Deleted daily"], answer: 1, explain: "Source of truth." },
+    { q: "Who coordinates an incident response?", options: ["Whoever types fastest", "Customers", "The incident commander"], answer: 2, explain: "Clear roles." },
+    // 22 Interviews
+    { q: "The first step in a data modelling interview is:", options: ["Drawing tables", "Writing SQL", "Clarifying requirements"], answer: 2, explain: "Questions first." },
+    { q: "Which ranking keeps ties without gaps?", options: ["ROW_NUMBER", "RANK", "DENSE_RANK"], answer: 2, explain: "1, 2, 2, 3." },
+    { q: "2 billion events a day is about how many per second on average?", options: ["2,000", "23,000", "230,000"], answer: 1, explain: "2,000,000,000 ÷ 86,400." },
+    { q: "In design interviews, each component should be justified by:", options: ["Its popularity", "A requirement or estimate", "Its logo"], answer: 1, explain: "Reasoned choices." },
+    { q: "Interviewers score:", options: ["Only speed", "Your reasoning as well as the final answer", "Only syntax"], answer: 1, explain: "Think aloud." }
   ]
 };

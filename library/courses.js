@@ -52,7 +52,13 @@ window.LIBRARY_SECTIONS = [
   },
   { id: 'ml', title: 'Machine Learning Engineering', short: 'Machine Learning', blurb: 'Train, ship and monitor machine learning models.', courses: [] },
   { id: 'data-science', title: 'Data Analytics & Data Science', short: 'Data Analytics & Science', blurb: 'Ask questions of data, find patterns and tell the story.', courses: [] },
-  { id: 'data-eng', title: 'Data Engineering', blurb: 'Pipelines, warehouses and the plumbing that moves data.', courses: [] },
+  { id: 'data-eng', title: 'Data Engineering', blurb: 'Pipelines, warehouses and the plumbing that moves data.', courses: [
+    {
+      id: 'data-engineering', title: 'Data Engineering', badge: 'DE', color: 0x2f6f8f,
+      blurb: 'From pipelines, streaming and lakehouses to modelling, SQL and every kind of database: storage engines, transactions, performance, recovery, distributed data and governance. 22 chapters, 92 lessons with interactive 3D dioramas and SQL workshops, four capstones, interview prep and a final exam.',
+      href: '../data-engineering/index.html', ready: true
+    }
+  ] },
   { id: 'cloud', title: 'Cloud Computing', blurb: 'Build, run and design systems on cloud platforms.', courses: [
     {
       id: 'cloud-computing', title: 'Cloud Computing', badge: 'CC', color: 0x087f8c,
