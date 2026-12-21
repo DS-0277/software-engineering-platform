@@ -160,6 +160,9 @@ async function verifyDesignCourse(folder) {
         if (!s.kind || s.kind === 'steps' || s.kind === 'code') fail(`${t.id}: step ${s.id} must be design, sim, estimate, scenario or decision`);
         await checkTask(s, `${t.id} step`);
       }
+    } else if (kind === 'dom') {
+      // runs in a browser preview (React/Vue code); checked in a real browser, not here
+      if (!t.html || !t.solution || !t.tests || !t.starter) fail(`${t.id}: a dom task needs html, starter, solution and tests`);
     } else fail(`${t.id}: unknown kind ${kind}`);
   }
 
