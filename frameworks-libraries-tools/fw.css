@@ -1,10 +1,10 @@
 /* Frameworks, Libraries & Tools: workshop 3D labs, terminal labs, workflow diagrams, pictures. Warm Japandi, nothing white or glaring. */
 body.theme-warm.course-fw { --accent: #b0532a; --accent-dark: #8a3f1e; }
 .course-fw .logo.sysd{background:linear-gradient(145deg,#d9622b,#7a4b78);color:#fff}
-.fw-lab,.fw-term-lab,.fw-flow{--ink:#2b2219;--soft:#6d5d4b;--teal:#17807a;--red:#c8372d;--mustard:#d99a12;--paper:#fbf6ee;--oat:#f4ead9;--line:#e2d3bb;
+.fw-lab,.fw-term-lab,.fw-flow,.fw-ide-lab{--ink:#2b2219;--soft:#6d5d4b;--teal:#17807a;--red:#c8372d;--mustard:#d99a12;--paper:#fbf6ee;--oat:#f4ead9;--line:#e2d3bb;
   color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 34px #6b4a2218;
   font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;isolation:isolate}
-.fw-lab *,.fw-term-lab *,.fw-flow *{box-sizing:border-box}
+.fw-lab *,.fw-term-lab *,.fw-flow *,.fw-ide-lab *{box-sizing:border-box}
 .fw-lab code,.fw-term-lab code,.fw-flow code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1e6d4;padding:1px 5px;border-radius:5px}
 .fw-head{padding:16px 20px 8px}
 .fw-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
@@ -365,3 +365,80 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 /* ch20 */
 .fw-w .be-lt td{vertical-align:middle}.fw-w .be-lt td:first-child{width:130px;white-space:nowrap}
 .fw-w .be-lt pre.fw-code{white-space:pre-wrap;word-break:break-word;padding:8px 12px;min-height:0;height:auto;margin:0}
+/* ---------- simulated IDE labs (FWIDE): Xcode, Android Studio, VS Code look-alikes, warm themes */
+.fw-ide-lab .ide{margin:0 14px 12px;border-radius:14px;overflow:hidden;border:1px solid #4a3a2c;background:#2f2620;color:#efe3cf;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.fw-ide-lab .ide-bar{display:flex;align-items:center;gap:8px;padding:7px 12px;background:#3d3128;border-bottom:1px solid #251d17}
+.fw-ide-lab .lights{display:flex;gap:6px;margin-right:6px}.fw-ide-lab .lights i{width:11px;height:11px;border-radius:50%;background:#c4677a}.fw-ide-lab .lights i+i{background:#d99a12}.fw-ide-lab .lights i+i+i{background:#5f8a2e}
+.fw-ide-lab .ide-run,.fw-ide-lab .ide-stop{font:inherit;font-size:14px;width:30px;height:26px;border-radius:7px;border:1px solid #5a4838;background:#4a3b2f;color:#efe3cf;cursor:pointer;display:grid;place-items:center;padding:0}
+.fw-ide-lab .ide-run{color:#a8d88a}.fw-ide-lab .ide-run.busy{animation:fwide-pulse .45s ease-in-out infinite alternate}
+@keyframes fwide-pulse{to{background:#6a8a3e;color:#fff}}
+.fw-ide-lab .ide-scheme{padding:3px 10px;border-radius:7px;background:#4a3b2f;font-size:12.5px;color:#e6d6bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fw-ide-lab .ide-status{margin-left:auto;padding:3px 12px;border-radius:7px;font-size:12px;font-weight:700;background:#4a3b2f;white-space:nowrap}
+.fw-ide-lab .ide-status.ok{color:#b9e09a}.fw-ide-lab .ide-status.bad{color:#ffb4a6;background:#5a2e26}
+.fw-ide-lab .ide-main{display:grid;grid-template-columns:150px minmax(0,1fr) 250px;min-height:420px}
+.fw-ide-lab .ide h6{margin:0;padding:7px 10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#bfa98a;font-weight:700}
+.fw-ide-lab .ide-nav{background:#372c24;border-right:1px solid #251d17}
+.fw-ide-lab .ide-nav ul{list-style:none;margin:0;padding:0 6px 10px}.fw-ide-lab .ide-nav li{padding:4px 8px;border-radius:6px;font-size:12.5px;color:#d8c7ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fw-ide-lab .ide-nav li.on{background:#5b4636;color:#fff3e0}
+.fw-ide-lab .ide-ed{min-width:0;display:flex;flex-direction:column;background:#2a211b}
+.fw-ide-lab .ide-tab{padding:6px 14px;font-size:12px;background:#33291f;border-bottom:1px solid #251d17;color:#f0dcc0}
+.fw-ide-lab .ide-code{flex:1;overflow:auto;padding:8px 0;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.fw-ide-lab .ln{display:flex;align-items:flex-start;flex-wrap:wrap;padding-right:10px}
+.fw-ide-lab .ln b{width:38px;flex:none;text-align:right;padding-right:12px;color:#7d6a56;font-weight:400;user-select:none}
+.fw-ide-lab .ln code{white-space:pre;color:#efe3cf;background:none;padding:0;font:inherit;flex:1;min-width:0}
+.fw-ide-lab .ln.bad{background:#5a2a2433}.fw-ide-lab .ln.bad b{color:#ff8f80}
+.fw-ide-lab .ln em{flex-basis:100%;margin:2px 0 4px 38px;padding:3px 10px;border-radius:6px;background:#6b2d25;color:#ffd9d0;font:12px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;font-style:normal}
+.fw-ide-lab .ln code .k{color:#f0a35a;font-weight:600}.fw-ide-lab .ln code .s{color:#c7d98a}.fw-ide-lab .ln code .c{color:#9c8a74;font-style:italic}
+.fw-ide-lab .ln code .a{color:#e59ab0}.fw-ide-lab .ln code .n{color:#e7c46a}.fw-ide-lab .ln code .t{color:#8fc7c0}
+.fw-ide-lab .ide-slot{font:inherit;font-size:12px;color:#2b2219;background:#f6d9a8;border:1px solid #f0a35a;border-radius:6px;padding:0 3px;margin:0 1px;cursor:pointer;max-width:100%}
+.fw-ide-lab .ide-slot:focus{outline:2px solid #f0a35a}
+.fw-ide-lab .ide-dev{background:#3a2f27;border-left:1px solid #251d17;display:flex;flex-direction:column;align-items:center;padding-bottom:12px}
+.fw-ide-lab .ide-dev h6{align-self:stretch}
+.fw-ide-lab .ide-issues{border-top:1px solid #251d17;background:#2f2620;max-height:150px;overflow:auto}
+.fw-ide-lab .ide-msgs{padding:2px 12px 10px;font:12px/1.55 ui-monospace,Menlo,monospace}
+.fw-ide-lab .ide-msgs .err{color:#ffb4a6}.fw-ide-lab .ide-msgs .okm{color:#b9e09a}.fw-ide-lab .ide-msgs .log{color:#d8c7ad}.fw-ide-lab .ide-msgs .hint{color:#f6d9a8}
+/* Android Studio: cooler, darker chrome with a green Run; VS Code: deep blue-brown */
+.fw-ide-lab .ide.studio{background:#2a2622}.fw-ide-lab .ide.studio .ide-bar{background:#34302b}.fw-ide-lab .ide.studio .ide-nav{background:#302c27}.fw-ide-lab .ide.studio .ide-ed{background:#26221f}
+.fw-ide-lab .ide.studio .ide-run{background:#3f6a3a;border-color:#4f7f48;color:#e9f6df}.fw-ide-lab .ide.studio .ide-dev{background:#302c27}
+.fw-ide-lab .ide.vscode{background:#28252a}.fw-ide-lab .ide.vscode .ide-bar{background:#322d33}.fw-ide-lab .ide.vscode .ide-nav{background:#2d2930}.fw-ide-lab .ide.vscode .ide-ed{background:#252226}
+@media (max-width:900px){.fw-ide-lab .ide-main{grid-template-columns:minmax(0,1fr)}.fw-ide-lab .ide-nav{display:none}.fw-ide-lab .ide-dev{border-left:0;border-top:1px solid #251d17}}
+/* the phone */
+.fw-ide-lab .phone{width:214px;height:430px;border-radius:38px;background:#1d1713;padding:9px;box-shadow:0 10px 26px #0006,inset 0 0 0 2px #5a4838;position:relative}
+.fw-ide-lab .phone.ios::before{content:"";position:absolute;top:16px;left:50%;width:66px;height:19px;margin-left:-33px;border-radius:12px;background:#1d1713;z-index:3}
+.fw-ide-lab .phone.and{border-radius:28px}.fw-ide-lab .phone.and::before{content:"";position:absolute;top:17px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#1d1713;z-index:3}
+.fw-ide-lab .ph-screen{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#f6eee2;color:#2b2219;font:12.5px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;position:relative}
+.fw-ide-lab .phone.and .ph-screen{border-radius:21px;font-family:Roboto,"Segoe UI",sans-serif}
+.fw-ide-lab .ph-screen::after{content:"";position:absolute;bottom:6px;left:50%;width:76px;height:4px;margin-left:-38px;border-radius:3px;background:#2b221988}
+.fw-ide-lab .ph-paused{margin:auto;padding:20px;text-align:center;display:grid;gap:6px;color:#6d5d4b}.fw-ide-lab .ph-paused b{color:#8a2219}
+.fw-ide-lab .ph-status{height:34px;flex:none}
+.fw-ide-lab .ph-nav{padding:2px 14px 8px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.fw-ide-lab .phone.and .ph-nav{font-size:17px;font-weight:600;padding:8px 14px 10px;background:#e7d5bd}
+.fw-ide-lab .ph-nav small{display:block;font-size:12px;font-weight:600;color:#17807a;margin-bottom:2px}
+.fw-ide-lab .ph-body{flex:1;overflow:auto;padding:4px 10px 18px;display:flex;flex-direction:column;gap:8px}
+.fw-ide-lab .ph-list{background:#fbf4ea;border-radius:12px;overflow:hidden}.fw-ide-lab .phone.and .ph-list{border-radius:4px;background:transparent}
+.fw-ide-lab .ph-row{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #eadcc4;cursor:default}
+.fw-ide-lab .ph-row:last-child{border-bottom:0}.fw-ide-lab .ph-row[data-tap]{cursor:pointer}.fw-ide-lab .ph-row[data-tap]:hover{background:#f1e4d0}
+.fw-ide-lab .ph-row .ph-sub{color:#7a6a58;font-size:11px}.fw-ide-lab .ph-row .ph-chev{margin-left:auto;color:#a8957a}
+.fw-ide-lab .ph-row .ph-ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
+.fw-ide-lab .ph-btn{display:block;width:100%;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:700;background:#17807a;color:#fff8ec;cursor:pointer;text-align:center}
+.fw-ide-lab .phone.and .ph-btn{border-radius:20px}
+.fw-ide-lab .ph-btn.alt{background:#e7d5bd;color:#2b2219}.fw-ide-lab .ph-btn.text{background:none;color:#17807a;padding:6px}
+.fw-ide-lab .ph-big{font-size:40px;font-weight:800;text-align:center;letter-spacing:-.02em}
+.fw-ide-lab .ph-text{font-size:12.5px}.fw-ide-lab .ph-muted{color:#7a6a58;font-size:11.5px}
+.fw-ide-lab .ph-card{background:#fbf4ea;border-radius:14px;padding:10px 12px;box-shadow:0 1px 0 #e2d3bb}
+.fw-ide-lab .phone.and .ph-card{border-radius:12px;box-shadow:0 1px 3px #6b4a2233}
+.fw-ide-lab .ph-field{background:#fbf4ea;border:1px solid #e2d3bb;border-radius:10px;padding:8px 10px;color:#7a6a58}
+.fw-ide-lab .ph-tabs{display:flex;justify-content:space-around;padding:6px 0 16px;border-top:1px solid #e2d3bb;background:#f1e6d6;font-size:10px;flex:none}
+.fw-ide-lab .ph-tabs span{display:grid;justify-items:center;gap:1px;color:#8a7560;cursor:pointer}.fw-ide-lab .ph-tabs span.on{color:#17807a;font-weight:700}
+.fw-ide-lab .ph-tabs span i{font-style:normal;font-size:16px}
+.fw-ide-lab .ph-fab{position:absolute;right:14px;bottom:24px;width:46px;height:46px;border-radius:14px;background:#d9622b;color:#fff;font-size:24px;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px #0003;border:0}
+.fw-ide-lab .ph-toggle{margin-left:auto;width:36px;height:21px;border-radius:12px;background:#cdb894;position:relative;flex:none}
+.fw-ide-lab .ph-toggle::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fbf4ea;transition:left .2s}
+.fw-ide-lab .ph-toggle.on{background:#5f8a2e}.fw-ide-lab .ph-toggle.on::after{left:17px}
+.fw-ide-lab .ph-alert{position:absolute;inset:0;background:#2b221966;display:grid;place-items:center;z-index:2}
+.fw-ide-lab .ph-alert>div{width:82%;background:#f6eee2;border-radius:14px;overflow:hidden;text-align:center}
+.fw-ide-lab .ph-alert p{margin:0;padding:12px 12px 10px;font-size:12px}.fw-ide-lab .ph-alert p b{display:block;font-size:13px;margin-bottom:4px}
+.fw-ide-lab .ph-alert button{display:block;width:100%;border:0;border-top:1px solid #e2d3bb;background:none;padding:8px;font:inherit;color:#17807a;font-weight:600;cursor:pointer}
+.fw-ide-lab .ph-snack{position:absolute;left:10px;right:10px;bottom:22px;background:#3a2c20;color:#f6eee2;border-radius:8px;padding:8px 10px;font-size:11.5px}
+.fw-ide-lab .ph-hstack{display:flex;gap:8px;align-items:center}.fw-ide-lab .ph-vstack{display:flex;flex-direction:column;gap:6px}
+.fw-ide-lab .ph-img{height:84px;border-radius:12px;background:linear-gradient(135deg,#d9622b,#d99a12);display:grid;place-items:center;color:#fff8ec;font-size:30px}

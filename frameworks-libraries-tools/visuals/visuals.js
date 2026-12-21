@@ -1,5 +1,5 @@
 // Places the course's interactive labs and pictures in their lessons. Loaded last among the visuals files.
-//   3D workshop labs (FW3D), terminal labs (FWTERM), workflow diagrams (FWFLOW): after the section named in lab.after
+//   3D workshop labs (FW3D), terminal labs (FWTERM), workflow diagrams (FWFLOW), simulated IDE labs (FWIDE): after the section named in lab.after
 //   (default "How it works"); chapter pictures (FWPICS): after lab.after (default "The problem").
 (function () {
   function place(list, kind, mount) {
@@ -12,6 +12,7 @@
   place(window.FW3D && FW3D.labs, 'fw3d', function (h, l) { FW3D.mount(h, l); });
   place(window.FWTERM && FWTERM.labs, 'fwterm', function (h, l) { FWTERM.mount(h, l); });
   place(window.FWFLOW && FWFLOW.labs, 'fwflow', function (h, l) { FWFLOW.mount(h, l); });
+  place(window.FWIDE && FWIDE.labs, 'fwide', function (h, l) { FWIDE.mount(h, l); });
   (window.FWPICS || []).forEach(function (p) {
     VIS.list.push({ lesson: p.lesson, after: p.after || 'The problem', kind: 'diagram', name: 'pic-' + p.file, title: p.title, caption: p.caption });
     VIS.diagrams['pic-' + p.file] = function () {
