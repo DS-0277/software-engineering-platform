@@ -1,0 +1,89 @@
+/* Data Engineering "data diorama" labs: a warm tabletop, unlike the dark Cloud labs. */
+.dd-lab{--ink:#2b2219;--soft:#6d5d4b;--teal:#17807a;--gold:#e3a21a;--red:#c8372d;--paper:#fbf6ee;--line:#e2d3bb;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 12px 34px #6b4a2218;container-type:inline-size;isolation:isolate}
+.dd-lab *{box-sizing:border-box}
+.dd-lab code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1e6d4;padding:1px 5px;border-radius:5px}
+.dd-head{padding:18px 22px 6px}
+.dd-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.dd-head h3{margin:4px 0 4px;font-size:21px;letter-spacing:-.01em}
+.dd-head p{margin:0;color:var(--soft)}
+.dd-missions{list-style:none;margin:8px 0 0;padding:6px 22px 14px;display:flex;flex-wrap:wrap;gap:8px}
+.dd-missions li{display:flex;align-items:center;gap:7px;font-size:13px;padding:5px 12px 5px 6px;border-radius:20px;background:#fff;border:1px dashed #cdb894}
+.dd-missions li i{width:18px;height:18px;border-radius:50%;border:2px solid #cdb894;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+.dd-missions li.dd-done{border-style:solid;border-color:#7cc7b5;background:#eaf7f2}
+.dd-missions li.dd-done i{background:var(--teal);border-color:var(--teal);color:#fff}
+.dd-stage{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dd-stage canvas{display:block;width:100%;height:clamp(340px,64cqw,520px);cursor:grab;touch-action:pan-y}
+.dd-stage canvas:active{cursor:grabbing}
+.dd-hint{position:absolute;left:14px;bottom:10px;font-size:11.5px;color:var(--soft);background:#fffaf2d9;padding:3px 10px;border-radius:9px;pointer-events:none}
+.dd-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.dd-tag{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;font-weight:650;padding:3px 9px 3px 8px;border-radius:7px;background:#fffdf8f0;color:var(--ink);border:1px solid #d9c6a6;border-left:4px solid #8a7a66;box-shadow:0 3px 10px #4a33181f;will-change:transform}
+.dd-tag-index{border-left-color:#2f6f8f}.dd-tag-leaf{border-left-color:var(--gold)}.dd-tag-store{border-left-color:#c98b5e}
+.dd-tag-probe{border-left-color:#ff7a45;font-size:11px;padding:2px 7px}
+.dd-bad .dd-tag{border-color:#e7a39b;border-left-color:var(--red)}
+.dd-lab .dd-alert{position:absolute;z-index:3;top:12px;left:50%;transform:translateX(-50%);width:min(600px,92%);background:var(--red);color:#fff;border-radius:12px;padding:6px 36px 7px 12px;box-shadow:0 10px 28px #7a1a1340;font-size:12.5px;line-height:1.4;animation:dd-pop .22s ease-out}
+.dd-alert b{margin-right:6px}
+.dd-alert.dd-ok{background:var(--teal)}
+.dd-lab .dd-alert button{position:absolute;right:6px;top:5px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer;padding:2px 8px}
+@keyframes dd-pop{from{opacity:0;transform:translate(-50%,-8px)}}
+.dd-inspect{position:absolute;z-index:2;right:12px;top:12px;width:min(270px,60%);max-height:calc(100% - 24px);overflow:auto;background:#fffdf8;border:1px solid #d9c6a6;border-radius:14px;padding:10px 14px;box-shadow:0 12px 30px #4a33182e;font-size:13px}
+.dd-bad .dd-inspect{top:70px;max-height:calc(100% - 82px)}
+.dd-inspect h4{margin:0 22px 4px 0;font-size:14px}
+.dd-inspect p{margin:4px 0;color:var(--soft)}
+.dd-inspect table{border-collapse:collapse;width:100%;font-size:12.5px}
+.dd-inspect th,.dd-inspect td{text-align:left;padding:2px 6px;border-bottom:1px solid #efe4d2}
+.dd-inspect>button{position:absolute;right:6px;top:4px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--soft)}
+.dd-keys{display:flex;flex-wrap:wrap;gap:4px}
+.dd-keys span{font:11.5px ui-monospace,Menlo,monospace;background:#f4ead9;border-radius:5px;padding:1px 5px;color:var(--ink)}
+.dd-timeline{display:flex;align-items:center;gap:8px;padding:12px 22px;background:#f6ecdd;flex-wrap:wrap}
+.dd-lab button{font:inherit;font-size:13px;cursor:pointer;border-radius:20px;padding:6px 13px;border:1px solid #cdb894;background:#fff;color:var(--ink)}
+.dd-lab button:hover,.dd-lab button:focus-visible{background:#fff4e2}
+.dd-lab .dd-play{background:var(--ink);color:#fff;border-color:var(--ink);min-width:92px;font-weight:650}
+.dd-lab .dd-play:hover{background:#4a3a2a}
+.dd-lab :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dd-timeline input{flex:1 1 140px;accent-color:#ff7a45}
+.dd-step{flex:1 1 100%;font-size:13.5px;color:var(--ink);min-height:40px}
+.dd-controls{padding:14px 22px 6px;display:grid;gap:12px}
+.dd-seg{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dd-seg legend{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.dd-seg label{cursor:pointer}
+.dd-seg input[type=radio]{position:absolute;opacity:0}
+.dd-seg label>span{display:inline-block;padding:6px 10px;border-radius:12px;border:1px solid #d9c6a6;background:#fff}
+.dd-seg input:checked+span{border-color:var(--teal);background:#e6f4f0;box-shadow:inset 0 0 0 1px var(--teal)}
+.dd-seg input:focus-visible+span{outline:2px solid var(--teal)}
+.dd-seg code{background:none;padding:0}
+.dd-key{width:52px;font:inherit;font-size:12.5px;padding:1px 4px;border:1px solid #cdb894;border-radius:6px}
+.dd-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.dd-range{flex:1 1 220px;font-size:14px}
+.dd-range output{float:right;font-weight:700;color:var(--teal)}
+.dd-range input{width:100%;accent-color:var(--teal)}
+.dd-switch{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px}
+.dd-switch input{position:absolute;opacity:0}
+.dd-switch span{width:40px;height:22px;border-radius:12px;background:#cdb894;position:relative;transition:.15s}
+.dd-switch span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.dd-switch input:checked+span{background:var(--teal)}
+.dd-switch input:checked+span::after{left:21px}
+.dd-switch input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.dd-readout{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 22px 20px}
+.dd-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dd-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.dd-stat b{display:block;font-size:22px;line-height:1.1}
+.dd-stat span{font-size:12.5px;color:var(--soft)}
+.dd-stat small{display:block;font-size:11px;color:#9a8a76}
+.dd-stat.dd-main b{color:var(--teal);font-size:28px}
+.dd-bad .dd-stat.dd-main b{color:var(--red)}
+.dd-plan{margin:0;background:#2b2219;color:#f6e7cf;border-radius:12px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.dd-bars{margin-top:8px;display:grid;gap:5px}
+.dd-bar{display:grid;grid-template-columns:90px 1fr 30px;align-items:center;gap:8px;font-size:12.5px}
+.dd-bar i{height:10px;border-radius:6px;background:#b9a88f}
+.dd-bar b{text-align:right}
+.dd-bar-now i{background:var(--teal)}.dd-bar-bad i{background:var(--red)}
+@container(max-width:600px){.dd-readout{grid-template-columns:1fr}.dd-head,.dd-controls,.dd-timeline,.dd-readout{padding-left:14px;padding-right:14px}.dd-missions{padding-left:14px;padding-right:14px}}
+.dd-missions li i{flex:none}
+.dd-controls{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-items:end}
+.dd-input-seg{grid-column:1/-1}
+.dd-num{font-size:14px;display:flex;align-items:center;gap:8px}
+.dd-num input{width:72px;font:inherit;padding:3px 6px;border:1px solid #cdb894;border-radius:8px}
+.dd-lab .dd-reset{justify-self:start;font-size:12px;padding:4px 11px;color:var(--soft)}
+.dd-plan[hidden]{display:none}

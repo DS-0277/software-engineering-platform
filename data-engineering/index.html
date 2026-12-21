@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Engineering · Interactive Course</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../design-kit/design-kit.css">
+  <link rel="stylesheet" href="../theme-warm.css">
+  <link rel="stylesheet" href="diorama.css">
+  <link rel="stylesheet" href="data.css">
+</head>
+<body class="lang-arch theme-warm course-data">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    window.COURSE = {
+      lang: 'js',
+      langLabel: 'JavaScript',
+      codeLabel: 'JavaScript',
+      logo: 'DE', logoClass: 'sysd', name: 'Data Engineering', subtitle: 'Pipelines to databases',
+      title: 'Data Engineering',
+      heroTitle: 'Data Engineering',
+      homeLine: 'Follow real records from the moment they are created to the dashboard that reads them. Build reliable pipelines, model data well, and learn how databases really store, find, protect and recover it.',
+      homeNote: '<b>90 interactive lessons · 22 chapters · 4 capstones · interview prep</b><br>Every lesson has a 3D data diorama: a tabletop where a real algorithm runs over real rows you can click, replay and break. Many lessons add a SQL workshop on real SQLite or PostgreSQL in your browser. No account or install needed.',
+      storeKey: 'dataengineering.progress.v1', libraryHref: '../library/index.html',
+      practiceIntro: '<p>Work out numbers, make design calls and put operations in order. Check each answer for feedback.</p>',
+      projectIntro: '<p>Write a short engineering decision. Check your reasoning against the rubric and compare with the worked proposal. Your draft is saved locally.</p>',
+      playgroundLabel: 'Diorama Studio', playgroundIcon: '◆',
+      playgroundCard: 'Open any of the 3D dioramas, change the settings, break the flow, and run your own SQL on the sample database.',
+      playgroundMeta: 'Free exploration · saved settings',
+      renderPlayground: function (page, store) { window.deStudio(page, store); }
+    };
+  </script>
+  <script src="../runner.js"></script>
+  <script src="../editor.js"></script>
+  <!-- lessons:start -->
+  <script src="lessons/ch01-foundations/01-journey.js"></script>
+  <script src="lessons/ch01-foundations/02-role.js"></script>
+  <script src="lessons/ch01-foundations/03-contract.js"></script>
+  <script src="lessons/ch01-foundations/04-latency.js"></script>
+  <script src="lessons/ch02-formats/01-files.js"></script>
+  <script src="lessons/ch02-formats/02-columnar.js"></script>
+  <script src="lessons/ch02-formats/03-parquet.js"></script>
+  <script src="lessons/ch03-ingestion/01-landing.js"></script>
+  <script src="lessons/ch03-ingestion/02-api.js"></script>
+  <script src="lessons/ch03-ingestion/03-cdc.js"></script>
+  <script src="lessons/ch03-ingestion/04-connectors.js"></script>
+  <script src="lessons/ch04-transform/01-etl.js"></script>
+  <script src="lessons/ch04-transform/02-replay.js"></script>
+  <script src="lessons/ch04-transform/03-quality.js"></script>
+  <script src="lessons/ch04-transform/04-dbt.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script src="../design-kit/core.js"></script>
+  <script src="../design-kit/exercises.js"></script>
+  <script src="../sql/sqlcore.js"></script>
+  <script src="../sql/sqlrunner.js"></script>
+  <script>window.deQuery = window.runCode; window.LANG_ENGINE = null;</script>
+  <!-- visuals:start -->
+  <script src="visuals/catalog/ch01.js"></script>
+  <script src="visuals/catalog/ch02.js"></script>
+  <script src="visuals/catalog/ch03.js"></script>
+  <script src="visuals/catalog/ch04.js"></script>
+  <script src="visuals/diorama.js"></script>
+  <script src="visuals/fixture.js"></script>
+  <script src="visuals/kinds/btree.js"></script>
+  <script src="visuals/kinds/dag.js"></script>
+  <script src="visuals/kinds/files.js"></script>
+  <script src="visuals/kinds/flow.js"></script>
+  <script src="visuals/kinds/log.js"></script>
+  <script src="visuals/studio.js"></script>
+  <script src="visuals/workshop.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>
