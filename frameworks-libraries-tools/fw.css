@@ -242,3 +242,11 @@ pre.fw-ngstate{max-height:360px;overflow:auto;font-size:11.5px}
 .fw-ngrxlog li.on{background:#d9622b22;font-weight:700}
 .fw-ngrxlog li.muted{opacity:.5}
 pre.fw-ngrxstate{max-height:260px;overflow:auto;font-size:11.5px}
+/* ch12 widgets */
+pre.fw-svsrc,pre.fw-svout{font-size:11.5px;max-height:300px;overflow:auto}
+.fw-w .fw-svstage{height:auto;min-height:110px;cursor:auto}
+.fw-mxrow{display:grid;grid-template-columns:1fr 110px 18px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.fw-mxbar{display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.fw-mxbar i{display:block;height:14px;border-radius:7px;background:#c9b18c}
+.fw-mxbar.top i{background:#17807a}.fw-mxbar.top span{font-weight:700}
+.fw-two>*{min-width:0}
