@@ -188,10 +188,10 @@ body.theme-warm.course-fw { --accent: #b0532a; --accent-dark: #8a3f1e; }
 .fw-node{padding:5px 8px;border-radius:8px;margin:3px 0;transition:background .3s}
 .fw-node.down{background:#f2dca4}.fw-node.up{background:#efc9c4}
 .fw-ntag{margin-left:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#7a3c1c}
-.fw-stage{min-height:60px;display:flex;align-items:center;justify-content:center;background:#f3e8d6;border:1px solid #e0cfb3;border-radius:10px;padding:14px}
-.fw-stage button{font-size:16px;padding:8px 16px;border-radius:9px;border:1px solid #c9a97e;background:#f7e2c4;cursor:pointer}
+.fw-w .fw-stage{min-height:60px;display:flex;align-items:center;justify-content:center;background:#f3e8d6;border:1px solid #e0cfb3;border-radius:10px;padding:14px}
+.fw-w .fw-stage button{font-size:16px;padding:8px 16px;border-radius:9px;border:1px solid #c9a97e;background:#f7e2c4;cursor:pointer}
 .fw-w pre.fw-ops{white-space:pre-wrap;min-height:0}
-.fw-stage{height:150px}
+.fw-w .fw-stage{height:150px}
 /* ch09 widgets */
 .fw-col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .fw-big{font-size:30px;font-weight:800;color:#5a3f2a}

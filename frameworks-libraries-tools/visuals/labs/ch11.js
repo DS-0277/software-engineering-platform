@@ -12,8 +12,8 @@
     brief: 'CheckoutPage and its child CartRow ask for services. Watch Angular walk up the element injectors to the environment (root) injector, see a component-level provider create a second instance, and hit NullInjectorError when HttpClient was never provided.',
     stats: ['Scenario', 'Injectors searched', 'Result'],
     stations: [
-      { id: 'row', name: '<app-cart-row>', sub: 'inject(CartService)', color: C.lake, model: 'box', x: -11, z: 0 },
-      { id: 'page', name: '<app-checkout>', sub: 'element injector', color: C.persimmon, model: 'box', x: -6, z: 0 },
+      { id: 'row', name: '<app-cart-row>', sub: 'inject(CartService)', color: C.lake, model: 'box', x: -11, z: 3 },
+      { id: 'page', name: '<app-checkout>', sub: 'element injector', color: C.persimmon, model: 'box', x: -6, z: -1.5 },
       { id: 'shell', name: '<app-root>', sub: 'element injector', color: C.plum, model: 'box', x: -1, z: 0 },
       { id: 'route', name: 'ROUTE injector', sub: 'providers on route', color: C.mustard, model: 'shelf', x: 4, z: -3 },
       { id: 'root', name: 'ROOT injector', sub: 'providedIn: root + app.config', color: C.teal, model: 'tower', x: 9, z: 0 },
