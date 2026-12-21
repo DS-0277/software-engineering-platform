@@ -62,6 +62,36 @@ window.FINAL_QUIZ = {
     { q: "Which returns the top N per group?", options: ["LIMIT N", "ROW_NUMBER() OVER (PARTITION BY …)", "DISTINCT"], answer: 1, explain: "Window functions rank within groups." },
     { q: "UNION versus UNION ALL in a recursive CTE:", options: ["They are identical", "UNION ALL removes duplicates", "UNION removes duplicates and can stop cycles"], answer: 2, explain: "Chapter 10." },
     { q: "A materialized view:", options: ["Stores results and must be refreshed", "Is always live", "Cannot be indexed"], answer: 0, explain: "Trade freshness for speed." },
-    { q: "NOT IN with a NULL in the subquery returns:", options: ["All rows", "An error", "No rows"], answer: 2, explain: "Use NOT EXISTS." }
+    { q: "NOT IN with a NULL in the subquery returns:", options: ["All rows", "An error", "No rows"], answer: 2, explain: "Use NOT EXISTS." },
+    // 11 Choosing a database
+    { q: "SQLite is an example of:", options: ["A client-server database", "A distributed database", "An embedded database"], answer: 2, explain: "Runs inside the application." },
+    { q: "Redis is primarily:", options: ["A disk-based warehouse", "A graph database", "An in-memory key-value store"], answer: 2, explain: "Storage medium: memory." },
+    { q: "NewSQL databases such as CockroachDB offer:", options: ["Only key-value access", "No transactions", "SQL and transactions across many nodes"], answer: 2, explain: "Distributed SQL." },
+    { q: "A document database suits:", options: ["Heavy many-way joins", "Graph traversals", "Records read and written as one nested object"], answer: 2, explain: "Aggregate-oriented." },
+    { q: "Cassandra's data model is:", options: ["Wide-column with partition and clustering keys", "Relational with foreign keys", "Graph"], answer: 0, explain: "Query-first design." },
+    // 12 Specialised databases
+    { q: "A vector database answers:", options: ["Which items are most similar to this embedding?", "Which rows have a foreign key?", "What is the schema?"], answer: 0, explain: "Nearest-neighbour search." },
+    { q: "HTAP systems aim to:", options: ["Only store logs", "Replace backups", "Serve transactions and analytics on fresh data together"], answer: 2, explain: "Hybrid processing." },
+    { q: "Time-series databases optimise for:", options: ["Random updates", "Appends by time, downsampling and retention", "Graph queries"], answer: 1, explain: "TimescaleDB, InfluxDB." },
+    { q: "Full-text search relies on:", options: ["A B-tree on whole documents", "An inverted index", "Hash joins"], answer: 1, explain: "Terms to documents." },
+    { q: "OLAP workloads are typically:", options: ["Large scans and aggregations", "Single-row updates", "Session lookups"], answer: 0, explain: "Columnar fits." },
+    // 13 Storage engines
+    { q: "The write-ahead log makes commits durable by:", options: ["Skipping disks", "Writing changes to a log before data pages", "Keeping data only in memory"], answer: 1, explain: "Replay after a crash." },
+    { q: "A B+tree index finds a key in about:", options: ["One read per row", "A few page reads, even for millions of rows", "A full scan"], answer: 1, explain: "Logarithmic height." },
+    { q: "LSM trees are optimised for:", options: ["In-place updates", "High write throughput", "Small datasets only"], answer: 1, explain: "Sequential writes, compaction." },
+    { q: "BRIN indexes suit:", options: ["Huge tables naturally ordered by a column", "Random UUIDs", "Small lookup tables"], answer: 0, explain: "Block ranges." },
+    { q: "A buffer pool keeps:", options: ["Frequently used pages in memory", "Backups", "Query text"], answer: 0, explain: "Hit ratio." },
+    // 14 Query processing
+    { q: "EXPLAIN ANALYZE shows:", options: ["Only the SQL text", "Table owners", "The actual plan with real row counts and timing"], answer: 2, explain: "Compare estimates with reality." },
+    { q: "A hash join is usually best for:", options: ["Tiny lookups by index", "Large unsorted inputs with an equality condition", "Range conditions only"], answer: 1, explain: "Build and probe." },
+    { q: "Bad cardinality estimates often come from:", options: ["Stale statistics or correlated columns", "Too much memory", "Short table names"], answer: 0, explain: "ANALYZE, extended statistics." },
+    { q: "Parallel query helps most when:", options: ["The system is already saturated", "Queries touch one row", "Large scans run on idle cores"], answer: 2, explain: "Spare capacity." },
+    { q: "A composite index (customer_id, created_at) helps:", options: ["Filtering only by created_at", "Full-text search", "Filtering by customer and sorting by date"], answer: 2, explain: "Leftmost prefix." },
+    // 15 Transactions
+    { q: "Atomicity means:", options: ["Transactions run fast", "Data is encrypted", "All of a transaction's changes happen or none do"], answer: 2, explain: "The A in ACID." },
+    { q: "MVCC lets readers:", options: ["See a consistent snapshot without blocking writers", "Lock every row", "Skip transactions"], answer: 0, explain: "Multiple versions." },
+    { q: "Write skew is prevented by:", options: ["Read committed", "Serializable isolation", "More indexes"], answer: 1, explain: "Chapter 15." },
+    { q: "Deadlocks are avoided by:", options: ["Taking locks in a consistent order", "Using longer transactions", "Disabling logs"], answer: 0, explain: "And retrying victims." },
+    { q: "Optimistic concurrency detects conflicts by:", options: ["Checking a version at update time", "Locking at read time", "Never checking"], answer: 0, explain: "Compare-and-swap." }
   ]
 };
