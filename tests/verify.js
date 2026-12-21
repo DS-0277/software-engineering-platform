@@ -175,7 +175,7 @@ async function checkTask(task, label) {
     failures += await require('./verify-sql').verifySql();
   }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
-  for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering']) {
+  for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {
       console.log(`\n---- ${c} course ----`);
       failures += await require('./verify-design').verifyDesignCourse(c);
@@ -215,6 +215,11 @@ async function checkTask(task, label) {
   if (fs.existsSync(path.join(root, 'data-engineering', 'index.html'))) {
     console.log('\n---- Data Engineering dioramas and SQL ----');
     failures += await require('./verify-data-engineering').verifyDataEngineering();
+  }
+  // Frameworks, Libraries & Tools: 3D labs, terminal labs, workflows and pictures
+  if (fs.existsSync(path.join(root, 'frameworks-libraries-tools', 'index.html'))) {
+    console.log('\n---- Frameworks, Libraries & Tools labs ----');
+    failures += await require('./verify-fw').verifyFw();
   }
   // the front door and the 3D Code Library: every ready course must open
   {
