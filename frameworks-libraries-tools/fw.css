@@ -192,3 +192,12 @@ body.theme-warm.course-fw { --accent: #b0532a; --accent-dark: #8a3f1e; }
 .fw-stage button{font-size:16px;padding:8px 16px;border-radius:9px;border:1px solid #c9a97e;background:#f7e2c4;cursor:pointer}
 .fw-w pre.fw-ops{white-space:pre-wrap;min-height:0}
 .fw-stage{height:150px}
+/* ch09 widgets */
+.fw-col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fw-big{font-size:30px;font-weight:800;color:#5a3f2a}
+.fw-keylist{list-style:none;margin:0;padding:0}.fw-keylist li{display:flex;gap:8px;align-items:center;margin:5px 0}.fw-keylist b{width:44px}
+textarea.fw-jsxin{width:100%;font:13px ui-monospace,Menlo,monospace;min-height:170px;box-sizing:border-box}
+.fw-jsxstage{height:auto;min-height:120px;justify-content:flex-start}
+.fw-snapstage,.fw-effstage,.fw-ctxstage{height:auto;min-height:150px}
+.fw-ctxtable th{text-align:left}
+.fw-w pre.fw-jsxout{white-space:pre-wrap;word-break:break-word}
