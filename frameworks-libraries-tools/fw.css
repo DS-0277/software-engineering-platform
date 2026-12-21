@@ -250,3 +250,26 @@ pre.fw-svsrc,pre.fw-svout{font-size:11.5px;max-height:300px;overflow:auto}
 .fw-mxbar i{display:block;height:14px;border-radius:7px;background:#c9b18c}
 .fw-mxbar.top i{background:#17807a}.fw-mxbar.top span{font-weight:700}
 .fw-two>*{min-width:0}
+/* ch13 widgets */
+input.fw-twin{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:13px;margin-bottom:10px}
+.fw-twstage{background:#f3e8d6;border:1px solid #e0cfb3;border-radius:10px;padding:16px;transition:max-width .3s}
+.fw-twcard{transition:background .2s,color .2s}
+pre.fw-twcss{font-size:11.5px;max-height:280px;overflow:auto;white-space:pre-wrap}
+.fw-hl{border:1px solid #e0cfb3;border-radius:10px;padding:12px;background:#f3e8d6}
+.fw-hl section{padding:12px 4px}
+.fw-hl[data-skin=raw] *{all:revert}
+.fw-hl[data-skin=material] .fw-hllist{display:flex;border-bottom:1px solid #c9b18c}
+.fw-hl[data-skin=material] button{background:none;border:0;padding:10px 16px;text-transform:uppercase;letter-spacing:.06em;font:600 13px system-ui;color:#6d5d4b;border-bottom:3px solid transparent;cursor:pointer}
+.fw-hl[data-skin=material] button[data-state=active]{color:#3f7fb3;border-bottom-color:#3f7fb3}
+.fw-hl[data-skin=brand] .fw-hllist{display:inline-flex;gap:4px;background:#e6d6bd;border-radius:999px;padding:4px}
+.fw-hl[data-skin=brand] button{border:0;border-radius:999px;padding:7px 16px;background:transparent;font:600 14px system-ui;color:#6d5d4b;cursor:pointer}
+.fw-hl[data-skin=brand] button[data-state=active]{background:#b5562a;color:#fbf6ee;box-shadow:0 2px 8px #b5562a55}
+.fw-hl button:focus-visible{outline:3px solid #2b2219;outline-offset:2px}
+pre.fw-hlattrs{font-size:11px}
+.fw-tkdemo{--tk-bg:#f4ead9;--tk-text:#2b2219;--tk-accent:#b5562a;--tk-muted:#8a7a66;background:var(--tk-bg);color:var(--tk-text);border-radius:12px;padding:16px;position:relative;border:1px solid #d6c3a3}
+.fw-tkdemo h4{margin:0 0 6px}
+.fw-tkm{color:var(--tk-muted)}
+.fw-w .fw-tkdemo .fw-tkbtn{background:var(--tk-accent);color:var(--tk-bg);border:0;border-radius:10px;padding:9px 16px;font-weight:700}
+.fw-tkbadge{display:inline-block;margin-left:10px;min-width:26px;text-align:center;border-radius:13px;background:var(--tk-text);color:var(--tk-bg);font-weight:700;padding:3px 6px}
+.fw-tkbadge.pop{animation:fwpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fwpop{0%{transform:scale(.4) rotate(-20deg)}60%{transform:scale(1.5) rotate(8deg)}100%{transform:none}}
