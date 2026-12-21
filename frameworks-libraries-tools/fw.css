@@ -362,3 +362,6 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-w .be-qcol span{width:70%;border-radius:5px 5px 2px 2px;display:block}
 .fw-w .be-qcol small{font-size:11px;color:#5a4a3a;margin-top:3px}
 .fw-w .be-needs pre.fw-code{min-height:120px;white-space:pre-wrap;word-break:break-word}
+/* ch20 */
+.fw-w .be-lt td{vertical-align:middle}.fw-w .be-lt td:first-child{width:130px;white-space:nowrap}
+.fw-w .be-lt pre.fw-code{white-space:pre-wrap;word-break:break-word;padding:8px 12px;min-height:0;height:auto;margin:0}
