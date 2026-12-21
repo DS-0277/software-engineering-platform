@@ -6,6 +6,8 @@
  * (vendor/*-src.js) is pasted into the preview frame first, plus a few helpers:
  *   require('react' | 'react-dom/client' | 'vue')  so  import { useState } from 'react'  works
  *   mount(<App />)      renders into #root synchronously (React)
+ *   render(Component, props, plugins)   mounts a Vue component synchronously into a new element (Vue);
+ *                       plugins: [plugin] or [[plugin, options]]
  *   click(el), type(el, text)   fire events and flush React updates at once, for checks
  * Plain JavaScript exercises are unaffected.
  */
@@ -13,7 +15,7 @@
   var V = window.FW_VENDOR || {};
   function uses(code, name) {
     if (name === 'react') return /from\s+['"]react|React\.|ReactDOM|<[A-Za-z][^>]*>/.test(code) && !/from\s+['"]vue['"]|Vue\./.test(code);
-    return /from\s+['"]vue['"]|Vue\./.test(code);
+    return /from\s+['"](vue|vue-router|pinia)['"]|Vue\.|VueRouter\.|Pinia\./.test(code);
   }
   var HELPERS = [
     'var exports = {}; var module = { exports: exports };',
@@ -21,7 +23,9 @@
     '  if (name === "react") return window.React;',
     '  if (name === "react-dom/client" || name === "react-dom") return window.ReactDOM;',
     '  if (name === "vue") return window.Vue;',
-    '  throw new Error("Module not found: \'" + name + "\'. Only react, react-dom and vue are available in this preview.");',
+    '  if (name === "vue-router") return window.VueRouter;',
+    '  if (name === "pinia") return window.Pinia;',
+    '  throw new Error("Module not found: \'" + name + "\'. Only react, react-dom, vue, vue-router and pinia are available in this preview.");',
     '}',
     'var __root = null;',
     'function mount(el) {',
@@ -29,6 +33,13 @@
     '  if (!__root) __root = ReactDOM.createRoot(host);',
     '  ReactDOM.flushSync(function () { __root.render(el); });',
     '  return host;',
+    '}',
+    'function render(Component, props, plugins) {',
+    '  var el = document.body.appendChild(document.createElement("div"));',
+    '  var app = Vue.createApp(Component, props || null);',
+    '  (plugins || []).forEach(function (p) { if (Array.isArray(p)) app.use.apply(app, p); else app.use(p); });',
+    '  var vm = app.mount(el);',
+    '  return { el: el, vm: vm, app: app };',
     '}',
     'function click(el) { if (!el) throw new Error("click(): element not found"); if (window.ReactDOM) ReactDOM.flushSync(function () { el.click(); }); else el.click(); }',
     'function type(el, text) {',
