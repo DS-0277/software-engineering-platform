@@ -1,0 +1,17 @@
+/* Data Engineering course: logo, SQL workshop and studio. The 3D labs are in diorama.css. */
+.course-data .logo.sysd{background:linear-gradient(145deg,#c98b5e,#17807a);color:#fff}
+.de-sql{border:1px solid #e2d3bb;border-radius:16px;background:#fffdf8;padding:12px 14px;display:grid;gap:8px}
+.de-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.de-bar span{color:#7a6a57;font-size:12.5px}
+.de-task{margin:0}
+.de-editor{width:100%;min-height:120px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #d9c6a6;border-radius:10px;padding:10px;background:#2b2219;color:#f6e7cf;resize:vertical;box-sizing:border-box}
+.de-catalog summary{cursor:pointer;font-size:13.5px;color:#17807a}
+.de-catalog pre{font-size:12px;background:#f6ecdd;border-radius:8px;padding:8px;overflow:auto;white-space:pre-wrap}
+.de-results{display:grid;gap:6px}
+.de-scroll{overflow:auto;max-height:280px}
+.de-error{color:#c8372d;white-space:pre-wrap}
+.de-match{color:#17807a}.de-miss{color:#a0671a}
+.de-foot{color:#7a6a57}
+.de-studio{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+.de-studio select{width:100%;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #d9c6a6;background:#fff;margin:10px 0}
+.de-studio h2{margin-top:34px}

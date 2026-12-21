@@ -175,7 +175,7 @@ async function checkTask(task, label) {
     failures += await require('./verify-sql').verifySql();
   }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
-  for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing']) {
+  for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {
       console.log(`\n---- ${c} course ----`);
       failures += await require('./verify-design').verifyDesignCourse(c);
@@ -210,6 +210,11 @@ async function checkTask(task, label) {
       if (!green) fail(name + ': every slider setting shows a warning');
     }
     console.log('Checked name tags and warnings for ' + checked + ' of ' + win.cloudLabs.length + ' labs.');
+  }
+  // Data Engineering dioramas and SQL workshops
+  if (fs.existsSync(path.join(root, 'data-engineering', 'index.html'))) {
+    console.log('\n---- Data Engineering dioramas and SQL ----');
+    failures += await require('./verify-data-engineering').verifyDataEngineering();
   }
   // the front door and the 3D Code Library: every ready course must open
   {

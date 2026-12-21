@@ -239,7 +239,7 @@ module.exports = { verifyDesignCourse };
 if (require.main === module) {
   (async () => {
     let f = 0;
-    for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing']) {
+    for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering']) {
       if (fs.existsSync(path.join(root, c, 'index.html'))) { console.log(`---- ${c} ----`); f += await verifyDesignCourse(c); }
     }
     if (f) { console.log(f + ' problem(s) found.'); process.exit(1); }
