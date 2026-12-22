@@ -5,7 +5,7 @@
   function place(list, kind, mount) {
     (list || []).forEach(function (lab) {
       var name = kind + '-' + lab.id;
-      VIS.list.push({ lesson: lab.lesson, after: lab.after || 'How it works', kind: 'widget', name: name, title: lab.title, intro: lab.intro });
+      VIS.list.push({ lesson: lab.lesson, after: lab.after || 'How it works', kind: 'widget', name: name, title: lab.title, intro: typeof lab.intro === 'string' ? lab.intro : undefined });
       VIS.widgets[name] = function (host) { mount(host, lab); };
     });
   }
