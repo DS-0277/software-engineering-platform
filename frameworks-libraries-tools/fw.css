@@ -375,7 +375,7 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-ide-lab .ide-scheme{padding:3px 10px;border-radius:7px;background:#4a3b2f;font-size:12.5px;color:#e6d6bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fw-ide-lab .ide-status{margin-left:auto;padding:3px 12px;border-radius:7px;font-size:12px;font-weight:700;background:#4a3b2f;white-space:nowrap}
 .fw-ide-lab .ide-status.ok{color:#b9e09a}.fw-ide-lab .ide-status.bad{color:#ffb4a6;background:#5a2e26}
-.fw-ide-lab .ide-main{display:grid;grid-template-columns:150px minmax(0,1fr) 250px;min-height:420px}
+.fw-ide-lab .ide-main{display:grid;grid-template-columns:122px minmax(0,1fr) 234px;min-height:420px}
 .fw-ide-lab .ide h6{margin:0;padding:7px 10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#bfa98a;font-weight:700}
 .fw-ide-lab .ide-nav{background:#372c24;border-right:1px solid #251d17}
 .fw-ide-lab .ide-nav ul{list-style:none;margin:0;padding:0 6px 10px}.fw-ide-lab .ide-nav li{padding:4px 8px;border-radius:6px;font-size:12.5px;color:#d8c7ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -385,7 +385,7 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-ide-lab .ide-code{flex:1;overflow:auto;padding:8px 0;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
 .fw-ide-lab .ln{display:flex;align-items:flex-start;flex-wrap:wrap;padding-right:10px}
 .fw-ide-lab .ln b{width:38px;flex:none;text-align:right;padding-right:12px;color:#7d6a56;font-weight:400;user-select:none}
-.fw-ide-lab .ln code{white-space:pre;color:#efe3cf;background:none;padding:0;font:inherit;flex:1;min-width:0}
+.fw-ide-lab .ln code{white-space:pre-wrap;word-break:break-word;color:#efe3cf;background:none;padding:0;font:inherit;flex:1;min-width:0}
 .fw-ide-lab .ln.bad{background:#5a2a2433}.fw-ide-lab .ln.bad b{color:#ff8f80}
 .fw-ide-lab .ln em{flex-basis:100%;margin:2px 0 4px 38px;padding:3px 10px;border-radius:6px;background:#6b2d25;color:#ffd9d0;font:12px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;font-style:normal}
 .fw-ide-lab .ln code .k{color:#f0a35a;font-weight:600}.fw-ide-lab .ln code .s{color:#c7d98a}.fw-ide-lab .ln code .c{color:#9c8a74;font-style:italic}
@@ -403,7 +403,7 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-ide-lab .ide.vscode{background:#28252a}.fw-ide-lab .ide.vscode .ide-bar{background:#322d33}.fw-ide-lab .ide.vscode .ide-nav{background:#2d2930}.fw-ide-lab .ide.vscode .ide-ed{background:#252226}
 @media (max-width:900px){.fw-ide-lab .ide-main{grid-template-columns:minmax(0,1fr)}.fw-ide-lab .ide-nav{display:none}.fw-ide-lab .ide-dev{border-left:0;border-top:1px solid #251d17}}
 /* the phone */
-.fw-ide-lab .phone{width:214px;height:430px;border-radius:38px;background:#1d1713;padding:9px;box-shadow:0 10px 26px #0006,inset 0 0 0 2px #5a4838;position:relative}
+.fw-ide-lab .phone{width:206px;height:420px;border-radius:38px;background:#1d1713;padding:9px;box-shadow:0 10px 26px #0006,inset 0 0 0 2px #5a4838;position:relative}
 .fw-ide-lab .phone.ios::before{content:"";position:absolute;top:16px;left:50%;width:66px;height:19px;margin-left:-33px;border-radius:12px;background:#1d1713;z-index:3}
 .fw-ide-lab .phone.and{border-radius:28px}.fw-ide-lab .phone.and::before{content:"";position:absolute;top:17px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#1d1713;z-index:3}
 .fw-ide-lab .ph-screen{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#f6eee2;color:#2b2219;font:12.5px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;position:relative}
@@ -442,3 +442,5 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-ide-lab .ph-snack{position:absolute;left:10px;right:10px;bottom:22px;background:#3a2c20;color:#f6eee2;border-radius:8px;padding:8px 10px;font-size:11.5px}
 .fw-ide-lab .ph-hstack{display:flex;gap:8px;align-items:center}.fw-ide-lab .ph-vstack{display:flex;flex-direction:column;gap:6px}
 .fw-ide-lab .ph-img{height:84px;border-radius:12px;background:linear-gradient(135deg,#d9622b,#d99a12);display:grid;place-items:center;color:#fff8ec;font-size:30px}
+.fw-ide-lab .ide-nav li.open{cursor:pointer}.fw-ide-lab .ide-nav li.open:not(.on):hover{background:#4a3a2e}
+.fw-ide-lab .ide-dot{color:#f0a35a;font-size:9px;vertical-align:middle}

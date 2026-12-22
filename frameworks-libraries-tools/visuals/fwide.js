@@ -9,9 +9,11 @@
  *
  *   FWIDE.labs                 every IDE lab:
  *     { id, lesson, after, kicker, title, brief, ide: 'xcode'|'studio'|'vscode', project, device,
- *       files: [{ name, code }]        first file is the one being edited; {{slot}} marks a picker
+ *       files: [{ name, code? }]       files with code open in the editor (click in the navigator); {{slot}} marks a picker;
+ *                                      the first file opens first; files without code are just listed
  *       slots: { name: { options: [...], value } }
- *       init(): extra state            build(s): [{ line, msg }] errors (empty = builds)
+ *       init(): extra state            build(s): [{ line, msg, file? }] errors (empty = builds; file defaults to the first)
+ *       onRun(s), onChange(s, slot): optional hooks
  *       screen(s): phone HTML          tap(s, action): change state when a data-tap element is tapped
  *       log(s): optional console lines missions: [{ text, done(s) }]
  *       solution: [{ set: { slot: value } } | { run: true } | { tap: 'action' }] }
@@ -38,7 +40,7 @@
   }
   function errorsOf(lab, s) { try { return lab.build ? lab.build(s) || [] : []; } catch (e) { return [{ line: 1, msg: 'internal: ' + e.message }]; } }
   function setSlot(lab, s, k, val) {
-    s.v[k] = val; s.running = false;
+    s.v[k] = val; s.running = false; if (lab.onChange) lab.onChange(s, k);
     if (errorsOf(lab, s).length) s.errorsSeen = true;
   }
   function run(lab, s) {
@@ -74,14 +76,14 @@
     if (!lab.files || !lab.files.length) { errs.push(id + ': needs files'); return errs; }
     if (!lab.missions || !lab.missions.length) errs.push(id + ': needs missions');
     var used = {};
-    lab.files[0].code.replace(/\{\{(\w+)\}\}/g, function (_, k) { used[k] = 1; if (!lab.slots || !lab.slots[k]) errs.push(id + ': code uses unknown slot ' + k); });
+    lab.files.map(function (f) { return f.code || ''; }).join('\n').replace(/\{\{(\w+)\}\}/g, function (_, k) { used[k] = 1; if (!lab.slots || !lab.slots[k]) errs.push(id + ': code uses unknown slot ' + k); });
     Object.keys(lab.slots || {}).forEach(function (k) {
       var sl = lab.slots[k];
       if (!used[k]) errs.push(id + ': slot ' + k + ' is not in the code');
       if (!sl.options || sl.options.length < 2 || sl.options.indexOf(sl.value) < 0) errs.push(id + ': slot ' + k + ' needs 2+ options including its value');
       (sl.options || []).forEach(function (o) {
         var s = fresh(lab); s.v[k] = o;
-        try { var h = lab.screen(s); if (/undefined|NaN/.test(h)) errs.push(id + ': screen shows undefined/NaN when ' + k + ' = ' + o); errorsOf(lab, s).forEach(function (e) { if (!e.msg || !(e.line >= 1)) errs.push(id + ': bad error object when ' + k + ' = ' + o); }); }
+        try { var h = lab.screen(s); if (/undefined|NaN/.test(h)) errs.push(id + ': screen shows undefined/NaN when ' + k + ' = ' + o); errorsOf(lab, s).forEach(function (e) { if (!e.msg || !(e.line >= 1)) errs.push(id + ': bad error object when ' + k + ' = ' + o); if (e.file && !lab.files.some(function (f) { return f.name === e.file; })) errs.push(id + ': error names unknown file ' + e.file); }); }
         catch (e) { errs.push(id + ': screen throws when ' + k + ' = ' + o + ': ' + e.message); }
       });
     });
@@ -104,7 +106,7 @@
     js: 'import export from const let var function return if else for of in while switch case default true false null undefined new async await class extends this',
     ts: 'import export from const let var function return if else for of in while switch case default true false null undefined new async await class extends this type interface'
   };
-  function langOf(name) { return /\.swift$/.test(name) ? 'swift' : /\.kts?$/.test(name) ? 'kotlin' : /\.dart$/.test(name) ? 'dart' : /\.tsx?$/.test(name) ? 'ts' : 'js'; }
+  function langOf(name) { return /\.(plist|xml)$/.test(name) ? 'xml' : /\.swift$/.test(name) ? 'swift' : /\.kts?$/.test(name) ? 'kotlin' : /\.dart$/.test(name) ? 'dart' : /\.tsx?$/.test(name) ? 'ts' : 'js'; }
   function hl(text, lang) {
     var kw = {}; (KW[lang] || '').split(' ').forEach(function (w) { kw[w] = 1; });
     var out = '', re = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(@\w+)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)|([\s\S])/g, m;
@@ -128,6 +130,7 @@
   };
   I.mount = function (host, lab) {
     var L = LOOK[lab.ide] || LOOK.xcode, file = lab.files[0], lang = langOf(file.name);
+    function openFile(i) { file = lab.files[i]; lang = langOf(file.name); root.querySelectorAll('.ide-nav li').forEach(function (li, j) { li.classList.toggle('on', j === i); }); root.querySelector('.ide-tab').textContent = file.name; refresh(); }
     var root = document.createElement('div'); root.className = 'fw-ide-lab'; host.appendChild(root);
     root.innerHTML = '<div class="fw-head"><div class="fw-kicker"></div><h3></h3><p></p></div><ul class="fw-missions"></ul>' +
       '<div class="ide ' + lab.ide + '"><div class="ide-bar"><span class="lights"><i></i><i></i><i></i></span><button type="button" class="ide-run" title="Run">' + L.run + '</button><button type="button" class="ide-stop" title="Stop">■</button>' +
@@ -139,12 +142,13 @@
     root.querySelector('.fw-kicker').textContent = lab.kicker || 'IDE lab';
     root.querySelector('h3').textContent = lab.title; root.querySelector('.fw-head p').innerHTML = lab.brief;
     root.querySelector('.ide-scheme').textContent = lab.ide === 'studio' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Pixel 9 API 35') : lab.ide === 'vscode' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Expo Go') : (lab.project || 'App') + '  ›  ' + (lab.device || 'iPhone 16');
-    root.querySelector('.ide-nav ul').innerHTML = lab.files.map(function (f, i) { return '<li class="' + (i === 0 ? 'on' : '') + '">' + esc(f.name) + '</li>'; }).join('');
+    root.querySelector('.ide-nav ul').innerHTML = lab.files.map(function (f, i) { var edits = /\{\{/.test(f.code || ''); return '<li class="' + (i === 0 ? 'on' : '') + (f.code ? ' open' : '') + '" data-i="' + i + '">' + esc(f.name) + (edits ? ' <span class="ide-dot" title="has parts you can change">●</span>' : '') + '</li>'; }).join('');
+    root.querySelectorAll('.ide-nav li').forEach(function (li) { li.addEventListener('click', function () { var i = +li.getAttribute('data-i'); if (lab.files[i].code) openFile(i); }); });
     root.querySelector('.ide-tab').textContent = file.name;
     var state, hintAt = 0, codeEl = root.querySelector('.ide-code');
 
     function drawCode(errs) {
-      var byLine = {}; errs.forEach(function (e) { (byLine[e.line] = byLine[e.line] || []).push(e.msg); });
+      var byLine = {}; errs.forEach(function (e) { if ((e.file || lab.files[0].name) === file.name) (byLine[e.line] = byLine[e.line] || []).push(e.msg); });
       var lines = file.code.split('\n');
       codeEl.innerHTML = lines.map(function (ln, i) {
         var n = i + 1, html = '', last = 0;
@@ -174,9 +178,9 @@
         scr.querySelectorAll('[data-tap]').forEach(function (el) { el.addEventListener('click', function () { tap(lab, state, el.getAttribute('data-tap')); refresh(); }); });
       } else scr.innerHTML = '<div class="ph-paused"><b>' + (lab.ide === 'xcode' ? 'Preview paused' : 'Render problem') + '</b><span>' + (lab.ide === 'xcode' ? 'Fix the build errors to resume the preview.' : 'The preview can\'t render until the project builds.') + '</span></div>';
       var msgs = errs.map(function (e) {
-        if (lab.ide === 'studio') return '<div class="err">e: file:///…/' + esc(file.name) + ':' + e.line + ':5 ' + esc(e.msg) + '</div>';
-        if (lab.ide === 'vscode') return '<div class="err">⛔ ' + esc(file.name) + ' [' + e.line + ']: ' + esc(e.msg) + '</div>';
-        return '<div class="err">⛔ ' + esc(file.name) + ':' + e.line + '  ' + esc(e.msg) + '</div>';
+        if (lab.ide === 'studio') return '<div class="err">e: file:///…/' + esc(e.file || lab.files[0].name) + ':' + e.line + ':5 ' + esc(e.msg) + '</div>';
+        if (lab.ide === 'vscode') return '<div class="err">⛔ ' + esc(e.file || lab.files[0].name) + ' [' + e.line + ']: ' + esc(e.msg) + '</div>';
+        return '<div class="err">⛔ ' + esc(e.file || lab.files[0].name) + ':' + e.line + '  ' + esc(e.msg) + '</div>';
       });
       if (ok) {
         msgs.push('<div class="okm">' + (lab.ide === 'studio' ? 'BUILD SUCCESSFUL in 2s · 34 actionable tasks: 3 executed, 31 up-to-date' : lab.ide === 'vscode' ? 'No problems have been detected in the workspace.' : 'Build Succeeded · No issues') + '</div>');
