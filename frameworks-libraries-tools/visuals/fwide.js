@@ -16,7 +16,8 @@
  *       onRun(s), onChange(s, slot): optional hooks
  *       screen(s): phone HTML          tap(s, action): change state when a data-tap element is tapped
  *       log(s): optional console lines missions: [{ text, done(s) }]
- *       solution: [{ set: { slot: value } } | { run: true } | { tap: 'action' }] }
+ *       solution: [{ set: { slot: value } } | { run: true } | { tap: 'action' }],
+ *       labels?: { preview, sim, issues, nav } overrides the IDE's panel names (e.g. Flutter in VS Code) }
  *   FWIDE.run(lab, steps)      run steps headless: { state, problems: [...] }
  *   FWIDE.validate(lab)        list of problems (used by tests/verify-fw.js)
  *   FWIDE.mount(host, lab)     draw it
@@ -129,7 +130,7 @@
     vscode: { phone: 'ios', run: '▶', nav: 'Explorer', issues: 'Problems', preview: 'Expo Go · preview', sim: 'Device · running' }
   };
   I.mount = function (host, lab) {
-    var L = LOOK[lab.ide] || LOOK.xcode, file = lab.files[0], lang = langOf(file.name);
+    var L = Object.assign({}, LOOK[lab.ide] || LOOK.xcode, lab.labels || {}), file = lab.files[0], lang = langOf(file.name);
     function openFile(i) { file = lab.files[i]; lang = langOf(file.name); root.querySelectorAll('.ide-nav li').forEach(function (li, j) { li.classList.toggle('on', j === i); }); root.querySelector('.ide-tab').textContent = file.name; refresh(); }
     var root = document.createElement('div'); root.className = 'fw-ide-lab'; host.appendChild(root);
     root.innerHTML = '<div class="fw-head"><div class="fw-kicker"></div><h3></h3><p></p></div><ul class="fw-missions"></ul>' +
@@ -170,7 +171,7 @@
       drawCode(errs);
       var st = root.querySelector('.ide-status');
       st.className = 'ide-status ' + (ok ? 'ok' : 'bad');
-      st.textContent = ok ? (state.running ? (lab.ide === 'xcode' ? 'Running ' + (lab.project || 'App') + ' on ' + (lab.device || 'iPhone 16') : 'App running') : lab.ide === 'xcode' ? 'Build Succeeded' : 'BUILD SUCCESSFUL') : (lab.ide === 'xcode' ? 'Build Failed · ' + errs.length + ' error' + (errs.length > 1 ? 's' : '') : 'BUILD FAILED · ' + errs.length + ' error' + (errs.length > 1 ? 's' : ''));
+      st.textContent = ok ? (state.running ? (lab.ide === 'xcode' ? 'Running ' + (lab.project || 'App') + ' on ' + (lab.device || 'iPhone 16') : 'App running') : lab.ide === 'xcode' ? 'Build Succeeded' : lab.ide === 'vscode' ? 'No problems' : 'BUILD SUCCESSFUL') : (lab.ide === 'xcode' ? 'Build Failed · ' + errs.length + ' error' + (errs.length > 1 ? 's' : '') : lab.ide === 'vscode' ? errs.length + ' problem' + (errs.length > 1 ? 's' : '') : 'BUILD FAILED · ' + errs.length + ' error' + (errs.length > 1 ? 's' : ''));
       root.querySelector('.ide-devt').textContent = state.running && ok ? L.sim : L.preview;
       var scr = root.querySelector('.ph-screen');
       if (ok) {
