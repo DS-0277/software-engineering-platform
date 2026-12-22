@@ -389,7 +389,7 @@
       var logs = [], error = null, results = [], timer = null, done = false;
       host.innerHTML = '';
       var frame = document.createElement('iframe');
-      frame.setAttribute('sandbox', 'allow-scripts');
+      frame.setAttribute('sandbox', 'allow-scripts allow-forms');   // allow-forms: so form submit events fire (React and Vue form exercises)
       frame.className = 'pv-frame';
       frame.title = 'Live preview';
       function finish() {

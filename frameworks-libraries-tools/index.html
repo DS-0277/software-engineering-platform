@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frameworks, Libraries &amp; Tools · Interactive Course</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../design-kit/design-kit.css">
+  <link rel="stylesheet" href="../theme-warm.css">
+  <link rel="stylesheet" href="fw.css">
+</head>
+<body class="lang-arch theme-warm course-fw">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    window.COURSE = {
+      lang: 'js',
+      langLabel: 'JavaScript',
+      codeLabel: 'JavaScript',
+      logo: 'FT', logoClass: 'sysd', name: 'Frameworks, Libraries & Tools', subtitle: 'How real software is built',
+      title: 'Frameworks, Libraries & Tools',
+      heroTitle: 'Frameworks, Libraries & Tools',
+      homeLine: 'Real software is built on other people\'s code. Learn the tools a working developer uses every day, how frontend, backend and mobile frameworks work under the hood, and how to choose, upgrade and even build your own.',
+      homeNote: '<b>162 interactive lessons · 28 chapters · 5 capstones · interview prep</b><br>Every chapter mixes 3D workshop scenes you can step through and break, simulated terminals for Git and package managers, step-by-step workflow diagrams, illustrations and runnable code. No account or install needed.',
+      storeKey: 'frameworkstools.progress.v1', libraryHref: '../library/index.html',
+      practiceIntro: '<p>Write code, make tool choices and put steps in order. Check each answer for feedback.</p>',
+      projectIntro: '<p>Write a short engineering decision. Check your reasoning against the rubric and compare with the worked proposal. Your draft is saved locally.</p>',
+      playgroundLabel: 'The Workshop', playgroundIcon: '◆',
+      playgroundCard: 'Open any of the course\'s 3D scenes, terminal labs and workflow diagrams, and play with them freely.',
+      playgroundMeta: 'Free exploration',
+      renderPlayground: function (page) { window.fwStudio(page); }
+    };
+  </script>
+  <script src="../runner.js"></script>
+  <script src="../editor.js"></script>
+  <script src="vendor/sucrase.js"></script>
+  <script src="vendor/react-src.js"></script>
+  <script src="vendor/vue-src.js"></script>
+  <script src="fwengine.js"></script>
+  <!-- lessons:start -->
+  <script src="lessons/00-fw-kit.js"></script>
+  <script src="lessons/ch01-foundations.js"></script>
+  <script src="lessons/ch02-environment.js"></script>
+  <script src="lessons/ch03-git.js"></script>
+  <script src="lessons/ch04-packages.js"></script>
+  <script src="lessons/ch05-build.js"></script>
+  <script src="lessons/ch06-quality.js"></script>
+  <script src="lessons/ch07-testing.js"></script>
+  <script src="lessons/ch08-frontend.js"></script>
+  <script src="lessons/ch09-react.js"></script>
+  <script src="lessons/ch10-vue.js"></script>
+  <script src="lessons/ch11-angular.js"></script>
+  <script src="lessons/ch12-other-fw.js"></script>
+  <script src="lessons/ch13-styling.js"></script>
+  <script src="lessons/ch14-react-data.js"></script>
+  <script src="lessons/ch15-metaframeworks.js"></script>
+  <script src="lessons/ch16-backend-layers.js"></script>
+  <script src="lessons/ch17-node-backends.js"></script>
+  <script src="lessons/ch18-python-backends.js"></script>
+  <script src="lessons/ch19-api-integration.js"></script>
+  <script src="lessons/ch20-other-backends.js"></script>
+  <script src="lessons/ch21-mobile-foundations.js"></script>
+  <script src="lessons/ch22-ios-swiftui.js"></script>
+  <script src="lessons/ch23-android-compose.js"></script>
+  <script src="lessons/ch24-cross-platform.js"></script>
+  <script src="lessons/ch25-dev-tools.js"></script>
+  <script src="lessons/ch26-choose-build.js"></script>
+  <script src="lessons/ch27-capstones.js"></script>
+  <script src="lessons/ch28-interview-final.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script src="../design-kit/core.js"></script>
+  <script src="../design-kit/exercises.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/fw3d.js"></script>
+  <script src="visuals/fwflow.js"></script>
+  <script src="visuals/fwide.js"></script>
+  <script src="visuals/fwterm.js"></script>
+  <script src="visuals/labs/ch01.js"></script>
+  <script src="visuals/labs/ch02.js"></script>
+  <script src="visuals/labs/ch03.js"></script>
+  <script src="visuals/labs/ch04.js"></script>
+  <script src="visuals/labs/ch05.js"></script>
+  <script src="visuals/labs/ch06.js"></script>
+  <script src="visuals/labs/ch07.js"></script>
+  <script src="visuals/labs/ch08.js"></script>
+  <script src="visuals/labs/ch09.js"></script>
+  <script src="visuals/labs/ch10.js"></script>
+  <script src="visuals/labs/ch11.js"></script>
+  <script src="visuals/labs/ch12.js"></script>
+  <script src="visuals/labs/ch13.js"></script>
+  <script src="visuals/labs/ch14.js"></script>
+  <script src="visuals/labs/ch15.js"></script>
+  <script src="visuals/labs/ch16.js"></script>
+  <script src="visuals/labs/ch17.js"></script>
+  <script src="visuals/labs/ch18.js"></script>
+  <script src="visuals/labs/ch19.js"></script>
+  <script src="visuals/labs/ch20.js"></script>
+  <script src="visuals/labs/ch21.js"></script>
+  <script src="visuals/labs/ch22.js"></script>
+  <script src="visuals/labs/ch23.js"></script>
+  <script src="visuals/labs/ch24.js"></script>
+  <script src="visuals/labs/ch25.js"></script>
+  <script src="visuals/labs/ch26.js"></script>
+  <script src="visuals/labs/ch27.js"></script>
+  <script src="visuals/labs/ch28.js"></script>
+  <script src="visuals/pictures.js"></script>
+  <script src="visuals/studio.js"></script>
+  <script src="visuals/widgets/ch01.js"></script>
+  <script src="visuals/widgets/ch02.js"></script>
+  <script src="visuals/widgets/ch04.js"></script>
+  <script src="visuals/widgets/ch05.js"></script>
+  <script src="visuals/widgets/ch06.js"></script>
+  <script src="visuals/widgets/ch07.js"></script>
+  <script src="visuals/widgets/ch08.js"></script>
+  <script src="visuals/widgets/ch09.js"></script>
+  <script src="visuals/widgets/ch10.js"></script>
+  <script src="visuals/widgets/ch11.js"></script>
+  <script src="visuals/widgets/ch12.js"></script>
+  <script src="visuals/widgets/ch13.js"></script>
+  <script src="visuals/widgets/ch14.js"></script>
+  <script src="visuals/widgets/ch15.js"></script>
+  <script src="visuals/widgets/ch16.js"></script>
+  <script src="visuals/widgets/ch17.js"></script>
+  <script src="visuals/widgets/ch18.js"></script>
+  <script src="visuals/widgets/ch19.js"></script>
+  <script src="visuals/widgets/ch20.js"></script>
+  <script src="visuals/widgets/ch21.js"></script>
+  <script src="visuals/widgets/ch22.js"></script>
+  <script src="visuals/widgets/ch23.js"></script>
+  <script src="visuals/widgets/ch24.js"></script>
+  <script src="visuals/widgets/ch25.js"></script>
+  <script src="visuals/widgets/ch26.js"></script>
+  <script src="visuals/widgets/ch27.js"></script>
+  <script src="visuals/widgets/ch28.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>
