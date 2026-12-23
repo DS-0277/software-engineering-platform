@@ -66,7 +66,7 @@
     onRun: function (s) { s.user = null; s.crashed = false; },
     tap: function (s, a) {
       if (a === 'ana' || a === 'guest') {
-        if (a === 'guest' && s.v.nick.indexOf('!') > 0) { s.crashed = true; s.running = false; return; }
+        if (a === 'guest' && s.v.nick.indexOf('!') > 0) { s.crashed = true; return; }
         s.user = a; if (a === 'guest') s.guestOk = true;
       }
       if (a === 'signout') s.user = null;
@@ -84,8 +84,9 @@
       if (!s.user) return '<div class="ph-status"></div><div class="ph-nav">Welcome</div><div class="ph-body" style="gap:10px;padding-top:30px"><button class="ph-btn" data-tap="ana">Sign in as Ana</button><button class="ph-btn alt" data-tap="guest">Continue as guest</button></div>';
       return '<div class="ph-status"></div><div class="ph-nav">Profile</div><div class="ph-body">' + header(s.user) + '<button class="ph-btn text" data-tap="signout">Sign out</button></div>';
     },
+    vars: function (s) { var g = s.crashed || s.user === 'guest'; return s.crashed || s.user ? { 'user.id': g ? 0 : 42, 'user.nickname': g ? null : 'Ana B', 'product.name': 'Croissant', 'product.price': 2.4 } : {}; },
+    crash: function (s) { return s.crashed ? { line: 9, msg: 'Fatal error: Unexpectedly found nil while unwrapping an Optional value', stack: ['ProfileHeader.body.getter at ProfileHeader.swift:9', 'ViewBodyAccessor.updateBody', 'BakeryApp.main'] } : null; },
     log: function (s) {
-      if (s.crashed) return ['Thread 1: Fatal error: Unexpectedly found nil while unwrapping an Optional value', '(lldb) po user', '▿ User', '  - id : 0', '  - nickname : nil'];
       if (s.running && s.user) return ['Signed in: ' + s.user];
       return [];
     },

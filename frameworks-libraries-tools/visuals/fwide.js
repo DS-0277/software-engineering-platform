@@ -41,7 +41,7 @@
   }
   function errorsOf(lab, s) { try { return lab.build ? lab.build(s) || [] : []; } catch (e) { return [{ line: 1, msg: 'internal: ' + e.message }]; } }
   function setSlot(lab, s, k, val) {
-    s.v[k] = val; s.running = false; if (lab.onChange) lab.onChange(s, k);
+    s.v[k] = val; s.running = false; s.tested = false; if (lab.onChange) lab.onChange(s, k);
     if (errorsOf(lab, s).length) s.errorsSeen = true;
   }
   function run(lab, s) {
@@ -53,6 +53,7 @@
     if (errorsOf(lab, s).length) return false;
     s.taps[a] = (s.taps[a] || 0) + 1; if (lab.tap) lab.tap(s, a); return true;
   }
+  I.core = { fresh: fresh, errorsOf: errorsOf, setSlot: setSlot, run: run, tap: tap };
   I.run = function (lab, steps) {
     var s = fresh(lab), problems = [];
     (steps || []).forEach(function (st, i) {
@@ -62,6 +63,7 @@
         else setSlot(lab, s, k, st.set[k]);
       });
       if (st.run && !run(lab, s)) problems.push('step ' + (i + 1) + ': Run failed: ' + errorsOf(lab, s).map(function (e) { return e.msg; }).join('; '));
+      if (st.test) { if (errorsOf(lab, s).length) problems.push('step ' + (i + 1) + ': tests on a broken build'); else s.tested = true; }
       if (st.tap) {
         var html = lab.screen(s);
         if (html.indexOf('data-tap="' + st.tap + '"') < 0) problems.push('step ' + (i + 1) + ': nothing to tap called ' + st.tap);
@@ -77,7 +79,7 @@
     if (!lab.files || !lab.files.length) { errs.push(id + ': needs files'); return errs; }
     if (!lab.missions || !lab.missions.length) errs.push(id + ': needs missions');
     var used = {};
-    lab.files.map(function (f) { return f.code || ''; }).join('\n').replace(/\{\{(\w+)\}\}/g, function (_, k) { used[k] = 1; if (!lab.slots || !lab.slots[k]) errs.push(id + ': code uses unknown slot ' + k); });
+    lab.files.map(function (f) { return f.code || (f.view ? f.view(fresh(lab)) : ''); }).join('\n').replace(/\{\{(\w+)\}\}/g, function (_, k) { used[k] = 1; if (!lab.slots || !lab.slots[k]) errs.push(id + ': code uses unknown slot ' + k); });
     Object.keys(lab.slots || {}).forEach(function (k) {
       var sl = lab.slots[k];
       if (!used[k]) errs.push(id + ': slot ' + k + ' is not in the code');
@@ -88,6 +90,8 @@
         catch (e) { errs.push(id + ': screen throws when ' + k + ' = ' + o + ': ' + e.message); }
       });
     });
+    var top = (lab.files[0].code || '').split('\n').length;
+    [].concat.apply((lab.stops || {}).run || [], Object.keys((lab.stops || {}).tap || {}).map(function (k) { return lab.stops.tap[k]; })).forEach(function (n) { if (!(n >= 1 && n <= top)) errs.push(id + ': stop at line ' + n + ' is outside the first file'); });
     try {
       var start = fresh(lab);
       if (errorsOf(lab, start).length && !lab.startsBroken) errs.push(id + ': starts with build errors (set startsBroken: true if on purpose)');
@@ -121,7 +125,7 @@
     }
     return out;
   }
-  I.hl = hl;
+  I.hl = hl; I.langOf = langOf;
 
   /* ------------------------------------------------------------ mount */
   var LOOK = {
@@ -130,6 +134,7 @@
     vscode: { phone: 'ios', run: '▶', nav: 'Explorer', issues: 'Problems', preview: 'Expo Go · preview', sim: 'Device · running' }
   };
   I.mount = function (host, lab) {
+    if (lab.ide === 'xcode' && I.mountXcode) return I.mountXcode(host, lab);   // visuals/fwxcode.js
     var L = Object.assign({}, LOOK[lab.ide] || LOOK.xcode, lab.labels || {}), file = lab.files[0], lang = langOf(file.name);
     function openFile(i) { file = lab.files[i]; lang = langOf(file.name); root.querySelectorAll('.ide-nav li').forEach(function (li, j) { li.classList.toggle('on', j === i); }); root.querySelector('.ide-tab').textContent = file.name; refresh(); }
     var root = document.createElement('div'); root.className = 'fw-ide-lab'; host.appendChild(root);
@@ -142,7 +147,7 @@
       '<div class="fw-term-foot"><button type="button" data-a="reset">Start over</button><button type="button" data-a="hint">Show a hint</button><span class="tip">Change the highlighted parts of the code, press ' + L.run + ' Run, and tap the phone.</span></div>';
     root.querySelector('.fw-kicker').textContent = lab.kicker || 'IDE lab';
     root.querySelector('h3').textContent = lab.title; root.querySelector('.fw-head p').innerHTML = lab.brief;
-    root.querySelector('.ide-scheme').textContent = lab.ide === 'studio' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Pixel 9 API 35') : lab.ide === 'vscode' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Expo Go') : (lab.project || 'App') + '  ›  ' + (lab.device || 'iPhone 16');
+    root.querySelector('.ide-scheme').textContent = lab.ide === 'studio' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Pixel 9 API 35') : lab.ide === 'vscode' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Expo Go') : (lab.project || 'App') + '  ›  ' + (lab.device || 'iPhone 17');
     root.querySelector('.ide-nav ul').innerHTML = lab.files.map(function (f, i) { var edits = /\{\{/.test(f.code || ''); return '<li class="' + (i === 0 ? 'on' : '') + (f.code ? ' open' : '') + '" data-i="' + i + '">' + esc(f.name) + (edits ? ' <span class="ide-dot" title="has parts you can change">●</span>' : '') + '</li>'; }).join('');
     root.querySelectorAll('.ide-nav li').forEach(function (li) { li.addEventListener('click', function () { var i = +li.getAttribute('data-i'); if (lab.files[i].code) openFile(i); }); });
     root.querySelector('.ide-tab').textContent = file.name;
@@ -171,7 +176,7 @@
       drawCode(errs);
       var st = root.querySelector('.ide-status');
       st.className = 'ide-status ' + (ok ? 'ok' : 'bad');
-      st.textContent = ok ? (state.running ? (lab.ide === 'xcode' ? 'Running ' + (lab.project || 'App') + ' on ' + (lab.device || 'iPhone 16') : 'App running') : lab.ide === 'xcode' ? 'Build Succeeded' : lab.ide === 'vscode' ? 'No problems' : 'BUILD SUCCESSFUL') : (lab.ide === 'xcode' ? 'Build Failed · ' + errs.length + ' error' + (errs.length > 1 ? 's' : '') : lab.ide === 'vscode' ? errs.length + ' problem' + (errs.length > 1 ? 's' : '') : 'BUILD FAILED · ' + errs.length + ' error' + (errs.length > 1 ? 's' : ''));
+      st.textContent = ok ? (state.running ? (lab.ide === 'xcode' ? 'Running ' + (lab.project || 'App') + ' on ' + (lab.device || 'iPhone 17') : 'App running') : lab.ide === 'xcode' ? 'Build Succeeded' : lab.ide === 'vscode' ? 'No problems' : 'BUILD SUCCESSFUL') : (lab.ide === 'xcode' ? 'Build Failed · ' + errs.length + ' error' + (errs.length > 1 ? 's' : '') : lab.ide === 'vscode' ? errs.length + ' problem' + (errs.length > 1 ? 's' : '') : 'BUILD FAILED · ' + errs.length + ' error' + (errs.length > 1 ? 's' : ''));
       root.querySelector('.ide-devt').textContent = state.running && ok ? L.sim : L.preview;
       var scr = root.querySelector('.ph-screen');
       if (ok) {
