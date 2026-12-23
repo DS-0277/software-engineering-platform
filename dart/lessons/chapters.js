@@ -91,5 +91,11 @@ window.CHAPTERS = [
     title: 'Dart in the Real World',
     summary: 'Tools for the terminal, a server, the browser, and libraries written in C.',
     lessons: ['cli', 'server', 'web-dart', 'ffi']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone Projects',
+    summary: 'Six complete programs, built step by step.',
+    lessons: ['cap-budget', 'cap-cards', 'cap-calculator', 'cap-recipes', 'cap-station', 'cap-dashboard']
   }
 ];
