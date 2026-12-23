@@ -11,7 +11,7 @@
  *   vars(s): { name: value }            shown in the variables view; p name and po name answer in the console
  *   stops: { run: [lines], tap: { action: [lines] } }   lines of the first file that run then; breakpoints work there
  *   crash(s): null | { line, file?, msg, stack: [names] }
- *   tests(s): [{ name, ok, msg? }]      fills the test navigator; s.tested is true after a test run
+ *   tests(s): [{ name, ok, msg? }]      fills the test navigator; s.tested is true after a test run; onTest(s) runs after each test run
  *   files: [{ name, view(s) }]          a settings page (HTML, may use {{slot}}) in place of code
  *   steps with { test: true } in `solution` run the tests
  */
@@ -75,7 +75,7 @@
     function go() { var p = paused; paused = null; if (p) p.then(); draw(); }
     function stepOver() { var i = paused.lines.indexOf(paused.at); if (i + 1 < paused.lines.length) paused.at = paused.lines[i + 1]; else return go(); draw(); }
     function doRun() { build(function () { out = []; K.run(lab, S); stopAt((lab.stops || {}).run, function () { if (crash()) nav = 'debug'; }); }); }
-    function doTest() { build(function () { later(['Testing ' + app + '…'], function () { S.tested = true; nav = 'tests'; draw(); }); }); }
+    function doTest() { build(function () { later(['Testing ' + app + '…'], function () { S.tested = true; if (lab.onTest) lab.onTest(S); nav = 'tests'; draw(); }); }); }
     function doTap(a) { if (paused || busy) return; stopAt(((lab.stops || {}).tap || {})[a], function () { K.tap(lab, S, a); if (crash()) nav = 'debug'; }); draw(); }
     function command(line) {
       line = line.trim(); if (!line) return; out.push('(lldb) ' + line);

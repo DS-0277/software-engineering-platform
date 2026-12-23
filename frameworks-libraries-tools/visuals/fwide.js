@@ -63,7 +63,7 @@
         else setSlot(lab, s, k, st.set[k]);
       });
       if (st.run && !run(lab, s)) problems.push('step ' + (i + 1) + ': Run failed: ' + errorsOf(lab, s).map(function (e) { return e.msg; }).join('; '));
-      if (st.test) { if (errorsOf(lab, s).length) problems.push('step ' + (i + 1) + ': tests on a broken build'); else s.tested = true; }
+      if (st.test) { if (errorsOf(lab, s).length) problems.push('step ' + (i + 1) + ': tests on a broken build'); else { s.tested = true; if (lab.onTest) lab.onTest(s); } }
       if (st.tap) {
         var html = lab.screen(s);
         if (html.indexOf('data-tap="' + st.tap + '"') < 0) problems.push('step ' + (i + 1) + ': nothing to tap called ' + st.tap);

@@ -21,8 +21,8 @@
     },
     screen: function (s) {
       var R = [['Rye loaf', '800 g', '£4.10'], ['Baguette', '250 g', '£1.90'], ['Focaccia', '1 kg', '£12.50']], grid = s.v.rows === 'BreadGrid()';
-      var rows = grid ? '<div style="display:grid;grid-template-columns:auto auto auto;gap:7px 10px;justify-content:start">' + R.map(function (r) { return '<span>' + r[0] + '</span><span class="ph-muted">' + r[1] + '</span><span style="text-align:right">' + r[2] + '</span>'; }).join('') + '</div>'
-        : R.map(function (r) { return '<div style="display:flex;gap:6px"><span>' + r[0] + '</span><span class="ph-muted">' + r[1] + '</span><span>' + r[2] + '</span></div>'; }).join('');
+      var rows = grid ? '<div style="display:grid;grid-template-columns:auto auto auto;gap:7px 10px;justify-content:start">' + R.map(function (r) { return '<span>' + r[0] + '</span><span class="ph-muted" style="white-space:nowrap">' + r[1] + '</span><span style="text-align:right">' + r[2] + '</span>'; }).join('') + '</div>'
+        : R.map(function (r) { return '<div style="display:flex;gap:6px"><span>' + r[0] + '</span><span class="ph-muted" style="white-space:nowrap">' + r[1] + '</span><span>' + r[2] + '</span></div>'; }).join('');
       var b = s.v.button, st = 'background:#17807a;color:#fff8ec;border-radius:12px;padding:8px 12px;font-weight:700;text-align:center;';
       var btn = b.indexOf('label:') > 0 ? '<div style="' + st + '">Order now</div>' : b.indexOf('600') > 0 ? '<div style="width:420px;margin-left:-110px;outline:1px dashed #c8372d;text-align:center"><span style="display:inline-block;' + st + '">Order now</span></div>' : '<div style="outline:1px dashed #a8957a;text-align:center"><span style="display:inline-block;' + st + '">Order now</span></div>';
       var fixed = s.v.width === '.frame(width: 390)';

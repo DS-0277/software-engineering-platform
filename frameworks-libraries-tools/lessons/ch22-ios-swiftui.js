@@ -1,110 +1,20 @@
-// Frameworks, Libraries & Tools · Chapter 22 · iOS with Swift and SwiftUI
-
-window.LESSONS.push({
-  id: 'iosship',
-  title: 'UIKit interop, testing and shipping an iOS app',
-  summary: 'Finishing an iOS app: using UIKit views and controllers from SwiftUI (and the other way round), unit tests with Swift Testing and XCTest, UI tests with XCUITest, profiling with Instruments, and the path from archive to TestFlight and the App Store, by hand, with Xcode Cloud or with fastlane.',
-  sections: [
-    { heading: 'The problem', html: `<p>SwiftUI covers most screens, but some features still live in UIKit (a mature map view setup, a camera screen, a third-party SDK that gives you a <code>UIViewController</code>), and most large apps mix both. Then the app has to be trustworthy: tests that run on every change, a check for slow screens, and a repeatable way to get a signed build to testers and the App Store.</p>${MOBILE_NOTE}` },
-    { heading: 'How it works', html: `<ul><li><b>UIKit inside SwiftUI</b>: wrap a view with <code>UIViewRepresentable</code> (or a controller with <code>UIViewControllerRepresentable</code>): <code>makeUIView</code> creates it once, <code>updateUIView</code> pushes SwiftUI state into it, and a <code>Coordinator</code> receives delegate callbacks.</li><li><b>SwiftUI inside UIKit</b>: <code>UIHostingController(rootView: ProductRow(…))</code> drops a SwiftUI view into an existing UIKit app, screen by screen.</li><li><b>Unit tests</b>: <b>Swift Testing</b> (<code>import Testing</code>, <code>@Test</code>, <code>#expect(total == 4.80)</code>, parameterised tests with <code>arguments:</code>) or the older <b>XCTest</b> (<code>XCTestCase</code>, <code>XCTAssertEqual</code>). Both run with ⌘U and in CI.</li><li><b>UI tests</b>: XCUITest launches the app and taps through it using accessibility identifiers: <code>app.buttons["addToBasket"].tap()</code>.</li><li><b>Profiling</b>: Instruments on a real device before release.</li><li><b>Shipping</b>: Product › Archive builds a Release archive; the Organizer validates and uploads it to <b>App Store Connect</b>; <b>TestFlight</b> sends it to testers; then you submit for <b>App Review</b> with screenshots, privacy details ("nutrition labels") and a demo login. Automate with <b>Xcode Cloud</b> or <b>fastlane</b> (<code>fastlane beta</code>).</li></ul><p>Run the tests and ship a TestFlight build in the terminal lab.</p>` },
-    { heading: 'Under the hood', html: `<p>A representable is a bridge object that SwiftUI keeps in its graph: the UIKit view is created once and then updated, never recreated on each redraw, so <code>updateUIView</code> must be cheap and idempotent. Unit tests run inside a test host (your app process) or as a standalone bundle; <code>@testable import Bakery</code> exposes <code>internal</code> types. Swift Testing runs tests in parallel by default, so tests must not share mutable state. An archive is a Release build plus debug symbols (dSYMs) so crash reports from users can be symbolicated back to file and line. Uploading re-signs nothing: the archive must already be signed with a distribution identity and a profile matching the bundle id and capabilities.</p>` },
-    { heading: 'Worked example', html: `<pre><code>// UIKit map inside SwiftUI
-struct ShopMap: UIViewRepresentable {
-    var shops: [Shop]
-    func makeUIView(context: Context) -&gt; MKMapView { MKMapView() }
-    func updateUIView(_ map: MKMapView, context: Context) {
-        map.removeAnnotations(map.annotations)
-        map.addAnnotations(shops.map(\\.annotation))
-    }
-}
-
-// Swift Testing
-import Testing
-@testable import Bakery
-
-@Test("Basket total", arguments: [(1, 2.40), (3, 7.20), (12, 25.92)])
-func total(quantity: Int, expected: Double) {
-    var basket = Basket()
-    basket.add(.croissant, quantity: quantity)   // 10% off a dozen
-    #expect(basket.total == expected)
-}
-
-// fastlane/Fastfile
-lane :beta do
-  build_app(scheme: "Bakery")
-  upload_to_testflight
-end</code></pre>` },
-    { heading: 'In real tools', html: `<ul><li><b>Xcode Cloud</b> (in App Store Connect) builds, tests and ships on Apple\'s machines from your Git repo; GitHub Actions or Bitrise with fastlane is the common alternative.</li><li><b>Crash reports</b> arrive in Xcode\'s Organizer and in tools like Firebase Crashlytics or Sentry.</li><li><b>Snapshot tests</b> (swift-snapshot-testing) compare rendered views with reference images.</li><li><b>Privacy manifests</b> (<code>PrivacyInfo.xcprivacy</code>) declare data collected and "required reason" APIs; App Store Connect rejects uploads that miss them for listed SDKs.</li><li>Phased release spreads an update over seven days and can be paused.</li></ul>` },
-    { heading: 'Common mistakes', html: `<ul><li>Creating the UIKit view in <code>updateUIView</code>, so it is rebuilt on every state change.</li><li>Tests that depend on the network or on each other\'s state, and fail randomly in parallel.</li><li>UI tests that find buttons by visible text, which breaks with every translation.</li><li>Uploading a build with the same build number as the last one (rejected).</li><li>Submitting without a demo account or with placeholder screenshots; App Review rejects it.</li></ul>` },
-    { heading: 'Best practices', html: `<ul><li>Migrate screen by screen with <code>UIHostingController</code> and representables instead of a big rewrite.</li><li>Put logic in plain types and unit test it; keep UI tests for a few critical journeys (login, checkout).</li><li>Use accessibility identifiers in UI tests.</li><li>Automate archive and upload from CI with an incrementing build number and secrets in the CI store.</li><li>Ship to TestFlight first, then a phased release while watching crash-free users.</li></ul>` }
-  ],
-  recap: [
-    'UIViewRepresentable / UIViewControllerRepresentable bring UIKit in; UIHostingController takes SwiftUI out.',
-    'Swift Testing (@Test, #expect) or XCTest for units; XCUITest for journeys.',
-    'Archive → App Store Connect → TestFlight → App Review → phased release.',
-    'Automate with Xcode Cloud or fastlane.'
-  ],
-  exercises: [
-    {
-      id: 'swt-runner', title: 'A tiny Swift Testing runner',
-      instructions: '<p>Model Swift Testing. <code>createSuite()</code> returns <code>{ test, run }</code>:</p><ul><li><code>test(name, fn)</code> registers a test; <code>test(name, args, fn)</code> registers a <b>parameterised</b> test that runs once per argument.</li><li>Each run gets an <code>expect(condition, message)</code> function as its last parameter: <code>fn(expect)</code>, or <code>fn(arg, expect)</code>. A failed expect is <b>recorded</b> (like <code>#expect</code>) and the test keeps running. A thrown error is recorded as <code>\'threw: &lt;message&gt;\'</code> and ends that run.</li><li><code>run()</code> returns <code>{ passed, failed, issues }</code>: counts of runs and a list of issues as <code>\'name: message\'</code>, or <code>\'name(arg): message\'</code> for parameterised runs (the arg via <code>JSON.stringify</code>).</li></ul>',
-      starter: `function createSuite() {
-  const tests = [];
-  return { test(name, a, b) { tests.push({ name, fn: b || a }); }, run() { return { passed: tests.length, failed: 0, issues: [] }; } };
-}`,
-      solution: `function createSuite() {
-  const tests = [];
-  return {
-    test(name, a, b) { if (typeof a === 'function') tests.push({ name, fn: a }); else tests.push({ name, args: a, fn: b }); },
-    run() {
-      let passed = 0, failed = 0;
-      const issues = [];
-      const once = (label, call) => {
-        let ok = true;
-        const expect = (cond, msg) => { if (!cond) { ok = false; issues.push(label + ': ' + msg); } };
-        try { call(expect); } catch (e) { ok = false; issues.push(label + ': threw: ' + e.message); }
-        if (ok) passed++; else failed++;
-      };
-      for (const t of tests) {
-        if (t.args) t.args.forEach(arg => once(t.name + '(' + JSON.stringify(arg) + ')', ex => t.fn(arg, ex)));
-        else once(t.name, ex => t.fn(ex));
-      }
-      return { passed, failed, issues };
-    }
-  };
-}`,
-      tests: `
-        test('simple pass and fail', () => { const s = createSuite(); s.test('adds', ex => ex(1 + 1 === 2, 'math')); s.test('total', ex => ex(2.4 * 2 === 5, 'total should be 4.8')); assertEqual(s.run(), { passed: 1, failed: 1, issues: ['total: total should be 4.8'] }); });
-        test('expect does not stop the test', () => { const s = createSuite(); let reached = false; s.test('t', ex => { ex(false, 'a'); ex(false, 'b'); reached = true; }); const r = s.run(); assertEqual([r.issues, reached], [['t: a', 't: b'], true]); });
-        test('parameterised', () => { const s = createSuite(); s.test('even', [2, 3, 4], (n, ex) => ex(n % 2 === 0, 'not even')); assertEqual(s.run(), { passed: 2, failed: 1, issues: ['even(3): not even'] }); });
-        test('throwing', () => { const s = createSuite(); s.test('boom', () => { throw new Error('offline'); }); assertEqual(s.run().issues, ['boom: threw: offline']); });
-        test('object args', () => { const s = createSuite(); s.test('price', [{ q: 1 }], (a, ex) => ex(false, 'x')); assertEqual(s.run().issues, ['price({"q":1}): x']); });
-      `,
-      hint: 'Write one helper that runs a single labelled call and counts it; use it for both kinds of tests.'
-    }
-  ],
-  quiz: [
-    { q: 'To use a UIKit view in SwiftUI, conform a type to:', options: ['UIViewRepresentable', 'UIHostingController', 'Codable'], answer: 0, explain: 'make + update.' },
-    { q: 'In Swift Testing, a failed #expect:', options: ['Is recorded and the test continues', 'Stops the whole suite', 'Is ignored'], answer: 0, explain: '#require stops the test.' },
-    { q: 'UI tests should find elements by:', options: ['Accessibility identifiers', 'Pixel coordinates', 'Translated button text'], answer: 0, explain: 'Stable across languages.' },
-    { q: 'What do testers install before the App Store release?', options: ['TestFlight builds', 'The Xcode project', 'A .dmg'], answer: 0, explain: 'TestFlight.' },
-    { q: 'Why keep dSYMs from an archive?', options: ['To symbolicate crash reports to file and line', 'To make the app smaller', 'To sign the app'], answer: 0, explain: 'Debug symbols.' }
-  ],
-  project: {
-    id: 'ios-project', title: 'A release pipeline for the Bakery iOS app',
-    kind: 'decision',
-    instructions: '<p>Design how code gets from a merged pull request to the App Store for the Bakery app: tests, signing, build numbers, TestFlight groups, review, release and monitoring.</p>',
-    prompts: [{ label: 'Pipeline steps and tools.', rows: 5 }, { label: 'Safety nets.', rows: 3 }],
-    checklist: ['Unit tests (Swift Testing) on every PR; a few UI tests for checkout.', 'CI: Xcode Cloud or fastlane on GitHub Actions; secrets in CI.', 'Auto-incrementing build numbers.', 'TestFlight internal then external testers.', 'Phased release + crash monitoring; pause on regressions.'],
-    model: '<p>Every PR runs <code>xcodebuild test</code> (unit tests plus a checkout UI test) on CI. Merges to <code>release/*</code> run <code>fastlane beta</code>: set the build number from the CI run, <code>build_app</code>, <code>upload_to_testflight</code> for the internal group (instant) and an external group after beta review. After a few days, submit with a demo account and current screenshots; release with a 7-day phased release while watching crash-free users in Crashlytics; pause and ship a fix if it drops. Signing uses an App Store Connect API key and match (or Xcode Cloud\'s managed signing), never a developer\'s laptop.</p>',
-    hint: 'Assume the person who knows the signing setup is on holiday.'
-  }
-});
+// Frameworks, Libraries & Tools · Chapter 22 · SwiftUI and Xcode · questions for the final exam
+// The lessons themselves are in lessons/ch22-swiftui/
 
 (window.FW_FINAL = window.FW_FINAL || []).push(
   { q: 'Which Swift unwrap is safe when the value may be nil?', options: ['if let / guard let / ??', 'value!', 'as!'], answer: 0, explain: '! crashes on nil.' },
   { q: 'In SwiftUI, .padding().background(.orange) colours:', options: ['The padded area too', 'Only the text', 'Nothing'], answer: 0, explain: 'Modifiers wrap in order.' },
   { q: 'A child view that must edit its parent\'s value declares:', options: ['@Binding', '@State', '@Environment'], answer: 0, explain: 'The parent passes $value.' },
   { q: 'What should List rows be identified by?', options: ['A stable, unique id such as the server id', 'The display name', 'The row index after sorting'], answer: 0, explain: 'Identifiable.' },
-  { q: 'Which command-line tool builds and tests Xcode projects in CI?', options: ['xcodebuild', 'gradlew', 'npm'], answer: 0, explain: 'fastlane wraps it.' }
+  { q: 'Which command-line tool builds and tests Xcode projects in CI?', options: ['xcodebuild', 'gradlew', 'npm'], answer: 0, explain: 'fastlane wraps it.' },
+  { q: 'A SwiftUI Text sits in .frame(width: 200). What is 200 points wide?', options: ['An invisible box around the text', 'The letters', 'The screen'], answer: 0, explain: 'The text still chooses its own size.' },
+  { q: 'if isGift { NoteField() } else { NoteField() }: why does the typed text vanish when isGift changes?', options: ['The two branches are two identities, each with its own state', 'TextField cannot keep text', 'The keyboard closes'], answer: 0, explain: 'Keep one view and change a value.' },
+  { q: 'What should a tapped notification change in a SwiftUI app?', options: ['The data of the navigation: tab and path', 'The background colour', 'The Info.plist'], answer: 0, explain: 'The screen follows the path.' },
+  { q: 'Which four states does a screen need that loads data?', options: ['Loading, loaded, empty and failed', 'Red, green, blue and grey', 'Start, middle, end and pause'], answer: 0, explain: 'An enum makes sure that none is forgotten.' },
+  { q: 'Where does an iOS app keep a login token?', options: ['In the Keychain', 'In UserDefaults', 'In the asset catalog'], answer: 0, explain: 'The Keychain is encrypted by the system.' },
+  { q: 'In a UIViewRepresentable, where is the UIKit object made?', options: ['In makeUIView, once', 'In updateUIView, each time', 'In the coordinator'], answer: 0, explain: 'updateUIView only passes new values on.' },
+  { q: 'What does a home screen widget give to iOS?', options: ['A timeline of prepared pictures', 'A program that runs all day', 'A web page'], answer: 0, explain: 'The system shows the right one at each time.' },
+  { q: 'What does @Generable guarantee about the answer of a language model?', options: ['Its form, not its truth', 'Its truth', 'Its speed'], answer: 0, explain: 'Your code has to check the content.' },
+  { q: 'Where do you measure the speed of an iOS app?', options: ['On a real, older phone with a release build', 'In the simulated phone with a debug build', 'In the preview'], answer: 0, explain: 'The Mac is much faster than the phone.' },
+  { q: 'An iOS release crashes for 3% of the users on day two. First step?', options: ['Pause the phased release', 'Go back to the old version in the App Store', 'Wait until day seven'], answer: 0, explain: 'There is no way back; a new, higher version is needed.' }
 );
