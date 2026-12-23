@@ -157,3 +157,4 @@
 .ki-list div { display: flex; flex-wrap: wrap; } .ki-list dt { flex: 0 0 auto; max-width: 100%; } .ki-list dd { flex: 1 1 11em; min-width: 0; }
 .kl-check { min-width: 0; } .kl-check code { min-width: 0; overflow-wrap: anywhere; }
 .card h2, .prose h3, .section h2 { overflow-wrap: anywhere; }
+.kl-code { white-space: pre-wrap; overflow-wrap: anywhere; }

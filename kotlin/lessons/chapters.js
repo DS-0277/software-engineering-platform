@@ -73,5 +73,23 @@ window.CHAPTERS = [
     title: 'Java Interop and Libraries',
     summary: 'Work with Java in both directions, build with Gradle, and use the libraries every project needs: JSON, files and time.',
     lessons: ['calling-java', 'called-from-java', 'gradle-kotlin', 'serialization', 'files', 'time']
+  },
+  {
+    id: 'testing',
+    title: 'Testing and Quality',
+    summary: 'Write tests that catch mistakes, move the clock in tests of coroutines, keep code tidy, and make it fast where it counts.',
+    lessons: ['kotlin-test', 'coroutine-tests', 'kotest-mockk', 'style', 'performance']
+  },
+  {
+    id: 'real-world',
+    title: 'Kotlin in the Real World',
+    summary: 'An Android screen, a server, one core for many apps, and small tools for the terminal, each explained by the language features behind it.',
+    lessons: ['android-compose', 'ktor', 'multiplatform', 'scripts-cli']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone Projects',
+    summary: 'Six complete programs, each in two milestones and a final build: money, a game, a language of your own, a library, a café and a live dashboard.',
+    lessons: ['cap-splitter', 'cap-adventure', 'cap-recipes', 'cap-library', 'cap-cafe', 'cap-dashboard']
   }
 ];

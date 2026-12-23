@@ -86,26 +86,31 @@
           '  __ktPump { result != null }\n  return result!!.getOrThrow()\n}');
       }
       if (has(/\brunTest\b/)) {
+        // every task is an event of its own, so that runCurrent() can run the others while the test itself is running
+        add('@JsFun("(f) => __kt.later(f)") private external fun __ktLater(f: () -> Unit)');
+        add('object __KtTestDispatcher : kotlinx.coroutines.CoroutineDispatcher() { override fun dispatch(context: kotlin.coroutines.CoroutineContext, block: kotlinx.coroutines.Runnable) { __ktLater { block.run() } } }');
         add('@JsFun("(ms) => __kt.advance(ms)") private external fun __ktAdvance(ms: Double)');
-        add('class TestScope(scope: kotlinx.coroutines.CoroutineScope) : kotlinx.coroutines.CoroutineScope by scope { private val start = __ktNow(); val currentTime: Long get() = (__ktNow() - start).toLong(); val testScheduler: TestScope get() = this; fun runCurrent() { __ktAdvance(0.0) }; fun advanceTimeBy(delayTimeMillis: Long) { __ktAdvance(delayTimeMillis.toDouble()) }; fun advanceUntilIdle() { __ktAdvance(-1.0) }; val backgroundScope: kotlinx.coroutines.CoroutineScope get() = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob()) }');
-        add('fun runTest(testBody: suspend TestScope.() -> Unit) { runBlocking { TestScope(this).testBody() } }');
+        add('class TestScope(scope: kotlinx.coroutines.CoroutineScope) : kotlinx.coroutines.CoroutineScope by scope { private val start = __ktNow(); val currentTime: Long get() = (__ktNow() - start).toLong(); val testScheduler: TestScope get() = this; fun runCurrent() { __ktAdvance(0.0) }; fun advanceTimeBy(delayTimeMillis: Long) { __ktAdvance(delayTimeMillis.toDouble()) }; fun advanceUntilIdle() { __ktAdvance(-1.0) }; val backgroundScope: kotlinx.coroutines.CoroutineScope get() = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + __KtTestDispatcher) }');
+        if (has(/\bStandardTestDispatcher\b/)) add('fun StandardTestDispatcher(scheduler: TestScope? = null, name: String? = null): kotlinx.coroutines.CoroutineDispatcher = __KtTestDispatcher');
+        if (has(/\bUnconfinedTestDispatcher\b/)) add('fun UnconfinedTestDispatcher(scheduler: TestScope? = null, name: String? = null): kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.Unconfined');
+        add('fun runTest(testBody: suspend TestScope.() -> Unit) { runBlocking(__KtTestDispatcher) { TestScope(this).testBody() } }');
       }
       if (has(/\bDispatchers\.IO\b/)) add('val kotlinx.coroutines.Dispatchers.IO: kotlinx.coroutines.CoroutineDispatcher get() = kotlinx.coroutines.Dispatchers.Default');
     }
 
     // classes with @Test functions: run them like a test runner would (only when there is no main)
     if (/^\s*@Test\b/m.test(code) && !/\bfun\s+main\s*\(/.test(code)) {
-      var calls = [], at = 0, cls = null, re = /\bclass\s+(\w+)|@Test\s+(?:@\w+(?:\([^)]*\))?\s+)*fun\s+(`[^`]+`|\w+)|@(BeforeTest|AfterTest)\s+fun\s+(\w+)/g, m, hooks = {};
+      var calls = [], at = 0, cls = null, re = /\bclass\s+(\w+)|((?:@\w+(?:\([^)]*\))?\s+)*)fun\s+(`[^`]+`|\w+)/g, m, hooks = {}, hook;
       while ((m = re.exec(code))) {
         if (m[1]) cls = m[1];
-        else if (m[3]) { hooks[cls] = hooks[cls] || {}; hooks[cls][m[3]] = m[4]; }
-        else calls.push([cls, m[2]]);
-        at++;
+        else if ((hook = /@(BeforeTest|AfterTest)\b/.exec(m[2]))) { hooks[cls] = hooks[cls] || {}; hooks[cls][hook[1]] = m[3]; }
+        else if (/@Test\b/.test(m[2])) calls.push([cls, m[3], /@Ignore\b/.test(m[2])]);
       }
       add('private fun __ktTest(name: String, body: () -> Unit): Boolean = try { body(); println("PASSED  " + name); true } catch (e: Throwable) { println("FAILED  " + name); println("        " + (e.message ?: e.toString())); false }');
       add('fun main() { var ok = 0; var bad = 0\n' + calls.map(function (c) {
         var h = hooks[c[0]] || {};
         var name = JSON.stringify(c[0] + ' > ' + c[1].replace(/`/g, '')).replace(/\$/g, '\\$');
+        if (c[2]) return '  println("SKIPPED " + ' + name + ')';
         return '  if (__ktTest(' + name + ') { val t = ' + c[0] + '(); ' + (h.BeforeTest ? 't.' + h.BeforeTest + '(); ' : '') + 'try { t.' + c[1] + '() } finally { ' + (h.AfterTest ? 't.' + h.AfterTest + '()' : '') + ' } }) ok++ else bad++';
       }).join('\n') + '\n  println("$ok passed, $bad failed") }');
     }
@@ -198,7 +203,7 @@
   // so a program that "waits" ten seconds finishes at once, in the right order.
   function __ktRun(files, opts) {
     opts = opts || {};
-    var MAX_LOGS = 500, MAX_EVENTS = 200000, MAX_VIRTUAL = 3600000;
+    var MAX_LOGS = 500, MAX_EVENTS = 200000, MAX_VIRTUAL = 30 * 86400000;
     var logs = [], results = [], error = null, partial = '';
     var input = (opts.inputs || []).slice(), captures = [];
     var clock = 0, seq = 0, queue = [], events = 0, stopped = null, asyncErrors = [];
@@ -238,6 +243,7 @@
       return true;
     }
     var kt = {
+      later: function (fn) { later(fn, 0); },
       now: function () { return clock; },
       sleep: function (ms) { clock += ms; },
       readLine: function () {

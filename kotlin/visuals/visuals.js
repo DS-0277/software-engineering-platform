@@ -106,4 +106,17 @@
   v('serialization', 'Sealed types', 'pack-3d', 'Pack and unpack');
   v('files', 'Folders', 'file-recipes', 'File recipes');
   v('time', 'Taking apart', 'duration-lab', 'The duration calculator', 'Turn the knobs and watch the same duration in different clothes.');
+
+  // Chapter 13: Testing and quality
+  v('kotlin-test', 'What should I test', 'green-lab', 'All green, and still wrong', 'Three tests are green. Find out what they do not see.');
+  v('coroutine-tests', 'Your hand on the clock', 'fast-clock-3d', 'The fast-forward clock');
+  v('kotest-mockk', 'Stand-ins', 'testing-toolbox', 'The testing toolbox');
+  v('style', 'From correct', 'idiom-makeover', 'The makeover');
+  v('performance', 'Lambdas: free', 'allocation-lab', 'The object counter', 'Four ways to add up the doubled multiples of three. How many objects does each one create?');
+
+  // Chapter 14: Kotlin in the real world
+  v('android-compose', 'State goes down', 'annotated-screen', 'A screen, annotated', 'Press any part of the phone to see the Kotlin behind it. Then switch the state above.');
+  v('ktor', 'One coroutine per request', 'request-journey-3d', 'The journey of a request');
+  v('multiplatform', 'expect and actual', 'one-kitchen-3d', 'One kitchen, many shops');
+  v('scripts-cli', 'Good manners', 'terminal-lab', 'The terminal lab', 'A tool called sum, with good manners. Try to make it fail.');
 })();
