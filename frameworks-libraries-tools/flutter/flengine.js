@@ -177,8 +177,11 @@
     }
     files['lib/_test.dart'] = window.FL_LIBS.test;
     files['lib/_prefs.dart'] = window.FL_LIBS.prefs;
-    files['lib/_run.dart'] = "import 'package:course/" + where + "' as user;\nimport 'package:course/_test.dart' as t;\n" + (tests.trim() ? "import 'package:course/_checks.dart' as c;\n" : '') +
-      'void main() => t.courseMain(user.main, ' + (tests.trim() ? 'c.checks' : 'null') + ', ' + (/\btestWidgets\s*\(|^\s*test\s*\(/m.test(code) ? 'true' : 'false') + ');\n';
+    // files whose names end in _test.dart have a main of their own, as in a real project; it only registers the tests
+    var suites = parts.filter(function (p) { return p !== main && /_test\.dart$/.test(p.name) && /^\s*(?:void\s+)?main\s*\(/m.test(p.text); });
+    files['lib/_run.dart'] = suites.map(function (p, i) { return "import 'package:course/" + p.name + "' as s" + i + ";\n"; }).join('') +
+      "import 'package:course/" + where + "' as user;\nimport 'package:course/_test.dart' as t;\n" + (tests.trim() ? "import 'package:course/_checks.dart' as c;\n" : '') +
+      'dynamic start() { final dynamic r = (user.main as dynamic)(); ' + suites.map(function (p, i) { return 's' + i + '.main(); '; }).join('') + 'return r; }\nvoid main() => t.courseMain(' + (suites.length ? 'start' : 'user.main') + ', ' + (tests.trim() ? 'c.checks' : 'null') + ', ' + (/\btestWidgets\s*\(|^\s*test\s*\(/m.test(code) ? 'true' : 'false') + ');\n';
     return { files: files, problem: problem, names: parts.map(function (p) { return p.name; }) };
   }
   F.prepare = prepare;
