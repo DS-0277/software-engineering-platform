@@ -39,4 +39,13 @@
   v('inheritance', 'The object decides', 'rolling-stock-3d', 'The rolling stock family', 'A parent with a gap, two children that fill it, and one that forgets.');
   v('interfaces', 'extends or implements', 'extends-or-implements', 'extends or implements?');
   v('static-equality', 'What goes wrong', 'same-or-equal', 'Same or equal?', 'Pick what the class contains and which seats to compare.');
+
+  // Chapter 5: Mixins, Modifiers and Extensions
+  v('mixins', 'Asking for something', 'clip-on-3d', 'Clip-on equipment', 'Heating for a dining car and for a ticket office. Then equipment that only fits on coaches.');
+  v('mixin-stack', 'super goes one layer', 'mixin-stacker', 'Stack the mixins', 'Add layers, move them up, and watch the price travel down and up again.');
+  v('class-modifiers', 'Combining them', 'modifier-table', 'Who may do what?');
+  v('enums', 'Every value covered', 'signal-switchboard', 'The signal switchboard', 'Each value has data and methods. Then the enum grows.');
+  v('dot-shorthands', 'It needs a known type', 'shorten-it', 'Shorten it', 'Ten lines. Which of them can lose the name in front of the dot?');
+  v('extensions', 'Decided while compiling', 'tool-belt-3d', 'The tool belt', 'A new tool for a class you cannot open.');
+  v('extension-types', 'When to use one', 'wrapper-cost', 'What does a wrapper cost?');
 })();

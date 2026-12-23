@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Classes and Objects',
     summary: 'Fields, every kind of constructor, getters and setters, inheritance, interfaces, and when two objects count as equal.',
     lessons: ['classes', 'primary-constructors', 'constructors', 'const-factory', 'getters-setters', 'inheritance', 'interfaces', 'static-equality']
+  },
+  {
+    id: 'reuse',
+    title: 'Mixins, Modifiers and Extensions',
+    summary: 'Sharing code without a common parent, deciding what others may do with a class, enums with abilities, and new tools for old types.',
+    lessons: ['mixins', 'mixin-stack', 'class-modifiers', 'enums', 'dot-shorthands', 'extensions', 'extension-types']
   }
 ];
