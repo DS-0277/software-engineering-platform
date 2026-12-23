@@ -37,7 +37,7 @@ function pool(size) {
   const waiting = [], idle = [];
   let stopped = false;
   function spawn() {
-    const child = fork(path.join(__dirname, 'kotlin-host.js'), [], { execArgv: ['--experimental-wasm-exnref', '--stack-size=3900'], stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
+    const child = fork(path.join(__dirname, 'kotlin-host.js'), [], { execArgv: ['--experimental-wasm-exnref', '--stack-size=3900', '--max-old-space-size=1400'], stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
     let err = '';
     child.stderr.on('data', (d) => { err = (err + d).slice(-2000); });
     child.on('message', (m) => { const job = child.job; child.job = null; clearTimeout(child.timer); job.done(m.res); next(child); });
@@ -45,13 +45,14 @@ function pool(size) {
       const job = child.job;
       child.dead = true; clearTimeout(child.timer);
       if (job) { job.done({ logs: [], results: [], warnings: [], error: child.slow ? 'Your program ran for more than 6 seconds, so it was stopped. Is there a loop that never ends?' : 'HOST: the compiler process ended. ' + err, ranTests: false }); }
-      if (!stopped && waiting.length) next(spawn());
+      if (!stopped && waiting.length && (job || child.count === undefined)) next(spawn());
     });
     child.fresh = true;
     return child;
   }
   function next(child) {
     if (child.dead) return;
+    if (waiting.length && (child.count = (child.count || 0) + 1) > 40) { child.dead = true; child.kill(); next(spawn()); return; } // a compiler never gives memory back
     const job = waiting.shift();
     if (!job) { idle.push(child); return; }
     child.job = job;
@@ -92,11 +93,14 @@ async function verifyKotlin() {
   function run(label, program, then) {
     const key = crypto.createHash('sha1').update(JSON.stringify([program.code, program.tests || '', program.inputs || []])).digest('hex').slice(0, 16);
     if (record.programs[key]) { jobs.push(Promise.resolve(record.programs[key]).then(then)); return; }
+    if (/ran for more than/.test((old.programs[key] || {}).error || '') && !/while \(true\)/.test(program.code)) delete old.programs[key];
     if (old.programs[key] && !recheck) { record.programs[key] = old.programs[key]; jobs.push(Promise.resolve(old.programs[key]).then(then)); return; }
     if (!workers) { fail(`${label}: not in tests/kotlin-verified.json. Run node tests/verify-kotlin.js with Node 22 or newer and commit the record.`); return; }
     compiled++;
     jobs.push(workers.run(program).then((res) => {
       if (/^HOST:/.test(res.error || '')) { fail(`${label}: ${res.error.slice(0, 600)}`); return; }
+      // a busy computer can make a good program look endless, so only a program with an endless loop may be recorded as one
+      if (/ran for more than/.test(res.error || '') && !/while \(true\)/.test(program.code)) { fail(`${label}: it was stopped after 6 seconds. Run this check again.`); return; }
       const r = { out: res.logs.map((l) => (l.type === 'log' ? '' : l.type + ': ') + l.text).join('\n') };
       if (res.error) r.error = res.error;
       if ((res.warnings || []).length) r.warnings = res.warnings.map((w) => w.line + ': ' + w.message);

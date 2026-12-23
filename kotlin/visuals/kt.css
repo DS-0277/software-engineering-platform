@@ -88,7 +88,7 @@
 @container (max-width: 700px) { .kl-two { grid-template-columns: minmax(0, 1fr); } .kl { padding: 12px; } }
 .ki-card:has(.op) { border-top: 0; } .ki-card:has(.op) .op { padding: 8px 16px 6px; }
 .ki pre code { background: none; padding: 0; }
-.ki-path code { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; padding: 0 .1em; }
+.ki-path code { overflow-wrap: break-word; padding: 0 .1em; }
 /* text and tables in the lessons scroll on their own instead of widening the page */
 .course-kt .prose pre { overflow-x: auto; }
 .course-kt .prose .tbl { display: block; overflow-x: auto; max-width: 100%; }
@@ -99,3 +99,4 @@
 .ki td:first-child code, .ki-list dt code { overflow-wrap: normal; white-space: nowrap; }
 .ki-list div { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
 @container (max-width: 560px) { .ki td:first-child code, .ki-list dt code { white-space: normal; overflow-wrap: anywhere; } .ki-list div { grid-template-columns: minmax(0, 1fr); } }
+.course-kt .static-code pre { padding-top: 46px; }

@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Classes and Objects',
     summary: 'Constructors, properties, inheritance and interfaces, plus the short forms Kotlin is known for: data classes, enums and objects.',
     lessons: ['classes', 'properties', 'inheritance', 'interfaces', 'data-classes', 'destructuring', 'enums', 'objects']
+  },
+  {
+    id: 'types',
+    title: 'Modelling with Types',
+    summary: 'Sealed families, exhaustive when, value classes and delegation: making wrong states impossible to write.',
+    lessons: ['sealed', 'exhaustive-when', 'value-classes', 'nested-inner', 'class-delegation', 'delegated-properties']
   }
 ];
