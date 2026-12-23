@@ -158,3 +158,5 @@
 .kl-check { min-width: 0; } .kl-check code { min-width: 0; overflow-wrap: anywhere; }
 .card h2, .prose h3, .section h2 { overflow-wrap: anywhere; }
 .kl-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.kl [hidden] { display: none !important; }
+.kl-pick.mono { white-space: pre-line; }

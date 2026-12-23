@@ -251,8 +251,8 @@ function verifyVisuals(lessons, html, fail, run, exam) {
   }));
   // programs in the final exam
   (exam || []).filter((q) => q.run).forEach((q) => {
-    const label = `final exam, program ${JSON.stringify(q.run.slice(0, 40))}`, want = q.options[q.answer];
-    run(label, { code: q.run }, (r) => { if (r.error || one(r.out).trim() !== want) fail(`${label}: the marked answer is ${JSON.stringify(want)}, but it prints ${JSON.stringify(r.error || r.out)}`); });
+    const label = `final exam, program ${JSON.stringify(q.run.slice(0, 40))}`, want = q.options[q.answer].replace(/<br>/g, '\n');
+    run(label, { code: q.run }, (r) => { if (r.error || one(r.out).trim() !== one(want)) fail(`${label}: the marked answer is ${JSON.stringify(want)}, but it prints ${JSON.stringify(r.error || r.out)}`); });
   });
   // pictures used by infographics
   Object.keys(ctx.KTINFO.sheets).forEach((name) => {

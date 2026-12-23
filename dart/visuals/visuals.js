@@ -123,6 +123,14 @@
   v('server', 'Routes', 'request-journey-3d', 'The journey of a request', 'Through all layers and back again. Then without a ticket, and with two lines swapped.');
   v('web-dart', 'What is different on the web', 'web-bridge', 'Dart and the browser');
   v('ffi', 'Let ffigen write it', 'ffi-map', 'A call to C');
+  // Chapter 16: Capstones
+  v('cap-budget', 'What we are building', 'budget-lab', 'The finished report', 'Choose the receipts and change the budget. This is what your program will do.');
+  v('cap-cards', 'What we are building', 'eights-table', 'The finished game', 'Watch the program play against itself.');
+  v('cap-calculator', 'Three stations', 'calc-tree', 'From text to tree', 'Type a formula and look into all three stations.');
+  v('cap-recipes', 'What we are building', 'recipe-shop', 'The finished box', 'Invite guests, search, and break the file.');
+  v('cap-station', 'What we are building', 'station-plan', 'The finished station', 'How many platforms does this timetable need?');
+  v('cap-dashboard', 'What we are building', 'sensor-board', 'The finished dashboard', 'Move the real values, cut a cable, and read the messages.');
+
   // Chapter 17: Interview preparation and review
   v('interview', 'Typical questions', 'question-map', 'The map of questions');
   v('predict', 'Values and objects', 'predict-values', 'Round one: values', 'Read, decide, then click. Each answer was checked by running the program.');
