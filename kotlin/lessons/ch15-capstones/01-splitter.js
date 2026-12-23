@@ -15,7 +15,7 @@ Ben 30.00 dinner: Ada, Ben
 Cleo 9.00 coffee: Ada, Ben, Cleo
 
 Cleo pays Ada 24.00
-Ben pays Ada 3.00` }
+Ben pays Ada 18.00` }
       ]
     },
     {
@@ -58,7 +58,7 @@ fun MutableMap<String, Int>.merge(name: String, cents: Int) {
       html: `
         <p>Take the person who owes most and the person who gets most. One pays the other the smaller of the two amounts. Now at least one of them is at 0. Repeat until nobody is left. With n people this needs at most n − 1 payments.</p>
         <p>What if two owe the same? Then the program needs a rule, or its result would depend on chance. Ours: by name.</p>`,
-      tip: 'Before you write the project, take a sheet of paper and play the example from the top once by hand. The balances are Ada +27, Ben −3 and Cleo −24.'
+      tip: 'Before you write the project, take a sheet of paper and play the example from the top once by hand. The balances are Ada +42, Ben −18 and Cleo −24.'
     }
   ],
   exercises: [
@@ -100,7 +100,7 @@ data class Payment(val from: String, val to: String, val cents: Int)
 fun settle(balances: Map<String, Int>): List<Payment> = emptyList()
 
 fun main() {
-    settle(mapOf("Ada" to 2700, "Ben" to -300, "Cleo" to -2400)).forEach { println(it) }
+    settle(mapOf("Ada" to 4200, "Ben" to -1800, "Cleo" to -2400)).forEach { println(it) }
 }`,
       hint: 'Copy into a sorted mutable map: balances.toList().sortedBy { it.first }.toMap().toMutableMap(). While any value is not 0: minByOrNull and maxByOrNull give the first of several equal ones.',
       solution: kt`
@@ -122,10 +122,10 @@ fun settle(balances: Map<String, Int>): List<Payment> {
 }
 
 fun main() {
-    settle(mapOf("Ada" to 2700, "Ben" to -300, "Cleo" to -2400)).forEach { println(it) }
+    settle(mapOf("Ada" to 4200, "Ben" to -1800, "Cleo" to -2400)).forEach { println(it) }
 }`,
       tests: kt`
-test("the example") { assertEquals(listOf(Payment("Cleo", "Ada", 2400), Payment("Ben", "Ada", 300)), settle(mapOf("Ada" to 2700, "Ben" to -300, "Cleo" to -2400))) }
+test("the example") { assertEquals(listOf(Payment("Cleo", "Ada", 2400), Payment("Ben", "Ada", 1800)), settle(mapOf("Ada" to 4200, "Ben" to -1800, "Cleo" to -2400))) }
 test("nothing to do") { assertEquals(emptyList<Payment>(), settle(mapOf("a" to 0, "b" to 0))); assertEquals(emptyList<Payment>(), settle(emptyMap())) }
 test("equal ones by name") { assertEquals(listOf(Payment("a", "d", 5), Payment("b", "c", 3), Payment("b", "d", 2)), settle(mapOf("b" to -5, "a" to -5, "d" to 7, "c" to 3))) }
 test("at most n - 1 payments") { val b = mapOf("a" to -10, "b" to -20, "c" to -30, "d" to 25, "e" to 35); assertTrue(settle(b).size <= 4) }`
@@ -224,7 +224,7 @@ fun main() {
     """.trimIndent()))
 }`,
     tests: kt`
-test("the example") { assertEquals("Cleo pays Ada 24.00\nBen pays Ada 3.00", split("Ada 90.00 hotel: Ada, Ben, Cleo\nBen 30.00 dinner: Ada, Ben\nCleo 9.00 coffee: Ada, Ben, Cleo")) }
+test("the example") { assertEquals("Cleo pays Ada 24.00\nBen pays Ada 18.00", split("Ada 90.00 hotel: Ada, Ben, Cleo\nBen 30.00 dinner: Ada, Ben\nCleo 9.00 coffee: Ada, Ben, Cleo")) }
 test("all forms of amounts") { assertEquals("Ben pays Ada 1.05", split("Ada 1 a: Ben\n\nAda 0.05 b: Ben")); assertEquals("Ben pays Ada 2.50", split("Ada 2.5 a: Ben")) }
 test("no cent is lost") { assertEquals("Ben pays Ada 3.33\nCleo pays Ada 3.33", split("Ada 10.00 tea: Ada, Ben, Cleo")) }
 test("a payer who did not take part, and a long description") { assertEquals("Ben pays Dan 4.00", split("Dan 4 taxi to the old town: Ben")) }

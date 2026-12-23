@@ -119,4 +119,18 @@
   v('ktor', 'One coroutine per request', 'request-journey-3d', 'The journey of a request');
   v('multiplatform', 'expect and actual', 'one-kitchen-3d', 'One kitchen, many shops');
   v('scripts-cli', 'Good manners', 'terminal-lab', 'The terminal lab', 'A tool called sum, with good manners. Try to make it fail.');
+
+  // Chapter 15
+  v('cap-splitter', 'What we are building', 'plan-splitter', 'The plan', 'The steps on the way, and what the checks will ask for.');
+  v('cap-adventure', 'What we are building', 'plan-adventure', 'The plan', 'The steps on the way, and what the checks will ask for.');
+  v('cap-recipes', 'What we are building', 'plan-recipes', 'The plan', 'The steps on the way, and what the checks will ask for.');
+  v('cap-library', 'What we are building', 'plan-library', 'The plan', 'The steps on the way, and what the checks will ask for.');
+  v('cap-cafe', 'What we are building', 'plan-cafe', 'The plan', 'The steps on the way, and what the checks will ask for.');
+  v('cap-dashboard', 'What we are building', 'plan-dashboard', 'The plan', 'The steps on the way, and what the checks will ask for.');
+  v('cap-splitter', 'Settling', 'settle-lab', 'Settle up', 'Choose the receipts, then press until nobody owes anything.');
+  v('cap-adventure', 'The state is one value', 'adventure-lab', 'Play the finished game', 'On the left the game, on the right the one value behind it.');
+  v('cap-recipes', 'Build, then freeze', 'recipe-lab', 'Speak the language', 'Tick lines and see what the program makes of them.');
+  v('cap-library', 'Saying no politely', 'library-desk-3d', 'At the library desk');
+  v('cap-cafe', 'Patience and closing time', 'shift-lab', 'How many baristas?', 'Your finished program calculates exactly this.');
+  v('cap-dashboard', 'State or event?', 'greenhouse-lab', 'The greenhouse', 'Two sensors, one state. Break something.');
 })();
