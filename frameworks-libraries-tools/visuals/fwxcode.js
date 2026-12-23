@@ -131,7 +131,7 @@
     }
     function draw() {
       var es = errs(), ok = !es.length, c = ok && crash(), live = S.running && ok, f = lab.files[file];
-      openSlot = null;
+      closeList();
       win.className = 'xc' + (win.classList.contains('full') ? ' full' : '') + (panes.left ? '' : ' no-left') + (panes.canvas ? '' : ' no-canvas') + (panes.bottom ? '' : ' no-bottom');
       drawNav(es); drawCode(es);
       $('.xc-files').innerHTML = lab.files.map(function (x, i) { return x.code || x.view ? '<button type="button" role="tab" data-f="' + i + '" aria-selected="' + (i === file) + '">' + esc(x.name.replace(/\.swift$/, '')) + '</button>' : ''; }).join('');
