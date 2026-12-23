@@ -61,38 +61,6 @@ struct MenuScreen: View {
   ],
   exercises: [
     {
-      id: 'nst-path', title: 'A navigation path with deep links',
-      instructions: '<p>Model a SwiftUI navigation path. <code>createRouter()</code> returns an object with <code>path</code> (an array of screens, starting empty) and:</p><ul><li><code>push(screen)</code>, <code>pop()</code> (does nothing on an empty path) and <code>popToRoot()</code>.</li><li><code>open(url)</code>: handles deep links of the form <code>bakery://menu</code>, <code>bakery://product/12</code> and <code>bakery://product/12/reviews</code>. It <b>replaces</b> the path with: <code>[]</code> for menu, <code>[\'product:12\']</code> for a product, <code>[\'product:12\', \'reviews:12\']</code> for reviews. The id must be digits. Anything else throws <code>Error(\'Unknown link: &lt;url&gt;\')</code> and leaves the path unchanged.</li><li><code>title()</code>: the last screen in the path, or <code>\'Menu\'</code> when empty.</li></ul>',
-      starter: `function createRouter() {
-  return { path: [], push(s) { this.path.push(s); }, pop() {}, popToRoot() {}, open(url) {}, title() { return 'Menu'; } };
-}`,
-      solution: `function createRouter() {
-  const r = {
-    path: [],
-    push(s) { r.path.push(s); },
-    pop() { r.path.pop(); },
-    popToRoot() { r.path = []; },
-    open(url) {
-      const m = /^bakery:\\/\\/(menu|product\\/(\\d+)(\\/reviews)?)$/.exec(url);
-      if (!m) throw new Error('Unknown link: ' + url);
-      if (m[1] === 'menu') r.path = [];
-      else r.path = m[3] ? ['product:' + m[2], 'reviews:' + m[2]] : ['product:' + m[2]];
-    },
-    title() { return r.path.length ? r.path[r.path.length - 1] : 'Menu'; }
-  };
-  return r;
-}`,
-      tests: `
-        test('push and pop', () => { const r = createRouter(); r.push('product:1'); r.push('reviews:1'); r.pop(); assertEqual([r.path, r.title()], [['product:1'], 'product:1']); });
-        test('pop on empty', () => { const r = createRouter(); r.pop(); assertEqual([r.path, r.title()], [[], 'Menu']); });
-        test('popToRoot', () => { const r = createRouter(); r.push('a'); r.push('b'); r.popToRoot(); assertEqual(r.path, []); });
-        test('deep link to reviews replaces the path', () => { const r = createRouter(); r.push('basket'); r.open('bakery://product/12/reviews'); assertEqual(r.path, ['product:12', 'reviews:12']); });
-        test('product and menu', () => { const r = createRouter(); r.open('bakery://product/7'); assertEqual(r.path, ['product:7']); r.open('bakery://menu'); assertEqual(r.path, []); });
-        test('bad link keeps the path', () => { const r = createRouter(); r.push('basket'); assertThrows(() => r.open('bakery://product/abc'), 'Unknown link: bakery://product/abc'); assertEqual(r.path, ['basket']); });
-      `,
-      hint: 'One regular expression with optional groups covers all three link shapes.'
-    },
-    {
       id: 'cod-decode', title: 'Decode like Codable',
       instructions: '<p>Model <code>JSONDecoder</code> with <code>.convertFromSnakeCase</code>. <code>decode(json, schema)</code> takes a JSON object and a schema like <code>{ id: \'number\', unitPrice: \'number\', note: \'string?\' }</code>:</p><ul><li>Each schema key is camelCase; read it from the JSON key in snake_case (<code>unitPrice</code> ← <code>unit_price</code>).</li><li>A type ending in <code>?</code> is optional: missing or <code>null</code> gives <code>null</code>.</li><li>A missing (or null) required key throws <code>Error(\'keyNotFound: unit_price\')</code> (the JSON key).</li><li>A value of the wrong type (<code>typeof</code>) throws <code>Error(\'typeMismatch: unit_price expected number\')</code>.</li><li>Extra JSON keys are ignored. Return the decoded object with camelCase keys in schema order.</li></ul>',
       starter: `function decode(json, schema) {

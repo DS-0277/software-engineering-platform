@@ -1,46 +1,128 @@
 window.LESSONS.push({
   id: 'swiftuiviews',
-  title: 'SwiftUI views, modifiers and layout',
-  summary: 'How SwiftUI builds screens: views as small structs with a body, modifiers that wrap views (and why their order matters), VStack, HStack, ZStack, Spacer and frames, lists and grids, images and SF Symbols, and how layout negotiates sizes between parent and child.',
+  title: 'Views and modifiers',
+  summary: 'The building blocks of every SwiftUI screen: small views with a body, stacks that put them together, modifiers that wrap them one after the other, how to split a screen into parts, and how to make a view and a style of your own.',
   sections: [
-    { heading: 'The problem', html: `<p>UIKit apps built screens by creating view objects and changing them over time. SwiftUI describes the screen as a function of data: you write what it should look like and SwiftUI keeps it up to date. It is shorter and safer, but it surprises people who expect CSS: modifiers are applied in order, stacks are not flexbox, and "why is my background the wrong size?" is everyone\'s first question.</p>${MOBILE_NOTE}` },
-    { heading: 'How it works', html: `<ul><li>A view is a struct that conforms to <code>View</code> and has a <code>body</code>. Small views compose into bigger ones.</li><li><b>Stacks</b>: <code>VStack</code> (vertical), <code>HStack</code> (horizontal), <code>ZStack</code> (layered), each with <code>alignment</code> and <code>spacing</code>. <code>Spacer()</code> pushes things apart.</li><li><b>Modifiers</b> return a new, wrapped view: <code>.padding()</code>, <code>.background(.orange)</code>, <code>.frame(width:height:)</code>, <code>.font(.headline)</code>, <code>.foregroundStyle(.secondary)</code>, <code>.clipShape(.rect(cornerRadius: 12))</code>. <b>Order matters</b>: <code>.padding().background(.orange)</code> colours the padded area; <code>.background(.orange).padding()</code> leaves the padding transparent.</li><li><b>Collections</b>: <code>List</code> (scrolling, swipe actions, sections), <code>ScrollView</code> with <code>LazyVStack</code>, and <code>LazyVGrid</code> for grids; <code>ForEach</code> needs identifiable data.</li><li><b>Images</b>: <code>Image("croissant")</code> from the asset catalog with <code>.resizable().scaledToFill()</code>, or SF Symbols with <code>Image(systemName: "cart")</code>.</li><li><b>Adaptivity</b>: Dynamic Type fonts, Dark Mode colours from the asset catalog and <code>ViewThatFits</code> for tight spaces.</li></ul><p>See modifier order in the widget, then build a product card in the simulated Xcode.</p>` },
-    { heading: 'Under the hood', html: `<p>Layout is a negotiation: the parent <b>proposes</b> a size, the child <b>chooses</b> its own size, and the parent <b>places</b> it. <code>Text</code> takes only what its words need; <code>Color</code> and <code>Spacer</code> take everything offered; <code>.frame</code> proposes a new size to its child and then reports the frame size to its parent. That is why each modifier changes what later modifiers see. The <code>some View</code> return type hides a deeply nested generic type like <code>ModifiedContent&lt;ModifiedContent&lt;Text, _PaddingLayout&gt;, _BackgroundModifier&lt;Color&gt;&gt;</code>; SwiftUI uses that static structure to know which parts of the screen can change. Custom layouts conform to the <code>Layout</code> protocol and implement the same propose/place steps.</p>` },
-    { heading: 'Worked example', html: `<pre><code>struct ProductRow: View {
+    { heading: 'The problem', html: fm`
+You have a drawing of a screen: a photo, a name, a price, a round button. How does it become code?
+
+In older toolkits you create objects and change them one by one. In SwiftUI you **describe** the screen. That is short and pleasant, until the first surprise: you add an orange background and a bit of padding, and the orange is the wrong size. This lesson clears up the surprise.` + MOBILE_NOTE },
+    { heading: 'How it works', html: fm`
+**A view is a small struct with a ‹body›.** The body says what the view consists of. Small views build bigger ones.
+
+~~~
+struct PriceTag: View {
+    let price: Double
+
+    var body: some View {
+        Text(price, format: .currency(code: "GBP"))
+            .font(.headline)
+            .padding(8)
+            .background(.orange, in: .capsule)
+    }
+}
+~~~
+
+**Stacks put views together:**
+
+- ‹VStack›: one below the other
+- ‹HStack›: side by side
+- ‹ZStack›: on top of each other, like sheets of paper
+
+**The views you need every day:** ‹Text›, ‹Image›, ‹Label› (symbol and text), ‹Button›, ‹Divider›, ‹Spacer›, and shapes such as ‹Circle› and ‹RoundedRectangle›.
+
+**A modifier wraps a view.** ‹.padding(8)› does not change the text. It returns a **new** view: a box with the text inside and 8 points of air. The next modifier wraps that box. So the order matters:
+
+<table><tr><th>Code</th><th>What is orange?</th></tr><tr><td>‹.padding(8).background(.orange)›</td><td>The text and the air around it</td></tr><tr><td>‹.background(.orange).padding(8)›</td><td>Only the text. The air stays empty</td></tr></table>
+
+Change the order in the widget below. Then take a real screen apart.` },
+    { heading: 'Under the hood', html: fm`
+**What does ‹some View› mean?** Each modifier adds a layer to the type. The real type of ‹PriceTag›'s body is something like ‹ModifiedContent<ModifiedContent<Text, …>, …>›. Nobody wants to write that. ‹some View› says: "one certain kind of view; the compiler knows which."
+
+**Views are cheap.** A view struct is not the thing on the screen. It is a note that describes it. SwiftUI makes thousands of these, compares the new note with the old one, and changes only what is different. So splitting a screen into many small views costs almost nothing.
+
+**A style travels down.** ‹.font(.headline)› on a ‹VStack› applies to every text in it, unless a text has its own font. Such values go into the **environment**, which each view hands to its children. ‹.padding› and ‹.background› do not travel. They wrap the stack once.` },
+    { heading: 'Worked example', html: fm`
+One row of the bakery's menu, first as a drawing in words, then as code.
+
+> Photo on the left. Next to it, the name above the price. A plus button at the right edge. A soft orange card behind everything.
+
+"Next to" is an ‹HStack›. "Above" is a ‹VStack›. "At the right edge" is a ‹Spacer› in front. "Behind" is a background.
+
+~~~
+struct ProductRow: View {
     let product: Product
+    let add: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
             Image(product.imageName)
-                .resizable()
-                .scaledToFill()
+                .resizable()                       // allowed to change its size
+                .scaledToFill()                    // fill the frame, keep the shape
                 .frame(width: 56, height: 56)
                 .clipShape(.rect(cornerRadius: 10))
+
             VStack(alignment: .leading, spacing: 2) {
                 Text(product.name).font(.headline)
                 Text(product.price, format: .currency(code: "GBP"))
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Image(systemName: "plus.circle.fill")
+            Button("Add", systemImage: "plus.circle.fill", action: add)
+                .labelStyle(.iconOnly)
                 .font(.title2)
-                .foregroundStyle(.orange)
         }
         .padding(12)
         .background(.orange.opacity(0.1), in: .rect(cornerRadius: 14))
     }
 }
 
-#Preview { ProductRow(product: .croissant) }</code></pre>` },
-    { heading: 'In real tools', html: `<ul><li>The Xcode <b>canvas</b> updates as you type; in selectable mode, clicking a view in the preview highlights its code, and the Attributes inspector adds modifiers for you.</li><li>The <b>SF Symbols</b> app lists thousands of icons with their names and variants.</li><li>Apple\'s Human Interface Guidelines describe spacing, tap target sizes (44 pt) and typography.</li><li>UIKit is still inside: <code>List</code> is backed by collection views, and you can embed either toolkit in the other (<a href="#/lesson/iosship">UIKit and SwiftUI together</a>).</li></ul>` },
-    { heading: 'Common mistakes', html: `<ul><li>Putting <code>.background</code> before <code>.padding</code> and wondering why the colour hugs the text.</li><li>Fixed widths everywhere (<code>.frame(width: 375)</code>), which break on other phones and large text.</li><li>Forgetting <code>.resizable()</code> before <code>.frame</code> on an image, so it stays at its natural size.</li><li>Giant <code>body</code> properties instead of small subviews.</li><li>Using <code>VStack</code> inside <code>ScrollView</code> for thousands of rows instead of <code>LazyVStack</code> or <code>List</code>.</li></ul>` },
-    { heading: 'Best practices', html: `<ul><li>Read modifiers top to bottom as "wrap, then wrap again".</li><li>Prefer padding, spacing, alignment and flexible frames (<code>maxWidth: .infinity</code>) over fixed sizes.</li><li>Use semantic fonts and colours (<code>.headline</code>, <code>.secondary</code>) so Dynamic Type and Dark Mode just work.</li><li>Extract a subview when a block has its own name in your head.</li><li>Preview at the largest text size before shipping.</li></ul>` }
+#Preview { ProductRow(product: .croissant) { } }
+~~~
+
+The button has a text although only the symbol is visible. VoiceOver reads it aloud.
+
+**A look you use often gets a name.** Then you change it in one place:
+
+~~~
+struct CardStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(12)
+            .background(.orange.opacity(0.1), in: .rect(cornerRadius: 14))
+    }
+}
+extension View {
+    func card() -> some View { modifier(CardStyle()) }
+}
+
+ProductRow(product: bread) { }.card()
+~~~` },
+    { heading: 'In real tools', html: fm`
+- **The library** (the + in Xcode's toolbar) lists all views, modifiers and symbols. Drag one into the code.
+- **Extract Subview** in the editor's context menu moves the selected part into a view of its own.
+- **The SF Symbols app** from Apple contains thousands of symbols with their names.
+- **The canvas** highlights the code of the view you click.` },
+    { heading: 'Common mistakes', html: fm`
+- **‹.background› before ‹.padding›.** Read the chain from top to bottom, box after box.
+- **‹.frame› on an image without ‹.resizable()›.** The image keeps its natural size.
+- **One ‹body› of 200 lines.** The compiler gets slow, and may even give up with "unable to type-check this expression in reasonable time".
+- **Changing a variable in ‹body›.** The body describes. It does not act.
+- **Own colours for grey text.** ‹.foregroundStyle(.secondary)› also works in dark mode.` },
+    { heading: 'Best practices', html: fm`
+- Describe the drawing in words first: next to, above, behind.
+- If a part of the screen has a name in your head, make it a view with this name.
+- Give a view only the data it shows. ‹PriceTag(price:)› is easier to reuse than ‹PriceTag(order:)›.
+- Write a ‹#Preview› for each view, with a long and a short text.` },
+    { heading: 'Build it in Xcode', html: fm`
+If you have a Mac: make a new iOS app project, add ‹ProductRow› and look at it in the canvas. Drag a photo into ‹Assets.xcassets› and name it "croissant". Then move ‹.padding(12)› below ‹.background› and watch the card.` }
   ],
   recap: [
-    'Views are structs with a body; stacks (V/H/Z), Spacer, List, grids.',
-    'Modifiers wrap views in order: padding then background ≠ background then padding.',
-    'Layout: parent proposes, child chooses, parent places.',
-    'Semantic fonts/colours and flexible frames adapt to every device.'
+    'A view is a small struct with a body that describes what to show.',
+    'VStack goes down, HStack goes across, ZStack goes on top.',
+    'Each modifier wraps everything above it, so the order matters.',
+    'Fonts and colours travel down to the children; padding and background do not.',
+    'Many small views cost almost nothing.'
   ],
   exercises: [
     {
@@ -71,26 +153,38 @@ window.LESSONS.push({
       hint: 'Keep a running size and record each layer with the size at the moment it is applied.'
     },
     {
-      kind: 'scenario', type: 'sort', id: 'sui-stack', title: 'Pick the container',
-      instructions: '<p>Sort each screen into the SwiftUI container you would reach for first.</p>',
-      buckets: ['VStack / HStack', 'ZStack', 'List', 'LazyVGrid'],
+      kind: 'scenario', type: 'sort', id: 'sui-stack', title: 'From words to stacks',
+      instructions: '<p>Each sentence describes a part of a drawing. Which stack builds it?</p>',
+      buckets: ['HStack', 'VStack', 'ZStack'],
       items: [
-        { text: 'A price label on top of a product photo', bucket: 'ZStack', why: 'Layers.' },
-        { text: 'An icon, name and price side by side in a row', bucket: 'VStack / HStack', why: 'HStack.' },
-        { text: 'Settings with sections, toggles and swipe to delete', bucket: 'List', why: 'List gives sections and swipe actions.' },
-        { text: 'A photo gallery of 300 cakes in three columns', bucket: 'LazyVGrid', why: 'Lazy grid in a ScrollView.' },
-        { text: 'A title above a subtitle', bucket: 'VStack / HStack', why: 'VStack.' },
-        { text: 'An order history of 2,000 orders you can delete from', bucket: 'List', why: 'Lazy, with swipe actions.' }
+        { text: 'A price label in the corner of the photo', bucket: 'ZStack', why: 'It lies on top of the photo. An .overlay does the same.' },
+        { text: 'The heart stands next to the name', bucket: 'HStack', why: 'Side by side.' },
+        { text: 'The subtitle is below the title', bucket: 'VStack', why: 'One below the other.' },
+        { text: 'Five stars in a row', bucket: 'HStack', why: 'Across.' },
+        { text: 'White text over a dark picture', bucket: 'ZStack', why: 'Two layers.' },
+        { text: 'Three buttons, each as wide as the screen', bucket: 'VStack', why: 'Wide buttons need to stand below each other.' }
       ],
-      hint: 'Few fixed items: stacks. Many items: lazy containers.'
+      hint: 'Next to, below, or on top?'
+    },
+    {
+      kind: 'scenario', type: 'choice', id: 'sui-travel', title: 'One line for four texts',
+      instructions: '<p>Four texts in a <code>VStack</code> should all use <code>.font(.callout)</code>, and the whole group needs one common background. What do you write?</p>',
+      options: [
+        { text: 'Both modifiers once, on the VStack', why: 'The font travels down to each text. The background wraps the stack once.' },
+        { text: 'Both modifiers on each text', why: 'Four backgrounds with gaps in between, and four places to change.' },
+        { text: 'The background on the VStack, the font must be on each text', why: 'The font is part of the environment and travels down.' },
+        { text: 'The font on the VStack, the background on the last text', why: 'Then only the last text has a background.' }
+      ],
+      answer: 0,
+      hint: 'Which of the two is handed down to the children?'
     }
   ],
   quiz: [
-    { q: 'Text("Hi").background(.orange).padding() colours:', options: ['Only the text\'s own area', 'The text plus the padding', 'The whole screen'], answer: 0, explain: 'Background was applied before padding.' },
-    { q: 'Which stack layers views on top of each other?', options: ['ZStack', 'HStack', 'VStack'], answer: 0, explain: 'Z for depth.' },
-    { q: 'An Image needs which modifier before .frame to scale?', options: ['.resizable()', '.bold()', '.id()'], answer: 0, explain: 'Otherwise it keeps its natural size.' },
-    { q: 'In SwiftUI layout, the child:', options: ['Chooses its own size from the parent\'s proposal', 'Always fills the screen', 'Is sized only by CSS'], answer: 0, explain: 'Propose, choose, place.' },
-    { q: 'For thousands of rows, use:', options: ['List or LazyVStack', 'A VStack', 'A ZStack'], answer: 0, explain: 'Lazy containers create rows on demand.' }
+    { q: 'Text("Hi").background(.orange).padding() colours:', options: ['Only the text\'s own area', 'The text plus the padding', 'The whole screen'], answer: 0, explain: 'The background was applied before the padding.' },
+    { q: 'What does a modifier do?', options: ['It returns a new view that wraps the old one', 'It changes the view on the screen', 'It changes the data'], answer: 0, explain: 'That is why the order matters.' },
+    { q: 'Which stack puts views on top of each other?', options: ['ZStack', 'HStack', 'VStack'], answer: 0, explain: 'Z for depth.' },
+    { q: 'What does some View promise?', options: ['One certain kind of view that the compiler knows', 'Any view, a different one each time', 'A view that may be missing'], answer: 0, explain: 'It hides a long type name.' },
+    { q: 'A body has grown to 200 lines. What now?', options: ['Move named parts into views of their own', 'Nothing, one big view is faster', 'Put it into an image'], answer: 0, explain: 'Views are cheap descriptions, and small ones are easier to read and to preview.' }
   ],
   project: {
     id: 'sui-project', title: 'Lay out a product detail screen',
