@@ -208,10 +208,19 @@
       } else {
         o.body = mesh(kind); root.add(o.body); o.top = propGeo(kind).boundingBox.max.y;
         var kit = kind.replace(/^t_/, '') + '_kit';     // the parts of a painted thing that keep their own colours
+        if (kind === 'clock' && !Object.keys(spec.actors).some(function (n) { return spec.actors[n][0] === 'hand'; })) {
+          o.hour = mesh('hand'); o.minute = mesh('hand'); o.hour.scale.set(1.5, 0.62, 1); o.minute.scale.set(1.1, 0.95, 1);
+          o.hour.position.set(0, 0.62, 0.12); o.minute.position.set(0, 0.62, 0.15); root.add(o.hour, o.minute);
+        }
         if (window.KT_PROPS[kit]) { root.add(mesh(kit)); o.top = Math.max(o.top, propGeo(kit).boundingBox.max.y); }
       }
       o.tinted = /^t_|^(ribbon|mug|shard_l|shard_r|house|envelope|paper)$/.test(kind) ? o.body : null;
       return o;
+    }
+    // a clock shows what its tag says: '8:59' as a time of day, '5 s' with the long hand, anything else as ten past ten
+    function hands(tag) {
+      var m = /^(\d+):(\d+)/.exec(tag), n = /^([\d.]+) s$/.exec(tag), min = m ? m[1] * 60 + +m[2] : n ? 0 : 610;
+      return [min / 720 * 2 * Math.PI, n ? n[1] / 60 * 2 * Math.PI : min / 60 * 2 * Math.PI];
     }
     var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, mix = function (a, b, q) { return a + (b - a) * q; };
     var colA = null, colB = null;
@@ -235,6 +244,7 @@
           o.tinted.material.color.copy(colA);
           if (o.tinted.material.emissive) o.tinted.material.emissive.copy(colA).multiplyScalar(i === 'glow' ? 0.35 + 0.2 * Math.sin(now * 5) * wob : 0);
         }
+        if (o.hour) { var h0 = hands(a.tag), h1 = hands(b.tag); o.hour.rotation.z = -mix(h0[0], h1[0], q); o.minute.rotation.z = -mix(h0[1], h1[1], q); }
         if (o.kind === 'glass') o.body.material.opacity = v.op;
         if (o.kind === 'bot') {
           var walk = moving && Math.abs(a.x - b.x) + Math.abs(a.z - b.z) > 0.3 ? Math.sin(Math.PI * q) : 0, s = Math.sin(now * 11);

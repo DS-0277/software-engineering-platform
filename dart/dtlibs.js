@@ -372,6 +372,7 @@ Future<void> _runAll() async {
     for (final g in chain.reversed) if (!_all.skip(n + 1).any((o) { for (_Group? x = o.g; x != null; x = x.up) if (x == g) return true; return false; })) for (final f in g.last) await f();
   }
   print(line(bad > 0 ? 'Some tests failed.' : skipped > 0 ? 'All other tests passed!' : 'All tests passed!'));
+  _all.clear(); _planned = false; _now = _Group('', null);   // so that main() can be run once more, against another version of the code
 }
 `;
 

@@ -79,5 +79,11 @@ window.CHAPTERS = [
     title: 'Libraries and Packages',
     summary: 'pub, your own packages, JSON, files, dates and web services: Dart meets the rest of the world.',
     lessons: ['pub', 'own-package', 'json', 'codegen', 'io', 'dates-regexp', 'web-services']
+  },
+  {
+    id: 'quality',
+    title: 'Testing and Quality',
+    summary: 'Tests that run in seconds, a clock you can wind, stand-ins, tidy code, and finding the slow place.',
+    lessons: ['testing', 'testing-async', 'fakes-mocks', 'style-analysis', 'performance']
   }
 ];

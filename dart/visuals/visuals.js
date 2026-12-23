@@ -112,4 +112,10 @@
   v('io', 'When it goes wrong', 'file-recipes', 'Recipes for files');
   v('dates-regexp', 'Take apart and replace', 'timetable-calc', 'The timetable calculator', 'Move the departure and see where you arrive. Below, patterns search a line of text.');
   v('web-services', 'Expect trouble', 'round-trip-3d', 'There and back', 'One request that works, one that finds nothing, and one that never comes back.');
+  // Chapter 14: Testing and Quality
+  v('testing', 'What makes a good test', 'test-green', 'Do the tests notice?', 'Break the program, choose the tests, and see what the passengers pay.');
+  v('testing-async', 'No await in fakeAsync', 'wind-clock-3d', 'Wind the clock', 'The same hour three times: really waited, wound forward, and forgotten.');
+  v('fakes-mocks', 'Which one', 'stand-ins', 'Who may play the part?');
+  v('style-analysis', 'Small habits', 'tidy-code', 'Tidy up', 'Click on a hint to repair it, or let the tools do it.');
+  v('performance', 'Memory', 'slow-places', 'Where does the time go?');
 })();
