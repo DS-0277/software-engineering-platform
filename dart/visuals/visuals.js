@@ -123,4 +123,9 @@
   v('server', 'Routes', 'request-journey-3d', 'The journey of a request', 'Through all layers and back again. Then without a ticket, and with two lines swapped.');
   v('web-dart', 'What is different on the web', 'web-bridge', 'Dart and the browser');
   v('ffi', 'Let ffigen write it', 'ffi-map', 'A call to C');
+  // Chapter 17: Interview preparation and review
+  v('interview', 'Typical questions', 'question-map', 'The map of questions');
+  v('predict', 'Values and objects', 'predict-values', 'Round one: values', 'Read, decide, then click. Each answer was checked by running the program.');
+  v('predict', 'When does it run', 'predict-time', 'Round two: time', 'Now the order matters.');
+  v('review', 'Where are your gaps', 'weak-spots', 'Find your weak spots', 'New questions each time, and a list of lessons at the end.');
 })();

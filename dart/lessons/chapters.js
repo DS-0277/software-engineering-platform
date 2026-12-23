@@ -97,5 +97,11 @@ window.CHAPTERS = [
     title: 'Capstone Projects',
     summary: 'Six complete programs, built step by step.',
     lessons: ['cap-budget', 'cap-cards', 'cap-calculator', 'cap-recipes', 'cap-station', 'cap-dashboard']
+  },
+  {
+    id: 'interview',
+    title: 'Interview Preparation and Review',
+    summary: 'Questions from beginner to senior, programs with a surprise, and the final exam.',
+    lessons: ['interview', 'predict', 'review']
   }
 ];
