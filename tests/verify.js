@@ -174,6 +174,11 @@ async function checkTask(task, label) {
     console.log('\n---- SQL course ----');
     failures += await require('./verify-sql').verifySql();
   }
+  // the Kotlin course (kotlin/): compiled and run with the real Kotlin compiler (Node 22 or newer; an older Node checks the stored results)
+  if (fs.existsSync(path.join(root, 'kotlin', 'lessons'))) {
+    console.log('\n---- Kotlin course ----');
+    failures += await require('./verify-kotlin').verifyKotlin();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {

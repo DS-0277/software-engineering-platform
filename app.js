@@ -421,13 +421,13 @@
   // In the Python course, code that calls input() gets an "Input" box under
   // its editor. Each line typed there is one answer to one input() call.
   function inputBox(initial) {
-    var ta = h('textarea', { class: 'input-box', rows: '2', spellcheck: 'false', 'aria-label': 'Typed input for input()', placeholder: 'One answer per line, in order' });
+    var ta = h('textarea', { class: 'input-box', rows: '2', spellcheck: 'false', 'aria-label': 'Typed input', placeholder: 'One answer per line, in order' });
     ta.value = initial || '';
-    var wrap = h('div', { class: 'input-wrap' }, [h('div', { class: 'pv-label', text: 'Input (what you would type, one line per input() call)' }), ta]);
+    var wrap = h('div', { class: 'input-wrap' }, [h('div', { class: 'pv-label', text: (ENGINE && ENGINE.inputLabel) || 'Input (what you would type, one line per input() call)' }), ta]);
     wrap.hidden = true;
     return {
       el: wrap,
-      sync: function (code) { wrap.hidden = !IS_PY || !/\binput\s*\(/.test(code); },
+      sync: function (code) { wrap.hidden = !(IS_PY ? /\binput\s*\(/ : ENGINE && ENGINE.readsInput || /$^/).test(code); },
       lines: function () { return wrap.hidden || !ta.value ? [] : ta.value.replace(/\n$/, '').split('\n'); },
       set: function (v) { ta.value = v; }
     };

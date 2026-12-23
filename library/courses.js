@@ -37,6 +37,11 @@ window.LIBRARY_SECTIONS = [
         id: 'sql', title: 'SQL', badge: 'SQL', color: 0x0e7490,
         blurb: 'Real SQLite and PostgreSQL in your browser: queries, joins, windows, design, transactions, security and three capstones. 57 lessons.',
         href: '../sql/index.html', ready: true
+      },
+      {
+        id: 'kotlin', title: 'Kotlin', badge: 'Kt', color: 0x7a4b78,
+        blurb: 'The real Kotlin compiler in your browser: null safety, sealed types, collections, coroutines, Flow, testing, six capstones and interview prep. 96 lessons.',
+        href: '../kotlin/index.html', ready: true
       }
     ]
   },
