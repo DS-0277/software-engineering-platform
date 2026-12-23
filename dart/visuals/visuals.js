@@ -97,4 +97,10 @@
   v('controllers', 'Start and stop', 'signal-box-3d', 'The signal box', 'Levers on one side, a signal on the other.');
   v('broadcast', 'How do I decide', 'letter-radio', 'A letter or the radio');
   v('stream-control', 'Several into one', 'search-box', 'The patient search box', 'Type, change the waiting time, and count the requests.');
+
+  // Chapter 12: Isolates
+  v('why-isolates', 'Nothing is shared', 'two-stations-3d', 'Two stations', 'One track is not enough for heavy work. A second station helps, but it has walls.');
+  v('isolate-run', 'Several at the same time', 'keep-ticking', 'Keep the clock moving', 'The same calculation in four ways. Watch the hand of the clock.');
+  v('ports', 'Which messages?', 'tube-post-3d', 'The tube post', 'Baskets, openings and capsules: how two isolates talk.');
+  v('when-isolates', 'Think first', 'isolate-path', 'Which tool for slow work?');
 })();

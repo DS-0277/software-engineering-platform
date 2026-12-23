@@ -67,5 +67,11 @@ window.CHAPTERS = [
     title: 'Streams',
     summary: 'Values that keep coming: reading, making and transforming streams, feeding them from outside, and keeping them under control.',
     lessons: ['reading-streams', 'async-star', 'transforming-streams', 'controllers', 'broadcast', 'stream-control']
+  },
+  {
+    id: 'isolates',
+    title: 'Isolates',
+    summary: 'Heavy work on a second track: how isolates run, talk to each other, and when they are worth it.',
+    lessons: ['why-isolates', 'isolate-run', 'ports', 'when-isolates']
   }
 ];
