@@ -1,5 +1,6 @@
 /*
- * KT3D: the 3D labs of the Kotlin course.
+ * KT3D: the 3D labs of the Kotlin and Dart courses. A course can bring rooms and parts of its own:
+ * KT3D_FROM = { name: folder of that set } and KT3D_MORE = [more files with parts].
  *
  * The rooms are modelled and lit in Blender (tools/kotlin-3d/), the moving parts are
  * Blender models too, and three.js moves them. A lab is a description, not a program:
@@ -15,7 +16,7 @@
  *
  * Actor state: x y z rx ry rz s sx sy sz tint tag tone vis, idle: bob|spin|shake|nod|glow, hop (arc height
  * of a move), wait (0..1, start later). Special actors: 'bot' (arm: [left, right], look, eye), 'glass' (a jar),
- * 'link' (a: actor, b: actor), 'beam'. Every step's state is the sum of the steps before it, so any step can
+ * 'link' (a: actor, b: actor), 'beam'. A part t_x with a part x_kit brings it along untinted. Every step's state is the sum of the steps before it, so any step can
  * be shown at any time.
  */
 (function () {
@@ -34,7 +35,7 @@
   function script(name) {
     return scripts[name] || (scripts[name] = new Promise(function (ok, no) {
       var s = document.createElement('script');
-      s.src = BASE + 'sets/' + name + '.js'; s.onload = ok; s.onerror = function () { scripts[name] = null; no(new Error('missing ' + name)); };
+      s.src = ((window.KT3D_FROM || {})[name] || BASE + 'sets/') + name + '.js'; s.onload = ok; s.onerror = function () { scripts[name] = null; no(new Error('missing ' + name)); };
       document.head.appendChild(s);
     }));
   }
@@ -103,7 +104,7 @@
     function open(i) {
       sc = i; states = statesOf(spec, scenes[i]); step = 0; k = 1; popOff = false; play(false);
       tabBtns.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)); });
-      var html = window.highlightCode(scenes[i].code || '', scenes[i].lang || 'kotlin').split('\n');
+      var html = window.highlightCode(scenes[i].code || '', scenes[i].lang || (window.COURSE || {}).lang).split('\n');
       code.innerHTML = html.map(function (l) { return '<span class="ln">' + (l || ' ') + '</span>'; }).join('');
       code.hidden = !scenes[i].code;
       dots.innerHTML = '';
@@ -155,7 +156,7 @@
       R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
       S = new THREE.Scene(); S.background = new THREE.Color(0xd9c4a0); S.fog = new THREE.Fog(0xd9c4a0, 22, 40);
       C = new THREE.PerspectiveCamera(32, 1.6, 0.1, 90);
-      Promise.all([script('props'), script(spec.set)]).then(build).catch(function (e) { loading.textContent = 'The 3D room could not load. The steps still explain everything.'; if (window.console) console.warn('KT3D ' + labName + ': ' + e.message); });
+      Promise.all(['props', spec.set].concat(window.KT3D_MORE || []).map(script)).then(build).catch(function (e) { loading.textContent = 'The 3D room could not load. The steps still explain everything.'; if (window.console) console.warn('KT3D ' + labName + ': ' + e.message); });
     }
     function build() {
       var set = window.KT_SETS[spec.set];
@@ -184,7 +185,7 @@
       loop();
     }
     function mesh(name, opts) {
-      var glow = /^(t_bulb|bot_eyes)$/.test(name);
+      var glow = /^(t_bulb|t_light|bot_eyes)$/.test(name);
       var m = new THREE.Mesh(propGeo(name), glow ? new THREE.MeshBasicMaterial({ color: 0xffd98a }) : new THREE.MeshStandardMaterial(Object.assign({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide }, opts)));
       m.castShadow = !glow; m.receiveShadow = !glow;
       return m;
@@ -205,6 +206,8 @@
         o.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.9, 1, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false })); o.beam.position.y = -0.5; root.add(o.beam);
       } else {
         o.body = mesh(kind); root.add(o.body); o.top = propGeo(kind).boundingBox.max.y;
+        var kit = kind.replace(/^t_/, '') + '_kit';     // the parts of a painted thing that keep their own colours
+        if (window.KT_PROPS[kit]) { root.add(mesh(kit)); o.top = Math.max(o.top, propGeo(kit).boundingBox.max.y); }
       }
       o.tinted = /^t_|^(ribbon|mug|shard_l|shard_r|house|envelope|paper)$/.test(kind) ? o.body : null;
       return o;
@@ -239,7 +242,7 @@
           if (walk) o.root.rotation.y = v.ry + Math.sign(b.x - a.x) * 0.6 * walk;
           o.head.rotation.y = v.look + 0.08 * Math.sin(now * 1.3 + v.x) * wob; o.head.rotation.x = i === 'nod' ? 0.12 * Math.sin(now * 5) * wob : 0;
           o.eyes.material.color.setHex(tint(b.eye, 0xffd98a)); var blink = (now + v.x) % 3.4 < 0.12; o.eyes.scale.y = blink ? 0.12 : 1; o.eyes.position.y = blink ? 0.33 : 0;
-        } else if (/^(ann|ben|cleo|postie)$/.test(o.kind) && moving && Math.abs(a.x - b.x) + Math.abs(a.z - b.z) > 0.3) o.root.position.y += 0.07 * Math.abs(Math.sin(now * 10));
+        } else if (/^(ann|ben|cleo|postie|guard)$/.test(o.kind) && moving && Math.abs(a.x - b.x) + Math.abs(a.z - b.z) > 0.3) o.root.position.y += 0.07 * Math.abs(Math.sin(now * 10));
         o.now = v; o.b = q > 0.5 ? b : a;
       });
       Object.keys(actors).forEach(function (key) {

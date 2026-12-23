@@ -2,6 +2,7 @@
 
   python sets.py <workshop|post|study|garden|town> look            a quick picture (out/look-<set>.png)
   python sets.py <workshop|post|study|garden|town> bake <samples>  bakes the light, writes kotlin/visuals/sets/<set>.js
+  <station|yard|hall>                              the Dart course's rooms, from tools/dart-3d/rooms.py
 
 Needs: pip install bpy numpy opencv-python-headless pillow. OUT (env) is a scratch folder.
 The middle of every room (x -5.5..5.5, y -3.5..1.6) stays empty: that is where the labs act.
@@ -238,8 +239,10 @@ def town():
             t = (i+.5)/18; x = -6.6+13.2*t; y = .6+.8*math.sin(math.pi*t); z = 3.48-.45*math.sin(math.pi*t)-.06*math.sin(math.pi*2*t)**2
             me = bpy.data.meshes.new('b'); me.from_pydata([(-.16, 0, 0), (.16, 0, 0), (0, 0, -.34)], [], [(0, 1, 2)]); place(link(bpy.data.objects.new('b', me), mat(COL[i % 7], .8)), (x, y, z), (0, 0, 0))
 
+DART = SET not in globals()          # the Dart course's rooms are in tools/dart-3d/rooms.py
+if DART: exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dart-3d', 'rooms.py')).read())
 globals()[SET]()
-world(0xf3dfc0, .62 if SET in ('workshop', 'post', 'study') else .8)
+world(0xf3dfc0, .62 if SET in ('workshop', 'post', 'study', 'hall') else .8)
 light('SUN', (-9, -6, 9), (0, 1, 0), 3.2, (1, .86, .66), .05); light('AREA', (5, -9, 7), (0, 0, 1), 260, (1, .9, .78), 5)
 if MODE == 'look':
     cam((1.2, -13.2, 8.0), (0, .55, 1.75), 38); render(f'{OUT}/look-{SET}.png', 900, 560, 20); sys.exit()
@@ -278,5 +281,5 @@ for n in ('floor', 'shell', 'props'):
     K = np.concatenate([vi[:, None], np.round(uv*65535)], 1); _, ix, inv = np.unique(K, axis=0, return_index=True, return_inverse=True)
     p = V[vi[ix]]; p = np.stack([p[:, 0], p[:, 2], -p[:, 1]], 1).astype(np.float32)
     stat[n] = dict(p=b64(p), u=b64(np.clip(np.round(uv[ix]*65535), 0, 65535).astype(np.uint16)), i=b64(inv.reshape(-1).astype(np.uint32)), img='data:image/jpeg;base64,'+base64.b64encode(jpg.tobytes()).decode()); print(SET, n, len(li)//3, 'triangles', round(time.time()-t0), 's', flush=True)
-dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kotlin', 'visuals', 'sets', SET+'.js')
+dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'dart' if DART else 'kotlin', 'visuals', 'sets', SET+'.js')
 open(dst, 'w').write('(window.KT_SETS = window.KT_SETS || {})['+json.dumps(SET)+'] = '+json.dumps(stat, separators=(',', ':'))+';\n'); print(os.path.getsize(dst)/1e6, 'MB')

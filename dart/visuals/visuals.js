@@ -1,0 +1,32 @@
+/*
+ * Which visual appears where in the Dart course.
+ *   v(lesson id, start of a section heading, visual name, title, one line of introduction)
+ */
+(function () {
+  function v(lesson, after, name, title, intro) { VIS.list.push({ lesson: lesson, after: after, kind: 'widget', name: name, title: title, intro: intro }); }
+
+  // Chapter 1: Getting Started
+  v('dart-start', 'One language, two ways', 'dart-targets', 'Where Dart runs');
+  v('first-program', 'print writes a line', 'first-lab', 'Change it, break it', 'Pick another word in the yellow boxes and watch what the program does.');
+  v('var-final-const', 'Fixed name or fixed thing', 'lockers-3d', 'Three luggage lockers', 'One locker for each word. Then try to change what is locked.');
+  v('numbers', 'Same number, two platforms', 'two-platforms', 'Same number, two platforms', 'Nine lines of code. Guess first whether both sides agree, then look.');
+  v('strings', 'The tools of a string', 'string-toolbox', 'Strings on one page');
+  v('compiler-errors', 'The five you will meet', 'error-clinic', 'The error clinic', 'Four programs that will not compile. Read each message and choose the treatment.');
+  v('how-it-runs', 'Tree shaking', 'engine-shed-3d', 'The engine shed', 'Follow a file through the shed and out onto three tracks. Then see how far a broken file gets.');
+
+  // Chapter 2: Decisions, Loops and Functions
+  v('conditions', 'What comes first', 'operator-map', 'Operators on one page');
+  v('loops', 'Every round has its own', 'loop-stepper', 'Step through a loop', 'One continue, one break and four weights. Watch which names exist in which round.');
+  v('functions', 'Always write the types', 'function-machine', 'Build a function', 'What goes in, what comes out? Change the yellow boxes until everything fits.');
+  v('parameters', 'Which one should I use', 'ticket-form', 'Fill in the ticket form', 'The same function in three forms. Tick what you want to fill in and look at the call.');
+  v('cascades', 'What you get back', 'carriage-fitting-3d', 'Fitting out a carriage', 'Paint it, add a seat, add a lamp. Then lose one dot.');
+  v('exceptions', 'finally', 'emergency-brake-3d', 'The emergency brake', 'Three journeys: nothing happens, something is caught, something is not.');
+  v('libraries', 'Passing things on', 'who-sees-what', 'Who can see what?');
+
+  // Chapter 3: Null Safety
+  v('nullable', 'Nullable inside collections', 'nullable-map', 'Null safety on one page');
+  v('null-operators', '?? brings a spare', 'ticket-gate-3d', 'The ticket gate', 'Two gates and a desk with spares. See who gets through, and who climbs over.');
+  v('promotion', 'When promotion does not work', 'promotion-tracker', 'What does the compiler know?', 'Go through the function line by line and watch the type of value change.');
+  v('late-required', 'Which one', 'reserved-seat-3d', 'The reserved seat', 'Three seats, three promises. Then the guard comes too early.');
+  v('outside-nulls', 'Required, optional', 'customs-check', 'The customs check', 'Five parcels of data arrive. Choose for each field what happens when it is missing.');
+})();

@@ -1,5 +1,5 @@
 /*
- * KTLAB: ready-made 2D labs for the Kotlin course, plus the pieces to build others.
+ * KTLAB: ready-made 2D labs for the Kotlin and Dart courses, plus the pieces to build others.
  *
  *   KTLAB.trace(name, { code, steps: [{ line, vars: { x: '1' }, out, note, bad }] })     walk through a program
  *   KTLAB.predict(name, [{ code, options, answer, why }])                                 what does it print?
@@ -16,7 +16,7 @@
   function code(src, marks) {
     var pre = el('pre', { class: 'kl-code' });
     marks = marks || {};
-    pre.innerHTML = window.highlightCode(src, 'kotlin').split('\n').map(function (l, i) {
+    pre.innerHTML = window.highlightCode(src, (window.COURSE || {}).lang).split('\n').map(function (l, i) {
       return '<span class="ln' + ((marks.on || []).indexOf(i + 1) >= 0 ? ' on' : '') + ((marks.bad || []).indexOf(i + 1) >= 0 ? ' bad' : '') + '">' + (l || ' ') + '</span>';
     }).join('');
     return pre;
@@ -41,7 +41,9 @@
   }
   function btn(text, fn, cls) { return el('button', { type: 'button', class: 'btn small' + (cls ? ' ' + cls : ''), text: text, onclick: fn }); }
 
+  var traces = {};
   function trace(name, spec) {
+    traces[name] = spec;
     lab(name, function (box) {
       var n = 0, pre = code(spec.code), left = el('div'), v = el('div'), out = el('pre', { class: 'kl-out' }), note = el('div', { class: 'kl-card' });
       var back = btn('← Back', function () { n--; show(); }), next = btn('Next →', function () { n++; show(); }, 'run');
@@ -65,7 +67,7 @@
       var n = 0, score = 0, body = el('div', { style: 'display:grid;gap:12px' }); box.appendChild(body);
       function show() {
         body.innerHTML = '';
-        if (n >= list.length) { body.appendChild(el('div', { class: 'kl-card' }, [el('h4', { text: score + ' of ' + list.length + ' right' }), el('p', { text: score === list.length ? 'You read Kotlin like the compiler does.' : 'Go again: the ones you missed are the ones worth learning.' })])); body.appendChild(el('div', { class: 'kl-row' }, [resetBtn(function () { n = score = 0; show(); })])); return; }
+        if (n >= list.length) { body.appendChild(el('div', { class: 'kl-card' }, [el('h4', { text: score + ' of ' + list.length + ' right' }), el('p', { text: score === list.length ? 'You read ' + ((window.COURSE || {}).name || 'code') + ' like the compiler does.' : 'Go again: the ones you missed are the ones worth learning.' })])); body.appendChild(el('div', { class: 'kl-row' }, [resetBtn(function () { n = score = 0; show(); })])); return; }
         var q = list[n], why = el('div', { class: 'kl-card' }), row = el('div', { style: 'display:grid;gap:8px' }), next = btn(n + 1 < list.length ? 'Next program →' : 'See the score', function () { n++; show(); }, 'run');
         why.hidden = next.hidden = true;
         row.appendChild(el('b', { text: (q.q || 'What does this print?') + '  (' + (n + 1) + ' of ' + list.length + ')' }));
@@ -87,7 +89,7 @@
       var v = {}, out = el('pre', { class: 'kl-out' }), note = el('div', { class: 'kl-card' }), pre = el('pre', { class: 'kl-code' });
       Object.keys(spec.slots).forEach(function (k) { v[k] = spec.slots[k][(spec.start || {})[k] || 0]; });
       var marker = {}, ids = Object.keys(spec.slots), src = spec.code.replace(/\{\{(\w+)\}\}/g, function (_, k) { return 'zzSLOT' + ids.indexOf(k) + 'zz'; });
-      pre.innerHTML = window.highlightCode(src, 'kotlin').split('\n').map(function (l) { return '<span class="ln">' + (l || ' ') + '</span>'; }).join('').replace(/(?:<span class="tk-\w">)?zzSLOT(\d+)zz(?:<\/span>)?/g, '<span data-slot="$1"></span>');
+      pre.innerHTML = window.highlightCode(src, (window.COURSE || {}).lang).split('\n').map(function (l) { return '<span class="ln">' + (l || ' ') + '</span>'; }).join('').replace(/(?:<span class="tk-\w">)?zzSLOT(\d+)zz(?:<\/span>)?/g, '<span data-slot="$1"></span>');
       [].forEach.call(pre.querySelectorAll('[data-slot]'), function (sp) {
         var k = ids[+sp.dataset.slot], s = el('select', { 'aria-label': 'Choose ' + k });
         spec.slots[k].forEach(function (o) { s.appendChild(el('option', { value: o, text: o || '(nothing)' })); });
@@ -135,5 +137,5 @@
       show();
     });
   }
-  window.KTLAB = { clinics: clinics, predicts: predicts, trace: trace, predict: predict, slots: slots, sort: sort, clinic: clinic, custom: lab, code: code, mark: mark, seg: seg, vars: vars, goals: goals, btn: btn };
+  window.KTLAB = { traces: traces, clinics: clinics, predicts: predicts, trace: trace, predict: predict, slots: slots, sort: sort, clinic: clinic, custom: lab, code: code, mark: mark, seg: seg, vars: vars, goals: goals, btn: btn };
 })();

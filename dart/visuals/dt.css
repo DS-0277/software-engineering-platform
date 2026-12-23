@@ -1,0 +1,12 @@
+/* Dart course: the shared visual toolkits (kotlin/visuals/kt.css) in this course's blue */
+.k3-tabs button[aria-pressed=true] { background: #234f70; }
+.k3-num { color: #2f6791; }
+.k3-card { border-left-color: #2f6791; }
+.k3-dots .done::after { background: #2f6791; }
+.k3-stage canvas:focus-visible { outline-color: #234f70; }
+.kl input[type=range] { accent-color: #2f6791; }
+.kl input[type=range]::-webkit-slider-thumb, .kl input[type=range]::-moz-range-thumb { background: #2f6791; }
+/* text and tables in the lessons scroll on their own instead of widening the page */
+.course-dt .prose pre { overflow-x: auto; }
+.course-dt .prose .tbl { display: block; overflow-x: auto; max-width: 100%; }
+.course-dt .static-code pre { padding-top: 46px; }

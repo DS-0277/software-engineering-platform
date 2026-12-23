@@ -1,0 +1,23 @@
+/*
+ * The Dart course's table of contents. Each chapter lists its lessons by id, in order.
+ */
+window.CHAPTERS = [
+  {
+    id: 'start',
+    title: 'Getting Started',
+    summary: 'What Dart is, your first program, names and values, numbers and text, how to read what the compiler tells you, and how a program is made.',
+    lessons: ['dart-start', 'first-program', 'var-final-const', 'numbers', 'strings', 'compiler-errors', 'how-it-runs']
+  },
+  {
+    id: 'functions',
+    title: 'Decisions, Loops and Functions',
+    summary: 'Conditions and loops, functions with named and optional parameters, cascades, exceptions, and how files share their code.',
+    lessons: ['conditions', 'loops', 'functions', 'parameters', 'cascades', 'exceptions', 'libraries']
+  },
+  {
+    id: 'null-safety',
+    title: 'Null Safety',
+    summary: 'Values that may be missing: how the types show them, and the right tool for each situation.',
+    lessons: ['nullable', 'null-operators', 'promotion', 'late-required', 'outside-nulls']
+  }
+];
