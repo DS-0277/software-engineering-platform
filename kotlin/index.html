@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotlin Complete Course: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../theme-warm.css">
+  <link rel="stylesheet" href="visuals/kt.css">
+</head>
+<body class="lang-kt theme-warm course-kt">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    // Lessons write Kotlin code as kt`...`: everything stays exactly as typed
+    // (like String.raw), except \${ becomes ${ and \` becomes a backtick.
+    window.kt = function (s) {
+      return String.raw.apply(null, arguments).replace(/\\\$\{/g, '${').replace(/\\`/g, '`').replace(/^\n/, '').replace(/\s+$/, '');
+    };
+    window.COURSE = {
+      lang: 'kotlin',
+      langLabel: 'Kotlin',
+      codeLabel: 'Kotlin',
+      logo: 'Kt',
+      logoClass: 'kt',
+      name: 'Kotlin',
+      subtitle: 'Complete course',
+      title: 'Kotlin Complete Course',
+      heroTitle: 'Learn Kotlin, from zero to advanced',
+      storeKey: 'kotlincourse.progress.v1',
+      libraryHref: '../library/index.html',
+      printHint: 'Use println(...) to see values.',
+      playgroundLead: 'The real Kotlin compiler runs right here, offline. Write a program with a main function and press Run. Coroutines and Flow work too.',
+      playgroundStart: '// Welcome to the Kotlin Playground!\n// Write any Kotlin you like, then press Run (or Ctrl/Cmd + Enter).\n// Compiler errors appear before anything runs. Try changing 3 to "three".\n\ndata class Order(val drink: String, val cups: Int)\n\nfun describe(order: Order): String =\n    if (order.cups == 1) "one ${order.drink}" else "${order.cups} x ${order.drink}"\n\nfun main() {\n    val orders = listOf(Order("latte", 1), Order("mocha", 3))\n    for (order in orders) println(describe(order))\n    println("Total cups: ${orders.sumOf { it.cups }}")\n}\n'
+    };
+  </script>
+  <script src="../editor.js"></script>
+  <script src="ktengine.js"></script>
+  <script src="ktrunner.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/kotlin-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/ch01-start/01-what-is-kotlin.js"></script>
+  <script src="lessons/ch01-start/02-first-program.js"></script>
+  <script src="lessons/ch01-start/03-val-var.js"></script>
+  <script src="lessons/ch01-start/04-numbers.js"></script>
+  <script src="lessons/ch01-start/05-strings.js"></script>
+  <script src="lessons/ch01-start/06-compiler-errors.js"></script>
+  <script src="lessons/ch01-start/07-how-it-runs.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/ktinfo.js"></script>
+  <script src="visuals/ktlab.js"></script>
+  <script src="visuals/kt3d.js"></script>
+  <script src="visuals/ch01.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>

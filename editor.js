@@ -121,10 +121,49 @@
     return out + esc(src.slice(last));
   }
 
+  // Kotlin (the Kotlin course). ${...} inside a string is coloured as code.
+  var KT_KEYWORDS = new Set(('as break class continue do else for fun if in interface is object package return super this throw try typealias ' +
+    'val var when while by catch constructor finally get import init set where abstract actual annotation companion crossinline data enum ' +
+    'expect external final infix inline inner internal lateinit noinline open operator out override private protected public reified sealed ' +
+    'suspend tailrec vararg value context').split(' '));
+  var KT_SOFT = new Set('by get set where data value inner open out actual expect external final infix internal operator context init catch finally constructor annotation enum import'.split(' '));
+  var KT_LITERALS = new Set(['true', 'false', 'null', 'it']);
+  function highlightKotlin(src) {
+    var re = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(\$*"""[\s\S]*?(?:"""+|$)|\$*"(?:[^"\\\n$]|\\.|\$\{[^{}\n]*(?:\{[^{}\n]*\}[^{}\n]*)*\}|\$)*"?|'(?:[^'\\\n]|\\.)+'?)|(@(?:[a-z]+:)?[A-Za-z_][\w.]*)|(\b0[xb][\da-fA-F_]+[uUL]*\b|\b\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][-+]?\d+)?[uULfF]*\b)|(`[^`\n]+`|[A-Za-z_]\w*)/g;
+    var out = '', last = 0, m, prev = '';
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      last = re.lastIndex;
+      var t = m[0], cls = '';
+      var after = src.slice(last, last + 24);
+      if (m[2] && t.charAt(0) !== '$') {
+        out += t.replace(/\$\{([^{}\n]*(?:\{[^{}\n]*\}[^{}\n]*)*)\}|\$[A-Za-z_]\w*|[^$]+|\$/g, function (part, code) {
+          if (code !== undefined) return '<span class="tk-l">${</span>' + highlightKotlin(code) + '<span class="tk-l">}</span>';
+          return '<span class="' + (/^\$\w/.test(part) ? 'tk-l' : 'tk-s') + '">' + esc(part) + '</span>';
+        });
+        prev = '';
+        continue;
+      }
+      if (m[1]) cls = 'tk-c';
+      else if (m[2]) cls = 'tk-s';
+      else if (m[3]) cls = 'tk-b';
+      else if (m[4]) cls = 'tk-n';
+      else if (KT_LITERALS.has(t)) cls = 'tk-l';
+      else if (KT_KEYWORDS.has(t) && src.charAt(m.index - 1) !== '.' &&
+        !(KT_SOFT.has(t) && (/^\s*[.,:=)\]]|^\s*$/.test(after) || /^(val|var|fun)$/.test(prev)))) cls = 'tk-k';
+      else if (/^(class|interface|object|typealias)$/.test(prev)) cls = 'tk-t';
+      else if (prev === 'fun' || (/^\s*[({]/.test(after) && /^[a-z_`]/.test(t))) cls = 'tk-f';
+      else if (/^[A-Z]/.test(t)) cls = 'tk-t';
+      prev = m[5] ? t : '';
+      out += cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t);
+    }
+    return out + esc(src.slice(last));
+  }
+
   var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
   function highlightAny(src, lang) {
     lang = lang || DEFAULT_LANG;
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : highlight(src, lang === 'ts');
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;
@@ -137,7 +176,7 @@
     var maxLines = opts.maxLines || 18;
     var lang = opts.lang || DEFAULT_LANG;
     var py = lang === 'python';
-    var TAB = py ? '    ' : '  ';
+    var TAB = py || lang === 'kotlin' ? '    ' : '  ';
 
     var root = document.createElement('div');
     root.className = 'editor';
@@ -196,7 +235,7 @@
       block = block.map(function (line, i) {
         var next;
         if (outdent) {
-          var m = (py ? /^( {1,4}|\t)/ : /^( {1,2}|\t)/).exec(line);
+          var m = (TAB.length === 4 ? /^( {1,4}|\t)/ : /^( {1,2}|\t)/).exec(line);
           next = m ? line.slice(m[0].length) : line;
         } else {
           next = TAB + line;
