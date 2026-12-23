@@ -217,3 +217,8 @@ window.fm = function () {
     }).join('');
   }).join('');
 };
+/* The first lines of most example apps: ${flApp('OrderPage()', 'teal')} inside fl`...` */
+window.flApp = function (home, seed) {
+  return "import 'package:material_ui/material_ui.dart';\n\nvoid main() => runApp(MaterialApp(\n      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors." + (seed || 'brown') +
+    ", surface: const Color(0xFFF3EADB))),\n      home: const " + home + ',\n    ));';
+};
