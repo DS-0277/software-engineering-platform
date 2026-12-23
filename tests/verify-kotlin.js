@@ -194,7 +194,7 @@ async function verifyKotlin() {
     if (rel.endsWith('.js') && !/visuals\/sets\//.test(rel) && !html.includes(`src="${rel}"`)) fail(`kotlin/index.html does not load ${rel}: run node tools/kotlin-index.js`);
   }));
 
-  verifyVisuals(lessons, html, fail, run);
+  verifyVisuals(lessons, html, fail, run, W.FINAL_QUIZ && W.FINAL_QUIZ.questions);
   await Promise.all(jobs);
   if (workers) workers.stop();
   if (canCompile) save(record.programs);
@@ -203,7 +203,7 @@ async function verifyKotlin() {
 }
 
 /* pictures, labs and 3D scenes: do they load, do they exist, is every one used? */
-function verifyVisuals(lessons, html, fail, run) {
+function verifyVisuals(lessons, html, fail, run, exam) {
   const reg = {};
   const fakeEl = () => ({ style: {}, classList: { add() {} }, appendChild() {} });
   const ctx = { document: { currentScript: null, createElement: fakeEl }, console, KT_LESSONS: lessons };
@@ -263,6 +263,11 @@ function verifyVisuals(lessons, html, fail, run) {
       else if (r.error || one(r.out).trim() !== one(q.options[q.answer]).trim()) fail(`${label}: the marked answer is ${JSON.stringify(q.options[q.answer])}, but it prints ${JSON.stringify(r.error || r.out)}`);
     });
   }));
+  // programs in the final exam
+  (exam || []).filter((q) => q.run).forEach((q) => {
+    const label = `final exam, program ${JSON.stringify(q.run.slice(0, 40))}`, want = q.options[q.answer];
+    run(label, { code: q.run }, (r) => { if (r.error || one(r.out).trim() !== want) fail(`${label}: the marked answer is ${JSON.stringify(want)}, but it prints ${JSON.stringify(r.error || r.out)}`); });
+  });
   // pictures used by infographics
   Object.keys(ctx.KTINFO.sheets).forEach((name) => {
     let out = '';

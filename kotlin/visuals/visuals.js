@@ -133,4 +133,13 @@
   v('cap-library', 'Saying no politely', 'library-desk-3d', 'At the library desk');
   v('cap-cafe', 'Patience and closing time', 'shift-lab', 'How many baristas?', 'Your finished program calculates exactly this.');
   v('cap-dashboard', 'State or event?', 'greenhouse-lab', 'The greenhouse', 'Two sensors, one state. Break something.');
+
+  // Chapter 16
+  v('kt-interview', 'What they want to know', 'question-map', 'The map of questions', 'What is asked at which level.');
+  v('kt-interview', 'The classics', 'card-box', 'The card box', '28 questions with short answers. Aloud first, then turn.');
+  v('kt-interview', 'When you have to write code', 'interview-3d', 'Half an hour at the whiteboard');
+  v('kt-predict', 'Types and objects', 'predict-values', 'Round 1: values', 'Eight programs. Decide before you click.');
+  v('kt-predict', 'When does it run?', 'predict-time', 'Round 2: time', 'Eight more. Who starts what, and when?');
+  v('kt-review', 'The whole course', 'course-on-a-page', 'Kotlin on one page');
+  v('kt-review', 'Where are your gaps?', 'weak-spots', 'The gap finder', 'New questions every time, and a report at the end.');
 })();

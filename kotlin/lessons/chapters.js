@@ -91,5 +91,11 @@ window.CHAPTERS = [
     title: 'Capstone Projects',
     summary: 'Six complete programs, each in two milestones and a final build: money, a game, a language of your own, a library, a café and a live dashboard.',
     lessons: ['cap-splitter', 'cap-adventure', 'cap-recipes', 'cap-library', 'cap-cafe', 'cap-dashboard']
+  },
+  {
+    id: 'interview',
+    title: 'Interview Prep and Final Exam',
+    summary: 'The questions that are really asked, programs with a surprise, a check for weak spots, and 60 questions about everything.',
+    lessons: ['kt-interview', 'kt-predict', 'kt-review']
   }
 ];
