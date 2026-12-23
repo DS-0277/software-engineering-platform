@@ -532,3 +532,4 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-w .fl-fr-k{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0;font-size:14px}
 .fw-w .fl-fr-k span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#3f7fb3}
 .fw-w .fl-fr-k .r::before{background:#17807a}.fw-w .fl-fr-k .l::before{background:#c8372d}.fw-w .fl-fr-t{margin:6px 0 0}
+@media (max-width:560px){.fw-w .fl-facts div{grid-template-columns:minmax(0,1fr);gap:2px}}

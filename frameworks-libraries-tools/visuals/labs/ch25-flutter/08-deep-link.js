@@ -10,8 +10,8 @@ FWFLOW.labs.push({
     { id: 'web', x: 15, y: 235, w: 165, h: 66, label: 'Browser', sub: 'the website', color: '#3f7fb3' },
     { id: 'router', x: 435, y: 40, w: 165, h: 66, label: 'go_router', sub: 'finds the route', color: '#7a4b78' },
     { id: 'login', x: 435, y: 235, w: 165, h: 66, label: 'Login page', sub: 'redirect', color: '#c4677a' },
-    { id: 'home', x: 645, y: 140, w: 140, h: 66, label: 'Orders', sub: 'below it', color: '#a8957a' },
-    { id: 'page', x: 805, y: 40, w: 140, h: 66, label: 'Order 42', sub: 'on top', color: '#17807a' }
+    { id: 'home', x: 645, y: 40, w: 140, h: 66, label: 'Orders', sub: 'below it', color: '#a8957a' },
+    { id: 'page', x: 805, y: 140, w: 140, h: 66, label: 'Order 42', sub: 'on top', color: '#17807a' }
   ],
   edges: [{ from: 'msg', to: 'os' }, { from: 'os', to: 'proof' }, { from: 'os', to: 'web' }, { from: 'os', to: 'router' }, { from: 'router', to: 'login' }, { from: 'login', to: 'page' }, { from: 'router', to: 'home' }, { from: 'home', to: 'page' }],
   steps: [

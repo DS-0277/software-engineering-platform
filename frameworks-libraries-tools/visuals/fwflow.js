@@ -80,7 +80,7 @@
       dot.classList.toggle('bad', (s.bad || []).length > 0);
       var t0 = performance.now(), per = 900;
       (function tick(now) {
-        var t = (now - t0) / per, k2 = Math.min(paths.length - 1, Math.floor(t)), f = Math.min(1, t - k2), p = paths[k2], L = p.getTotalLength(), pt = p.getPointAtLength(L * f);
+        var t = Math.max(0, (now - t0) / per), k2 = Math.min(paths.length - 1, Math.floor(t)), f = Math.min(1, t - k2), p = paths[k2], L = p.getTotalLength(), pt = p.getPointAtLength(L * f);
         dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
         if (t < paths.length) anim = requestAnimationFrame(tick);
       })(t0);
