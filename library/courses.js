@@ -42,6 +42,11 @@ window.LIBRARY_SECTIONS = [
         id: 'kotlin', title: 'Kotlin', badge: 'Kt', color: 0x7a4b78,
         blurb: 'The real Kotlin compiler in your browser: null safety, sealed types, collections, coroutines, Flow, testing, six capstones and interview prep. 96 lessons.',
         href: '../kotlin/index.html', ready: true
+      },
+      {
+        id: 'dart', title: 'Dart', badge: 'Dt', color: 0x9c4a2f,
+        blurb: 'The real Dart compiler in your browser: null safety, patterns, collections, async, streams, isolates, testing, six capstones and interview prep. 100 lessons.',
+        href: '../dart/index.html', ready: true
       }
     ]
   },

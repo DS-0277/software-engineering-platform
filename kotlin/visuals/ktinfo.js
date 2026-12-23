@@ -1,5 +1,5 @@
 /*
- * KTINFO: the infographics of the Kotlin course, written as data.
+ * KTINFO: the infographics of the Kotlin and Dart courses, written as data.
  *
  *   KTINFO.sheet('name', { title, sub, c: 'plum', pic: 'hero-picture', blocks: [ ... ] });
  *
@@ -20,9 +20,9 @@
   var ORDER = ['teal', 'plum', 'persimmon', 'lake', 'moss', 'rose', 'mustard', 'walnut'];
   var SHEETS = {};
   function t(s) { return String(s == null ? '' : s).replace(/`([^`]+)`/g, function (_, c) { return '<code>' + esc(c) + '</code>'; }).replace(/<(?!\/?(?:b|i|em|strong|code|br|small|sub|sup|a|ul|li|ol|p|span|kbd|h4|svg|path|div)\b)/g, '&lt;'); }   // List<Int> in a text is a type, not a tag
-  function kc(code) { return window.highlightCode(code, 'kotlin'); }
+  function kc(code) { return window.highlightCode(code, (window.COURSE || {}).lang); }
   function col(c, i) { return ' style="--c:' + (C[c] || C[ORDER[i % ORDER.length]]) + '"'; }
-  function img(p, cls) { return '<img class="' + (cls || '') + '" src="' + BASE + 'pics/' + p + '.jpg" alt="" loading="lazy">'; }
+  function img(p, cls) { return '<img class="' + (cls || '') + '" src="' + (window.KT_PICS || BASE + 'pics/') + p + '.jpg" alt="" loading="lazy">'; }
   function head(b) { return b.title ? '<h4>' + t(b.title) + '</h4>' : ''; }
 
   function block(b) {

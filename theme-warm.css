@@ -8,6 +8,7 @@ body.theme-warm { --accent: #a4572d; --accent-dark: #83411d; }
 body.theme-warm.course-js   { --accent: #a87710; --accent-dark: #84600c; }
 body.theme-warm.course-py   { --accent: #3b6f9e; --accent-dark: #2c5680; }
 body.theme-warm.course-kt   { --accent: #7a4b78; --accent-dark: #5c3559; }
+body.theme-warm.course-dt   { --accent: #2f6791; --accent-dark: #234f70; }
 body.theme-warm.course-ts   { --accent: #2f6fb3; --accent-dark: #245a94; }
 body.theme-warm.course-sql  { --accent: #0e7490; --accent-dark: #0b5c72; }
 body.theme-warm.course-arch { --accent: #5b4bc4; --accent-dark: #46389f; }

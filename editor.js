@@ -160,10 +160,54 @@
     return out + esc(src.slice(last));
   }
 
+  // Dart (the Dart course). $name and ${...} inside a string are coloured as code.
+  var DT_KEYWORDS = new Set(('abstract as assert async await base break case catch class const continue covariant default deferred do dynamic else enum export extends ' +
+    'extension external factory final finally for get if implements import in interface is late library mixin new on operator part required rethrow return sealed set ' +
+    'static super switch sync this throw try typedef var void when while with yield').split(' '));
+  var DT_SOFT = new Set('abstract async await base covariant deferred dynamic export extension external factory get implements import interface late library mixin on operator part required sealed set static sync typedef when yield type show hide of'.split(' '));
+  var DT_LITERALS = new Set(['true', 'false', 'null']);
+  function highlightDart(src) {
+    var re = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(r'[^'\n]*'?|r"[^"\n]*"?|'''[\s\S]*?(?:'''|$)|"""[\s\S]*?(?:"""|$)|'(?:[^'\\\n$]|\\.|\$\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|\$)*'?|"(?:[^"\\\n$]|\\.|\$\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|\$)*"?)|(@[A-Za-z_][\w.]*)|(\b0[xX][\da-fA-F_]+\b|\b\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][-+]?\d+)?\b)|([A-Za-z_]\w*)/g;
+    var out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      last = re.lastIndex;
+      var t = m[0], cls = '', after = src.slice(last, last + 24);
+      if (m[2]) {
+        out += /^r['"]/.test(t) ? '<span class="tk-s">' + esc(t) + '</span>' : t.replace(/\$\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}|\$[A-Za-z_]\w*|\\[\s\S]|[^$\\]+|\$/g, function (part, code) {
+          if (code !== undefined) return '<span class="tk-l">${</span>' + highlightDart(code) + '<span class="tk-l">}</span>';
+          return '<span class="' + (/^\$\w/.test(part) ? 'tk-l' : 'tk-s') + '">' + esc(part) + '</span>';
+        });
+        continue;
+      }
+      if (m[1]) cls = 'tk-c';
+      else if (m[3]) cls = 'tk-b';
+      else if (m[4]) cls = 'tk-n';
+      else if (DT_LITERALS.has(t)) cls = 'tk-l';
+      else if (DT_KEYWORDS.has(t) && !/^\??\.$/.test(src.slice(Math.max(0, m.index - 1), m.index)) && !(DT_SOFT.has(t) && /^\s*[.,:=);\]?]/.test(after) && !/^(async|sync|await)$/.test(t))) cls = 'tk-k';
+      else if (/^[A-Z]/.test(t) || /^(int|double|num|bool)$/.test(t)) cls = 'tk-t';
+      else if (/^\s*(?:<[^>()]*>)?\(/.test(after)) cls = 'tk-f';
+      out += cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t);
+    }
+    return out + esc(src.slice(last));
+  }
+
+  // Shell commands and YAML: only comments, quoted text and `key:` are coloured. Plain text stays plain.
+  function highlightConfig(src, lang) {
+    if (lang === 'text') return esc(src);
+    var re = /((?:^|[ \t])#[^\n]*)|('[^'\n]*'|"[^"\n]*")|(^[ \t]*(?:- )?[\w.-]+(?=:(?:\s|$)))/gm, out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      if (m[3] && lang !== 'yaml') continue;
+      out += esc(src.slice(last, m.index)) + '<span class="' + (m[1] ? 'tk-c' : m[2] ? 'tk-s' : 'tk-k') + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
   var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
   function highlightAny(src, lang) {
     lang = lang || DEFAULT_LANG;
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : highlight(src, lang === 'ts');
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;

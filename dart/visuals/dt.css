@@ -1,0 +1,18 @@
+/* Dart course: the shared visual toolkits (kotlin/visuals/kt.css) in this course's blue */
+.k3-tabs button[aria-pressed=true] { background: #234f70; }
+.k3-num { color: #2f6791; }
+.k3-card { border-left-color: #2f6791; }
+.k3-dots .done::after { background: #2f6791; }
+.k3-stage canvas:focus-visible { outline-color: #234f70; }
+.kl input[type=range] { accent-color: #2f6791; }
+.kl input[type=range]::-webkit-slider-thumb, .kl input[type=range]::-moz-range-thumb { background: #2f6791; }
+/* text and tables in the lessons scroll on their own instead of widening the page */
+.course-dt .prose pre { overflow-x: auto; }
+.course-dt .prose .tbl { display: block; overflow-x: auto; max-width: 100%; }
+.course-dt .static-code pre { padding-top: 46px; }
+
+/* An annotated program in a narrow column: the notes go below the code. */
+.ki-cols .ki-anat { grid-template-columns: minmax(0, 1fr); }
+
+/* Steps in a narrow column: one below the other, with arrows pointing down. */
+.ki-cols .ki-flow li:not(:last-child)::after { right: auto; left: calc(50% - 8px); top: auto; bottom: -25px; border: 8px solid transparent; border-top: 12px solid #5a3b25; border-bottom: 0; }

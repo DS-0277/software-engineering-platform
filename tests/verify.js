@@ -179,6 +179,11 @@ async function checkTask(task, label) {
     console.log('\n---- Kotlin course ----');
     failures += await require('./verify-kotlin').verifyKotlin();
   }
+  // the Dart course (dart/): run with the real Dart compiler in Chromium; without a browser, the stored results are checked
+  if (fs.existsSync(path.join(root, 'dart', 'lessons'))) {
+    console.log('\n---- Dart course ----');
+    failures += await require('./verify-dart').verifyDart();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {
