@@ -36,7 +36,7 @@
 
   /* 1.3: three lockers */
   KT3D.lab('lockers-3d', {
-    set: 'station', view: { dist: 11.5, y: 1.25, z: 0.3, pitch: 0.24 },
+    set: 'station', view: { dist: 12.3, y: 1.2, z: 0.3, pitch: 0.24 },
     actors: {
       l1: ['locker', { x: -2.6, z: -0.2, info: ['A locker without a key: <code>var</code>', 'Take the old value out, put a new one in. Only the size is fixed: the type.'] }],
       d1: ['t_lockdoor', { x: -3.11, y: 0.06, z: 0.27, ry: -1.9, tint: 'mustard' }],
@@ -47,7 +47,7 @@
       a: ['t_suitcase', { x: -2.6, y: 0, z: 2.2, s: 0.9, tint: 'mustard', vis: 0 }], b: ['t_suitcase', { x: -4.6, y: 0, z: 2.4, s: 0.9, tint: 'persimmon', vis: 0 }],
       c: ['t_suitcase', { x: 0, y: 0, z: 2.2, s: 0.9, tint: 'teal', vis: 0 }], e: ['t_suitcase', { x: 2.6, y: 0.47, z: -0.1, s: 0.9, tint: 'plum', vis: 0 }],
       sticker: ['t_ball', { x: 0.3, y: 0, z: 2.4, s: 0.45, tint: 'rose', vis: 0 }],
-      bot: ['bot', { x: 4.9, z: 1.0, s: 0.85, ry: -0.5, info: ['The compiler', 'It checks who may open which locker before the program starts.'] }]
+      bot: ['bot', { x: 4.5, z: 0.6, s: 0.85, ry: -0.5, info: ['The compiler', 'It checks who may open which locker before the program starts.'] }]
     },
     scenes: [
       { tab: 'Three words', code: dt`

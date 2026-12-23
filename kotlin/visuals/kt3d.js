@@ -156,7 +156,8 @@
       R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
       S = new THREE.Scene(); S.background = new THREE.Color(0xd9c4a0); S.fog = new THREE.Fog(0xd9c4a0, 22, 40);
       C = new THREE.PerspectiveCamera(32, 1.6, 0.1, 90);
-      Promise.all(['props', spec.set].concat(window.KT3D_MORE || []).map(script)).then(build).catch(function (e) { loading.textContent = 'The 3D room could not load. The steps still explain everything.'; if (window.console) console.warn('KT3D ' + labName + ': ' + e.message); });
+      // a course's own parts come after the shared ones, because they may replace some
+      script('props').then(function () { return Promise.all([spec.set].concat(window.KT3D_MORE || []).map(script)); }).then(build).catch(function (e) { loading.textContent = 'The 3D room could not load. The steps still explain everything.'; if (window.console) console.warn('KT3D ' + labName + ': ' + e.message); });
     }
     function build() {
       var set = window.KT_SETS[spec.set];

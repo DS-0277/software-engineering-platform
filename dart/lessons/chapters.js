@@ -19,5 +19,11 @@ window.CHAPTERS = [
     title: 'Null Safety',
     summary: 'Values that may be missing: how the types show them, and the right tool for each situation.',
     lessons: ['nullable', 'null-operators', 'promotion', 'late-required', 'outside-nulls']
+  },
+  {
+    id: 'classes',
+    title: 'Classes and Objects',
+    summary: 'Fields, every kind of constructor, getters and setters, inheritance, interfaces, and when two objects count as equal.',
+    lessons: ['classes', 'primary-constructors', 'constructors', 'const-factory', 'getters-setters', 'inheritance', 'interfaces', 'static-equality']
   }
 ];

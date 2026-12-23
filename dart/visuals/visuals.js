@@ -29,4 +29,14 @@
   v('promotion', 'When promotion does not work', 'promotion-tracker', 'What does the compiler know?', 'Go through the function line by line and watch the type of value change.');
   v('late-required', 'Which one', 'reserved-seat-3d', 'The reserved seat', 'Three seats, three promises. Then the guard comes too early.');
   v('outside-nulls', 'Required, optional', 'customs-check', 'The customs check', 'Five parcels of data arrive. Choose for each field what happens when it is missing.');
+
+  // Chapter 4: Classes and Objects
+  v('classes', 'Names point at objects', 'carriage-works-3d', 'The carriage works', 'One plan, two coaches. Then two names for one coach.');
+  v('primary-constructors', 'Parameters without final', 'constructor-forms', 'Two forms, one class');
+  v('constructors', 'Parents first', 'constructor-stepper', 'Follow a constructor', 'Three constructors take part in one line of main. Who does what, and when?');
+  v('const-factory', 'factory: a constructor', 'one-mould-3d', 'One mould, many names', 'How many objects are really made? First with const, then with a factory.');
+  v('getters-setters', 'Do not write them', 'getter-doors', 'Which door for which value?');
+  v('inheritance', 'The object decides', 'rolling-stock-3d', 'The rolling stock family', 'A parent with a gap, two children that fill it, and one that forgets.');
+  v('interfaces', 'extends or implements', 'extends-or-implements', 'extends or implements?');
+  v('static-equality', 'What goes wrong', 'same-or-equal', 'Same or equal?', 'Pick what the class contains and which seats to compare.');
 })();
