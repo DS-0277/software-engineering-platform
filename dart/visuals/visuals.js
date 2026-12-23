@@ -64,4 +64,13 @@
   v('tear-offs', 'When not to', 'tear-off-builder', 'Tear it off', 'Seven lambdas. Some of them are not needed.');
   v('typedefs-callables', 'Which one?', 'four-callables', 'Four things you can call');
   v('operators', 'The type of the right side', 'operator-bench', 'The operator bench', 'Add operators to a class, take them away, and see what the compiler says.');
+
+  // Chapter 8: Collections
+  v('lists', 'Two names, one list', 'growing-train-3d', 'The growing train', 'Add, insert and take off cars. Then somebody asks for car number 3.');
+  v('sets-maps', 'Your own classes as keys', 'map-explorer', 'The map explorer', 'Choose a key and an action, and watch the entries.');
+  v('building', 'Only elements, no statements', 'collection-builder', 'Build it from conditions', 'Switch the values and see which line puts which element in.');
+  v('transforming', 'Questions', 'sorting-line-3d', 'The sorting line', 'Trips travel through where and map. Then many numbers become one.');
+  v('lazy', 'When toList?', 'lazy-lines-3d', 'Lazy or eager?', 'The same machine twice. Count how often it runs.');
+  v('generators', 'Endless is fine', 'yield-stepper', 'Step through a generator', 'Reader and generator take turns.');
+  v('unmodifiable', 'A weak point', 'who-can-change', 'Who can change the list?');
 })();

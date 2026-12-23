@@ -13,3 +13,6 @@
 
 /* An annotated program in a narrow column: the notes go below the code. */
 .ki-cols .ki-anat { grid-template-columns: minmax(0, 1fr); }
+
+/* Steps in a narrow column: one below the other, with arrows pointing down. */
+.ki-cols .ki-flow li:not(:last-child)::after { right: auto; left: calc(50% - 8px); top: auto; bottom: -25px; border: 8px solid transparent; border-top: 12px solid #5a3b25; border-bottom: 0; }

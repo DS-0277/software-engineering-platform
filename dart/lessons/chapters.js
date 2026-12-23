@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'Functions as Values',
     summary: 'Passing functions around: lambdas, closures, tear-offs, callable objects and your own operators.',
     lessons: ['function-types', 'closures', 'tear-offs', 'typedefs-callables', 'operators']
+  },
+  {
+    id: 'collections',
+    title: 'Collections',
+    summary: 'Lists, sets and maps, how to build and transform them, and why much of it happens only on demand.',
+    lessons: ['lists', 'sets-maps', 'building', 'transforming', 'lazy', 'generators', 'unmodifiable']
   }
 ];
