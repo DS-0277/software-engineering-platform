@@ -13,4 +13,20 @@
   v('strings', 'The functions you will use most', 'string-toolbox', 'Strings on one page');
   v('compiler-errors', 'The messages you will meet first', 'error-clinic', 'The error clinic', 'Four programs that will not compile. Read each message and choose the treatment.');
   v('how-it-runs', 'What the compiler does', 'compiler-workshop-3d', 'The compiler workshop', 'Follow a file through the stages, then see where two broken files stop.');
+
+  // Chapter 2: Decisions, Loops and Functions
+  v('if-when', 'when must cover', 'when-board', 'The when decision board');
+  v('ranges-loops', 'Ranges', 'range-ruler', 'The range ruler', 'Move the start, the end and the step. The green numbers are the rounds of the loop.');
+  v('functions', 'Named arguments', 'argument-matcher', 'Which value goes where?', 'Pick a call and see how its arguments find their parameters.');
+  v('function-forms', 'tailrec', 'function-forms-sheet', 'Function forms on one page');
+  v('equality', 'Your own classes', 'twins-3d', 'Twins and mirrors', 'Two guests who look alike, and one guest with a mirror.');
+  v('exceptions', 'finally and use', 'falling-parcel-3d', 'The falling parcel', 'An exception falls from call to call until someone catches it.');
+  v('packages', 'Four levels', 'who-can-see', 'Who can see what?');
+
+  // Chapter 3: Null Safety
+  v('nullable-types', 'One direction', 'null-safety-sheet', 'Null safety on one page');
+  v('safe-calls', 'Elvis', 'parcel-gate-3d', 'The parcel gate', 'Follow one chain of safe calls, with a value, without one, and with !! instead.');
+  v('smart-casts', 'The compiler follows', 'smart-cast-tracker', 'The smart-cast tracker', 'Step through the function and see which type the compiler gives value on each line.');
+  v('null-tools', 'lateinit', 'null-chooser', 'Which tool for a missing value?');
+  v('nulls-outside', 'Data from the network', 'customs-desk-3d', 'The customs desk', 'Check data once, where it comes in.');
 })();

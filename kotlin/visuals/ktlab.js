@@ -56,7 +56,9 @@
       show();
     });
   }
+  var predicts = {};
   function predict(name, list) {
+    predicts[name] = list;
     lab(name, function (box) {
       var n = 0, score = 0, body = el('div', { style: 'display:grid;gap:12px' }); box.appendChild(body);
       function show() {
@@ -131,5 +133,5 @@
       show();
     });
   }
-  window.KTLAB = { clinics: clinics, trace: trace, predict: predict, slots: slots, sort: sort, clinic: clinic, custom: lab, code: code, mark: mark, seg: seg, vars: vars, goals: goals, btn: btn };
+  window.KTLAB = { clinics: clinics, predicts: predicts, trace: trace, predict: predict, slots: slots, sort: sort, clinic: clinic, custom: lab, code: code, mark: mark, seg: seg, vars: vars, goals: goals, btn: btn };
 })();

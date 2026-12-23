@@ -86,7 +86,7 @@ async function verifyKotlin() {
   const recheck = process.argv.includes('--recheck');
   const canCompile = Number(process.versions.node.split('.')[0]) >= 22;
   const workers = canCompile ? pool(Math.max(1, Math.min(4, os.cpus().length - (process.env.KT_SPARE ? 2 : 0)))) : null;
-  let compiled = 0;
+  let compiled = 0, finished = 0;
   const jobs = [];
 
   function run(label, program, then) {
@@ -102,8 +102,15 @@ async function verifyKotlin() {
       if ((res.warnings || []).length) r.warnings = res.warnings.map((w) => w.line + ': ' + w.message);
       if (res.ranTests) r.results = res.results.map((x) => (x.pass ? { name: x.name, pass: true } : x));
       record.programs[key] = r;
+      if (++finished % 10 === 0) save(Object.assign({}, old.programs, record.programs));
       then(r);
     }));
+  }
+
+  // saved now and then too, so an interrupted run continues where it stopped
+  function save(programs) {
+    const text = '{"engine":' + JSON.stringify(engineVersion) + ',"programs":{\n' + Object.keys(programs).sort().map((k) => JSON.stringify(k) + ':' + JSON.stringify(programs[k])).join(',\n') + '\n}}\n';
+    if (!fs.existsSync(RECORD) || fs.readFileSync(RECORD, 'utf8') !== text) fs.writeFileSync(RECORD, text);
   }
 
   const checked = { examples: 0, exercises: 0, projects: 0, questions: 0 };
@@ -177,13 +184,7 @@ async function verifyKotlin() {
   verifyVisuals(lessons, html, fail, run);
   await Promise.all(jobs);
   if (workers) workers.stop();
-  if (canCompile) {
-    const sorted = {};
-    Object.keys(record.programs).sort().forEach((k) => { sorted[k] = record.programs[k]; });
-    record.programs = sorted;
-    const text = '{"engine":' + JSON.stringify(record.engine) + ',"programs":{\n' + Object.keys(sorted).map((k) => JSON.stringify(k) + ':' + JSON.stringify(sorted[k])).join(',\n') + '\n}}\n';
-    if (!fs.existsSync(RECORD) || fs.readFileSync(RECORD, 'utf8') !== text) fs.writeFileSync(RECORD, text);
-  }
+  if (canCompile) save(record.programs);
   console.log(`\nKotlin course: checked ${chapters.length} chapters, ${lessons.length} lessons, ${checked.examples} examples, ${checked.exercises} exercises, ${checked.projects} projects, ${checked.questions} quiz questions (${compiled} programs compiled, the rest unchanged since they were last checked).`);
   return failures;
 }
@@ -239,6 +240,15 @@ function verifyVisuals(lessons, html, fail, run) {
     if (!c.options[c.answer] || c.options.some((o, k) => k !== c.answer && !o[1])) fail(`${label}: every wrong option needs a reason`);
     run(label, { code: c.code, inputs: c.inputs }, (r) => { if (!one(r.error).includes(one(c.error))) fail(`${label}: the real message is ${JSON.stringify(r.error)}`); });
     run(label + ' (fixed)', { code: c.fixed, inputs: c.inputs }, (r) => { if (r.error) fail(`${label}: the fix does not work: ${r.error}`); });
+  }));
+  // "what does this print?": the marked answer must be what the program really prints (or `fails`, part of its error)
+  Object.keys(ctx.KTLAB.predicts).forEach((name) => ctx.KTLAB.predicts[name].forEach((q, i) => {
+    const label = `prediction ${name}, program ${i + 1}`;
+    if (new Set(q.options).size !== q.options.length) fail(`${label}: two options are the same`);
+    run(label, { code: q.code, inputs: q.inputs }, (r) => {
+      if (q.fails) { if (!one(r.error || '').includes(q.fails)) fail(`${label}: expected ${JSON.stringify(q.fails)}, got ${JSON.stringify(r.error || r.out)}`); }
+      else if (r.error || one(r.out).trim() !== one(q.options[q.answer]).trim()) fail(`${label}: the marked answer is ${JSON.stringify(q.options[q.answer])}, but it prints ${JSON.stringify(r.error || r.out)}`);
+    });
   }));
   // pictures used by infographics
   Object.keys(ctx.KTINFO.sheets).forEach((name) => {

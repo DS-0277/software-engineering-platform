@@ -26,7 +26,7 @@
 .k3-card { position: absolute; right: 12px; bottom: 12px; width: min(290px, calc(100% - 24px)); background: #f6ead2; color: #33281f; border-radius: 12px; border-left: 6px solid #5c3559; padding: 12px 40px 12px 14px; box-shadow: 0 8px 20px rgba(60, 35, 12, .28); }
 .k3-side { display: flex; flex-direction: column; gap: 10px; }
 .k3-code, .k3-out { margin: 0; background: #2d251e; color: #f2e5cf; border-radius: 12px; padding: 10px 0; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; overflow: auto; position: relative; }
-.k3-code { max-height: 290px; } .k3-code[hidden], .k3-out[hidden] { display: none; }
+.k3-code { max-height: 25em; } .k3-code[hidden], .k3-out[hidden] { display: none; }
 .k3-code .ln { display: block; padding: 0 14px; border-left: 4px solid transparent; white-space: pre; width: max-content; min-width: 100%; }
 .k3-code .ln.on { background: rgba(217, 154, 18, .24); border-left-color: #e8b53a; }
 .k3-out { padding: 8px 14px; color: #e6d7a8; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 120px; font-size: 13.5px; }
@@ -36,7 +36,7 @@
 .k3-dots { display: flex; gap: 2px; flex-wrap: wrap; } .k3-dots button { width: 26px; height: 32px; border: 0; background: none; padding: 0; cursor: pointer; position: relative; }
 .k3-dots button::after { content: ""; position: absolute; left: 7px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: #c7ae82; } .k3-dots .done::after { background: #7a4b78; } .k3-dots .on::after { background: #d9622b; box-shadow: 0 0 0 3px rgba(217, 98, 43, .28); }
 .k3-hint { margin-left: auto; font-size: 13.5px; color: #6b5844; }
-@container (max-width: 820px) { .k3-grid { grid-template-columns: minmax(0, 1fr); } .k3-stage { height: clamp(340px, 78cqw, 460px); min-height: 340px; } .k3-code { max-height: 230px; } .k3-hint { margin-left: 0; } .k3-tag { font-size: 12px; padding: 2px 7px; } }
+@container (max-width: 820px) { .k3-grid { grid-template-columns: minmax(0, 1fr); } .k3-stage { height: clamp(340px, 78cqw, 460px); min-height: 340px; } .k3-code { max-height: 25em; } .k3-hint { margin-left: 0; } .k3-tag { font-size: 12px; padding: 2px 7px; } }
 
 /* ---- infographics ---- */
 .ki { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; background: #dccaa8; border-radius: 18px; padding: 16px; display: grid; gap: 14px; color: #33281f; font-size: 16px; line-height: 1.45; }
@@ -92,3 +92,10 @@
 /* text and tables in the lessons scroll on their own instead of widening the page */
 .course-kt .prose pre { overflow-x: auto; }
 .course-kt .prose .tbl { display: block; overflow-x: auto; max-width: 100%; }
+.kl input[type=range] { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 6px; background: #cdb488; margin: 10px 0; }
+.kl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #7a4b78; border: 3px solid #f6ead2; cursor: grab; }
+.kl input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #7a4b78; border: 3px solid #f6ead2; cursor: grab; }
+/* names of functions stay in one piece */
+.ki td:first-child code, .ki-list dt code { overflow-wrap: normal; white-space: nowrap; }
+.ki-list div { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+@container (max-width: 560px) { .ki td:first-child code, .ki-list dt code { white-space: normal; overflow-wrap: anywhere; } .ki-list div { grid-template-columns: minmax(0, 1fr); } }
