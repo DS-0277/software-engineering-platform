@@ -340,7 +340,7 @@
 "592ff938da8cf07d":{"out":"2\n{\"ok\":true}"},
 "5952171655751a2c":{"out":"Oslo 120 km, Voss 80 km","results":[{"name":"sorted and joined","pass":true},{"name":"the list stays","pass":true}]},
 "595ad04010cd6ef0":{"out":"blue\nred"},
-"5a50ee6f3e454646":{"out":"25","error":"Unhandled exception:\nAssertion failed: file:///workspace/pad_1/main.dart:2:10\nseats > 0\n\"seats must be positive, got 0\""},
+"5a50ee6f3e454646":{"out":"25","error":"Unhandled exception:\nAssertion failed: main.dart:2:10\nseats > 0\n\"seats must be positive, got 0\""},
 "5a66926b17671ecf":{"out":"1\n2\n3"},
 "5a95510a3c18a1d2":{"out":"8999994\nthe clock ticks"},
 "5af73cd29affd63f":{"out":"","error":"main.dart:2:24: Error: Cannot invoke a non-'const' constructor where a const expression is expected.\nTry using a constructor or factory that is 'const'.\n  const now = DateTime.now();\n                       ^^^"},

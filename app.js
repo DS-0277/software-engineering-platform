@@ -875,7 +875,8 @@
       q.options.forEach(function (text, k) {
         var b = h('button', { class: 'opt', type: 'button' }, [
           h('span', { class: 'letter', text: 'ABCDEF'.charAt(k) }),
-          h('span', { text: text })
+          // an answer is plain text, unless it is marked up as code
+          h('span', /<code>|<br>|&(lt|gt|amp);/.test(text) ? { html: text } : { text: text })
         ]);
         b.addEventListener('click', function () { choose(k); });
         buttons.push(b);
