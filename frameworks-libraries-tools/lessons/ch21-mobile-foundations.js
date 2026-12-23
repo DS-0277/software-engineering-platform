@@ -1,6 +1,6 @@
 // Frameworks, Libraries & Tools · Chapter 21 · Mobile app foundations
 
-var MOBILE_NOTE = '<p class="muted">Swift, Kotlin and Dart don\'t run in a web page, so this part uses a simulated Xcode, Android Studio and VS Code that look and behave like the real ones: an editor, a live preview, a Simulator or Emulator, and real-looking build errors. Change the highlighted parts of the code and watch the phone. Then repeat the same steps in the real tool on your own computer (Xcode needs a Mac; Android Studio runs on macOS, Windows and Linux). Code exercises model each idea in JavaScript.</p>';
+var MOBILE_NOTE = '<p class="muted">Swift and Kotlin don\'t run in a web page, so this part uses a simulated Xcode, Android Studio and VS Code that look and behave like the real ones: an editor, a live preview, a Simulator or Emulator, and real-looking build errors. Change the highlighted parts of the code and watch the phone. Then repeat the same steps in the real tool on your own computer (Xcode needs a Mac; Android Studio runs on macOS, Windows and Linux). Code exercises model each idea in JavaScript.</p>';
 
 window.LESSONS.push({
   id: 'mobileapproaches',

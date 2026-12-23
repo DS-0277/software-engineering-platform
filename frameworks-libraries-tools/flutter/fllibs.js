@@ -48,7 +48,7 @@ class WidgetTester extends ft.LiveWidgetController {
   @override
   Future<void> tap(ft.FinderBase<Element> finder, {int? pointer, int buttons = 1, bool warnIfMissed = true, dynamic kind}) async {
     _one(finder, 'tap');
-    await super.tap(finder, warnIfMissed: false);
+    await super.tap(finder, buttons: buttons, warnIfMissed: false);
     await pump(const Duration(milliseconds: 40));
   }
   Future<void> enterText(ft.FinderBase<Element> finder, String text) async {
