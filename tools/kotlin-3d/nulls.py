@@ -1,5 +1,6 @@
 # Blender pictures for the null-safety infographic
-import sys; sys.path.insert(0,'/tmp/work')
+import os, sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+WORK=os.environ.get('KT3D_WORK','/tmp/kotlin-3d'); os.makedirs(WORK+'/out',exist_ok=True)   # scratch folder for renders
 from kit import *
 import time
 W=lambda c,a='x',r=.55: mat(c,r,wood=a)
@@ -35,7 +36,7 @@ def robot(x,y,s=1,rot=0,look=0,arm=(0,0),eye=0xffd98a):
         m=len(GROUPS['static']); tube([(0,0,0),(0,-.06,-.25),(0,-.2,-.5)],.085,mat('cream',.55)); ball(.13,(0,-.23,-.56),mat('persimmon',.5)); ball(.12,(0,0,0),mat('steel',.4))
         for o in GROUPS['static'][m:]: bpy.context.view_layer.update(); o.matrix_world=Matrix.Translation((sx*.42,0,1.3))@Matrix.Rotation(math.radians(-a),4,'X')@o.matrix_world
     for o in GROUPS['static'][n:]: bpy.context.view_layer.update(); o.matrix_world=Matrix.Translation((x,y,0))@Matrix.Rotation(math.radians(rot),4,'Z')@Matrix.Scale(s,4)@o.matrix_world
-OUT='/tmp/work/out/n-%s.png'; t=time.time()
+OUT=WORK+'/out/n-%s.png'; t=time.time()
 def shot(n,loc,look,lens,w,h,spp=56): cam(loc,look,lens); render(OUT%n,w,h,spp); print(n,round(time.time()-t),flush=True)
 which=sys.argv[1:]
 if 'hero' in which:

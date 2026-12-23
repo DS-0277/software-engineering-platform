@@ -1,4 +1,5 @@
-import sys; sys.path.insert(0,'/tmp/work')
+import os, sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+WORK=os.environ.get('KT3D_WORK','/tmp/kotlin-3d'); os.makedirs(WORK+'/out',exist_ok=True)   # scratch folder for renders
 from kit import *
 import kit, time
 MODE=sys.argv[1]
@@ -25,12 +26,12 @@ def herring(path,w,h,u):
                     e=(m0(q[0],q[3]),m0(q[1],q[2])) if k==0 else (m0(q[0],q[1]),m0(q[3],q[2]))
                     d.line(e,fill=tuple(v+j-9 for v in t),width=2)
     im.save(path)
-herring('/tmp/work/floor.png',2240,1440,34)
+herring(WORK+'/floor.png',2240,1440,34)
 FX,FY=14,9
 def floor():
     me=bpy.data.meshes.new('f'); me.from_pydata([(-7,-5,0),(7,-5,0),(7,4,0),(-7,4,0)],[],[(0,1,2,3)]); uv=me.uv_layers.new(name='UVMap')
     for i,c in enumerate([(0,0),(1,0),(1,1),(0,1)]): uv.data[i].uv=c
-    m=bpy.data.materials.new('floor'); m.use_nodes=True; n=m.node_tree; t=n.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load('/tmp/work/floor.png'); n.links.new(t.outputs[0],n.nodes['Principled BSDF'].inputs['Base Color']); n.nodes['Principled BSDF'].inputs['Roughness'].default_value=.5
+    m=bpy.data.materials.new('floor'); m.use_nodes=True; n=m.node_tree; t=n.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(WORK+'/floor.png'); n.links.new(t.outputs[0],n.nodes['Principled BSDF'].inputs['Base Color']); n.nodes['Principled BSDF'].inputs['Roughness'].default_value=.5
     return link(bpy.data.objects.new('floor',me),m)
 with group('floor'): floor()
 # --- shell: slab, walls, wainscot, window, counters, shelves
@@ -176,7 +177,7 @@ if MODE=='look':
     bx=-1.0
     for n,p in (('barista',(bx,1.5,0)),('head',(bx,1.5,1.62)),('eyes',(bx,1.5,1.62)),('armL',(bx-.42,1.5,1.3)),('armR',(bx+.42,1.5,1.3)),('espresso',(-3.6,-.2,1.22)),('tea',(0,-.2,1.22)),('toast',(3.6,-.2,1.22)),('slices',(3.6,3.2,2.1))):
         for o in GROUPS[n]: o.location+=Vector(p)
-    cam((1.2,-13.2,8.0),(0,.55,1.75),38); t=time.time(); render('/tmp/work/out/look.png',1200,750,40); print('render',time.time()-t); sys.exit()
+    cam((1.2,-13.2,8.0),(0,.55,1.75),38); t=time.time(); render(WORK+'/out/look.png',1200,750,40); print('render',time.time()-t); sys.exit()
 out={'dyn':{}}
 for n in dyn: out['dyn'][n]=dyn_export(n,(0,0,0)); print(n,out['dyn'][n]['tris'])
 for n in dyn:
@@ -196,10 +197,10 @@ for n in ('floor','shell','props'):
     w,h=SIZE[n]; t0=time.time(); res={}
     for key,spp,typ,(d,i,c) in (('light',int(sys.argv[2]),'DIFFUSE',(1,1,0)),('color',4,'DIFFUSE',(0,0,1)),('emit',1,'EMIT',(0,0,0))):
         s.cycles.samples=spp; b.use_pass_direct=bool(d); b.use_pass_indirect=bool(i); b.use_pass_color=bool(c); bpy.ops.object.bake(type=typ)
-        a=np.empty(w*h*4,np.float32); im.pixels.foreach_get(a); np.save(f'/tmp/work/out/{n}_{key}.npy',a.reshape(h,w,4)[::-1].astype(np.float16)); print(n,key,time.time()-t0,flush=True)
+        a=np.empty(w*h*4,np.float32); im.pixels.foreach_get(a); np.save(f'{WORK}/out/{n}_{key}.npy',a.reshape(h,w,4)[::-1].astype(np.float16)); print(n,key,time.time()-t0,flush=True)
     me=o.data; me.calc_loop_triangles(); uvl=me.uv_layers[0].data; V=np.array([v.co for v in me.vertices],np.float32)
     li=np.array([t.loops for t in me.loop_triangles]).reshape(-1); vi=np.array([t.vertices for t in me.loop_triangles]).reshape(-1); uv=np.array([uvl[l].uv for l in li],np.float32)
     K=np.concatenate([vi[:,None],np.round(uv*65535)],1); _,ix,inv=np.unique(K,axis=0,return_index=True,return_inverse=True)
     p=V[vi[ix]]; p=np.stack([p[:,0],p[:,2],-p[:,1]],1).astype(np.float32)
     out['stat'][n]=dict(p=b64(p),u=b64(np.clip(np.round(uv[ix]*65535),0,65535).astype(np.uint16)),i=b64(inv.reshape(-1).astype(np.uint32)),tris=len(li)//3); print(n,len(li)//3,len(ix))
-json.dump(out,open('/tmp/work/out/cafe.json','w'))
+json.dump(out,open(WORK+'/out/cafe.json','w'))

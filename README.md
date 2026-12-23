@@ -1,16 +1,16 @@
 # Software Engineering Platform
 
-An interactive, offline learning platform for software engineering. It opens in a 3D Code Library with a bookshelf for each topic (programming languages, AI, cloud, security and more), and each shelf holds courses. It has four complete courses so far, **JavaScript**, **Python**, **TypeScript** and **SQL**, each beginner to advanced. More languages and topics will follow.
+An interactive, offline learning platform for software engineering. It opens in a 3D Code Library with a bookshelf for each topic (programming languages, AI, cloud, security and more), and each shelf holds courses. It has five complete language courses, **JavaScript**, **Python**, **TypeScript**, **SQL** and **Kotlin**, each beginner to advanced, next to courses on design, AI, cloud, data and tools. More languages and topics will follow.
 
 **Live site: <https://ds-0277.github.io/software-engineering-platform/>**. Click it and you are in the 3D Code Library, nothing to install.
 
 ## How to use
 
-**Online (easiest).** Open <https://ds-0277.github.io/software-engineering-platform/> in any modern browser (Chrome, Edge, Firefox or Safari, on a computer; a mouse or trackpad works best in the 3D room). Pick a section shelf, choose a course and start learning. Courses also have direct links: [JavaScript](https://ds-0277.github.io/software-engineering-platform/javascript/), [Python](https://ds-0277.github.io/software-engineering-platform/python/), [TypeScript](https://ds-0277.github.io/software-engineering-platform/ts/), [SQL](https://ds-0277.github.io/software-engineering-platform/sql/). The site updates by itself every time a change is merged into `main`.
+**Online (easiest).** Open <https://ds-0277.github.io/software-engineering-platform/> in any modern browser (Chrome, Edge, Firefox or Safari, on a computer; a mouse or trackpad works best in the 3D room). Pick a section shelf, choose a course and start learning. Courses also have direct links: [JavaScript](https://ds-0277.github.io/software-engineering-platform/javascript/), [Python](https://ds-0277.github.io/software-engineering-platform/python/), [TypeScript](https://ds-0277.github.io/software-engineering-platform/ts/), [SQL](https://ds-0277.github.io/software-engineering-platform/sql/), [Kotlin](https://ds-0277.github.io/software-engineering-platform/kotlin/). The site updates by itself every time a change is merged into `main`.
 
 **Offline on your own computer.**
 1. Get a copy: click **Code > Download ZIP** on GitHub and unzip it, or run `git clone https://github.com/DS-0277/software-engineering-platform.git`.
-2. Open it: double-click `index.html` (any computer) or `Software Engineering Platform.app` (Mac). Both take you into the 3D Code Library. Each course also has its own folder with its own `index.html` to open it directly: `javascript/`, `python/`, `typescript/`, `sql/`. (The old `ts/` address still works and forwards to `typescript/`.) No install and no internet needed.
+2. Open it: double-click `index.html` (any computer) or `Software Engineering Platform.app` (Mac). Both take you into the 3D Code Library. Each course also has its own folder with its own `index.html` to open it directly: `javascript/`, `python/`, `typescript/`, `sql/`, `kotlin/`. (The old `ts/` address still works and forwards to `typescript/`.) No install and no internet needed.
 3. Get updates: run `git pull` inside the folder (or download the ZIP again).
 
 **Your progress** (finished lessons, quiz answers, your code) is saved in the browser you use, so the live site and a downloaded copy keep separate progress.
@@ -76,6 +76,20 @@ It has 11 chapters and 57 lessons: Foundations; Working with Values (text, numbe
 
 Lessons live in `sql/lessons/chN-*/NN-*.js`, with SQL written as `` sql`...` ``. After adding a lesson file, run `node tools/sql-index.js` and add the lesson id to `sql/lessons/chapters.js`. `node tests/verify-sql.js` runs every example, solution and starter on both engines (`SQL_ENGINES=sqlite` for a quicker run).
 
+## The Kotlin course
+
+`kotlin/index.html` opens the **Kotlin Complete Course**, beginner to advanced, with the same lesson flow (Learn, Practice, Quiz, Project), dashboard, progress saving, final exam and Playground.
+
+It has 16 chapters and 96 lessons: Getting Started; Decisions, Loops and Functions; Null Safety; Classes and Objects; Modelling with Types (sealed types, value classes, delegation); Lambdas and Functional Kotlin; Collections and Sequences; Generics and the Type System; The Advanced Toolkit (operators, builders, context parameters, reflection, code generation); Coroutines; Flow; Java Interop and Libraries (Gradle, JSON, files, time); Testing and Quality; Kotlin in the Real World (Compose, Ktor, Multiplatform, command-line tools); Capstone Projects (six); and Interview Prep. The final exam has 60 questions.
+
+- **The real compiler, offline.** Code is compiled by Kotlin 2.5.0 itself, packed into `kotlin/vendor/` (see the README there for sources and licences) together with the standard library, kotlinx.coroutines and kotlin.test. The first run in a lesson takes a few seconds while the compiler starts. It needs a current browser with WebAssembly garbage collection. It is tested in Chromium (Chrome, Edge); older versions of Firefox and Safari cannot run the code.
+- **A virtual clock.** `delay` keeps the right order but takes no real time.
+- **What cannot run in a browser** (Android, Ktor servers, the serialization plugin, `java.*`) is shown as read-only code with its output.
+- Pictures, labs and 3D scenes live in `kotlin/visuals/`: `ktinfo.js` (infographics written as data), `ktlab.js` (2D labs), `kt3d.js` (3D labs) and one `chNN.js` per chapter. The rooms, figures and pictures were made in Blender with the scripts in `tools/kotlin-3d/`.
+- **Checks.** `node tests/verify-kotlin.js` compiles and runs every example, solution and prediction. It needs Node 22 or newer to compile. Results are stored in `tests/kotlin-verified.json`, so an older Node (as on GitHub) checks that every program is unchanged since it last passed. `node tests/verify-kotlin-visuals.js` opens the lessons at six widths and fails if any text overlaps or leaves its box.
+
+After adding a lesson or visual file, run `node tools/kotlin-index.js` and add the lesson id to `kotlin/lessons/chapters.js`.
+
 ## The Software Architecture course
 `software-architecture/index.html` opens **Software Architecture**, course 1 of 2 on the "System Design and Software Architecture" shelf (System Design follows). It teaches how to shape a system: qualities, styles, decisions and trade-offs. All 12 chapters are ready (Foundations; Quality Attributes; Modularity and Components; Single-Deployment Styles; Distributed Styles; Domain-Driven Design for Architects; Communication and Integration; Security Architecture; Documenting and Deciding; Architecture Case Studies; Architecture Interviews and Career; Capstone Projects), plus a final exam.
 
@@ -115,10 +129,11 @@ Lessons live in `sql/lessons/chN-*/NN-*.js`, with SQL written as `` sql`...` ``.
 - `python/` - the Python course: `index.html`, `pyrunner.js` (starts Python in a worker), `sandbox.js` (the Python side: output, input, checks, friendly errors), `lessons/`, `visuals/`, `vendor/pyodide/`
 - `typescript/` - the TypeScript course: `index.html`, `tsengine.js` (type-check and compile), `tsrunner.js` (runs it in a worker), `lessons/`, `visuals/`, `vendor/`
 - `sql/` - the SQL course: `index.html`, `sqlcore.js` (runs SQL and checks on either engine), `sqlrunner.js` (the worker, Tables panel and engine switch), `resolve.js` (picks each lesson's SQLite or PostgreSQL version), `data/`, `lessons/`, `visuals/`, `vendor/`
+- `kotlin/` - the Kotlin course: `index.html`, `ktengine.js` (compile and run), `ktrunner.js` (the worker), `lessons/`, `visuals/`, `vendor/`
 - `design-kit/` - shared design canvas, simulator, 3D lab and design exercise kinds; `software-architecture/` and `system-design/` - the two design courses: `index.html`, `lessons/`, `visuals/`
-- `tools/` - `design-index.js` (updates the design courses' script lists), `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `typescript-index.js` (updates the TypeScript course's script list), `build-sqlite.js` and `build-pglite.js` (pack the SQL engines), `sql-index.js` (updates the SQL course's script list)
+- `tools/` - `design-index.js` (updates the design courses' script lists), `build-pyodide.js` (packs Pyodide), `python-index.js` (updates the Python course's script list), `build-typescript.js` (packs the TypeScript compiler), `typescript-index.js` (updates the TypeScript course's script list), `build-sqlite.js` and `build-pglite.js` (pack the SQL engines), `sql-index.js` (updates the SQL course's script list), `kotlin-index.js` (updates the Kotlin course's script list), `kotlin-3d/` (Blender scripts for the Kotlin course)
 - `.github/workflows/` - `verify.yml` runs the tests on every pull request; `pages.yml` runs them on every merge to `main` and then publishes the site to GitHub Pages
-- `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in all four courses (Python with real Python, by `tests/verify-python.js`; TypeScript with the real compiler, by `tests/verify-typescript.js`; SQL on real SQLite and PostgreSQL, by `tests/verify-sql.js`)
+- `tests/verify.js` - run `node tests/verify.js` to check every solution passes and every starter fails, in all language courses (Python with real Python, by `tests/verify-python.js`; TypeScript with the real compiler, by `tests/verify-typescript.js`; SQL on real SQLite and PostgreSQL, by `tests/verify-sql.js`; Kotlin with the real compiler, by `tests/verify-kotlin.js`)
 
 ## Adding a course to the library
 Choosing a ready course hands you its book: walk to any free seat (marked with a small seat pin) and click it to sit down, and the course opens. In the course, **Return Book** (top of the sidebar) takes you back to your seat; carry the book to its shelf (it has a book marker) and click the shelf to put it back before choosing another. The **EXIT** sign over the front doors leads back to the welcome screen. The students live in `library/people.js` (faces, hands, walking, sitting, and they stop to look at you; you cannot walk through them). Each bookshelf is a section (for example "Programming Languages & Other Languages"); clicking it lists the courses on it. Put the new course in its own folder with an `index.html`, then in `library/courses.js` add it to its section's `courses` list with `ready: true` and `href` (for example `'../python/index.html'`). The room has 18 shelves, one per section, numbered clockwise from the back-left corner; to add more sections, add slots to `SLOTS` in `library/room.js`.
