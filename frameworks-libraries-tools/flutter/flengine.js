@@ -166,11 +166,14 @@
     var main = parts.filter(function (p) { return /(^|\n)\s*(?:Future\s*<\s*void\s*>|Future|void)?\s*\bmain\s*\(/.test(p.text.replace(/\/\*[\s\S]*?\*\//g, '')); })[0];
     if (!main && !problem) problem = 'Nothing ran, because there is no main function. Add: void main() => runApp(const MyApp());';
     var where = main ? main.name : 'main.dart', imports = [], head = '';
-    tests = String(tests || '').replace(/^[ \t]*import[ \t]+[^\n]+$/gm, function (l) { imports.push(l.trim()); return ''; });
+    tests = String(tests || '').replace(/^[ \t]*import[ \t]+[^\n]+$/gm, function (l) { imports.push(l.trim().replace('package:shared_preferences/shared_preferences.dart', 'package:course/_prefs.dart')); return ''; });
+    // helper classes of the checks, such as fakes, move out of the function around the checks
+    var classes = [];
+    tests = tests.replace(/^class [^\n]*\}[ \t]*$|^class [\s\S]*?^\}[ \t]*$/gm, function (c) { classes.push(c); return ''; });
     if (tests.trim()) {
       head = "import 'package:flutter/widgets.dart';\nimport 'package:material_ui/material_ui.dart';\nimport 'package:course/_test.dart' hide test, testWidgets, group, setUp, tearDown;\n" +
         parts.filter(function (p) { return !/^\s*part of\b/m.test(p.text); }).map(function (p) { return "import 'package:course/" + p.name + "';\n"; }).join('') + imports.join('\n');
-      files['lib/_checks.dart'] = head + "\nconst source = r'''\n" + code.replace(/'''/g, '"""') + "\n''';\nvoid checks() {\n" + tests + '\n}\n';
+      files['lib/_checks.dart'] = head + "\nconst source = r'''\n" + code.replace(/'''/g, '"""') + "\n''';\nvoid checks() {\n" + tests + '\n}\n' + classes.join('\n');
     }
     files['lib/_test.dart'] = window.FL_LIBS.test;
     files['lib/_prefs.dart'] = window.FL_LIBS.prefs;

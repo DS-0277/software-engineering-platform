@@ -45,7 +45,7 @@ async function verifyFlutter() {
     const key = hash(task.code, task.tests || '');
     if (task.shot) shots.add(task.shot);
     const haveShot = !task.shot || fs.existsSync(path.join(SHOTS, task.shot + '.jpg'));
-    if (old[key] && haveShot && !recheck) { record[key] = old[key]; judge(old[key]); return; }
+    if (old[key] && !(old[key].error && !task.mayFail) && haveShot && !recheck) { record[key] = old[key]; judge(old[key]); return; }
     jobs.push({ label, task, key, judge });
   }
   const passed = (r) => !r.error && r.results.length && r.results.every((x) => x.pass);
@@ -71,7 +71,7 @@ async function verifyFlutter() {
         const bad = (r.logs || []).filter((c) => c.type === 'error');
         if (bad.length && !x.allowErrors) fail(`${x.id}: the solution shows an error: ${bad[0].text.slice(0, 700)}`);
       });
-      add(`${x.id} starter`, { code: x.starter, tests: x.tests, device: x.device }, (r) => {
+      add(`${x.id} starter`, { code: x.starter, tests: x.tests, device: x.device, mayFail: x.starterError }, (r) => {
         if (passed(r)) fail(`${x.id}: the starter already passes every check`);
         if (r.error && !x.starterError) fail(`${x.id}: the starter does not run: ${r.error.slice(0, 700)}`);
       });
@@ -105,7 +105,9 @@ async function verifyFlutter() {
           if (/took|did not finish/.test(r.error || '')) { fail(`${j.label}: ${r.error}`); continue; }
           record[j.key] = { results: r.results, logs: r.logs.filter((x) => x.type === 'error').slice(0, 3) };
           if (r.error) record[j.key].error = r.error;
+          const before = failures;
           j.judge(record[j.key]);
+          if (failures > before) delete record[j.key];   // only good results are kept
           if (standalone && ++n % 10 === 0) console.log(`  ${n} of ${total}`);
         }
         await page.close();
