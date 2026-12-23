@@ -67,5 +67,11 @@ window.CHAPTERS = [
     title: 'Flow',
     summary: 'Values that keep coming: cold and hot flows, operators that know about time, and a search box built like in a real app.',
     lessons: ['cold-flows', 'flow-operators', 'flow-context', 'hot-flows', 'combining-flows']
+  },
+  {
+    id: 'java-libraries',
+    title: 'Java Interop and Libraries',
+    summary: 'Work with Java in both directions, build with Gradle, and use the libraries every project needs: JSON, files and time.',
+    lessons: ['calling-java', 'called-from-java', 'gradle-kotlin', 'serialization', 'files', 'time']
   }
 ];

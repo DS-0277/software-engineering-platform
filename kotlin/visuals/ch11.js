@@ -148,7 +148,7 @@ plates().collectLatest { dry(it) }`, start: ['Drop everything', 'Each new plate 
     function draw() {
       code.innerHTML = highlightCode('typed' + (on.debounce ? '\n    .debounce(300)' : '') + (on.distinct ? '\n    .distinctUntilChanged()' : '') + '\n    .' + (on.latest ? 'flatMapLatest' : 'flatMapMerge') + ' { find(it) }\n    .collect { show(it) }', 'kotlin');
       var wrong = shown && shown !== field.value.trim() && !running.length && !wait;
-      res.innerHTML = shown ? '<b>Results for "' + escapeHtml(shown) + '"</b><p style="margin:.3em 0 0">' + (wrong ? 'But the box says "' + escapeHtml(field.value) + '". An old answer came last.' : 'Three things about ' + escapeHtml(shown) + '.') + '</p>' : '<b>No results yet</b>';
+      res.innerHTML = shown ? '<b>Results for "' + esc(shown) + '"</b><p style="margin:.3em 0 0">' + (wrong ? 'But the box says "' + esc(field.value) + '". An old answer came last.' : 'Three things about ' + esc(shown) + '.') + '</p>' : '<b>No results yet</b>';
       res.style.borderColor = wrong ? '#a83422' : '';
       stats.innerHTML = '<span class="kl-var">requests: <b>' + sent + '</b></span><span class="kl-var">cancelled: <b>' + stale + '</b></span>';
       if (wrong) goals.done(0);

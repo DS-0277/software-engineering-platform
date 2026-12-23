@@ -98,4 +98,12 @@
   v('flow-context', 'conflate and collectLatest', 'belt-3d', 'The belt that backs up', 'The same plates, four ways to deal with a slow collector.');
   v('hot-flows', 'Which one?', 'hot-or-cold', 'Hot or cold?');
   v('combining-flows', 'All together', 'search-box', 'The search box', 'Type fast without any operator first. Then switch them on one by one.');
+
+  // Chapter 12: Java interop and libraries
+  v('calling-java', 'Names, nulls', 'java-side', 'Java and Kotlin, side by side');
+  v('called-from-java', 'More things to know', 'jvm-switchboard', 'The annotation switchboard', 'Switch the annotations on and watch what a Java programmer has to write.');
+  v('gradle-kotlin', 'Tasks: only', 'build-line-3d', 'The build line');
+  v('serialization', 'Sealed types', 'pack-3d', 'Pack and unpack');
+  v('files', 'Folders', 'file-recipes', 'File recipes');
+  v('time', 'Taking apart', 'duration-lab', 'The duration calculator', 'Turn the knobs and watch the same duration in different clothes.');
 })();
