@@ -294,7 +294,7 @@
   var DOCATCH = 'do { products = try await api.menu(); errorText = nil } catch { errorText = "Can\'t load the menu" }';
   FWIDE.labs.push({
     id: 'xcode-menu', lesson: 'swiftuidata', kicker: 'Simulated Xcode · lists and networking', title: 'A menu that survives a tunnel',
-    brief: 'The menu loads from the bakery\'s API and opens a detail screen. Use the Simulator\'s network switch to test offline, then fix a crash and a list that shows the wrong croissant.',
+    brief: 'The menu loads from the bakery\'s API and opens a detail screen. Use the network switch below the phone to test offline, then fix a crash and a list that shows the wrong croissant.',
     ide: 'xcode', project: 'Bakery', device: 'iPhone 17',
     files: [
       { name: 'MenuScreen.swift', code: [
@@ -355,7 +355,7 @@
       }
     },
     screen: function (s) {
-      var net = '<button class="ph-btn text" data-tap="net" style="font-size:11px">Simulator network: ' + (s.offline ? 'OFFLINE · turn on' : 'online · turn off') + '</button>';
+      var net = '<button class="ph-btn text" data-tap="net" style="font-size:11px">Phone network: ' + (s.offline ? 'OFFLINE · turn on' : 'online · turn off') + '</button>';
       if (s.crashed) return '<div class="ph-status"></div><div class="ph-body" style="justify-content:center;text-align:center"><div class="ph-big" style="font-size:30px">✕</div><b>Bakery quit</b><span class="ph-muted">Look at the console in Xcode.</span>' + net + '</div>';
       var list = s.running ? s.products : MENU, dup = s.v.forEach !== 'products';
       if (s.open) return '<div class="ph-status"></div><div class="ph-body"><button class="ph-btn text" data-tap="back" style="text-align:left;width:auto">‹ Menu</button><div class="ph-img">🥐</div><b style="font-size:18px">' + E(s.open.name) + '</b><span>' + E(s.open.detail) + '</span><b>' + E(s.open.price) + '</b></div>';
