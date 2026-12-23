@@ -167,7 +167,7 @@ fun main() {
 }`,
       tests: kt`
 test("both of them") { assertEquals("camera ready, radio ready", Phone().status()) }
-test("uses super") { assertTrue("super<" in source, "Call the original versions with super&lt;Name>.") }`
+test("uses super") { assertTrue("super<" in source, "Call the original versions with super<Name>.") }`
     }
   ],
   quiz: [

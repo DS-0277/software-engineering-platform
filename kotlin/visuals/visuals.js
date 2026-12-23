@@ -72,4 +72,13 @@
   v('projections', 'Which do I write', 'projection-sheet', 'What may I do with this list?');
   v('reified', 'inline and reified', 'label-3d', 'The label that survives');
   v('any-unit-nothing', 'The bottom of the tree', 'type-tree', 'The type tree');
+
+  // Chapter 9: The Advanced Toolkit
+  v('operators', 'Comparing and looping', 'operator-table', 'The operator table');
+  v('receivers', 'Rooms inside rooms', 'whose-room-3d', 'Whose room is this?');
+  v('type-safe-builders', 'DslMarker: close', 'menu-builder', 'The menu builder', 'Switch parts on and off and watch code and menu change.');
+  v('context-parameters', 'Checked before', 'shared-toolbox-3d', 'The shared toolbox');
+  v('annotations', 'Contracts: help', 'annotation-map', 'The annotation map');
+  v('reflection', 'What it costs', 'reflection-sheet', 'What can you find out?');
+  v('code-generation', 'Compiler plugins', 'code-printer-3d', 'The code printer');
 })();

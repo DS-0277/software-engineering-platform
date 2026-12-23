@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'Generics and the Type System',
     summary: 'Code for any type that still knows its type: bounds, in and out, types that survive, and the edges of the type tree.',
     lessons: ['generics', 'variance', 'projections', 'reified', 'any-unit-nothing']
+  },
+  {
+    id: 'toolkit',
+    title: 'The Advanced Toolkit',
+    summary: 'Operators, receivers, builders, contexts, annotations, reflection and generated code: how Kotlin libraries get their charm.',
+    lessons: ['operators', 'receivers', 'type-safe-builders', 'context-parameters', 'annotations', 'reflection', 'code-generation']
   }
 ];
