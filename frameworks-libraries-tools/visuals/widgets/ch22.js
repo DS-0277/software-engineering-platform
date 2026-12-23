@@ -96,7 +96,7 @@
   });
 
   // ---- 22.5 navigation path
-  add('swiftuidata', 'fw-nav-path', 'Drive a NavigationStack from its path', 'How it works', function (host) {
+  add('sw-navigation', 'fw-nav-path', 'Drive a NavigationStack from its path', 'How it works', function (host) {
     var w = box(host, '<div class="row"><button type="button" data-a="product">Tap "Croissant"</button><button type="button" data-a="reviews">Tap "Reviews"</button><button type="button" data-a="back">‹ Back</button><button type="button" data-a="root">Pop to root</button><button type="button" class="primary" data-a="link">Open bakery://product/12/reviews</button></div>' +
       '<div class="be-pipe be-stack"></div><pre class="be-raw be-code"></pre><p class="be-sum"></p>');
     var path = [], msg = '';

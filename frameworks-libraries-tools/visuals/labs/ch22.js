@@ -16,7 +16,7 @@
   FWIDE.labs.push({
     id: 'xcode-errors', lesson: 'xcodetour', kicker: 'Simulated Xcode · build, preview, debug', title: 'Fix the build, then catch the crash in a preview',
     brief: 'A profile header that does not build yet. Read the error in the editor and the issue navigator, fix it, then use a second preview to find the crash waiting for guest users before you run the app.',
-    ide: 'xcode', project: 'Bakery', device: 'iPhone 16', startsBroken: true,
+    ide: 'xcode', project: 'Bakery', device: 'iPhone 17', startsBroken: true,
     files: [
       { name: 'ProfileHeader.swift', code: [
         'import SwiftUI',
@@ -66,7 +66,7 @@
     onRun: function (s) { s.user = null; s.crashed = false; },
     tap: function (s, a) {
       if (a === 'ana' || a === 'guest') {
-        if (a === 'guest' && s.v.nick.indexOf('!') > 0) { s.crashed = true; s.running = false; return; }
+        if (a === 'guest' && s.v.nick.indexOf('!') > 0) { s.crashed = true; return; }
         s.user = a; if (a === 'guest') s.guestOk = true;
       }
       if (a === 'signout') s.user = null;
@@ -84,8 +84,9 @@
       if (!s.user) return '<div class="ph-status"></div><div class="ph-nav">Welcome</div><div class="ph-body" style="gap:10px;padding-top:30px"><button class="ph-btn" data-tap="ana">Sign in as Ana</button><button class="ph-btn alt" data-tap="guest">Continue as guest</button></div>';
       return '<div class="ph-status"></div><div class="ph-nav">Profile</div><div class="ph-body">' + header(s.user) + '<button class="ph-btn text" data-tap="signout">Sign out</button></div>';
     },
+    vars: function (s) { var g = s.crashed || s.user === 'guest'; return s.crashed || s.user ? { 'user.id': g ? 0 : 42, 'user.nickname': g ? null : 'Ana B', 'product.name': 'Croissant', 'product.price': 2.4 } : {}; },
+    crash: function (s) { return s.crashed ? { line: 9, msg: 'Fatal error: Unexpectedly found nil while unwrapping an Optional value', stack: ['ProfileHeader.body.getter at ProfileHeader.swift:9', 'ViewBodyAccessor.updateBody', 'BakeryApp.main'] } : null; },
     log: function (s) {
-      if (s.crashed) return ['Thread 1: Fatal error: Unexpectedly found nil while unwrapping an Optional value', '(lldb) po user', '▿ User', '  - id : 0', '  - nickname : nil'];
       if (s.running && s.user) return ['Signed in: ' + s.user];
       return [];
     },
@@ -101,7 +102,7 @@
   FWIDE.labs.push({
     id: 'xcode-layout', lesson: 'swiftuiviews', kicker: 'Simulated Xcode · canvas preview', title: 'Lay out a product row',
     brief: 'The designer wants a row: a small square photo on the left, the name and price next to it, a + button at the right edge, and a soft orange background that includes the padding. Change the code and watch the canvas; no need to run.',
-    ide: 'xcode', project: 'Bakery', device: 'iPhone 16',
+    ide: 'xcode', project: 'Bakery', device: 'iPhone 17',
     files: [
       { name: 'ProductRow.swift', code: [
         'import SwiftUI',
@@ -219,7 +220,7 @@
   FWIDE.labs.push({
     id: 'xcode-binding', lesson: 'swiftuistate', kicker: 'Simulated Xcode · state', title: 'Wire a quantity stepper',
     brief: 'A product screen owns a quantity, and a reusable stepper should change it. Make it build, find the out-of-sync bug in the canvas (previews are interactive), then fix it so the button follows the stepper.',
-    ide: 'xcode', project: 'Bakery', device: 'iPhone 16', startsBroken: true,
+    ide: 'xcode', project: 'Bakery', device: 'iPhone 17', startsBroken: true,
     files: [
       { name: 'ProductScreen.swift', code: [
         'import SwiftUI',
@@ -293,8 +294,8 @@
   var DOCATCH = 'do { products = try await api.menu(); errorText = nil } catch { errorText = "Can\'t load the menu" }';
   FWIDE.labs.push({
     id: 'xcode-menu', lesson: 'swiftuidata', kicker: 'Simulated Xcode · lists and networking', title: 'A menu that survives a tunnel',
-    brief: 'The menu loads from the bakery\'s API and opens a detail screen. Use the Simulator\'s network switch to test offline, then fix a crash and a list that shows the wrong croissant.',
-    ide: 'xcode', project: 'Bakery', device: 'iPhone 16',
+    brief: 'The menu loads from the bakery\'s API and opens a detail screen. Use the network switch below the phone to test offline, then fix a crash and a list that shows the wrong croissant.',
+    ide: 'xcode', project: 'Bakery', device: 'iPhone 17',
     files: [
       { name: 'MenuScreen.swift', code: [
         'import SwiftUI',
@@ -354,7 +355,7 @@
       }
     },
     screen: function (s) {
-      var net = '<button class="ph-btn text" data-tap="net" style="font-size:11px">Simulator network: ' + (s.offline ? 'OFFLINE · turn on' : 'online · turn off') + '</button>';
+      var net = '<button class="ph-btn text" data-tap="net" style="font-size:11px">Phone network: ' + (s.offline ? 'OFFLINE · turn on' : 'online · turn off') + '</button>';
       if (s.crashed) return '<div class="ph-status"></div><div class="ph-body" style="justify-content:center;text-align:center"><div class="ph-big" style="font-size:30px">✕</div><b>Bakery quit</b><span class="ph-muted">Look at the console in Xcode.</span>' + net + '</div>';
       var list = s.running ? s.products : MENU, dup = s.v.forEach !== 'products';
       if (s.open) return '<div class="ph-status"></div><div class="ph-body"><button class="ph-btn text" data-tap="back" style="text-align:left;width:auto">‹ Menu</button><div class="ph-img">🥐</div><b style="font-size:18px">' + E(s.open.name) + '</b><span>' + E(s.open.detail) + '</span><b>' + E(s.open.price) + '</b></div>';
@@ -387,7 +388,7 @@
     init: function () { return { listed: false, tested: false, failed: false, fixed: false, green: false, bumped: false, dupSeen: false, shipped: false }; },
     commands: [
       { re: /^xcodebuild -list$/, help: 'xcodebuild -list', run: function (s) { s.listed = true; return 'Information about project "Bakery":\n    Targets:\n        Bakery\n        BakeryTests\n        BakeryUITests\n\n    Build Configurations:\n        Debug\n        Release\n\n    Schemes:\n        Bakery'; } },
-      { re: /^xcodebuild test -scheme Bakery(?: -destination .+)?$/, help: 'xcodebuild test -scheme Bakery -destination \'platform=iOS Simulator,name=iPhone 16\'', run: function (s) {
+      { re: /^xcodebuild test -scheme Bakery(?: -destination .+)?$/, help: 'xcodebuild test -scheme Bakery -destination \'platform=iOS Simulator,name=iPhone 17\'', run: function (s) {
         s.tested = true;
         if (!s.fixed) { s.failed = true; return { out: 'Test Suite \'BakeryTests\' started\n◇ Test "Basket total" started.\n✔ Test "Basket total" with argument (1, 2.4) passed\n✔ Test "Basket total" with argument (3, 7.2) passed\n✘ Test "Basket total" with argument (12, 25.92) recorded an issue at BasketTests.swift:9:5:\n    Expectation failed: (basket.total → 28.8) == (expected → 25.92)\n✔ Test "Empty basket" passed\n✘ 1 test failed after 0.21 seconds with 1 issue.\n\n** TEST FAILED **', err: true }; }
         s.green = true; return '✔ Test "Basket total" with 3 arguments passed\n✔ Test "Empty basket" passed\n✔ Test "Checkout UI" passed (UI test, 6.4 s)\n✔ All 4 tests passed after 6.71 seconds.\n\n** TEST SUCCEEDED **';
@@ -407,7 +408,7 @@
       { text: 'Fix the discount and get all tests passing', done: function (s) { return s.green; } },
       { text: 'Ship build 231 to TestFlight', done: function (s) { return s.shipped; } }
     ],
-    solution: ['xcodebuild -list', 'xcodebuild test -scheme Bakery -destination \'platform=iOS Simulator,name=iPhone 16\'', 'cat Sources/Basket.swift', 'fix discount', 'xcodebuild test -scheme Bakery', 'fastlane beta', 'agvtool next-version -all', 'fastlane beta'],
+    solution: ['xcodebuild -list', 'xcodebuild test -scheme Bakery -destination \'platform=iOS Simulator,name=iPhone 17\'', 'cat Sources/Basket.swift', 'fix discount', 'xcodebuild test -scheme Bakery', 'fastlane beta', 'agvtool next-version -all', 'fastlane beta'],
     panel: function (s) {
       return '<h5>Tests</h5><div class="files">' + (!s.tested ? '<span>not run</span>' : s.green ? '<span class="stg">4 passed</span>' : '<span class="bad">1 failing</span>') + '</div>' +
         '<h5>Build</h5><div class="files"><span class="' + (s.bumped ? 'stg' : '') + '">2.3.1 (' + (s.bumped ? 231 : 230) + ')</span>' + (s.dupSeen && !s.bumped ? '<span class="bad">230 already uploaded</span>' : '') + '</div>' +
