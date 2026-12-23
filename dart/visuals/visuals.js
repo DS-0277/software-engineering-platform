@@ -73,4 +73,11 @@
   v('lazy', 'When toList?', 'lazy-lines-3d', 'Lazy or eager?', 'The same machine twice. Count how often it runs.');
   v('generators', 'Endless is fine', 'yield-stepper', 'Step through a generator', 'Reader and generator take turns.');
   v('unmodifiable', 'A weak point', 'who-can-change', 'Who can change the list?');
+
+  // Chapter 9: Generics
+  v('generics', 'Several, and nested', 'type-slots', 'The type slot machine', 'Fill the box with a type, a value and an action. Which combinations does the compiler accept?');
+  v('bounds', 'With or without null', 'bounds-sheet', 'How much may T be?');
+  v('variance', 'Functions: the other way round', 'wrong-cargo-3d', 'The wrong cargo', 'A wagon for whole numbers gets a more general name. Then somebody loads a 2.5.');
+  v('reified', 'Working with T', 'label-survives-3d', 'The label that survives', 'A guard reads labels while the program runs.');
+  v('special-types', 'The whole family', 'type-tree', 'The family of all types');
 })();

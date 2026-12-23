@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'Collections',
     summary: 'Lists, sets and maps, how to build and transform them, and why much of it happens only on demand.',
     lessons: ['lists', 'sets-maps', 'building', 'transforming', 'lazy', 'generators', 'unmodifiable']
+  },
+  {
+    id: 'generics',
+    title: 'Generics',
+    summary: 'Code that works for every type and still checks everything, and the special types at both ends of the family.',
+    lessons: ['generics', 'bounds', 'variance', 'reified', 'special-types']
   }
 ];
