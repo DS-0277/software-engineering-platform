@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Records and Patterns',
     summary: 'Bundling values without a class, taking them apart again, and switches that the compiler checks for completeness.',
     lessons: ['records', 'destructuring', 'switch', 'pattern-kinds', 'container-patterns', 'sealed', 'if-case']
+  },
+  {
+    id: 'functions-as-values',
+    title: 'Functions as Values',
+    summary: 'Passing functions around: lambdas, closures, tear-offs, callable objects and your own operators.',
+    lessons: ['function-types', 'closures', 'tear-offs', 'typedefs-callables', 'operators']
   }
 ];

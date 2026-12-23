@@ -10,3 +10,6 @@
 .course-dt .prose pre { overflow-x: auto; }
 .course-dt .prose .tbl { display: block; overflow-x: auto; max-width: 100%; }
 .course-dt .static-code pre { padding-top: 46px; }
+
+/* An annotated program in a narrow column: the notes go below the code. */
+.ki-cols .ki-anat { grid-template-columns: minmax(0, 1fr); }

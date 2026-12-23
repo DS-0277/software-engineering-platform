@@ -57,4 +57,11 @@
   v('container-patterns', 'Nested', 'sorting-office-3d', 'The sorting office', 'Patterns decide where each parcel goes. Then two lines swap places.');
   v('sealed', 'Result: it worked', 'missing-case', 'Who is missing?', 'Add and remove cases, let the family grow, and watch the compiler count.');
   v('if-case', 'JSON in one breath', 'json-matcher', 'Does it fit?', 'Choose data and a pattern. The checks run one after the other.');
+
+  // Chapter 7: Functions as Values
+  v('function-types', 'Functions that return', 'function-anatomy', 'How to read a function type');
+  v('closures', 'The variable, not a copy', 'closure-suitcase-3d', 'The closure suitcase', 'What a function carries when it leaves home, and what two functions share.');
+  v('tear-offs', 'When not to', 'tear-off-builder', 'Tear it off', 'Seven lambdas. Some of them are not needed.');
+  v('typedefs-callables', 'Which one?', 'four-callables', 'Four things you can call');
+  v('operators', 'The type of the right side', 'operator-bench', 'The operator bench', 'Add operators to a class, take them away, and see what the compiler says.');
 })();
