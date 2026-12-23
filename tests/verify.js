@@ -232,11 +232,16 @@ async function checkTask(task, label) {
     const libWin = {};
     new Function('window', fs.readFileSync(path.join(root, 'library', 'courses.js'), 'utf8'))(libWin);
     let ready = 0;
+    const pages = fs.readFileSync(path.join(root, '.github', 'workflows', 'pages.yml'), 'utf8');
+    const published = (pages.match(/(?:cp -r |for d in )[^\n;]+/g) || []).join(' ').split(/\s+/);
     for (const section of libWin.LIBRARY_SECTIONS || []) {
       for (const c of section.courses || []) {
         if (!c.ready) continue;
         ready++;
         if (!c.href || !fs.existsSync(path.join(root, 'library', c.href))) fail(`library course ${c.title}: ${c.href} does not exist`);
+        // the live site only holds the folders the Pages workflow copies, so each course must be listed there
+        const folder = String(c.href).split('/')[1];
+        if (published.indexOf(folder) === -1) fail(`library course ${c.title}: ${folder}/ is not copied to the live site by .github/workflows/pages.yml`);
       }
     }
     // the TypeScript course moved from ts/ to typescript/; the old address must keep forwarding
