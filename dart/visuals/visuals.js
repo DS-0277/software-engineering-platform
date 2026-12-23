@@ -118,4 +118,9 @@
   v('fakes-mocks', 'Which one', 'stand-ins', 'Who may play the part?');
   v('style-analysis', 'Small habits', 'tidy-code', 'Tidy up', 'Click on a hint to repair it, or let the tools do it.');
   v('performance', 'Memory', 'slow-places', 'Where does the time go?');
+  // Chapter 15: Dart in the Real World
+  v('cli', 'Exit codes', 'station-terminal', 'The station terminal', 'A small tool to play with. Type a command or press one of the buttons.');
+  v('server', 'Routes', 'request-journey-3d', 'The journey of a request', 'Through all layers and back again. Then without a ticket, and with two lines swapped.');
+  v('web-dart', 'What is different on the web', 'web-bridge', 'Dart and the browser');
+  v('ffi', 'Let ffigen write it', 'ffi-map', 'A call to C');
 })();

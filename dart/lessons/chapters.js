@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'Testing and Quality',
     summary: 'Tests that run in seconds, a clock you can wind, stand-ins, tidy code, and finding the slow place.',
     lessons: ['testing', 'testing-async', 'fakes-mocks', 'style-analysis', 'performance']
+  },
+  {
+    id: 'real',
+    title: 'Dart in the Real World',
+    summary: 'Tools for the terminal, a server, the browser, and libraries written in C.',
+    lessons: ['cli', 'server', 'web-dart', 'ffi']
   }
 ];
