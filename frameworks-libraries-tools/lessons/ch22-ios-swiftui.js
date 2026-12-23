@@ -1,118 +1,6 @@
 // Frameworks, Libraries & Tools · Chapter 22 · iOS with Swift and SwiftUI
 
 window.LESSONS.push({
-  id: 'swiftuidata',
-  title: 'Navigation, lists and networking in SwiftUI',
-  summary: 'Building real screens: NavigationStack with value-based links and a navigation path for deep links, List and ForEach with stable identity, loading data with .task and async/await, decoding JSON with Codable, loading and error states, pull to refresh, and where SwiftData fits.',
-  sections: [
-    { heading: 'The problem', html: `<p>Real apps are lists that load from a server, open a detail screen, and sometimes need to jump straight to a screen from a notification. Each step has a trap: a list that shows the wrong row because two items share an id, a <code>try!</code> that crashes the moment the train enters a tunnel, a detail screen that can\'t be opened from a link because navigation is hard-wired into buttons.</p>${MOBILE_NOTE}` },
-    { heading: 'How it works', html: `<ul><li><b>NavigationStack</b> holds a stack of screens. <code>NavigationLink(value: product)</code> pushes a value; <code>.navigationDestination(for: Product.self) { ProductScreen(product: $0) }</code> decides which screen shows it. Bind a <code>path</code> (<code>@State var path = NavigationPath()</code> or an array) to push, pop or jump in code, which is how deep links work.</li><li>Other presentations: <code>.sheet</code>, <code>.fullScreenCover</code>, <code>TabView</code>, and <code>NavigationSplitView</code> for iPad and Mac.</li><li><b>Lists</b>: <code>List(products) { ProductRow(product: $0) }</code> needs each element to be <code>Identifiable</code> with a <b>stable, unique</b> <code>id</code>. Using <code>id: \\.name</code> on non-unique names confuses rows, animations and taps.</li><li><b>Loading</b>: <code>.task { await load() }</code> runs when the view appears and is cancelled when it disappears. Use <code>.refreshable</code> for pull to refresh.</li><li><b>Networking</b>: <code>URLSession.shared.data(from:)</code> with <code>async</code>/<code>await</code>; decode with <code>JSONDecoder</code> into <code>Codable</code> structs (<code>.convertFromSnakeCase</code> maps <code>unit_price</code> to <code>unitPrice</code>).</li><li><b>States</b>: model loading, loaded, empty and failed explicitly (an enum) and show <code>ProgressView</code>, the list, <code>ContentUnavailableView</code> or an error with a Retry button.</li></ul><p>Build the menu list in the simulated Xcode: fix a crash when offline and a wrong-row bug.</p>` },
-    { heading: 'Under the hood', html: `<p><code>.task</code> attaches a Swift concurrency task to the view\'s lifetime: leaving the screen cancels it, and <code>URLSession</code> stops the request. Code after <code>await</code> in a <code>@MainActor</code> view resumes on the main thread, so assigning to <code>@State</code> is safe. <code>JSONDecoder</code> uses the <code>Codable</code> conformance the compiler generated for your struct: each stored property becomes a <code>CodingKey</code>; a missing required key throws <code>keyNotFound</code>, a wrong type throws <code>typeMismatch</code>, and an optional property quietly becomes nil. <code>List</code> uses each row\'s id to diff old and new data: duplicate ids mean SwiftUI cannot tell rows apart, so it may reuse the wrong row\'s state.</p>` },
-    { heading: 'Worked example', html: `<pre><code>struct Product: Identifiable, Codable, Hashable {
-    let id: Int
-    let name: String
-    let unitPrice: Double        // "unit_price" in JSON
-}
-
-struct MenuScreen: View {
-    enum Phase { case loading, loaded([Product]), failed(String) }
-    @State private var phase = Phase.loading
-    @State private var path: [Product] = []
-
-    var body: some View {
-        NavigationStack(path: $path) {
-            Group {
-                switch phase {
-                case .loading: ProgressView()
-                case .loaded(let products):
-                    List(products) { p in NavigationLink(p.name, value: p) }
-                case .failed(let message):
-                    ContentUnavailableView {
-                        Label("Can't load the menu", systemImage: "wifi.slash")
-                    } description: { Text(message) } actions: {
-                        Button("Retry") { Task { await load() } }
-                    }
-                }
-            }
-            .navigationTitle("Menu")
-            .navigationDestination(for: Product.self) { ProductScreen(product: $0) }
-            .task { await load() }
-            .refreshable { await load() }
-        }
-    }
-
-    func load() async {
-        do {
-            let (data, _) = try await URLSession.shared.data(from: .menu)
-            let d = JSONDecoder(); d.keyDecodingStrategy = .convertFromSnakeCase
-            phase = .loaded(try d.decode([Product].self, from: data))
-        } catch { phase = .failed(error.localizedDescription) }
-    }
-}</code></pre>` },
-    { heading: 'In real tools', html: `<ul><li>The <b>Network Link Conditioner</b> (Xcode\'s Additional Tools) and the Simulator\'s offline testing show how screens behave on bad networks.</li><li>Deep links: <code>.onOpenURL { url in path = route(url) }</code> handles <code>bakery://product/12</code> and universal links.</li><li>Popular libraries: Alamofire (networking), Kingfisher or Nuke (image loading), though <code>URLSession</code> and <code>AsyncImage</code> cover a lot.</li><li><b>SwiftData</b>: <code>@Model</code> classes saved on device and queried with <code>@Query(sort: \\.name)</code>; a good cache for offline-first apps.</li></ul>` },
-    { heading: 'Common mistakes', html: `<ul><li><code>try!</code> on network calls: the first timeout crashes the app.</li><li>Non-unique ids (<code>id: \\.name</code>, <code>id: \\.self</code> on duplicates).</li><li>Starting requests in <code>init</code> or <code>onAppear</code> without cancellation, so leaving the screen still updates it.</li><li>No empty or error state: a blank screen when there is nothing to show.</li><li>Navigation decided by many nested <code>NavigationLink(destination:)</code>s, which can\'t be driven from a deep link.</li></ul>` },
-    { heading: 'Best practices', html: `<ul><li>Value-based navigation with a path you own; route deep links by building that path.</li><li>Server ids (or UUIDs) as <code>id</code>, never display text.</li><li>Model loading as an enum and design every state, including empty and failed.</li><li>Use <code>.task</code> for loading and <code>.refreshable</code> for refresh; handle <code>CancellationError</code> quietly.</li><li>Decode into small <code>Codable</code> structs and map to your app\'s models at the edge.</li></ul>` }
-  ],
-  recap: [
-    'NavigationStack + NavigationLink(value:) + navigationDestination; a path makes deep links easy.',
-    'List/ForEach need stable, unique ids.',
-    '.task + async/await + Codable; never try! on the network.',
-    'Design loading, empty and error states.'
-  ],
-  exercises: [
-    {
-      id: 'cod-decode', title: 'Decode like Codable',
-      instructions: '<p>Model <code>JSONDecoder</code> with <code>.convertFromSnakeCase</code>. <code>decode(json, schema)</code> takes a JSON object and a schema like <code>{ id: \'number\', unitPrice: \'number\', note: \'string?\' }</code>:</p><ul><li>Each schema key is camelCase; read it from the JSON key in snake_case (<code>unitPrice</code> ← <code>unit_price</code>).</li><li>A type ending in <code>?</code> is optional: missing or <code>null</code> gives <code>null</code>.</li><li>A missing (or null) required key throws <code>Error(\'keyNotFound: unit_price\')</code> (the JSON key).</li><li>A value of the wrong type (<code>typeof</code>) throws <code>Error(\'typeMismatch: unit_price expected number\')</code>.</li><li>Extra JSON keys are ignored. Return the decoded object with camelCase keys in schema order.</li></ul>',
-      starter: `function decode(json, schema) {
-  return { ...json };
-}`,
-      solution: `function decode(json, schema) {
-  const out = {};
-  for (const key of Object.keys(schema)) {
-    const jsonKey = key.replace(/[A-Z]/g, c => '_' + c.toLowerCase());
-    let type = schema[key];
-    const optional = type.endsWith('?');
-    if (optional) type = type.slice(0, -1);
-    const v = json[jsonKey];
-    if (v === undefined || v === null) {
-      if (optional) { out[key] = null; continue; }
-      throw new Error('keyNotFound: ' + jsonKey);
-    }
-    if (typeof v !== type) throw new Error('typeMismatch: ' + jsonKey + ' expected ' + type);
-    out[key] = v;
-  }
-  return out;
-}`,
-      tests: `
-        test('snake case and optional', () => assertEqual(decode({ id: 1, name: 'Croissant', unit_price: 2.4 }, { id: 'number', name: 'string', unitPrice: 'number', note: 'string?' }), { id: 1, name: 'Croissant', unitPrice: 2.4, note: null }));
-        test('missing key', () => assertThrows(() => decode({ id: 1 }, { id: 'number', unitPrice: 'number' }), 'keyNotFound: unit_price'));
-        test('null required', () => assertThrows(() => decode({ id: null }, { id: 'number' }), 'keyNotFound: id'));
-        test('type mismatch', () => assertThrows(() => decode({ id: 1, unit_price: '2.40' }, { id: 'number', unitPrice: 'number' }), 'typeMismatch: unit_price expected number'));
-        test('extra keys ignored, schema order', () => assertEqual(Object.keys(decode({ z: 1, is_vegan: true, id: 3 }, { id: 'number', isVegan: 'boolean' })), ['id', 'isVegan']));
-        test('optional present', () => assertEqual(decode({ allergen_note: 'nuts' }, { allergenNote: 'string?' }), { allergenNote: 'nuts' }));
-      `,
-      hint: 'Turn each capital letter into "_" plus its lowercase.'
-    }
-  ],
-  quiz: [
-    { q: 'What makes deep links easy in SwiftUI navigation?', options: ['Binding a navigation path you can set in code', 'Hard-coding NavigationLink destinations', 'Using sheets only'], answer: 0, explain: 'Build the path from the URL.' },
-    { q: 'Two products named "Croissant" with ForEach(products, id: \\.name):', options: ['Rows can be confused, so taps and animations go wrong', 'Works perfectly', 'Does not compile'], answer: 0, explain: 'Ids must be unique and stable.' },
-    { q: 'Why .task instead of starting a Task in init?', options: ['It is cancelled automatically when the view disappears', 'It is faster', 'It works without async'], answer: 0, explain: 'Tied to the view\'s lifetime.' },
-    { q: 'A missing optional property in JSON decodes to:', options: ['nil', 'A crash', 'An empty string'], answer: 0, explain: 'Required keys throw keyNotFound.' },
-    { q: 'The safest way to call a throwing network function:', options: ['do { try await … } catch { show an error }', 'try!', 'Ignore the error with try? everywhere without telling the user'], answer: 0, explain: 'Handle and show it.' }
-  ],
-  project: {
-    id: 'nst-project', title: 'Design the menu flow',
-    kind: 'decision',
-    instructions: '<p>Plan the bakery menu: categories, a product list per category, product detail and reviews. Notifications can link straight to a product\'s reviews. Describe the navigation, the data loading and the states each screen shows.</p>',
-    prompts: [{ label: 'Navigation (stack, path, deep links).', rows: 4 }, { label: 'Loading and states per screen.', rows: 4 }],
-    checklist: ['NavigationStack with a path of enum Route values.', '.onOpenURL builds the path for bakery://product/12/reviews.', 'Identifiable models with server ids.', '.task loads, .refreshable refreshes, errors caught.', 'Loading, empty, failed (with Retry) and loaded states.'],
-    model: '<p><code>enum Route: Hashable { case category(Int), product(Int), reviews(Int) }</code>, <code>@State var path: [Route]</code> in the root <code>NavigationStack</code>, one <code>navigationDestination(for: Route.self)</code> switch. <code>.onOpenURL</code> parses the link and sets <code>path = [.product(12), .reviews(12)]</code>. Each screen owns a <code>Phase</code> enum, loads in <code>.task</code> with <code>do/catch</code>, supports <code>.refreshable</code>, and shows <code>ProgressView</code>, <code>ContentUnavailableView</code> for empty and failed (with Retry), or the list. Models are <code>Codable</code> and <code>Identifiable</code> by server id; SwiftData caches the last menu for offline use.</p>',
-    hint: 'If a notification can open it, it must be reachable by setting the path.'
-  }
-});
-
-window.LESSONS.push({
   id: 'iosship',
   title: 'UIKit interop, testing and shipping an iOS app',
   summary: 'Finishing an iOS app: using UIKit views and controllers from SwiftUI (and the other way round), unit tests with Swift Testing and XCTest, UI tests with XCUITest, profiling with Instruments, and the path from archive to TestFlight and the App Store, by hand, with Xcode Cloud or with fastlane.',
@@ -193,18 +81,6 @@ end</code></pre>` },
         test('object args', () => { const s = createSuite(); s.test('price', [{ q: 1 }], (a, ex) => ex(false, 'x')); assertEqual(s.run().issues, ['price({"q":1}): x']); });
       `,
       hint: 'Write one helper that runs a single labelled call and counts it; use it for both kinds of tests.'
-    },
-    {
-      kind: 'scenario', type: 'choice', id: 'ios-bridge', title: 'A UIKit SDK in a SwiftUI app',
-      instructions: '<p>Your SwiftUI app must show a payment provider\'s card-entry screen, which its SDK ships only as a <code>UIViewController</code> subclass with a delegate that reports success or failure. What do you do?</p>',
-      options: [
-        { text: 'Wrap it in UIViewControllerRepresentable with a Coordinator as the delegate, and present it in a .sheet', why: 'The standard bridge; the coordinator turns delegate calls into SwiftUI state changes.' },
-        { text: 'Rewrite the app in UIKit', why: 'Far too much; bridging is built in.' },
-        { text: 'Rebuild the payment screen yourself in SwiftUI', why: 'You would lose the SDK\'s compliance and updates.' },
-        { text: 'Use UIHostingController', why: 'That goes the other way: SwiftUI inside UIKit.' }
-      ],
-      answer: 0,
-      hint: 'Which direction is the bridge going?'
     }
   ],
   quiz: [

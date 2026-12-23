@@ -624,3 +624,10 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-w .sw-ap-say{margin-top:14px;background:#f3e4cc;border-left:5px solid #c0522e;border-radius:8px;padding:11px 14px}
 @media(max-width:720px){.fw-w .sw-apart-g{grid-template-columns:minmax(0,1fr)}.fw-w .sw-ap{width:min(250px,100%);justify-self:center}}
 .fw-ide-lab .phone.big .sw-fixed{zoom:.82}
+/* Chapter 22 · what one change touches */
+.fw-w .sw-lay-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-top:12px}.fw-w .sw-lay-g section{min-width:0;display:flex;flex-direction:column}.fw-w .sw-lay-g section>b{margin-bottom:8px}
+.fw-w .sw-lay-one{flex:1;min-height:150px;background:repeating-linear-gradient(135deg,#ecc3b4 0 14px,#f0cfc2 14px 28px);border-radius:14px;display:grid;place-content:center;text-align:center;gap:5px;padding:14px;font-weight:700;overflow-wrap:anywhere}.fw-w .sw-lay-one small{font-weight:400;font-size:13.5px}
+.fw-w .sw-lay-row{background:#f3e4cc;border-left:8px solid var(--c);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;align-items:center}.fw-w .sw-lay-row span{font-weight:700}
+.fw-w .sw-lay-row div{display:flex;flex-wrap:wrap;gap:7px}.fw-w .sw-lay-row i{font:13px ui-monospace,Menlo,monospace;background:#fbf4ea;border:1px solid #d6bf9c;border-radius:8px;padding:5px 9px}
+.fw-w .sw-lay-row i.hit{background:var(--c);border-color:var(--c);color:#fff8ec;font-weight:700}.fw-w .sw-lay-dn{font-size:12.5px;color:#6b5a45;text-align:center;padding:3px}
+@media(max-width:720px){.fw-w .sw-lay-g{grid-template-columns:minmax(0,1fr)}.fw-w .sw-lay-one{min-height:96px}}
