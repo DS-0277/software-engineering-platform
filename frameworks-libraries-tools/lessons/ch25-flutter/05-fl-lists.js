@@ -101,7 +101,7 @@ class HistoryPage extends StatelessWidget {
           return ListTile(
             leading: const Icon(Icons.receipt_long),
             title: Text('Order \${10000 - i}'),
-            subtitle: Text('\${i % 7 + 1} products'),
+            subtitle: Text('\${i % 7 + 2} products'),
           );
         },
       ),
@@ -128,7 +128,7 @@ class ShopPage extends StatelessWidget {
             expandedHeight: 170,
             pinned: true,
             backgroundColor: Color(0xFFBFDCCB),
-            flexibleSpace: FlexibleSpaceBar(title: Text('Little Oven'), background: Icon(Icons.storefront, size: 90)),
+            flexibleSpace: FlexibleSpaceBar(title: Text('Little Oven'), background: Align(alignment: Alignment(0, -0.7), child: Icon(Icons.storefront, size: 80))),
           ),
           SliverPadding(
             padding: const EdgeInsets.all(12),
