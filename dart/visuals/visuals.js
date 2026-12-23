@@ -103,4 +103,13 @@
   v('isolate-run', 'Several at the same time', 'keep-ticking', 'Keep the clock moving', 'The same calculation in four ways. Watch the hand of the clock.');
   v('ports', 'Which messages?', 'tube-post-3d', 'The tube post', 'Baskets, openings and capsules: how two isolates talk.');
   v('when-isolates', 'Think first', 'isolate-path', 'Which tool for slow work?');
+
+  // Chapter 13: Libraries and Packages
+  v('pub', 'The lock file', 'freight-yard-3d', 'The freight yard', 'pub reads your list and loads the right containers. Then two packages want different things.');
+  v('own-package', 'Several packages in one place', 'package-map', 'The map of a package');
+  v('json', 'Check with a pattern', 'json-pack-3d', 'Unpack and pack', 'Text becomes a map, a map becomes an object. And back.');
+  v('codegen', 'Other generators', 'codegen-sheet', 'Let a tool write it');
+  v('io', 'When it goes wrong', 'file-recipes', 'Recipes for files');
+  v('dates-regexp', 'Take apart and replace', 'timetable-calc', 'The timetable calculator', 'Move the departure and see where you arrive. Below, patterns search a line of text.');
+  v('web-services', 'Expect trouble', 'round-trip-3d', 'There and back', 'One request that works, one that finds nothing, and one that never comes back.');
 })();

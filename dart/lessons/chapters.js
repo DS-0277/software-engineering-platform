@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Isolates',
     summary: 'Heavy work on a second track: how isolates run, talk to each other, and when they are worth it.',
     lessons: ['why-isolates', 'isolate-run', 'ports', 'when-isolates']
+  },
+  {
+    id: 'packages',
+    title: 'Libraries and Packages',
+    summary: 'pub, your own packages, JSON, files, dates and web services: Dart meets the rest of the world.',
+    lessons: ['pub', 'own-package', 'json', 'codegen', 'io', 'dates-regexp', 'web-services']
   }
 ];

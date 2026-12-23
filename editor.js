@@ -192,10 +192,22 @@
     return out + esc(src.slice(last));
   }
 
+  // Shell commands and YAML: only comments, quoted text and `key:` are coloured. Plain text stays plain.
+  function highlightConfig(src, lang) {
+    if (lang === 'text') return esc(src);
+    var re = /((?:^|[ \t])#[^\n]*)|('[^'\n]*'|"[^"\n]*")|(^[ \t]*(?:- )?[\w.-]+(?=:(?:\s|$)))/gm, out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      if (m[3] && lang !== 'yaml') continue;
+      out += esc(src.slice(last, m.index)) + '<span class="' + (m[1] ? 'tk-c' : m[2] ? 'tk-s' : 'tk-k') + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
   var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
   function highlightAny(src, lang) {
     lang = lang || DEFAULT_LANG;
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : highlight(src, lang === 'ts');
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;
