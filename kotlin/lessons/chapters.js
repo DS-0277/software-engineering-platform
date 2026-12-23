@@ -55,5 +55,17 @@ window.CHAPTERS = [
     title: 'The Advanced Toolkit',
     summary: 'Operators, receivers, builders, contexts, annotations, reflection and generated code: how Kotlin libraries get their charm.',
     lessons: ['operators', 'receivers', 'type-safe-builders', 'context-parameters', 'annotations', 'reflection', 'code-generation']
+  },
+  {
+    id: 'coroutines',
+    title: 'Coroutines',
+    summary: 'Doing many things at once without blocking anybody: suspending, scopes, cancellation, failures and shared state.',
+    lessons: ['why-coroutines', 'coroutine-builders', 'structured-concurrency', 'dispatchers', 'cancellation', 'supervision', 'shared-state', 'coroutines-inside']
+  },
+  {
+    id: 'flow-chapter',
+    title: 'Flow',
+    summary: 'Values that keep coming: cold and hot flows, operators that know about time, and a search box built like in a real app.',
+    lessons: ['cold-flows', 'flow-operators', 'flow-context', 'hot-flows', 'combining-flows']
   }
 ];

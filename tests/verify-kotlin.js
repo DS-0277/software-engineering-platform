@@ -94,6 +94,7 @@ async function verifyKotlin() {
     const key = crypto.createHash('sha1').update(JSON.stringify([program.code, program.tests || '', program.inputs || []])).digest('hex').slice(0, 16);
     if (record.programs[key]) { jobs.push(Promise.resolve(record.programs[key]).then(then)); return; }
     if (/ran for more than/.test((old.programs[key] || {}).error || '') && !/while \(true\)/.test(program.code)) delete old.programs[key];
+    if (/KLIB loader/.test(JSON.stringify(old.programs[key] || ''))) delete old.programs[key];
     if (old.programs[key] && !recheck) { record.programs[key] = old.programs[key]; jobs.push(Promise.resolve(old.programs[key]).then(then)); return; }
     if (!workers) { fail(`${label}: not in tests/kotlin-verified.json. Run node tests/verify-kotlin.js with Node 22 or newer and commit the record.`); return; }
     compiled++;
@@ -166,6 +167,7 @@ async function verifyKotlin() {
         run(where, { code: ex.code, inputs: ex.inputs }, (r) => {
           if (show.includes(lesson.id) || show.includes('all')) console.log(`--- ${where}\n${r.out}${r.error ? '\n[' + r.error + ']' : ''}${r.warnings ? '\n(warnings: ' + r.warnings.join(' | ') + ')' : ''}`);
           if (ex.expectError ? !r.error : r.error) fail(`${where}: ${r.error || 'was expected to show an error but did not'}`);
+          if (!r.error && !r.out && !ex.silent) fail(`${where} prints nothing (is main() a start function? is something missing?)`);
           if (r.warnings && !ex.warns) fail(`${where}: compiler warning, line ${r.warnings[0]}`);
           if (ex.expect !== undefined && r.out !== ex.expect) fail(`${where} printed ${JSON.stringify(r.out)}, expected ${JSON.stringify(ex.expect)}`);
         });

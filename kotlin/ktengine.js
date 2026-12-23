@@ -175,7 +175,7 @@
       var message = String(d.message).replace(/\.$/, '') + '.';
       var at = place(d.from);
       if (d.severity !== 'ERROR') {
-        if (at.where === 'code' && !/experimental|opt-in|language version/i.test(message)) warnings.push({ line: at.line, column: at.column, message: message });
+        if (at.where === 'code' && !/^KLIB loader|experimental|opt-in|language version/i.test(message)) warnings.push({ line: at.line, column: at.column, message: message });
         return;
       }
       if (at.where !== 'code') { fromTests.push(message); return; }
@@ -312,6 +312,9 @@
     }
     try {
       if (instance.exports._start) instance.exports._start();
+      else if (!opts.tests) push('warn', /\bfun\s+main\s*\([^)]*\)\s*=/.test(opts.source || '') ?
+        'Nothing ran: this main is not a start function, because it returns a value. After "fun main() =" the last line of the block decides. Write "fun main(): Unit = ..." to make it clear.' :
+        'Nothing ran, because there is no main function. Add "fun main() { ... }".');
       while (step()) { if (asyncErrors.length) break; }
       if (asyncErrors.length) error = describe(asyncErrors[0]);
     } catch (e) { error = describe(e); }

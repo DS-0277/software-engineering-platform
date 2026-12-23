@@ -81,4 +81,21 @@
   v('annotations', 'Contracts: help', 'annotation-map', 'The annotation map');
   v('reflection', 'What it costs', 'reflection-sheet', 'What can you find out?');
   v('code-generation', 'Compiler plugins', 'code-printer-3d', 'The code printer');
+
+  // Chapter 10: Coroutines
+  v('why-coroutines', 'suspend: put it aside', 'cafe-kotlin', 'Café Kotlin', 'The barista is a thread. Each order is a coroutine. Change how an order waits and watch the whole café.');
+  v('coroutine-builders', 'The order of things', 'builder-chooser', 'Which builder?');
+  v('structured-concurrency', 'Cancelling goes down', 'family-tree-3d', 'The family tree', 'How finishing, cancelling and failing travel through a family.');
+  v('dispatchers', 'withContext: go there', 'three-kitchens-3d', 'Three kitchens');
+  v('cancellation', 'Who never suspends', 'cancel-lab', 'Cancel at any moment', 'Move the slider, change the coroutine, and read what is printed.');
+  v('supervision', 'One fails, all stop', 'broken-cup-3d', 'The broken cup');
+  v('shared-state', 'Channels: do not', 'one-till-3d', 'One till, two baristas');
+  v('coroutines-inside', 'The state machine', 'state-machine', 'A suspend function, unrolled');
+
+  // Chapter 11: Flow
+  v('cold-flows', 'Cold: nothing runs', 'cold-tap-3d', 'The tap');
+  v('flow-operators', 'Time: debounce', 'marble-board', 'The marble board', 'Put marbles on the upper track and watch what an operator lets through, and when.');
+  v('flow-context', 'conflate and collectLatest', 'belt-3d', 'The belt that backs up', 'The same plates, four ways to deal with a slow collector.');
+  v('hot-flows', 'Which one?', 'hot-or-cold', 'Hot or cold?');
+  v('combining-flows', 'All together', 'search-box', 'The search box', 'Type fast without any operator first. Then switch them on one by one.');
 })();

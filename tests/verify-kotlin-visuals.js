@@ -62,6 +62,8 @@ function measure() {
       await page.waitForTimeout(500);
       await page.evaluate(() => document.querySelectorAll('.visual').forEach((v) => v.scrollIntoView()));
       await page.waitForTimeout(300);
+      const empty = await page.evaluate(() => [...document.querySelectorAll('.visual')].filter((v) => !v.querySelector('.k3-wrap, .ki, .kl, .cafe')).length);
+      if (empty || !await page.$('.visual')) { problems++; console.log(`  ✗ ${id}: a visual did not appear`); }
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
         await page.waitForTimeout(80);

@@ -335,5 +335,5 @@
     if (window.IntersectionObserver) { var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); start(); } }, { rootMargin: '500px' }); io.observe(stage); } else start();
   }
 
-  window.KT3D = { lab: lab, labs: LABS, statesOf: statesOf };
+  window.KT3D = { load: script, lab: lab, labs: LABS, statesOf: statesOf };
 })();
