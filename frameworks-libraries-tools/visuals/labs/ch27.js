@@ -1,241 +1,105 @@
-// Chapter 27 · labs: scaffolding the dashboard in a terminal, the Next.js staff portal in 3D, a request through a
-// layered API, an offline checklist in a simulated Xcode, and two pictures
+// Chapter 27 · labs: an upgrade simulator in 3D, publishing to npm and TestPyPI in a terminal, and two pictures
 (function () {
-  var C = FW3D.C, E = FWIDE.esc;
+  var C = FW3D.C;
 
-  FWPICS.push({ lesson: 'capvueng', file: 'ch27-vue-angular.jpg', title: 'One app, two frameworks',
-    alt: 'A warm infographic titled "ONE APP, TWO FRAMEWORKS". A table compares Vue (green column) and Angular (terracotta column) row by row: Pages: Vue Router / Angular Router; Basket state: Pinia store / Signal service; Server data: fetch composable / HttpClient; Form: v-model + Zod / Reactive forms; Guard: beforeEnter / CanActivateFn. Beside it a phone shows a bakery pre-order screen with Sourdough Loaf, Croissant and Blueberry Muffin rows and a basket badge of 3. The banner reads "Different names, same architecture".',
-    caption: 'The same pre-order app in Vue and in Angular: the pieces have different names, but the architecture (routes, one basket store, a guarded checkout and a validated form) is the same.' });
+  FWPICS.push({ lesson: 'evallibs', file: 'ch26-library-health.jpg', title: 'A library health check',
+    alt: 'A warm infographic titled "LIBRARY HEALTH CHECK". A clipboard with a stethoscope and a parcel labelled "new dependency?" sits in the middle, surrounded by six check tiles: "Releases: recent?", "Maintainers: more than one?", "Size + deps: kB, tree", "Types + docs", "Licence: MIT? GPL?" and "Security: scripts, advisories", each with a green tick or an amber question mark. On the left, a pie chart labelled "weight your criteria" and a red strip "Stars are not health". The banner reads "Check the platform first, then the package".',
+    caption: 'Stars measure attention, not health. Check releases, maintainers, size, dependencies, types, licence and security before a package joins your app.' });
 
-  FWPICS.push({ lesson: 'capmobile', file: 'ch27-offline-first.jpg', title: 'Offline first',
-    alt: 'A cosy isometric diorama under a banner "OFFLINE FIRST". In a bakery kitchen with a "No signal" sign, a phone on the counter shows an "Opening" checklist with ticked tasks. An arrow labelled "UI reads here" joins the phone to a wooden cabinet labelled "Local database"; beside it a tray labelled "Outbox" holds three envelopes. A wooden bridge labelled "sync when online", under a dashed wifi cloud, crosses a stream to a building labelled "Orders API" with a sign "idempotent".',
-    caption: 'The screen only talks to the local database. Changes wait in an outbox and sync when the phone is back online; the server keeps the operations idempotent.' });
+  FWPICS.push({ lesson: 'minireact', file: 'ch26-mini-react.jpg', title: 'React in four moves',
+    alt: 'A warm infographic titled "REACT IN FOUR MOVES". Four numbered panels joined by arrows: 1 "JSX" with <Item name="Croissant" />, "compiles to" 2 "createElement()" with createElement(Item, { name }), "returns" 3 "Plain object" with type, props and children boxes, "render" 4 "DOM" with a browser window showing an "Add Croissant" button. Below, a strip "useState: slots by call order" shows slot 0: item, slot 1: note, slot 2: qty with a cursor arrow, and a red note "hook inside an if = slots shift". The banner reads "No magic: objects, functions and call order".',
+    caption: 'JSX becomes function calls, the calls return plain objects, a renderer turns objects into DOM, and hooks find their state by the order they are called.' });
 
-  /* --------------------------------------------------------------- terminal: scaffold the dashboard */
-  FWTERM.labs.push({
-    id: 'dash-term', lesson: 'capdashboard', kicker: 'Terminal lab · Vite, Vitest and a build', title: 'From empty folder to a shippable dashboard',
-    brief: 'Scaffold the dashboard, add its libraries, run the tests (one fails because a query key is missing the shop), fix it, and check the production bundle.',
-    window: 'zsh — ~/code', prompt: '~/code $', intro: ['Try: npm create vite@latest bakery-dash -- --template react-ts'],
-    init: function () { return { created: false, cd: false, deps: false, dev: false, tested: false, failed: false, fixed: false, green: false, built: false, chartAll: true, slim: false }; },
-    commands: [
-      { re: /^npm create vite@latest bakery-dash -- --template react-ts$/, help: 'npm create vite@latest bakery-dash -- --template react-ts', run: function (s) { s.created = true; return 'Scaffolding project in /Users/you/code/bakery-dash...\n\nDone. Now run:\n\n  cd bakery-dash\n  npm install\n  npm run dev'; } },
-      { re: /^cd bakery-dash$/, help: 'cd bakery-dash', run: function (s) { if (!s.created) return { out: 'cd: no such file or directory: bakery-dash', err: true }; s.cd = true; return ''; } },
-      { re: /^npm i @tanstack\/react-query react-router chart\.js react-chartjs-2 && npm i -D tailwindcss @tailwindcss\/vite vitest @testing-library\/react msw jsdom$/, help: 'npm i @tanstack/react-query react-router chart.js react-chartjs-2 && npm i -D tailwindcss @tailwindcss/vite vitest @testing-library/react msw jsdom', run: function (s) { if (!s.cd) return { out: 'npm error code ENOENT: no package.json here. cd into the project first.', err: true }; s.deps = true; return 'added 214 packages, and audited 215 packages in 9s\n\nadded 167 packages, and audited 382 packages in 7s\n\nfound 0 vulnerabilities'; } },
-      { re: /^npm run dev$/, help: 'npm run dev', run: function (s) { if (!s.deps) return { out: 'Install the dependencies first.', err: true }; s.dev = true; return '  VITE v7.3.0  ready in 312 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  press h + enter to show help\n\n(Dashboard renders with MSW mock data. Switching shop to Camden still shows Soho\'s numbers…)'; } },
-      { re: /^npx vitest run$/, help: 'npx vitest run', run: function (s) {
-        if (!s.deps) return { out: 'sh: vitest: command not found', err: true };
-        s.tested = true;
-        if (!s.fixed) { s.failed = true; return { out: ' ✓ src/features/sales/stats.test.ts (6 tests) 12ms\n ✓ src/features/sales/Dashboard.test.tsx > shows revenue and orders 84ms\n ✗ src/features/sales/Dashboard.test.tsx > refetches when the shop changes 1013ms\n   → expected "£41.60" to be "£12.30"\n     The query key is [\'sales\', date]: Soho and Camden share one cache entry.\n ✓ src/features/sales/Dashboard.test.tsx > shows a retry button on 500 51ms\n\n Test Files  1 failed | 1 passed (2)\n      Tests  1 failed | 8 passed (9)', err: true }; }
-        s.green = true; return ' ✓ src/features/sales/stats.test.ts (6 tests) 11ms\n ✓ src/features/sales/Dashboard.test.tsx (3 tests) 162ms\n\n Test Files  2 passed (2)\n      Tests  9 passed (9)';
-      } },
-      { re: /^cat src\/api\/sales\.ts$/, help: 'cat src/api/sales.ts', run: function (s) { return 'export const salesKey = (shop: string, date: string) => ' + (s.fixed ? "['sales', shop, date] as const;" : "['sales', date] as const;   // ← shop missing"); } },
-      { re: /^fix query key$/, help: 'fix query key   (salesKey returns [\'sales\', shop, date])', run: function (s) { s.fixed = true; return "EDIT src/api/sales.ts\n-  ['sales', date] as const\n+  ['sales', shop, date] as const"; } },
-      { re: /^npm run build$/, help: 'npm run build', run: function (s) {
-        if (!s.green) return { out: '(Your CI runs tests before building. Make them pass first.)', err: true };
-        s.built = true;
-        return 'vite v7.3.0 building for production...\n✓ 142 modules transformed.\ndist/index.html                   0.46 kB │ gzip:  0.30 kB\ndist/assets/index-B1xq.css       11.92 kB │ gzip:  3.10 kB\ndist/assets/index-Dk2f.js       ' + (s.slim ? '168.40 kB │ gzip: 54.11 kB' : '331.85 kB │ gzip: 97.62 kB\n\n(!) chart.js/auto registers every chart type, scale and plugin.') + '\n✓ built in 1.84s';
-      } },
-      { re: /^fix chart imports$/, help: 'fix chart imports   (register only BarController, BarElement, CategoryScale, LinearScale, Tooltip)', run: function (s) { s.slim = true; return "EDIT src/features/sales/HourlyChart.tsx\n-  import 'chart.js/auto';\n+  import { Chart, BarController, BarElement, CategoryScale, LinearScale, Tooltip } from 'chart.js';\n+  Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);"; } }
-    ],
-    missions: [
-      { text: 'Scaffold the project and install its libraries', done: function (s) { return s.deps; } },
-      { text: 'Run the tests and read the failing one', done: function (s) { return s.failed; } },
-      { text: 'Fix the query key so all tests pass', done: function (s) { return s.green; } },
-      { text: 'Build for production under 60 kB of gzipped JavaScript', done: function (s) { return s.built && s.slim; } }
-    ],
-    solution: ['npm create vite@latest bakery-dash -- --template react-ts', 'cd bakery-dash', 'npm i @tanstack/react-query react-router chart.js react-chartjs-2 && npm i -D tailwindcss @tailwindcss/vite vitest @testing-library/react msw jsdom', 'npm run dev', 'npx vitest run', 'cat src/api/sales.ts', 'fix query key', 'npx vitest run', 'npm run build', 'fix chart imports', 'npm run build'],
-    panel: function (s) {
-      function sp(c, t) { return '<span class="' + c + '">' + t + '</span>'; }
-      return '<h5>Project</h5><div class="files">' + (s.deps ? sp('stg', 'bakery-dash · 382 packages') : s.created ? sp('', 'bakery-dash (no deps yet)') : sp('', 'nothing yet')) + '</div>' +
-        '<h5>Tests</h5><div class="files">' + (s.green ? sp('stg', '9 passed') : s.failed ? sp('bad', '1 failed: query key') : sp('', 'not run')) + '</div>' +
-        '<h5>Bundle (gzip)</h5><div class="files">' + (!s.built ? sp('', 'not built') : s.slim ? sp('stg', '54 kB JS') : sp('bad', '98 kB JS')) + '</div>';
-    }
-  });
-
-  /* --------------------------------------------------------------- 3D: Next.js staff portal */
+  /* --------------------------------------------------------------- 3D: upgrade simulator */
   FW3D.labs.push({
-    id: 'next-portal-3d', lesson: 'capnext', kicker: '3D lab · Next.js full stack', title: 'Mark an order ready, safely',
-    brief: 'Follow a staff member\'s click through middleware, a server component and a server action to the database and back. Then an attacker posts to the action directly, and you see which check stops them.',
-    stats: ['Request', 'Now at', 'Result'],
+    id: 'upgrade-sim-3d', lesson: 'upgrades', kicker: '3D lab · upgrade simulator', title: 'Bump a major, fix what breaks',
+    brief: 'Upgrade the bakery app from React Router 6 to 7. First a safe minor update, then the major without reading the guide, then the proper way: codemod, one manual fix, tests and a preview.',
+    stats: ['Upgrade', 'Now at', 'App'],
     stations: [
-      { id: 'browser', name: 'Staff browser', sub: 'Soho shop tablet', color: C.lake, model: 'laptop', x: -13, z: 0 },
-      { id: 'mw', name: 'middleware.ts', sub: 'signed in?', color: C.mustard, model: 'gate', x: -6, z: -5 },
-      { id: 'page', name: 'orders/page.tsx', sub: 'server component', color: C.teal, model: 'monitor', x: 0, z: -7 },
-      { id: 'action', name: 'markReady()', sub: '"use server"', color: C.plum, model: 'gears', x: 0, z: 3 },
-      { id: 'dal', name: 'data layer', sub: 'authorize + Zod', color: C.persimmon, model: 'lock', x: 6, z: 0 },
-      { id: 'db', name: 'PostgreSQL', sub: 'via Prisma', color: C.moss, model: 'drum', x: 12, z: 0 },
-      { id: 'attacker', name: 'Attacker', sub: 'curl POST', color: C.persimmon, model: 'terminal', x: -8, z: 8 }
+      { id: 'pkg', name: 'package.json', sub: 'react-router-dom 6.28', color: C.mustard, model: 'book', x: -13, z: 0 },
+      { id: 'bot', name: 'Renovate', sub: 'opens the PR', color: C.lake, model: 'robot', x: -13, z: -7 },
+      { id: 'codemod', name: 'codemod', sub: 'rewrites imports', color: C.plum, model: 'press', x: -5, z: 6 },
+      { id: 'routes', name: 'routes.tsx', sub: 'createBrowserRouter', color: C.teal, model: 'monitor', x: -2, z: -5 },
+      { id: 'links', name: '42 components', sub: 'Link, useParams', color: C.teal, model: 'stack', x: 4, z: 1 },
+      { id: 'loader', name: 'menu loader', sub: 'return json(data)', color: C.persimmon, model: 'gears', x: 3, z: -8 },
+      { id: 'ci', name: 'CI', sub: 'tests + build', color: C.moss, model: 'gate', x: 10, z: -2 },
+      { id: 'preview', name: 'PREVIEW', sub: 'deploy per PR', color: C.lake, model: 'phone', x: 13, z: 5 }
     ],
-    tracks: [['browser', 'mw'], ['mw', 'page'], ['browser', 'action'], ['page', 'dal'], ['action', 'dal'], ['dal', 'db'], ['attacker', 'action']],
+    tracks: [['bot', 'pkg'], ['pkg', 'codemod'], ['pkg', 'routes'], ['codemod', 'links'], ['routes', 'links'], ['routes', 'loader'], ['links', 'ci'], ['loader', 'ci'], ['ci', 'preview']],
     code: [
-      { f: 'app/orders/actions.ts' },
-      { id: 'l1', t: 'const session = await auth(); if (!session?.user) return { error: "Please sign in" };' },
-      { id: 'l2', t: 'const { id } = MarkReady.parse({ id: formData.get("id") });' },
-      { id: 'l3', t: 'if (order.shopId !== session.user.shopId) return { error: "Order not found" };' },
-      { id: 'l4', t: 'await db.order.update({ where: { id }, data: { status: "READY" } }); revalidatePath("/orders");' },
-      { id: 'l5', t: '// action without checks: await db.order.update({ where: { id: Number(formData.get("id")) }, ... })' }
+      { f: 'package.json · src/' },
+      { id: 'l1', t: '"react-router-dom": "6.28.0"  →  "6.30.1"   (minor)' },
+      { id: 'l2', t: '"react-router-dom": "6.30.1"  →  "react-router": "7.1.1"   (major)' },
+      { id: 'l3', t: 'import { Link, useParams } from "react-router-dom";' },
+      { id: 'l4', t: '$ npx codemod react-router/7/migration' },
+      { id: 'l5', t: 'import { Link, useParams } from "react-router";' },
+      { id: 'l6', t: 'return json(menu);        // removed in v7' },
+      { id: 'l7', t: 'return menu;              // loaders return plain data' }
     ],
     scenarios: [
-      { key: 'ok', label: 'Staff marks ready', tone: 'ok', item: 'order #981', steps: [
-        { at: 'browser', pk: 'req', tag: 'GET /orders', result: '…', title: 'Open the orders page', text: 'The tablet requests /orders with its session cookie.' },
-        { at: 'mw', pk: 'req', tag: 'session ✓', result: 'allowed', title: 'Middleware', text: 'Signed in, so no redirect to /sign-in. Middleware only redirects; it is not the last line of defence.' },
-        { at: 'page', pk: 'res', tag: 'render', result: '12 orders', title: 'Server component renders', text: 'It calls listTodaysOrders() in the data layer, which checks the session and returns Soho\'s orders only. HTML streams to the browser.' },
-        { at: 'action', pk: 'req', tag: 'POST action', result: '…', title: 'Click "Ready"', text: 'The form posts to the markReady server action with id 981.' },
-        { at: 'dal', pk: 'req', tag: 'checks', result: 'ok', title: 'Authenticate, authorise, validate', text: 'Session ✓, role staff ✓, Zod id ✓, order 981 belongs to Soho ✓.', lines: ['l1', 'l2', 'l3'] },
-        { at: 'db', pk: 'res', tag: 'READY', result: 'updated', title: 'Write and revalidate', text: 'Prisma updates the row; revalidatePath("/orders") marks the page stale, and the response carries the fresh list.', lines: ['l4'] },
-        { at: 'browser', pk: 'res', tag: '#981 ready', result: 'done', title: 'The table updates', text: 'No client fetch code was written: the action\'s response refreshed the server component.' }
+      { key: 'minor', label: 'Minor update', tone: 'ok', item: '6.30.1', steps: [
+        { at: 'bot', pk: 'req', tag: 'PR #212', result: 'opened', title: 'Renovate opens a PR', text: 'A minor update inside the 6.x line: new features, no breaking changes. The changelog mentions new deprecation warnings for v7.', lines: ['l1'] },
+        { at: 'pkg', pk: 'req', tag: '6.30.1', result: 'bumped', title: 'Manifest and lockfile updated', text: 'Renovate changes package.json and the lockfile together.' },
+        { at: 'ci', pk: 'res', tag: 'tests ✓', result: 'green', title: 'CI passes', text: 'All 318 tests pass. The console shows future-flag warnings: early alarms for v7.' },
+        { at: 'preview', pk: 'res', tag: 'merged', result: 'up to date', title: 'Automerged', text: 'Green minor updates merge automatically on Monday morning.' }
       ] },
-      { key: 'attack', label: 'Direct POST, no checks', tone: 'bad', item: 'order #1200', bad: ['l5'], steps: [
-        { at: 'attacker', pk: 'req', tag: 'POST id=1200', result: '…', title: 'Someone posts to the action', text: 'An ex-employee copies the action request from DevTools and replays it with curl for a Camden order, with an old cookie.' },
-        { at: 'action', pk: 'stuck', tag: 'no checks', result: 'Camden order changed!', title: 'The action trusted its input',
-          text: 'In this version the action only did db.order.update with the posted id. Middleware didn\'t help: the hidden button and the matcher are not security.', lines: ['l5'],
-          pop: { kind: 'red', t: 'Flow broken: a server action without authorisation', p: 'Server actions are public POST endpoints. Every one must check the session, the role and ownership, and validate input, before writing.', fix: 'guarded', fixStep: 0 } }
+      { key: 'blind', label: 'Major, no guide', tone: 'bad', item: '7.1.1', bad: ['l3', 'l6'], steps: [
+        { at: 'pkg', pk: 'req', tag: 'npm i react-router@7', result: '…', title: 'Install v7 and hope', text: 'v7 merges react-router-dom into react-router. The old package is gone from package.json.', lines: ['l2'] },
+        { at: 'links', pk: 'stuck', tag: '42 import errors', result: 'build broken', title: 'Imports break everywhere', text: 'Every file that imports from "react-router-dom" fails to resolve. Then the loader calls json(), which v7 removed.', lines: ['l3', 'l6'],
+          pop: { kind: 'red', t: 'Flow broken: a major upgrade without the migration guide', p: 'Majors list their breaking changes. Read the guide, enable the future flags on 6.x first, run the official codemod, and fix what remains by hand, one major per branch.', fix: 'proper', fixStep: 0 } }
       ] },
-      { key: 'guarded', label: 'Checks inside the action', tone: 'ok', item: 'order #1200', steps: [
-        { at: 'attacker', pk: 'req', tag: 'POST id=1200', result: '…', title: 'The same replayed request', text: 'Old cookie, Camden order id.' },
-        { at: 'dal', pk: 'res', tag: 'rejected', result: '"Please sign in"', title: 'Stopped in the action', text: 'The session expired, so auth() returns nothing. Even with a valid Soho session, the shop check would answer "Order not found".', lines: ['l1', 'l3'] },
-        { at: 'db', pk: 'res', tag: 'untouched', result: 'safe', title: 'The database is untouched', text: 'Tests cover signed out, wrong role, wrong shop and success.' }
+      { key: 'proper', label: 'Codemod and fix', tone: 'ok', item: '7.1.1', steps: [
+        { at: 'pkg', pk: 'req', tag: 'branch upgrade/rr7', result: 'v7', title: 'A branch for one major', text: 'Future flags were already on in 6.30, so behaviour matches v7. Now install v7.', lines: ['l2'] },
+        { at: 'codemod', pk: 'req', tag: 'codemod', result: '42 files', title: 'Run the codemod', text: 'It parses each file into a syntax tree and rewrites the import sources: 42 files changed in 3 seconds.', lines: ['l4'] },
+        { at: 'links', pk: 'res', tag: 'imports ✓', result: 'resolved', title: 'Components compile', text: 'Link and useParams now come from "react-router".', lines: ['l5'] },
+        { at: 'loader', pk: 'res', tag: 'manual fix', result: 'fixed', title: 'One thing by hand', text: 'The guide says loaders return plain data; the codemod left a TODO. Replace json(menu) with menu.', lines: ['l7'] },
+        { at: 'ci', pk: 'res', tag: 'tests ✓', result: 'green', title: 'Tests and build pass', text: '318 tests green; the bundle is 6 kB smaller.' },
+        { at: 'preview', pk: 'res', tag: 'checked', result: 'on v7', title: 'Click through the preview', text: 'A quick manual check of navigation on the preview deploy, then merge. The next major will be just as boring.' }
       ] }
     ]
   });
 
-  /* --------------------------------------------------------------- workflow: layered API */
-  FWFLOW.labs.push({
-    id: 'layered-api-flow', lesson: 'capapi', kicker: 'Workflow · NestJS layers', title: 'POST /orders through every layer',
-    brief: 'Follow a create-order request through guard, validation, controller, service and repository, then see an invalid pickup time come back as a clean 422.',
-    w: 940, h: 340,
-    nodes: [
-      { id: 'client', x: 20, y: 135, w: 150, h: 64, label: 'Mobile app', sub: 'generated client', color: '#3f7fb3' },
-      { id: 'guard', x: 200, y: 40, w: 160, h: 64, label: 'JwtAuthGuard', sub: 'who is calling?', color: '#d99a12' },
-      { id: 'pipe', x: 200, y: 230, w: 160, h: 64, label: 'ValidationPipe', sub: 'CreateOrderDto', color: '#7a4a8c' },
-      { id: 'ctrl', x: 390, y: 135, w: 170, h: 64, label: 'OrdersController', sub: 'thin: HTTP only', color: '#17807a' },
-      { id: 'svc', x: 590, y: 40, w: 160, h: 64, label: 'OrdersService', sub: 'pickup, pricing rules', color: '#c8372d' },
-      { id: 'repo', x: 780, y: 40, w: 150, h: 64, label: 'OrdersRepository', sub: 'Prisma', color: '#5f8a2e' },
-      { id: 'filter', x: 590, y: 230, w: 200, h: 64, label: 'DomainErrorFilter', sub: 'error → problem+json', color: '#b06a2c', shape: 'pill' }
+  /* --------------------------------------------------------------- terminal: publish */
+  FWTERM.labs.push({
+    id: 'publish-term', lesson: 'publishpkg', kicker: 'Terminal lab · npm and TestPyPI', title: 'A first publish, mistakes and all',
+    brief: 'Publish the bakery pricing helpers. Check the tarball, keep secrets out, deal with a taken name, 2FA and an immutable version, then upload the Python port to TestPyPI.',
+    window: 'zsh — ~/code/pricing', prompt: '~/code/pricing $', intro: ['You are logged in to npm as bakery-dev (2FA on).', 'Try: npm pack --dry-run'],
+    init: function () { return { packed: false, sawEnv: false, filesFixed: false, built: false, nameTaken: false, scoped: false, otpAsked: false, published: false, republishFail: false, bumped: false, published2: false, pyBuilt: false, pyUp: false }; },
+    commands: [
+      { re: /^npm pack --dry-run$/, help: 'npm pack --dry-run', run: function (s) {
+        s.packed = true;
+        if (!s.filesFixed) { s.sawEnv = true; return { out: 'npm notice 📦  ' + (s.scoped ? '@bakery-dev/pricing' : 'bakery-pricing') + '@1.0.0\nnpm notice Tarball Contents\nnpm notice 1.1kB .env\nnpm notice 2.3kB src/index.ts\nnpm notice 4.0kB src/index.test.ts\nnpm notice 0.6kB tsconfig.json\nnpm notice 0.9kB package.json\nnpm notice 1.2kB README.md\nnpm notice total files: 6\n\n(no dist/ folder, and .env is in the tarball!)', err: true }; }
+        return 'npm notice 📦  ' + (s.scoped ? '@bakery-dev/pricing' : 'bakery-pricing') + '@' + (s.bumped ? '1.0.1' : '1.0.0') + '\nnpm notice Tarball Contents\nnpm notice 1.1kB LICENSE\nnpm notice 1.2kB README.md\nnpm notice 1.8kB dist/index.js\nnpm notice 0.7kB dist/index.d.ts\nnpm notice 0.9kB package.json\nnpm notice total files: 5';
+      } },
+      { re: /^fix files$/, help: 'fix files   (package.json: "files": ["dist"], "prepublishOnly": "npm run build && npm test")', run: function (s) { s.filesFixed = true; return 'EDIT package.json\n+  "files": ["dist"],\n+  "scripts": { "build": "tsc -p tsconfig.build.json", "prepublishOnly": "npm run build && npm test" }'; } },
+      { re: /^npm run build$/, help: 'npm run build', run: function (s) { s.built = true; return '> tsc -p tsconfig.build.json\n\n(dist/index.js and dist/index.d.ts written)'; } },
+      { re: /^npm publish(?: --access public)?(?: --otp=(\d{6}))?$/, help: 'npm publish --access public --otp=123456', run: function (s, m) {
+        if (!s.filesFixed) return { out: 'Stop: run npm pack --dry-run and fix what goes into the tarball first.', err: true };
+        if (!s.scoped) { s.nameTaken = true; return { out: '> prepublishOnly\n✔ 24 tests passed\nnpm error code E403\nnpm error 403 403 Forbidden - PUT https://registry.npmjs.org/bakery-pricing - You do not have permission to publish "bakery-pricing". Are you logged in as the correct user?\n\n(the name is already taken by someone else)', err: true }; }
+        if (!/--access public/.test(m[0])) return { out: 'npm error code E402\nnpm error 402 Payment Required - PUT https://registry.npmjs.org/@bakery-dev%2fpricing - You must sign up for private packages\n\n(scoped packages are private by default: add --access public)', err: true };
+        if (!m[1]) { s.otpAsked = true; return { out: 'npm error code EOTP\nnpm error This operation requires a one-time password from your authenticator.\nnpm error You can provide a one-time password by passing --otp=<code> to the command you ran.', err: true }; }
+        if (s.published && !s.bumped) { s.republishFail = true; return { out: 'npm error code E403\nnpm error 403 Forbidden - You cannot publish over the previously published versions: 1.0.0.', err: true }; }
+        if (s.bumped) { s.published2 = true; return '> prepublishOnly\n✔ 25 tests passed\nnpm notice Publishing to https://registry.npmjs.org/ with tag latest and public access\n+ @bakery-dev/pricing@1.0.1'; }
+        s.published = true; return '> prepublishOnly\n> npm run build && npm test\n✔ 24 tests passed\nnpm notice Publishing to https://registry.npmjs.org/ with tag latest and public access\n+ @bakery-dev/pricing@1.0.0';
+      } },
+      { re: /^npm pkg set name=@bakery-dev\/pricing$/, help: 'npm pkg set name=@bakery-dev/pricing', run: function (s) { s.scoped = true; return '(package.json name is now "@bakery-dev/pricing")'; } },
+      { re: /^fix rounding$/, help: 'fix rounding   (a bug found after 1.0.0: 0.1 + 0.2 pence)', run: function (s) { return 'EDIT src/index.ts\n-  return total;\n+  return Math.round(total);'; } },
+      { re: /^npm version patch$/, help: 'npm version patch', run: function (s) { s.bumped = true; return 'v1.0.1\n(package.json bumped, committed and tagged v1.0.1)'; } },
+      { re: /^uv build$/, help: 'uv build   (in python/)', run: function (s) { s.pyBuilt = true; return 'Building source distribution...\nBuilding wheel from source distribution...\nSuccessfully built dist/bakery_pricing-1.0.0.tar.gz\nSuccessfully built dist/bakery_pricing-1.0.0-py3-none-any.whl'; } },
+      { re: /^uv publish --publish-url https:\/\/test\.pypi\.org\/legacy\/$/, help: 'uv publish --publish-url https://test.pypi.org/legacy/', run: function (s) { if (!s.pyBuilt) return { out: 'error: No files found to publish in dist/. Run uv build first.', err: true }; s.pyUp = true; return 'Publishing 2 files https://test.pypi.org/legacy/\nUploading bakery_pricing-1.0.0-py3-none-any.whl (4.1KiB)\nUploading bakery_pricing-1.0.0.tar.gz (3.8KiB)\n\nView at: https://test.pypi.org/project/bakery-pricing/1.0.0/'; } }
     ],
-    edges: [{ from: 'client', to: 'guard' }, { from: 'guard', to: 'pipe' }, { from: 'pipe', to: 'ctrl' }, { from: 'ctrl', to: 'svc' }, { from: 'svc', to: 'repo' }, { from: 'svc', to: 'filter' }, { from: 'filter', to: 'client' }],
-    steps: [
-      { title: 'The request', text: 'POST /orders with a bearer token and { items: [{ sku: "croissant", qty: 12 }], pickup: "Sat 10:30" }.', on: ['client'] },
-      { title: 'Guard', text: 'JwtAuthGuard verifies the token and attaches the user. No token: 401 before any of your code runs.', on: ['client', 'guard'], go: [['client', 'guard']] },
-      { title: 'Validation pipe', text: 'The body is turned into a CreateOrderDto and checked: items is a non-empty array, qty an integer from 1 to 50. Shape problems stop here with 400.', on: ['guard', 'pipe'], go: [['guard', 'pipe']] },
-      { title: 'Controller', text: 'OrdersController.create(dto, user) just calls the service. No business logic here.', on: ['pipe', 'ctrl'], go: [['pipe', 'ctrl']] },
-      { title: 'Service', text: 'OrdersService applies the dozen discount and checks the pickup rule with an injected clock.', on: ['ctrl', 'svc'], go: [['ctrl', 'svc']] },
-      { title: 'Repository', text: 'OrdersRepository inserts the order and lines in one transaction and returns a plain Order. The controller answers 201 with an OrderResponseDto.', on: ['svc', 'repo'], go: [['svc', 'repo']] },
-      { title: 'A pickup that is too soon', text: 'Another order asks for pickup in 30 minutes. The service throws PickupTooSoon, a domain error with no idea about HTTP. The filter maps it to 422 { title: "Validation failed", errors: { pickup: "Please allow at least 2 hours" } }. Unknown errors become a logged 500 with no details.', on: ['svc', 'filter', 'client'], go: [['svc', 'filter'], ['filter', 'client']], bad: ['svc'] }
-    ]
-  });
-
-  /* --------------------------------------------------------------- IDE: offline checklist in Xcode */
-  var PRESET = ['Ovens on', 'Check fridge', 'Check fridge'];
-  var ST_STATE = '@State private var tasks: [TaskItem] = []';
-  var ST_QUERY = '@Query private var tasks: [TaskItem]';
-  var ST_LET = 'let tasks: [TaskItem] = []';
-  var ADD_APPEND = 'tasks.append(TaskItem(title: next))';
-  var ADD_INSERT = 'context.insert(TaskItem(title: next))';
-  FWIDE.labs.push({
-    id: 'xcode-checklist', lesson: 'capmobile', kicker: 'Simulated Xcode · SwiftUI and SwiftData', title: 'A checklist that survives a relaunch',
-    brief: 'The opening checklist keeps tasks in memory, so a relaunch wipes them, and two tasks with the same title get mixed up. Store tasks with SwiftData and give rows a stable identity.',
-    ide: 'xcode', project: 'Checklist', device: 'iPhone 16',
-    files: [
-      { name: 'ChecklistView.swift', code: [
-        'import SwiftUI',
-        'import SwiftData',
-        '',
-        'struct ChecklistView: View {',
-        '    {{store}}',
-        '    @Environment(\\.modelContext) private var context',
-        '    private var next: String { tasks.isEmpty ? "Ovens on" : "Check fridge" }',
-        '',
-        '    var body: some View {',
-        '        NavigationStack {',
-        '            List {',
-        '                {{rows}} { task in',
-        '                    Toggle(task.title, isOn: Bindable(task).done)',
-        '                }',
-        '            }',
-        '            .navigationTitle("Opening")',
-        '            .toolbar {',
-        '                Button("Add") { {{add}} }',
-        '            }',
-        '        }',
-        '    }',
-        '}'].join('\n') },
-      { name: 'TaskItem.swift', code: [
-        '@Model',
-        'final class TaskItem {',
-        '    var title: String',
-        '    var done = false',
-        '    init(title: String) { self.title = title }',
-        '}',
-        '',
-        '// @Model classes are Identifiable: each has a stable, unique id.'].join('\n') },
-      { name: 'ChecklistApp.swift' }, { name: 'Assets.xcassets' }
-    ],
-    slots: {
-      store: { options: [ST_STATE, ST_QUERY, ST_LET], value: ST_STATE },
-      add: { options: [ADD_APPEND, ADD_INSERT], value: ADD_APPEND },
-      rows: { options: ['ForEach(tasks, id: \\.title)', 'ForEach(tasks)'], value: 'ForEach(tasks, id: \\.title)' }
-    },
-    init: function () { return { mem: [], db: [], lostSeen: false, keptSeen: false, hiddenSeen: false, dupSeen: false, dupFixed: false }; },
-    build: function (s) {
-      if (s.v.add === ADD_APPEND && s.v.store === ST_LET) return [{ line: 18, msg: 'Cannot use mutating member on immutable value: \'tasks\' is a \'let\' constant' }];
-      if (s.v.add === ADD_APPEND && s.v.store === ST_QUERY) return [{ line: 18, msg: 'Cannot use mutating member on immutable value: \'tasks\' is a get-only property' }];
-      return [];
-    },
-    onChange: function (s) { s.mem = []; },
-    onRun: function (s) { s.mem = []; },
-    tap: function (s, a) {
-      var query = s.v.store === ST_QUERY;
-      var list = query ? s.db : s.mem;
-      if (a === 'add') {
-        var title = PRESET[list.length % 3];
-        if (s.v.add === ADD_APPEND) s.mem.push({ title: title, done: false });
-        else { s.db.push({ title: title, done: false }); if (!query) s.hiddenSeen = true; }
-        return;
-      }
-      if (a === 'relaunch') {
-        if (!query && s.mem.length) s.lostSeen = true;
-        if (query && s.db.length) s.keptSeen = true;
-        s.mem = [];
-        return;
-      }
-      if (a.indexOf('t') === 0 && a !== 'relaunch') {
-        var i = +a.slice(1); if (!(i >= 0) || !list[i]) return;
-        var target = i;
-        if (s.v.rows.indexOf('title') > 0) {
-          for (var k = 0; k < list.length; k++) if (list[k].title === list[i].title) { target = k; break; }
-          if (target !== i) s.dupSeen = true;
-        } else {
-          var dup = list.some(function (t, k) { return k !== i && t.title === list[i].title; });
-          if (dup && query) s.dupFixed = true;
-        }
-        list[target].done = !list[target].done;
-      }
-    },
-    screen: function (s) {
-      if (!s.running) return '<div class="ph-status"></div><div class="ph-nav">Opening</div><div class="ph-body"><span class="ph-muted" style="text-align:center">Press ▶ to run on the iPhone 16 simulator.</span></div>';
-      var list = s.v.store === ST_QUERY ? s.db : s.mem;
-      var rows = list.length ? '<div class="ph-list">' + list.map(function (t, i) {
-        return '<div class="ph-row" data-tap="t' + i + '"><span>' + E(t.title) + '</span><span class="ph-toggle' + (t.done ? ' on' : '') + '"></span></div>';
-      }).join('') + '</div>' : '<span class="ph-muted" style="text-align:center;padding:24px 0">No tasks yet. Tap Add.</span>';
-      return '<div class="ph-status"></div><div class="ph-nav">Opening <button class="ph-btn text" style="float:right;width:auto;padding:0 6px" data-tap="add">Add</button></div><div class="ph-body">' + rows +
-        '<button class="ph-btn alt" data-tap="relaunch" style="margin-top:10px;font-size:11px">⟳ Simulator: quit and relaunch the app</button></div>';
-    },
-    log: function (s) {
-      if (!s.running) return [];
-      var out = [];
-      if (s.v.store !== ST_QUERY && s.db.length) out.push('SwiftData: ' + s.db.length + ' TaskItem saved, but this view reads its @State array, not the store');
-      if (s.v.rows.indexOf('title') > 0) {
-        var list = s.v.store === ST_QUERY ? s.db : s.mem, seen = {};
-        list.forEach(function (t) { if (seen[t.title]) out.push('ForEach<Array<TaskItem>, String, Toggle>: the ID ' + t.title + ' occurs multiple times within the collection, so rows will behave unpredictably'); seen[t.title] = 1; });
-      }
-      return out;
-    },
     missions: [
-      { text: 'Add tasks, relaunch the app, and watch them disappear', done: function (s) { return s.lostSeen; } },
-      { text: 'Store tasks with SwiftData so they survive a relaunch', done: function (s) { return s.keptSeen; } },
-      { text: 'With two "Check fridge" tasks, tick the second one and only that one', done: function (s) { return s.dupFixed; } }
+      { text: 'Check the tarball and keep .env out of it', done: function (s) { return s.sawEnv && s.filesFixed; } },
+      { text: 'Publish 1.0.0 under a scoped name, with 2FA', done: function (s) { return s.nameTaken && s.published; } },
+      { text: 'Ship a bug fix as 1.0.1', done: function (s) { return s.published2; } },
+      { text: 'Upload the Python port to TestPyPI', done: function (s) { return s.pyUp; } }
     ],
-    solution: [{ run: true }, { tap: 'add' }, { tap: 'add' }, { tap: 'relaunch' }, { set: { store: ST_QUERY } }, { set: { add: ADD_INSERT } }, { run: true }, { tap: 'add' }, { tap: 'add' }, { tap: 'add' }, { tap: 'relaunch' }, { tap: 't2' }, { set: { rows: 'ForEach(tasks)' } }, { run: true }, { tap: 't2' }]
+    solution: ['npm pack --dry-run', 'fix files', 'npm run build', 'npm pack --dry-run', 'npm publish --access public', 'npm pkg set name=@bakery-dev/pricing', 'npm publish --access public', 'npm publish --access public --otp=123456', 'fix rounding', 'npm publish --access public --otp=654321', 'npm version patch', 'npm publish --access public --otp=654321', 'uv build', 'uv publish --publish-url https://test.pypi.org/legacy/'],
+    panel: function (s) {
+      function sp(cls, t) { return '<span class="' + cls + '">' + t + '</span>'; }
+      return '<h5>Tarball</h5><div class="files">' + (s.filesFixed ? sp('stg', 'files: ["dist"]') : s.sawEnv ? sp('bad', '.env and src/ included') : sp('', 'not checked')) + '</div>' +
+        '<h5>npm</h5><div class="files">' + sp(s.scoped ? 'stg' : s.nameTaken ? 'bad' : '', s.scoped ? '@bakery-dev/pricing' : 'bakery-pricing' + (s.nameTaken ? ' (taken)' : '')) + (s.published ? sp('stg', '1.0.0') : '') + (s.republishFail && !s.published2 ? sp('bad', '1.0.0 is immutable') : '') + (s.published2 ? sp('stg', '1.0.1 latest') : '') + '</div>' +
+        '<h5>TestPyPI</h5><div class="files">' + (s.pyUp ? sp('stg', 'bakery-pricing 1.0.0') : s.pyBuilt ? sp('', 'wheel + sdist built') : sp('', 'nothing yet')) + '</div>';
+    }
   });
 })();

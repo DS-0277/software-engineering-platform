@@ -230,6 +230,7 @@ async function checkTask(task, label) {
   if (fs.existsSync(path.join(root, 'frameworks-libraries-tools', 'index.html'))) {
     console.log('\n---- Frameworks, Libraries & Tools labs ----');
     failures += await require('./verify-fw').verifyFw();
+    failures += await require('./verify-flutter').verifyFlutter();
   }
   // the front door and the 3D Code Library: every ready course must open
   {

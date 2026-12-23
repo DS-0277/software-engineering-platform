@@ -27,7 +27,7 @@
       title: 'Frameworks, Libraries & Tools',
       heroTitle: 'Frameworks, Libraries & Tools',
       homeLine: 'Real software is built on other people\'s code. Learn the tools a working developer uses every day, how frontend, backend and mobile frameworks work under the hood, and how to choose, upgrade and even build your own.',
-      homeNote: '<b>162 interactive lessons · 28 chapters · 5 capstones · interview prep</b><br>Every chapter mixes 3D workshop scenes you can step through and break, simulated terminals for Git and package managers, step-by-step workflow diagrams, illustrations and runnable code. No account or install needed.',
+      homeNote: '<b>183 interactive lessons · 29 chapters · 5 capstones · interview prep</b><br>Every chapter mixes 3D workshop scenes you can step through and break, simulated terminals for Git and package managers, step-by-step workflow diagrams, illustrations and runnable code. No account or install needed.',
       storeKey: 'frameworkstools.progress.v1', libraryHref: '../library/index.html',
       practiceIntro: '<p>Write code, make tool choices and put steps in order. Check each answer for feedback.</p>',
       projectIntro: '<p>Write a short engineering decision. Check your reasoning against the rubric and compare with the worked proposal. Your draft is saved locally.</p>',
@@ -43,6 +43,9 @@
   <script src="vendor/react-src.js"></script>
   <script src="vendor/vue-src.js"></script>
   <script src="fwengine.js"></script>
+  <script src="flutter/fllibs.js"></script>
+  <script src="flutter/flengine.js"></script>
+  <script src="flutter/flui.js"></script>
   <!-- lessons:start -->
   <script src="lessons/00-fw-kit.js"></script>
   <script src="lessons/ch01-foundations.js"></script>
@@ -69,10 +72,31 @@
   <script src="lessons/ch22-ios-swiftui.js"></script>
   <script src="lessons/ch23-android-compose.js"></script>
   <script src="lessons/ch24-cross-platform.js"></script>
-  <script src="lessons/ch25-dev-tools.js"></script>
-  <script src="lessons/ch26-choose-build.js"></script>
-  <script src="lessons/ch27-capstones.js"></script>
-  <script src="lessons/ch28-interview-final.js"></script>
+  <script src="lessons/ch25-flutter/01-fl-first.js"></script>
+  <script src="lessons/ch25-flutter/02-fl-widgets.js"></script>
+  <script src="lessons/ch25-flutter/03-fl-layout.js"></script>
+  <script src="lessons/ch25-flutter/04-fl-state.js"></script>
+  <script src="lessons/ch25-flutter/05-fl-lists.js"></script>
+  <script src="lessons/ch25-flutter/06-fl-forms.js"></script>
+  <script src="lessons/ch25-flutter/07-fl-themes.js"></script>
+  <script src="lessons/ch25-flutter/08-fl-navigation.js"></script>
+  <script src="lessons/ch25-flutter/09-fl-inside.js"></script>
+  <script src="lessons/ch25-flutter/10-fl-provider.js"></script>
+  <script src="lessons/ch25-flutter/11-fl-riverpod-bloc.js"></script>
+  <script src="lessons/ch25-flutter/12-fl-data.js"></script>
+  <script src="lessons/ch25-flutter/13-fl-architecture.js"></script>
+  <script src="lessons/ch25-flutter/14-fl-offline.js"></script>
+  <script src="lessons/ch25-flutter/15-fl-animation.js"></script>
+  <script src="lessons/ch25-flutter/16-fl-native.js"></script>
+  <script src="lessons/ch25-flutter/17-fl-testing.js"></script>
+  <script src="lessons/ch25-flutter/18-fl-performance.js"></script>
+  <script src="lessons/ch25-flutter/19-fl-web.js"></script>
+  <script src="lessons/ch25-flutter/20-fl-desktop.js"></script>
+  <script src="lessons/ch25-flutter/21-fl-ship.js"></script>
+  <script src="lessons/ch26-dev-tools.js"></script>
+  <script src="lessons/ch27-choose-build.js"></script>
+  <script src="lessons/ch28-capstones.js"></script>
+  <script src="lessons/ch29-interview-final.js"></script>
   <script src="lessons/chapters.js"></script>
   <script src="lessons/final-quiz.js"></script>
   <!-- lessons:end -->
@@ -109,10 +133,26 @@
   <script src="visuals/labs/ch22.js"></script>
   <script src="visuals/labs/ch23.js"></script>
   <script src="visuals/labs/ch24.js"></script>
-  <script src="visuals/labs/ch25.js"></script>
+  <script src="visuals/labs/ch25-flutter/01-first.js"></script>
+  <script src="visuals/labs/ch25-flutter/02-anatomy.js"></script>
+  <script src="visuals/labs/ch25-flutter/03-constraints.js"></script>
+  <script src="visuals/labs/ch25-flutter/05-lazy-shelf.js"></script>
+  <script src="visuals/labs/ch25-flutter/08-deep-link.js"></script>
+  <script src="visuals/labs/ch25-flutter/09-three-trees.js"></script>
+  <script src="visuals/labs/ch25-flutter/10-who-gets-told.js"></script>
+  <script src="visuals/labs/ch25-flutter/11-compare.js"></script>
+  <script src="visuals/labs/ch25-flutter/12-data-flow.js"></script>
+  <script src="visuals/labs/ch25-flutter/13-layers.js"></script>
+  <script src="visuals/labs/ch25-flutter/14-cellar.js"></script>
+  <script src="visuals/labs/ch25-flutter/16-bridge.js"></script>
+  <script src="visuals/labs/ch25-flutter/17-find-the-test.js"></script>
+  <script src="visuals/labs/ch25-flutter/18-frame-chart.js"></script>
+  <script src="visuals/labs/ch25-flutter/19-to-the-browser.js"></script>
+  <script src="visuals/labs/ch25-flutter/21-release.js"></script>
   <script src="visuals/labs/ch26.js"></script>
   <script src="visuals/labs/ch27.js"></script>
   <script src="visuals/labs/ch28.js"></script>
+  <script src="visuals/labs/ch29.js"></script>
   <script src="visuals/pictures.js"></script>
   <script src="visuals/studio.js"></script>
   <script src="visuals/widgets/ch01.js"></script>
@@ -138,10 +178,10 @@
   <script src="visuals/widgets/ch22.js"></script>
   <script src="visuals/widgets/ch23.js"></script>
   <script src="visuals/widgets/ch24.js"></script>
-  <script src="visuals/widgets/ch25.js"></script>
   <script src="visuals/widgets/ch26.js"></script>
   <script src="visuals/widgets/ch27.js"></script>
   <script src="visuals/widgets/ch28.js"></script>
+  <script src="visuals/widgets/ch29.js"></script>
   <script src="visuals/visuals.js"></script>
   <!-- visuals:end -->
   <script src="../app.js"></script>

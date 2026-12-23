@@ -304,78 +304,97 @@ const s = StyleSheet.create({
 
 window.LESSONS.push({
   id: 'flutterdart',
-  title: 'Flutter and Dart: one codebase that paints every pixel',
-  summary: 'Building apps with Flutter: the Dart language in brief, everything is a widget, StatelessWidget and StatefulWidget with setState, layout with Row, Column, Expanded and ListView, hot reload, state management (Provider, Riverpod, Bloc), packages from pub.dev, and how the Impeller engine renders on every platform.',
+  title: 'Flutter at a glance',
+  summary: 'A first look at Flutter: one Dart codebase for phones, the web and desktops, how it differs from React Native, a small app that you can change right here, and when to choose it. The next chapter teaches it in detail.',
   sections: [
-    { heading: 'The problem', html: `<p>Teams want one codebase for iOS and Android (and often web and desktop) with pixel-identical design and smooth animation. React Native maps to native views; Flutter goes the other way: it ships its own rendering engine and draws everything itself, so the UI is the same everywhere and doesn\'t depend on platform widgets.</p>${MOBILE_NOTE}` },
-    { heading: 'How it works', html: `<ul><li><b>Dart</b>: a typed, null-safe language (<code>String?</code>, <code>??</code>, <code>!</code>), classes, <code>async</code>/<code>await</code> with <code>Future</code> and <code>Stream</code>, <code>final</code> and <code>const</code>.</li><li><b>Everything is a widget</b>: layout (<code>Row</code>, <code>Column</code>, <code>Stack</code>, <code>Padding</code>, <code>Expanded</code>), styling (<code>DecoratedBox</code>, <code>Theme</code>), and Material or Cupertino components. Padding is a widget, not a property.</li><li><b>StatelessWidget</b> builds from its constructor arguments; <b>StatefulWidget</b> has a <code>State</code> object whose <code>setState(() { … })</code> schedules a rebuild.</li><li><b>Lists</b>: <code>ListView.builder</code> builds rows lazily. A <code>Column</code> doesn\'t scroll: too many children give the famous yellow-and-black <b>"RenderFlex overflowed"</b> stripes.</li><li><b>State management</b> beyond one widget: Provider, Riverpod, Bloc; data with <code>http</code> or Dio, <code>FutureBuilder</code>/<code>StreamBuilder</code>.</li><li><b>Hot reload</b> injects changed code into the running app in about a second, keeping state.</li><li>Packages from <b>pub.dev</b>; platform channels or FFI for native APIs.</li></ul><p>Fix an overflowing menu and a counter in the simulated VS Code running Flutter.</p>` },
-    { heading: 'Under the hood', html: `<p>Flutter keeps three trees: immutable <b>widgets</b> (cheap configuration objects rebuilt often), long-lived <b>elements</b> (which match new widgets to old ones by type and key) and <b>render objects</b> (which do layout and painting). Layout is single-pass: constraints go down, sizes come up, the parent sets positions. The <b>Impeller</b> engine (the default on iOS and Android) turns the painted scene into GPU commands with precompiled shaders to avoid jank. In development, Dart runs in a JIT VM that enables hot reload; release builds are compiled ahead of time to native ARM code. Because Flutter paints its own widgets, a new iOS design change doesn\'t appear automatically in Cupertino widgets until Flutter updates them.</p>` },
-    { heading: 'Worked example', html: `<pre><code>class MenuPage extends StatefulWidget {
+    { heading: 'The problem', html: fm`
+Teams want one codebase for iOS and Android, and often for the web and desktops too, with the same design and smooth animation everywhere. React Native shows the views of the system. **Flutter goes the other way: it brings its own drawing engine and paints everything itself.** So an app looks the same on every device.
+
+This lesson is only the overview that you need to compare the approaches in this chapter. **The whole next chapter is about Flutter**, with 21 lessons and real Flutter apps that run in the page: [[#fl-first|start with your first Flutter app]]. The language has <a href="../dart/index.html">its own Dart course</a>.` },
+    { heading: 'How it works', html: fm`
+- **Dart** is the language: typed, null-safe, with ‹async› and ‹await›. If you know Kotlin, Swift or TypeScript, you can read it at once.
+- **Everything is a widget**: a text, a row, a page, and even the empty space around something. You nest small widgets to build large ones.
+- **State.** A ‹StatefulWidget› remembers something. ‹setState› says "this has changed", and Flutter builds that part again.
+- **Hot reload** brings a change into the running app in less than a second, and the app keeps its state.
+- **Packages** come from **pub.dev**. For the camera or notifications, there is usually a plugin, and otherwise you write a little Swift or Kotlin.` },
+    { heading: 'Under the hood', html: fm`
+Your widgets are only descriptions. From them, Flutter keeps a tree of objects that measure and paint, and its engine **Impeller** sends the result to the graphics chip. On phones and desktops, your Dart code is compiled to machine code. On the web, it becomes JavaScript or WebAssembly, and Flutter draws on a canvas.
+
+The price for the same look everywhere: when Apple changes the look of iOS, Flutter apps do not change by themselves. They wait for new widgets.` },
+    { heading: 'Worked example', html: fm`
+A small menu with a basket. It is a real Flutter app: press the play button, tap on the phone, and then change something in the code. The first start takes a few seconds.` },
+    { heading: 'In real tools', html: fm`
+<table><tr><th></th><th>React Native</th><th>Flutter</th></tr><tr><td>Language</td><td>JavaScript, TypeScript</td><td>Dart</td></tr><tr><td>What you see</td><td>Native views of the system</td><td>Widgets painted by Flutter</td></tr><tr><td>Strong when</td><td>your team knows React, and the app should feel like the system</td><td>the design is your own, and the same on all devices</td></tr><tr><td>Web and desktop</td><td>separate projects</td><td>the same project, best for apps and not for text pages</td></tr></table>
+
+You work in VS Code or Android Studio with the Flutter extension. ‹flutter doctor› tells you what is still missing on your computer.` },
+    { heading: 'Common mistakes', html: fm`
+- Choosing a framework by taste instead of by team, design and platforms.
+- Expecting zero native work. Signing, stores and some features stay different on each platform.
+- Using Flutter for a website that must be found by search engines.` },
+    { heading: 'Best practices', html: fm`
+- Build one difficult screen as a trial before you decide.
+- Check early that the plugins you need exist for **all** your platforms.
+- Then learn it properly in the [[#fl-first|next chapter]].` }
+  ],
+  phones: [{
+    id: 'flt-glance', title: 'A first Flutter app',
+    brief: 'Tap the plus buttons. Then change the seed colour, a price or the title, and run it again.',
+    code: fl`
+${flApp('MenuPage()', 'deepOrange')}
+
+const products = [('Croissant', 2.2), ('Rye bread', 4.8), ('Cinnamon bun', 2.4), ('Cheesecake', 18.0)];
+
+class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
   @override
-  State&lt;MenuPage&gt; createState() =&gt; _MenuPageState();
+  State<MenuPage> createState() => _MenuPageState();
 }
 
-class _MenuPageState extends State&lt;MenuPage&gt; {
+class _MenuPageState extends State<MenuPage> {
   int basket = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Menu · basket $basket')),
-      body: ListView.builder(
-        itemCount: products.length,
-        itemBuilder: (context, i) {
-          final p = products[i];
-          return ListTile(
-            title: Text(p.name),
-            subtitle: Text('£\${p.price.toStringAsFixed(2)}'),
-            trailing: IconButton(
-              icon: const Icon(Icons.add_circle),
-              onPressed: () =&gt; setState(() =&gt; basket++),
+      appBar: AppBar(title: Text('Little Oven · $basket in the basket')),
+      body: ListView(
+        children: [
+          for (final (name, price) in products)
+            ListTile(
+              leading: const Icon(Icons.bakery_dining),
+              title: Text(name),
+              subtitle: Text('€\${price.toStringAsFixed(2)}'),
+              trailing: IconButton(
+                icon: const Icon(Icons.add_circle),
+                onPressed: () => setState(() => basket++),
+              ),
             ),
-          );
-        },
+        ],
       ),
     );
   }
-}</code></pre>` },
-    { heading: 'In real tools', html: `<ul><li>Develop in VS Code or Android Studio with the Flutter and Dart extensions; <code>flutter run</code>, <code>flutter doctor</code>, Flutter DevTools (widget inspector, performance, memory).</li><li>Google Pay, BMW, Alibaba\'s Xianyu and many others ship Flutter apps.</li><li>Firebase has first-class Flutter plugins (FlutterFire).</li><li>Builds: <code>flutter build ipa</code> and <code>flutter build appbundle</code>; Codemagic or fastlane in CI.</li></ul>` },
-    { heading: 'Common mistakes', html: `<ul><li>Long lists in a <code>Column</code> (overflow) instead of <code>ListView.builder</code>.</li><li>Calling <code>setState</code> in a StatelessWidget (it doesn\'t exist there) or after the widget was disposed.</li><li>Huge <code>build</code> methods instead of small widgets; forgetting <code>const</code> constructors.</li><li>Putting all app state in one StatefulWidget at the top.</li><li>Expecting platform widgets to update automatically with new iOS releases.</li></ul>` },
-    { heading: 'Best practices', html: `<ul><li>Small widgets, <code>const</code> where possible, <code>Keys</code> for reorderable lists.</li><li>Local UI state with StatefulWidget; app state with Riverpod or Bloc.</li><li>Use <code>LayoutBuilder</code> and flexible widgets (<code>Expanded</code>, <code>Flexible</code>) for different screen sizes.</li><li>Profile in profile mode on a real device with DevTools.</li><li>Follow platform conventions where users expect them (Cupertino widgets, adaptive constructors).</li></ul>` }
-  ],
+}
+`,
+    tryit: ['Add a product to the list.', 'Remove <code>setState</code> and keep only <code>basket++</code>. What happens, and why?']
+  }],
   recap: [
-    'Dart: null-safe, async/await; Flutter: everything is a widget.',
-    'StatelessWidget vs StatefulWidget + setState; ListView.builder for lists.',
-    'Widgets → elements → render objects; Impeller paints every pixel.',
-    'Hot reload in dev; AOT native code in release.'
+    'Flutter: one Dart codebase, and it paints every pixel itself.',
+    'Everything is a widget. setState builds a part of the page again.',
+    'Strong for your own design on many platforms, weak for text pages on the web.',
+    'The next chapter teaches it step by step.'
   ],
   exercises: [
-    {
-      id: 'flt-flex', title: 'Why "RenderFlex overflowed"?',
-      instructions: '<p>Model Flutter\'s Column layout. <code>layoutColumn(maxHeight, children)</code> takes the available height and children <code>{ name, height }</code> or <code>{ name, flex }</code> (an <code>Expanded</code>). Rules:</p><ul><li>Fixed children take their height; <code>Expanded</code> children share whatever is left in proportion to <code>flex</code> (never below 0).</li><li>If the fixed heights add up to more than <code>maxHeight</code>, return <code>{ overflow: n }</code> where <code>n</code> is the excess in pixels, and the message <code>\'A RenderFlex overflowed by &lt;n&gt; pixels on the bottom.\'</code> as <code>message</code>.</li><li>If <code>maxHeight</code> is <code>Infinity</code> (a Column inside a scroll view) and there is an <code>Expanded</code> child, throw <code>Error(\'RenderFlex children have non-zero flex but incoming height constraints are unbounded.\')</code>.</li><li>Otherwise return <code>{ boxes: [{ name, y, height }] }</code> top to bottom.</li></ul>',
-      starter: `function layoutColumn(maxHeight, children) {
-  let y = 0;
-  return { boxes: children.map(c => { const b = { name: c.name, y, height: c.height || 0 }; y += b.height; return b; }) };
-}`,
-      solution: `function layoutColumn(maxHeight, children) {
-  const flexSum = children.reduce((a, c) => a + (c.flex || 0), 0);
-  if (maxHeight === Infinity && flexSum > 0) throw new Error('RenderFlex children have non-zero flex but incoming height constraints are unbounded.');
-  const fixed = children.reduce((a, c) => a + (c.flex ? 0 : c.height), 0);
-  if (fixed > maxHeight) { const n = fixed - maxHeight; return { overflow: n, message: 'A RenderFlex overflowed by ' + n + ' pixels on the bottom.' }; }
-  const free = Math.max(0, maxHeight - fixed);
-  let y = 0;
-  return { boxes: children.map(c => { const h = c.flex ? free * c.flex / flexSum : c.height; const b = { name: c.name, y, height: h }; y += h; return b; }) };
-}`,
-      tests: `
-        test('fits', () => assertEqual(layoutColumn(600, [{ name: 'header', height: 100 }, { name: 'list', flex: 1 }, { name: 'button', height: 60 }]), { boxes: [{ name: 'header', y: 0, height: 100 }, { name: 'list', y: 100, height: 440 }, { name: 'button', y: 540, height: 60 }] }));
-        test('overflow', () => assertEqual(layoutColumn(640, Array.from({ length: 12 }, (_, i) => ({ name: 'row' + i, height: 56 }))), { overflow: 32, message: 'A RenderFlex overflowed by 32 pixels on the bottom.' }));
-        test('unbounded + Expanded', () => assertThrows(() => layoutColumn(Infinity, [{ name: 'a', flex: 1 }]), 'RenderFlex children have non-zero flex but incoming height constraints are unbounded.'));
-        test('unbounded, fixed only, fine', () => assertEqual(layoutColumn(Infinity, [{ name: 'a', height: 10 }]).boxes[0].height, 10));
-        test('two flexes', () => assertEqual(layoutColumn(300, [{ name: 'a', flex: 1 }, { name: 'b', flex: 2 }]).boxes.map(b => b.height), [100, 200]));
-      `,
-      hint: 'Check the unbounded case first, then the overflow, then share the free space.'
-    },
+    { kind: 'scenario', type: 'sort', id: 'flt-fit', title: 'Does Flutter fit?',
+      instructions: '<p>Five teams ask you for advice. Sort their plans.</p>',
+      buckets: ['Flutter fits well', 'Something else fits better'],
+      items: [
+        { text: 'A drawing app for children, on tablets, phones and Windows', bucket: 'Flutter fits well', why: 'Its own design, many graphics, several platforms.' },
+        { text: 'An online newspaper', bucket: 'Something else fits better', why: 'Text pages that search engines must find belong in HTML.' },
+        { text: 'One app for the counter, the drivers and the customers, with one small team', bucket: 'Flutter fits well', why: 'One codebase for desktop and phones.' },
+        { text: 'A second app for a team that has shipped React Native for years', bucket: 'Something else fits better', why: 'Their knowledge and components are worth more than the differences.' },
+        { text: 'An app that lives almost completely on the Apple Watch', bucket: 'Something else fits better', why: 'Flutter has no official support for it. Use SwiftUI.' }
+      ],
+      hint: 'Ask three things: which platforms, whose design, and what does the team know?' },
     {
       kind: 'scenario', type: 'choice', id: 'flt-vs-rn', title: 'Flutter or React Native?',
       instructions: '<p>A bakery chain wants a heavily branded app with custom animated illustrations, identical on iOS and Android, built by a new team with no React experience. Which fits better and why?</p>',
@@ -397,13 +416,13 @@ class _MenuPageState extends State&lt;MenuPage&gt; {
     { q: 'Flutter packages come from:', options: ['pub.dev', 'npm', 'CocoaPods only'], answer: 0, explain: 'Dart package registry.' }
   ],
   project: {
-    id: 'flt-project', title: 'Structure a Flutter app',
+    id: 'flt-project', title: 'Would you choose Flutter?',
     kind: 'decision',
-    instructions: '<p>Plan the bakery app in Flutter: folders, state management, navigation, data, platform features and testing.</p>',
-    prompts: [{ label: 'Structure, state and navigation.', rows: 5 }, { label: 'Platform features and testing.', rows: 3 }],
-    checklist: ['Feature-first folders; small widgets.', 'Riverpod (or Bloc) for app state; setState for local UI.', 'go_router for navigation and deep links.', 'Dio/http + json_serializable; drift or sqflite cache.', 'Widget tests, golden tests, integration_test on devices.'],
-    model: '<p><code>lib/features/menu</code>, <code>lib/features/checkout</code>, <code>lib/core</code>. Riverpod providers expose repositories and async state (<code>AsyncValue</code> for loading/error/data); local toggles use StatefulWidget. <code>go_router</code> handles routes and <code>bakery://product/12</code> deep links. Dio with <code>json_serializable</code> models; drift caches the menu offline. Camera and payments via maintained pub.dev plugins (mobile_scanner, the Stripe SDK); a platform channel only for a custom widget extension. Tests: unit and widget tests in CI, golden tests for branded components, <code>integration_test</code> for checkout on Firebase Test Lab.</p>',
-    hint: 'Same layers as every other chapter, with Flutter names.'
+    instructions: '<p>Take an app that you use every day. Decide whether you would build it with Flutter, React Native or two native apps.</p>',
+    prompts: [{ label: 'What is special about the app: design, device features, platforms?', rows: 3 }, { label: 'Your choice, and the strongest reason against it', rows: 4 }],
+    checklist: ['The choice follows from the app and the team, not from taste.', 'All platforms of the app are covered.', 'A reason against the choice is named.'],
+    model: '<p>Example: an app for learning vocabulary, with its own playful design, on phones, tablets and in the browser, behind a login. I would choose Flutter: the design is the same everywhere, and nobody has to find the pages with a search engine. Against it: the team knows React and has to learn Dart, which I would plan as about two weeks. The widget for the home screen has to be written in Swift and Kotlin in any case.</p>',
+    hint: 'Look at the table in this lesson, and ask what the team already knows.'
   }
 });
 

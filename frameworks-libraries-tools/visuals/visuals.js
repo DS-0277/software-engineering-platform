@@ -13,6 +13,13 @@
   place(window.FWTERM && FWTERM.labs, 'fwterm', function (h, l) { FWTERM.mount(h, l); });
   place(window.FWFLOW && FWFLOW.labs, 'fwflow', function (h, l) { FWFLOW.mount(h, l); });
   place(window.FWIDE && FWIDE.labs, 'fwide', function (h, l) { FWIDE.mount(h, l); });
+  // live Flutter examples (Chapter 25)
+  (window.LESSONS || []).forEach(function (l) {
+    (l.phones || []).forEach(function (d) {
+      VIS.list.push({ lesson: l.id, after: d.after || 'Worked example', kind: 'widget', name: 'fl-' + d.id, title: d.title });
+      VIS.widgets['fl-' + d.id] = function (h) { window.FLUTTER.demo(h, d); };
+    });
+  });
   (window.FWPICS || []).forEach(function (p) {
     VIS.list.push({ lesson: p.lesson, after: p.after || 'The problem', kind: 'diagram', name: 'pic-' + p.file, title: p.title, caption: p.caption });
     VIS.diagrams['pic-' + p.file] = function () {

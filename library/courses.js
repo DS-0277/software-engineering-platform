@@ -111,7 +111,7 @@ window.LIBRARY_SECTIONS = [
       },
       {
         id: 'frameworks-libraries-tools', title: 'Frameworks, Libraries & Tools', badge: 'FT', color: 0xb5562a,
-        blurb: 'How real software is built: terminals, Git, package managers, bundlers, linters and test tools, then web, backend and mobile frameworks, with 3D labs, simulated terminals and workflows. All 28 chapters ready: the everyday toolbox, web frontend, backend, mobile, then developer tools, capstones, interview prep and a 155-question final exam.',
+        blurb: 'How real software is built: terminals, Git, package managers, bundlers, linters and test tools, then web, backend and mobile frameworks, with 3D labs, simulated terminals and workflows. All 29 chapters ready: the everyday toolbox, web frontend, backend, mobile with a full Flutter chapter you run in the page, then developer tools, capstones, interview prep and a 165-question final exam.',
         href: '../frameworks-libraries-tools/index.html', ready: true
       }
     ]

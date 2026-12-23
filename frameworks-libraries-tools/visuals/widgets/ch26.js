@@ -1,131 +1,143 @@
-// Chapter 26 · widgets: a library scorecard, a source-code navigator, hook slots in a mini React,
-// and a request tracer for a mini Express
+// Chapter 26 · widgets: a Storybook-style component workshop, a sticky feature-flag rollout,
+// a clock-change calculator, and reviewing an AI-written diff
 (function () {
   function add(lesson, name, title, after, fn) { VIS.list.push({ lesson: lesson, after: after, kind: 'widget', name: name, title: title }); VIS.widgets[name] = fn; }
   function box(host, html) { var w = document.createElement('div'); w.className = 'fw-w'; w.innerHTML = html; host.appendChild(w); return w; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  // ---- 26.1 scorecard
-  var CRITERIA = [
-    { k: 'health', label: 'Health (releases, maintainers, issues)' },
-    { k: 'size', label: 'Size and dependencies' },
-    { k: 'types', label: 'Types and docs' },
-    { k: 'licence', label: 'Licence fit' },
-    { k: 'security', label: 'Security signals' },
-    { k: 'fit', label: 'Fits React 19 + a11y' }
-  ];
-  var LIBS = [
-    { name: 'react-day-picker', note: '3 maintainers, 12 kB, built-in types, MIT, no install scripts', s: { health: 5, size: 5, types: 5, licence: 5, security: 5, fit: 5 } },
-    { name: 'fancy-dates', note: '1 maintainer, 71 kB, 23 deps, AGPL, postinstall script', s: { health: 3, size: 1, types: 4, licence: 1, security: 2, fit: 3 } },
-    { name: 'old-picker', note: 'last release 2021, needs Moment, peer React ≤ 17, no keyboard support', s: { health: 1, size: 2, types: 2, licence: 5, security: 3, fit: 1 } }
-  ];
-  add('evallibs', 'fw-lib-scorecard', 'Score three date pickers', 'How it works', function (host) {
-    var w = box(host, '<p style="margin:0 0 6px">Set how much each criterion matters to your team, then compare the weighted scores.</p><div class="sc-weights" style="display:grid;grid-template-columns:1fr 160px 30px;gap:4px 10px;align-items:center;font-size:13.5px"></div><div class="sc-bars" style="margin-top:12px;display:grid;gap:8px"></div><p class="sc-sum" style="margin:8px 0 0"></p>');
-    var weights = { health: 3, size: 2, types: 2, licence: 3, security: 3, fit: 3 };
-    w.querySelector('.sc-weights').innerHTML = CRITERIA.map(function (c) { return '<span>' + c.label + '</span><input type="range" min="0" max="3" step="1" value="' + weights[c.k] + '" data-k="' + c.k + '"><b data-v="' + c.k + '">' + weights[c.k] + '</b>'; }).join('');
-    var COL = ['#17807a', '#d99a12', '#b8432f'];
-    function draw() {
-      var max = 0; CRITERIA.forEach(function (c) { max += weights[c.k] * 5; });
-      var scored = LIBS.map(function (l) { var t = 0; CRITERIA.forEach(function (c) { t += weights[c.k] * l.s[c.k]; }); return { l: l, pct: max ? Math.round(100 * t / max) : 0 }; });
-      w.querySelector('.sc-bars').innerHTML = scored.map(function (x, i) {
-        return '<div><div style="display:flex;justify-content:space-between;font-size:13.5px"><b>' + esc(x.l.name) + '</b><span>' + x.pct + ' / 100</span></div><div style="background:#eadcc4;border-radius:7px;height:14px"><div style="width:' + x.pct + '%;height:14px;border-radius:7px;background:' + COL[i] + '"></div></div><div class="muted" style="font-size:12.5px">' + esc(x.l.note) + '</div></div>';
-      }).join('');
-      var best = scored.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
-      w.querySelector('.sc-sum').innerHTML = max ? 'Top choice with these weights: <b>' + esc(best.l.name) + '</b>. Whatever the weights, write the reasons in the pull request.' : 'Every weight is zero: nothing to compare.';
-    }
-    w.querySelectorAll('[data-k]').forEach(function (r) { r.addEventListener('input', function () { weights[r.getAttribute('data-k')] = +r.value; w.querySelector('[data-v="' + r.getAttribute('data-k') + '"]').textContent = r.value; draw(); }); });
-    draw();
-  });
-
-  // ---- 26.3 source navigator
-  var SRC = [
-    { file: 'node_modules/express/package.json', code: '{\n  "name": "express",\n  "version": "4.21.2",\n  "main": "index.js"\n}', why: 'Start here: "main" names the entry file.', next: 'Open index.js' },
-    { file: 'index.js', code: "'use strict';\nmodule.exports = require('./lib/express');", why: 'The entry just re-exports lib/express.', next: 'Go to lib/express.js' },
-    { file: 'lib/express.js', code: "function createApplication() {\n  var app = function(req, res, next) { app.handle(req, res, next); };\n  mixin(app, proto, false);     // proto = require('./application')\n  app.init();\n  return app;\n}", why: 'express() returns a function; its methods come from lib/application.js.', next: 'Find app.get in lib/application.js' },
-    { file: 'lib/application.js', code: "methods.forEach(function(method){\n  app[method] = function(path){\n    this.lazyrouter();\n    var route = this._router.route(path);\n    route[method].apply(route, slice.call(arguments, 1));\n    return this;\n  };\n});", why: 'app.get(path, fn) creates a Route on the router and adds fn to it.', next: 'Follow route.get into lib/router/route.js' },
-    { file: 'lib/router/route.js', code: "Route.prototype.dispatch = function dispatch(req, res, done) {\n  var idx = 0, stack = this.stack;\n  next();\n  function next(err) {\n    var layer = stack[idx++];\n    if (!layer) return done(err);\n    if (layer.method && layer.method !== method) return next(err);\n    if (err) layer.handle_error(err, req, res, next);\n    else layer.handle_request(req, res, next);\n  }\n};", why: 'next() is just an index into a stack: the same idea as the mini Express in 26.5.', next: 'Open layer.handle_request in lib/router/layer.js' },
-    { file: 'lib/router/layer.js', code: "Layer.prototype.handle_request = function handle(req, res, next) {\n  var fn = this.handle;\n  if (fn.length > 3) return next();   // not a request handler\n  try {\n    fn(req, res, next);\n  } catch (err) {\n    next(err);\n  }\n};", why: 'Answer: only synchronous throws are caught. A rejected promise from an async handler escapes in Express 4. And fn.length > 3 is how error handlers are told apart.', next: '' }
-  ];
-  add('readsource', 'fw-source-nav', 'Follow app.get into Express 4', 'How it works', function (host) {
-    var w = box(host, '<p style="margin:0 0 6px"><b>Question:</b> why doesn\'t my error handler see a rejected promise from an async route?</p><div class="row sn-crumbs" style="font:12px ui-monospace,Menlo,monospace"></div><div class="be-h sn-file"></div><pre class="be-raw sn-code"></pre><p class="sn-why" style="margin:8px 0"></p><div class="row"><button type="button" class="be-chip sn-back">Back</button><button type="button" class="be-chip on sn-next"></button></div>');
-    var i = 0;
-    function draw() {
-      var s = SRC[i];
-      w.querySelector('.sn-crumbs').innerHTML = SRC.slice(0, i + 1).map(function (x, k) { return '<span class="pill' + (k === i ? ' ok' : '') + '">' + esc(x.file.replace('node_modules/express/', '')) + '</span>'; }).join('<span>→</span>');
-      w.querySelector('.sn-file').textContent = s.file;
-      w.querySelector('.sn-code').textContent = s.code;
-      w.querySelector('.sn-why').textContent = s.why;
-      var nb = w.querySelector('.sn-next'); nb.textContent = s.next ? s.next + ' (F12)' : 'Start again';
-      w.querySelector('.sn-back').disabled = i === 0;
-    }
-    w.querySelector('.sn-next').addEventListener('click', function () { i = SRC[i].next ? i + 1 : 0; draw(); });
-    w.querySelector('.sn-back').addEventListener('click', function () { if (i > 0) i--; draw(); });
-    draw();
-  });
-
-  // ---- 26.4 hook slots
-  add('minireact', 'fw-hook-slots', 'Hook slots, by call order', 'How it works', function (host) {
-    var w = box(host,
-      '<div class="be-cols"><div><div class="be-h">Component</div><pre class="be-raw hs-code"></pre>' +
-      '<div class="row"><button type="button" class="be-chip hs-toggle">Toggle showNote</button><button type="button" class="be-chip hs-inc">setQty(q + 1)</button><label><input type="checkbox" class="hs-bad"> put the note hook inside if (showNote)</label><button type="button" class="be-chip hs-reset">Reset</button></div></div>' +
-      '<div><div class="be-h">Hook slots on this component · render <span class="hs-n"></span></div><div class="hs-slots" style="display:grid;gap:6px"></div><p class="hs-msg" style="margin:8px 0 0"></p></div></div>');
-    var slots, renders, showNote, bad, msg;
-    function reset() { slots = []; renders = 0; showNote = true; msg = ''; render(); }
-    function render() {
-      renders++;
-      var cursor = 0, calls = [];
-      function useState(init, label) { var i = cursor++; if (i >= slots.length) slots.push({ v: init, owner: label }); calls.push({ i: i, label: label }); return slots[i].v; }
-      var item = useState('Croissant', 'item');
-      if (!bad || showNote) useState('Extra butter', 'note');
-      var qty = useState(1, 'qty');
-      var mismatch = calls.filter(function (c) { return slots[c.i].owner !== c.label; });
-      w.querySelector('.hs-n').textContent = '#' + renders;
-      w.querySelector('.hs-code').textContent = 'function Order({ showNote }) {\n  const [item, setItem] = useState("Croissant");   // slot 0\n' +
-        (bad ? '  if (showNote) {\n    const [note, setNote] = useState("Extra butter");   // slot 1 … sometimes\n  }\n' : '  const [note, setNote] = useState("Extra butter");   // slot 1\n') +
-        '  const [qty, setQty] = useState(1);   // slot ' + (bad && !showNote ? '1 (!)' : '2') + '\n  return …;\n}\n\nshowNote = ' + showNote;
-      w.querySelector('.hs-slots').innerHTML = slots.map(function (s, i) {
-        var call = calls.filter(function (c) { return c.i === i; })[0];
-        var wrong = call && call.label !== s.owner;
-        return '<div style="border-radius:10px;padding:8px 12px;background:' + (wrong ? '#f6d4cd' : call ? '#dcefe3' : '#eadcc4') + ';border-left:6px solid ' + (wrong ? '#b8432f' : call ? '#17807a' : '#a8957a') + '"><b>slot ' + i + '</b> = ' + esc(JSON.stringify(s.v)) + ' <span class="muted">(created for ' + s.owner + ')</span>' + (call ? (wrong ? ' · read by <b>' + call.label + '</b> ✗' : ' · read by ' + call.label) : ' · not read this render') + '</div>';
-      }).join('');
-      w.querySelector('.hs-msg').innerHTML = mismatch.length ? '<b style="color:#8a2219">' + mismatch.map(function (c) { return c.label; }).join(', ') + ' read another hook\'s slot.</b> qty is now "' + esc(String(qty)) + '". React would warn: "Rendered fewer hooks than expected".' : msg || 'Every call finds its own slot because the order never changes.';
-      w._setQty = function () { var c = calls.filter(function (x) { return x.label === 'qty'; })[0]; if (typeof slots[c.i].v === 'number') { slots[c.i].v++; msg = 'setQty stored a new value in slot ' + c.i + ' and re-rendered.'; } else { msg = ''; } render(); };
-    }
-    w.querySelector('.hs-toggle').addEventListener('click', function () { showNote = !showNote; msg = ''; render(); });
-    w.querySelector('.hs-inc').addEventListener('click', function () { w._setQty(); });
-    w.querySelector('.hs-bad').addEventListener('change', function (e) { bad = e.target.checked; reset(); });
-    w.querySelector('.hs-reset').addEventListener('click', reset);
-    bad = false; reset();
-  });
-
-  // ---- 26.5 mini express trace
-  var LAYERS = [
-    { id: 'log', code: 'app.use(logger)', kind: 'mw' },
-    { id: 'json', code: 'app.use(express.json())', kind: 'mw' },
-    { id: 'admin', code: "app.use('/admin', staffOnly)", kind: 'mw', prefix: '/admin' },
-    { id: 'getOrder', code: "app.get('/orders/:id', getOrder)", kind: 'route', method: 'GET', path: '/orders/:id' },
-    { id: 'postOrder', code: "app.post('/orders', validate, createOrder)", kind: 'route', method: 'POST', path: '/orders' },
-    { id: 'menu', code: "app.post('/admin/menu', updateMenu)", kind: 'route', method: 'POST', path: '/admin/menu' },
-    { id: 'err', code: 'app.use((err, req, res, next) => …)', kind: 'err' }
-  ];
-  var REQS = {
-    'GET /orders/981': { visit: { log: 'next()', json: 'next()', getOrder: 'res.json({ id: 981 })' }, skip: { admin: 'prefix /admin does not match', postOrder: 'method POST ≠ GET', menu: 'method POST ≠ GET', err: 'response already sent' }, res: '200 · { "id": 981 }' },
-    'POST /orders (qty "12")': { visit: { log: 'next()', json: 'next()', postOrder: 'validate → next(err 422)', err: 'res.status(422).json(…)' }, skip: { admin: 'prefix does not match', getOrder: 'method GET ≠ POST', menu: 'path /admin/menu ≠ /orders' }, res: '422 · { "error": "qty must be a number" }', bad: true },
-    'POST /admin/menu (not staff)': { visit: { log: 'next()', json: 'next()', admin: 'next(err 403)', err: 'res.status(403).json(…)' }, skip: { getOrder: 'skipped: in error mode', postOrder: 'skipped: in error mode', menu: 'skipped: in error mode' }, res: '403 · { "error": "Staff only" }', bad: true },
-    'GET /nope': { visit: { log: 'next()', json: 'next()' }, skip: { admin: 'prefix does not match', getOrder: 'path does not match', postOrder: 'method POST ≠ GET', menu: 'method POST ≠ GET', err: 'no error: error handlers are skipped' }, res: '404 · Cannot GET /nope (end of stack)', bad: true }
+  // ---- 26.2 Storybook workshop
+  var STORIES = {
+    Primary: { label: 'Order', variant: 'primary', loading: false, disabled: false },
+    Danger: { label: 'Cancel order', variant: 'danger', loading: false, disabled: false },
+    Loading: { label: 'Order', variant: 'primary', loading: true, disabled: false },
+    LongText: { label: 'Order 12 almond croissants for Saturday pickup', variant: 'secondary', loading: false, disabled: false }
   };
-  add('miniexpress', 'fw-mini-express', 'Trace a request through the stack', 'How it works', function (host) {
-    var w = box(host, '<div class="row">' + Object.keys(REQS).map(function (k, i) { return '<button type="button" class="be-chip' + (i ? '' : ' on') + '" data-r="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div><ol class="be-mwlist me-list" style="list-style:none;padding-left:0"></ol><p class="me-res" style="margin:6px 0 0"></p>');
-    function show(k) {
-      var r = REQS[k];
-      w.querySelectorAll('[data-r]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-r') === k); });
-      w.querySelector('.me-list').innerHTML = LAYERS.map(function (l, i) {
-        var v = r.visit[l.id], s = r.skip[l.id];
-        return '<li style="display:grid;grid-template-columns:24px 1fr 1fr;gap:8px;align-items:center;padding:4px 8px;border-radius:9px;margin:3px 0;background:' + (v ? '#dcefe3' : '#f2e7d5') + ';opacity:' + (v ? 1 : 0.75) + '"><b>' + i + '</b><code>' + esc(l.code) + '</code><span style="font-size:12.5px">' + (v ? '▶ ' + esc(v) : '· ' + esc(s || '')) + '</span></li>';
-      }).join('');
-      w.querySelector('.me-res').innerHTML = '<span class="pill ' + (r.bad ? 'no' : 'ok') + '">' + esc(r.res) + '</span>';
+  var VAR = { primary: ['#17807a', '#fffaf2', '#17807a'], secondary: ['#f6ecdc', '#2b2219', '#c9b18c'], danger: ['#b8432f', '#fffaf2', '#b8432f'] };
+  add('doctools', 'fw-storybook', 'A component workshop', 'How it works', function (host) {
+    var w = box(host,
+      '<div style="display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start">' +
+        '<div><div class="be-h">Forms / Button</div><div class="sb-list" style="display:grid;gap:4px"></div></div>' +
+        '<div><div class="row"><button type="button" class="be-chip on" data-tab="canvas">Canvas</button><button type="button" class="be-chip" data-tab="docs">Docs</button><span class="muted sb-src" style="font:12px ui-monospace,Menlo,monospace"></span></div>' +
+          '<div class="sb-canvas" style="background:#efe2cc;border-radius:12px;min-height:110px;display:flex;align-items:center;justify-content:center;padding:18px"></div>' +
+          '<div class="sb-docs" style="display:none"></div>' +
+          '<div class="be-h" style="margin-top:10px">Controls</div>' +
+          '<div class="row"><label>label <input type="text" class="c-label" style="width:240px"></label>' +
+          '<label>variant <select class="c-variant"><option>primary</option><option>secondary</option><option>danger</option></select></label>' +
+          '<label><input type="checkbox" class="c-loading"> loading</label><label><input type="checkbox" class="c-disabled"> disabled</label></div>' +
+          '<p class="sbhint muted" style="margin:6px 0 0"></p></div>' +
+      '</div>');
+    var args = null, current = 'Primary';
+    var list = w.querySelector('.sb-list');
+    list.innerHTML = Object.keys(STORIES).map(function (k) { return '<button type="button" class="be-chip" data-story="' + k + '" style="text-align:left">' + k + '</button>'; }).join('');
+    function draw() {
+      var v = VAR[args.variant];
+      var btn = '<button type="button" tabindex="-1" style="background:' + v[0] + ';color:' + v[1] + ';border:2px solid ' + v[2] + ';border-radius:12px;padding:10px 18px;font-weight:700;font-size:14px;max-width:260px;' + (args.disabled || args.loading ? 'opacity:.6;cursor:not-allowed;' : '') + '">' + (args.loading ? '⟳ ' : '') + esc(args.label) + '</button>';
+      w.querySelector('.sb-canvas').innerHTML = btn;
+      w.querySelector('.sb-src').textContent = '<Button ' + ['label="' + args.label + '"', 'variant="' + args.variant + '"'].concat(args.loading ? ['loading'] : [], args.disabled ? ['disabled'] : []).join(' ') + ' />';
+      w.querySelector('.sb-docs').innerHTML = '<table class="be-tbl" style="width:100%;border-collapse:collapse;font-size:13px;background:#f6ecdc;border-radius:12px"><thead><tr><th style="text-align:left;padding:6px">Prop</th><th style="text-align:left;padding:6px">Type</th><th style="text-align:left;padding:6px">Description (from JSDoc)</th><th style="text-align:left;padding:6px">Value</th></tr></thead><tbody>' +
+        [['label', 'string', 'Text on the button.', args.label], ['variant', '"primary" | "secondary" | "danger"', 'Visual style. Use "danger" for destructive actions.', args.variant], ['loading', 'boolean', 'Shows a spinner and blocks clicks.', String(args.loading)], ['disabled', 'boolean', 'Greys out the button.', String(args.disabled)]]
+          .map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td style="padding:6px;border-top:1px solid #e2d2b6;' + (i < 2 ? 'font-family:ui-monospace,Menlo,monospace;' : '') + '">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      var note = args.label.length > 30 ? 'Long text: does the button wrap or overflow? This is why a LongText story exists.' : args.variant === 'danger' ? 'Danger: the docs tell people when to use it.' : args.loading ? 'Loading: clicks are blocked while the order is sent.' : 'Change a control: the story re-renders with new args.';
+      w.querySelector('.sbhint').textContent = note;
     }
-    w.querySelectorAll('[data-r]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-r')); }); });
-    show('GET /orders/981');
+    function pick(k) {
+      current = k; args = Object.assign({}, STORIES[k]);
+      list.querySelectorAll('[data-story]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-story') === k); });
+      w.querySelector('.c-label').value = args.label; w.querySelector('.c-variant').value = args.variant;
+      w.querySelector('.c-loading').checked = args.loading; w.querySelector('.c-disabled').checked = args.disabled;
+      draw();
+    }
+    list.addEventListener('click', function (e) { var b = e.target.closest('[data-story]'); if (b) pick(b.getAttribute('data-story')); });
+    w.querySelector('.c-label').addEventListener('input', function (e) { args.label = e.target.value; draw(); });
+    w.querySelector('.c-variant').addEventListener('change', function (e) { args.variant = e.target.value; draw(); });
+    w.querySelector('.c-loading').addEventListener('change', function (e) { args.loading = e.target.checked; draw(); });
+    w.querySelector('.c-disabled').addEventListener('change', function (e) { args.disabled = e.target.checked; draw(); });
+    w.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () {
+      var t = b.getAttribute('data-tab');
+      w.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      w.querySelector('.sb-canvas').style.display = t === 'canvas' ? 'flex' : 'none';
+      w.querySelector('.sb-docs').style.display = t === 'docs' ? 'block' : 'none';
+    }); });
+    pick(current);
+  });
+
+  // ---- 26.4 feature flag rollout
+  function bucket(text) { var h = 0; for (var i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) % 1000003; return h % 100; }
+  add('observability', 'fw-flag-rollout', 'Roll out new-checkout', 'Under the hood', function (host) {
+    var w = box(host,
+      '<div class="row"><label>Rollout <input type="range" class="f-pct" min="0" max="100" step="1" value="10" style="width:220px"></label><b class="f-val">10%</b>' +
+      '<label><input type="checkbox" class="f-on" checked> flag on (kill switch)</label><label><input type="checkbox" class="f-staff"> always on for staff</label></div>' +
+      '<div class="f-grid" style="display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:10px 0"></div>' +
+      '<p class="f-sum" style="margin:4px 0"></p><p class="muted" style="margin:0;font-size:13px">Each square is a user. Their bucket is a hash of "new-checkout:" + their id, so moving the slider up only ever adds users. Staff are the squares with a dot.</p>');
+    var USERS = []; for (var i = 0; i < 100; i++) USERS.push({ id: 'u' + (i * 7 + 3), staff: i % 17 === 0 });
+    function draw() {
+      var pct = +w.querySelector('.f-pct').value, on = w.querySelector('.f-on').checked, staff = w.querySelector('.f-staff').checked;
+      w.querySelector('.f-val').textContent = pct + '%';
+      var n = 0;
+      w.querySelector('.f-grid').innerHTML = USERS.map(function (u) {
+        var b = bucket('new-checkout:' + u.id);
+        var en = on && ((staff && u.staff) || b < pct);
+        if (en) n++;
+        return '<div title="' + u.id + ' · bucket ' + b + '" style="aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fffaf2;background:' + (en ? '#17807a' : on ? '#dccbb0' : '#c9a39a') + '">' + (u.staff ? '●' : '') + '</div>';
+      }).join('');
+      w.querySelector('.f-sum').innerHTML = on ? '<b>' + n + ' of 100</b> users see the new checkout.' : '<b style="color:#8a2219">Kill switch: nobody sees the new checkout.</b> No deploy needed; SDKs pick up the change within seconds.';
+    }
+    ['.f-pct', '.f-on', '.f-staff'].forEach(function (s) { w.querySelector(s).addEventListener('input', draw); w.querySelector(s).addEventListener('change', draw); });
+    draw();
+  });
+
+  // ---- 26.5 clock change
+  var CASES = {
+    forward: { zone: 'Europe/London', start: 'Sat 28 Mar 2026, 09:00 GMT (+00:00)', day: 'Sun 29 Mar 2026, 09:00 BST (+01:00)', hours: 'Sun 29 Mar 2026, 10:00 BST (+01:00)', note: 'Clocks go forward at 01:00 on 29 March, so that day has 23 hours. Adding 24 hours lands at 10:00: the customer arrives an hour late.' },
+    back: { zone: 'Europe/London', start: 'Sat 24 Oct 2026, 09:00 BST (+01:00)', day: 'Sun 25 Oct 2026, 09:00 GMT (+00:00)', hours: 'Sun 25 Oct 2026, 08:00 GMT (+00:00)', note: 'Clocks go back at 02:00 on 25 October, so that day has 25 hours. Adding 24 hours lands at 08:00, before the shop opens.' },
+    warsaw: { zone: 'Europe/Warsaw', start: 'Sat 28 Mar 2026, 09:00 CET (+01:00)', day: 'Sun 29 Mar 2026, 09:00 CEST (+02:00)', hours: 'Sun 29 Mar 2026, 10:00 CEST (+02:00)', note: 'Poland changes on the same night as the UK (EU rules), at 02:00 local time.' },
+    tokyo: { zone: 'Asia/Tokyo', start: 'Sat 28 Mar 2026, 09:00 JST (+09:00)', day: 'Sun 29 Mar 2026, 09:00 JST (+09:00)', hours: 'Sun 29 Mar 2026, 09:00 JST (+09:00)', note: 'Japan has no daylight saving time, so both answers agree. That is why the bug never shows up in some places.' }
+  };
+  add('utilitylibs', 'fw-dst-clock', '"Pickup tomorrow, same time"', 'Under the hood', function (host) {
+    var w = box(host, '<div class="row">' + Object.keys(CASES).map(function (k, i) { return '<button type="button" class="be-chip' + (i ? '' : ' on') + '" data-k="' + k + '">' + ({ forward: 'London, clocks forward', back: 'London, clocks back', warsaw: 'Warsaw, clocks forward', tokyo: 'Tokyo, no DST' })[k] + '</button>'; }).join('') + '</div>' +
+      '<div class="be-cols" style="grid-template-columns:1fr 1fr"><div><div class="be-h">Temporal: zoned.add({ days: 1 })</div><pre class="be-raw d-day"></pre></div><div><div class="be-h">Date: + 24 * 60 * 60 * 1000 ms</div><pre class="be-raw d-hours"></pre></div></div><p class="d-note" style="margin:8px 0 0"></p>');
+    function show(k) {
+      var c = CASES[k];
+      w.querySelectorAll('[data-k]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
+      w.querySelector('.d-day').textContent = 'zone   ' + c.zone + '\nstart  ' + c.start + '\nresult ' + c.day;
+      var hp = w.querySelector('.d-hours'); hp.textContent = 'zone   ' + c.zone + '\nstart  ' + c.start + '\nresult ' + c.hours;
+      hp.classList.toggle('be-bad', c.day !== c.hours);
+      w.querySelector('.d-note').textContent = c.note;
+    }
+    w.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-k')); }); });
+    show('forward');
+  });
+
+  // ---- 26.6 review an AI diff
+  var DIFF = [
+    { t: '  import express from "express";' },
+    { t: '+ import { rateLimit } from "express-rate-limit";' },
+    { t: '+ import { userKey } from "express-rate-limit-user-keys";', bug: 'Invented package: it is not in package.json and not on npm (or worse, someone registered it). express-rate-limit already has keyGenerator.' },
+    { t: '+ const STRIPE_KEY = "sk_live_51Hc…";', bug: 'A live secret hard-coded in source. It belongs in an environment variable or secret manager, and this one must now be rotated.' },
+    { t: '+ const limiter = rateLimit({ windowMs: 60_000, limit: 10, keyGenerator: req => req.user.id });' },
+    { t: '  router.post("/orders", auth, limiter, async (req, res) => {' },
+    { t: '+   const order = orders.create(req.body);', bug: 'Missing await: create() returns a promise, so the response would contain an empty object and errors would be unhandled.' },
+    { t: '    res.status(201).json(order);' },
+    { t: '  });' },
+    { t: '- it("rejects qty as a string", ...)', bug: 'A failing test was deleted instead of fixed. Never accept that from a person or an agent.' },
+    { t: '+ it("limits to 10 orders a minute", ...)' }
+  ];
+  add('aiassist', 'fw-ai-diff', 'Review the assistant\'s diff', 'How it works', function (host) {
+    var w = box(host, '<p style="margin:0 0 8px">You asked an agent to "add rate limiting to POST /orders". Click every line you would not approve. There are four.</p><div class="ai-lines" style="background:#2b2219;border-radius:12px;padding:8px 0;font:12.5px/1.6 ui-monospace,Menlo,monospace"></div><p class="ai-sum" style="margin:8px 0 4px"></p><div class="ai-why"></div><div class="row"><button type="button" class="be-chip ai-show">Show all four</button><button type="button" class="be-chip ai-reset">Start again</button></div>');
+    var flagged = {};
+    function draw(reveal) {
+      w.querySelector('.ai-lines').innerHTML = DIFF.map(function (d, i) {
+        var f = flagged[i], col = d.t.charAt(0) === '+' ? '#bfe3c7' : d.t.charAt(0) === '-' ? '#f3b9ad' : '#e6d6bd';
+        var bg = f ? (d.bug ? 'background:#6a2a1f;' : 'background:#4a3d2c;') : (reveal && d.bug ? 'background:#5a3a16;' : '');
+        return '<div data-i="' + i + '" style="cursor:pointer;padding:1px 12px;color:' + col + ';white-space:pre-wrap;word-break:break-word;' + bg + '">' + esc(d.t) + (f ? (d.bug ? '  ✗ flagged' : '  (this line is fine)') : '') + '</div>';
+      }).join('');
+      var found = DIFF.filter(function (d, i) { return d.bug && flagged[i]; }).length;
+      w.querySelector('.ai-sum').innerHTML = '<b>' + found + ' of 4</b> problems found.' + (found === 4 ? ' The tests would probably still pass: that is why you read the diff.' : '');
+      w.querySelector('.ai-why').innerHTML = DIFF.map(function (d, i) { return d.bug && (flagged[i] || reveal) ? '<div class="be-logrow"><b>' + esc(d.t.slice(2, 48)) + '…</b> ' + esc(d.bug) + '</div>' : ''; }).join('');
+    }
+    w.querySelector('.ai-lines').addEventListener('click', function (e) { var r = e.target.closest('[data-i]'); if (!r) return; var i = +r.getAttribute('data-i'); flagged[i] = !flagged[i]; draw(false); });
+    w.querySelector('.ai-show').addEventListener('click', function () { draw(true); });
+    w.querySelector('.ai-reset').addEventListener('click', function () { flagged = {}; draw(false); });
+    draw(false);
   });
 })();

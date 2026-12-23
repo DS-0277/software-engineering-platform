@@ -1,4 +1,4 @@
-// Frameworks, Libraries & Tools · Chapter 25 · Developer tools and everyday libraries
+// Frameworks, Libraries & Tools · Chapter 26 · Developer tools and everyday libraries
 
 window.LESSONS.push({
   id: 'apitools',
