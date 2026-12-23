@@ -19,7 +19,7 @@
   var C = { plum: '#5c3559', teal: '#146b66', moss: '#4d6b2b', mustard: '#8f6207', rose: '#a34a61', lake: '#2f6791', red: '#a83422', persimmon: '#b04a1c', walnut: '#5a3b25' };
   var ORDER = ['teal', 'plum', 'persimmon', 'lake', 'moss', 'rose', 'mustard', 'walnut'];
   var SHEETS = {};
-  function t(s) { return String(s == null ? '' : s).replace(/`([^`]+)`/g, function (_, c) { return '<code>' + esc(c) + '</code>'; }); }
+  function t(s) { return String(s == null ? '' : s).replace(/`([^`]+)`/g, function (_, c) { return '<code>' + esc(c) + '</code>'; }).replace(/<(?!\/?(?:b|i|em|strong|code|br|small|sub|sup|a|ul|li|ol|p|span|kbd|h4|svg|path|div)\b)/g, '&lt;'); }   // List<Int> in a text is a type, not a tag
   function kc(code) { return window.highlightCode(code, 'kotlin'); }
   function col(c, i) { return ' style="--c:' + (C[c] || C[ORDER[i % ORDER.length]]) + '"'; }
   function img(p, cls) { return '<img class="' + (cls || '') + '" src="' + BASE + 'pics/' + p + '.jpg" alt="" loading="lazy">'; }

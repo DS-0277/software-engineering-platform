@@ -10,6 +10,8 @@
  */
 (function () {
   'use strict';
+  // List<Int> in a text is a type, not a tag
+  function safe(s) { return String(s).replace(/<(?!\/?(?:b|i|em|strong|code|br|small|sub|sup|a|ul|li|ol|p|span|kbd|h4|svg|path|div)\b)/g, '&lt;'); }
   function lab(name, build) { window.reg(name, function (host) { host.classList.add('kl-host'); var box = el('div', { class: 'kl' }); host.appendChild(box); build(box, host); }); }
   function code(src, marks) {
     var pre = el('pre', { class: 'kl-code' });
@@ -33,7 +35,7 @@
     return box;
   }
   function goals(list) {
-    var ol = el('ol', { class: 'kl-goals' }, list.map(function (g) { return el('li', { html: g }); }));
+    var ol = el('ol', { class: 'kl-goals' }, list.map(function (g) { return el('li', { html: safe(g) }); }));
     ol.done = function (i) { ol.children[i].classList.add('done'); };
     return ol;
   }
@@ -48,7 +50,7 @@
       box.appendChild(el('div', { class: 'kl-row' }, [back, next, resetBtn(function () { n = 0; show(); })]));
       function show() {
         var s = spec.steps[n]; mark(pre, s.bad ? [] : [].concat(s.line || []), s.bad ? [].concat(s.line) : []);
-        note.innerHTML = '<small>Step ' + (n + 1) + ' of ' + spec.steps.length + '</small><p>' + s.note + '</p>';
+        note.innerHTML = '<small>Step ' + (n + 1) + ' of ' + spec.steps.length + '</small><p>' + safe(s.note) + '</p>';
         v.innerHTML = ''; v.appendChild(vars(s.vars));
         out.textContent = spec.steps.slice(0, n + 1).map(function (x) { return x.out; }).filter(function (x) { return x != null; }).join('\n');
         out.classList.toggle('bad', !!s.bad); back.disabled = !n; next.disabled = n === spec.steps.length - 1;
@@ -72,7 +74,7 @@
             if (!why.hidden) return;
             var ok = i === q.answer; if (ok) score++;
             [].forEach.call(row.querySelectorAll('.kl-pick'), function (b, j) { b.classList.toggle('good', j === q.answer); b.classList.toggle('wrong', j === i && !ok); });
-            why.innerHTML = '<h4>' + (ok ? 'Right' : 'Not this time') + '</h4><p>' + q.why + '</p>'; why.hidden = next.hidden = false;
+            why.innerHTML = '<h4>' + (ok ? 'Right' : 'Not this time') + '</h4><p>' + safe(q.why) + '</p>'; why.hidden = next.hidden = false;
           } }));
         });
         body.appendChild(el('div', { class: 'kl-two' }, [code(q.code), el('div', { style: 'display:grid;gap:10px' }, [row, why, el('div', { class: 'kl-row' }, [next])])]));
@@ -96,7 +98,7 @@
       var g = spec.goals && goals(spec.goals.map(function (x) { return x[0]; }));
       box.appendChild(el('div', { class: 'kl-two' }, [pre, el('div', { style: 'display:grid;gap:10px' }, [out, note, g])]));
       function run() {
-        var r = spec.check(v); out.textContent = r.out || ''; out.classList.toggle('bad', !!r.bad); note.innerHTML = '<p>' + r.note + '</p>'; note.hidden = !r.note;
+        var r = spec.check(v); out.textContent = r.out || ''; out.classList.toggle('bad', !!r.bad); note.innerHTML = '<p>' + safe(r.note) + '</p>'; note.hidden = !r.note;
         if (g) spec.goals.forEach(function (x, i) { if (x[1](v, r)) g.done(i); });
       }
       run();
@@ -107,12 +109,12 @@
       var items = spec.items.map(function (it, i) { return { t: it[0], bin: it[1], why: it[2], i: i }; }), left = items.length, wrong = 0;
       items.sort(function (a, b) { return (a.i * 7 + 3) % 11 - (b.i * 7 + 3) % 11; });
       var tray = el('div', { class: 'kl-row' }), note = el('div', { class: 'kl-card' }, [el('p', { html: spec.intro || 'Drag a card to where it belongs, or click the card and then the box.' })]);
-      var bins = spec.bins.map(function (b, i) { var z = el('div', { class: 'kl-bin' }, [el('h5', { html: b }), el('div', { class: 'kl-row' })]); z.n = i; return z; });
+      var bins = spec.bins.map(function (b, i) { var z = el('div', { class: 'kl-bin' }, [el('h5', { html: safe(b) }), el('div', { class: 'kl-row' })]); z.n = i; return z; });
       var chips = items.map(function (it) { var c = el('span', { class: 'kl-pick mono', text: it.t }); c.it = it; tray.appendChild(c); return c; });
       box.appendChild(note); box.appendChild(tray); box.appendChild(el('div', { class: 'kl-bins' }, bins));
       makeDnd(chips, bins, function (chip, zone) {
         var it = chip.it, ok = it.bin === zone.n;
-        note.innerHTML = '<p><b>' + (ok ? 'Yes. ' : 'Not there. ') + '</b>' + (ok || !spec.hideWhy ? it.why : 'Try another box.') + '</p>';
+        note.innerHTML = '<p><b>' + (ok ? 'Yes. ' : 'Not there. ') + '</b>' + (ok || !spec.hideWhy ? safe(it.why) : 'Try another box.') + '</p>';
         if (ok) { zone.lastChild.appendChild(chip); chip.classList.add('locked', 'good'); if (!--left) note.innerHTML += '<p><b>All sorted' + (wrong ? ', with ' + wrong + (wrong === 1 ? ' slip.' : ' slips.') : ' without a slip.') + '</b></p>'; } else wrong++;
       });
     });

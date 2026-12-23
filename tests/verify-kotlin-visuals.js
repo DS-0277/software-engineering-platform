@@ -22,7 +22,10 @@ function measure() {
     const e = n.parentElement;
     if (!n.data.trim() || e.closest('script, style, textarea, .ed-hl, svg, [class^="ed-"]') || hidden(e)) continue;
     const range = document.createRange(); range.selectNodeContents(n);
-    for (const q of range.getClientRects()) if (q.width > 1) texts.push({ q, e, t: n.data.trim().slice(0, 30), pre: !!e.closest('pre') });
+    // what a box that scrolls up and down hides cannot overlap anything
+    let top = -1e9, bottom = 1e9;
+    for (let b = e; b && b !== document.body; b = b.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(b).overflowY)) { const r = b.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
+    for (const q of range.getClientRects()) if (q.width > 1 && q.top < bottom - 6 && q.bottom > top + 6) texts.push({ q, top: Math.max(q.top, top), bottom: Math.min(q.bottom, bottom), e, t: n.data.trim().slice(0, 30), pre: !!e.closest('pre') });
   }
   for (const x of texts) {
     for (let e = x.e; e && e !== document.body; e = e.parentElement) {
@@ -38,7 +41,7 @@ function measure() {
   }
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i].q, b = texts[j].q;
-    if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 5) out.add('overlaps: ' + texts[i].t + ' / ' + texts[j].t);
+    if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(texts[i].bottom, texts[j].bottom) - Math.max(texts[i].top, texts[j].top) > 5) out.add('overlaps: ' + texts[i].t + ' / ' + texts[j].t);
   }
   return [...out].slice(0, 6);
 }

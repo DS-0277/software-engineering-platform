@@ -65,4 +65,11 @@
   v('aggregating', 'groupBy: one list', 'pipeline-builder', 'The pipeline builder', 'Three choices make a report. Answer the three questions.');
   v('sequences', 'Nothing happens until', 'two-lines-3d', 'Two lines, the same task');
   v('building-collections', 'Between kinds', 'building-sheet', 'Ways to build a collection');
+
+  // Chapter 8: Generics and the Type System
+  v('generics', 'Generic functions', 'type-machine', 'The type slot machine', 'Fill in the gaps and see what the compiler says.');
+  v('variance', 'in: things only', 'trays-3d', 'In and out', 'Is a box of apples a box of fruit?');
+  v('projections', 'Which do I write', 'projection-sheet', 'What may I do with this list?');
+  v('reified', 'inline and reified', 'label-3d', 'The label that survives');
+  v('any-unit-nothing', 'The bottom of the tree', 'type-tree', 'The type tree');
 })();

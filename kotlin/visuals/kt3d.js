@@ -20,6 +20,8 @@
  */
 (function () {
   'use strict';
+  // List<Int> in a text is a type, not a tag
+  function safe(s) { return String(s).replace(/<(?!\/?(?:b|i|em|strong|code|br|small|sub|sup|a|ul|li|ol|p|span|kbd|h4|svg|path|div)\b)/g, '&lt;'); }
   var BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^\/]*$/, '');
   var LABS = {};
   var TINT = { persimmon: 0xd9622b, teal: 0x17807a, mustard: 0xd99a12, rose: 0xc4677a, lake: 0x3f7fb3, moss: 0x5f8a2e, plum: 0x7a4b78, clay: 0xb8653f, cream: 0xf2e2c4, grey: 0x9c8f80, dark: 0x4a3d34, red: 0xc23b22, green: 0x5f9a3c, gold: 0xe8b53a, oak: 0xc99a60 };
@@ -118,7 +120,7 @@
       var s = scenes[sc], st = s.steps[step - 1], hot = st && st.line || [];
       num.textContent = step ? 'Step ' + step + ' of ' + s.steps.length : 'Before you start';
       title.textContent = st ? st.t : s.start && s.start[0] || 'Press Next';
-      text.innerHTML = st ? st.p : s.start && s.start[1] || spec.intro || 'Go through the steps one at a time, or press Play.';
+      text.innerHTML = safe(st ? st.p : s.start && s.start[1] || spec.intro || 'Go through the steps one at a time, or press Play.');
       [].forEach.call(code.children, function (e, i) { e.classList.toggle('on', hot.indexOf(i + 1) >= 0); });
       var lit = code.querySelector('.on');
       if (lit) code.scrollTop = Math.max(0, lit.offsetTop - code.clientHeight / 2);
@@ -134,7 +136,7 @@
       pop.hidden = !p || popOff || k < 0.75;
       if (pop.hidden || pop._p === p) return;
       pop._p = p; pop.className = 'k3-pop ' + p[0]; pop.innerHTML = '';
-      pop.appendChild(el('b', { text: p[1] })); pop.appendChild(el('span', { html: p[2] }));
+      pop.appendChild(el('b', { text: p[1] })); pop.appendChild(el('span', { html: safe(p[2]) }));
       pop.appendChild(el('button', { type: 'button', class: 'x', 'aria-label': 'Close', text: '✕', onclick: function () { popOff = true; pop.hidden = true; } }));
       if (p[3] !== undefined) pop.appendChild(el('button', { type: 'button', class: 'fix', text: p[4] || 'Show the fix', onclick: function () { open(p[3]); play(true); go(1); } }));
     }
@@ -326,7 +328,7 @@
       var h = ray.intersectObjects(hits, false).filter(function (x) { return x.object.visible && x.object.parent.visible && actors[x.object.userData.key].info; })[0];
       card.hidden = !h; if (!h) return;
       var i = actors[h.object.userData.key].info; card.innerHTML = '';
-      card.appendChild(el('b', { text: i[0] })); card.appendChild(el('span', { html: i[1] })); card.appendChild(el('button', { type: 'button', class: 'x', 'aria-label': 'Close', text: '✕', onclick: function () { card.hidden = true; } }));
+      card.appendChild(el('b', { text: i[0] })); card.appendChild(el('span', { html: safe(i[1]) })); card.appendChild(el('button', { type: 'button', class: 'x', 'aria-label': 'Close', text: '✕', onclick: function () { card.hidden = true; } }));
     }
     open(0);
     // the room is large, so it loads when the lab comes near the screen

@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'Collections and Sequences',
     summary: 'Lists, sets, maps and arrays, and the functions that turn one collection into another without a single loop.',
     lessons: ['lists', 'sets-maps', 'arrays', 'transforming', 'aggregating', 'sequences', 'building-collections']
+  },
+  {
+    id: 'generics-chapter',
+    title: 'Generics and the Type System',
+    summary: 'Code for any type that still knows its type: bounds, in and out, types that survive, and the edges of the type tree.',
+    lessons: ['generics', 'variance', 'projections', 'reified', 'any-unit-nothing']
   }
 ];

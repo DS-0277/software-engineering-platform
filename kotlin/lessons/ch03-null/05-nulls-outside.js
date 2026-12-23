@@ -155,7 +155,7 @@ test("blank name") { assertEquals(null, parseUser(mapOf("name" to "  "))) }`
       <ol>
         <li><code>parse(line: String): Contact?</code>: trims every part. An empty part becomes null. Without a name, or without both email and phone, return null.</li>
         <li><code>Contact.best(): String</code>: the email if there is one, otherwise the phone.</li>
-        <li><code>report(lines: List<String>): String</code>: one line per valid contact, such as <code>Ada: ada@example.com</code>, and at the end <code>skipped: 1</code> with the number of lines that were left out.</li>
+        <li><code>report(lines: List&lt;String>): String</code>: one line per valid contact, such as <code>Ada: ada@example.com</code>, and at the end <code>skipped: 1</code> with the number of lines that were left out.</li>
       </ol>`,
     starter: kt`
 data class Contact(val name: String, val email: String?, val phone: String?)

@@ -167,13 +167,13 @@ fun main() {
 }`,
       tests: kt`
 test("both of them") { assertEquals("camera ready, radio ready", Phone().status()) }
-test("uses super") { assertTrue("super<" in source, "Call the original versions with super<Name>.") }`
+test("uses super") { assertTrue("super<" in source, "Call the original versions with super&lt;Name>.") }`
     }
   ],
   quiz: [
     { q: 'How many interfaces can a class implement?', options: ['One', 'Two', 'As many as you like', 'None, if it has a base class'], answer: 2, explain: 'Only the number of base classes is limited to one.' },
     { q: 'What can an interface not have?', options: ['Finished functions', 'Calculated properties', 'A property that stores a value', 'Several functions'], answer: 2, explain: 'There is no backing field in an interface. The class has to provide the storage.' },
-    { q: 'Two interfaces offer the same finished function. What happens?', options: ['The first wins', 'You must override it', 'Both run', 'The last wins'], answer: 1, explain: 'And with super<Name> you can call the version you want.' },
+    { q: 'Two interfaces offer the same finished function. What happens?', options: ['The first wins', 'You must override it', 'Both run', 'The last wins'], answer: 1, explain: 'And with super&lt;Name> you can call the version you want.' },
     { q: 'What does <code>fun interface</code> allow?', options: ['Interfaces without functions', 'Writing a lambda where the interface is expected', 'Faster calls', 'Private functions'], answer: 1, explain: 'It works because there is exactly one function to fill in.' }
   ]
 });

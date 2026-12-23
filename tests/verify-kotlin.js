@@ -117,6 +117,13 @@ async function verifyKotlin() {
     if (!fs.existsSync(RECORD) || fs.readFileSync(RECORD, 'utf8') !== text) fs.writeFileSync(RECORD, text);
   }
 
+  // List<Int> written straight into a text would be read as an HTML tag and vanish
+  const stray = (label, ...texts) => texts.flat().forEach((x) => { const m = /<(?!\/?[a-z][a-z0-9]*[\s>/])[^\s=<]/.exec(String(x || '').replace(/<!--/g, '')); if (m) fail(`${label}: write &lt; instead of < in "${String(x).slice(m.index, m.index + 30)}"`); });
+  lessons.forEach((l) => {
+    stray(l.id, l.title, l.summary, (l.sections || []).map((s) => [s.heading, s.html, s.tip]).flat(), (l.quiz || []).map((q) => [q.q, q.explain, q.options]).flat(2));
+    [...(l.exercises || []), l.project].filter(Boolean).forEach((x) => stray(x.id, x.instructions));
+  });
+
   const checked = { examples: 0, exercises: 0, projects: 0, questions: 0 };
   function checkQuiz(label, questions) {
     (questions || []).forEach((q, i) => {
