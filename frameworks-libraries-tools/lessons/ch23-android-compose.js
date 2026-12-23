@@ -102,7 +102,7 @@ suspend fun loadMenu(api: BakeryApi): List&lt;Product&gt; = api.menu()</code></p
     prompts: [{ label: 'Your types.', rows: 6 }, { label: 'Where null is allowed and why.', rows: 3 }],
     checklist: ['data class Product with val fields.', 'sealed interface MenuUiState with Loading, Success(products), Empty, Error(message).', 'Repository interface with suspend fun menu(): List<Product>.', 'Nullable only for genuinely optional data (allergens, image).', 'No !!.'],
     model: '<p><code>data class Product(val id: Int, val name: String, val price: Double, val imageUrl: String? = null)</code>; <code>sealed interface MenuUiState { data object Loading : MenuUiState; data class Success(val products: List&lt;Product&gt;) : MenuUiState; data object Empty : MenuUiState; data class Error(val message: String) : MenuUiState }</code>; <code>interface MenuRepository { suspend fun menu(): List&lt;Product&gt; }</code>. Only the image URL is nullable: some products have no photo. The screen does <code>when (state)</code> with no <code>else</code>, so adding a state breaks the build until the UI handles it.</p>',
-    hint: 'This is the same shape as the Swift model in lesson 22.1, in Kotlin.'
+    hint: 'Start with what an order always has, then ask which states it can be in.'
   }
 });
 
@@ -293,7 +293,7 @@ private fun ProductRowPreview() = BakeryTheme { ProductRow(Product.sample, onAdd
   project: {
     id: 'cpb-project', title: 'Lay out the product screen in Compose',
     kind: 'decision',
-    instructions: '<p>Describe in composables and modifiers the product detail screen from lesson 22.3, now for Android: photo with a "New" badge, name, price, allergens, a quantity stepper and an "Add to basket" button pinned at the bottom.</p>',
+    instructions: '<p>Describe in composables and modifiers the product detail screen from the SwiftUI views lesson in Chapter 22, now for Android: photo with a "New" badge, name, price, allergens, a quantity stepper and an "Add to basket" button pinned at the bottom.</p>',
     prompts: [{ label: 'Composable tree with key modifiers.', rows: 7 }, { label: 'How it adapts to large fonts and small phones.', rows: 3 }],
     checklist: ['Scaffold with bottomBar for the button.', 'Column with verticalScroll for content.', 'Box (or Modifier.align) for the badge.', 'Material typography and colour roles.', 'No fixed widths; fillMaxWidth and weight.'],
     model: '<p><code>Scaffold(bottomBar = { Button(onClick = add, Modifier.fillMaxWidth().padding(16.dp)) { Text("Add to basket") } }) { inner -&gt; Column(Modifier.padding(inner).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { Box { AsyncImage(…, Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Crop); Badge(Modifier.align(Alignment.TopStart).padding(12.dp)) { Text("New") } }; Text(name, style = typography.headlineSmall); Text(price.asPounds()); AllergenChips(allergens); QuantityStepper(quantity, onChange) } }</code>. Text uses <code>sp</code> through the theme, so it scales with the user\'s font size and the scrolling column makes room.</p>',
@@ -640,7 +640,7 @@ function performClick(root, matcher) {
     prompts: [{ label: 'Tests: what, where, when.', rows: 4 }, { label: 'Build, signing and rollout.', rows: 4 }],
     checklist: ['Local unit tests on every PR; Compose UI tests for checkout on an emulator.', 'Screenshot tests for core components.', 'Release build with R8 tested before upload; mapping uploaded.', 'Upload key in CI; Play App Signing; automatic versionCode.', 'Internal → closed → staged production with vitals monitoring.'],
     model: '<p>Every PR: <code>./gradlew testDebugUnitTest</code> (ViewModels with fakes, <code>runTest</code>, Turbine) and Roborazzi screenshot tests; nightly: Compose UI tests for the checkout on Gradle Managed Devices. Release branch: CI sets <code>versionCode</code> from the build number, runs <code>bundleRelease</code> with R8, signs with the upload key from CI secrets, uploads bundle and mapping to the internal track with Gradle Play Publisher. QA smoke-tests the release build, promote to closed testing, then production at 5% → 20% → 50% → 100% over a week, halting if crash-free users or ANR rate cross thresholds in vitals or Crashlytics.</p>',
-    hint: 'Mirror the iOS pipeline from lesson 22.6; only the tool names change.'
+    hint: 'Mirror the iOS pipeline from the shipping lesson in Chapter 22; only the tool names change.'
   }
 });
 

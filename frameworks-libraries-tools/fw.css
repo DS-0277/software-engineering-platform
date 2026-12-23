@@ -533,3 +533,16 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-w .fl-fr-k span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#3f7fb3}
 .fw-w .fl-fr-k .r::before{background:#17807a}.fw-w .fl-fr-k .l::before{background:#c8372d}.fw-w .fl-fr-t{margin:6px 0 0}
 @media (max-width:560px){.fw-w .fl-facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* Chapter 22 · SwiftUI and Xcode */
+.fw-w .sw-map-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fw-w .sw-card{background:#f6ead8;border-radius:14px;border-top:6px solid var(--c);padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.fw-w .sw-card b{font-size:18px;overflow-wrap:anywhere}.fw-w .sw-card p{margin:0;flex:1}
+.fw-w .sw-job{color:#5a3f2a;font-size:14px}
+.fw-w .sw-tag{align-self:flex-start;background:#e6d3b5;color:#2b2219;border-radius:999px;padding:3px 11px;font-size:13px}
+.fw-w .sw-tag.old{background:#ecc3b4}
+.fw-w .sw-stack{display:grid;gap:6px}
+.fw-w .sw-stack button{text-align:left;font:13px ui-monospace,Menlo,monospace;background:#f6ead8;color:#2b2219;border:1px solid #cdb28c;border-radius:8px;padding:8px 10px;cursor:pointer;overflow-wrap:anywhere}
+.fw-w .sw-stack button.ok{background:#dbe3bd;border-color:#6f7f3a}
+.fw-w.sw-crash pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.fw-w.sw-crash .fl-red-o code{background:none;padding:0;color:inherit;white-space:normal;overflow-wrap:anywhere}
