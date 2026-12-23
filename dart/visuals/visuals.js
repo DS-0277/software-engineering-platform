@@ -80,4 +80,13 @@
   v('variance', 'Functions: the other way round', 'wrong-cargo-3d', 'The wrong cargo', 'A wagon for whole numbers gets a more general name. Then somebody loads a 2.5.');
   v('reified', 'Working with T', 'label-survives-3d', 'The label that survives', 'A guard reads labels while the program runs.');
   v('special-types', 'The whole family', 'type-tree', 'The family of all types');
+
+  // Chapter 10: Futures and async
+  v('why-async', 'Side by side', 'one-track-3d', 'One worker, one track', 'Tea has to be made and customers are waiting. First without, then with asynchronous code.');
+  v('futures', 'Creating Futures', 'future-life', 'The life of a Future');
+  v('async-await', 'Do not forget the await', 'await-stepper', 'Step through await', 'Who has the track, who is paused, and what does the clock say?');
+  v('async-errors', 'Not too long', 'missed-train-3d', 'The error that comes back later', 'The same booking twice, with one word of difference.');
+  v('several-futures', 'Not all at once', 'future-race', 'The race', 'Set the times, let one fail, and choose how to wait.');
+  v('event-loop', 'Where await fits in', 'two-queues-3d', 'Two queues, one track', 'Who may go when the track is free? And what happens when one queue never ends?');
+  v('completers-zones', 'Zones can do more', 'completer-zone', 'By hand, and as a safety net');
 })();

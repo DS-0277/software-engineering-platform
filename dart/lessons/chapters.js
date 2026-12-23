@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'Generics',
     summary: 'Code that works for every type and still checks everything, and the special types at both ends of the family.',
     lessons: ['generics', 'bounds', 'variance', 'reified', 'special-types']
+  },
+  {
+    id: 'async',
+    title: 'Futures and async',
+    summary: 'Waiting without standing still: Futures, async and await, errors that arrive later, and the event loop underneath.',
+    lessons: ['why-async', 'futures', 'async-await', 'async-errors', 'several-futures', 'event-loop', 'completers-zones']
   }
 ];
