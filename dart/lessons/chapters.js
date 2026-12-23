@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Futures and async',
     summary: 'Waiting without standing still: Futures, async and await, errors that arrive later, and the event loop underneath.',
     lessons: ['why-async', 'futures', 'async-await', 'async-errors', 'several-futures', 'event-loop', 'completers-zones']
+  },
+  {
+    id: 'streams',
+    title: 'Streams',
+    summary: 'Values that keep coming: reading, making and transforming streams, feeding them from outside, and keeping them under control.',
+    lessons: ['reading-streams', 'async-star', 'transforming-streams', 'controllers', 'broadcast', 'stream-control']
   }
 ];

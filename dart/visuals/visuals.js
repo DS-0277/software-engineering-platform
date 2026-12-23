@@ -89,4 +89,12 @@
   v('several-futures', 'Not all at once', 'future-race', 'The race', 'Set the times, let one fail, and choose how to wait.');
   v('event-loop', 'Where await fits in', 'two-queues-3d', 'Two queues, one track', 'Who may go when the track is free? And what happens when one queue never ends?');
   v('completers-zones', 'Zones can do more', 'completer-zone', 'By hand, and as a safety net');
+
+  // Chapter 11: Streams
+  v('reading-streams', 'All at once', 'arrivals-3d', 'The arrivals platform', 'Trains come when they come. Then a second listener appears.');
+  v('async-star', 'Errors', 'async-star-stepper', 'Step through a sensor', 'Generator and reader take turns, until the reader has had enough.');
+  v('transforming-streams', 'Steps that take time', 'marble-board', 'The marble board', 'Seven values roll by. Add steps, change their order, and see what comes out and when.');
+  v('controllers', 'Start and stop', 'signal-box-3d', 'The signal box', 'Levers on one side, a signal on the other.');
+  v('broadcast', 'How do I decide', 'letter-radio', 'A letter or the radio');
+  v('stream-control', 'Several into one', 'search-box', 'The patient search box', 'Type, change the waiting time, and count the requests.');
 })();
