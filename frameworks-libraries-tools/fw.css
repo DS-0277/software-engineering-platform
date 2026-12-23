@@ -444,3 +444,34 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-ide-lab .ph-img{height:84px;border-radius:12px;background:linear-gradient(135deg,#d9622b,#d99a12);display:grid;place-items:center;color:#fff8ec;font-size:30px}
 .fw-ide-lab .ide-nav li.open{cursor:pointer}.fw-ide-lab .ide-nav li.open:not(.on):hover{background:#4a3a2e}
 .fw-ide-lab .ide-dot{color:#f0a35a;font-size:9px;vertical-align:middle}
+
+/* Flutter chapter: editor with a phone */
+.fl-ws{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:16px;align-items:start}
+.fl-ws.fl-tablet,.fl-ws.fl-desktop{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1000px){.fl-ws{grid-template-columns:minmax(0,1fr)}}
+.fl-left,.fl-right{min-width:0}
+.fl-bar{flex-wrap:wrap}
+.fl-dev{width:max-content;max-width:100%;margin:0 auto;padding:11px;border-radius:34px;background:#3b3430;box-shadow:0 14px 30px #6b4a2233,inset 0 0 0 2px #5a4d44}
+.fl-tablet .fl-dev{border-radius:22px}
+.fl-desktop .fl-dev{border-radius:12px;padding:26px 8px 8px;position:relative}
+.fl-desktop .fl-dev::before{content:"";position:absolute;left:12px;top:9px;width:9px;height:9px;border-radius:50%;background:#d9622b;box-shadow:15px 0 #d99a12,30px 0 #5f8a2e}
+.fl-glass{position:relative;overflow:hidden;border-radius:24px;background:#f3eadb}
+.fl-tablet .fl-glass{border-radius:12px}.fl-desktop .fl-glass{border-radius:4px}
+.fl-host{position:absolute;left:0;top:0;transform-origin:0 0}
+.fl-frame{display:block;width:100%;height:100%;border:0;background:#f3eadb}
+.fl-cover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:#f3eadb;color:#2b2219;text-align:center}
+.fl-cover[hidden]{display:none}
+.fl-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.fl-msg{position:relative;margin:0 12px 18px;padding:8px 14px;border-radius:16px;background:#2b2219e6;color:#fbf6ee;font-size:13.5px;line-height:1.4}
+.fl-note{min-height:20px;margin-top:8px;text-align:center;font-size:13px;color:#6d5d4b}
+.fl-sizes{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.fl-sizes .btn.on{background:#17807a;border-color:#17807a;color:#fffaf2}
+.fl-log:not(:empty){margin-top:10px;max-height:240px;overflow:auto;border-radius:12px;background:#2b2219;color:#f3e6d2;padding:8px 12px}
+.fl-logh{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c9b79c;margin-bottom:4px}
+.fl-log pre.fl-line{margin:0;padding:2px 0;background:none;border:0;color:inherit;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.fl-log pre.fl-line.error{color:#ffb4a2}.fl-log pre.fl-line.warn{color:#f4d08a}
+.fl-checks .checks{margin-top:10px}
+.fl-brief{margin:0 0 12px}
+.fl-try{margin-top:12px;padding:10px 16px;border-radius:12px;background:#f1e6d4;border-left:5px solid #17807a}
+.fl-try ul{margin:4px 0 0;padding-left:20px}
+.page:has(.fl-ws){max-width:1090px}

@@ -188,3 +188,8 @@
     'function inject(app, method, url, opts) { return __fwkit.inject(app, method, url, opts); }';
   window.FWKIT = kit();
 })();
+
+/* Dart code in lesson files: fl`...` keeps backslashes and $name as they are; write \${x} for Dart's ${x}. */
+window.fl = function () {
+  return String.raw.apply(null, arguments).replace(/\\\$\{/g, '${').replace(/\\`/g, '`').replace(/^\n/, '').replace(/\s+$/, '') + '\n';
+};
