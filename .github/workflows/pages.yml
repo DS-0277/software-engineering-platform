@@ -30,7 +30,7 @@ jobs:
       - name: Collect the site (plain static files, no build)
         run: |
           mkdir _site
-          cp -r index.html app.js editor.js runner.js styles.css theme-warm.css visuals library javascript python typescript ts sql kotlin _site/
+          cp -r index.html app.js editor.js runner.js styles.css theme-warm.css visuals library javascript python typescript ts sql kotlin dart _site/
           # Shared design kit and the design courses (each copied only if it exists yet)
           for d in design-kit software-architecture system-design ai-engineering computer-fundamentals cloud-computing data-engineering frameworks-libraries-tools; do
             if [ -e "$d" ]; then cp -r "$d" _site/; fi

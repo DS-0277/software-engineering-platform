@@ -22,12 +22,12 @@ window.LESSONS.push({
     {
       heading: 'The final exam',
       html: `
-        <p>The [final exam](#/final) has 60 questions from all chapters. There is no time limit, and you may take it again. With 70 percent you have passed. With 90 you could teach it.</p>`
+        <p>The <a href="#/final">final exam</a> has 60 questions from all chapters. There is no time limit, and you may take it again. With 70 percent you have passed. With 90 you could teach it.</p>`
     },
     {
       heading: 'What comes after',
       html: `
-        <ul><li><b>Build something of your own.</b> A small tool that you need yourself teaches more than the next course.</li><li><b>Read good Dart.</b> The packages <code>collection</code>, <code>path</code> and <code>http</code> are open and well written. In the editor, Ctrl+click or Cmd+click on a name takes you there.</li><li><b>Follow the language.</b> With each release, [dart.dev](https://dart.dev/resources/whats-new) tells you what is new, and <code>dart fix</code> helps you to switch over.</li><li><b>Go on in one direction:</b> apps with Flutter, servers with shelf, or tools for the terminal.</li></ul>`,
+        <ul><li><b>Build something of your own.</b> A small tool that you need yourself teaches more than the next course.</li><li><b>Read good Dart.</b> The packages <code>collection</code>, <code>path</code> and <code>http</code> are open and well written. In the editor, Ctrl+click or Cmd+click on a name takes you there.</li><li><b>Follow the language.</b> With each release, <a href="https://dart.dev" target="_blank" rel="noopener">dart.dev</a> tells you what is new, and <code>dart fix</code> helps you to switch over.</li><li><b>Go on in one direction:</b> apps with Flutter, servers with shelf, or tools for the terminal.</li></ul>`,
       tip: 'Ask yourself after each project: what would I do differently today? If you find nothing, you have not learned anything new since then.'
     }
   ],

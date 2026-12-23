@@ -107,7 +107,7 @@ void main() {
       heading: 'What is different on the web',
       html: `
         <ul><li>With JavaScript, <code>int</code> and <code>double</code> are the same kind of number: <code>1.0</code> prints as <code>1</code>, and whole numbers are exact only up to 2⁵³.</li><li><code>dart:io</code> and isolates do not exist. For the network, take the package <code>http</code>.</li><li>Code for both worlds: <code>import 'store_io.dart' if (dart.library.js_interop) 'store_web.dart';</code> chooses the right file when compiling.</li></ul>`,
-      tip: 'Want to build whole apps with buttons, lists and pages? That is the job of Flutter. It has [its own lesson](../frameworks-libraries-tools/index.html#/lesson/flutterdart) in the course on frameworks.'
+      tip: 'Want to build whole apps with buttons, lists and pages? That is the job of Flutter. It has <a href="../frameworks-libraries-tools/index.html#/lesson/flutterdart">its own lesson</a> in the course on frameworks.'
     }
   ],
   exercises: [

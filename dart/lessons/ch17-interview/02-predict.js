@@ -33,7 +33,7 @@ void main() {
     {
       heading: 'Then change it',
       html: `
-        <p>You learn most when you change such a program and predict again. Every program from the two labs also runs in the [playground](#/playground). Take one that surprised you.</p>`,
+        <p>You learn most when you change such a program and predict again. Every program from the two labs also runs in the <a href="#/playground">playground</a>. Take one that surprised you.</p>`,
       tip: 'A surprise in your own code is a bug in waiting. When you find one, rewrite the line so that the next reader does not stumble. Clever code is only good in puzzles.'
     }
   ],
