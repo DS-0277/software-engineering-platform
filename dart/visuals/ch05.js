@@ -11,8 +11,8 @@
       heat: ['t_cube', { x: -0.6, z: 2.8, s: 1.2, tint: 'persimmon', tag: 'mixin Heating', tone: 'persimmon', idle: 'glow', info: ['A mixin', 'degrees and warmer(), packed so that they can be clipped on anywhere.'] }],
       heatA: ['t_cube', { x: -0.6, z: 2.8, s: 1.2, tint: 'persimmon', vis: 0 }], heatB: ['t_cube', { x: -0.6, z: 2.8, s: 1.2, tint: 'persimmon', vis: 0 }],
       radio: ['bell', { x: 1.2, z: 2.9, s: 1.6, tag: 'mixin Radio', tone: 'teal' }], radioA: ['bell', { x: 1.2, z: 2.9, s: 1.6, vis: 0 }],
-      bench: ['t_seat', { x: 5.2, z: 2.2, s: 1.0, tint: 'grey', vis: 0, tag: 'class Bench', tone: 'grey' }],
-      bot: ['bot', { x: -5.0, z: 2.0, s: 0.85, ry: 0.4 }]
+      bench: ['t_seat', { x: 3.4, z: 1.6, s: 1.0, tint: 'grey', vis: 0, tag: 'class Bench', tone: 'grey' }],
+      bot: ['bot', { x: -4.3, z: 2.0, s: 0.85, ry: 0.4 }]
     },
     scenes: [
       { tab: 'with', code: dt`
@@ -53,7 +53,7 @@ mixin Reservations on Coach {
 class SeatCoach extends Coach with Reservations {}
 class Bench with Reservations {}`, set: { heat: { tag: 'Reservations on Coach', tint: 'lake', tone: 'lake', idle: '' }, heatA: { tint: 'lake' }, heatB: { tint: 'lake' }, radio: { vis: 0 }, office: { vis: 0 }, roof: { vis: 0 }, bench: { vis: 1 }, car: { tag: 'SeatCoach', tint: 'teal', tone: 'teal' } }, start: ['Equipment with a condition', 'This one uses <code>seats</code>. So it only fits where there are seats: on a <code>Coach</code>.'], steps: [
         { t: 'It fits the coach', p: 'SeatCoach extends Coach. The clip finds what it needs.', line: [5, 10], do: { heatA: { vis: 1, x: -2.0, y: 1.75, z: 0, s: 0.75, hop: 1.4 }, bot: { arm: [0, 1.8] } } },
-        { t: 'It does not fit the bench', p: 'A bench is no coach and has no <code>seats</code> field. The compiler refuses.', line: [11], do: { heatB: { vis: 1, x: 5.2, y: 1.7, z: 2.2, s: 0.7, hop: 1.2, idle: 'shake' }, bot: { arm: [2.4, 2.4], eye: 'red' } }, pop: ['red', "'Object' doesn't implement 'Coach' so it can't be used with 'Reservations'", '<code>on</code> is a condition. In return the mixin may use everything a Coach has.', 0, 'A mixin without a condition'] }
+        { t: 'It does not fit the bench', p: 'A bench is no coach and has no <code>seats</code> field. The compiler refuses.', line: [11], do: { heatB: { vis: 1, x: 3.4, y: 1.7, z: 1.6, s: 0.7, hop: 1.2, idle: 'shake' }, bot: { arm: [2.4, 2.4], eye: 'red' } }, pop: ['red', "'Object' doesn't implement 'Coach' so it can't be used with 'Reservations'", '<code>on</code> is a condition. In return the mixin may use everything a Coach has.', 0, 'A mixin without a condition'] }
       ] }
     ]
   });
@@ -174,7 +174,7 @@ void main() {
   print('mind the gap'.shout());
 }`, start: ['A closed class', '<code>String</code> has its own tools. <code>shout</code> is not among them.'], steps: [
         { t: 'One of its own tools', p: '<code>trim</code> is part of the class.', line: [6], out: 'mind the gap', do: { own2: { x: -0.9, y: 0.9, z: 0.3, hop: 0.8 }, bot: { look: 0.3 } } },
-        { t: 'shout? The compiler looks around', p: 'The class has no such method. So the compiler looks for an extension on <code>String</code>, and finds one.', line: [1, 7], do: { own2: { x: -2.5, y: 0, z: -0.9, hop: 0.8 }, belt: { idle: 'nod' }, bot: { x: 1.4, z: 1.6, arm: [0, 1.5] } } },
+        { t: 'shout? The compiler looks around', p: 'The class has no such method. So the compiler looks for an extension on <code>String</code>, and finds one.', line: [1, 7], do: { own2: { x: -2.5, y: 0, z: -0.9, hop: 0.8 }, belt: { idle: 'nod' }, bot: { x: 1.6, z: -0.9, arm: [0, 1.5] } } },
         { t: 'It feels like a method', p: 'Inside the extension, <code>this</code> is the text. The result is a new string.', line: [2], out: 'MIND THE GAP!', do: { belt: { idle: '' }, t1: { x: 0.8, y: 0.9, z: 0.3, hop: 1 }, say: { vis: 1, tag: 'MIND THE GAP!', tone: 'persimmon' } } },
         { t: 'The class has not changed', p: 'The tool goes back to its belt. <code>String</code> is what it was, and files that do not import the extension never see it.', do: { t1: { x: 2.6, y: 0.12, z: 0.3, hop: 1 }, say: { vis: 0 }, bot: { arm: [0, 0] } } }
       ] },

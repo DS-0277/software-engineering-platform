@@ -31,9 +31,9 @@ void main() {
   a.sell(5);
   print('\${a.seats} \${b.seats}');
 }`, start: ['Only a plan', 'The class is written. There is no coach yet.'], steps: [
-        { t: 'Build the first one', p: 'Calling the constructor builds an object. 1 and 60 go straight into its fields.', line: [4, 10], do: { a: { vis: 1, x: 1.6, tag: 'a: number 1, seats 60', tone: 'teal' }, bot: { arm: [0, 1.6] } } },
-        { t: 'Build the second one', p: 'The same plan, other values. The plan is not used up.', line: [11], do: { b: { vis: 1, x: 1.6, tag: 'b: number 2, seats 24', tone: 'mustard' }, sheet: { idle: 'glow' } } },
-        { t: 'Work with one of them', p: '<code>a.sell(5)</code> runs the method for <code>a</code>. Inside it, <code>seats</code> means the seats of this coach.', line: [6, 12], do: { a: { idle: 'bob', tag: 'a: number 1, seats 55' }, bot: { x: -0.8, z: 0.8, arm: [1.4, 0] } } },
+        { t: 'Build the first one', p: 'Calling the constructor builds an object. 1 and 60 go straight into its fields.', line: [4, 10], do: { a: { vis: 1, x: 0.6, tag: 'a: number 1, seats 60', tone: 'teal' }, bot: { arm: [0, 1.6] } } },
+        { t: 'Build the second one', p: 'The same plan, other values. The plan is not used up.', line: [11], do: { b: { vis: 1, x: 3.2, tag: 'b: number 2, seats 24', tone: 'mustard' }, sheet: { idle: 'glow' } } },
+        { t: 'Work with one of them', p: '<code>a.sell(5)</code> runs the method for <code>a</code>. Inside it, <code>seats</code> means the seats of this coach.', line: [6, 12], do: { a: { idle: 'bob', tag: 'a: number 1, seats 55' }, bot: { x: -1.2, z: 1.0, arm: [1.4, 0] } } },
         { t: 'The other one noticed nothing', p: 'Each object has its own fields.', line: [13], out: '55 24', do: { a: { idle: '' }, b: { idle: 'nod' }, bot: { arm: [2.2, 2.2], eye: 'green' } } }
       ] },
       { tab: 'Two names, one coach', code: dt`

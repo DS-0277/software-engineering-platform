@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Mixins, Modifiers and Extensions',
     summary: 'Sharing code without a common parent, deciding what others may do with a class, enums with abilities, and new tools for old types.',
     lessons: ['mixins', 'mixin-stack', 'class-modifiers', 'enums', 'dot-shorthands', 'extensions', 'extension-types']
+  },
+  {
+    id: 'patterns',
+    title: 'Records and Patterns',
+    summary: 'Bundling values without a class, taking them apart again, and switches that the compiler checks for completeness.',
+    lessons: ['records', 'destructuring', 'switch', 'pattern-kinds', 'container-patterns', 'sealed', 'if-case']
   }
 ];

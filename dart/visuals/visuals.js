@@ -48,4 +48,13 @@
   v('dot-shorthands', 'It needs a known type', 'shorten-it', 'Shorten it', 'Ten lines. Which of them can lose the name in front of the dot?');
   v('extensions', 'Decided while compiling', 'tool-belt-3d', 'The tool belt', 'A new tool for a class you cannot open.');
   v('extension-types', 'When to use one', 'wrapper-cost', 'What does a wrapper cost?');
+
+  // Chapter 6: Records and Patterns
+  v('records', 'Fields with names', 'bundled-parcel-3d', 'The bundled parcel', 'Two results in one hand. Then two bundles are compared.');
+  v('destructuring', 'In loops', 'unpack-it', 'Unpack it', 'Six parcels. Which pattern opens each of them?');
+  v('switch', 'Which form?', 'switch-forms', 'Steps or a value?');
+  v('pattern-kinds', 'Two surroundings', 'pattern-guide', 'A field guide');
+  v('container-patterns', 'Nested', 'sorting-office-3d', 'The sorting office', 'Patterns decide where each parcel goes. Then two lines swap places.');
+  v('sealed', 'Result: it worked', 'missing-case', 'Who is missing?', 'Add and remove cases, let the family grow, and watch the compiler count.');
+  v('if-case', 'JSON in one breath', 'json-matcher', 'Does it fit?', 'Choose data and a pattern. The checks run one after the other.');
 })();
