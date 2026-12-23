@@ -286,7 +286,7 @@
     }
     function camera(q) {
       Object.keys(want).forEach(function (n) { orbit[n] = mix(orbit[n], want[n], q); });
-      var a = stage.clientWidth / Math.max(1, stage.clientHeight), d = orbit.dist * Math.max(1, 1.5 / a), c = Math.cos(orbit.pitch);
+      var a = stage.clientWidth / Math.max(1, stage.clientHeight), d = orbit.dist * Math.max(1, 1.65 / a), c = Math.cos(orbit.pitch);
       S.fog.near = d + 9; S.fog.far = d + 30;
       C.position.set(orbit.x + d * Math.sin(orbit.yaw) * c, orbit.y + d * Math.sin(orbit.pitch), orbit.z + d * Math.cos(orbit.yaw) * c); C.lookAt(orbit.x, orbit.y, orbit.z); C.updateMatrixWorld();
     }

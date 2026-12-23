@@ -96,7 +96,7 @@ val b = Guest("Ann")
 println(a == b)
 println(a === b)`, start: ['Two guests, one look', 'Two objects with exactly the same content.'], steps: [
         { t: 'Two objects', p: 'Each call of <code>Guest(...)</code> creates a new object. They stand in two different places in memory.', line: [3, 4], do: { a: { vis: 1, tag: 'a', tone: 'teal' }, b: { vis: 1, tag: 'b', tone: 'plum' } } },
-        { t: '== compares the content', p: 'Same hat, same clothes, same name: equal. Here <code>equals</code> was written by the data class.', line: [5], out: 'true', do: { star: { vis: 1, idle: 'spin', tag: '== true', tone: 'green' } } },
+        { t: '== compares the content', p: 'Same hair, same clothes, same name: equal. Here <code>equals</code> was written by the data class.', line: [5], out: 'true', do: { star: { vis: 1, idle: 'spin', tag: '== true', tone: 'green' } } },
         { t: '=== compares the place', p: 'Two people, however alike, are not one person.', line: [6], out: 'false', do: { star: { tint: 'red', tag: '=== false', tone: 'red', idle: 'shake' } } }
       ] },
       { tab: 'A mirror', code: kt`

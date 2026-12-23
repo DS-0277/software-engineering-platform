@@ -31,5 +31,17 @@ window.CHAPTERS = [
     title: 'Modelling with Types',
     summary: 'Sealed families, exhaustive when, value classes and delegation: making wrong states impossible to write.',
     lessons: ['sealed', 'exhaustive-when', 'value-classes', 'nested-inner', 'class-delegation', 'delegated-properties']
+  },
+  {
+    id: 'lambdas',
+    title: 'Lambdas and Functional Kotlin',
+    summary: 'Functions as values, closures, inlining, extension functions, and the five scope functions.',
+    lessons: ['lambdas', 'higher-order', 'inline-functions', 'function-references', 'extension-functions', 'extension-rules', 'scope-functions']
+  },
+  {
+    id: 'collections',
+    title: 'Collections and Sequences',
+    summary: 'Lists, sets, maps and arrays, and the functions that turn one collection into another without a single loop.',
+    lessons: ['lists', 'sets-maps', 'arrays', 'transforming', 'aggregating', 'sequences', 'building-collections']
   }
 ];

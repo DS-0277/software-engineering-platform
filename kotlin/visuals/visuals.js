@@ -39,4 +39,30 @@
   v('destructuring', 'By name', 'unpack-box', 'Unpack the box', 'Reorder the class and see which way of unpacking still works.');
   v('enums', 'Properties and functions', 'enum-switchboard', 'The enum switchboard', 'Switch values and branches on and off, and watch what the compiler says.');
   v('objects', 'Object expressions', 'four-objects', 'Four kinds of object');
+
+  // Chapter 5: Modelling with Types
+  v('sealed', 'States of a screen', 'sealed-cabinet-3d', 'The sealed cabinet', 'A closed family, what happens when it grows, and what an else would hide.');
+  v('exhaustive-when', 'else if inside', 'missing-branch', 'The missing-branch finder', 'Remove branches, swap them, and see what the compiler and the program say.');
+  v('value-classes', 'When the wrapper', 'wrapper-cost', 'What does a wrapper cost?');
+  v('nested-inner', 'Local and anonymous', 'reach-map', 'Who can reach what?');
+  v('class-delegation', 'The delegate does not', 'delegation-desk-3d', 'The delegation desk', 'Watch which calls stop at the desk and which are passed straight on.');
+  v('delegated-properties', 'lazy', 'lazy-lamp-3d', 'The lazy lamp', 'When does the work really happen?');
+
+  // Chapter 6: Lambdas and Functional Kotlin
+  v('lambdas', 'it, and the trailing', 'lambda-anatomy', 'Anatomy of a lambda');
+  v('higher-order', 'Closures remember', 'closure-backpack-3d', 'The closure backpack', 'What happens to a variable when its function is over?');
+  v('inline-functions', 'The price of a lambda', 'inline-lab', 'Before and after inlining', 'Switch inline on and off and count the objects.');
+  v('function-references', 'Constructors and properties', 'reference-builder', 'The reference builder');
+  v('extension-functions', 'What it really is', 'tool-belt-3d', 'The tool belt', 'An extension belongs to your code, not to the class.');
+  v('extension-rules', 'Same name from two', 'who-wins', 'Who wins?');
+  v('scope-functions', 'apply and also', 'scope-chooser', 'The scope function chooser');
+
+  // Chapter 7: Collections and Sequences
+  v('lists', 'Read-only is not', 'glass-case-3d', 'The glass case', 'One list, a view of it and a copy.');
+  v('sets-maps', 'Missing keys', 'map-explorer', 'The map explorer', 'Choose a key, try every function, and watch the map.');
+  v('arrays', 'List or array', 'array-sheet', 'Array or list?');
+  v('transforming', 'flatMap: lists', 'sorting-line-3d', 'The sorting line');
+  v('aggregating', 'groupBy: one list', 'pipeline-builder', 'The pipeline builder', 'Three choices make a report. Answer the three questions.');
+  v('sequences', 'Nothing happens until', 'two-lines-3d', 'Two lines, the same task');
+  v('building-collections', 'Between kinds', 'building-sheet', 'Ways to build a collection');
 })();

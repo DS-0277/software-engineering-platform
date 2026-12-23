@@ -124,13 +124,12 @@
         '  /** the learner\'s own code */ val source: String get() = __ktSource()',
         '  fun test(name: String, body: () -> Unit) { try { body(); __ktResult(name, true, "") } catch (e: __KtFail) { __ktResult(name, false, e.message ?: "") } catch (e: Throwable) { __ktResult(name, false, "Your code threw " + e.toString().replace("kotlin.", "")) } }',
         '  fun printed(vararg input: String, block: () -> Unit): String { __ktCaptureStart(input.joinToString("\\n")); try { block() } finally { return __ktCaptureEnd() } }',
-        '  fun show(v: Any?): String = when (v) { is String -> "\\"" + v + "\\""; is Char -> "\'" + v + "\'"; is Array<*> -> v.contentDeepToString(); is IntArray -> v.contentToString(); else -> v.toString() }',
-        '  fun fail(message: String): Nothing = throw __KtFail(message)',
+        '  fun __ktShow(v: Any?): String = when (v) { is String -> "\\"" + v + "\\""; is Char -> "\'" + v + "\'"; is Array<*> -> v.contentDeepToString(); is IntArray -> v.contentToString(); else -> v.toString() }',
         '  fun assertTrue(actual: Boolean, message: String = "This check did not pass.") { if (!actual) throw __KtFail(message) }',
         '  fun assertFalse(actual: Boolean, message: String = "This check did not pass.") { if (actual) throw __KtFail(message) }',
-        '  fun <T> assertEquals(expected: T, actual: T, message: String = "") { val same = if (expected is Array<*> && actual is Array<*>) expected.contentDeepEquals(actual) else if (expected is IntArray && actual is IntArray) expected.contentEquals(actual) else expected == actual; if (!same) throw __KtFail((if (message == "") "" else message + " ") + "Expected " + show(expected) + " but got " + show(actual) + ".") }',
+        '  fun <T> assertEquals(expected: T, actual: T, message: String = "") { val same = if (expected is Array<*> && actual is Array<*>) expected.contentDeepEquals(actual) else if (expected is IntArray && actual is IntArray) expected.contentEquals(actual) else expected == actual; if (!same) throw __KtFail((if (message == "") "" else message + " ") + "Expected " + __ktShow(expected) + " but got " + __ktShow(actual) + ".") }',
         '  fun assertClose(expected: Double, actual: Double, message: String = "") { if (kotlin.math.abs(expected - actual) > 0.0001) throw __KtFail((if (message == "") "" else message + " ") + "Expected " + expected + " but got " + actual + ".") }',
-        '  fun assertContains(text: String, part: String, message: String = "") { if (part !in text) throw __KtFail(if (message != "") message else "Expected the text to contain " + show(part) + " but got " + show(text) + ".") }',
+        '  fun assertContains(text: String, part: String, message: String = "") { if (part !in text) throw __KtFail(if (message != "") message else "Expected the text to contain " + __ktShow(part) + " but got " + __ktShow(text) + ".") }',
         '  inline fun <reified E : Throwable> assertThrows(message: String = "", block: () -> Unit): E { try { block() } catch (e: Throwable) { if (e is E) return e; throw __KtFail("Expected " + E::class.simpleName + " but got " + e.toString().replace("kotlin.", "") + ".") }; throw __KtFail(if (message != "") message else "Expected " + E::class.simpleName + ", but nothing was thrown.") }',
         '}'
       ].join('\n'));
