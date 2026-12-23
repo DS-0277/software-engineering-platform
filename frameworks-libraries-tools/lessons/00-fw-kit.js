@@ -193,3 +193,27 @@
 window.fl = function () {
   return String.raw.apply(null, arguments).replace(/\\\$\{/g, '${').replace(/\\`/g, '`').replace(/^\n/, '').replace(/\s+$/, '') + '\n';
 };
+
+/* Lesson text for the Flutter chapter: fm`...` turns short notation into HTML.
+ *   blank line = new paragraph · "- " list · "1. " numbered list · **bold** · ‹code› · ~~~ code block ~~~
+ *   [[id|words]] links to a lesson of the Dart course, [[#id|words]] to a lesson of this course, [words](https://...) to a site */
+window.fm = function () {
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function inline(s) {
+    return s.replace(/‹([^›]*)›/g, function (m, c) { return '<code>' + esc(c) + '</code>'; })
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[\[#([a-z0-9-]+)\|([^\]]+)\]\]/g, '<a href="#/lesson/$1">$2</a>')
+      .replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, '<a href="../dart/index.html#/lesson/$1">$2</a>')
+      .replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  }
+  return window.fl.apply(null, arguments).split(/^~~~\n?/m).map(function (part, i) {
+    if (i % 2) return '<pre><code>' + esc(part.replace(/\n$/, '')) + '</code></pre>';
+    return part.split(/\n\s*\n/).map(function (b) {
+      b = b.trim();
+      if (!b) return '';
+      var kind = /^- /.test(b) ? 'ul' : /^1\. /.test(b) ? 'ol' : '';
+      if (kind) return '<' + kind + '>' + b.split(/\n(?=- |\d+\. )/).map(function (x) { return '<li>' + inline(x.replace(/^(- |\d+\. )/, '').replace(/\n/g, ' ')) + '</li>'; }).join('') + '</' + kind + '>';
+      return /^<(table|div|ul|h\d)/.test(b) ? inline(b) : '<p>' + inline(b.replace(/\n/g, ' ')) + '</p>';
+    }).join('');
+  }).join('');
+};

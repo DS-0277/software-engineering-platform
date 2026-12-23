@@ -127,6 +127,7 @@ Future<void> _runOwn(WidgetTester tester, {bool report = true}) async {
 Future<void> runOwnTests(WidgetTester tester) => _runOwn(tester, report: false);
 
 void courseMain(Function user, void Function()? checks, bool hasTests) {
+  WidgetsApp.debugAllowBannerOverride = false;   // no DEBUG ribbon on the small screens
   final old = FlutterError.onError;
   FlutterError.onError = (details) { frameworkErrors.add(details.exceptionAsString()); old?.call(details); };
   // the page around the phone hears about the first picture

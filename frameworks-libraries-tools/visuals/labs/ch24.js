@@ -136,7 +136,7 @@
 
   /* --------------------------------------------------------------- IDE: Flutter */
   FWIDE.labs.push({
-    id: 'flutter-menu', lesson: 'flutterdart', kicker: 'Simulated VS Code · Flutter', title: 'Stripes, stale counters and setState',
+    id: 'flutter-menu', lesson: 'fl-state', kicker: 'Simulated VS Code · Flutter', title: 'Stripes, stale counters and setState',
     brief: 'A Flutter menu page running on the iOS Simulator with hot reload. Fix the yellow-and-black overflow, then make the + button update the title. Press ▶ to hot reload after each change.',
     ide: 'vscode', project: 'bakery_flutter', device: 'iPhone 16 (flutter run)', labels: { preview: 'Flutter · iOS Simulator', sim: 'Flutter · iOS Simulator (hot reload)', issues: 'Problems · Dart Analysis' },
     files: [
