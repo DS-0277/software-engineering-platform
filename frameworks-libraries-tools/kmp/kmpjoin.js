@@ -53,7 +53,8 @@
     'androidx.datastore.preferences.core.stringPreferencesKey': ['androidx.datastore.preferences.core.Preferences'],
     'kotlinx.datetime.LocalDate': ['kotlinx.datetime.DayOfWeek'],
     'org.koin.dsl.module': ['org.koin.core.Koin'],
-    'org.koin.core.context.startKoin': ['org.koin.dsl.module', 'org.koin.core.Koin']
+    'org.koin.core.context.startKoin': ['org.koin.dsl.module', 'org.koin.core.Koin'],
+    'org.koin.core.module.Module': ['org.koin.dsl.module', 'org.koin.core.Koin']
   };
   var LIBRARY = /^(androidx\.(lifecycle|datastore)|kotlinx\.datetime|org\.koin|app\.cash\.turbine)\./;   // these work in shared code; the rest is for one platform
 
@@ -144,7 +145,7 @@
         else if (im) {
           var from = im[1].replace(/\.[\w*]+$/, ''), ok = LIBRARY.test(im[1]) || f.set === mine;
           if (packages[from]) keep = '';
-          else if (STAND[im[1]] && ok) { need(im[1]); keep = ''; }
+          else if ((STAND[im[1]] || NEEDS[im[1]]) && ok) { need(im[1]); keep = ''; }
           else if (ok && /\*$/.test(im[1]) && Object.keys(STAND).some(function (k) { return k.indexOf(from + '.') === 0; })) { Object.keys(STAND).forEach(function (k) { if (k.indexOf(from + '.') === 0) need(k); }); keep = ''; }
           else { imports.push({ text: l, f: f, line: i + 1 }); keep = ''; }
         }
@@ -153,7 +154,7 @@
     });
     if (stand['app.cash.turbine.test']) imports.unshift({ text: 'import kotlin.coroutines.startCoroutine as __kmpStart', f: null });
     var seen = {}; imports = imports.filter(function (i) { var k = i.text.trim(); if (seen[k]) return false; seen[k] = 1; return true; });
-    var tail = Object.keys(stand).map(function (k) { return STAND[k]; });
+    var tail = Object.keys(stand).map(function (k) { return STAND[k] || ''; });
     if (extra && extra.tests) tail.push('val thisPhone: String = "' + target + '"');
     var lines = imports.map(function (i) { return i.text; }).concat(body, tail.length ? [''].concat(tail) : []);
     var where = function (n) { return n <= imports.length ? imports[n - 1].f && { file: imports[n - 1].f, line: imports[n - 1].line } : map[n - 1 - imports.length] || null; };
