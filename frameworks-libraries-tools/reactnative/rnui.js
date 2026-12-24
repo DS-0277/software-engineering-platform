@@ -7,9 +7,9 @@
  *   lesson.apps              live examples: [{ id, title, brief, code, after?, knobs?, os?, keyboard?, start?, tryit?, expect? }]
  *                            placed in the lesson by visuals/visuals.js, after the section `after`
  *
- * knobs: which switches the phone gets: 'os' (iPhone or Android), 'dark', 'text' (large text), 'net' (good, slow, off),
+ * knobs: which switches the phone gets: 'os' (iPhone or Android), 'dark', 'text' (large text), 'lang' (English, German, Arabic), 'net' (good, slow, off),
  * 'size' (phone or tablet), 'home' (go to the home screen), 'back' (Android's back), 'wipe' (delete the app's data).
- * A code with several files, "// === name.tsx ===", gets a tab for each file.
+ * A code with several files, "// === name.tsx ===", gets a tab for each file, and "＋ file" for one more.
  */
 (function () {
   'use strict';
@@ -51,6 +51,14 @@
     function drawTabs() {
       tabs.hidden = parts.length < 2; tabs.innerHTML = '';
       parts.forEach(function (p, i) { var b = el('button', i === at ? 'on' : '', p.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === at)); b.addEventListener('click', function () { at = i; editor.setValue(parts[at].text); drawTabs(); }); tabs.appendChild(b); });
+      if (parts.length > 1) {
+        var plus = el('button', '', '＋ file'); plus.type = 'button'; tabs.appendChild(plus);
+        plus.addEventListener('click', function () {
+          var f = el('input'); f.value = 'src/'; f.setAttribute('aria-label', 'Name of the new file'); f.style.cssText = 'font:12px ui-monospace,monospace;width:190px;padding:5px 8px;border:1px solid #8a7763;border-radius:7px 7px 0 0;background:#fbf4e8;color:#3a2a1c';
+          tabs.replaceChild(f, plus); f.focus();
+          f.addEventListener('keydown', function (e) { if (e.key === 'Escape') drawTabs(); if (e.key === 'Enter' && /\.[jt]sx?$/.test(f.value) && !parts.some(function (p) { return p.name === f.value; })) { parts.push({ name: f.value.trim(), text: '\n' }); at = parts.length - 1; editor.setValue(parts[at].text); drawTabs(); } });
+        });
+      }
     }
     function setCode(code) { parts = window.RNPHONE.split(code); if (at >= parts.length) at = 0; if (editor) editor.setValue(parts[at].text); drawTabs(); }
     parts = window.RNPHONE.split(o.value);
@@ -84,6 +92,7 @@
     if (knobs.indexOf('size') >= 0) pick('Size', [['phone', 'Phone'], ['tablet', 'Tablet']], size, function (v) { size = v; fit(); if (phone.running()) start('run'); });
     if (knobs.indexOf('dark') >= 0) pick('Mode', [['light', 'Light'], ['dark', 'Dark']], 'light', function (v) { phone.set('scheme', v); });
     if (knobs.indexOf('text') >= 0) pick('Text', [['1', 'Normal'], ['1.35', 'Large'], ['2', 'Largest']], '1', function (v) { phone.set('text', +v); });
+    if (knobs.indexOf('lang') >= 0) pick('Language', [['en-GB', 'English'], ['de-DE', 'Deutsch'], ['ar-EG', 'العربية']], 'en-GB', function (v) { phone.set('lang', v); });
     if (knobs.indexOf('net') >= 0) pick('Network', [['good', 'Good'], ['slow', 'Slow'], ['off', 'None']], 'good', function (v) { phone.set('net', v); });
     if (knobs.indexOf('back') >= 0) kn.appendChild(button('◁ Back', '', function () { phone.send({ do: 'back' }); }));
     if (knobs.indexOf('home') >= 0) kn.appendChild(button('⌂ Home', '', function () { phone.send({ do: 'home' }); }));

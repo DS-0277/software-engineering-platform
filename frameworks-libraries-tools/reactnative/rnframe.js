@@ -68,7 +68,8 @@ window.RN_FRAME = function (cfg) {
     var kids = Array.prototype.slice.call(arguments, 2);
     if (typeof type === 'string') return h(NoView, { name: type });
     if (type == null) throw new Error(CODES[130].replace('undefined.', type + '.'));
-    var name = HOST.get(type);
+    var name = HOST.get(type), st = name && props && props.accessibilityState;
+    if (st) { props = Object.assign({}, props); Object.keys(st).forEach(function (k) { if (props['aria-' + k] === undefined) props['aria-' + k] = st[k]; }); }
     if (name) flat(kids, []).forEach(function (k) {
       if (typeof k === 'number' || (typeof k === 'string' && k.trim())) throw new Error('Text strings must be rendered within a <Text> component. (Found ' + show(k).slice(0, 40).replace(/^/, typeof k === 'string' ? '"' : '').replace(/$/, typeof k === 'string' ? '"' : '') + ' in a <' + name + '>)');
     });
@@ -237,6 +238,70 @@ window.RN_FRAME = function (cfg) {
   var GH = X.modules['react-native-gesture-handler'];
   wrapHost('GestureHandlerRootView', GH.GestureHandlerRootView);
 
+  /* The language of the phone (knob 'lang'). */
+  var langS = store(), LOCALES = {};
+  [['en-GB', 'GBP'], ['de-DE', 'EUR'], ['ar-EG', 'EGP']].forEach(function (l) { LOCALES[l[0]] = [{ languageTag: l[0], languageCode: l[0].slice(0, 2), regionCode: l[0].slice(3), currencyCode: l[1], textDirection: l[0] === 'ar-EG' ? 'rtl' : 'ltr', measurementSystem: 'metric' }]; });
+  function locales() { return LOCALES[env.lang || 'en-GB']; }
+
+  /* Look-alikes of the native tabs and of Expo UI: a page can't show the real SwiftUI and Compose parts. */
+  var SF = { house: '🏠', basket: '🧺', person: '👤', magnifyingglass: '🔍', gearshape: '⚙️', clock: '🕕', heart: '❤️', bell: '🔔', 'birthday.cake': '🎂', 'fork.knife': '🥐', list: '📋', 'list.bullet': '📋' };
+  function glyph(n) { return SF[String(n || '').replace(/\.(fill|circle)/g, '')] || '●'; }
+  function NativeTabs(p) {
+    var Tabs = X.modules['expo-router'].Tabs, list = React.Children.toArray(p.children).filter(Boolean);
+    return h(Tabs, { screenOptions: { headerShown: false, tabBarActiveTintColor: p.tintColor || (ios ? '#1f6fb8' : '#4a3a2a') } }, list.map(function (t) {
+      var o = { title: t.props.name };
+      if (t.props.hidden) o.href = null;
+      React.Children.toArray(t.props.children).forEach(function (c) {
+        if (c.type === NativeTabs.Trigger.Label) o.title = c.props.children;
+        else if (c.type === NativeTabs.Trigger.Icon) o.tabBarIcon = function () { return h(RN.Text, { style: { fontSize: 19 }, 'aria-hidden': true }, glyph(typeof c.props.sf === 'object' ? c.props.sf.default : c.props.sf)); };
+        else if (c.type === NativeTabs.Trigger.Badge) o.tabBarBadge = c.props.children || '';
+      });
+      return h(Tabs.Screen, { key: t.props.name, name: t.props.name, options: o });
+    }));
+  }
+  NativeTabs.Trigger = function () { return null; }; NativeTabs.Trigger.Label = function () { return null; }; NativeTabs.Trigger.Icon = function () { return null; }; NativeTabs.Trigger.Badge = function () { return null; };
+  var UI = expoUI();
+  function expoUI() {
+    var T = RN.Text, V = RN.View, P = RN.Pressable, night = function () { return env.scheme === 'dark'; };
+    function tone() { return night() ? { ink: '#f3e8d8', soft: '#c9b89f', card: '#3a2f25', line: '#56473a' } : { ink: '#2f2419', soft: '#6a5744', card: '#fbf4e8', line: '#dccbb1' }; }
+    var AL = { start: 'flex-start', center: 'center', end: 'flex-end' };
+    function box(row) { return function (p) { return p.hidden ? null : h(p.onPress ? P : V, { onPress: p.onPress, testID: p.testID, style: [{ flexDirection: row ? 'row' : 'column', gap: p.spacing || 0, alignItems: AL[p.alignment || (row ? 'center' : 'start')] }, p.style] }, p.children); }; }
+    function Txt(p) { return h(T, { numberOfLines: p.numberOfLines, testID: p.testID, onPress: p.onPress, style: [{ fontSize: 16, color: tone().ink }, p.textStyle] }, p.children); }
+    function Button(p) {
+      var v = p.variant || 'filled', main = ios ? '#1f6fb8' : '#6b4a2a';
+      return h(P, { accessibilityRole: 'button', disabled: p.disabled, onPress: p.onPress, testID: p.testID, style: function (s) { return { alignSelf: 'flex-start', paddingVertical: ios ? 10 : 12, paddingHorizontal: ios ? 16 : 24, borderRadius: ios ? 12 : 24, opacity: p.disabled ? 0.45 : s.pressed ? 0.7 : 1, backgroundColor: v === 'filled' ? main : 'transparent', borderWidth: v === 'outlined' ? 1 : 0, borderColor: main }; } },
+        p.children || h(T, { style: { fontSize: ios ? 17 : 14, fontWeight: ios ? '400' : '600', color: v === 'filled' ? '#fff6e8' : night() ? '#dcc6a4' : main } }, p.label));
+    }
+    function Switch(p) {
+      var on = p.value, k = h(P, { accessibilityRole: 'switch', accessibilityLabel: p.label, 'aria-checked': !!on, disabled: p.disabled, testID: p.testID, onPress: function () { p.onValueChange(!on); },
+        style: { width: ios ? 51 : 52, height: ios ? 31 : 32, borderRadius: 16, justifyContent: 'center', opacity: p.disabled ? 0.45 : 1, borderWidth: ios || on ? 0 : 2, borderColor: '#85735f', backgroundColor: on ? (ios ? '#3f9a55' : '#6b4a2a') : ios ? '#d5c6b0' : '#e6d8c2' } },
+        h(V, { style: ios ? { width: 27, height: 27, borderRadius: 14, marginLeft: on ? 22 : 2, backgroundColor: '#fffaf0' } : { width: on ? 24 : 16, height: on ? 24 : 16, borderRadius: 12, marginLeft: on ? 24 : 6, backgroundColor: on ? '#fff6e8' : '#85735f' } }));
+      return p.label ? h(V, { style: { flexDirection: 'row', alignItems: 'center', gap: 12, alignSelf: 'stretch' } }, h(T, { style: { flex: 1, fontSize: 16, color: tone().ink } }, p.label), k) : k;
+    }
+    function Slider(p) {
+      return h('input', { type: 'range', 'data-testid': p.testID, min: p.min || 0, max: p.max == null ? 1 : p.max, step: p.step || 'any', value: p.value, disabled: p.disabled, onChange: function (e) { p.onValueChange(+e.target.value); }, style: { width: '100%', accentColor: ios ? '#1f6fb8' : '#6b4a2a' } });
+    }
+    function Picker(p) {
+      var items = React.Children.toArray(p.children).map(function (c) { return c.props; });
+      if (p.appearance === 'wheel') return h(V, { style: { height: 120, overflow: 'hidden', alignSelf: 'stretch' }, accessibilityRole: 'radiogroup' }, h(RN.ScrollView, null, items.map(function (i) { var on = i.value === p.selectedValue; return h(P, { key: i.value, accessibilityRole: 'radio', 'aria-checked': on, onPress: function () { p.onValueChange(i.value); }, style: { padding: 7, borderRadius: 8, backgroundColor: on ? tone().line : 'transparent' } }, h(T, { style: { textAlign: 'center', fontSize: 18, color: on ? tone().ink : tone().soft } }, i.label)); })));
+      return h('select', { 'aria-label': p.accessibilityLabel, 'data-testid': p.testID, disabled: p.enabled === false, value: String(p.selectedValue), onChange: function (e) { p.onValueChange(items.filter(function (i) { return String(i.value) === e.target.value; })[0].value); }, style: { font: '16px system-ui', padding: ios ? '6px 4px' : '12px', color: ios ? (night() ? '#9cc4ea' : '#1f5f9e') : tone().ink, background: ios ? 'transparent' : tone().card, border: ios ? 0 : '1px solid #85735f', borderRadius: ios ? 8 : 4 } }, items.map(function (i) { return h('option', { key: i.value, value: String(i.value) }, i.label); }));
+    }
+    Picker.Item = function () { return null; };
+    function ListItem(p) {
+      return h(p.onPress ? P : V, { accessibilityRole: p.onPress ? 'button' : undefined, onPress: p.onPress, testID: p.testID, style: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: ios ? 44 : 56, paddingVertical: 8, paddingHorizontal: 16, alignSelf: 'stretch' } }, p.leading,
+        h(V, { style: { flex: 1 } }, typeof p.children === 'string' ? h(T, { style: { fontSize: ios ? 17 : 16, color: tone().ink } }, p.children) : p.children, typeof p.supportingText === 'string' ? h(T, { style: { fontSize: 14, color: tone().soft } }, p.supportingText) : p.supportingText), p.trailing, ios && p.onPress && !p.trailing ? h(T, { 'aria-hidden': true, style: { fontSize: 18, color: tone().soft } }, '›') : null);
+    }
+    function rows(kids) { var a = React.Children.toArray(kids); return a.map(function (k, i) { return h(V, { key: i, style: { alignSelf: 'stretch', borderBottomWidth: ios && i < a.length - 1 ? 1 : 0, borderBottomColor: tone().line } }, k.type === ListItem ? k : h(V, { style: { minHeight: ios ? 44 : 56, justifyContent: 'center', paddingVertical: 7, paddingHorizontal: 16 } }, k)); }); }
+    function List(p) { return h(RN.ScrollView, { testID: p.testID, style: { alignSelf: 'stretch' } }, h(V, { style: ios ? { margin: 16, borderRadius: 14, overflow: 'hidden', backgroundColor: tone().card } : {} }, rows(p.children))); }
+    function FieldGroup(p) { return p.hidden ? null : h(RN.ScrollView, { testID: p.testID, style: [{ alignSelf: 'stretch' }, p.style] }, h(V, { style: { padding: ios ? 16 : 0, gap: ios ? 22 : 12 } }, p.children)); }
+    FieldGroup.Section = function (p) { return p.hidden ? null : h(V, null, p.title ? h(T, { accessibilityRole: 'header', style: { fontSize: ios ? 15 : 14, fontWeight: '600', paddingHorizontal: 16, paddingBottom: 6, paddingTop: ios ? 0 : 12, color: ios ? tone().soft : night() ? '#dcc6a4' : '#6b4a2a' } }, p.title) : null, h(V, { style: ios ? { borderRadius: 14, overflow: 'hidden', backgroundColor: tone().card } : {} }, rows(p.children))); };
+    function BottomSheet(p) {
+      if (!p.isPresented) return null;
+      return h(RN.Modal, { transparent: true, visible: true, onRequestClose: p.onDismiss }, h(P, { accessibilityLabel: 'Close', onPress: p.onDismiss, style: { flex: 1, backgroundColor: 'rgba(40,28,18,.4)' } }), h(V, { testID: p.testID, style: { padding: 20, paddingBottom: 40, gap: 12, borderTopLeftRadius: 28, borderTopRightRadius: 28, backgroundColor: tone().card } }, h(V, { style: { alignSelf: 'center', width: 36, height: 5, borderRadius: 3, backgroundColor: '#a8957c' } }), p.children));
+    }
+    return { Host: function (p) { return h(V, { testID: p.testID, style: p.style }, p.children); }, Column: box(false), Row: box(true), Text: Txt, Button: Button, Switch: Switch, Slider: Slider, Picker: Picker, List: List, ListItem: ListItem, FieldGroup: FieldGroup, BottomSheet: BottomSheet, Spacer: function () { return h(V, { style: { flex: 1 } }); } };
+  }
+
   var MODS = Object.assign({}, X.modules, {
     'react-native': RNmod, 'react-native-reanimated': RAmod, 'react-native-worklets': { scheduleOnRN: function (f) { f.apply(null, Array.prototype.slice.call(arguments, 1)); }, scheduleOnUI: function (f) { f.apply(null, Array.prototype.slice.call(arguments, 1)); } },
     '@react-native-async-storage/async-storage': { default: AsyncStorage, __esModule: true }, 'react-native-mmkv': { createMMKV: mmkv, useMMKVString: useMMKV('String'), useMMKVNumber: useMMKV('Number'), useMMKVBoolean: useMMKV('Boolean') },
@@ -244,7 +309,8 @@ window.RN_FRAME = function (cfg) {
     'expo-haptics': { impactAsync: buzz('impact'), notificationAsync: buzz('notification'), selectionAsync: buzz('selection'), ImpactFeedbackStyle: { Light: 'light', Medium: 'medium', Heavy: 'heavy' }, NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' } },
     'expo-image': { Image: ExpoImage }, 'expo-status-bar': { StatusBar: Bar }, 'expo-linear-gradient': { LinearGradient: LinearGradient },
     'expo-network': { useNetworkState: useNet, getNetworkStateAsync: function () { return later(netState()); }, addNetworkStateListener: function (f) { return { remove: netS.on(function () { f(netState()); }) }; } },
-    'expo-localization': { getLocales: function () { return [{ languageTag: 'en-GB', languageCode: 'en', currencyCode: 'GBP', textDirection: 'ltr', measurementSystem: 'metric' }]; }, useLocales: function () { return MODS['expo-localization'].getLocales(); }, getCalendars: function () { return [{ timeZone: 'Europe/London', uses24hourClock: true }]; } },
+    'expo-localization': { getLocales: locales, useLocales: function () { return use(langS, function () { return LOCALES[env.lang || 'en-GB']; }); }, getCalendars: function () { return [{ timeZone: 'Europe/London', uses24hourClock: true }]; } },
+    '@expo/ui': UI, 'expo-router/native-tabs': { NativeTabs: NativeTabs }, 'expo-router/js-tabs': { Tabs: X.modules['expo-router'].Tabs },
     'expo-constants': { default: { expoConfig: { name: 'Little Oven', slug: 'little-oven', version: '1.0.0', extra: {} } }, __esModule: true }
   });
 
@@ -355,7 +421,7 @@ window.RN_FRAME = function (cfg) {
   }
   function change(k, v) {
     env[k] = v; lastNet = netState();
-    if (k === 'scheme') { paint(); schemeS.tell(); } else if (k === 'text') textS.tell(); else if (k === 'net') { paint(); netS.tell(); X.modules['@tanstack/react-query'].onlineManager.setOnline(v !== 'off'); }
+    if (k === 'scheme') { paint(); schemeS.tell(); } else if (k === 'text') textS.tell(); else if (k === 'lang') langS.tell(); else if (k === 'net') { paint(); netS.tell(); X.modules['@tanstack/react-query'].onlineManager.setOnline(v !== 'off'); }
   }
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || d.rn !== cfg.id) return;
@@ -372,7 +438,8 @@ window.RN_FRAME = function (cfg) {
   function match(want, got) { got = String(got == null ? '' : got).replace(/\s+/g, ' ').trim(); return want instanceof RegExp ? want.test(got) : typeof want === 'function' ? want(got) : got === want; }
   var TAGS = { button: 'BUTTON', link: 'A', heading: /^H\d$/, header: /^H\d$/, image: 'IMG', img: 'IMG', textbox: /^(INPUT|TEXTAREA)$/ };
   function role(e) { var r = e.getAttribute('role'); if (r) return r === 'heading' ? 'header' : r === 'img' ? 'image' : r; if (e.tagName === 'INPUT' && e.type === 'checkbox') return 'switch'; for (var k in TAGS) if (TAGS[k] instanceof RegExp ? TAGS[k].test(e.tagName) : TAGS[k] === e.tagName) return k === 'heading' ? 'header' : k; return ''; }
-  function label(e) { var by = e.getAttribute('aria-labelledby'); return e.getAttribute('aria-label') || (by && document.getElementById(by) ? document.getElementById(by).textContent : '') || e.textContent; }
+  function label(e) { var by = e.getAttribute('aria-labelledby'); return e.getAttribute('aria-label') || (by && document.getElementById(by) ? document.getElementById(by).textContent : '') || heard(e); }
+  function heard(e) { if (!e.querySelector('[aria-hidden="true"]')) return e.textContent; e = e.cloneNode(true); e.querySelectorAll('[aria-hidden="true"]').forEach(function (x) { x.remove(); }); return e.textContent; }
   var BY = {
     Text: ['text', function (r, want) { var hit = all(r, function (e) { return match(want, e.textContent); }); return hit.filter(function (e) { return !hit.some(function (x) { return x !== e && e.contains(x); }); }); }],
     Role: ['role', function (r, want, o) { want = want === 'heading' ? 'header' : want === 'img' ? 'image' : want; return all(r, function (e) { return role(e) === want && (!o || o.name === undefined || match(o.name, label(e))) && (!o || o.selected === undefined || (e.getAttribute('aria-selected') === 'true') === o.selected) && (!o || o.checked === undefined || (e.getAttribute('aria-checked') === 'true' || e.checked === true) === o.checked) && (!o || o.disabled === undefined || off(e) === o.disabled); }); }],
@@ -406,7 +473,7 @@ window.RN_FRAME = function (cfg) {
     Object.getOwnPropertyDescriptor(el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set.call(el, t); el.dispatchEvent(new Event('input', { bubbles: true }));
   }
   function must(el) { if (!el || !el.dispatchEvent) throw A('The element to press was not found'); return el; }
-  function fireEvent(el, name, v) { must(el); if (name === 'press') press(el); else if (name === 'changeText') flush(function () { setText(el, v); }); else if (name === 'valueChange') press(el); else if (name === 'focus' || name === 'blur') flush(function () { el.dispatchEvent(new FocusEvent(name === 'focus' ? 'focusin' : 'focusout', { bubbles: true })); }); else if (name === 'submitEditing') flush(function () { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); }); else throw A('This phone\'s fireEvent does not know "' + name + '"'); }
+  function fireEvent(el, name, v) { must(el); if (name === 'press') press(el); else if (name === 'changeText') flush(function () { setText(el, v); }); else if (name === 'valueChange' && el.tagName === 'SELECT') flush(function () { el.value = String(v); el.dispatchEvent(new Event('change', { bubbles: true })); }); else if (name === 'valueChange') press(el); else if (name === 'focus' || name === 'blur') flush(function () { el.dispatchEvent(new FocusEvent(name === 'focus' ? 'focusin' : 'focusout', { bubbles: true })); }); else if (name === 'submitEditing') flush(function () { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); }); else throw A('This phone\'s fireEvent does not know "' + name + '"'); }
   function press(el) { must(el); var box = el.querySelector && el.querySelector('input[type=checkbox]'); flush(function () { (box || el).click(); }); }
   Object.assign(fireEvent, { press: press, changeText: function (e, t) { fireEvent(e, 'changeText', t); }, scroll: function (el, o) { el.scrollTop = o && o.nativeEvent ? o.nativeEvent.contentOffset.y : o; el.dispatchEvent(new Event('scroll')); } });
   function pointer(el, type, x, y) { var o = { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: /move/.test(type) ? -1 : 0, buttons: /up/.test(type) ? 0 : 1, view: window }; var e = /^pointer/.test(type) ? new PointerEvent(type, o) : new MouseEvent(type, o); (el.isConnected ? el : document).dispatchEvent(e); }
@@ -470,7 +537,7 @@ window.RN_FRAME = function (cfg) {
     for (var i = 0; i < list.length; i++) {
       saved = phone.saved = {}; secret = phone.secret = {}; orders.length = 0; server.calls.length = 0; server.fail = 0; MENU.forEach(function (m, k) { m.left = [12, 5, 20, 0, 7, 15][k]; });
       if (homeEl) { homeEl.remove(); homeEl = null; } appState = 'active'; backs = []; document.querySelectorAll('.dlg').forEach(function (d) { d.remove(); }); keyboard(false);
-      if (env.net !== cfg.env0.net) change('net', cfg.env0.net); if (env.scheme !== cfg.env0.scheme) change('scheme', cfg.env0.scheme); if (env.text !== cfg.env0.text) change('text', cfg.env0.text);
+      if (env.net !== cfg.env0.net) change('net', cfg.env0.net); if ((env.lang || 'en-GB') !== 'en-GB') change('lang', 'en-GB'); if (env.scheme !== cfg.env0.scheme) change('scheme', cfg.env0.scheme); if (env.text !== cfg.env0.text) change('text', cfg.env0.text);
       cache = {};
       var r = { name: list[i][0], pass: true };
       try {
