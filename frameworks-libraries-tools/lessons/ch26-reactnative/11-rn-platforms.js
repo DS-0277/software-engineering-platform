@@ -266,12 +266,12 @@ test('the second one cancels it', async () => { await ask(); choices().find(b =>
     { kind: 'scenario', type: 'sort', id: 'rx-ownorsystem', title: 'Yours, or the system\'s?', instructions: '<p>What would you draw yourself, and what would you leave to the phone?</p>',
       buckets: ['Draw it yourself', 'Take the part of the system'],
       items: [
-        { text: 'The card with the bread of the day', bucket: 0, why: 'This is your brand. It may look the same on both.' },
-        { text: 'The choice of a pick-up date', bucket: 1, why: 'Calendars, languages and screen readers are solved there.' },
-        { text: 'The tab bar', bucket: 1, why: 'People touch it all the time, and it has the look of the system.' },
-        { text: 'The picture for an empty basket', bucket: 0, why: 'A place for your own humour.' },
-        { text: 'The menu for "Share this bread"', bucket: 1, why: 'Only the system knows which apps are installed.' },
-        { text: 'Ten stamps on a loyalty card', bucket: 0, why: 'No system has a part for this.' }
+        { text: 'The card with the bread of the day', bucket: 'Draw it yourself', why: 'This is your brand. It may look the same on both.' },
+        { text: 'The choice of a pick-up date', bucket: 'Take the part of the system', why: 'Calendars, languages and screen readers are solved there.' },
+        { text: 'The tab bar', bucket: 'Take the part of the system', why: 'People touch it all the time, and it has the look of the system.' },
+        { text: 'The picture for an empty basket', bucket: 'Draw it yourself', why: 'A place for your own humour.' },
+        { text: 'The menu for "Share this bread"', bucket: 'Take the part of the system', why: 'Only the system knows which apps are installed.' },
+        { text: 'Ten stamps on a loyalty card', bucket: 'Draw it yourself', why: 'No system has a part for this.' }
       ], hint: 'Does it show what makes the bakery special? Or is it a tool that people know from every app?' }
   ],
   quiz: [
@@ -281,7 +281,7 @@ test('the second one cancels it', async () => { await ask(); choices().find(b =>
     { q: 'You need a radius of 18 on iPhones and 12 on Android. What do you take?', options: ['Platform.select or Platform.OS in the style', 'Two files for the whole screen', 'Two apps'], answer: 0, explain: 'The smallest step that is enough.' },
     { q: 'What is the gain of native tabs?', options: ['The look and behaviour of the system, also after its next update', 'More than ten tabs', 'They need no icons'], answer: 0, explain: 'The glass of iOS 26 came to such apps by itself.' }
   ],
-  project: { kind: 'native', id: 'rx-pickup', title: 'A pick-up page that fits both phones', knobs: ['os'],
+  project: { kind: 'native', id: 'rx-pickuppage', title: 'A pick-up page that fits both phones', knobs: ['os'],
     instructions: fm`
 Build "When will you come?" with ‹@expo/ui›.
 

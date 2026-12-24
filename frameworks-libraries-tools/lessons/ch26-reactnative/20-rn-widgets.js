@@ -321,12 +321,12 @@ ${S}`,
     { kind: 'scenario', type: 'sort', id: 'rx-wheretoshow', title: 'Which place fits?', instructions: '<p>Sort each wish to the right place.</p>',
       buckets: ['Widget', 'Live Activity', 'Local notification', 'Background task'],
       items: [
-        { t: 'The delivery van is three stops away', b: 1, why: 'It happens now, changes often and has an end.' },
-        { t: 'The bread of the day', b: 0, why: 'It changes once a day, and one look is enough.' },
-        { t: 'Exactly in 40 minutes: "Take the bread out!"', b: 2, why: 'Only a notification comes at an exact time.' },
-        { t: 'Having the new menu ready before somebody opens the app', b: 3, why: 'It does not matter if it happens at 5 or at 6.' },
-        { t: 'My stamps: 7 of 10', b: 0, why: 'A small state that you like to see.' },
-        { t: 'The outbox, when the van has a signal again', b: 3, why: 'The system runs the task when there is a network.' }
+        { text: 'The delivery van is three stops away', bucket: 'Live Activity', why: 'It happens now, changes often and has an end.' },
+        { text: 'The bread of the day', bucket: 'Widget', why: 'It changes once a day, and one look is enough.' },
+        { text: 'Exactly in 40 minutes: "Take the bread out!"', bucket: 'Local notification', why: 'Only a notification comes at an exact time.' },
+        { text: 'Having the new menu ready before somebody opens the app', bucket: 'Background task', why: 'It does not matter if it happens at 5 or at 6.' },
+        { text: 'My stamps: 7 of 10', bucket: 'Widget', why: 'A small state that you like to see.' },
+        { text: 'The outbox, when the van has a signal again', bucket: 'Background task', why: 'The system runs the task when there is a network.' }
       ], hint: 'Does it happen now? Is there an exact time? Does anybody look at it?' },
     { kind: 'native', id: 'rx-stamps', title: 'Stamps on the home screen',
       instructions: fm`

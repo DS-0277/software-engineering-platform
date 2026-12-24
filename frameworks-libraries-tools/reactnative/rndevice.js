@@ -250,8 +250,8 @@ window.RN_DEVICE = function (k) {
 
   /* --------------------------------------------------------------------- the store's checkout */
   var PLANS = [['$rc_monthly', 'MONTHLY', 'club_month', 'Bread Club, monthly', '£3.99', 3.99], ['$rc_annual', 'ANNUAL', 'club_year', 'Bread Club, yearly', '£35.99', 35.99]].map(function (p) { return { identifier: p[0], packageType: p[1], product: { identifier: p[2], title: p[3], description: '10% off and first pick of the cakes', priceString: p[4], price: p[5], currencyCode: 'GBP' } }; });
-  var buyers = emitter(), here = k.secret()['purchase'];
-  function customer() { var id = here, e = id ? { club: { identifier: 'club', isActive: true, productIdentifier: id, willRenew: true } } : {}; return { entitlements: { active: e, all: e }, activeSubscriptions: id ? [id] : [], originalAppUserId: '$RCAnonymousID:7f3a' }; }
+  var buyers = emitter();
+  function customer() { var id = k.secret()['purchase'], e = id ? { club: { identifier: 'club', isActive: true, productIdentifier: id, willRenew: true } } : {}; return { entitlements: { active: e, all: e }, activeSubscriptions: id ? [id] : [], originalAppUserId: '$RCAnonymousID:7f3a' }; }
   var purchases = {
     __esModule: true, LOG_LEVEL: { DEBUG: 'DEBUG', INFO: 'INFO' }, PURCHASES_ERROR_CODE: { PURCHASE_CANCELLED_ERROR: '1', NETWORK_ERROR: '10' },
     default: {
@@ -259,11 +259,11 @@ window.RN_DEVICE = function (k) {
       purchasePackage: function (p) {
         return new Promise(function (ok, no) {
           var o = el('div', { className: 'sheet' }), b = el('div', {}, o); b.setAttribute('role', 'dialog'); el('small', { textContent: ios ? 'App Store' : 'Google Play' }, b); el('b', { textContent: p.product.title }, b); el('span', { textContent: p.product.priceString + ' · renews by itself · no real money on this page' }, b);
-          el('button', { type: 'button', className: 'go', textContent: 'Subscribe' }, b).onclick = function () { o.remove(); here = k.secret()['__store'] = k.secret()['purchase'] = p.product.identifier; k.keep(); buyers.tell(customer()); ok({ customerInfo: customer(), productIdentifier: here }); };
+          el('button', { type: 'button', className: 'go', textContent: 'Subscribe' }, b).onclick = function () { o.remove(); k.secret()['__store'] = k.secret()['purchase'] = p.product.identifier; k.keep(); buyers.tell(customer()); ok({ customerInfo: customer(), productIdentifier: p.product.identifier }); };
           el('button', { type: 'button', textContent: 'Cancel' }, b).onclick = function () { o.remove(); no(Object.assign(new Error('Purchase was cancelled.'), { userCancelled: true, code: '1' })); };
         });
       },
-      restorePurchases: function () { here = k.secret()['__store']; if (here) { k.secret()['purchase'] = here; k.keep(); } buyers.tell(customer()); return later(customer(), 40); }, addCustomerInfoUpdateListener: function (f) { f.off = buyers.add(f); }, removeCustomerInfoUpdateListener: function (f) { if (f.off) f.off.remove(); return true; }, logIn: function () { return later({ customerInfo: customer(), created: false }); }
+      restorePurchases: function () { var here = k.secret()['__store']; if (here) { k.secret()['purchase'] = here; k.keep(); } buyers.tell(customer()); return later(customer(), 40); }, addCustomerInfoUpdateListener: function (f) { f.off = buyers.add(f); }, removeCustomerInfoUpdateListener: function (f) { if (f.off) f.off.remove(); return true; }, logIn: function () { return later({ customerInfo: customer(), created: false }); }
     }
   };
 
@@ -281,7 +281,7 @@ window.RN_DEVICE = function (k) {
   };
 
   function reset() {
-    cancel(); handler = null; lastTap = null; hasToken = false; waiting = []; swap(null); showing = 'croissant'; at = 0; defined = {}; registered = {}; lives = []; widgets = []; if (lockEl) { lockEl.remove(); lockEl = null; } paintLive(); env.ai = k.ai0; here = undefined; up = { files: null, got: null, id: null, at: null, ran: 0 }; setUp();
+    cancel(); handler = null; lastTap = null; hasToken = false; waiting = []; swap(null); showing = 'croissant'; at = 0; defined = {}; registered = {}; lives = []; widgets = []; if (lockEl) { lockEl.remove(); lockEl = null; } paintLive(); env.ai = k.ai0; up = { files: null, got: null, id: null, at: null, ran: 0 }; setUp();
     document.querySelectorAll('.sheet').forEach(function (s) { s.remove(); });
   }
   return {

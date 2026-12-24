@@ -253,7 +253,7 @@ const s = StyleSheet.create({
     'SVG for icons and simple charts, Skia for thousands of points and effects.'
   ],
   exercises: [
-    { kind: 'native', id: 'rx-heart', title: 'A heart that beats',
+    { kind: 'native', id: 'rx-beat', title: 'A heart that beats',
       instructions: fm`
 Below the bread is a heart. When it is tapped:
 
@@ -330,12 +330,12 @@ test('it grows and comes back', async () => { const start = size(); let most = 0
     { kind: 'scenario', type: 'sort', id: 'rx-whichmotion', title: 'Which tool for which movement?', instructions: '<p>Sort each wish to the tool that fits best.</p>',
       buckets: ['entering / exiting / layout', 'Shared value + gesture', 'Skia', 'No animation'],
       items: [
-        { t: 'A new order appears in the list', b: 0, why: 'React adds a row: exactly the case for the ready-made ones.' },
-        { t: 'The remaining rows close a gap', b: 0, why: 'That is what layout={LinearTransition} is for.' },
-        { t: 'A sheet follows the finger and snaps', b: 1, why: 'The finger sets the value, a spring brings it to its place.' },
-        { t: 'A live temperature curve of the oven with 5,000 points', b: 2, why: 'So many points are too much for SVG.' },
-        { t: 'Blur and light over a photo', b: 2, why: 'Effects on pixels are the work of a canvas.' },
-        { t: 'The price while somebody is typing the amount', b: 3, why: 'The number must be right at once. Movement would only delay it.' }
+        { text: 'A new order appears in the list', bucket: 'entering / exiting / layout', why: 'React adds a row: exactly the case for the ready-made ones.' },
+        { text: 'The remaining rows close a gap', bucket: 'entering / exiting / layout', why: 'That is what layout={LinearTransition} is for.' },
+        { text: 'A sheet follows the finger and snaps', bucket: 'Shared value + gesture', why: 'The finger sets the value, a spring brings it to its place.' },
+        { text: 'A live temperature curve of the oven with 5,000 points', bucket: 'Skia', why: 'So many points are too much for SVG.' },
+        { text: 'Blur and light over a photo', bucket: 'Skia', why: 'Effects on pixels are the work of a canvas.' },
+        { text: 'The price while somebody is typing the amount', bucket: 'No animation', why: 'The number must be right at once. Movement would only delay it.' }
       ], hint: 'Does React add something, does a finger move something, or are there many pixels?' },
     { kind: 'scenario', type: 'choice', id: 'rx-stutter', title: 'The ring stutters', instructions: '<p>A ring shows the progress of baking. Every 16 ms, a timer calls <code>setProgress(p + 0.01)</code>. While the menu is loading, the ring stands still for half a second. What helps?</p>',
       options: [

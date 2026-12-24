@@ -256,12 +256,12 @@ test('no timer runs in the background', async () => { const real = window.setInt
     { kind: 'scenario', type: 'sort', id: 'rx-wheretokeep', title: 'Where does it live?', instructions: '<p>Choose the best place for each thing in the bakery app.</p>',
       buckets: ['useState', 'Zustand, kept on the phone', 'TanStack Query', 'Nowhere, calculate it'],
       items: [
-        { text: 'The basket', bucket: 1, why: 'Many screens need it, and it must survive a restart.' },
-        { text: 'Is the filter menu open?', bucket: 0, why: 'Only this one component cares.' },
-        { text: 'The list of breads with prices', bucket: 2, why: 'The server has the truth. You only have a copy for a while.' },
-        { text: 'The total of the basket', bucket: 3, why: 'It follows from basket and prices. Saved, it would be wrong one day.' },
-        { text: 'The chosen shop', bucket: 1, why: 'People do not want to choose it again tomorrow.' },
-        { text: 'What is just being typed into the search', bucket: 0, why: 'After leaving the page, nobody needs it.' }
+        { text: 'The basket', bucket: 'Zustand, kept on the phone', why: 'Many screens need it, and it must survive a restart.' },
+        { text: 'Is the filter menu open?', bucket: 'useState', why: 'Only this one component cares.' },
+        { text: 'The list of breads with prices', bucket: 'TanStack Query', why: 'The server has the truth. You only have a copy for a while.' },
+        { text: 'The total of the basket', bucket: 'Nowhere, calculate it', why: 'It follows from basket and prices. Saved, it would be wrong one day.' },
+        { text: 'The chosen shop', bucket: 'Zustand, kept on the phone', why: 'People do not want to choose it again tomorrow.' },
+        { text: 'What is just being typed into the search', bucket: 'useState', why: 'After leaving the page, nobody needs it.' }
       ], hint: 'Who needs it, does it have to survive a restart, and who has the truth?' },
     { id: 'rx-migrate', title: 'Old basket, new app',
       instructions: '<p>Write <code>migrate(saved, version)</code> for the basket. The newest form is version 2: <code>{ items: { \'3\': 2 }, shop: \'harbour\' }</code>.</p><ul><li>Version 0 was a list of ids: <code>[3, 3, 5]</code>.</li><li>Version 1 had the numbers, but no shop: <code>{ items: { \'3\': 2, \'5\': 1 } }</code>.</li><li>A missing shop becomes <code>\'harbour\'</code>.</li><li>If the saved value is broken (<code>null</code>), start with an empty basket.</li></ul>',

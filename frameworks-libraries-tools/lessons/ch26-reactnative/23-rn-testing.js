@@ -300,12 +300,12 @@ test('they notice: "now" is forgotten', async () => { await caught('(r, n) => n 
     { kind: 'scenario', type: 'sort', id: 'rx-testlevel', title: 'On which level?', instructions: '<p>Choose the cheapest test that would find each error.</p>',
       buckets: ['Rule (Jest)', 'Screen (RNTL)', 'Whole app (Maestro)'],
       items: [
-        { t: 'The discount for 10 breads is calculated wrongly', b: 0, why: 'A function with numbers. No screen is needed.' },
-        { t: 'After a failed payment, no message appears', b: 1, why: 'Fake a server that says no, and look for the text.' },
-        { t: 'After signing in with the real keychain, the app starts signed in', b: 2, why: 'The keychain and a new start exist only in the real app.' },
-        { t: 'The button "Pay" can be tapped with an empty basket', b: 1, why: 'expect(button).toBeDisabled().' },
-        { t: 'A tap on a push opens the right order', b: 2, why: 'Here the system and your app work together.' },
-        { t: '"Closed on 25 December" is forgotten', b: 0, why: 'isOpen(date) is a pure function.' }
+        { text: 'The discount for 10 breads is calculated wrongly', bucket: 'Rule (Jest)', why: 'A function with numbers. No screen is needed.' },
+        { text: 'After a failed payment, no message appears', bucket: 'Screen (RNTL)', why: 'Fake a server that says no, and look for the text.' },
+        { text: 'After signing in with the real keychain, the app starts signed in', bucket: 'Whole app (Maestro)', why: 'The keychain and a new start exist only in the real app.' },
+        { text: 'The button "Pay" can be tapped with an empty basket', bucket: 'Screen (RNTL)', why: 'expect(button).toBeDisabled().' },
+        { text: 'A tap on a push opens the right order', bucket: 'Whole app (Maestro)', why: 'Here the system and your app work together.' },
+        { text: '"Closed on 25 December" is forgotten', bucket: 'Rule (Jest)', why: 'isOpen(date) is a pure function.' }
       ], hint: 'Does the fault need a screen? Does it need a real phone?' },
     { kind: 'scenario', type: 'choice', id: 'rx-alwaysgreen', title: 'Always green', instructions: '<p>You remove the whole discount from the app. This test is still green. Why?</p><pre>test(\'10 % off\', async () =&gt; {\n  await render(&lt;App /&gt;);\n  screen.findByText(\'10 % off your bread\');\n});</pre>',
       options: [
@@ -482,7 +482,7 @@ test('your tests pass with the correct screen', async () => { const r = await go
 test('no test asks a server', async () => { await good(); expect(phone.server.calls).toHaveLength(0); });
 test('they notice: the button is always enabled', async () => { expect(await bad(/const ready = [^;]+;/, 'const ready = true;')).toBe(true); });
 test('they notice: a button after the name alone', async () => { expect(await bad(/const ready = [^;]+;/, "const ready = name !== '';")).toBe(true); });
-test('they notice: the PIN is not sent', async () => { expect(await bad(/(signIn\\)?\\()(\\s*name), pin/, '$1$2, ""')).toBe(true); });
+test('they notice: the PIN is not sent', async () => { expect(await bad(/name, pin\\)/, 'name, "")')).toBe(true); });
 test('they notice: no message after an error', async () => { expect(await bad("'Name or PIN is wrong'", "'Welcome'")).toBe(true); });
 `,
     hint: 'fakeSignIn.mockResolvedValue({ name: \'Ada\' }) for success, fakeSignIn.mockRejectedValue(new Error(\'Wrong\')) for the error. Then type, press, and wait with findByText.' }

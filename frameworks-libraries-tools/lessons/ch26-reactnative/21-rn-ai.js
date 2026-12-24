@@ -266,12 +266,12 @@ ${S}`,
     { kind: 'scenario', type: 'sort', id: 'rx-whereai', title: 'Where does it belong?', instructions: '<p>Sort each wish. Some of them need no AI at all.</p>',
       buckets: ['Model on the phone', 'Model behind the server', 'No AI'],
       items: [
-        { t: 'Shorten a long review to one sentence', b: 0, why: 'A short text, and a small model is good at it.' },
-        { t: 'Sort a message: praise, complaint or question', b: 0, why: 'Few possible answers, no knowledge needed.' },
-        { t: 'Plan the food for a wedding with 80 guests, with conversation', b: 1, why: 'Much text and much knowledge.' },
-        { t: 'Does this bread contain nuts?', b: 2, why: 'The database knows it exactly. A guess can be dangerous.' },
-        { t: 'Find all breads with "rye" in the name', b: 2, why: 'filter() does this in a millisecond, and always correctly.' },
-        { t: 'Answer questions about 400 recipes', b: 1, why: 'The recipes lie on the server, and are much too long for the small model.' }
+        { text: 'Shorten a long review to one sentence', bucket: 'Model on the phone', why: 'A short text, and a small model is good at it.' },
+        { text: 'Sort a message: praise, complaint or question', bucket: 'Model on the phone', why: 'Few possible answers, no knowledge needed.' },
+        { text: 'Plan the food for a wedding with 80 guests, with conversation', bucket: 'Model behind the server', why: 'Much text and much knowledge.' },
+        { text: 'Does this bread contain nuts?', bucket: 'No AI', why: 'The database knows it exactly. A guess can be dangerous.' },
+        { text: 'Find all breads with "rye" in the name', bucket: 'No AI', why: 'filter() does this in a millisecond, and always correctly.' },
+        { text: 'Answer questions about 400 recipes', bucket: 'Model behind the server', why: 'The recipes lie on the server, and are much too long for the small model.' }
       ], hint: 'How much text and knowledge is needed? And may it be wrong?' },
     { kind: 'native', id: 'rx-checkorder', title: 'Do not trust, check',
       instructions: fm`

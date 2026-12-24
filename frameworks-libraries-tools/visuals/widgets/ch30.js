@@ -75,7 +75,7 @@
   });
 
   add('fwfinalreview', 'fw-exam-map', 'Course self-check', 'How it works', function (host) {
-    var PARTS = [['Part 1 · Toolbox', 1, 7, '#d9622b'], ['Part 2 · Web frontend', 8, 15, '#17807a'], ['Part 3 · Backend', 16, 20, '#c0517a'], ['Part 4 · Mobile', 21, 25, '#3f7fb3'], ['Part 5 · Putting it together', 26, 29, '#5f8a2e']];
+    var PARTS = [['Part 1 · Toolbox', 1, 7, '#d9622b'], ['Part 2 · Web frontend', 8, 15, '#17807a'], ['Part 3 · Backend', 16, 20, '#c0517a'], ['Part 4 · Mobile', 21, 26, '#3f7fb3'], ['Part 5 · Putting it together', 27, 30, '#5f8a2e']];
     var chs = window.CHAPTERS || [], rate = {};
     var LABELS = ['', 'Lost', 'Shaky', 'Confident'];
     var w = box(host, '<p class="muted" style="margin:0 0 8px">Rate each chapter. The list on the right shows what to revise first: lowest rating, earliest chapter first.</p>' +

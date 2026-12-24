@@ -358,7 +358,8 @@ function wrongImports(files) {
       { label: 'Test and real app: what is different (id, name, icon, server, payment)?', rows: 4 },
       { label: 'The bakery also has a website in React. What do you share, what not, and why?', rows: 4 }
     ],
-    checklist: ['Each file has exactly one place where people would look for it', 'No feature reaches into the inside of another', 'No secret is in the app', 'The structure fits the size: nothing is there "because one does it that way"'],
+    hint: 'Start with what people do in the app: look at the menu, fill a basket, order. Each of these is a feature.',
+      checklist: ['Each file has exactly one place where people would look for it', 'No feature reaches into the inside of another', 'No secret is in the app', 'The structure fits the size: nothing is there "because one does it that way"'],
     model: '<p><b>Features:</b> menu (menu-list.tsx, bread-card.tsx, use-menu.ts), basket (basket-bar.tsx, basket-store.ts, totals.ts), orders (order-list.tsx, use-orders.ts, status.ts), account (sign-in-form.tsx, session.ts), shop (hours.ts, shop-picker.tsx).</p><p><b>Screens:</b> <code>(tabs)/index.tsx</code>, <code>(tabs)/orders.tsx</code>, <code>(tabs)/me.tsx</code>, <code>bread/[id].tsx</code>, <code>order/[id].tsx</code>, <code>basket.tsx</code> as a sheet, <code>sign-in.tsx</code>.</p><p><b>Rules:</b> <code>total(lines, today)</code> with discounts, <code>isOpen(day, hour)</code>, <code>pickupTimes(now, bakingMinutes)</code>.</p><p><b>Test app:</b> id with .test, name "Oven (Test)", a grey icon, a test server, the test mode of the payment service.</p><p><b>Shared with the website:</b> a package <code>core</code> with types, rules and the calls to the server. Not shared: screens and components, because a website and an app are used in different ways. The colours as plain values are a good middle way.</p>' }
 });
 }

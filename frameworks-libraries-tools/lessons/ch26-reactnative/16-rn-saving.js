@@ -264,12 +264,12 @@ test('Sign out deletes it', async () => { await press('Sign in'); await press('S
     { kind: 'scenario', type: 'sort', id: 'rx-fourplaces', title: 'Four places', instructions: '<p>Where do you save it?</p>',
       buckets: ['AsyncStorage or MMKV', 'SecureStore', 'SQLite', 'File system'],
       items: [
-        { text: 'Dark mode: on', bucket: 0, why: 'One small thing with a name.' },
-        { text: 'The token of the sign-in', bucket: 1, why: 'Whoever has it is you.' },
-        { text: '3,000 orders of the last years, searchable', bucket: 2, why: 'Many things of the same kind. The database searches in milliseconds.' },
-        { text: 'The photo of a delivered parcel', bucket: 3, why: 'And its file name goes into the database.' },
-        { text: 'The outbox: what must still be sent', bucket: 2, why: 'In the same transaction as the change itself.' },
-        { text: 'The last chosen shop', bucket: 0, why: 'Small, and not secret.' }
+        { text: 'Dark mode: on', bucket: 'AsyncStorage or MMKV', why: 'One small thing with a name.' },
+        { text: 'The token of the sign-in', bucket: 'SecureStore', why: 'Whoever has it is you.' },
+        { text: '3,000 orders of the last years, searchable', bucket: 'SQLite', why: 'Many things of the same kind. The database searches in milliseconds.' },
+        { text: 'The photo of a delivered parcel', bucket: 'File system', why: 'And its file name goes into the database.' },
+        { text: 'The outbox: what must still be sent', bucket: 'SQLite', why: 'In the same transaction as the change itself.' },
+        { text: 'The last chosen shop', bucket: 'AsyncStorage or MMKV', why: 'Small, and not secret.' }
       ], hint: 'How much is it, and how secret?' },
     { kind: 'scenario', type: 'choice', id: 'rx-migration', title: 'A mistake in step 2', instructions: '<p>Version 2 of your app is in the stores. Its migration step 2 called a column <code>stret</code> in place of <code>street</code>. 5,000 people have it. What do you do?</p>',
       options: [

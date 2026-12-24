@@ -265,12 +265,12 @@ test('a second cake is a new order', async () => { await press('Order'); await p
     { kind: 'scenario', type: 'sort', id: 'rx-secrets', title: 'May it be in the app?', instructions: '<p>Everybody can unpack your app. What may be in it?</p>',
       buckets: ['Fine in the app', 'Only on your server'],
       items: [
-        { text: 'The address of your server', bucket: 0, why: 'Anyone can see it in the network traffic anyway.' },
-        { text: 'The key of an AI service that costs money', bucket: 1, why: 'Someone would use it on your bill.' },
-        { text: 'The public key of the payment service (pk_…)', bucket: 0, why: 'It is made for apps, and can only begin a payment.' },
-        { text: 'The secret key of the payment service (sk_…)', bucket: 1, why: 'With it, one can pay out money.' },
-        { text: 'A map key that works only for your app id', bucket: 0, why: 'It is locked to your app, so it is of no use to others.' },
-        { text: 'The password of the database', bucket: 1, why: 'An app never talks to the database directly.' }
+        { text: 'The address of your server', bucket: 'Fine in the app', why: 'Anyone can see it in the network traffic anyway.' },
+        { text: 'The key of an AI service that costs money', bucket: 'Only on your server', why: 'Someone would use it on your bill.' },
+        { text: 'The public key of the payment service (pk_…)', bucket: 'Fine in the app', why: 'It is made for apps, and can only begin a payment.' },
+        { text: 'The secret key of the payment service (sk_…)', bucket: 'Only on your server', why: 'With it, one can pay out money.' },
+        { text: 'A map key that works only for your app id', bucket: 'Fine in the app', why: 'It is locked to your app, so it is of no use to others.' },
+        { text: 'The password of the database', bucket: 'Only on your server', why: 'An app never talks to the database directly.' }
       ], hint: 'What could a stranger do with it?' },
     { id: 'rx-backoff', title: 'Wait before trying again',
       instructions: '<p>If a server is down, 10,000 phones should not knock every second. Write <code>waitTime(attempt, random)</code> in milliseconds:</p><ul><li>Attempt 0 waits 1000, attempt 1 waits 2000, attempt 2 waits 4000, and so on.</li><li>Never more than 30000.</li><li>Then spread it: multiply by <code>0.5 + random / 2</code>, where <code>random</code> is between 0 and 1, and round. So the phones do not all come at the same moment.</li></ul>',

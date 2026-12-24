@@ -308,10 +308,10 @@ test('it follows when the phone is opened', async () => { await phone.size(360, 
     { kind: 'scenario', type: 'sort', id: 'rx-weboutput', title: 'Which kind of website?', instructions: '<p>Choose <code>web.output</code> for each case.</p>',
       buckets: ['single', 'static', 'server'],
       items: [
-        { t: 'The menu and opening hours, on cheap hosting', b: 1, why: 'Finished files that any web server can deliver, and that search engines read.' },
-        { t: 'A tool for the bakers, behind a login', b: 0, why: 'Nobody has to find it with a search engine.' },
-        { t: 'Product pages with the price of this minute, also for search engines', b: 2, why: 'The page is made fresh for each visit.' },
-        { t: 'A page with 200 recipes that change once a month', b: 1, why: 'Export it again once a month.' }
+        { text: 'The menu and opening hours, on cheap hosting', bucket: 'static', why: 'Finished files that any web server can deliver, and that search engines read.' },
+        { text: 'A tool for the bakers, behind a login', bucket: 'single', why: 'Nobody has to find it with a search engine.' },
+        { text: 'Product pages with the price of this minute, also for search engines', bucket: 'server', why: 'The page is made fresh for each visit.' },
+        { text: 'A page with 200 recipes that change once a month', bucket: 'static', why: 'Export it again once a month.' }
       ], hint: 'Must a search engine see it? How often does the content change?' }
   ],
   quiz: [

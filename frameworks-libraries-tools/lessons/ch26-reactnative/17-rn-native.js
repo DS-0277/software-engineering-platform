@@ -201,12 +201,12 @@ export async function printLabel(text: string, copies = 1) {
     { kind: 'scenario', type: 'sort', id: 'rx-nativeneeds', title: 'What does it need?', instructions: '<p>Sort by what is enough. Take the smallest step.</p>',
       buckets: ['Only JavaScript', 'A finished library and a new build', 'A module of your own'],
       items: [
-        { text: 'A new discount rule', bucket: 0, why: 'Fast Refresh, and later an update over the air.' },
-        { text: 'Scanning a barcode', bucket: 1, why: 'expo-camera can do it.' },
-        { text: 'The label printer with its LabelKit for Swift and Kotlin', bucket: 2, why: 'Nobody has connected it yet.' },
-        { text: 'A swipe on a row', bucket: 0, why: 'Gesture Handler is already built in.' },
-        { text: 'Signing in with the face', bucket: 1, why: 'expo-local-authentication, and a text for the permission.' },
-        { text: 'A scale that speaks only the protocol of its maker', bucket: 2, why: 'If it uses normal Bluetooth, look for a Bluetooth library first.' }
+        { text: 'A new discount rule', bucket: 'Only JavaScript', why: 'Fast Refresh, and later an update over the air.' },
+        { text: 'Scanning a barcode', bucket: 'A finished library and a new build', why: 'expo-camera can do it.' },
+        { text: 'The label printer with its LabelKit for Swift and Kotlin', bucket: 'A module of your own', why: 'Nobody has connected it yet.' },
+        { text: 'A swipe on a row', bucket: 'Only JavaScript', why: 'Gesture Handler is already built in.' },
+        { text: 'Signing in with the face', bucket: 'A finished library and a new build', why: 'expo-local-authentication, and a text for the permission.' },
+        { text: 'A scale that speaks only the protocol of its maker', bucket: 'A module of your own', why: 'If it uses normal Bluetooth, look for a Bluetooth library first.' }
       ], hint: 'Is there native code in it that is not yet in your build? Has somebody else written it?' },
     { kind: 'native', id: 'rx-paperlow', title: 'Paper is running low',
       instructions: fm`
@@ -355,6 +355,7 @@ test('after Hide, nobody listens', async () => { await press('Hide'); expect(hal
       { label: 'Which texts or permissions do iOS and Android need? How do they get into the project?', rows: 3 },
       { label: 'What does the app do in Expo Go, in the simulator, and when the scale is switched off?', rows: 4 }
     ],
-    checklist: ['The names are the same for both systems', 'Nothing slow is a Function', 'Listeners can be removed', 'No permission is asked for without a reason that people understand', 'The app starts without the module'],
+    hint: 'What is fast and what is slow? What do you ask for, and what tells you about itself?',
+      checklist: ['The names are the same for both systems', 'Nothing slow is a Function', 'Listeners can be removed', 'No permission is asked for without a reason that people understand', 'The app starts without the module'],
     model: '<p><b>First:</b> reactnative.directory, the pages of the maker, and whether the scale speaks normal Bluetooth (then react-native-ble-plx is enough).</p><pre>type ScaleEvents = {\n  onWeight: (e: { grams: number; steady: boolean }) => void;\n  onDisconnect: () => void;\n};\ndeclare class ScaleModule extends NativeModule&lt;ScaleEvents&gt; {\n  isConnected(): boolean;\n  connect(): Promise&lt;{ name: string }&gt;;\n  setToZero(): Promise&lt;void&gt;;\n}</pre><p><b>Function:</b> only isConnected, because it looks at a value in memory. <b>AsyncFunction:</b> connect and setToZero, because Bluetooth takes time and can fail. <b>Event:</b> the weight, because it changes by itself. "steady" saves a second question.</p><p><b>Permissions:</b> NSBluetoothAlwaysUsageDescription on iOS, BLUETOOTH_CONNECT and BLUETOOTH_SCAN on Android, both through a config plugin of the module.</p><p><b>Without the scale:</b> requireOptionalNativeModule, and a field for typing in the weight by hand. This helps too when the battery of the scale is empty.</p>' }
 });

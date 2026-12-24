@@ -374,7 +374,8 @@ test('the button empties the basket and goes away', async () => {
     { q: 'What does a <Text> become on an iPhone?', options: ['A real text view of iOS', 'A piece of a web page', 'A picture of the text'], answer: 0, explain: 'There is no browser in the app.' },
     { q: 'What is Expo?', options: ['A framework around React Native', 'A competitor of React Native', 'A programming language'], answer: 0, explain: 'Tools, navigation, phone features, builds.' },
     { q: 'What can a React team take from its website into the app?', options: ['Rules, types and requests to the server', 'The CSS files', 'The HTML of the pages'], answer: 0, explain: 'Everything that does not draw.' },
-    { q: 'How does Flutter differ?', options: ['It paints everything itself', 'It only works on Android', 'It uses JavaScript'], answer: 0, explain: 'React Native uses the views of the system.' }
+    { q: 'How does Flutter differ?', options: ['It paints everything itself', 'It only works on Android', 'It uses JavaScript'], answer: 0, explain: 'React Native uses the views of the system.' },
+    { q: 'All text in a React Native app must be inside of:', options: ['<Text>', '<View>', '<p>'], answer: 0, explain: 'A bare word in a View gives an error.' }
   ],
   project: {
     id: 'rn-project', title: 'Plan the bakery app in React Native',

@@ -362,12 +362,12 @@ test('a wrong link', async () => { await phone.link('/baker/77'); expect(await s
     { kind: 'scenario', type: 'sort', id: 'rx-framesort', title: 'Stack, tab or sheet?', instructions: '<p>Where does each part of the bakery app belong?</p>',
       buckets: ['A tab', 'A new screen in the stack', 'A modal or sheet'],
       items: [
-        { text: 'The menu, which everybody needs all the time', bucket: 0, why: 'A main area: always one tap away.' },
-        { text: 'My orders', bucket: 0, why: 'Also a main area, with its own list and its own state.' },
-        { text: 'The ingredients of a rye loaf', bucket: 1, why: 'One step deeper, and "back" returns to the loaf.' },
-        { text: 'One order from last week', bucket: 1, why: 'Deeper in "My orders".' },
-        { text: 'Choose a pick-up time, then go on', bucket: 2, why: 'A short task on top of what you are doing.' },
-        { text: 'Write a review', bucket: 2, why: 'It ends with "Send" or "Cancel".' }
+        { text: 'The menu, which everybody needs all the time', bucket: 'A tab', why: 'A main area: always one tap away.' },
+        { text: 'My orders', bucket: 'A tab', why: 'Also a main area, with its own list and its own state.' },
+        { text: 'The ingredients of a rye loaf', bucket: 'A new screen in the stack', why: 'One step deeper, and "back" returns to the loaf.' },
+        { text: 'One order from last week', bucket: 'A new screen in the stack', why: 'Deeper in "My orders".' },
+        { text: 'Choose a pick-up time, then go on', bucket: 'A modal or sheet', why: 'A short task on top of what you are doing.' },
+        { text: 'Write a review', bucket: 'A modal or sheet', why: 'It ends with "Send" or "Cancel".' }
       ], hint: 'Is it a main area, one step deeper, or a short task in between?' },
     { kind: 'scenario', type: 'choice', id: 'rx-backpay', title: 'Paid twice', instructions: '<p>After paying, the app shows "Thank you" with <code>router.push(\'/thanks\')</code>. Some people swipe back, land on the payment page and pay again. What do you change?</p>',
       options: [
