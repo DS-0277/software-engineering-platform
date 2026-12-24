@@ -23,7 +23,7 @@ class BagTest {
 }
 ~~~
 
-‹kotlin("test")› is the only thing to add. **One file, many runs:**
+‹kotlin("test")› is the only library to add. For tests with the Android part, also write ‹withHostTest { }› in the ‹android { }› block of the build file. Without it, Gradle does not know the first command below. **One file, many runs:**
 
 <table><tr><th>Command</th><th>Runs on</th><th>How fast?</th></tr><tr><td>‹./gradlew :shared:testAndroidHostTest›</td><td>Your computer, with Java</td><td>Seconds</td></tr><tr><td>‹./gradlew :shared:jvmTest›</td><td>Your computer, if you have a desktop target</td><td>Seconds</td></tr><tr><td>‹./gradlew :shared:iosSimulatorArm64Test›</td><td>A simulated iPhone, only on a Mac</td><td>A minute or more, because it is built first</td></tr><tr><td>‹./gradlew :shared:allTests›</td><td>All of them, with one report</td><td>For CI</td></tr></table>
 

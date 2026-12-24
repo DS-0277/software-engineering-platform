@@ -75,6 +75,19 @@ One ‹Basket›, two apps, and the same total on both phones. In [[#km-models|l
         { text: 'Order validation (max 50 items, pickup time in opening hours)', bucket: 'commonMain (shared)', why: 'Business rules.' }
       ],
       hint: 'If it mentions a platform API, it isn\'t common.'
+    },
+    {
+      kind: 'scenario', type: 'choice', id: 'kmp-fit', title: 'Two finished apps, one rule',
+      instructions: '<p>A bakery has a good Android app and a good iPhone app. Both teams like their screens. But the price rules differ again and again, and customers complain.</p>',
+      question: 'What fits best?',
+      options: [
+        { text: 'Move only the price rules into a shared Kotlin module, and keep both apps as they are', why: 'It fixes the real problem in small steps. Neither screen changes.' },
+        { text: 'Write both apps again in one new framework', why: 'Months of work, and the good screens are lost. The problem was only the rules.' },
+        { text: 'Copy the Android rules into Swift once more, with more care', why: 'This is what they do today. With the next change, the copies differ again.' },
+        { text: 'Show the menu as a web page in both apps', why: 'It replaces the good screens and does not work well without a connection.' }
+      ],
+      answer: 0,
+      hint: 'Look for the smallest change that removes the double rule.'
     }
   ],
   quiz: [

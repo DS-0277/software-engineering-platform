@@ -45,7 +45,7 @@ The build file says which targets there are, and which library belongs to which 
 kotlin {
     android {
         namespace = "com.example.bakery.shared"
-        compileSdk = 37
+        compileSdk { version = release(37) { minorApiLevel = 1 } }
         minSdk = 26
     }
     iosArm64()

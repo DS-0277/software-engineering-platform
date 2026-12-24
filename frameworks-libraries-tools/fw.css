@@ -817,3 +817,6 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .km-move-l{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.km-move-l div{display:grid;gap:1px;padding:8px 13px;border-radius:11px;background:#d9e6e9;color:#2b2219;font-size:13.5px;max-width:100%;box-sizing:border-box}.km-move-l .no{background:#f4d3c6;flex:1 1 220px}.km-move-l .empty{background:#efe2cd}
 .km-move-b{position:relative;border-radius:11px;background:#efe2cd;overflow:hidden;margin-bottom:12px}.km-move-b span{position:relative;z-index:1;display:block;padding:9px 13px;font-weight:600;color:#2b2219}.km-move-b i{position:absolute;inset:0 auto 0 0;background:#eec48e;transition:width .4s}.km-move-a{margin-top:12px}
 @media (prefers-reduced-motion:reduce){.km-move-b i{transition:none}}
+
+/* long names in an answer (Info.plist keys) break instead of leaving a phone screen */
+.opt > span { min-width: 0; overflow-wrap: anywhere; }

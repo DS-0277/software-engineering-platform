@@ -108,9 +108,11 @@ In the build phase "Run Script" of Xcode, ‹./gradlew :shared:embedSwiftExportF
 **Two annotations** help on both ways:
 
 ~~~
+@OptIn(ExperimentalObjCName::class)
 @ObjCName("Bakery", swiftName = "BakeryShop")
 class BakeryStoreFacade { … }
 
+@OptIn(ExperimentalObjCRefinement::class)
 @HiddenFromObjC
 fun onlyForKotlin() { … }
 ~~~

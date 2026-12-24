@@ -51,7 +51,7 @@ And so does the iPhone app, from Swift:
 ~~~
 import Shared
 
-Text("Free rolls: \\(freeRolls(rolls: 23))")
+Text("Free rolls: \(freeRolls(rolls: 23))")
 ~~~
 
 Both show 2. If the bakery decides on "one in eight", one line changes, and both apps follow with their next version.` },

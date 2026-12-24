@@ -51,11 +51,12 @@
     var at = 0, guess = null, fixed = false, w = document.createElement('div'); w.className = 'fw-w km-time'; host.appendChild(w);
     w.innerHTML = '<p>Each bar is one picture on the screen. Above the dotted line it came too late, and the eye sees a stutter. Choose a recording, then the cause.</p><div class="km-time-n" role="group" aria-label="Recording"></div><div class="km-time-c"></div><div class="km-time-k"></div><div class="km-time-q"><span>What is too slow?</span><div role="group" aria-label="Cause"></div></div><div class="km-time-s" role="status"></div>';
     function draw() {
-      var t = TAKES[at], ok = guess === t.cause, data = fixed ? t.good : t.bad, late = 0, TOP = 32, W = 600, H = 190, x0 = 34, step = (W - x0) / 24, svg = '';
+      var t = TAKES[at], ok = guess === t.cause, data = fixed ? t.good : t.bad, late = 0, cut = -9, TOP = 32, W = window.innerWidth < 620 ? 290 : 600, H = 190, // a narrower drawing on a phone keeps its numbers readable
+        x0 = 34, step = (W - x0) / 24, svg = '';
       function y(ms) { return H - 8 - Math.min(ms, TOP) / TOP * (H - 22); }
       data.forEach(function (f, i) {
         var sum = 0; f.forEach(function (ms, k) { var a = y(sum), b = y(sum + ms); svg += '<rect class="' + KIND[k][0] + '" x="' + (x0 + i * step + 2) + '" y="' + b + '" width="' + (step - 4) + '" height="' + Math.max(0, a - b) + '"/>'; sum += ms; });
-        if (sum > 8.3) late++; if (sum > TOP) svg += '<text class="cut" x="' + (x0 + i * step + step / 2) + '" y="11" text-anchor="middle">' + Math.round(sum) + '</text>';
+        if (sum > 8.3) late++; if (sum > TOP && (i - cut) * step > 16) { cut = i; svg += '<text class="cut" x="' + (x0 + i * step + step / 2) + '" y="11" text-anchor="middle">' + Math.round(sum) + '</text>'; }
       });
       svg += '<line class="lim" x1="' + x0 + '" x2="' + W + '" y1="' + y(8.3) + '" y2="' + y(8.3) + '"/><text x="0" y="' + (y(8.3) + 4) + '">8 ms</text><text x="0" y="' + (y(16.6) + 4) + '">16</text><text x="0" y="' + (y(0) + 2) + '">0</text>';
       w.querySelector('.km-time-n').innerHTML = TAKES.map(function (r, i) { return '<button type="button" data-n="' + i + '" aria-pressed="' + (i === at) + '">' + r.name + '</button>'; }).join('');
