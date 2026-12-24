@@ -14,7 +14,7 @@ Picture an app as a house with six floors. The further down, the easier it is to
 2. **Models:** what a bun, an order or a customer is.
 3. **Network:** asking the server and reading the answer.
 4. **Saved data:** what the app keeps on the phone.
-5. **State of a screen:** what is loaded, what is chosen, what went wrong. This is the job of a [[#viewmodels|ViewModel]].
+5. **State of a screen:** what is loaded, what is chosen, what went wrong. This is the job of a [[#an-lifecycle|ViewModel]].
 6. **Screens:** what people see and touch.
 
 Beside the house stand the things that only one phone has: widgets, Apple Pay, the notification center, Android's quick settings. They stay native in every version.

@@ -6,7 +6,7 @@ window.LESSONS.push({
     { heading: 'The problem', html: fm`
 After three months the shared module has 140 files in one folder. ‹OrderService› makes its own ‹HttpClient›. The test of the price rule needs a database. And on the iPhone, the app starts with a function of thirty lines that creates everything by hand, in an order that nobody dares to change.
 
-Shared code needs order even more than other code, because **two apps and two teams** depend on it. The good news: the plan is the one you know from [[#an-architecture|lesson 23.16]]. This lesson shows what is different when there are two phones.` },
+Shared code needs order even more than other code, because **two apps and two teams** depend on it. The good news: the plan is the one you know from [[#an-structure|lesson 23.16]]. This lesson shows what is different when there are two phones.` },
     { heading: 'How it works', html: fm`
 Four layers, and one direction:
 

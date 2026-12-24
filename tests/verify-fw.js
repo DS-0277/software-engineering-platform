@@ -67,7 +67,7 @@ async function verifyFw() {
   // every lesson gets at least one lab, workflow or widget; every chapter gets at least one 3D lab or terminal
   const VIS = ctx.VIS;
   (VIS.list || []).forEach(v => { if (lessons[v.lesson]) { placed[v.lesson] = placed[v.lesson] || []; placed[v.lesson].push(v.kind); } });
-  ctx.LESSONS.forEach(l => { const p = placed[l.id] || []; if (!l.phones && !l.apps && !p.some(k => k !== 'pic' && k !== 'diagram')) fail('lesson ' + l.id + ': has no interactive lab, workflow or widget'); });
+  ctx.LESSONS.forEach(l => { const p = placed[l.id] || []; if (!l.phones && !l.apps && !l.screens && !p.some(k => k !== 'pic' && k !== 'diagram')) fail('lesson ' + l.id + ': has no interactive lab, workflow or widget'); });
   (ctx.CHAPTERS || []).forEach(c => { if (!c.lessons.some(id => (placed[id] || []).some(k => k === '3d' || k === 'term' || k === 'ide' || k === 'widget'))) fail('chapter ' + c.id + ': has no 3D lab, terminal lab or widget'); });
   console.log('Checked ' + (F3.labs || []).length + ' 3D labs, ' + (FT.labs || []).length + ' terminal labs, ' + (FF.labs || []).length + ' workflows, ' + ((FI && FI.labs) || []).length + ' IDE labs, ' + (ctx.FWPICS || []).length + ' pictures.');
   return failures;

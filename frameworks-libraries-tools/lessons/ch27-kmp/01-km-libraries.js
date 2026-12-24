@@ -13,7 +13,7 @@ If you search for it, you meet many names at once: KMP, Compose Multiplatform, K
 There are two layers, and the second one is a choice:
 
 - **Kotlin Multiplatform** is a part of the Kotlin language and its build tools. It compiles one piece of Kotlin for many places: Android, iPhone, desktop, the web and a server. You share what you want: a price rule, or everything below the screens.
-- **Compose Multiplatform** adds the screens. It is Jetpack Compose, which you know from [[#compose|Chapter 23]], for the iPhone, the desktop and the web too. JetBrains makes it together with Google.
+- **Compose Multiplatform** adds the screens. It is Jetpack Compose, which you know from [[#composebasics|Chapter 23]], for the iPhone, the desktop and the web too. JetBrains makes it together with Google.
 
 So a team has three good ways:
 
@@ -64,7 +64,7 @@ Both show 2. If the bakery decides on "one in eight", one line changes, and both
 
 **Compared with the others:**
 
-<table><tr><th></th><th>Kotlin Multiplatform</th><th>[[#fl-libraries|Flutter]]</th><th>[[#rn-libraries|React Native]]</th></tr><tr><td>Language</td><td>Kotlin, and Swift if you like</td><td>Dart</td><td>TypeScript</td></tr><tr><td>Start</td><td>One function in an app that exists</td><td>Usually a new app</td><td>Usually a new app</td></tr><tr><td>Screens</td><td>Native, or shared with Compose</td><td>Shared, painted by Flutter</td><td>Shared, views of the system</td></tr><tr><td>Fits best</td><td>You have an Android team, or two native apps</td><td>A design of your own, the same everywhere</td><td>A team that knows React</td></tr></table>` },
+<table><tr><th></th><th>Kotlin Multiplatform</th><th>[[#fl-first|Flutter]]</th><th>[[#rn-libraries|React Native]]</th></tr><tr><td>Language</td><td>Kotlin, and Swift if you like</td><td>Dart</td><td>TypeScript</td></tr><tr><td>Start</td><td>One function in an app that exists</td><td>Usually a new app</td><td>Usually a new app</td></tr><tr><td>Screens</td><td>Native, or shared with Compose</td><td>Shared, painted by Flutter</td><td>Shared, views of the system</td></tr><tr><td>Fits best</td><td>You have an Android team, or two native apps</td><td>A design of your own, the same everywhere</td><td>A team that knows React</td></tr></table>` },
     { heading: 'Common mistakes', html: fm`
 - **Thinking that KMP means "one app for all".** It means shared code. How much is your decision.
 - **Taking an Android library into shared code.** Retrofit, Hilt and Gson exist only for Android and Java. Look for the "Multiplatform" label first.

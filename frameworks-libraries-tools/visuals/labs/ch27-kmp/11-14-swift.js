@@ -1,4 +1,4 @@
-/* Chapter 27, lessons 27.11 to 27.14: what Swift sees, a SwiftUI screen on a shared ViewModel, a Swift package, the compiler factory. */
+// 27.11 to 27.14 · what Swift sees, a SwiftUI screen on a shared ViewModel, a Swift package, the compiler factory
 (function () {
   'use strict';
   var C = { persimmon: 0xd9622b, teal: 0x17807a, rose: 0xb8566b, mustard: 0xd99a12, lake: 0x3f7fa8, moss: 0x5f8a2e, plum: 0x7a4b78, walnut: 0x6a4a30 };

@@ -8,7 +8,7 @@ The rules and the network are shared. But the menu screen still has logic of its
 
 It can be shared too, while the screens stay native. The trick is to describe a screen **without drawing it**.` },
     { heading: 'How it works', html: fm`
-You know the pattern from [[#viewmodels|Chapter 23]]. A ViewModel has two sides:
+You know the pattern from [[#an-lifecycle|Chapter 23]]. A ViewModel has two sides:
 
 - **State goes out:** one value that says everything the screen needs to know.
 - **Events come in:** functions for the things that people do.

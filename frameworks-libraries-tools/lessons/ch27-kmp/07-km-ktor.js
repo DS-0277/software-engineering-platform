@@ -8,7 +8,7 @@ Both apps load the same menu from the same server. One uses Retrofit, the other 
 
 The network is where two apps drift apart fastest, and where sharing pays off at once. **You describe the request one time, and both phones carry it out in their own way.**
 
-You know the basics from [[#androiddata|Chapter 23]] and [[#ioslife|Chapter 22]]. Here you see what is different in shared code.` },
+You know the basics from [[#androiddata|Chapter 23]] and [[#swiftuidata|Chapter 22]]. Here you see what is different in shared code.` },
     { heading: 'How it works', html: fm`
 Two libraries do the work, both by JetBrains:
 
