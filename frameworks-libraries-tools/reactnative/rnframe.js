@@ -311,8 +311,54 @@ window.RN_FRAME = function (cfg) {
     'expo-network': { useNetworkState: useNet, getNetworkStateAsync: function () { return later(netState()); }, addNetworkStateListener: function (f) { return { remove: netS.on(function () { f(netState()); }) }; } },
     'expo-localization': { getLocales: locales, useLocales: function () { return use(langS, function () { return LOCALES[env.lang || 'en-GB']; }); }, getCalendars: function () { return [{ timeZone: 'Europe/London', uses24hourClock: true }]; } },
     '@expo/ui': UI, 'expo-router/native-tabs': { NativeTabs: NativeTabs }, 'expo-router/js-tabs': { Tabs: X.modules['expo-router'].Tabs },
+    'expo': { requireNativeModule: function (n) { throw new Error("Cannot find native module '" + n + "'"); }, requireOptionalNativeModule: function () { return null; } },
+    'expo-crypto': { randomUUID: function () { return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); } },
     'expo-constants': { default: { expoConfig: { name: 'Little Oven', slug: 'little-oven', version: '1.0.0', extra: {} } }, __esModule: true }
   });
+
+  /* ------------------------------------------------------------------ expo-sqlite, with the real SQLite */
+  var SQL = null, dbs = {};
+  function startSql() {
+    ['localStorage', 'sessionStorage'].forEach(function (k) { Object.defineProperty(window, k, { value: undefined, configurable: true }); }); // a sandboxed frame may not even look at them
+    var bin = atob(cfg.sql.wasm), bytes = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); });
+    document.head.appendChild(Object.assign(document.createElement('script'), { textContent: cfg.sql.glue + '\n//# sourceURL=rn-src-sqlite.js' }));
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function (wasm) {
+      return window.sqlite3InitModule({ instantiateWasm: function (imports, ok) { WebAssembly.instantiate(wasm, imports).then(function (r) { ok(r.instance); }); return {}; }, print: function () {}, printErr: function () {} });
+    }).then(function (x) { SQL = x; });
+  }
+  function openDb(name) {
+    if (dbs[name]) return dbs[name];
+    var d = new SQL.oo1.DB(':memory:'), key = 'sqlite.' + name, C = SQL.capi, W = SQL.wasm;
+    if (saved[key]) { var b = Uint8Array.from(atob(saved[key]), function (c) { return c.charCodeAt(0); }), at = W.allocFromTypedArray(b); C.sqlite3_deserialize(d.pointer, 'main', at, b.length, b.length, C.SQLITE_DESERIALIZE_FREEONCLOSE | C.SQLITE_DESERIALIZE_RESIZEABLE); }
+    function tidy(e) { return new Error('Error code ' + (e.resultCode || 1) + ': ' + String(e.message).replace(/^.*?: sqlite3 result code \d+: /, '')); }
+    var inside = 0;
+    function store0() { if (inside) return; saved[key] = btoa(Array.from(C.sqlite3_js_db_export(d.pointer), function (c) { return String.fromCharCode(c); }).join('')); keep(); }
+    function bind(a) { var b = a.length === 1 && a[0] !== null && typeof a[0] === 'object' ? a[0] : a; if (Array.isArray(b)) { b = b.map(function (v) { if (v === undefined) throw new Error('A value for the query is undefined. Use null for "nothing".'); return typeof v === 'boolean' ? +v : v; }); return b.length ? b : undefined; } return b; }
+    function rows(sql, a) { try { return d.exec({ sql: sql, bind: bind(a), rowMode: 'object', returnValue: 'resultRows' }); } catch (e) { throw tidy(e); } }
+    var db = {
+      databasePath: name,
+      execSync: function (sql) { try { d.exec(sql); } catch (e) { throw tidy(e); } store0(); },
+      runSync: function (sql) { rows(sql, [].slice.call(arguments, 1)); var r = { changes: C.sqlite3_changes(d.pointer), lastInsertRowId: Number(C.sqlite3_last_insert_rowid(d.pointer)) }; store0(); return r; },
+      getAllSync: function (sql) { return rows(sql, [].slice.call(arguments, 1)); }, getFirstSync: function (sql) { return rows(sql, [].slice.call(arguments, 1))[0] || null; },
+      withTransactionSync: function (f) { d.exec('BEGIN'); inside++; try { f(); d.exec('COMMIT'); } catch (e) { d.exec('ROLLBACK'); throw e; } finally { inside--; } store0(); },
+      withTransactionAsync: async function (f) { d.exec('BEGIN'); inside++; try { await f(); d.exec('COMMIT'); } catch (e) { d.exec('ROLLBACK'); throw e; } finally { inside--; } store0(); },
+      withExclusiveTransactionAsync: function (f) { return db.withTransactionAsync(function () { return f(db); }); }, closeAsync: function () { return later(); }, closeSync: function () {}
+    };
+    ['exec', 'run', 'getAll', 'getFirst'].forEach(function (k) { db[k + 'Async'] = function () { var a = arguments; return later().then(function () { return db[k + 'Sync'].apply(null, a); }); }; });
+    dbs[name] = db; return db;
+  }
+  if (cfg.sql) {
+    var DbContext = React.createContext(null);
+    MODS['expo-sqlite'] = {
+      openDatabaseSync: openDb, openDatabaseAsync: function (n) { return later().then(function () { return openDb(n); }); }, deleteDatabaseAsync: function (n) { delete dbs[n]; delete saved['sqlite.' + n]; keep(); return later(); },
+      SQLiteProvider: function (p) {
+        var s = React.useState(null), got = s[0];
+        React.useEffect(function () { var on = true, db = openDb(p.databaseName); Promise.resolve(p.onInit && p.onInit(db)).then(function () { if (on) s[1](db); }, function (e) { if (p.onError) p.onError(e); else red(e, 'Uncaught Error'); }); return function () { on = false; }; }, []);
+        return got ? h(DbContext.Provider, { value: got }, p.children) : null;
+      },
+      useSQLiteContext: function () { var db = React.useContext(DbContext); if (!db) throw new Error('useSQLiteContext must be used within a <SQLiteProvider>'); return db; }
+    };
+  }
 
   /* ------------------------------------------------------------------------- the bakery server */
   var MENU = [
@@ -327,7 +373,8 @@ window.RN_FRAME = function (cfg) {
     if (p === '/menu' && method === 'GET') { var q = (u.searchParams.get('q') || '').toLowerCase(); return [200, MENU.filter(function (x) { return x.name.toLowerCase().indexOf(q) >= 0; })]; }
     if ((m = /^\/menu\/(\d+)$/.exec(p)) && method === 'GET') { var one = MENU.filter(function (x) { return x.id === +m[1]; })[0]; return one ? [200, one] : [404, { error: 'No such bread' }]; }
     if (p === '/orders' && method === 'GET') return [200, orders];
-    if (p === '/orders' && method === 'POST') { var n = Object.assign({ number: 1042 + orders.length, status: 'baking' }, body); orders.push(n); return [201, n]; }
+    var idem = o && o.headers && (o.headers['Idempotency-Key'] || o.headers['idempotency-key']), twin = idem && orders.filter(function (x) { return x.key === idem; })[0];
+    if (p === '/orders' && method === 'POST') { if (twin) return [200, twin]; var n = Object.assign({ number: 1042 + orders.length, status: 'baking' }, idem ? { key: idem } : {}, body); orders.push(n); return [201, n]; }
     if (p === '/me') return /^Bearer .+/.test(o && o.headers && (o.headers.Authorization || o.headers.authorization) || '') ? [200, { name: 'Ada' }] : [401, { error: 'Please sign in' }];
     return [404, { error: 'Not found' }];
   }
@@ -338,7 +385,7 @@ window.RN_FRAME = function (cfg) {
       if (!/^https:\/\/api\.littleoven\.example\//.test(url)) { setTimeout(function () { no(new TypeError('Network request failed')); }, 50); return; }
       var t = setTimeout(function () {
         if (env.net === 'off') return no(new TypeError('Network request failed'));
-        try { var a = answer(url, o); ok(new Response(JSON.stringify(a[1]), { status: a[0], headers: { 'content-type': 'application/json' } })); } catch (e) { no(e); }
+        try { var a = answer(url, o); if (server.lose > 0) { server.lose--; return no(new TypeError('Network request failed')); } ok(new Response(JSON.stringify(a[1]), { status: a[0], headers: { 'content-type': 'application/json' } })); } catch (e) { no(e); }
       }, env.net === 'off' ? 300 : ms);
       if (sig) { var stop = function () { clearTimeout(t); no(sig.reason || new DOMException('Aborted', 'AbortError')); }; if (sig.aborted) stop(); else sig.addEventListener('abort', stop); }
     });
@@ -515,7 +562,7 @@ window.RN_FRAME = function (cfg) {
 
   async function runChecks() {
     var list = [], before = [];
-    var phone = { home: function () { home(); return wait(30); }, open: function () { homeEl.querySelector('button').click(); return wait(60); }, back: function () { back(); return wait(80); }, set: function (k, v) { change(k, v); return wait(40); }, os: env.os, server: server, saved: saved, secret: secret, restart: async function () { cache = {}; mount(draw(h(App))); await idle(); }, link: async function (u) { X.modules['expo-router'].router.navigate(u); await wait(80); }, layout: function (el) { var b = el.getBoundingClientRect(); return { x: b.left, y: b.top, width: b.width, height: b.height }; }, dialog: function () { return document.querySelector('.dlg'); }, keyboard: function () { return kbHeight; } };
+    var phone = { home: function () { home(); return wait(30); }, open: function () { homeEl.querySelector('button').click(); return wait(60); }, back: function () { back(); return wait(80); }, set: function (k, v) { change(k, v); return wait(40); }, os: env.os, server: server, saved: saved, secret: secret, restart: async function () { cache = {}; dbs = {}; mount(draw(h(App))); await idle(); }, link: async function (u) { X.modules['expo-router'].router.navigate(u); await wait(80); }, layout: function (el) { var b = el.getBoundingClientRect(); return { x: b.left, y: b.top, width: b.width, height: b.height }; }, dialog: function () { return document.querySelector('.dlg'); }, keyboard: function () { return kbHeight; } };
     var jest = { fn: fn };
     function test(name, f) { list.push([name, f]); }
     var render = async function (el) { mount(draw(el)); await idle(); return screen; };
@@ -535,7 +582,7 @@ window.RN_FRAME = function (cfg) {
     } catch (e) { send('results', { results: [], error: 'The checks could not start: ' + e.message }); return; }
     var results = [];
     for (var i = 0; i < list.length; i++) {
-      saved = phone.saved = {}; secret = phone.secret = {}; orders.length = 0; server.calls.length = 0; server.fail = 0; MENU.forEach(function (m, k) { m.left = [12, 5, 20, 0, 7, 15][k]; });
+      saved = phone.saved = {}; secret = phone.secret = {}; orders.length = 0; server.calls.length = 0; server.fail = server.lose = 0; dbs = {}; MENU.forEach(function (m, k) { m.left = [12, 5, 20, 0, 7, 15][k]; });
       if (homeEl) { homeEl.remove(); homeEl = null; } appState = 'active'; backs = []; document.querySelectorAll('.dlg').forEach(function (d) { d.remove(); }); keyboard(false);
       if (env.net !== cfg.env0.net) change('net', cfg.env0.net); if ((env.lang || 'en-GB') !== 'en-GB') change('lang', 'en-GB'); if (env.scheme !== cfg.env0.scheme) change('scheme', cfg.env0.scheme); if (env.text !== cfg.env0.text) change('text', cfg.env0.text);
       cache = {};
@@ -552,6 +599,9 @@ window.RN_FRAME = function (cfg) {
     send('results', { results: results });
   }
 
-  if (cfg.tests) runChecks();
-  else { mount(draw(h(App))); requestAnimationFrame(function () { setTimeout(function () { send('up', {}); }, 60); }); }
+  function begin() {
+    if (cfg.tests) runChecks();
+    else { mount(draw(h(App))); requestAnimationFrame(function () { setTimeout(function () { send('up', {}); }, 60); }); }
+  }
+  if (cfg.sql) startSql().then(begin, function (e) { send('dead', { text: 'SQLite did not start: ' + e.message }); }); else begin();
 };

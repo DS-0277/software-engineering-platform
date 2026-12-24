@@ -21,8 +21,8 @@
     });
     // live React Native examples (Chapter 26)
     (l.apps || []).forEach(function (d) {
-      VIS.list.push({ lesson: l.id, after: d.after || 'Worked example', kind: 'widget', name: 'rn-' + d.id, title: d.title });
-      VIS.widgets['rn-' + d.id] = function (h) { window.RNPHONE.demo(h, d); };
+      VIS.list.push({ lesson: l.id, after: d.after || 'Worked example', kind: 'widget', name: 'rnapp-' + d.id, title: d.title });
+      VIS.widgets['rnapp-' + d.id] = function (h) { window.RNPHONE.demo(h, d); };
     });
   });
   (window.FWPICS || []).forEach(function (p) {

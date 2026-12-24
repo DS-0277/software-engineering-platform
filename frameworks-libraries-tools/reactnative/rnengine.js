@@ -24,10 +24,12 @@
       document.head.appendChild(s);
     });
   }
-  P.preload = function () {
+  P.preload = function (code) {
     if (!loading) { loading = Promise.all([window.RN_SRC || script('vendor/rn-src.js'), window.RN_FRAME || script('rnframe.js')]); loading.catch(function () { loading = null; }); }
-    return loading;
+    // programs with expo-sqlite get the real SQLite, the same file that the SQL course uses
+    return !code || code.indexOf('expo-sqlite') < 0 ? loading : loading.then(function () { return (window.SQL_ASSETS && window.SQL_ASSETS.sqlite) || script('../../sql/vendor/sqlite3.js'); });
   };
+  function sqlFor(code) { return code.indexOf('expo-sqlite') < 0 ? null : window.SQL_ASSETS.sqlite; }
 
   P.split = function (code) {
     var parts = [], cur = null;
@@ -99,7 +101,7 @@
       forget: function () { saved = {}; secret = {}; },
       set: function (k, v) { self.env[k] = v; self.send({ do: 'set', key: k, value: v }); },
       run: function (code) {
-        return P.preload().then(function () {
+        return P.preload(code).then(function () {
           var c = P.compile(code); if (c.error) return none(c.error);
           if (frame) frame.close();
           var logs = [];
@@ -109,7 +111,7 @@
             var t = setTimeout(function () { done('The app did not start. Is there a loop that never ends?'); if (frame) self.stop(); }, 12000), red = null;
             function done(e) { clearTimeout(t); ok({ logs: logs, results: [], error: e || null, ranTests: false }); }
             id = 'rn' + (++count);
-            frame = open(host, { id: id, files: c.files, source: code, env: Object.assign({}, self.env), keyboard: opts.keyboard, start: opts.start, saved: saved, secret: secret }, function (d) {
+            frame = open(host, { id: id, files: c.files, source: code, env: Object.assign({}, self.env), keyboard: opts.keyboard, start: opts.start, saved: saved, secret: secret, sql: sqlFor(code) }, function (d) {
               if (d.type === 'log') { var e = { type: d.level, text: d.text }; logs.push(e); if (opts.onLog) opts.onLog(e); }
               else if (d.type === 'red') { red = d.text; if (opts.onLog) opts.onLog({ type: 'error', text: d.title + ': ' + d.text }); }
               else if (d.type === 'save') { saved = d.saved; secret = d.secret; }
@@ -120,14 +122,14 @@
         }, function (e) { return none(String(e.message || e)); });
       },
       check: function (code, tests) {
-        return P.preload().then(function () {
+        return P.preload(code).then(function () {
           var c = P.compile(code); if (c.error) return none(c.error);
           var box = document.createElement('div'); box.className = 'rn-hidden'; box.style.width = opts.size()[0] + 'px'; box.style.height = opts.size()[1] + 'px'; document.body.appendChild(box);
           return new Promise(function (ok) {
             var logs = [], f, cid = 'rn' + (++count), env = Object.assign({ os: 'ios', scheme: 'light', text: 1, net: 'good' }, opts.env);
             function done(r) { clearTimeout(t); f.close(); box.remove(); ok(r); }
             var t = setTimeout(function () { done({ logs: logs, results: [], error: 'The checks did not finish. Is there a loop that never ends?', ranTests: false }); }, 60000);
-            f = open(box, { id: cid, files: c.files, source: code, env: env, env0: Object.assign({}, env), keyboard: opts.keyboard, start: opts.start, tests: tests }, function (d) {
+            f = open(box, { id: cid, files: c.files, source: code, env: env, env0: Object.assign({}, env), keyboard: opts.keyboard, start: opts.start, tests: tests, sql: sqlFor(code) }, function (d) {
               if (d.type === 'log') logs.push({ type: d.level, text: d.text });
               else if (d.type === 'dead') done({ logs: logs, results: [], error: 'This browser could not start the phone: ' + d.text, ranTests: false });
               else if (d.type === 'results') done({ logs: logs, results: d.results, error: d.error || null, ranTests: true });
