@@ -133,24 +133,28 @@ let current = null;
 function createState(value) {
   const readers = new Set();
   return {
-    get value() { if (current) readers.add(current); return value; },
+    get value() {
+      if (current) { readers.add(current); current.reads.push(readers); }
+      return value;
+    },
     set value(next) {
       if (next === value) return;
       value = next;
-      const again = [...readers];
-      readers.clear();
-      again.forEach(run => run());
+      [...readers].forEach(run => run());
     }
   };
 }
 function compose(name, fn) {
   const run = () => {
+    run.reads.forEach(readers => readers.delete(run));
+    run.reads = [];
     runs.push(name);
     const before = current;
     current = run;
     fn();
     current = before;
   };
+  run.reads = [];
   run();
 }`,
       tests: `
@@ -161,7 +165,7 @@ function compose(name, fn) {
         test('it reads the new value', () => { fresh(); const q = createState(1); let shown; compose('Q', () => { shown = q.value; }); q.value = 7; assertEqual(shown, 7); });
         test('a reader can stop reading', () => { fresh(); const open = createState(true), text = createState('a'); compose('Box', () => { if (open.value) text.value; }); open.value = false; text.value = 'b'; assertEqual(runs, ['Box', 'Box']); });
       `,
-      hint: 'A getter can note who is running at the moment. Clear the readers before running them again, because each run notes anew what it reads.' },
+      hint: 'A getter can note who is running at the moment. Before a composable runs again, take it off the lists of all states it has read, because each run notes anew what it reads.' },
     {
       kind: 'scenario', type: 'choice', id: 'vms-hoist', title: 'The stepper that won\'t talk',
       instructions: '<p>A reusable <code>QuantityStepper()</code> keeps <code>var q by remember { mutableIntStateOf(1) }</code> inside itself. The product screen\'s "Add 1 to basket" button never changes when the user taps +. What is the fix?</p>',
