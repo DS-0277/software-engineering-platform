@@ -16,7 +16,7 @@
   FWIDE.labs.push({
     id: 'studio-gradle', lesson: 'androidstudio', kicker: 'Simulated Android Studio · Gradle, manifest, Logcat', title: 'From "Unresolved reference" to a working menu',
     brief: 'The menu screen uses Retrofit, but the project isn\'t set up yet. Fix the build in the Gradle file, run on the Emulator, read Logcat when it crashes, and fix the manifest. Click a file in the Project view to switch files.',
-    ide: 'studio', project: 'app', device: 'Pixel 9 API 35', startsBroken: true,
+    ide: 'studio', project: 'app', device: 'Pixel 11 API 37', startsBroken: true,
     files: [
       { name: 'build.gradle.kts', code: [
         'plugins {',
@@ -107,7 +107,7 @@
   FWIDE.labs.push({
     id: 'studio-compose', lesson: 'composebasics', kicker: 'Simulated Android Studio · Compose preview', title: 'Build a product row in Compose',
     brief: 'Match the design: photo, name and price side by side, the + at the far right, and a rounded tinted background that includes the padding. The Split view preview updates as you change the code.',
-    ide: 'studio', project: 'app', device: 'Pixel 9 API 35',
+    ide: 'studio', project: 'app', device: 'Pixel 11 API 37',
     files: [
       { name: 'ProductRow.kt', code: [
         '@Composable',
@@ -217,7 +217,7 @@
   FWIDE.labs.push({
     id: 'studio-state', lesson: 'composestate', kicker: 'Simulated Android Studio · state and rotation', title: 'A counter that survives rotation',
     brief: 'Run the quantity picker on the Emulator, tap +, and use the Emulator\'s rotate button. Find the two classic bugs, then make the quantity survive rotation.',
-    ide: 'studio', project: 'app', device: 'Pixel 9 API 35',
+    ide: 'studio', project: 'app', device: 'Pixel 11 API 37',
     files: [
       { name: 'QuantityPicker.kt', code: [
         '@Composable',
@@ -285,7 +285,7 @@
   FWIDE.labs.push({
     id: 'studio-coroutine', lesson: 'androiddata', kicker: 'Simulated Android Studio · coroutines and Flow', title: 'Load the menu without freezing the app',
     brief: 'The menu ViewModel loads products from the network and the screen shows them. Try each way of loading on the Emulator, read Logcat, and make the screen actually observe the result.',
-    ide: 'studio', project: 'app', device: 'Pixel 9 API 35',
+    ide: 'studio', project: 'app', device: 'Pixel 11 API 37',
     files: [
       { name: 'MenuViewModel.kt', code: [
         'class MenuViewModel(private val api: MenuApi) : ViewModel() {',
@@ -356,7 +356,7 @@
     commands: [
       { re: /^\.\/gradlew (testDebugUnitTest|test)$/, help: './gradlew testDebugUnitTest', run: function (s) { s.tested = true; return '> Task :app:testDebugUnitTest\n\nMenuViewModelTest > offlineShowsCachedMenu() PASSED\nMenuViewModelTest > refreshReplacesMenu() PASSED\nBasketTest > dozenGetsTenPercentOff() PASSED\n\nBUILD SUCCESSFUL in 14s\n27 actionable tasks: 6 executed, 21 up-to-date'; } },
       { re: /^\.\/gradlew bundleRelease$/, help: './gradlew bundleRelease', run: function (s) { if (!s.tested) return { out: 'Run the unit tests first: ./gradlew testDebugUnitTest', err: true }; s.bundled = true; if (s.kept) s.rebuilt = true; return '> Task :app:minifyReleaseWithR8\n> Task :app:signReleaseBundle\n> Task :app:bundleRelease\n\nBUILD SUCCESSFUL in 1m 12s\n→ app/build/outputs/bundle/release/app-release.aab  (versionCode ' + (s.bumped ? 231 : 230) + ')\n→ app/build/outputs/mapping/release/mapping.txt'; } },
-      { re: /^\.\/gradlew installRelease$/, help: './gradlew installRelease   (release build on the Emulator)', run: function (s) { if (!s.bundled) return { out: 'Build the release first: ./gradlew bundleRelease', err: true }; s.installed = true; return 'Installing APK \'app-release.apk\' on \'Pixel_9_API_35\'\nInstalled on 1 device.'; } },
+      { re: /^\.\/gradlew installRelease$/, help: './gradlew installRelease   (release build on the Emulator)', run: function (s) { if (!s.bundled) return { out: 'Build the release first: ./gradlew bundleRelease', err: true }; s.installed = true; return 'Installing APK \'app-release.apk\' on \'Pixel_11_API_37\'\nInstalled on 1 device.'; } },
       { re: /^adb logcat -s AndroidRuntime$/, help: 'adb logcat -s AndroidRuntime', run: function (s) { if (!s.installed) return '--------- beginning of main\n(no crashes)'; if (s.rebuilt) return '--------- beginning of main\n(no crashes: the menu loads in the release build)'; s.r8Seen = true; return { out: 'E AndroidRuntime: FATAL EXCEPTION: main\nE AndroidRuntime: com.squareup.moshi.JsonDataException: Unable to create converter for class a.b.c\nE AndroidRuntime:     at a.b.d.a(SourceFile:4)\nE AndroidRuntime:     at com.example.bakery.MenuViewModel$load$1.invokeSuspend(SourceFile:3)', err: true }; } },
       { re: /^add keep rule$/, help: 'add keep rule   (keep the JSON model classes)', run: function (s) { s.kept = true; s.installed = false; s.rebuilt = false; return 'EDIT app/proguard-rules.pro\n+-keep class com.example.bakery.data.dto.** { *; }\n\n(or annotate the DTOs with @JsonClass(generateAdapter = true) so no reflection is needed)'; } },
       { re: /^\.\/gradlew publishBundle(?: --track internal)?$/, help: './gradlew publishBundle --track internal', run: function (s) {
