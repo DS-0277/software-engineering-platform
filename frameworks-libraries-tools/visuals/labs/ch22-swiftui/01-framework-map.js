@@ -9,17 +9,5 @@
     ['Quality and money', '#b07a12', [['Tests', 'Swift Testing', 'Tests for your code. XCTest is still used to tap through screens.', 'Lesson 22.22', 'now'], ['Purchases', 'StoreKit', 'Purchases and subscriptions in the app.', 'Lesson 22.24', 'now']]],
     ['Games and 3D', '#a8495a', [['2D games', 'SpriteKit', 'Figures, movement and collisions.', 'Not in this chapter', 'now'], ['3D and augmented reality', 'RealityKit', 'Apple\'s choice for new 3D work.', 'Not in this chapter', 'now'], ['3D in older apps', 'SceneKit', 'Deprecated in 2025. Use RealityKit for new work.', 'Not in this chapter', 'old']]]
   ];
-  VIS.list.push({ lesson: 'sw-frameworks', after: 'How it works', kind: 'widget', name: 'sw-framework-map', title: 'Infographic: which framework for which job?' });
-  VIS.widgets['sw-framework-map'] = function (host) {
-    var w = document.createElement('div'); w.className = 'fw-w sw-map'; host.appendChild(w);
-    w.innerHTML = '<div class="fl-cmp-t" role="tablist">' + J.map(function (g, i) { return '<button type="button" role="tab" data-k="' + i + '" style="--c:' + g[1] + '">' + g[0] + '</button>'; }).join('') + '</div><div class="sw-map-g"></div>';
-    function show(i) {
-      w.querySelectorAll('[data-k]').forEach(function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-k') === i)); });
-      w.querySelector('.sw-map-g').innerHTML = J[i][2].map(function (f) {
-        return '<div class="sw-card" style="--c:' + J[i][1] + '"><span class="sw-job">' + f[0] + '</span><b>' + f[1] + '</b><p>' + f[2] + '</p><span class="sw-tag' + (f[4] === 'old' ? ' old' : '') + '">' + (f[4] === 'old' ? 'Older code · ' : '') + f[3] + '</span></div>';
-      }).join('');
-    }
-    w.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) show(+b.getAttribute('data-k')); });
-    show(0);
-  };
+  FWMAP.jobs({ lesson: 'sw-frameworks', after: 'How it works', name: 'sw-framework-map', title: 'Infographic: which framework for which job?', groups: J });
 })();

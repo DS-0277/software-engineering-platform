@@ -58,8 +58,8 @@
       else if (n.shape === 'cloud') body = '<rect x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + n.h + '" rx="22" stroke-dasharray="4 4"/>';
       else body = '<rect x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + n.h + '" rx="10"/>';
       svg += '<g class="n" data-id="' + n.id + '" style="--c:' + c + '">' + body + '<rect class="edge" x="' + n.x + '" y="' + (n.y + n.h - 5) + '" width="' + n.w + '" height="5" rx="2"/>' +
-        '<text x="' + (n.x + n.w / 2) + '" y="' + (n.y + n.h / 2 + (n.sub ? -3 : 5)) + '" text-anchor="middle" class="lb">' + esc(n.label) + '</text>' +
-        (n.sub ? '<text x="' + (n.x + n.w / 2) + '" y="' + (n.y + n.h / 2 + 14) + '" text-anchor="middle" class="sb">' + esc(n.sub) + '</text>' : '') + '</g>';
+        '<text x="' + (n.x + n.w / 2) + '" y="' + (n.y + n.h / 2 + (n.sub ? -3 : 5) + (n.shape === 'drum' ? 5 : 0)) + '" text-anchor="middle" class="lb">' + esc(n.label) + '</text>' +
+        (n.sub ? '<text x="' + (n.x + n.w / 2) + '" y="' + (n.y + n.h / 2 + 14 + (n.shape === 'drum' ? 4 : 0)) + '" text-anchor="middle" class="sb">' + esc(n.sub) + '</text>' : '') + '</g>';
     });
     svg += '<circle class="dot" r="7" cx="-20" cy="-20"/></svg>';
     root.innerHTML = '<div class="fw-head"><div class="fw-kicker">' + esc(lab.kicker || 'Workflow') + '</div><h3>' + esc(lab.title) + '</h3><p>' + lab.brief + '</p></div>' +

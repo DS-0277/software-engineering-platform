@@ -196,13 +196,14 @@ window.fl = function () {
 
 /* Lesson text for the Flutter chapter: fm`...` turns short notation into HTML.
  *   blank line = new paragraph · "- " list · "1. " numbered list · **bold** · ‹code› · ~~~ code block ~~~
- *   [[id|words]] links to a lesson of the Dart course, [[#id|words]] to a lesson of this course, [words](https://...) to a site */
+ *   [[id|words]] links to a lesson of the Dart course, [[kt:id|words]] of the Kotlin course, [[#id|words]] to a lesson of this course, [words](https://...) to a site */
 window.fm = function () {
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function inline(s) {
     return s.replace(/‹([^›]*)›/g, function (m, c) { return '<code>' + esc(c) + '</code>'; })
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
       .replace(/\[\[#([a-z0-9-]+)\|([^\]]+)\]\]/g, '<a href="#/lesson/$1">$2</a>')
+      .replace(/\[\[kt:([a-z0-9-]+)\|([^\]]+)\]\]/g, '<a href="../kotlin/index.html#/lesson/$1">$2</a>')
       .replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, '<a href="../dart/index.html#/lesson/$1">$2</a>')
       .replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   }

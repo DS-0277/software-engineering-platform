@@ -12,102 +12,11 @@
     alt: 'A warm infographic titled "KEEP THE MAIN THREAD FREE". Three lanes: "Main (UI)" with frames ticking by, "IO (network, disk)" with a request to the server and a database cylinder, and "Default (CPU)" with gears. Arrows labelled "launch", "suspend", "resume" show a coroutine leaving the main lane for IO and coming back with data. A side panel titled "Data flow" reads "Room → Flow → StateFlow → UI". A red strip: "Blocking the main thread → frozen UI, ANR after 5 s". Takeaway banner: "Suspend, don\'t block."',
     caption: 'A coroutine starts on the main thread, suspends while the network or database works on a background dispatcher, and resumes on the main thread with the result, so every frame is still drawn on time.' });
 
-  /* --------------------------------------------------------------- IDE 1: Gradle, the manifest and Logcat */
-  FWIDE.labs.push({
-    id: 'studio-gradle', lesson: 'androidstudio', kicker: 'Simulated Android Studio · Gradle, manifest, Logcat', title: 'From "Unresolved reference" to a working menu',
-    brief: 'The menu screen uses Retrofit, but the project isn\'t set up yet. Fix the build in the Gradle file, run on the Emulator, read Logcat when it crashes, and fix the manifest. Click a file in the Project view to switch files.',
-    ide: 'studio', project: 'app', device: 'Pixel 9 API 35', startsBroken: true,
-    files: [
-      { name: 'build.gradle.kts', code: [
-        'plugins {',
-        '    alias(libs.plugins.android.application)',
-        '    alias(libs.plugins.kotlin.android)',
-        '}',
-        '',
-        'android {',
-        '    namespace = "com.example.bakery"',
-        '    compileSdk = 35',
-        '    defaultConfig {',
-        '        applicationId = "com.example.bakery"',
-        '        minSdk = {{minSdk}}',
-        '        targetSdk = 35',
-        '    }',
-        '}',
-        '',
-        'dependencies {',
-        '    implementation(libs.androidx.compose.material3)',
-        '    {{retrofit}}',
-        '}'].join('\n') },
-      { name: 'AndroidManifest.xml', code: [
-        '<?xml version="1.0" encoding="utf-8"?>',
-        '<manifest xmlns:android="http://schemas.android.com/apk/res/android">',
-        '    {{internet}}',
-        '    <application android:label="Bakery" android:theme="@style/Theme.Bakery">',
-        '        <activity android:name=".MainActivity" android:exported="true">',
-        '            <intent-filter>',
-        '                <action android:name="android.intent.action.MAIN" />',
-        '                <category android:name="android.intent.category.LAUNCHER" />',
-        '            </intent-filter>',
-        '        </activity>',
-        '    </application>',
-        '</manifest>'].join('\n') },
-      { name: 'MenuApi.kt', code: [
-        'import retrofit2.Retrofit',
-        'import retrofit2.http.GET',
-        '',
-        'interface MenuApi {',
-        '    @GET("menu") suspend fun menu(): List<ProductDto>',
-        '}',
-        '',
-        'val api: MenuApi = Retrofit.Builder()',
-        '    .baseUrl("https://api.bakery.example/")',
-        '    .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))',
-        '    .build()',
-        '    .create(MenuApi::class.java)'].join('\n') },
-      { name: 'MenuScreen.kt' }, { name: 'libs.versions.toml' }
-    ],
-    slots: {
-      retrofit: { options: ['// TODO: networking library', 'implementation(libs.retrofit)'], value: '// TODO: networking library' },
-      minSdk: { options: ['21', '26', '36'], value: '26' },
-      internet: { options: ['<!-- no permissions yet -->', '<uses-permission android:name="android.permission.CAMERA" />', '<uses-permission android:name="android.permission.INTERNET" />'], value: '<!-- no permissions yet -->' }
-    },
-    init: function () { return { crashed: false, crashSeen: false, loaded: false, sdkErr: false }; },
-    build: function (s) {
-      var e = [];
-      if (s.v.minSdk === '36') e.push({ line: 11, msg: 'minSdk (36) cannot be higher than targetSdk (35) or compileSdk (35)', file: 'build.gradle.kts' });
-      if (s.v.retrofit.indexOf('implementation') < 0) { e.push({ line: 1, msg: 'Unresolved reference \'retrofit2\'.', file: 'MenuApi.kt' }); e.push({ line: 8, msg: 'Unresolved reference \'Retrofit\'.', file: 'MenuApi.kt' }); }
-      return e;
-    },
-    onChange: function (s) { s.crashed = false; s.loaded = false; },
-    onRun: function (s) {
-      s.crashed = false; s.loaded = false;
-      if (s.v.internet.indexOf('INTERNET') < 0) { s.crashed = true; s.crashSeen = true; s.running = false; return; }
-      s.loaded = true;
-    },
-    tap: function () {},
-    screen: function (s) {
-      if (s.crashed) return '<div class="ph-status"></div><div class="ph-body" style="justify-content:center"><div class="ph-card" style="display:grid;gap:8px"><b>Bakery keeps stopping</b><span class="ph-muted">App info · Close app</span></div></div>';
-      if (!s.running) return '<div class="ph-paused"><b style="color:#5a4838">No device running</b><span>Press ▶ Run to install the app on the Pixel 9 Emulator.</span></div>';
-      return '<div class="ph-status"></div><div class="ph-nav">Bakery menu</div><div class="ph-body"><div class="ph-list">' + [['🥐', 'Croissant', '£2.40'], ['🍞', 'Sourdough', '£4.50'], ['🧁', 'Cinnamon bun', '£3.20']].map(function (r) { return '<div class="ph-row"><span class="ph-ic" style="background:#5f8a2e">' + r[0] + '</span><div><b>' + r[1] + '</b><div class="ph-sub">' + r[2] + '</div></div></div>'; }).join('') + '</div><span class="ph-muted" style="text-align:center">Loaded from api.bakery.example</span></div>';
-    },
-    log: function (s) {
-      if (s.crashed) return ['FATAL EXCEPTION: main', 'Process: com.example.bakery, PID: 4812', 'java.lang.SecurityException: Permission denied (missing INTERNET permission?)', '    at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:150)', '    at com.example.bakery.MenuViewModel$load$1.invokeSuspend(MenuViewModel.kt:21)'];
-      if (s.loaded) return ['D/MenuViewModel: loaded 3 products in 182 ms'];
-      return [];
-    },
-    missions: [
-      { text: 'Add the networking library so the project builds', done: function (s) { return s.v.retrofit.indexOf('implementation') === 0 && s.v.minSdk !== '36'; } },
-      { text: 'Run it and read the crash in Logcat', done: function (s) { return s.crashSeen; } },
-      { text: 'Declare the right permission and see the menu load', done: function (s) { return s.loaded; } }
-    ],
-    solution: [{ set: { retrofit: 'implementation(libs.retrofit)' } }, { run: true }, { set: { internet: '<uses-permission android:name="android.permission.INTERNET" />' } }, { run: true }]
-  });
-
   /* --------------------------------------------------------------- IDE 2: a Compose row */
   FWIDE.labs.push({
-    id: 'studio-compose', lesson: 'composebasics', kicker: 'Simulated Android Studio · Compose preview', title: 'Build a product row in Compose',
+    id: 'studio-compose', lesson: 'composebasics', after: 'Under the hood', kicker: 'Simulated Android Studio · Compose preview', title: 'Build a product row in Compose',
     brief: 'Match the design: photo, name and price side by side, the + at the far right, and a rounded tinted background that includes the padding. The Split view preview updates as you change the code.',
-    ide: 'studio', project: 'app', device: 'Pixel 9 API 35',
+    ide: 'studio', project: 'Bakery', device: 'Pixel 11 API 37',
     files: [
       { name: 'ProductRow.kt', code: [
         '@Composable',
@@ -161,7 +70,7 @@
 
   /* --------------------------------------------------------------- 3D: a configuration change */
   FW3D.labs.push({
-    id: 'compose-rotation-3d', lesson: 'composestate', kicker: '3D lab · recomposition and rotation', title: 'Rotate the phone, keep the basket',
+    id: 'compose-rotation-3d', lesson: 'an-lifecycle', kicker: '3D lab · recomposition and rotation', title: 'Rotate the phone, keep the basket',
     brief: 'Follow a tap through snapshot state and recomposition, then rotate the phone: the Activity is destroyed and rebuilt. See which state comes back from the ViewModel and the saved Bundle, and what is lost when it lived in plain remember.',
     stats: ['State', 'Now at', 'Quantity shown'],
     stations: [
@@ -213,71 +122,6 @@
     ]
   });
 
-  /* --------------------------------------------------------------- IDE 3: state that survives */
-  FWIDE.labs.push({
-    id: 'studio-state', lesson: 'composestate', kicker: 'Simulated Android Studio · state and rotation', title: 'A counter that survives rotation',
-    brief: 'Run the quantity picker on the Emulator, tap +, and use the Emulator\'s rotate button. Find the two classic bugs, then make the quantity survive rotation.',
-    ide: 'studio', project: 'app', device: 'Pixel 9 API 35',
-    files: [
-      { name: 'QuantityPicker.kt', code: [
-        '@Composable',
-        'fun QuantityPicker() {',
-        '    {{store}}',
-        '',
-        '    Column(horizontalAlignment = Alignment.CenterHorizontally) {',
-        '        Text("Croissant", style = MaterialTheme.typography.headlineSmall)',
-        '        Row(verticalAlignment = Alignment.CenterVertically) {',
-        '            IconButton(onClick = { if (quantity > 1) quantity-- }) { Icon(Icons.Default.Remove, "Less") }',
-        '            Text("$quantity")',
-        '            IconButton(onClick = { quantity++ }) { Icon(Icons.Default.Add, "More") }',
-        '        }',
-        '        Button(onClick = {}) { Text("Add $quantity to basket") }',
-        '    }',
-        '}'].join('\n') },
-      { name: 'MainActivity.kt' }
-    ],
-    slots: {
-      store: { options: ['var quantity = 1', 'var quantity by remember { mutableIntStateOf(1) }', 'var quantity by rememberSaveable { mutableIntStateOf(1) }', 'val quantity by rememberSaveable { mutableIntStateOf(1) }'], value: 'var quantity = 1' }
-    },
-    init: function () { return { q: 1, real: 1, land: false, deadSeen: false, lostSeen: false, kept: false }; },
-    build: function (s) { return s.v.store.indexOf('val ') === 0 ? [{ line: 8, msg: '\'val\' cannot be reassigned.' }, { line: 10, msg: '\'val\' cannot be reassigned.' }] : []; },
-    onChange: function (s) { s.q = 1; s.real = 1; s.land = false; },
-    onRun: function (s) { s.q = 1; s.real = 1; s.land = false; },
-    tap: function (s, a) {
-      var mode = s.v.store.indexOf('rememberSaveable') > 0 ? 'save' : s.v.store.indexOf('remember') > 0 ? 'rem' : 'plain';
-      if (a === 'plus' || a === 'minus') {
-        var d = a === 'plus' ? 1 : -1;
-        if (mode === 'plain') { s.real = Math.max(1, s.real + d); if (d > 0) s.deadSeen = true; return; }
-        s.q = Math.max(1, s.q + d); return;
-      }
-      if (a === 'rotate') {
-        s.land = !s.land;
-        if (mode === 'rem') { if (s.q > 1) s.lostSeen = true; s.q = 1; }
-        if (mode === 'save' && s.q >= 3) s.kept = true;
-      }
-    },
-    screen: function (s) {
-      var q = s.v.store.indexOf('remember') > 0 ? s.q : 1;
-      var body = '<div class="ph-body" style="align-items:center;gap:14px;padding-top:' + (s.land ? 10 : 40) + 'px"><div class="ph-img" style="width:110px;height:' + (s.land ? 50 : 84) + 'px">🥐</div><b style="font-size:18px">Croissant</b>' +
-        '<div class="ph-hstack"><button class="ph-btn alt" style="width:38px;padding:6px" data-tap="minus">−</button><b style="min-width:30px;text-align:center">' + q + '</b><button class="ph-btn alt" style="width:38px;padding:6px" data-tap="plus">+</button></div>' +
-        '<button class="ph-btn" style="width:auto;padding:9px 16px">Add ' + q + ' to basket</button>' + (s.running ? '<button class="ph-btn text" data-tap="rotate" style="font-size:11px">⟳ Emulator: rotate to ' + (s.land ? 'portrait' : 'landscape') + '</button>' : '<span class="ph-muted">Run it on the Emulator to rotate</span>') + '</div>';
-      return '<div class="ph-status"></div>' + (s.land ? '<div class="ph-muted" style="text-align:center">Landscape (Activity recreated)</div>' : '') + body;
-    },
-    log: function (s) {
-      if (!s.running) return [];
-      var out = ['I/ActivityTaskManager: Displayed com.example.bakery/.MainActivity'];
-      if (s.v.store === 'var quantity = 1' && s.real > 1) out.push('D/QuantityPicker: quantity = ' + s.real + ' (but nothing reads it as state, so no recomposition)');
-      if (s.land) out.push('D/MainActivity: onDestroy() → onCreate() (configuration change: orientation)');
-      return out;
-    },
-    missions: [
-      { text: 'Run, tap + and notice nothing changes on screen', done: function (s) { return s.deadSeen; } },
-      { text: 'Get + working, then rotate and lose the count', done: function (s) { return s.lostSeen; } },
-      { text: 'Pick 3, rotate, and keep "Add 3 to basket"', done: function (s) { return s.kept; } }
-    ],
-    solution: [{ run: true }, { tap: 'plus' }, { set: { store: 'var quantity by remember { mutableIntStateOf(1) }' } }, { run: true }, { tap: 'plus' }, { tap: 'rotate' }, { set: { store: 'var quantity by rememberSaveable { mutableIntStateOf(1) }' } }, { run: true }, { tap: 'plus' }, { tap: 'plus' }, { tap: 'rotate' }]
-  });
-
   /* --------------------------------------------------------------- IDE 4: off the main thread */
   var BLOCK = 'menu = api.menuBlocking()';
   var RUNB = 'runBlocking { menu = api.menu() }';
@@ -285,7 +129,7 @@
   FWIDE.labs.push({
     id: 'studio-coroutine', lesson: 'androiddata', kicker: 'Simulated Android Studio · coroutines and Flow', title: 'Load the menu without freezing the app',
     brief: 'The menu ViewModel loads products from the network and the screen shows them. Try each way of loading on the Emulator, read Logcat, and make the screen actually observe the result.',
-    ide: 'studio', project: 'app', device: 'Pixel 9 API 35',
+    ide: 'studio', project: 'Bakery', device: 'Pixel 11 API 37',
     files: [
       { name: 'MenuViewModel.kt', code: [
         'class MenuViewModel(private val api: MenuApi) : ViewModel() {',
@@ -356,7 +200,7 @@
     commands: [
       { re: /^\.\/gradlew (testDebugUnitTest|test)$/, help: './gradlew testDebugUnitTest', run: function (s) { s.tested = true; return '> Task :app:testDebugUnitTest\n\nMenuViewModelTest > offlineShowsCachedMenu() PASSED\nMenuViewModelTest > refreshReplacesMenu() PASSED\nBasketTest > dozenGetsTenPercentOff() PASSED\n\nBUILD SUCCESSFUL in 14s\n27 actionable tasks: 6 executed, 21 up-to-date'; } },
       { re: /^\.\/gradlew bundleRelease$/, help: './gradlew bundleRelease', run: function (s) { if (!s.tested) return { out: 'Run the unit tests first: ./gradlew testDebugUnitTest', err: true }; s.bundled = true; if (s.kept) s.rebuilt = true; return '> Task :app:minifyReleaseWithR8\n> Task :app:signReleaseBundle\n> Task :app:bundleRelease\n\nBUILD SUCCESSFUL in 1m 12s\n→ app/build/outputs/bundle/release/app-release.aab  (versionCode ' + (s.bumped ? 231 : 230) + ')\n→ app/build/outputs/mapping/release/mapping.txt'; } },
-      { re: /^\.\/gradlew installRelease$/, help: './gradlew installRelease   (release build on the Emulator)', run: function (s) { if (!s.bundled) return { out: 'Build the release first: ./gradlew bundleRelease', err: true }; s.installed = true; return 'Installing APK \'app-release.apk\' on \'Pixel_9_API_35\'\nInstalled on 1 device.'; } },
+      { re: /^\.\/gradlew installRelease$/, help: './gradlew installRelease   (release build on the Emulator)', run: function (s) { if (!s.bundled) return { out: 'Build the release first: ./gradlew bundleRelease', err: true }; s.installed = true; return 'Installing APK \'app-release.apk\' on \'Pixel_11_API_37\'\nInstalled on 1 device.'; } },
       { re: /^adb logcat -s AndroidRuntime$/, help: 'adb logcat -s AndroidRuntime', run: function (s) { if (!s.installed) return '--------- beginning of main\n(no crashes)'; if (s.rebuilt) return '--------- beginning of main\n(no crashes: the menu loads in the release build)'; s.r8Seen = true; return { out: 'E AndroidRuntime: FATAL EXCEPTION: main\nE AndroidRuntime: com.squareup.moshi.JsonDataException: Unable to create converter for class a.b.c\nE AndroidRuntime:     at a.b.d.a(SourceFile:4)\nE AndroidRuntime:     at com.example.bakery.MenuViewModel$load$1.invokeSuspend(SourceFile:3)', err: true }; } },
       { re: /^add keep rule$/, help: 'add keep rule   (keep the JSON model classes)', run: function (s) { s.kept = true; s.installed = false; s.rebuilt = false; return 'EDIT app/proguard-rules.pro\n+-keep class com.example.bakery.data.dto.** { *; }\n\n(or annotate the DTOs with @JsonClass(generateAdapter = true) so no reflection is needed)'; } },
       { re: /^\.\/gradlew publishBundle(?: --track internal)?$/, help: './gradlew publishBundle --track internal', run: function (s) {

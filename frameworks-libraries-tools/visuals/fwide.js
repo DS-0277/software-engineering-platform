@@ -16,7 +16,7 @@
  *       onRun(s), onChange(s, slot): optional hooks
  *       screen(s): phone HTML          tap(s, action): change state when a data-tap element is tapped
  *       log(s): optional console lines missions: [{ text, done(s) }]
- *       solution: [{ set: { slot: value } } | { run: true } | { tap: 'action' }],
+ *       solution: [{ set: { slot: value } } | { run: true } | { tap: 'action' }],   (Android Studio has more: see fwstudio.js)
  *       labels?: { preview, sim, issues, nav } overrides the IDE's panel names (e.g. Flutter in VS Code) }
  *   FWIDE.run(lab, steps)      run steps headless: { state, problems: [...] }
  *   FWIDE.validate(lab)        list of problems (used by tests/verify-fw.js)
@@ -37,11 +37,12 @@
     var s = lab.init ? lab.init() : {};
     s.v = {}; Object.keys(lab.slots || {}).forEach(function (k) { s.v[k] = lab.slots[k].value; });
     s.ran = false; s.running = false; s.runs = 0; s.errorsSeen = false; s.taps = {};
+    s.synced = true; s.form = 'phone'; s.land = s.dark = s.big = false; s.asked = {}; s.accepted = {};   // Android Studio only
     return s;
   }
   function errorsOf(lab, s) { try { return lab.build ? lab.build(s) || [] : []; } catch (e) { return [{ line: 1, msg: 'internal: ' + e.message }]; } }
   function setSlot(lab, s, k, val) {
-    s.v[k] = val; s.running = false; s.tested = false; if (lab.onChange) lab.onChange(s, k);
+    s.v[k] = val; s.running = false; s.tested = false; if (lab.slots[k].sync) s.synced = false; if (lab.onChange) lab.onChange(s, k);
     if (errorsOf(lab, s).length) s.errorsSeen = true;
   }
   function run(lab, s) {
@@ -53,7 +54,9 @@
     if (errorsOf(lab, s).length) return false;
     s.taps[a] = (s.taps[a] || 0) + 1; if (lab.tap) lab.tap(s, a); return true;
   }
-  I.core = { fresh: fresh, errorsOf: errorsOf, setSlot: setSlot, run: run, tap: tap };
+  function sync(lab, s) { s.synced = true; s.syncs = (s.syncs || 0) + 1; if (lab.onSync) lab.onSync(s); }
+  function agent(lab, s, i) { var a = lab.agent[i]; s.asked[i] = true; s.accepted[i] = 'yes'; Object.keys(a.set || {}).forEach(function (k) { setSlot(lab, s, k, a.set[k]); }); }
+  I.core = { fresh: fresh, errorsOf: errorsOf, setSlot: setSlot, run: run, tap: tap, sync: sync, agent: agent };
   I.run = function (lab, steps) {
     var s = fresh(lab), problems = [];
     (steps || []).forEach(function (st, i) {
@@ -62,7 +65,11 @@
         else if (lab.slots[k].options.indexOf(st.set[k]) < 0) problems.push('step ' + (i + 1) + ': "' + st.set[k] + '" is not an option of ' + k);
         else setSlot(lab, s, k, st.set[k]);
       });
-      if (st.run && !run(lab, s)) problems.push('step ' + (i + 1) + ': Run failed: ' + errorsOf(lab, s).map(function (e) { return e.msg; }).join('; '));
+      if (st.sync) sync(lab, s);
+      if (st.agent !== undefined) agent(lab, s, st.agent);
+      if (st.env || st.rotate) { Object.assign(s, st.env || { land: !s.land }); if (lab.onEnv) lab.onEnv(s, st.rotate ? 'land' : Object.keys(st.env)[0]); }
+      if (st.debug) s.debugged = true;
+      if ((st.run || st.debug) && !run(lab, s)) problems.push('step ' + (i + 1) + ': Run failed: ' + errorsOf(lab, s).map(function (e) { return e.msg; }).join('; '));
       if (st.test) { if (errorsOf(lab, s).length) problems.push('step ' + (i + 1) + ': tests on a broken build'); else { s.tested = true; if (lab.onTest) lab.onTest(s); } }
       if (st.tap) {
         var html = lab.screen(s);
@@ -111,7 +118,7 @@
     js: 'import export from const let var function return if else for of in while switch case default true false null undefined new async await class extends this',
     ts: 'import export from const let var function return if else for of in while switch case default true false null undefined new async await class extends this type interface'
   };
-  function langOf(name) { return /\.(plist|xml)$/.test(name) ? 'xml' : /\.swift$/.test(name) ? 'swift' : /\.kts?$/.test(name) ? 'kotlin' : /\.dart$/.test(name) ? 'dart' : /\.tsx?$/.test(name) ? 'ts' : 'js'; }
+  function langOf(name) { return /\.(plist|xml)$/.test(name) ? 'xml' : /\.toml$/.test(name) ? 'toml' : /\.swift$/.test(name) ? 'swift' : /\.kts?$/.test(name) ? 'kotlin' : /\.dart$/.test(name) ? 'dart' : /\.tsx?$/.test(name) ? 'ts' : 'js'; }
   function hl(text, lang) {
     var kw = {}; (KW[lang] || '').split(' ').forEach(function (w) { kw[w] = 1; });
     var out = '', re = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(@\w+)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)|([\s\S])/g, m;
@@ -135,6 +142,7 @@
   };
   I.mount = function (host, lab) {
     if (lab.ide === 'xcode' && I.mountXcode) return I.mountXcode(host, lab);   // visuals/fwxcode.js
+    if (lab.ide === 'studio' && I.mountStudio) return I.mountStudio(host, lab);   // visuals/fwstudio.js
     var L = Object.assign({}, LOOK[lab.ide] || LOOK.xcode, lab.labels || {}), file = lab.files[0], lang = langOf(file.name);
     function openFile(i) { file = lab.files[i]; lang = langOf(file.name); root.querySelectorAll('.ide-nav li').forEach(function (li, j) { li.classList.toggle('on', j === i); }); root.querySelector('.ide-tab').textContent = file.name; refresh(); }
     var root = document.createElement('div'); root.className = 'fw-ide-lab'; host.appendChild(root);
@@ -147,7 +155,7 @@
       '<div class="fw-term-foot"><button type="button" data-a="reset">Start over</button><button type="button" data-a="hint">Show a hint</button><span class="tip">Change the highlighted parts of the code, press ' + L.run + ' Run, and tap the phone.</span></div>';
     root.querySelector('.fw-kicker').textContent = lab.kicker || 'IDE lab';
     root.querySelector('h3').textContent = lab.title; root.querySelector('.fw-head p').innerHTML = lab.brief;
-    root.querySelector('.ide-scheme').textContent = lab.ide === 'studio' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Pixel 9 API 35') : lab.ide === 'vscode' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Expo Go') : (lab.project || 'App') + '  ›  ' + (lab.device || 'iPhone 17');
+    root.querySelector('.ide-scheme').textContent = lab.ide === 'studio' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Pixel 11 API 37') : lab.ide === 'vscode' ? (lab.project || 'app') + '  ·  ' + (lab.device || 'Expo Go') : (lab.project || 'App') + '  ›  ' + (lab.device || 'iPhone 17');
     root.querySelector('.ide-nav ul').innerHTML = lab.files.map(function (f, i) { var edits = /\{\{/.test(f.code || ''); return '<li class="' + (i === 0 ? 'on' : '') + (f.code ? ' open' : '') + '" data-i="' + i + '">' + esc(f.name) + (edits ? ' <span class="ide-dot" title="has parts you can change">●</span>' : '') + '</li>'; }).join('');
     root.querySelectorAll('.ide-nav li').forEach(function (li) { li.addEventListener('click', function () { var i = +li.getAttribute('data-i'); if (lab.files[i].code) openFile(i); }); });
     root.querySelector('.ide-tab').textContent = file.name;
