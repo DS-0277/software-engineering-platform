@@ -751,3 +751,34 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .rn-rc{display:grid;gap:12px}.rn-rc-b{display:flex;flex-wrap:wrap;gap:8px}.rn-rc-b button{border:1px solid #b89a6e;border-radius:11px;background:#f3e4cc;color:#3a2a1c;font:inherit;font-size:14px;padding:8px 13px;cursor:pointer}.rn-rc-b button[aria-pressed=true]{background:#3f5b4b;border-color:#3f5b4b;color:#fbf4e6}
 .rn-rc pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:11px 13px;border-radius:12px;background:#2e241c;color:#f3e8d8;font-size:13.5px}.rn-rc svg{display:block;width:100%;height:auto}.rn-rc .lane b{font-size:14px}.rn-rc .lane span{display:block;position:relative;height:42px;margin-top:4px;border-radius:21px;background:#e9d8ba}.rn-rc .lane i{position:absolute;top:4px;font-style:normal;font-size:26px;line-height:34px;width:34px;text-align:center}.rn-rc p{margin:0}
 @media(max-width:480px){main :is(th,td){padding-left:7px;padding-right:7px;overflow-wrap:anywhere;hyphens:auto}}
+
+/* ---- Chapter 27: shared Kotlin with two phones (kmp/kmprun.js), real Compose apps with switches (kmp/kmpframe.js) */
+.km-pair{display:grid;gap:12px}
+.km-phone{border:7px solid #3b3430;border-radius:24px;background:#fbf4ea;overflow:hidden;min-width:0}
+.km-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline;padding:8px 14px;font-size:13.5px;color:#2b2219}
+.km-head span{font:11.5px ui-monospace,Menlo,monospace;color:#4d3d2c}
+.km-android .km-head{background:#c9d6a8}.km-ios .km-head{background:#c3d8df}
+.km-out{min-height:118px;max-height:340px;overflow:auto;padding:10px 14px;font-size:13.5px;color:#4d3d2c}
+.km-out pre.fl-line{margin:0;padding:2px 0;background:none;border:0;color:#2b2219;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.km-out pre.fl-line.error{color:#a3260f}.km-out pre.fl-line.warn{color:#7a4c00}
+.km-phone.bad{border-color:#b8391b}.km-quiet{color:#6d5d4b}
+@media (min-width:560px) and (max-width:1000px){.km-pair{grid-template-columns:1fr 1fr}}
+.rn-tabs button.km-androidMain{box-shadow:inset 0 3px 0 #7d9a3a}.rn-tabs button.km-iosMain{box-shadow:inset 0 3px 0 #3f87a0}.rn-tabs button.km-commonTest{box-shadow:inset 0 3px 0 #d99a12}
+.km-codebox{border-radius:0 12px 12px 12px;background:#2b2219;overflow:auto;max-height:560px}
+.km-codebox pre.km-code{margin:0;background:none;border:0;padding:14px 16px;font:13px/1.65 ui-monospace,Menlo,monospace;color:#f3e6d2;white-space:pre-wrap;overflow-wrap:anywhere}
+.km-chip{font:inherit;line-height:1.35;text-align:left;border:1px dashed #f0b27a;border-radius:7px;background:#5a3a22;color:#ffdcb0;padding:0 6px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.km-chip:hover{background:#75492a}.km-chip.bad{border-color:#ff9c86;background:#6e2a1c;color:#ffd6cb}
+.km-switches{display:grid;gap:7px;margin-top:10px;padding:12px 14px;border-radius:12px;background:#f1e6d4;font-size:13.5px;color:#3a2a1c}
+.km-pick{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 10px;align-items:center}
+.km-pick select{font:12px ui-monospace,Menlo,monospace;min-width:0;width:100%;padding:5px 6px;border:1px solid #b89a6e;border-radius:8px;background:#fbf4e8;color:#2b2219}
+@media (max-width:480px){.km-pick{grid-template-columns:minmax(0,1fr)}}
+.km-err:not(:empty){margin-top:10px;padding:10px 14px;border-radius:12px;background:#f6d5c8;border-left:5px solid #b8391b;color:#5c1a0b;font-size:14px}
+.km-meter{margin-top:8px;text-align:center;font-size:13.5px;font-weight:600;color:#3a2a1c}
+.km-app .fl-host iframe{display:block;width:100%;height:100%;border:0;background:#f6eddf}
+.km-app .fl-cover{align-items:center}
+/* 27.2 the sharing line */
+.km-line-l{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:600;margin:0 0 12px}.km-line-l input{flex:1;min-width:140px;max-width:360px;accent-color:#a8481c}
+.fw-w.km-line{display:block}.km-line-g{display:grid;gap:5px;max-width:640px}.km-line-g .fl{display:grid;grid-template-columns:1fr 1fr;gap:5px}.km-line-g .fl.one{grid-template-columns:1fr}
+.km-line-g .fl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:8px 12px;border-radius:9px;color:#2b2219;min-width:0}.km-line-g .fl span{font-size:13px;color:#4d3d2c}
+.km-line-g .one div{background:#eec48e;box-shadow:inset 0 0 0 2px #c98240}.km-line-g .a{background:#d5dfb8}.km-line-g .i{background:#cfe0e5}
+.km-line-s{margin-top:14px;max-width:640px}.km-line-s h4{margin:0 0 4px}.km-line-s p{margin:0 0 8px}.km-line-s dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 14px;margin:0 0 8px}.km-line-s dt{color:#5a4a38}.km-line-s dd{margin:0;font-weight:600}

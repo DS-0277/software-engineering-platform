@@ -1,0 +1,16 @@
+<resources>
+    <string name="menu_title">Heute im Angebot</string>
+    <string name="cinnamon_bun">Zimtschnecke</string>
+    <string name="rye_bread">Roggenbrot mit Sonnenblumenkernen</string>
+    <string name="plum_tart">Pflaumenkuchen</string>
+    <string name="croissant">Buttercroissant</string>
+    <string name="order">Jetzt verbindlich bestellen</string>
+    <string name="bag">Deine Tüte</string>
+    <string name="back">Zurück</string>
+    <string name="add">Hinzufügen</string>
+    <string name="saved">Du sparst</string>
+    <string name="offline">Die Bäckerei ist nicht erreichbar.</string>
+    <string name="retry">Noch einmal versuchen</string>
+    <string name="thanks">Danke! In zehn Minuten fertig.</string>
+    <string name="again">Zurück zur Karte</string>
+</resources>

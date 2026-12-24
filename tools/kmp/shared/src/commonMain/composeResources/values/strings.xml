@@ -1,0 +1,16 @@
+<resources>
+    <string name="menu_title">Today's menu</string>
+    <string name="cinnamon_bun">Cinnamon bun</string>
+    <string name="rye_bread">Rye bread</string>
+    <string name="plum_tart">Plum tart</string>
+    <string name="croissant">Butter croissant</string>
+    <string name="order">Order</string>
+    <string name="bag">Your bag</string>
+    <string name="back">Back</string>
+    <string name="add">Add</string>
+    <string name="saved">You save</string>
+    <string name="offline">The bakery can’t be reached.</string>
+    <string name="retry">Try again</string>
+    <string name="thanks">Thank you! Ready in ten minutes.</string>
+    <string name="again">Back to the menu</string>
+</resources>

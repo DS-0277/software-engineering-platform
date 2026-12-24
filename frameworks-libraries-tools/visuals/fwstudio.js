@@ -19,6 +19,8 @@
  *   tree(s): [{ d, name, n?, skip?, bad? }]        Layout Inspector: depth, composable, recompositions and skips
  *   agent: [{ ask, say, set?, done? }]  prompts for the Gemini agent; "Accept" applies `set`; s.asked[i] and s.accepted[i]
  *   onEnv(s, what)                      after a rotation (s.land), dark theme (s.dark), text size (s.big) or device change (s.form)
+ *   kmp: true                           a Kotlin Multiplatform project: the device picker offers an Android phone and an iPhone (s.form is 'iphone' then),
+ *                                       and files say where they live: { name, dir: 'shared/src/commonMain', code }
  *   steps { test: true }, { sync: true }, { rotate: true }, { debug: true }, { agent: i } and { env: { form, dark, big } } in `solution`
  */
 (function () {
@@ -39,12 +41,12 @@
     if (typeof v === 'object') return '{' + (v.type || 'Object') + '} ' + v.value;
     return typeof v === 'string' ? '"' + v + '"' : String(v);
   }
-  var FORM = { phone: 'Pixel 11 API 37', foldable: 'Pixel 11 Pro Fold API 37', tablet: 'Pixel Tablet API 37', watch: 'Wear OS Large Round' };
+  var FORM = { phone: 'Pixel 11 API 37', foldable: 'Pixel 11 Pro Fold API 37', tablet: 'Pixel Tablet API 37', watch: 'Wear OS Large Round', iphone: 'iPhone 18 (iOS 27.2)' };
   var KIND = { kt: 'kt', kts: 'gr', toml: 'gr', xml: 'xm', java: 'ja' };
   function kind(name) { return KIND[(/\.(\w+)$/.exec(name) || [])[1]] || 'ot'; }
 
   I.mountStudio = function (host, lab) {
-    var app = lab.project || 'Bakery', first = lab.files[0].name, forms = lab.forms || ['phone'], labels = lab.labels || {};
+    var app = lab.project || 'Bakery', first = lab.files[0].name, forms = lab.forms || (lab.kmp ? ['phone', 'iphone'] : ['phone']), labels = lab.labels || {};
     var S, file = 0, nav = 'project', tool = 'build', busy = '', out, buildLog, bps = {}, paused = null, query = '', filter = 'package:mine', hintAt = 0, timer = 0, openSlot = null, panes = { left: true, dev: true, bottom: true };
     var root = document.createElement('div'); root.className = 'fw-ide-lab'; host.appendChild(root);
     root.innerHTML = '<div class="fw-head"><div class="fw-kicker"></div><h3></h3><p></p></div><ul class="fw-missions"></ul>' +
@@ -73,9 +75,11 @@
     function later(text, then) { clearTimeout(timer); busy = text[0]; draw(); var i = 0; (function step() { timer = setTimeout(function () { if (++i < text.length) { busy = text[i]; draw(); step(); } else { busy = ''; then(); } }, 260); })(); }
     function build(then) {
       paused = null; S.running = false; tool = 'build'; panes.bottom = true; buildLog = null;
-      later(['Gradle: preparing tasks', 'Gradle: :app:compileDebugKotlin', 'Gradle: :app:packageDebug'], function () {
+      var T = lab.kmp ? S.form === 'iphone' ? [':shared:compileKotlinIosSimulatorArm64', ':shared:linkDebugFrameworkIosSimulatorArm64', ':shared:embedAndSignAppleFrameworkForXcode'] : [':shared:compileAndroidMain', ':androidApp:compileDebugKotlin', ':androidApp:packageDebug'] : null;
+      later(T ? ['Gradle: preparing tasks', 'Gradle: ' + T[0], S.form === 'iphone' ? 'Xcode: building iosApp' : 'Gradle: ' + T[2]] : ['Gradle: preparing tasks', 'Gradle: :app:compileDebugKotlin', 'Gradle: :app:packageDebug'], function () {
         var es = errs(), secs = 2 + (S.runs % 4);
         buildLog = ['Executing tasks: [:app:assembleDebug] in project ' + app, '', '> Task :app:preBuild UP-TO-DATE'].concat(es.length ? ['> Task :app:compileDebugKotlin FAILED'] : ['> Task :app:compileDebugKotlin', '> Task :app:dexBuilderDebug', '> Task :app:packageDebug', '> Task :app:assembleDebug', '', 'BUILD SUCCESSFUL in ' + secs + 's', '34 actionable tasks: 5 executed, 29 up-to-date']);
+        if (T) buildLog = ['Executing tasks: [' + T[T.length - 1] + '] in project ' + app, ''].concat(es.length ? ['> Task ' + T[0] + ' FAILED'] : T.map(function (t) { return '> Task ' + t; }), es.length ? [] : ['', 'BUILD SUCCESSFUL in ' + (S.form === 'iphone' ? 41 + secs : secs) + 's']);
         if (es.length) { S.errorsSeen = true; draw(); } else { if (then) then(); draw(); }
       });
     }
@@ -87,7 +91,7 @@
     function doTest() { build(function () { later(['Gradle: :app:testDebugUnitTest'], function () { S.tested = true; if (lab.onTest) lab.onTest(S); tool = 'tests'; draw(); }); }); }
     function doSync() { later(['Gradle: syncing', 'Gradle: building model'], function () { K.sync(lab, S); tool = 'build'; panes.bottom = true; buildLog = errs().length ? ['> Configure project :app'] : ['> Configure project :app', '', 'BUILD SUCCESSFUL in 3s', 'Sync finished']; draw(); }); }
     function doTap(a) { if (paused || busy) return; stopAt(((lab.stops || {}).tap || {})[a], function () { K.tap(lab, S, a); if (crash()) { tool = 'logcat'; panes.bottom = true; } }); draw(); }
-    function env(k, v) { S[k] = v; if (lab.onEnv) lab.onEnv(S, k); draw(); }
+    function env(k, v) { S[k] = v; if (lab.kmp && k === 'form') { S.running = false; buildLog = null; } if (lab.onEnv) lab.onEnv(S, k); draw(); }
     function evaluate(line) {
       line = line.trim(); if (!line) return; out.push('> ' + line);
       var vars = lab.vars ? lab.vars(S) : {};
@@ -120,17 +124,18 @@
       }
       codeEl.scrollTop = top;
     }
+    if (lab.kmp) $('.as-cfg').textContent = 'androidApp';
     function drawLeft(es) {
       var top = [['project', 'Project'], ['find', 'Find in files']].concat(lab.agent ? [['gemini', 'Gemini']] : [], lab.tree ? [['inspect', 'Layout Inspector']] : []), c = crash(), h = '';
       var low = [['build', 'Build'], ['logcat', 'Logcat'], ['debug', 'Debug']].concat(lab.tests ? [['tests', 'Tests']] : []);
       function btn(attr, t, on, sup) { return '<button type="button" data-' + attr + '="' + t[0] + '" title="' + t[1] + '" aria-label="' + t[1] + '" aria-pressed="' + on + '">' + icon(t[0]) + (sup ? '<sup>' + sup + '</sup>' : '') + '</button>'; }
       $('.as-stripe').innerHTML = top.map(function (t) { return btn('n', t, panes.left && nav === t[0]); }).join('') + '<span></span>' + low.map(function (t) { return btn('t', t, panes.bottom && tool === t[0], t[0] === 'build' && es.length ? es.length : t[0] === 'logcat' && c ? '!' : ''); }).join('');
-      $('.as-title').textContent = nav === 'project' ? 'Android' : nav === 'find' ? 'Find in files' : nav === 'gemini' ? 'Gemini · Agent' : 'Layout Inspector';
+      $('.as-title').textContent = nav === 'project' ? lab.kmp ? 'Project' : 'Android' : nav === 'find' ? 'Find in files' : nav === 'gemini' ? 'Gemini · Agent' : 'Layout Inspector';
       if (nav === 'project') {
-        var group = function (f) { return /^AndroidManifest/.test(f.name) ? 'manifests' : /\.(kts|toml|properties|pro)$/.test(f.name) ? 'Gradle Scripts' : /\.xml$/.test(f.name) ? 'res' : /Test\.kt$/.test(f.name) ? 'com.example.bakery (test)' : 'com.example.bakery'; }, seen = [];
+        var group = function (f) { return f.dir ? f.dir.replace('/src/', ' › ').replace(/\/.*/, '') : /^AndroidManifest/.test(f.name) ? 'manifests' : /\.(kts|toml|properties|pro)$/.test(f.name) ? 'Gradle Scripts' : /\.xml$/.test(f.name) ? 'res' : /Test\.kt$/.test(f.name) ? 'com.example.bakery (test)' : 'com.example.bakery'; }, seen = [];
         lab.files.forEach(function (f) { var g = group(f); if (seen.indexOf(g) < 0) seen.push(g); });
         seen.sort(function (a, b) { return (a === 'Gradle Scripts') - (b === 'Gradle Scripts'); });
-        h = '<div class="xt p">▾ app</div>' + seen.map(function (g) {
+        h = '<div class="xt p">▾ ' + (lab.kmp ? app.toLowerCase() : 'app') + '</div>' + seen.map(function (g) {
           return '<div class="xt ' + (g === 'Gradle Scripts' ? 'p' : 'f') + '">▾ ' + esc(g) + '</div>' + lab.files.map(function (f, i) {
             if (group(f) !== g) return '';
             var open = f.code || f.view, tag = '<' + (open ? 'button type="button" data-f="' + i + '"' : 'div') + ' class="xt i' + (i === file ? ' on' : '') + (open ? '' : ' off') + '">';
@@ -201,15 +206,15 @@
       var sy = $('.as-sync'); sy.hidden = S.synced !== false; sy.innerHTML = 'Gradle files have changed since the last project sync.<button type="button" data-x="sync">Sync Now</button>';
       $('.xc-act').className = 'xc-act' + (busy ? ' busy' : ok ? '' : ' bad');
       $('.xc-act').innerHTML = busy ? esc(busy) : !ok ? '<span>✕ ' + es.length + ' problem' + (es.length > 1 ? 's' : '') + '</span>' : c ? 'app crashed' : paused ? 'app paused' : live ? 'app is running' : 'Ready';
-      $('[data-x=stop]').disabled = !live; $('.as-dev select').value = S.form;
+      $('[data-x=stop]').disabled = !live; $('.as-dev select').value = S.form; if (lab.kmp) $('.as-cfg').textContent = S.form === 'iphone' ? 'iosApp' : 'androidApp';
       // preview or Running Devices
       $('.xc-can').classList.toggle('hub', live);
       $('.xc-canbar').innerHTML = '<b>' + esc(live ? labels.sim || 'Running Devices' : labels.preview || 'Preview') + '</b><span>' + esc(live ? device() : ok ? '✓ Up-to-date' : 'out of date') + '</span>';
       $('.xc-canfoot').innerHTML = (forms.length > 1 || lab.onEnv || lab.rotates ? '<button type="button" data-x="rotate" title="Rotate the device" aria-label="Rotate the device">' + icon('rotate') + '</button>' : '') + '<button type="button" data-x="dark" aria-pressed="' + !!S.dark + '">' + (S.dark ? 'Dark' : 'Light') + '</button><button type="button" data-x="big" aria-pressed="' + !!S.big + '">' + (S.big ? 'Large text' : 'Normal text') + '</button>';
-      var ph = $('.phone'); ph.className = 'phone and form-' + S.form + (S.land ? ' land' : '') + (S.dark ? ' dark' : '') + (S.big ? ' big' : '');
+      var ph = $('.phone'); ph.className = 'phone ' + (S.form === 'iphone' ? 'ios' : 'and form-' + S.form) + (S.land ? ' land' : '') + (S.dark ? ' dark' : '') + (S.big ? ' big' : '');
       $('.ph-screen').innerHTML = busy ? '<div class="ph-paused"><span>' + esc(busy) + '</span></div>' : !ok ? '<div class="ph-paused"><b>Preview not available</b><span>Some issues were found while building. Fix the errors to see the preview.</span></div>' :
         c ? '<div class="as-home"><i></i><i></i><i></i><i></i></div><div class="ph-alert"><div><p><b>' + esc(app) + ' keeps stopping</b>Read the reason in Logcat.</p><button type="button" data-x="stop">Close app</button></div></div>' : lab.screen(S);
-      $('.as-status').innerHTML = '<span>' + [app, 'app', /\.kt$/.test(f.name) ? 'java' : '', f.name].filter(Boolean).map(esc).join(' › ') + '</span><span>' + (/\.kt$/.test(f.name) ? 'Kotlin' : kind(f.name) === 'gr' ? 'Gradle' : 'XML') + '</span><span>UTF-8</span><span>4 spaces</span>';
+      $('.as-status').innerHTML = '<span>' + (lab.kmp ? [app].concat((f.dir || '').split('/'), f.name) : [app, 'app', /\.kt$/.test(f.name) ? 'java' : '', f.name]).filter(Boolean).map(esc).join(' › ') + '</span><span>' + (/\.kt$/.test(f.name) ? 'Kotlin' : kind(f.name) === 'gr' ? 'Gradle' : 'XML') + '</span><span>UTF-8</span><span>4 spaces</span>';
       var ml = $('.fw-missions'); ml.innerHTML = '';
       lab.missions.forEach(function (m, i) { var li = document.createElement('li'), d = false; try { d = m.done(S); } catch (e) { d = false; } li.className = d ? 'done' : ''; li.innerHTML = '<i>' + (d ? '✓' : i + 1) + '</i>'; li.appendChild(document.createTextNode(m.text)); ml.appendChild(li); });
     }

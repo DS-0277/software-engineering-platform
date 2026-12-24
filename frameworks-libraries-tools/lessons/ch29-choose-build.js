@@ -1,4 +1,4 @@
-// Frameworks, Libraries & Tools · Chapter 28 · Choosing, upgrading and building your own
+// Frameworks, Libraries & Tools · Chapter 29 · Choosing, upgrading and building your own
 
 window.LESSONS.push({
   id: 'evallibs',
