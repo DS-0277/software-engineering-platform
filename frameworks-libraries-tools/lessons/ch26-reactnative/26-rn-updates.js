@@ -119,7 +119,7 @@ eas update:rollback                  # back to an earlier update
 2. Press **☁ Publish this code as an update** next to the phone.
 3. In the app, press **Look for an update**, then **Restart**.
 
-Then change something else, switch the phone to **airplane mode**, and try again.` },
+Then change something else, set **Network** to None, and try again.` },
     { heading: 'In real tools', html: fm`
 **Crash reports.** You do not sit next to the people who use your app. ‹@sentry/react-native› (or a similar service) tells you what happened, on which phone, in which version:
 
