@@ -8,7 +8,8 @@
  *                            placed in the lesson by visuals/visuals.js, after the section `after`
  *
  * knobs: which switches the phone gets: 'os' (iPhone or Android), 'dark', 'text' (large text), 'lang' (English, German, Arabic), 'net' (good, slow, off),
- * 'size' (phone or tablet), 'home' (go to the home screen), 'back' (Android's back), 'wipe' (delete the app's data).
+ * 'size' (phone or tablet), 'home' (go to the home screen), 'back' (Android's back), 'wipe' (delete the app's data), 'push' (the server sends a message),
+ * 'walk' (change the place), 'lock' (lock screen), 'task' (run background tasks), 'ai' (is there a model on the phone?), 'publish' (this code as an update).
  * A code with several files, "// === name.tsx ===", gets a tab for each file, and "＋ file" for one more.
  */
 (function () {
@@ -94,6 +95,9 @@
     if (knobs.indexOf('text') >= 0) pick('Text', [['1', 'Normal'], ['1.35', 'Large'], ['2', 'Largest']], '1', function (v) { phone.set('text', +v); });
     if (knobs.indexOf('lang') >= 0) pick('Language', [['en-GB', 'English'], ['de-DE', 'Deutsch'], ['ar-EG', 'العربية']], 'en-GB', function (v) { phone.set('lang', v); });
     if (knobs.indexOf('net') >= 0) pick('Network', [['good', 'Good'], ['slow', 'Slow'], ['off', 'None']], 'good', function (v) { phone.set('net', v); });
+    if (knobs.indexOf('ai') >= 0) pick('Model on this phone', [['yes', 'Ready'], ['load', 'Not loaded yet'], ['no', 'None']], 'yes', function (v) { phone.env.ai = v; if (phone.running()) start('run'); });
+    [['push', '✉ Push from the bakery'], ['walk', '🚶 Walk on'], ['lock', '🔒 Lock / unlock'], ['task', '⏰ A background moment']].forEach(function (x) { if (knobs.indexOf(x[0]) >= 0) kn.appendChild(button(x[1], '', function () { phone.send({ do: x[0] }); })); });
+    if (knobs.indexOf('publish') >= 0) kn.appendChild(button('☁ Publish this code as an update', '', function () { var bad = phone.publish(text()); if (bad) line({ type: 'error', text: bad }); }));
     if (knobs.indexOf('back') >= 0) kn.appendChild(button('◁ Back', '', function () { phone.send({ do: 'back' }); }));
     if (knobs.indexOf('home') >= 0) kn.appendChild(button('⌂ Home', '', function () { phone.send({ do: 'home' }); }));
     if (knobs.indexOf('home') >= 0 || knobs.indexOf('wipe') >= 0) kn.appendChild(button('✕ Close and reopen', '', function () { start('run'); }));

@@ -5,7 +5,7 @@
  *       run     starts the app from the beginning; storage is kept, like closing and opening an app
  *       check   starts the app on a hidden, fresh phone and runs the checks
  *       Each resolves to { logs, results, error, ranTests }, like the other courses' runners.
- *   opts: { env: { os, scheme, text, net }, size: [w, h], keyboard, start, onLog, onRed, onBuzz }
+ *   opts: { env: { os, scheme, text, net, lang, ai }, size: [w, h], keyboard, start, onLog, onRed, onBuzz }
  *
  * How it works: Sucrase turns TypeScript and JSX into JavaScript; the app runs in a sandboxed frame with the libraries
  * (vendor/rn-src.js) and the phone (rnframe.js). It is React Native's web version, so it draws HTML and not native views.
@@ -25,7 +25,7 @@
     });
   }
   P.preload = function (code) {
-    if (!loading) { loading = Promise.all([window.RN_SRC || script('vendor/rn-src.js'), window.RN_FRAME || script('rnframe.js')]); loading.catch(function () { loading = null; }); }
+    if (!loading) { loading = Promise.all([window.RN_SRC || script('vendor/rn-src.js'), window.RN_FRAME || script('rnframe.js'), window.RN_DEVICE || script('rndevice.js')]); loading.catch(function () { loading = null; }); }
     // programs with expo-sqlite get the real SQLite, the same file that the SQL course uses
     return !code || code.indexOf('expo-sqlite') < 0 ? loading : loading.then(function () { return (window.SQL_ASSETS && window.SQL_ASSETS.sqlite) || script('../../sql/vendor/sqlite3.js'); });
   };
@@ -64,7 +64,7 @@
     '.dlg{position:absolute;inset:0;z-index:60;background:#0006;display:grid;place-items:center;color:#1c1712}.dlg>div{width:270px;border-radius:16px;background:#f4eee6;text-align:center;overflow:hidden;padding-top:18px;font-size:14px}.dlg b{display:block;font-size:16.5px;padding:0 16px}.dlg p{margin:5px 16px 0;line-height:1.35;font-size:13.5px}.dlg .bs{display:flex;margin-top:17px;border-top:1px solid #0002}.dlg .col{flex-direction:column}.dlg button{flex:1;border:0;background:none;padding:12px 6px;font:500 16px system-ui;color:#0a66c2;cursor:pointer;border-left:1px solid #0001}.dlg .cancel{font-weight:700}.dlg .destructive{color:#c4281b}' +
     '.dlg.and>div{border-radius:26px;text-align:left;padding:22px 8px 10px;width:290px}.dlg.and b{font-weight:500;font-size:20px}.dlg.and .bs{border:0;justify-content:flex-end}.dlg.and button{flex:none;border:0;font-size:14px;padding:9px 13px;color:#17695f}.dlg.and .destructive{color:#17695f}' +
     '#kb{position:absolute;z-index:55;left:0;right:0;bottom:0;height:236px;box-sizing:border-box;padding:9px 4px 26px;background:#d5cbbd;display:grid;gap:7px;color:#1c1712;font:500 16px system-ui;user-select:none}#kb div{display:flex;justify-content:center;gap:5px;padding:0 3px}#kb span{flex:1;max-width:34px;display:grid;place-items:center;background:#fbf6ee;border-radius:6px;box-shadow:0 1px #0004}#kb .sp{max-width:190px;flex:5;font-size:13px}#kb .wd{max-width:80px;flex:2;background:#b9ad9c;font-size:13px}#kb.num span{max-width:none;font-size:21px}' +
-    '#home{position:absolute;inset:0;z-index:58;background:linear-gradient(160deg,#c9b08a,#8a9a78 60%,#5f7f78)}#home div{position:absolute;left:22px;right:22px;bottom:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}#home i{height:58px;width:58px;margin:auto;border-radius:15px;background:#f6eee280}#home button{border:0;background:none;font-size:31px;cursor:pointer;display:grid;justify-items:center;gap:3px}#home small{font:500 11px system-ui;color:#fff}' +
+    '#home{position:absolute;inset:0;z-index:58;background:linear-gradient(160deg,#c9b08a,#8a9a78 60%,#5f7f78)}#home>div:first-child{position:absolute;left:22px;right:22px;bottom:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}#home i{height:58px;width:58px;margin:auto;border-radius:15px;background:#f6eee280}#home button{border:0;background:none;font-size:31px;cursor:pointer;display:grid;justify-items:center;gap:3px}#home small{font:500 11px system-ui;color:#fff}' +
     '#red{position:absolute;inset:0;z-index:70;background:#2a1412;color:#ffe9e4;padding:58px 16px 20px;display:flex;flex-direction:column;gap:12px;font:13.5px/1.45 ui-monospace,Menlo,monospace;overflow:auto}#red .rt{font:700 19px system-ui;color:#ff8d7e}#red .rm{white-space:pre-wrap;overflow-wrap:anywhere}#red .rw{color:#ffc9a8}#red button{margin-top:auto;border:0;border-radius:10px;padding:11px;background:#7e2a20;color:#fff;font:600 14px system-ui;cursor:pointer}';
 
   // a frame without an address has no browser history, so Expo Router gets one in memory
@@ -85,7 +85,7 @@
     function on(e) { if (e.source === frame.contentWindow && e.data && e.data.rn === cfg.id) hear(e.data); }
     window.addEventListener('message', on);
     var safe = function (s) { return s.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'); };
-    frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' + CSS + '</style></head><body><div id="root"></div><div id="bar"></div><script>window.onerror=function(m){parent.postMessage({rn:' + JSON.stringify(cfg.id) + ',type:"dead",text:String(m)},"*")};window.process={env:{NODE_ENV:"production"}};(' + memory.toString() + ')()<\/script><script>' + safe(window.RN_SRC) + '\n//# sourceURL=rn-src.js<\/script><script>(' + safe(window.RN_FRAME.toString()) + ')(' + safe(JSON.stringify(cfg)) + ')\n//# sourceURL=rn-src-phone.js<\/script></body></html>';
+    frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' + CSS + '</style></head><body><div id="root"></div><div id="bar"></div><script>window.onerror=function(m){parent.postMessage({rn:' + JSON.stringify(cfg.id) + ',type:"dead",text:String(m)},"*")};window.process={env:{NODE_ENV:"production"}};(' + memory.toString() + ')()<\/script><script>' + safe(window.RN_SRC) + '\n//# sourceURL=rn-src.js<\/script><script>(' + safe(window.RN_FRAME.toString()) + ')(' + safe(JSON.stringify(cfg)) + ',' + safe(window.RN_DEVICE.toString()) + ')\n//# sourceURL=rn-src-phone.js<\/script></body></html>';
     host.appendChild(frame);
     return { el: frame, close: function () { window.removeEventListener('message', on); frame.remove(); } };
   }
@@ -98,7 +98,8 @@
       running: function () { return !!frame; },
       stop: function () { if (frame) frame.close(); frame = null; live = live.filter(function (x) { return x !== self; }); if (opts.onStop) opts.onStop(); },
       send: function (m) { if (frame) frame.el.contentWindow.postMessage(Object.assign({ rn: id }, m), '*'); },
-      forget: function () { saved = {}; secret = {}; },
+      forget: function () { saved = {}; secret = secret.__store ? { __store: secret.__store } : {}; }, // the store remembers what somebody bought
+      publish: function (code) { var c = P.compile(code); if (!c.error) self.send({ do: 'publish', files: c.files }); return c.error; },
       set: function (k, v) { self.env[k] = v; self.send({ do: 'set', key: k, value: v }); },
       run: function (code) {
         return P.preload(code).then(function () {
@@ -131,6 +132,7 @@
             var t = setTimeout(function () { done({ logs: logs, results: [], error: 'The checks did not finish. Is there a loop that never ends?', ranTests: false }); }, 60000);
             f = open(box, { id: cid, files: c.files, source: code, env: env, env0: Object.assign({}, env), keyboard: opts.keyboard, start: opts.start, tests: tests, sql: sqlFor(code) }, function (d) {
               if (d.type === 'log') logs.push({ type: d.level, text: d.text });
+              else if (d.type === 'size') { box.style.width = d.w + 'px'; box.style.height = d.h + 'px'; }
               else if (d.type === 'dead') done({ logs: logs, results: [], error: 'This browser could not start the phone: ' + d.text, ranTests: false });
               else if (d.type === 'results') done({ logs: logs, results: d.results, error: d.error || null, ranTests: true });
             });

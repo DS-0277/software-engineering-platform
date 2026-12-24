@@ -10,7 +10,7 @@
  *   - a small bakery server for fetch(), which can be slow or out of reach
  *   - checks with the names of React Native Testing Library: screen, fireEvent, userEvent, waitFor, expect
  */
-window.RN_FRAME = function (cfg) {
+window.RN_FRAME = function (cfg, Device) {
   'use strict';
   var X = window.RNX, React = X.React, h = React.createElement, RN = X.modules['react-native'];
   var env = cfg.env, ios = env.os !== 'android', logs = 0;
@@ -302,6 +302,8 @@ window.RN_FRAME = function (cfg) {
     return { Host: function (p) { return h(V, { testID: p.testID, style: p.style }, p.children); }, Column: box(false), Row: box(true), Text: Txt, Button: Button, Switch: Switch, Slider: Slider, Picker: Picker, List: List, ListItem: ListItem, FieldGroup: FieldGroup, BottomSheet: BottomSheet, Spacer: function () { return h(V, { style: { flex: 1 } }); } };
   }
 
+  // import Svg, { Circle } from …: a module with a default export has to say so
+  ['react-native-svg'].forEach(function (n) { X.modules[n] = Object.assign({}, X.modules[n], { __esModule: true }); });
   var MODS = Object.assign({}, X.modules, {
     'react-native': RNmod, 'react-native-reanimated': RAmod, 'react-native-worklets': { scheduleOnRN: function (f) { f.apply(null, Array.prototype.slice.call(arguments, 1)); }, scheduleOnUI: function (f) { f.apply(null, Array.prototype.slice.call(arguments, 1)); } },
     '@react-native-async-storage/async-storage': { default: AsyncStorage, __esModule: true }, 'react-native-mmkv': { createMMKV: mmkv, useMMKVString: useMMKV('String'), useMMKVNumber: useMMKV('Number'), useMMKVBoolean: useMMKV('Boolean') },
@@ -315,6 +317,14 @@ window.RN_FRAME = function (cfg) {
     'expo-crypto': { randomUUID: function () { return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); } },
     'expo-constants': { default: { expoConfig: { name: 'Little Oven', slug: 'little-oven', version: '1.0.0', extra: {} } }, __esModule: true }
   });
+
+  /* camera, place, notifications, widgets, AI, purchases, updates: rndevice.js */
+  var device = Device({
+    React: React, RN: RN, RNmod: RNmod, ios: ios, env: env, ai0: env.ai, checking: !!cfg.tests, later: later, store: store, use: use, dialog: dialog, send: send, flush: flush, keep: keep, red: red, createRoot: X.createRoot,
+    saved: function () { return saved; }, secret: function () { return secret; }, appState: function () { return appState; }, home: function () { home(); }, open: function () { if (homeEl) homeEl.querySelector('button').click(); },
+    link: function (u) { X.modules['expo-router'].router.navigate(u); }, files: function () { return files; }, replace: function (f) { files = f; }, restart: function () { cache = {}; mount(draw(h(App))); }
+  });
+  Object.assign(MODS, device.modules);
 
   /* ------------------------------------------------------------------ expo-sqlite, with the real SQLite */
   var SQL = null, dbs = {};
@@ -375,8 +385,18 @@ window.RN_FRAME = function (cfg) {
     if (p === '/orders' && method === 'GET') return [200, orders];
     var idem = o && o.headers && (o.headers['Idempotency-Key'] || o.headers['idempotency-key']), twin = idem && orders.filter(function (x) { return x.key === idem; })[0];
     if (p === '/orders' && method === 'POST') { if (twin) return [200, twin]; var n = Object.assign({ number: 1042 + orders.length, status: 'baking' }, idem ? { key: idem } : {}, body); orders.push(n); return [201, n]; }
+    if (p === '/assistant' && method === 'POST') return assistant(String(body && body.question || ''));
     if (p === '/me') return /^Bearer .+/.test(o && o.headers && (o.headers.Authorization || o.headers.authorization) || '') ? [200, { name: 'Ada' }] : [401, { error: 'Please sign in' }];
     return [404, { error: 'Not found' }];
+  }
+  // the bakery's assistant: it answers only from the bakery's own data, and says so when it does not know
+  function assistant(q) {
+    var low = q.toLowerCase(), hit = MENU.filter(function (x) { return low.indexOf(x.name.toLowerCase().split(' ')[0]) >= 0; })[0];
+    if (!q.trim()) return [400, { error: 'No question' }];
+    if (/allerg|gluten|nut/.test(low)) return [200, { answer: 'I must not answer questions about allergies. Please look at the list on the label, or call us.', sources: ['Allergy list'] }];
+    if (hit) return [200, { answer: hit.name + ' costs £' + hit.price.toFixed(2) + ', and ' + (hit.left ? 'we have ' + hit.left + ' left.' : 'it is sold out today.'), sources: ['Menu of today'] }];
+    if (/open|close|sunday|hour/.test(low)) return [200, { answer: 'We are open from 7:00 to 18:00, and on Sundays until 12:00.', sources: ['Opening hours'] }];
+    return [200, { answer: 'I do not know that. Shall I pass your question on to the bakery?', sources: [] }];
   }
   window.fetch = function (url, o) {
     url = String(url && url.url || url);
@@ -456,7 +476,8 @@ window.RN_FRAME = function (cfg) {
     keyboard(false); if (ios) setApp('inactive'); setApp('background');
     homeEl = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'home' }));
     homeEl.innerHTML = '<div><i></i><i></i><i></i><i></i><i></i><button type="button" aria-label="Open the app again">🥐<small>Bakery</small></button></div>';
-    homeEl.querySelector('button').onclick = function () { homeEl.remove(); homeEl = null; if (ios) setApp('inactive'); setApp('active'); };
+    homeEl.querySelector('button').onclick = function () { homeEl.remove(); homeEl = null; if (ios) setApp('inactive'); setApp('active'); device.changed(); };
+    device.changed();
   }
   Object.defineProperty(document, 'visibilityState', { get: function () { return appState === 'background' ? 'hidden' : 'visible'; }, configurable: true });
   X.modules['@tanstack/react-query'].onlineManager.setEventListener(function (set) { return netS.on(function () { set(env.net !== 'off'); }); });
@@ -473,6 +494,7 @@ window.RN_FRAME = function (cfg) {
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || d.rn !== cfg.id) return;
     if (d.do === 'home') home(); else if (d.do === 'back') back(); else if (d.do === 'set') change(d.key, d.value);
+    else if (device.does[d.do]) device.does[d.do](d);
     else if (d.do === 'link') { try { X.modules['expo-router'].router.navigate(d.value); } catch (err) { red(err, 'Uncaught Error'); } }
   });
   paint();
@@ -562,7 +584,8 @@ window.RN_FRAME = function (cfg) {
 
   async function runChecks() {
     var list = [], before = [];
-    var phone = { home: function () { home(); return wait(30); }, open: function () { homeEl.querySelector('button').click(); return wait(60); }, back: function () { back(); return wait(80); }, set: function (k, v) { change(k, v); return wait(40); }, os: env.os, server: server, saved: saved, secret: secret, restart: async function () { cache = {}; dbs = {}; mount(draw(h(App))); await idle(); }, link: async function (u) { X.modules['expo-router'].router.navigate(u); await wait(80); }, layout: function (el) { var b = el.getBoundingClientRect(); return { x: b.left, y: b.top, width: b.width, height: b.height }; }, dialog: function () { return document.querySelector('.dlg'); }, keyboard: function () { return kbHeight; } };
+    var phone = { home: function () { home(); return wait(30); }, open: function () { homeEl.querySelector('button').click(); return wait(60); }, back: function () { back(); return wait(80); }, set: function (k, v) { change(k, v); return wait(40); }, os: env.os, server: server, saved: saved, secret: secret, restart: async function () { cache = {}; dbs = {}; mount(draw(h(App))); await idle(); }, link: async function (u) { X.modules['expo-router'].router.navigate(u); await wait(80); }, layout: function (el) { var b = el.getBoundingClientRect(); return { x: b.left, y: b.top, width: b.width, height: b.height }; }, dialog: function () { return document.querySelector('.dlg'); }, keyboard: function () { return kbHeight; }, size: function (w, t) { send('size', { w: w, h: t }); return wait(150); } };
+    Object.assign(phone, device.phone, { module: function (n) { return MODS[n]; } });
     var jest = { fn: fn };
     function test(name, f) { list.push([name, f]); }
     var render = async function (el) { mount(draw(el)); await idle(); return screen; };
@@ -582,8 +605,8 @@ window.RN_FRAME = function (cfg) {
     } catch (e) { send('results', { results: [], error: 'The checks could not start: ' + e.message }); return; }
     var results = [];
     for (var i = 0; i < list.length; i++) {
-      saved = phone.saved = {}; secret = phone.secret = {}; orders.length = 0; server.calls.length = 0; server.fail = server.lose = 0; dbs = {}; MENU.forEach(function (m, k) { m.left = [12, 5, 20, 0, 7, 15][k]; });
-      if (homeEl) { homeEl.remove(); homeEl = null; } appState = 'active'; backs = []; document.querySelectorAll('.dlg').forEach(function (d) { d.remove(); }); keyboard(false);
+      files = cfg.files; saved = phone.saved = {}; secret = phone.secret = {}; orders.length = 0; server.calls.length = 0; server.fail = server.lose = 0; dbs = {}; MENU.forEach(function (m, k) { m.left = [12, 5, 20, 0, 7, 15][k]; });
+      device.reset(); if (homeEl) { homeEl.remove(); homeEl = null; } appState = 'active'; backs = []; document.querySelectorAll('.dlg').forEach(function (d) { d.remove(); }); keyboard(false);
       if (env.net !== cfg.env0.net) change('net', cfg.env0.net); if ((env.lang || 'en-GB') !== 'en-GB') change('lang', 'en-GB'); if (env.scheme !== cfg.env0.scheme) change('scheme', cfg.env0.scheme); if (env.text !== cfg.env0.text) change('text', cfg.env0.text);
       cache = {};
       var r = { name: list[i][0], pass: true };
