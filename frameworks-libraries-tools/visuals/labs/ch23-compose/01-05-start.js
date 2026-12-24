@@ -133,16 +133,16 @@
     ide: 'studio', project: 'Bakery', startsBroken: true,
     files: [
       { name: 'BreadPhoto.kt', code: 'package com.example.bakery\n\nimport coil3.compose.AsyncImage\n\n@Composable\nfun BreadPhoto(url: String, name: String) {\n    AsyncImage(\n        model = url,\n        contentDescription = name,\n        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))\n    )\n}' },
-      { name: 'build.gradle.kts', code: 'plugins {\n    alias(libs.plugins.android.application)\n    alias(libs.plugins.kotlin.compose)\n}\n\nandroid {\n    namespace = "com.example.bakery"\n    compileSdk = 37\n    defaultConfig {\n        applicationId = "com.example.bakery"\n        minSdk = 26\n        targetSdk = 37\n    }\n}\n\ndependencies {\n    implementation(platform(libs.compose.bom))\n    implementation(libs.compose.material3)\n    {{use}}\n}' },
-      { name: 'libs.versions.toml', code: '[versions]\nagp = "9.5.3"\nkotlin = "2.5.0"\ncomposeBom = "2026.11.01"\ncoil = {{ver}}\n\n[libraries]\ncompose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }\ncompose-material3 = { group = "androidx.compose.material3", name = "material3" }\n{{lib}}' }
+      { name: 'build.gradle.kts', code: 'plugins {\n    alias(libs.plugins.android.application)\n    alias(libs.plugins.kotlin.compose)\n}\n\nandroid {\n    namespace = "com.example.bakery"\n    compileSdk { version = release(37) { minorApiLevel = 1 } }\n    defaultConfig {\n        applicationId = "com.example.bakery"\n        minSdk = 26\n        targetSdk = 37\n    }\n}\n\ndependencies {\n    implementation(platform(libs.compose.bom))\n    implementation(libs.compose.material3)\n    {{use}}\n}' },
+      { name: 'libs.versions.toml', code: '[versions]\nagp = "9.5.3"\nkotlin = "2.5.0"\ncomposeBom = "2026.12.00"\ncoil = {{ver}}\n\n[libraries]\ncompose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }\ncompose-material3 = { group = "androidx.compose.material3", name = "material3" }\n{{lib}}' }
     ],
     slots: {
       use: { sync: true, options: ['// add Coil here', 'implementation(libs.coil.compose)', 'implementation(libs.coil-compose)'], value: '// add Coil here' },
-      ver: { sync: true, options: ['"99.0.0"', '"3.4.0"'], value: '"99.0.0"' },
+      ver: { sync: true, options: ['"99.0.0"', '"3.7.0"'], value: '"99.0.0"' },
       lib: { sync: true, options: ['# add Coil here', 'coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }'], value: '# add Coil here' }
     },
     init: function () { return { ready: false, sawVersion: false }; },
-    onSync: function (s) { var named = s.v.lib.charAt(0) !== '#', used = s.v.use.charAt(0) !== '/'; if (named && used && s.v.ver === '"99.0.0"') s.sawVersion = true; s.ready = named && s.v.use === 'implementation(libs.coil.compose)' && s.v.ver === '"3.4.0"'; },
+    onSync: function (s) { var named = s.v.lib.charAt(0) !== '#', used = s.v.use.charAt(0) !== '/'; if (named && used && s.v.ver === '"99.0.0"') s.sawVersion = true; s.ready = named && s.v.use === 'implementation(libs.coil.compose)' && s.v.ver === '"3.7.0"'; },
     onChange: function (s) { s.ready = false; },
     build: function (s) {
       var named = s.v.lib.charAt(0) !== '#', used = s.v.use.charAt(0) !== '/', e = [];
@@ -160,7 +160,7 @@
       { text: 'Repair the wrong version', done: function (s) { return s.ready; } },
       { text: 'Run the app and see the photo', done: function (s) { return s.ready && s.running; } }
     ],
-    solution: [{ set: { lib: 'coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }', use: 'implementation(libs.coil.compose)' } }, { sync: true }, { set: { ver: '"3.4.0"' } }, { sync: true }, { run: true }]
+    solution: [{ set: { lib: 'coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }', use: 'implementation(libs.coil.compose)' } }, { sync: true }, { set: { ver: '"3.7.0"' } }, { sync: true }, { run: true }]
   });
 
   /* --------------------------------------------------------------- the crash in the basket */

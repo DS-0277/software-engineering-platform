@@ -39,8 +39,8 @@ The version catalog and the module file of the bakery:
 [versions]
 agp = "9.5.3"
 kotlin = "2.5.0"
-composeBom = "2026.11.01"
-coil = "3.4.0"
+composeBom = "2026.12.00"
+coil = "3.7.0"
 
 [libraries]
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
@@ -61,7 +61,7 @@ plugins {
 
 android {
     namespace = "com.example.bakery"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }   // Android 17, first small update
 
     defaultConfig {
         applicationId = "com.example.bakery"   // the name in the store, for ever
@@ -89,7 +89,7 @@ dependencies {
 1. Open the **Build** window. Click the first red line, not the last.
 2. "Unresolved reference" in a Gradle file: a name is misspelled, or missing in the catalog.
 3. "Could not resolve group:name:version": this version does not exist, or you are offline. Compare with the library's own page.
-4. "requires compileSdk 37 or later": raise ‹compileSdk›.
+4. "requires … to compile against version 37.1 or later": raise ‹compileSdk›. Compose 1.13 needs this one, plain 37 is too old for it.
 5. "Unsupported class file major version" or a word about the JDK: Settings, Build Tools, Gradle, and choose the JDK that comes with Android Studio.
 
 **In the terminal** the same build is ‹./gradlew assembleDebug›. ‹./gradlew :app:dependencies› prints which library brought which. ‹gradlew› is the **wrapper**: it downloads the right Gradle version, so that every colleague builds with the same one.
@@ -119,7 +119,7 @@ Optional: in the project from the last lesson, add Coil in three steps as descri
   ],
   exercises: [
     { id: 'cj-newest', title: 'Which versions end up in the app?',
-      instructions: '<p>Libraries bring libraries, and the newest version wins. Write <code>collect(wanted, catalog)</code>.</p><ul><li><code>wanted</code> is a list like <code>[\'coil@3.4.0\']</code>.</li><li><code>catalog</code> maps such a name to the list of what it needs: <code>{ \'coil@3.4.0\': [\'okhttp@5.1.0\'] }</code>.</li></ul><p>Return an object of name to version with everything that is needed, also by the needed ones. If a name appears twice, keep the higher version. Compare numbers, not letters: <code>4.10.0</code> is higher than <code>4.9.0</code>. If something is not in the catalog, throw <code>Error(\'Could not resolve okio@9.9.9\')</code>.</p>',
+      instructions: '<p>Libraries bring libraries, and the newest version wins. Write <code>collect(wanted, catalog)</code>.</p><ul><li><code>wanted</code> is a list like <code>[\'coil@3.7.0\']</code>.</li><li><code>catalog</code> maps such a name to the list of what it needs: <code>{ \'coil@3.7.0\': [\'okhttp@5.1.0\'] }</code>.</li></ul><p>Return an object of name to version with everything that is needed, also by the needed ones. If a name appears twice, keep the higher version. Compare numbers, not letters: <code>4.10.0</code> is higher than <code>4.9.0</code>. If something is not in the catalog, throw <code>Error(\'Could not resolve okio@9.9.9\')</code>.</p>',
       starter: `function collect(wanted, catalog) {
   const out = {};
   for (const w of wanted) {
@@ -145,10 +145,10 @@ Optional: in the project from the last lesson, add Coil in three steps as descri
   return out;
 }`,
       tests: `
-        const C = { 'coil@3.4.0': ['okhttp@4.10.0'], 'retrofit@3.0.0': ['okhttp@4.9.0'], 'okhttp@4.10.0': ['okio@3.9.0'], 'okhttp@4.9.0': ['okio@3.0.0'], 'okio@3.9.0': [], 'okio@3.0.0': [], 'broken@1.0.0': ['okio@9.9.9'] };
-        test('one library brings others', () => assertEqual(collect(['coil@3.4.0'], C), { coil: '3.4.0', okhttp: '4.10.0', okio: '3.9.0' }));
-        test('the newest wins', () => assertEqual(collect(['coil@3.4.0', 'retrofit@3.0.0'], C).okhttp, '4.10.0'));
-        test('the order does not matter', () => assertEqual(collect(['retrofit@3.0.0', 'coil@3.4.0'], C).okhttp, '4.10.0'));
+        const C = { 'coil@3.7.0': ['okhttp@4.10.0'], 'retrofit@3.0.0': ['okhttp@4.9.0'], 'okhttp@4.10.0': ['okio@3.9.0'], 'okhttp@4.9.0': ['okio@3.0.0'], 'okio@3.9.0': [], 'okio@3.0.0': [], 'broken@1.0.0': ['okio@9.9.9'] };
+        test('one library brings others', () => assertEqual(collect(['coil@3.7.0'], C), { coil: '3.7.0', okhttp: '4.10.0', okio: '3.9.0' }));
+        test('the newest wins', () => assertEqual(collect(['coil@3.7.0', 'retrofit@3.0.0'], C).okhttp, '4.10.0'));
+        test('the order does not matter', () => assertEqual(collect(['retrofit@3.0.0', 'coil@3.7.0'], C).okhttp, '4.10.0'));
         test('unknown version', () => assertThrows(() => collect(['coil@99.0.0'], C), 'Could not resolve coil@99.0.0'));
         test('unknown further down', () => assertThrows(() => collect(['broken@1.0.0'], C), 'Could not resolve okio@9.9.9'));
       `,

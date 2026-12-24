@@ -24,7 +24,7 @@ OutlinedTextField(
 
 **Help people type less:**
 
-<table><tr><th>Line</th><th>What it does</th></tr><tr><td>‹keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)›</td><td>A keyboard with @, without a capital at the start</td></tr><tr><td>‹imeAction = ImeAction.Next›</td><td>The key at the bottom right goes to the next field</td></tr><tr><td>‹inputTransformation = InputTransformation.maxLength(120)›</td><td>Changes or refuses input while typing</td></tr><tr><td>‹Modifier.semantics { contentType = ContentType.EmailAddress }›</td><td>The phone offers the saved address (autofill)</td></tr><tr><td>‹SecureTextField(state = password)›</td><td>Dots instead of letters</td></tr></table>
+<table><tr><th>Line</th><th>What it does</th></tr><tr><td>‹keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)›</td><td>A keyboard with @, without a capital at the start</td></tr><tr><td>‹imeAction = ImeAction.Next›</td><td>The key at the bottom right goes to the next field</td></tr><tr><td>‹inputTransformation = InputTransformation.maxLengthReject(120)›</td><td>Changes or refuses input while typing</td></tr><tr><td>‹Modifier.semantics { contentType = ContentType.EmailAddress }›</td><td>The phone offers the saved address (autofill)</td></tr><tr><td>‹SecureTextField(state = password)›</td><td>Dots instead of letters</td></tr></table>
 
 **Choosing instead of typing:** ‹Switch› for on and off, ‹Checkbox› for several of many, ‹RadioButton› or ‹SegmentedButton› for one of a few, a menu for one of many, ‹DatePickerDialog› for a day, ‹Slider› for "about this much".
 
@@ -79,7 +79,7 @@ fun OrderForm(onOrder: (email: String, message: String?) -> Unit, modifier: Modi
             OutlinedTextField(
                 state = message,
                 label = { Text("Message on the card") },
-                inputTransformation = InputTransformation.maxLength(120),
+                inputTransformation = InputTransformation.maxLengthReject(120),
                 supportingText = { Text("\${message.text.length} of 120") },
                 modifier = Modifier.fillMaxWidth()
             )
@@ -188,6 +188,6 @@ Optional: build the form. Then switch on TalkBack in the emulator (Settings, Acc
     instructions: '<p>Design the form for a birthday cake: size, flavour, text on the cake (at most 30 characters), day of pick-up (at least two days ahead), phone number. For every field: control, keyboard, check and message. Then say what the button does.</p>',
     prompts: [{ label: 'Fields', rows: 6 }, { label: 'Checks and messages', rows: 4 }, { label: 'The button', rows: 2 }],
     checklist: ['Few text fields; choices where the answers are known.', 'The date picker does not offer impossible days.', 'Characters are counted while typing.', 'Phone keyboard and autofill.', 'The button is active and explains what is missing.'],
-    model: '<p>Size: segmented buttons 6, 10, 16 people. Flavour: a menu with pictures. Text: a field with maxLength(30) and "12 of 30". Day: a date picker in which days before the day after tomorrow and Sundays cannot be chosen. Phone: KeyboardType.Phone, autofill, checked when the field is left: "Enter a number we can call". The button "Order for £34" is always active; if something is missing, it scrolls there and shows the message. All values survive a rotation.</p>',
+    model: '<p>Size: segmented buttons 6, 10, 16 people. Flavour: a menu with pictures. Text: a field with maxLengthReject(30) and "12 of 30". Day: a date picker in which days before the day after tomorrow and Sundays cannot be chosen. Phone: KeyboardType.Phone, autofill, checked when the field is left: "Enter a number we can call". The button "Order for £34" is always active; if something is missing, it scrolls there and shows the message. All values survive a rotation.</p>',
     hint: 'Which mistakes can you make impossible, so that no message is needed?' }
 });

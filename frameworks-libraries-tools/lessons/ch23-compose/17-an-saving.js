@@ -62,6 +62,8 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
 }
 ~~~
 
+‹executeSQL› comes from the small extra library ‹androidx.sqlite:sqlite-async›.
+
 ‹fallbackToDestructiveMigration› solves it brutally: it deletes everything. Fine for a cache, terrible for a basket.
 
 **Offline first.** The screen reads **only** from the database. The network writes **only** into the database. If the network is missing, the screen shows what is there. This sounds like a detour, but it makes the app simpler: there is one truth.` },

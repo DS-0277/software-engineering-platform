@@ -48,6 +48,8 @@ NavDisplay(
 )
 ~~~
 
+The list and detail strategy is still marked as experimental. The compiler asks you to write ‹@OptIn(ExperimentalMaterial3AdaptiveApi::class)› above your function, which means: I know this can still change.
+
 If you unfold the phone while the rye loaf is open, the list appears next to it. If you fold it, the rye loaf stays. Nothing is lost, because only the display has changed.
 
 **The fold itself** is a line through your window. Android tells you where it is, and whether the device is half open, like a small laptop. Then put the picture on top and the buttons below, and nothing into the middle.

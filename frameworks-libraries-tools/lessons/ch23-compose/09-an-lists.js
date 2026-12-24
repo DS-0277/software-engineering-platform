@@ -74,7 +74,6 @@ fun FavouritesList(breads: List<Bread>, onRemove: (Int) -> Unit, modifier: Modif
                 modifier = Modifier.animateItem()
             ) {
                 ListItem(
-                    headlineContent = { Text(bread.name) },
                     supportingContent = { Text(bread.price.asPounds()) },
                     leadingContent = {
                         AsyncImage(
@@ -84,7 +83,7 @@ fun FavouritesList(breads: List<Bread>, onRemove: (Int) -> Unit, modifier: Modif
                             modifier = Modifier.size(56.dp).clip(RoundedCornerShape(8.dp))
                         )
                     }
-                )
+                ) { Text(bread.name) }
             }
         }
         if (found.isEmpty()) item(key = "empty") { Text("No bread called \\"\${query.text}\\"") }

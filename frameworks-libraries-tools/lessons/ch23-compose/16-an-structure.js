@@ -109,6 +109,7 @@ val dataModule = module {
 - Nobody writes ‹OnlineMenuRepository(…)› by hand any more. Hilt sees that it needs an api and a dao, and builds them first.` },
     { heading: 'In real tools', html: fm`
 - **The gutter icons** next to ‹@Inject› and ‹@Provides› in Android Studio jump from the place that needs something to the place that builds it.
+- **After a Kotlin update** Hilt can stop with "Provided Metadata instance has version 2.5.0, while maximum supported version is 2.4.0". Hilt is one step behind Kotlin then. Take a newer Hilt, or add ‹annotationProcessor("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")› until there is one.
 - **"Now in Android"** is Google's sample app with layers, Hilt and modules. Its code is [open on GitHub](https://github.com/android/nowinandroid). It is larger than most apps need, so take ideas and not the whole.
 - **Android Studio → New Module** makes a module with its build file.
 - **Convention plugins** keep twenty build files from repeating the same thirty lines.` },

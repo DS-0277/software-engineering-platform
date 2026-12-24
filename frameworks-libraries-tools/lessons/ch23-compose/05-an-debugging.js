@@ -60,9 +60,10 @@ fun total(items: List<Item>): Double {
 ~~~
 fun total(items: List<Item>): Double = items.sumOf { it.price * it.amount }
 
-@Test
-fun totalCountsTheAmount() {
-    assertEquals(9.60, total(listOf(Item("Rye loaf", 3.20, amount = 3))), 0.001)
+class TotalTest {
+    @Test fun totalCountsTheAmount() {
+        assertEquals(9.60, total(listOf(Item("Rye loaf", 3.20, amount = 3))), 0.001)
+    }
 }
 ~~~
 

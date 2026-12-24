@@ -72,6 +72,7 @@ fun keysFor(link: Uri?): List<NavKey> {
     }
 }
 
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)      // still marked experimental: we accept that
 @Composable
 fun BakeryApp(startLink: Uri?) {
     val backStack = rememberNavBackStack(*keysFor(startLink).toTypedArray())

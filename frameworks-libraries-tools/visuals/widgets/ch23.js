@@ -49,7 +49,7 @@
 
   // ---- 23.5 main thread
   add('androiddata', 'fw-main-thread', 'Where the work runs decides whether the app freezes', 'How it works', function (host) {
-    var w = box(host, '<div class="row"><label>Load the menu <select class="be-how"><option value="main">directly on the main thread (blocking)</option><option value="rb">runBlocking { api.menu() } in onCreate</option><option value="co" selected>viewModelScope.launch { api.menu() }</option></select></label><label>Network takes <select class="be-ms"><option>300</option><option selected>1200</option><option>6000</option></select> ms</label><button type="button" class="primary be-go">Load</button></div>' +
+    var w = box(host, '<div class="row"><label style="min-width:0;max-width:100%">Load the menu <select class="be-how" style="max-width:100%"><option value="main">directly on the main thread (blocking)</option><option value="rb">runBlocking { api.menu() } in onCreate</option><option value="co" selected>viewModelScope.launch { api.menu() }</option></select></label><label>Network takes <select class="be-ms"><option>300</option><option selected>1200</option><option>6000</option></select> ms</label><button type="button" class="primary be-go">Load</button></div>' +
       '<div class="be-qrow be-frames" style="height:70px;align-items:stretch"></div><p class="muted" style="margin:0">Each bar is one 16 ms frame on the main thread over the first 7 seconds: green = drawn on time, red = missed.</p><p class="be-sum"></p>');
     function run() {
       var how = w.querySelector('.be-how').value, ms = +w.querySelector('.be-ms').value, bars = [], N = 70;

@@ -56,7 +56,7 @@ A shop page that works everywhere: one column on a phone, photo and text side by
 ~~~
 @Composable
 fun ShopPage(shop: Shop, modifier: Modifier = Modifier) {
-    val window = currentWindowAdaptiveInfo().windowSizeClass
+    val window = currentWindowAdaptiveInfoV2().windowSizeClass
     val wide = window.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
 
     if (wide) {
