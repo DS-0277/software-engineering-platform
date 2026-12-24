@@ -17,7 +17,7 @@
   }
   (window.LESSONS || []).forEach(function (l) { (l.quiz || []).forEach(place); });
   // Chapter 26 also writes its choice exercises with the right option first
-  (window.LESSONS || []).forEach(function (l) { if (l.id.indexOf('rn-') === 0) (l.exercises || []).forEach(function (x) { if (x.type === 'choice') place(x); }); });
+  (window.LESSONS || []).forEach(function (l) { if (/^(rn|km)-/.test(l.id)) (l.exercises || []).forEach(function (x) { if (x.type === 'choice') place(x); }); });
   (window.FW_FINAL || []).forEach(place);
 })();
 

@@ -1,0 +1,16 @@
+<resources>
+    <string name="menu_title">Le menu du jour</string>
+    <string name="cinnamon_bun">Brioche à la cannelle</string>
+    <string name="rye_bread">Pain de seigle</string>
+    <string name="plum_tart">Tarte aux prunes</string>
+    <string name="croissant">Croissant au beurre</string>
+    <string name="order">Commander</string>
+    <string name="bag">Votre sac</string>
+    <string name="back">Retour</string>
+    <string name="add">Ajouter</string>
+    <string name="saved">Vous économisez</string>
+    <string name="offline">La boulangerie est injoignable.</string>
+    <string name="retry">Réessayer</string>
+    <string name="thanks">Merci ! Prêt dans dix minutes.</string>
+    <string name="again">Retour au menu</string>
+</resources>

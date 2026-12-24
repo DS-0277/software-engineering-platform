@@ -232,6 +232,7 @@ async function checkTask(task, label) {
     failures += await require('./verify-fw').verifyFw();
     failures += await require('./verify-flutter').verifyFlutter();
     failures += await require('./verify-reactnative').verifyReactNative();
+    failures += await require('./verify-kmp').verifyKmp();
   }
   // the front door and the 3D Code Library: every ready course must open
   {

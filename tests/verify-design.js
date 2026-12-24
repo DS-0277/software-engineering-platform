@@ -169,6 +169,9 @@ async function verifyDesignCourse(folder) {
     } else if (kind === 'native') {
       // real React Native code; run in a real browser by verify-reactnative.js
       if (!t.solution || !t.tests || !t.starter) fail(`${t.id}: a native task needs starter, solution and tests`);
+    } else if (kind === 'kmp') {
+      // Kotlin for a shared module; compiled and run in a real browser by verify-kmp.js
+      if (!t.solution || !t.tests || !t.starter) fail(`${t.id}: a kmp task needs starter, solution and tests`);
     } else fail(`${t.id}: unknown kind ${kind}`);
   }
 
@@ -233,7 +236,7 @@ async function verifyDesignCourse(folder) {
   }
   Object.keys(VIS.widgets).forEach((k) => { if (!seen.has('widget' + k)) fail(`widget "${k}" is never used`); });
   Object.keys(VIS.diagrams).forEach((k) => { if (!seen.has('diagram' + k)) fail(`diagram "${k}" is never used`); });
-  lessons.forEach((l) => { if (!l.phones && !l.apps && !VIS.list.some((v) => v.lesson === l.id && v.kind === 'widget')) fail(`${l.id}: needs at least one interactive widget`); });
+  lessons.forEach((l) => { if (!l.phones && !l.apps && !l.screens && !VIS.list.some((v) => v.lesson === l.id && v.kind === 'widget')) fail(`${l.id}: needs at least one interactive widget`); });
 
   if (finalQuiz) checkQuiz('Final exam', finalQuiz.questions); else fail('FINAL_QUIZ is missing');
 

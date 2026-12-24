@@ -751,3 +751,72 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .rn-rc{display:grid;gap:12px}.rn-rc-b{display:flex;flex-wrap:wrap;gap:8px}.rn-rc-b button{border:1px solid #b89a6e;border-radius:11px;background:#f3e4cc;color:#3a2a1c;font:inherit;font-size:14px;padding:8px 13px;cursor:pointer}.rn-rc-b button[aria-pressed=true]{background:#3f5b4b;border-color:#3f5b4b;color:#fbf4e6}
 .rn-rc pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:11px 13px;border-radius:12px;background:#2e241c;color:#f3e8d8;font-size:13.5px}.rn-rc svg{display:block;width:100%;height:auto}.rn-rc .lane b{font-size:14px}.rn-rc .lane span{display:block;position:relative;height:42px;margin-top:4px;border-radius:21px;background:#e9d8ba}.rn-rc .lane i{position:absolute;top:4px;font-style:normal;font-size:26px;line-height:34px;width:34px;text-align:center}.rn-rc p{margin:0}
 @media(max-width:480px){main :is(th,td){padding-left:7px;padding-right:7px;overflow-wrap:anywhere;hyphens:auto}}
+
+/* ---- Chapter 27: shared Kotlin with two phones (kmp/kmprun.js), real Compose apps with switches (kmp/kmpframe.js) */
+.km-pair{display:grid;gap:12px}
+.km-phone{border:7px solid #3b3430;border-radius:24px;background:#fbf4ea;overflow:hidden;min-width:0}
+.km-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline;padding:8px 14px;font-size:13.5px;color:#2b2219}
+.km-head span{font:11.5px ui-monospace,Menlo,monospace;color:#4d3d2c}
+.km-android .km-head{background:#c9d6a8}.km-ios .km-head{background:#c3d8df}
+.km-out{min-height:118px;max-height:340px;overflow:auto;padding:10px 14px;font-size:13.5px;color:#4d3d2c}
+.km-out pre.fl-line{margin:0;padding:2px 0;background:none;border:0;color:#2b2219;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.km-out pre.fl-line.error{color:#a3260f}.km-out pre.fl-line.warn{color:#7a4c00}
+.km-phone.bad{border-color:#b8391b}.km-quiet{color:#6d5d4b}
+@media (min-width:560px) and (max-width:1000px){.km-pair{grid-template-columns:1fr 1fr}}
+.rn-tabs button.km-androidMain{box-shadow:inset 0 3px 0 #7d9a3a}.rn-tabs button.km-iosMain{box-shadow:inset 0 3px 0 #3f87a0}.rn-tabs button.km-commonTest{box-shadow:inset 0 3px 0 #d99a12}
+.km-codebox{border-radius:0 12px 12px 12px;background:#2b2219;overflow:auto;max-height:560px}
+.km-codebox pre.km-code{margin:0;background:none;border:0;padding:14px 16px;font:13px/1.65 ui-monospace,Menlo,monospace;color:#f3e6d2;white-space:pre-wrap;overflow-wrap:anywhere}
+.km-chip{font:inherit;line-height:1.35;text-align:left;border:1px dashed #f0b27a;border-radius:7px;background:#5a3a22;color:#ffdcb0;padding:0 6px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.km-chip:hover{background:#75492a}.km-chip.bad{border-color:#ff9c86;background:#6e2a1c;color:#ffd6cb}
+.km-switches{display:grid;gap:7px;margin-top:10px;padding:12px 14px;border-radius:12px;background:#f1e6d4;font-size:13.5px;color:#3a2a1c}
+.km-pick{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 10px;align-items:center}
+.km-pick select{font:12px ui-monospace,Menlo,monospace;min-width:0;width:100%;padding:5px 6px;border:1px solid #b89a6e;border-radius:8px;background:#fbf4e8;color:#2b2219}
+@media (max-width:480px){.km-pick{grid-template-columns:minmax(0,1fr)}}
+.km-err:not(:empty){margin-top:10px;padding:10px 14px;border-radius:12px;background:#f6d5c8;border-left:5px solid #b8391b;color:#5c1a0b;font-size:14px}
+.km-meter{margin-top:8px;text-align:center;font-size:13.5px;font-weight:600;color:#3a2a1c}
+.km-app .fl-host iframe{display:block;width:100%;height:100%;border:0;background:#f6eddf}
+.km-app .fl-cover{align-items:center}
+/* 27.2 the sharing line */
+.km-line-l{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:600;margin:0 0 12px}.km-line-l input{flex:1;min-width:140px;max-width:360px;accent-color:#a8481c}
+.fw-w.km-line{display:block}.km-line-g{display:grid;gap:5px;max-width:640px}.km-line-g .fl{display:grid;grid-template-columns:1fr 1fr;gap:5px}.km-line-g .fl.one{grid-template-columns:1fr}
+.km-line-g .fl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:8px 12px;border-radius:9px;color:#2b2219;min-width:0}.km-line-g .fl span{font-size:13px;color:#4d3d2c}
+.km-line-g .one div{background:#eec48e;box-shadow:inset 0 0 0 2px #c98240}.km-line-g .a{background:#d5dfb8}.km-line-g .i{background:#cfe0e5}
+.km-line-s{margin-top:14px;max-width:640px}.km-line-s h4{margin:0 0 4px}.km-line-s p{margin:0 0 8px}.km-line-s dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 14px;margin:0 0 8px}.km-line-s dt{color:#5a4a38}.km-line-s dd{margin:0;font-weight:600}
+/* 27.6 one bag, two prices */
+.fw-w.km-rule,.fw-w.km-lay{display:block}.km-rule-b{display:grid;gap:6px;max-width:460px}.km-rule-b>div{display:grid;grid-template-columns:minmax(0,1fr) 34px 28px 34px;gap:6px;align-items:center}.km-rule-b output{text-align:center;font-weight:700}
+.km-rule-b button{height:34px;border-radius:10px;border:1px solid #b89a6e;background:#f3e4cc;color:#3a2a1c;font-size:18px;cursor:pointer}.km-rule-t{display:flex;gap:8px;align-items:center;margin:14px 0;font-weight:600}.km-rule-t input{width:18px;height:18px;accent-color:#17807a}
+.km-rule-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.km-rule-g section{min-width:0;border-radius:16px;padding:12px 14px;background:#e4eacb}.km-rule-g section.i{background:#d9e6e9}.km-rule-g h4{margin:0 0 8px}
+.km-rule-g pre{margin:0 0 10px;min-height:64px;box-sizing:border-box;background:#2b2219;color:#f3e6d2;border-radius:10px;padding:10px 12px;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.km-rule-g .sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}.km-rule-g .sum b{font-size:24px}.km-rule.bad .km-rule-g .sum b{color:#a3260f}.km-rule-s{margin:12px 0 0;min-height:3em}
+/* 27.10 who may know whom */
+.km-lay-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.km-lay-g section{display:grid;gap:7px;align-content:start;min-width:0}.km-lay-g h4{margin:0}
+.km-lay-g button{display:grid;gap:1px;text-align:left;font:inherit;color:#2b2219;padding:9px 13px;border-radius:12px;border:2px solid color-mix(in srgb,var(--c) 40%,#ead8bd);background:color-mix(in srgb,var(--c) 13%,#f8efe1);cursor:pointer}.km-lay-g button span{font-size:13px;color:#4d3d2c;overflow-wrap:anywhere}
+.km-lay-g button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 34%,#f8efe1)}
+.km-lay-s{display:grid;gap:3px;margin-top:14px;padding:12px 16px;border-radius:12px;border-left:6px solid;min-height:62px;box-sizing:border-box}.km-lay-s.ok{background:#dfe8d0;border-color:#5f8a2e}.km-lay-s.hm{background:#f3e2b8;border-color:#b07a12}.km-lay-s.no{background:#f4d3c6;border-color:#b8391b}
+/* 27.11 through the eyes of Swift */
+.fw-w.km-eye{display:block}.km-eye-t,.km-eye-w,.km-eye-m{display:flex;flex-wrap:wrap;gap:7px}.km-eye button{font:inherit;font-size:14px;padding:7px 12px;border-radius:10px;border:1.5px solid #cdb187;background:#f8ecd8;color:#3a2a1c;cursor:pointer}.km-eye button[aria-pressed=true]{background:#3a2a1c;border-color:#3a2a1c;color:#fbf0dc}.km-eye-w button[aria-pressed=true]{background:#2f6d8c;border-color:#2f6d8c}
+.km-eye-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:14px 0}.km-eye-g section{min-width:0;border-radius:16px;padding:12px 14px;background:#f3ddc6}.km-eye-g section.s{background:#d9e6e9}.km-eye-g h4{margin:0 0 9px}
+.km-eye-g pre{margin:10px 0;box-sizing:border-box;background:#2b2219;color:#f3e6d2;border-radius:10px;padding:11px 13px;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.km-eye-g .s pre{min-height:150px}.km-eye-g .k pre{margin-top:0}
+.km-eye-s{margin:0;padding:9px 12px;border-radius:10px;border-left:5px solid;color:#2b2219}.km-eye-s.ok{background:#dfe8d0;border-color:#5f8a2e}.km-eye-s.hm{background:#f3e2b8;border-color:#b07a12}.km-eye-s.no{background:#f4d3c6;border-color:#b8391b}
+.km-eye-m span{font-size:13px;padding:4px 10px;border-radius:9px;color:#2b2219}.km-eye-m .ok{background:#dfe8d0}.km-eye-m .hm{background:#f3e2b8}.km-eye-m .no{background:#f4d3c6}.km-eye-m .on{box-shadow:inset 0 0 0 2px #3a2a1c}
+/* 27.22 green here, red there */
+.fw-w.km-runs,.fw-w.km-time,.fw-w.km-move{display:block}
+.km-runs-n,.km-runs-g,.km-time-n,.km-time-q div,.km-move-a{display:flex;flex-wrap:wrap;gap:7px}
+.km-runs button,.km-time button,.km-move-a button{font:inherit;font-size:14px;padding:7px 12px;border-radius:10px;border:1.5px solid #cdb187;background:#f8ecd8;color:#3a2a1c;cursor:pointer}
+.km-runs button[aria-pressed=true],.km-time button[aria-pressed=true]{background:#3a2a1c;border-color:#3a2a1c;color:#fbf0dc}
+.km-runs pre{margin:12px 0;min-height:150px;box-sizing:border-box;background:#2b2219;color:#f3e6d2;border-radius:12px;padding:12px 15px;font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.km-runs-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}.km-runs-r section{display:grid;gap:3px;min-width:0;padding:11px 14px;border-radius:14px;background:#efe2cd;color:#2b2219}.km-runs-r code{font-size:12px;overflow-wrap:anywhere;background:none;padding:0;border:0;color:#4d3d2c}
+.km-runs-r .ok{background:#dfe8d0}.km-runs-r .no{background:#f4d3c6}.km-runs-r .ok span{color:#3b5a16;font-weight:700}.km-runs-r .no span{color:#a3260f;font-weight:700}
+.km-runs-s,.km-time-s,.km-move-s{padding:11px 15px;border-radius:12px;border-left:5px solid #c9ad80;background:#f3e7d3;color:#2b2219;min-height:48px;box-sizing:border-box}.km-runs-s.ok,.km-time-s.ok{background:#dfe8d0;border-color:#5f8a2e}.km-runs-s.hm,.km-time-s.hm{background:#f3e2b8;border-color:#b07a12}.km-runs-s code,.km-time-s code{overflow-wrap:anywhere;white-space:pre-wrap}
+/* 27.23 the timeline */
+.km-time-c{margin:14px 0 8px;padding:12px;border-radius:14px;background:#efe2cd}.km-time-c svg{display:block;width:100%;height:auto;max-height:260px}.km-time-c b.no{color:#a3260f}.km-time-c b.ok{color:#3b5a16}.km-time-c text{font:12px system-ui,sans-serif;fill:#4d3d2c}.km-time-c text.cut{font-weight:700;fill:#a3260f}.km-time-c .lim{stroke:#a3260f;stroke-width:1.5;stroke-dasharray:5 5}
+.km-time .c{fill:#d9622b;background:#d9622b}.km-time .l{fill:#7a4b78;background:#7a4b78}.km-time .p{fill:#d99a12;background:#d99a12}.km-time .d{fill:#3f7fa8;background:#3f7fa8}.km-time-k{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin-bottom:12px}.km-time-k i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.km-time-q{display:grid;gap:7px;margin-bottom:12px}.km-time-q>span{font-weight:600}.km-time-s{display:grid;gap:8px;justify-items:start}
+/* 27.24 plan the move */
+.km-move-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}.km-move-p button{display:grid;gap:2px;text-align:left;font:inherit;padding:10px 13px;border-radius:12px;border:1.5px solid #cdb187;background:#f8ecd8;color:#2b2219;cursor:pointer}.km-move-p button span{font-size:12.5px;color:#5a4a38}.km-move-p button:hover:not(:disabled){background:#f3ddb6}.km-move-p button:disabled{background:#dfe8d0;border-color:#a9bd85;cursor:default}
+.km-move-l{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.km-move-l div{display:grid;gap:1px;padding:8px 13px;border-radius:11px;background:#d9e6e9;color:#2b2219;font-size:13.5px;max-width:100%;box-sizing:border-box}.km-move-l .no{background:#f4d3c6;flex:1 1 220px}.km-move-l .empty{background:#efe2cd}
+.km-move-b{position:relative;border-radius:11px;background:#efe2cd;overflow:hidden;margin-bottom:12px}.km-move-b span{position:relative;z-index:1;display:block;padding:9px 13px;font-weight:600;color:#2b2219}.km-move-b i{position:absolute;inset:0 auto 0 0;background:#eec48e;transition:width .4s}.km-move-a{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.km-move-b i{transition:none}}
+
+/* long names in an answer (Info.plist keys) break instead of leaving a phone screen */
+.opt > span { min-width: 0; overflow-wrap: anywhere; }

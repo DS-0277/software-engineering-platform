@@ -398,6 +398,12 @@
       v.copy(p).project(camera); var w = stage.clientWidth, h = stage.clientHeight;
       e.style.left = ((v.x + 1) / 2 * w) + 'px'; e.style.top = ((1 - v.y) / 2 * h) + 'px'; e.style.display = show && v.z < 1 ? '' : 'none';
     }
+    /* The parcel's label moves below the name tag of its station when the two would cover each other. */
+    function clearOf(tag) {
+      if (!tag || tag.style.display === 'none' || pTag.style.display === 'none') return;
+      var a = tag.getBoundingClientRect(), b = pTag.getBoundingClientRect(), gap = a.bottom + 4 - b.top;
+      if (gap > 0 && b.bottom > a.top && b.right > a.left && b.left < a.right) pTag.style.top = (parseFloat(pTag.style.top) + gap) + 'px';
+    }
     function frame(now) {
       if (!root.isConnected) return;
       requestAnimationFrame(frame);
@@ -417,7 +423,7 @@
       gears.forEach(function (gr, i) { gr.rotation.z += 0.012 * (i % 2 ? -1.4 : 1); });
       renderer.render(scene, camera);
       Object.keys(stations).forEach(function (id) { project(stations[id].anchor, tags[id], true); });
-      if (packet.visible) project(new THREE.Vector3().copy(packet.position).setY(packet.position.y + 0.9), pTag, true); else pTag.style.display = 'none';
+      if (packet.visible) { project(new THREE.Vector3().copy(packet.position).setY(packet.position.y + 0.9), pTag, true); clearOf(tags[st.at]); } else pTag.style.display = 'none';
     }
     resize(); load(lab.scenarios[0].key, 0); requestAnimationFrame(frame);
     root.__fw = { go: go, load: load };

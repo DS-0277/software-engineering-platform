@@ -24,6 +24,15 @@
       VIS.list.push({ lesson: l.id, after: d.after || 'Worked example', kind: 'widget', name: 'rnapp-' + d.id, title: d.title });
       VIS.widgets['rnapp-' + d.id] = function (h) { window.RNPHONE.demo(h, d); };
     });
+    // shared Kotlin on two phones, and real Compose Multiplatform apps (Chapter 27)
+    (l.shared || []).forEach(function (d) {
+      VIS.list.push({ lesson: l.id, after: d.after || 'Worked example', kind: 'widget', name: 'kmp-' + d.id, title: d.title });
+      VIS.widgets['kmp-' + d.id] = function (h) { window.KMP.demo(h, d); };
+    });
+    (l.screens || []).forEach(function (d) {
+      VIS.list.push({ lesson: l.id, after: d.after || 'Worked example', kind: 'widget', name: 'kmpapp-' + d.id, title: d.title });
+      VIS.widgets['kmpapp-' + d.id] = function (h) { window.KMP.screen(h, d); };
+    });
   });
   (window.FWPICS || []).forEach(function (p) {
     VIS.list.push({ lesson: p.lesson, after: p.after || 'The problem', kind: 'diagram', name: 'pic-' + p.file, title: p.title, caption: p.caption });
