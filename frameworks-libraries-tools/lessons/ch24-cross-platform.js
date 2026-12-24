@@ -2,79 +2,66 @@
 
 window.LESSONS.push({
   id: 'kmpshared',
-  title: 'Kotlin Multiplatform: share the logic, keep native UIs',
-  summary: 'How Kotlin Multiplatform (KMP) shares networking, storage and business rules between Android and iOS: source sets (commonMain, androidMain, iosMain), expect/actual declarations, multiplatform libraries (Ktor, kotlinx.serialization, SQLDelight or Room), and calling shared Kotlin from Swift.',
+  title: 'Kotlin Multiplatform at a glance',
+  summary: 'A first look at Kotlin Multiplatform: one Kotlin core with rules, network and saved data for Android and the iPhone, while the screens stay native. How it works, what it costs, and when to choose it. Chapter 27 teaches it in detail.',
   sections: [
-    { heading: 'The problem', html: `<p>Two native apps (Chapters 22 and 23) means writing the same price rules, validation, API client and caching twice, and the two versions slowly disagree: iOS rounds the dozen discount one way, Android another. Rewriting everything in a cross-platform UI framework fixes that but changes the whole UI stack. Kotlin Multiplatform takes the middle road: one Kotlin codebase for the logic, SwiftUI and Compose for the screens.</p>${MOBILE_NOTE}` },
-    { heading: 'How it works', html: `<ul><li>A <b>shared module</b> has source sets: <code>commonMain</code> (pure Kotlin that compiles everywhere), <code>androidMain</code> and <code>iosMain</code> (platform-specific code), and matching test sets.</li><li><b>expect/actual</b>: declare <code>expect fun platformName(): String</code> in common code and provide <code>actual</code> implementations per platform. Many teams prefer a plain interface implemented per platform and injected.</li><li><b>Libraries</b> that work in common code: <b>Ktor client</b> (HTTP), <b>kotlinx.serialization</b> (JSON), <b>kotlinx.coroutines</b> and Flow, <b>kotlinx-datetime</b>, <b>SQLDelight</b> or <b>Room</b> (KMP-ready), <b>Koin</b> for DI.</li><li><b>Android</b> uses the shared module like any Gradle module.</li><li><b>iOS</b> gets a compiled <b>framework</b> (via an Xcode build phase, CocoaPods or Swift Package Manager). Swift sees Kotlin classes as Objective-C-style types; tools like SKIE or the newer Swift export turn suspend functions into <code>async</code> and Flows into <code>AsyncSequence</code>.</li><li>Typical split: share the data and domain layers (and often ViewModels); keep UI native.</li></ul><p>Follow one change through both platforms in the 3D lab.</p>` },
-    { heading: 'Under the hood', html: `<p>The Kotlin compiler has several back ends. For Android, common and Android code compile to JVM bytecode as usual. For iOS, <b>Kotlin/Native</b> compiles common and iOS code through LLVM to native machine code and packs it into an Apple framework with an Objective-C header, which is how Swift can import it. Kotlin/Native has its own memory manager with a garbage collector, separate from Swift\'s ARC, so objects crossing the boundary are tracked by both. Code in <code>commonMain</code> can\'t touch <code>java.*</code> or <code>UIKit</code>: the compiler only allows APIs available on every target, which is what keeps the shared code honest.</p>` },
-    { heading: 'Worked example', html: `<pre><code>// shared/src/commonMain/kotlin/Basket.kt
+    { heading: 'The problem', html: fm`
+Two native apps mean that every rule is written twice, once in Swift and once in Kotlin. Slowly the two versions drift apart: the iPhone rounds the discount up, and Android rounds it down.
+
+Flutter and React Native solve this by replacing everything, the screens too. **Kotlin Multiplatform (KMP) takes the middle road:** share the logic, and keep SwiftUI and Compose for the screens.
+
+This lesson is only the overview that you need to compare the approaches in this chapter. **A whole chapter is about it**, with 25 lessons and code that runs for both phones in the page: [[#km-libraries|start with its libraries]].` },
+    { heading: 'How it works', html: fm`
+- **One shared module** with folders for each audience: ‹commonMain› for everybody, ‹androidMain› and ‹iosMain› for things of one phone.
+- **‹expect› and ‹actual›:** shared code says what it needs, and each phone brings its own version.
+- **Libraries that work everywhere:** Ktor for the network, kotlinx.serialization for JSON, Room or SQLDelight for a database.
+- **Android** uses the module like any other. **The iPhone app** gets a framework that Swift can import.
+
+Follow one change through both apps in the 3D lab.` },
+    { heading: 'Under the hood', html: fm`
+The Kotlin compiler has several outputs. For Android it makes the usual bytecode. For the iPhone it makes **real machine code**, as Swift does. There is no Java on the iPhone. This is why shared code may only use what exists everywhere, and why ‹java.time› is not allowed there.` },
+    { heading: 'Worked example', html: fm`
+~~~
+// commonMain: written once
 class Basket {
-    private val items = mutableMapOf&lt;Product, Int&gt;()
-    fun add(p: Product, qty: Int) { items[p] = (items[p] ?: 0) + qty }
-    val total: Double get() = items.entries.sumOf { (p, q) -&gt; p.price * q * if (q &gt;= 12) 0.9 else 1.0 }
+    private val items = mutableMapOf<Product, Int>()
+    fun add(product: Product, count: Int) { items[product] = (items[product] ?: 0) + count }
+    val totalCents: Int get() = items.entries.sumOf { (product, count) -> product.cents * count }
 }
 
-class MenuRepository(private val client: HttpClient) {
-    suspend fun menu(): List&lt;Product&gt; = client.get("https://api.bakery.example/menu").body()
-}
+// Android, in Compose
+Text("Total: \${euros(basket.totalCents)}")
+~~~
 
-expect fun deviceName(): String                         // common
-// androidMain:  actual fun deviceName() = android.os.Build.MODEL
-// iosMain:      actual fun deviceName() = UIDevice.currentDevice.name
-
-// Android (Compose)
-val total = basket.total
-
-// iOS (Swift)
+~~~
+// iPhone, in SwiftUI
 import Shared
-let basket = Basket()
-basket.add(p: croissant, qty: 12)
-Text(String(format: "£%.2f", basket.total))
-let menu = try await MenuRepository(client: client).menu()   // via SKIE / Swift export</code></pre>` },
-    { heading: 'In real tools', html: `<ul><li>The KMP wizard (kmp.jetbrains.com) and Android Studio / IntelliJ IDEA (with the Kotlin Multiplatform plugin) create a shared module plus Android and iOS apps.</li><li>Google supports KMP for Android libraries; Jetpack Room, DataStore, ViewModel and Lifecycle have multiplatform versions.</li><li>Well-known adopters share logic between apps that keep native UI (for example networking and persistence layers).</li><li>Fleet or Xcode is still used for the Swift side; iOS builds still need a Mac.</li></ul>` },
-    { heading: 'Common mistakes', html: `<ul><li>Trying to share everything on day one; start with models, networking and validation.</li><li>Reaching for <code>expect/actual</code> for large features instead of an interface with platform implementations.</li><li>Leaving iOS developers out: an awkward Swift API makes them dislike the shared module.</li><li>Huge frameworks and slow iOS builds because every dependency is exported.</li><li>Forgetting to run common tests on both targets (Kotlin/Native can differ in edge cases).</li></ul>` },
-    { heading: 'Best practices', html: `<ul><li>Share data and domain layers first; consider shared ViewModels later.</li><li>Design the shared API for Swift callers too (simple types, async-friendly).</li><li>Run <code>commonTest</code> on JVM and iOS simulator in CI.</li><li>Keep platform code thin, behind interfaces.</li><li>Agree on ownership: who reviews shared module changes from each platform team.</li></ul>` }
+
+basket.add(product: croissant, count: 12)
+Text("Total: \(euros(cents: basket.totalCents))")
+~~~
+
+One ‹Basket›, two apps, and the same total on both phones. In [[#km-models|lesson 27.6]] you write such rules yourself.` },
+    { heading: 'In real tools', html: fm`
+- **IntelliJ IDEA and Android Studio** build both apps. For the iPhone you still need a Mac with Xcode.
+- **Google** supports KMP officially, and brings Room, DataStore and ViewModel to it.
+- **Google Docs, Duolingo, McDonald's, Forbes and Cash App** share code in this way, each to a different degree.` },
+    { heading: 'Common mistakes', html: fm`
+- **Sharing everything on the first day.** Start with one rule and its tests.
+- **Leaving out the iPhone team.** If the shared code is not nice to use in Swift, nobody will love it.
+- **Testing only on Android.** The same test can fail on the iPhone.` },
+    { heading: 'Best practices', html: fm`
+- Take it when you already have an Android team or two native apps, and want to keep good native screens.
+- Move from the inside to the outside: rules, models, network, saved data.
+- Run the shared tests for both phones.` }
   ],
   recap: [
-    'KMP shares Kotlin logic; UI stays SwiftUI and Compose.',
-    'commonMain / androidMain / iosMain; expect/actual or interfaces.',
-    'Ktor, kotlinx.serialization, coroutines, SQLDelight/Room in common code.',
-    'iOS consumes a Kotlin/Native framework from Swift.'
+    'KMP shares Kotlin logic, and the screens can stay SwiftUI and Compose.',
+    'commonMain is for everybody, androidMain and iosMain are for one phone.',
+    'On the iPhone, Kotlin becomes machine code in a framework for Swift.',
+    'You decide how much is shared. Chapter 27 shows the whole way.'
   ],
   exercises: [
-    {
-      id: 'kmp-sourcesets', title: 'What may common code use?',
-      instructions: '<p>Model the compiler\'s rule for source sets. <code>checkSourceSets(files)</code> takes files <code>{ set, imports }</code> where <code>set</code> is <code>\'commonMain\'</code>, <code>\'androidMain\'</code> or <code>\'iosMain\'</code>, and <code>imports</code> are package names. Allowed packages:</p><ul><li>every set: names starting with <code>kotlin.</code>, <code>kotlinx.</code>, <code>io.ktor.</code> or <code>app.</code> (your own code),</li><li>androidMain also: <code>android.</code>, <code>androidx.</code> and <code>java.</code>,</li><li>iosMain also: <code>platform.</code> (Apple frameworks, e.g. <code>platform.UIKit</code>).</li></ul><p>Return an array of errors <code>\'&lt;set&gt;: Unresolved reference: &lt;import&gt;\'</code> in file and import order, or <code>[]</code>. Also check <code>expect</code>/<code>actual</code>: files may have <code>expects: [...]</code> (in commonMain) and <code>actuals: [...]</code> (in platform sets); every expect needs an actual in <b>both</b> androidMain and iosMain, else add <code>"Expected function \'&lt;name&gt;\' has no actual declaration in module for &lt;Android|iOS&gt;"</code> (Android before iOS, expects in order) after the import errors.</p>',
-      starter: `function checkSourceSets(files) {
-  return [];
-}`,
-      solution: `function checkSourceSets(files) {
-  const base = ['kotlin.', 'kotlinx.', 'io.ktor.', 'app.'];
-  const extra = { commonMain: [], androidMain: ['android.', 'androidx.', 'java.'], iosMain: ['platform.'] };
-  const errs = [];
-  for (const f of files) {
-    const ok = base.concat(extra[f.set] || []);
-    for (const imp of f.imports || []) if (!ok.some(p => imp.startsWith(p))) errs.push(f.set + ': Unresolved reference: ' + imp);
-  }
-  const expects = files.filter(f => f.set === 'commonMain').flatMap(f => f.expects || []);
-  const actuals = set => new Set(files.filter(f => f.set === set).flatMap(f => f.actuals || []));
-  const a = actuals('androidMain'), i = actuals('iosMain');
-  for (const e of expects) {
-    if (!a.has(e)) errs.push("Expected function '" + e + "' has no actual declaration in module for Android");
-    if (!i.has(e)) errs.push("Expected function '" + e + "' has no actual declaration in module for iOS");
-  }
-  return errs;
-}`,
-      tests: `
-        test('all good', () => assertEqual(checkSourceSets([{ set: 'commonMain', imports: ['kotlinx.coroutines.flow.Flow', 'io.ktor.client.HttpClient'], expects: ['deviceName'] }, { set: 'androidMain', imports: ['android.os.Build'], actuals: ['deviceName'] }, { set: 'iosMain', imports: ['platform.UIKit.UIDevice'], actuals: ['deviceName'] }]), []));
-        test('java in common', () => assertEqual(checkSourceSets([{ set: 'commonMain', imports: ['java.time.LocalDate', 'kotlinx.datetime.LocalDate'] }]), ['commonMain: Unresolved reference: java.time.LocalDate']));
-        test('UIKit on Android', () => assertEqual(checkSourceSets([{ set: 'androidMain', imports: ['platform.UIKit.UIDevice'] }]), ['androidMain: Unresolved reference: platform.UIKit.UIDevice']));
-        test('missing actual', () => assertEqual(checkSourceSets([{ set: 'commonMain', imports: [], expects: ['deviceName', 'uuid'] }, { set: 'androidMain', imports: [], actuals: ['deviceName', 'uuid'] }, { set: 'iosMain', imports: [], actuals: ['uuid'] }]), ["Expected function 'deviceName' has no actual declaration in module for iOS"]));
-        test('import errors first', () => assertEqual(checkSourceSets([{ set: 'commonMain', imports: ['android.util.Log'], expects: ['x'] }]), ['commonMain: Unresolved reference: android.util.Log', "Expected function 'x' has no actual declaration in module for Android", "Expected function 'x' has no actual declaration in module for iOS"]));
-      `,
-      hint: 'One allow-list per source set, then a second pass for expect/actual.'
-    },
     {
       kind: 'scenario', type: 'sort', id: 'kmp-where', title: 'Shared or platform?',
       instructions: '<p>In a KMP bakery app with native UIs, where does each piece belong?</p>',
@@ -110,43 +97,45 @@ let menu = try await MenuRepository(client: client).menu()   // via SKIE / Swift
 
 window.LESSONS.push({
   id: 'composemulti',
-  title: 'Compose Multiplatform: one Kotlin UI on Android, iOS, desktop and web',
-  summary: 'Extending KMP to the UI layer with Compose Multiplatform: the same composables on Android, iOS, desktop (JVM) and the web (Wasm), how it renders on each platform, resources, navigation and lifecycle in common code, and mixing it with SwiftUI or UIKit where native screens are better.',
+  title: 'Compose Multiplatform at a glance',
+  summary: 'The second half of Kotlin Multiplatform: shared screens. The same Compose code on Android, the iPhone, the desktop and the web, who draws the pixels, a real app to touch, and when native screens are better. Chapter 27 teaches it in detail.',
   sections: [
-    { heading: 'The problem', html: `<p>KMP shares logic but leaves two UI codebases. Small teams, internal tools and design-heavy apps often want one UI too. If the team already knows Jetpack Compose, Compose Multiplatform (from JetBrains) lets the same composables run on iOS, desktop and the browser, with an escape hatch to native views where needed.</p>${MOBILE_NOTE}` },
-    { heading: 'How it works', html: `<ul><li>Composables live in <code>commonMain</code> and use the same APIs as Jetpack Compose: <code>Column</code>, <code>Row</code>, <code>LazyColumn</code>, Material 3, <code>remember</code>, state.</li><li><b>Entry points</b>: Android\'s <code>setContent { App() }</code>; iOS\'s <code>ComposeUIViewController { App() }</code>, shown from SwiftUI with a <code>UIViewControllerRepresentable</code>; desktop\'s <code>application { Window { App() } }</code>; web\'s <code>ComposeViewport { App() }</code>.</li><li><b>Resources</b>: images, strings and fonts in <code>composeResources</code> with generated accessors (<code>Res.string.add_to_basket</code>).</li><li><b>Common libraries</b>: navigation, ViewModel and lifecycle from Jetpack have multiplatform versions; images with Coil 3.</li><li><b>Interop</b>: embed native views in Compose (<code>UIKitView</code>, <code>AndroidView</code>) or Compose inside native screens, so a map or the camera can stay native.</li></ul>` },
-    { heading: 'Under the hood', html: `<p>On Android, Compose Multiplatform <b>is</b> Jetpack Compose. On iOS, desktop and web, it draws every pixel itself with <b>Skia</b> (through Skiko), the 2D graphics engine Chrome and Flutter also use: Material buttons look identical everywhere rather than turning into UIKit buttons. To feel native, it implements iOS scrolling physics, text selection, accessibility (mapping semantics to VoiceOver) and IME input. The iOS app ships the Kotlin/Native framework plus the Skia renderer, so download size grows by several megabytes compared with pure SwiftUI.</p>` },
-    { heading: 'Worked example', html: `<pre><code>// commonMain
-@Composable
-fun App() = MaterialTheme {
-    var basket by remember { mutableStateOf(0) }
-    Column(Modifier.padding(16.dp)) {
-        Text(stringResource(Res.string.menu_title), style = MaterialTheme.typography.headlineSmall)
-        ProductRow(Product.croissant, onAdd = { basket++ })
-        Text("Basket: $basket")
-    }
-}
+    { heading: 'The problem', html: fm`
+Kotlin Multiplatform shares the logic, but there are still two sets of screens. For small teams, for tools inside a company, and for apps with a design of their own, that is a lot of double work.
 
-// iosMain
-fun MainViewController() = ComposeUIViewController { App() }
+If your team knows Jetpack Compose, **Compose Multiplatform** shares the screens too. It is optional, and you can do it for a single screen. Lessons 27.15 to 27.21 show it in detail: [[#km-first|start with the first shared screen]].` },
+    { heading: 'How it works', html: fm`
+- You write composables in ‹commonMain›, with the same functions as on Android: ‹Column›, ‹LazyColumn›, Material 3, ‹remember›.
+- Each platform has a tiny entrance that shows ‹App()›.
+- Pictures, texts and fonts lie in one folder, ‹composeResources›.
+- **Native parts stay possible:** Apple's map inside a shared screen, or a shared screen inside a SwiftUI app.` },
+    { heading: 'Under the hood', html: fm`
+On Android, this **is** Jetpack Compose. On the iPhone, the desktop and the web, it draws every pixel itself with the graphics library **Skia**. So a button looks the same everywhere, and it does not become a button of Apple.
 
-// iosApp/ContentView.swift
-struct ComposeView: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -&gt; UIViewController { MainViewControllerKt.MainViewController() }
-    func updateUIViewController(_ vc: UIViewController, context: Context) {}
-}
-
-// desktopMain
-fun main() = application { Window(onCloseRequest = ::exitApplication, title = "Bakery") { App() } }</code></pre>` },
-    { heading: 'In real tools', html: `<ul><li>Compose Multiplatform for iOS is stable (since version 1.8); web (Wasm) is newer.</li><li>Compose Hot Reload updates desktop UI as you edit.</li><li>JetBrains\' own desktop tools and many internal dashboards use Compose for Desktop.</li><li>Previews for common code work in Android Studio and IntelliJ IDEA.</li></ul>` },
-    { heading: 'Common mistakes', html: `<ul><li>Expecting native iOS controls; it is Material (or your own design system) drawn by Skia.</li><li>Ignoring iOS conventions (back swipe, safe areas, large titles) and getting a non-native feel.</li><li>Rewriting a camera or map screen in Compose instead of embedding the native view.</li><li>Not testing accessibility with VoiceOver.</li><li>Choosing it without Kotlin skills on the team.</li></ul>` },
-    { heading: 'Best practices', html: `<ul><li>Use your own design system so the app looks intentionally consistent.</li><li>Keep platform-specific screens native where they matter (payments, maps, camera).</li><li>Measure app size and start-up on iOS early.</li><li>Test on real iPhones, including VoiceOver and Dynamic Type.</li><li>Share ViewModels and navigation in common code with the multiplatform Jetpack libraries.</li></ul>` }
+To feel right on an iPhone, Compose brings the scrolling, the text selection and VoiceOver along. An iPhone app gets about 9 MB bigger than the same app in SwiftUI.` },
+    { heading: 'Worked example', html: fm`
+A real Compose app, compiled for this page. Tap ‹Start›, add some buns, and then change the orange pieces in the code.` },
+    { heading: 'In real tools', html: fm`
+- **Android, iPhone and desktop are stable.** The web is Beta.
+- **Compose Hot Reload** shows a change in a running desktop window within a second or two.
+- **Previews** for shared screens work in Android Studio and IntelliJ IDEA.` },
+    { heading: 'Common mistakes', html: fm`
+- **Expecting Apple's controls.** A Material switch looks like Android, until you change it.
+- **Rebuilding a map or a camera** in Compose, where a native view fits into the page.
+- **Never holding an iPhone in your hand,** because the Android version is quicker to start.` },
+    { heading: 'Best practices', html: fm`
+- Share the calm screens first: lists, forms, settings.
+- Leave the bars, widgets and payments to the system.
+- Test with VoiceOver and with large text on a real iPhone.` }
+  ],
+  screens: [
+    { id: 'glance-first', app: 'first', after: 'Worked example', title: 'Live: a real Compose app', brief: 'The same code was compiled for Android, for the iPhone and for this page.', knobs: ['dark', 'text'] }
   ],
   recap: [
-    'Compose Multiplatform = Jetpack Compose APIs on Android, iOS, desktop and web.',
-    'Non-Android targets render with Skia; Android uses Jetpack Compose itself.',
-    'Common resources, navigation, ViewModel; native interop both ways.',
-    'Trade-offs: app size, native feel, accessibility testing.'
+    'Compose Multiplatform brings Compose screens to the iPhone, the desktop and the web.',
+    'On Android it is Jetpack Compose. Elsewhere it draws with Skia.',
+    'Native views and shared screens can be mixed in both directions.',
+    'You pay with a bigger app and with care for the feel on the iPhone.'
   ],
   exercises: [
     {
