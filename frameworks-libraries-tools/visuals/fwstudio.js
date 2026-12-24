@@ -114,7 +114,7 @@
         codeEl.innerHTML = f.code.split('\n').map(function (ln, i) {
           var n = i + 1, bad = by[n], boom = c && n === c.line && (c.file || first) === f.name, here = paused && file === 0 && paused.at === n;
           var g = can[n] ? '<button type="button" class="xc-ln' + (bps[n] ? ' bp' : '') + '" data-b="' + n + '" title="Toggle a breakpoint" aria-pressed="' + !!bps[n] + '">' + n + '</button>' : '<span class="xc-ln">' + n + '</span>';
-          return '<div class="xl' + (bad || boom ? ' bad' : '') + (here ? ' here' : '') + '" data-l="' + n + '">' + g + '<code>' + (fill(ln, I.langOf(f.name)) || ' ') + '</code>' +
+          return '<div class="xl' + (bad || boom ? ' bad' : '') + (here ? ' here' : '') + '" data-l="' + n + '">' + g + '<code style="--in:' + Math.max(0, ln.search(/\S/)) + '">' + (fill(ln, I.langOf(f.name)) || ' ') + '</code>' +
             (bad ? '<em>' + esc(bad.join(' · ')) + '</em>' : boom ? '<em>' + esc(c.msg) + '</em>' : here ? '<em class="g">paused here</em>' : '') + '</div>';
         }).join('');
       }

@@ -47,7 +47,7 @@
       add(o, 'sw-apart', function (w) {
         var P = o.parts, close = o.close || {}, all = Object.keys(P).length, seen = {}, cur = '';
         w.innerHTML = '<p>Tap a part of the phone or a line of the code. Try to guess first: which ' + o.what + ' is it? There is also one that you cannot see.</p><div class="sw-apart-g">' + o.screen + '<div class="sw-ap-code"></div></div><div class="sw-ap-say" aria-live="polite">' + all + ' ' + o.what + 's make this small screen.</div>';
-        w.querySelector('.sw-ap-code').innerHTML = Object.keys(P).map(function (k) { return '<button type="button" data-p="' + k + '">' + esc(P[k][2]) + '</button>' + (close[k] ? '<span>' + close[k] + '</span>' : ''); }).join('');
+        w.querySelector('.sw-ap-code').innerHTML = Object.keys(P).map(function (k) { return '<button type="button" data-p="' + k + '" style="--in:' + P[k][2].search(/\S/) + '">' + esc(P[k][2]) + '</button>' + (close[k] ? '<span>' + close[k] + '</span>' : ''); }).join('');
         w.addEventListener('click', function (e) {
           var t = e.target.closest('[data-p]'); if (!t) return;
           cur = t.getAttribute('data-p'); seen[cur] = 1; var n = Object.keys(seen).length;

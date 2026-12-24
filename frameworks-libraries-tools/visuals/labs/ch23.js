@@ -14,9 +14,9 @@
 
   /* --------------------------------------------------------------- IDE 2: a Compose row */
   FWIDE.labs.push({
-    id: 'studio-compose', lesson: 'composebasics', kicker: 'Simulated Android Studio · Compose preview', title: 'Build a product row in Compose',
+    id: 'studio-compose', lesson: 'composebasics', after: 'Under the hood', kicker: 'Simulated Android Studio · Compose preview', title: 'Build a product row in Compose',
     brief: 'Match the design: photo, name and price side by side, the + at the far right, and a rounded tinted background that includes the padding. The Split view preview updates as you change the code.',
-    ide: 'studio', project: 'app', device: 'Pixel 11 API 37',
+    ide: 'studio', project: 'Bakery', device: 'Pixel 11 API 37',
     files: [
       { name: 'ProductRow.kt', code: [
         '@Composable',
@@ -70,7 +70,7 @@
 
   /* --------------------------------------------------------------- 3D: a configuration change */
   FW3D.labs.push({
-    id: 'compose-rotation-3d', lesson: 'composestate', kicker: '3D lab · recomposition and rotation', title: 'Rotate the phone, keep the basket',
+    id: 'compose-rotation-3d', lesson: 'an-lifecycle', kicker: '3D lab · recomposition and rotation', title: 'Rotate the phone, keep the basket',
     brief: 'Follow a tap through snapshot state and recomposition, then rotate the phone: the Activity is destroyed and rebuilt. See which state comes back from the ViewModel and the saved Bundle, and what is lost when it lived in plain remember.',
     stats: ['State', 'Now at', 'Quantity shown'],
     stations: [
@@ -122,71 +122,6 @@
     ]
   });
 
-  /* --------------------------------------------------------------- IDE 3: state that survives */
-  FWIDE.labs.push({
-    id: 'studio-state', lesson: 'composestate', kicker: 'Simulated Android Studio · state and rotation', title: 'A counter that survives rotation',
-    brief: 'Run the quantity picker on the Emulator, tap +, and use the Emulator\'s rotate button. Find the two classic bugs, then make the quantity survive rotation.',
-    ide: 'studio', project: 'app', device: 'Pixel 11 API 37',
-    files: [
-      { name: 'QuantityPicker.kt', code: [
-        '@Composable',
-        'fun QuantityPicker() {',
-        '    {{store}}',
-        '',
-        '    Column(horizontalAlignment = Alignment.CenterHorizontally) {',
-        '        Text("Croissant", style = MaterialTheme.typography.headlineSmall)',
-        '        Row(verticalAlignment = Alignment.CenterVertically) {',
-        '            IconButton(onClick = { if (quantity > 1) quantity-- }) { Icon(Icons.Default.Remove, "Less") }',
-        '            Text("$quantity")',
-        '            IconButton(onClick = { quantity++ }) { Icon(Icons.Default.Add, "More") }',
-        '        }',
-        '        Button(onClick = {}) { Text("Add $quantity to basket") }',
-        '    }',
-        '}'].join('\n') },
-      { name: 'MainActivity.kt' }
-    ],
-    slots: {
-      store: { options: ['var quantity = 1', 'var quantity by remember { mutableIntStateOf(1) }', 'var quantity by rememberSaveable { mutableIntStateOf(1) }', 'val quantity by rememberSaveable { mutableIntStateOf(1) }'], value: 'var quantity = 1' }
-    },
-    init: function () { return { q: 1, real: 1, land: false, deadSeen: false, lostSeen: false, kept: false }; },
-    build: function (s) { return s.v.store.indexOf('val ') === 0 ? [{ line: 8, msg: '\'val\' cannot be reassigned.' }, { line: 10, msg: '\'val\' cannot be reassigned.' }] : []; },
-    onChange: function (s) { s.q = 1; s.real = 1; s.land = false; },
-    onRun: function (s) { s.q = 1; s.real = 1; s.land = false; },
-    tap: function (s, a) {
-      var mode = s.v.store.indexOf('rememberSaveable') > 0 ? 'save' : s.v.store.indexOf('remember') > 0 ? 'rem' : 'plain';
-      if (a === 'plus' || a === 'minus') {
-        var d = a === 'plus' ? 1 : -1;
-        if (mode === 'plain') { s.real = Math.max(1, s.real + d); if (d > 0) s.deadSeen = true; return; }
-        s.q = Math.max(1, s.q + d); return;
-      }
-      if (a === 'rotate') {
-        s.land = !s.land;
-        if (mode === 'rem') { if (s.q > 1) s.lostSeen = true; s.q = 1; }
-        if (mode === 'save' && s.q >= 3) s.kept = true;
-      }
-    },
-    screen: function (s) {
-      var q = s.v.store.indexOf('remember') > 0 ? s.q : 1;
-      var body = '<div class="ph-body" style="align-items:center;gap:14px;padding-top:' + (s.land ? 10 : 40) + 'px"><div class="ph-img" style="width:110px;height:' + (s.land ? 50 : 84) + 'px">🥐</div><b style="font-size:18px">Croissant</b>' +
-        '<div class="ph-hstack"><button class="ph-btn alt" style="width:38px;padding:6px" data-tap="minus">−</button><b style="min-width:30px;text-align:center">' + q + '</b><button class="ph-btn alt" style="width:38px;padding:6px" data-tap="plus">+</button></div>' +
-        '<button class="ph-btn" style="width:auto;padding:9px 16px">Add ' + q + ' to basket</button>' + (s.running ? '<button class="ph-btn text" data-tap="rotate" style="font-size:11px">⟳ Emulator: rotate to ' + (s.land ? 'portrait' : 'landscape') + '</button>' : '<span class="ph-muted">Run it on the Emulator to rotate</span>') + '</div>';
-      return '<div class="ph-status"></div>' + (s.land ? '<div class="ph-muted" style="text-align:center">Landscape (Activity recreated)</div>' : '') + body;
-    },
-    log: function (s) {
-      if (!s.running) return [];
-      var out = ['I/ActivityTaskManager: Displayed com.example.bakery/.MainActivity'];
-      if (s.v.store === 'var quantity = 1' && s.real > 1) out.push('D/QuantityPicker: quantity = ' + s.real + ' (but nothing reads it as state, so no recomposition)');
-      if (s.land) out.push('D/MainActivity: onDestroy() → onCreate() (configuration change: orientation)');
-      return out;
-    },
-    missions: [
-      { text: 'Run, tap + and notice nothing changes on screen', done: function (s) { return s.deadSeen; } },
-      { text: 'Get + working, then rotate and lose the count', done: function (s) { return s.lostSeen; } },
-      { text: 'Pick 3, rotate, and keep "Add 3 to basket"', done: function (s) { return s.kept; } }
-    ],
-    solution: [{ run: true }, { tap: 'plus' }, { set: { store: 'var quantity by remember { mutableIntStateOf(1) }' } }, { run: true }, { tap: 'plus' }, { tap: 'rotate' }, { set: { store: 'var quantity by rememberSaveable { mutableIntStateOf(1) }' } }, { run: true }, { tap: 'plus' }, { tap: 'plus' }, { tap: 'rotate' }]
-  });
-
   /* --------------------------------------------------------------- IDE 4: off the main thread */
   var BLOCK = 'menu = api.menuBlocking()';
   var RUNB = 'runBlocking { menu = api.menu() }';
@@ -194,7 +129,7 @@
   FWIDE.labs.push({
     id: 'studio-coroutine', lesson: 'androiddata', kicker: 'Simulated Android Studio · coroutines and Flow', title: 'Load the menu without freezing the app',
     brief: 'The menu ViewModel loads products from the network and the screen shows them. Try each way of loading on the Emulator, read Logcat, and make the screen actually observe the result.',
-    ide: 'studio', project: 'app', device: 'Pixel 11 API 37',
+    ide: 'studio', project: 'Bakery', device: 'Pixel 11 API 37',
     files: [
       { name: 'MenuViewModel.kt', code: [
         'class MenuViewModel(private val api: MenuApi) : ViewModel() {',

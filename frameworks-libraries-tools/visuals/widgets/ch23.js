@@ -12,7 +12,7 @@
     { k: 'same', label: 'quantity set to the same value', phases: [0, 0, 0], why: 'State didn\'t change, so nothing runs.' },
     { k: 'unrelated', label: 'A value no composable reads', phases: [0, 0, 0], why: 'Nobody subscribed to it during composition, layout or drawing.' }
   ];
-  add('composebasics', 'fw-compose-phases', 'Which phases run for this change?', 'Under the hood', function (host) {
+  add('an-inside', 'fw-compose-phases', 'Which phases run for this change?', 'Under the hood', function (host) {
     var w = box(host, '<div class="row">' + CHANGES.map(function (c, i) { return '<button type="button" data-c="' + i + '">' + esc(c.label) + '</button>'; }).join('') + '</div><div class="be-pipe be-ph"></div><table class="be-rt"><thead><tr><th>Phase</th><th>What it does</th><th>Ran this frame</th><th>Total</th></tr></thead><tbody></tbody></table><p class="be-sum"></p>');
     var NAMES = [['Composition', 'run composables, build the UI tree'], ['Layout', 'measure once, then place'], ['Drawing', 'paint pixels']], tot = [0, 0, 0], last = null;
     function show() {
