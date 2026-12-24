@@ -4,25 +4,6 @@
   function box(host, html) { var w = document.createElement('div'); w.className = 'fw-w'; w.innerHTML = html; host.appendChild(w); return w; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  // ---- 23.1 Swift beside Kotlin
-  var PAIRS = [
-    { k: 'Constants and variables', swift: 'let price = 2.40\nvar quantity = 1', kotlin: 'val price = 2.40\nvar quantity = 1', note: 'let ↔ val. Both infer Double.' },
-    { k: 'Optional / nullable', swift: 'var nickname: String? = nil\nText(nickname ?? "Guest")', kotlin: 'var nickname: String? = null\nText(nickname ?: "Guest")', note: '?? ↔ ?: (the Elvis operator). Force unwrap ! ↔ !!, and both crash on nil/null.' },
-    { k: 'Safe call', swift: 'user?.address?.city', kotlin: 'user?.address?.city', note: 'Identical.' },
-    { k: 'Value types', swift: 'struct Product { let id: Int; var price: Double }\nvar b = a          // a copy', kotlin: 'data class Product(val id: Int, val price: Double)\nval b = a.copy(price = 2.6)', note: 'Kotlin has no structs: data classes are references, so you copy explicitly.' },
-    { k: 'Closed set of states', swift: 'enum Status { case placed, ready(shelf: Int) }\nswitch status { … }', kotlin: 'sealed interface Status {\n  data object Placed : Status\n  data class Ready(val shelf: Int) : Status }\nwhen (status) { … }', note: 'Both force you to handle every case.' },
-    { k: 'Trailing closure / lambda', swift: 'Button("Buy") { buy() }', kotlin: 'Button(onClick = { buy() }) { Text("Buy") }', note: 'In Compose the trailing lambda is the button\'s content.' },
-    { k: 'Async', swift: 'func menu() async throws -> [Product]\nlet items = try await api.menu()', kotlin: 'suspend fun menu(): List<Product>\nval items = api.menu()    // inside a coroutine', note: 'Kotlin has no await keyword: calling a suspend function suspends.' },
-    { k: 'UI state', swift: '@State private var quantity = 1', kotlin: 'var quantity by rememberSaveable { mutableIntStateOf(1) }', note: 'SwiftUI keeps @State across redraws; Compose needs remember (and Saveable for rotation).' }
-  ];
-  add('kotlinprimer', 'fw-swift-kotlin', 'The same idea in Swift and Kotlin', 'How it works', function (host) {
-    var w = box(host, '<div class="row">' + PAIRS.map(function (p, i) { return '<button type="button" class="be-chip' + (i ? '' : ' on') + '" data-i="' + i + '">' + esc(p.k) + '</button>'; }).join('') + '</div>' +
-      '<div class="be-cols"><div><div class="be-h">Swift</div><pre class="be-raw be-sw"></pre></div><div><div class="be-h">Kotlin</div><pre class="be-raw be-kt"></pre></div></div><p class="be-sum"></p>');
-    function show(i) { var p = PAIRS[i]; w.querySelector('.be-sw').textContent = p.swift; w.querySelector('.be-kt').textContent = p.kotlin; w.querySelector('.be-sum').textContent = p.note; w.querySelectorAll('[data-i]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-i') === i); }); }
-    w.querySelectorAll('[data-i]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-i')); }); });
-    show(0);
-  });
-
   // ---- 23.3 Compose phases
   var CHANGES = [
     { k: 'text', label: 'quantity 1 → 2 (Text shows it)', phases: [1, 1, 1], why: 'The text changed: recompose the readers, measure the new text, draw it.' },
