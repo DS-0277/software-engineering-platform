@@ -147,7 +147,7 @@
       { id: 'st', x: 270, y: 325, w: 170, h: 74, label: 'StateFlow', sub: 'BagState(3 pieces)', color: '#a8495a', shape: 'pill' },
       { id: 'own', x: 270, y: 20, w: 170, h: 74, label: 'The owner', sub: 'when does it end?', color: '#7a4a8c' }
     ],
-    edges: [{ from: 'sw', to: 'vm' }, { from: 'co', to: 'vm' }, { from: 'vm', to: 'rule' }, { from: 'rule', to: 'repo' }, { from: 'vm', to: 'st' }, { from: 'st', to: 'sw', bend: -60 }, { from: 'st', to: 'co' }, { from: 'own', to: 'vm' }],
+    edges: [{ from: 'sw', to: 'vm' }, { from: 'co', to: 'vm' }, { from: 'vm', to: 'rule' }, { from: 'rule', to: 'repo' }, { from: 'vm', to: 'st' }, { from: 'st', to: 'sw' }, { from: 'st', to: 'co' }, { from: 'own', to: 'vm' }],
     steps: [
       { title: 'A tap on "Add"', text: 'The screen calls vm.add("rye"). It does not calculate anything itself.', on: ['sw', 'vm'], go: [['sw', 'vm']] },
       { title: 'The rule decides', text: 'The ViewModel asks the Bag. It is the sixth piece, so 10 % are taken off.', on: ['vm', 'rule'], go: [['vm', 'rule']] },
