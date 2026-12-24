@@ -708,3 +708,17 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .fw-w .an-ho-q{display:grid;gap:6px;margin:0 0 12px}.fw-w .an-ho-q code{background:#2b2219;color:#f3e6d2;border-radius:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
 @keyframes an-in{from{transform:translateY(120%);opacity:0}}@keyframes an-out{to{transform:translateY(160%);opacity:0}}@keyframes an-fade{from{opacity:0}}@keyframes an-gone{to{opacity:0}}
 .fw-w .an-fr{display:flex;gap:5px;align-items:flex-end;min-height:66px}.fw-w .an-fr div{flex:1;min-width:0;text-align:center;font-size:11.5px;color:#d9c5a4}.fw-w .an-fr i{display:block;background:#7fae6a;border-radius:4px 4px 0 0;margin-bottom:3px}.fw-w .an-fr .late{color:#ffd9a8;font-weight:700}.fw-w .an-fr .late i{background:#e59a3c}
+/* ---- the React Native phone (reactnative/rnui.js) */
+.rn-dev.buzz{animation:rn-buzz .28s linear 2}@keyframes rn-buzz{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.rn-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:-1px}.rn-tabs[hidden]{display:none}.rn-tabs button{border:0;border-radius:9px 9px 0 0;padding:6px 12px;background:#ddc9ab;color:#3b2c1c;font:12.5px ui-monospace,Menlo,monospace;cursor:pointer}.rn-tabs button.on{background:#2b2219;color:#fbf0dd}
+.rn-knobs{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}.rn-knobs:empty{display:none}.rn-knob{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:#5a4a38}.rn-knob select{font:inherit;color:#2b2219;background:#f6ead8;border:1.5px solid #cdb28c;border-radius:8px;padding:4px 6px}
+.rn-hidden{position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:-1}
+@media (prefers-reduced-motion:reduce){.rn-dev.buzz{animation:none}}
+/* ---- Chapter 26: the same thing on the web and on the phone */
+.fw-w .rn-pr-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fw-w .rn-pr-g section{min-width:0;display:flex;flex-direction:column;gap:10px;background:#f3e4cc;border-radius:14px;padding:12px}
+.fw-w .rn-pr-g h4{margin:0;font-size:14px}.fw-w .rn-pr-g pre{margin:0;flex:1;background:#2b2219;color:#f3e6d2;border-radius:10px;padding:11px 12px;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:126px}
+.fw-w .rn-pr-g :is(.br,.ph)>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:13px;font-size:14px;height:104px;box-sizing:border-box;justify-content:center;overflow:hidden}.fw-w .rn-pr-g .br{border:2px solid #b89a72;border-radius:8px;background:#fbf4ea}.fw-w .rn-pr-g .br u{display:block;height:15px;background:#d9c4a4;border-radius:5px 5px 0 0}
+.fw-w .rn-pr-g .ph{align-self:center;width:min(210px,100%);box-sizing:border-box;border:7px solid #2b2219;border-top-width:14px;border-bottom:0;border-radius:24px 24px 0 0;background:#fbf4ea}
+.fw-w .rn-pr-g i{font-style:normal}.fw-w .rn-pr-g .bt{background:#a8481c;color:#fff6e8;border-radius:9px;padding:7px 16px}.fw-w .rn-pr-g .in{border:1.5px solid #b89a72;border-radius:8px;padding:6px 12px;min-width:110px}.fw-w .rn-pr-g .pi{font-size:40px;background:#e6c79c;border-radius:9px;padding:3px 18px}.fw-w .rn-pr-g .ro{display:flex;gap:12px;font-size:30px}
+.fw-w .rn-pr-g .sc{display:grid;gap:5px;align-self:stretch;max-height:80px;overflow-y:auto}.fw-w .rn-pr-g .sc i{background:#ecd9ba;border-radius:7px;padding:5px 9px;font-size:13px}
+@media(max-width:640px){.fw-w .rn-pr-g{grid-template-columns:minmax(0,1fr)}}

@@ -1,4 +1,4 @@
-// Chapter 24 · labs: KMP in 3D, React Native in a simulated VS Code with Expo, Flutter in a simulated VS Code,
+// Chapter 24 · labs: KMP in 3D, Flutter in a simulated VS Code,
 // Electron IPC and a service worker as workflows, and two pictures
 (function () {
   var C = FW3D.C, E = FWIDE.esc;
@@ -60,78 +60,6 @@
         { at: 'ios', pk: 'res', tag: 'pickup ✓', result: 'both apps', title: 'Both apps show the pickup date', text: 'Shared, tested once.' }
       ] }
     ]
-  });
-
-  /* --------------------------------------------------------------- IDE: React Native with Expo */
-  FWIDE.labs.push({
-    id: 'rn-expo', lesson: 'reactnative', kicker: 'Simulated VS Code · React Native + Expo', title: 'Fix a React Native menu',
-    brief: 'An Expo app written by a web developer. The phone shows Expo\'s red error screen. Fix it, lay out each row, and make the + button add to the basket. TypeScript problems appear in the Problems panel.',
-    ide: 'vscode', project: 'bakery-app', device: 'Expo Go · iPhone',
-    files: [
-      { name: 'app/index.tsx', code: [
-        'import { useState } from \'react\';',
-        'import { FlatList, Pressable, Text, View, StyleSheet } from \'react-native\';',
-        'import { products } from \'../data/products\';',
-        '',
-        'export default function Menu() {',
-        '  const [basket, setBasket] = useState(0);',
-        '  return (',
-        '    <View style={s.screen}>',
-        '      {{title}}',
-        '      <FlatList',
-        '        data={products}',
-        '        keyExtractor={p => String(p.id)}',
-        '        renderItem={({ item }) => (',
-        '          <View style={s.row}>',
-        '            <Text style={s.name}>{item.name}</Text>',
-        '            <Pressable onPress={{press}}>',
-        '              <Text style={s.add}>＋</Text>',
-        '            </Pressable>',
-        '          </View>',
-        '        )}',
-        '      />',
-        '    </View>',
-        '  );',
-        '}',
-        '',
-        'const s = StyleSheet.create({',
-        '  screen: { flex: 1, padding: 16 },',
-        '  title: { fontSize: 24, fontWeight: \'800\', marginBottom: 8 },',
-        '  row: { {{rowStyle}}, padding: 12 },',
-        '  name: { fontSize: 16 },',
-        '  add: { fontSize: 22, color: \'#d9622b\' },',
-        '});'].join('\n') },
-      { name: 'data/products.ts' }, { name: 'app.json' }, { name: 'package.json' }
-    ],
-    slots: {
-      title: { options: ['Menu · basket {basket}', '<h1>Menu · basket {basket}</h1>', '<Text style={s.title}>Menu · basket {basket}</Text>'], value: 'Menu · basket {basket}' },
-      press: { options: ['{setBasket(basket + 1)}', '{() => setBasket(basket + \'1\')}', '{() => setBasket(basket + 1)}'], value: '{() => setBasket(basket + 1)}' },
-      rowStyle: { options: ['display: \'flex\'', 'flexDirection: \'row\', justifyContent: \'space-between\''], value: 'display: \'flex\'' }
-    },
-    init: function () { return { basket: 0, redSeen: false, counted: false }; },
-    build: function (s) { return s.v.press.indexOf('\'1\'') > 0 ? [{ line: 16, msg: 'Argument of type \'string\' is not assignable to parameter of type \'SetStateAction<number>\'. ts(2345)' }] : []; },
-    onChange: function (s) { s.basket = 0; if (this.redbox(s)) s.redSeen = true; },
-    redbox: function (s) {
-      if (s.v.title === 'Menu · basket {basket}') return ['Text strings must be rendered within a <Text> component.', 'app/index.tsx (9:7)'];
-      if (s.v.title.indexOf('<h1>') === 0) return ['Invariant Violation: View config not found for component `h1`. React Native has no HTML elements: use <Text> and <View>.', 'app/index.tsx (9:7)'];
-      if (s.v.press === '{setBasket(basket + 1)}') return ['Too many re-renders. React limits the number of renders to prevent an infinite loop.', 'app/index.tsx (16:32): setBasket is called while rendering'];
-      return null;
-    },
-    tap: function (s, a) { if (a === 'add' && !this.redbox(s)) { s.basket++; if (s.basket >= 2 && s.v.rowStyle.indexOf('row') > 0) s.counted = true; } if (a === 'dismiss') s.redSeen = true; },
-    screen: function (s) {
-      var rb = this.redbox(s);
-      if (rb) { s.redSeen = true; return '<div style="background:#b3261e;color:#fff3ec;height:100%;padding:44px 14px 14px;display:grid;align-content:start;gap:10px;font-size:12px"><b style="font-size:15px">Render Error</b><span>' + E(rb[0]) + '</span><code style="background:#8f1d17;padding:6px;border-radius:6px;color:#ffe4d6">' + E(rb[1]) + '</code><span style="opacity:.8">Fix the code; Fast Refresh reloads automatically.</span></div>'; }
-      var row = s.v.rowStyle.indexOf('row') > 0;
-      var rows = [['Croissant'], ['Sourdough'], ['Cinnamon bun']].map(function (r) { return '<div style="display:flex;flex-direction:' + (row ? 'row;justify-content:space-between;align-items:center' : 'column;align-items:flex-start') + ';padding:9px 12px;border-bottom:1px solid #eadcc4"><span style="font-size:14px">' + r[0] + '</span><span data-tap="add" style="font-size:20px;color:#d9622b;cursor:pointer">＋</span></div>'; }).join('');
-      return '<div class="ph-status"></div><div class="ph-body" style="padding:4px 14px"><b style="font-size:21px">Menu · basket ' + s.basket + '</b><div class="ph-list">' + rows + '</div><span class="ph-muted" style="text-align:center;margin-top:auto">Expo Go · Fast Refresh on</span></div>';
-    },
-    log: function (s) { var rb = this.redbox(s); return rb ? ['ERROR  ' + rb[0]] : ['iOS Bundled 412ms app/index.tsx (1 module)', 'LOG  basket = ' + s.basket]; },
-    missions: [
-      { text: 'Get rid of the red error screen', done: function (s) { return s.redSeen && s.v.title.indexOf('<Text') === 0 && s.v.press === '{() => setBasket(basket + 1)}'; } },
-      { text: 'Put each name and its + on one line', done: function (s) { return s.v.rowStyle.indexOf('row') > 0; } },
-      { text: 'Tap + twice and see "Menu · basket 2"', done: function (s) { return s.counted; } }
-    ],
-    solution: [{ set: { title: '<h1>Menu · basket {basket}</h1>' } }, { set: { title: '<Text style={s.title}>Menu · basket {basket}</Text>' } }, { set: { rowStyle: 'flexDirection: \'row\', justifyContent: \'space-between\'' } }, { tap: 'add' }, { tap: 'add' }]
   });
 
   /* --------------------------------------------------------------- IDE: Flutter */

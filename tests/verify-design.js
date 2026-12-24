@@ -166,6 +166,9 @@ async function verifyDesignCourse(folder) {
     } else if (kind === 'flutter') {
       // real Flutter code; run in a real browser by verify-flutter.js
       if (!t.solution || !t.tests || !t.starter) fail(`${t.id}: a flutter task needs starter, solution and tests`);
+    } else if (kind === 'native') {
+      // real React Native code; run in a real browser by verify-reactnative.js
+      if (!t.solution || !t.tests || !t.starter) fail(`${t.id}: a native task needs starter, solution and tests`);
     } else fail(`${t.id}: unknown kind ${kind}`);
   }
 
