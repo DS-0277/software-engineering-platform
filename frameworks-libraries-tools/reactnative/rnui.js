@@ -8,13 +8,13 @@
  *                            placed in the lesson by visuals/visuals.js, after the section `after`
  *
  * knobs: which switches the phone gets: 'os' (iPhone or Android), 'dark', 'text' (large text), 'lang' (English, German, Arabic), 'net' (good, slow, off),
- * 'size' (phone or tablet), 'home' (go to the home screen), 'back' (Android's back), 'wipe' (delete the app's data), 'push' (the server sends a message),
- * 'walk' (change the place), 'lock' (lock screen), 'task' (run background tasks), 'ai' (is there a model on the phone?), 'publish' (this code as an update).
+ * 'size' (phone or tablet), 'fold' (open and close a foldable phone, while the app runs), 'home' (go to the home screen), 'back' (Android's back), 'wipe' (delete the app's data), 'push' (the server sends a message),
+ * 'walk' (change the place), 'lock' (lock screen), 'task' (run background tasks), 'ai' (is there a model on the phone?), 'publish' (this code as an update), 'test' (run the *.test.tsx files).
  * A code with several files, "// === name.tsx ===", gets a tab for each file, and "＋ file" for one more.
  */
 (function () {
   'use strict';
-  var SIZES = { phone: [360, 700], tablet: [820, 620] };
+  var SIZES = { phone: [360, 700], tablet: [820, 620], fold: [660, 700] };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function button(text, cls, fn) { var b = el('button', 'btn small' + (cls ? ' ' + cls : ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; }
   function join(parts) { return parts.length === 1 && parts[0].name === 'App.tsx' ? parts[0].text : parts.map(function (p) { return '// === ' + p.name + ' ===\n' + p.text.replace(/\s*$/, '\n'); }).join('\n'); }
@@ -91,12 +91,13 @@
     }
     if (knobs.indexOf('os') >= 0) pick('Phone', [['ios', 'iPhone'], ['android', 'Android']], phone.env.os, function (v) { phone.env.os = v; if (phone.running()) start('run'); });
     if (knobs.indexOf('size') >= 0) pick('Size', [['phone', 'Phone'], ['tablet', 'Tablet']], size, function (v) { size = v; fit(); if (phone.running()) start('run'); });
+    if (knobs.indexOf('fold') >= 0) kn.appendChild(button('📖 Fold / unfold', '', function () { size = size === 'fold' ? 'phone' : 'fold'; fit(); })); // the app goes on running
     if (knobs.indexOf('dark') >= 0) pick('Mode', [['light', 'Light'], ['dark', 'Dark']], 'light', function (v) { phone.set('scheme', v); });
     if (knobs.indexOf('text') >= 0) pick('Text', [['1', 'Normal'], ['1.35', 'Large'], ['2', 'Largest']], '1', function (v) { phone.set('text', +v); });
     if (knobs.indexOf('lang') >= 0) pick('Language', [['en-GB', 'English'], ['de-DE', 'Deutsch'], ['ar-EG', 'العربية']], 'en-GB', function (v) { phone.set('lang', v); });
     if (knobs.indexOf('net') >= 0) pick('Network', [['good', 'Good'], ['slow', 'Slow'], ['off', 'None']], 'good', function (v) { phone.set('net', v); });
     if (knobs.indexOf('ai') >= 0) pick('Model on this phone', [['yes', 'Ready'], ['load', 'Not loaded yet'], ['no', 'None']], 'yes', function (v) { phone.env.ai = v; if (phone.running()) start('run'); });
-    [['push', '✉ Push from the bakery'], ['walk', '🚶 Walk on'], ['lock', '🔒 Lock / unlock'], ['task', '⏰ A background moment']].forEach(function (x) { if (knobs.indexOf(x[0]) >= 0) kn.appendChild(button(x[1], '', function () { phone.send({ do: x[0] }); })); });
+    [['test', '✓ Run the tests'], ['push', '✉ Push from the bakery'], ['walk', '🚶 Walk on'], ['lock', '🔒 Lock / unlock'], ['task', '⏰ A background moment']].forEach(function (x) { if (knobs.indexOf(x[0]) >= 0) kn.appendChild(button(x[1], '', function () { phone.send({ do: x[0] }); })); });
     if (knobs.indexOf('publish') >= 0) kn.appendChild(button('☁ Publish this code as an update', '', function () { var bad = phone.publish(text()); if (bad) line({ type: 'error', text: bad }); }));
     if (knobs.indexOf('back') >= 0) kn.appendChild(button('◁ Back', '', function () { phone.send({ do: 'back' }); }));
     if (knobs.indexOf('home') >= 0) kn.appendChild(button('⌂ Home', '', function () { phone.send({ do: 'home' }); }));

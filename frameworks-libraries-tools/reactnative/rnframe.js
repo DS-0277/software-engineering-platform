@@ -422,14 +422,17 @@ window.RN_FRAME = function (cfg, Device) {
     try { new Function('require', 'module', 'exports', '__jsx', '__Fragment', files[name] + '\n//# sourceURL=' + name)(req(name), m, m.exports, jsx, React.Fragment); } catch (e) { delete cache[name]; throw e; }
     return m.exports;
   }
+  function whichFile(name, from) { var p = name[0] === '@' ? norm(name.slice(2)) : norm(from.replace(/[^\/]*$/, '') + name); return find(p) || find('src/' + p); }
   function req(from) {
     return function (name) {
       if (/\.(png|jpe?g|webp|gif)$/.test(name)) return { uri: 'app://' + name };
       if (/^(\.|@\/)/.test(name)) {
-        var p = name[0] === '@' ? norm(name.slice(2)) : norm(from.replace(/[^\/]*$/, '') + name), f = find(p) || find('src/' + p);
+        var f = whichFile(name, from);
+        if (f && mocks[f]) return mocks[f];
         if (!f) throw new Error('Unable to resolve module ' + name + ' from ' + from + ': the file does not exist.');
         return load(f);
       }
+      if (mocks[name]) return mocks[name];
       if (MODS[name]) return MODS[name];
       if (/^react-native\//.test(name)) throw new Error('Unable to resolve module ' + name + '. Import from "react-native" and not from a file inside it.');
       throw new Error('Unable to resolve module ' + name + ' from ' + from + '.\nThis phone works offline and has only the libraries of this chapter. In a real project you would run: npx expo install ' + name.split('/').slice(0, name[0] === '@' ? 2 : 1).join('/'));
@@ -494,6 +497,7 @@ window.RN_FRAME = function (cfg, Device) {
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d || d.rn !== cfg.id) return;
     if (d.do === 'home') home(); else if (d.do === 'back') back(); else if (d.do === 'set') change(d.key, d.value);
+    else if (d.do === 'test') runSuites();
     else if (device.does[d.do]) device.does[d.do](d);
     else if (d.do === 'link') { try { X.modules['expo-router'].router.navigate(d.value); } catch (err) { red(err, 'Uncaught Error'); } }
   });
@@ -579,29 +583,63 @@ window.RN_FRAME = function (cfg, Device) {
     }
     var out = make(false); out.not = make(true); return out;
   }
-  function fn(impl) { var f = function () { var a = Array.prototype.slice.call(arguments); f.mock.calls.push(a); return impl ? impl.apply(null, a) : undefined; }; f.mock = { calls: [] }; f.mockImplementation = function (i) { impl = i; return f; }; f.mockReturnValue = function (v) { impl = function () { return v; }; return f; }; f.mockResolvedValue = function (v) { impl = function () { return Promise.resolve(v); }; return f; }; f.mockRejectedValue = function (v) { impl = function () { return Promise.reject(v); }; return f; }; f.mockClear = function () { f.mock.calls = []; }; return f; }
+  function fn(impl) { var f = function () { var a = Array.prototype.slice.call(arguments); f.mock.calls.push(a); return impl ? impl.apply(null, a) : undefined; }; f.mock = { calls: [] }; f.mockImplementation = function (i) { impl = i; return f; }; f.mockReturnValue = function (v) { impl = function () { return v; }; return f; }; f.mockResolvedValue = function (v) { impl = function () { return Promise.resolve(v); }; return f; }; f.mockRejectedValue = function (v) { impl = function () { return Promise.reject(v); }; return f; }; f.mockClear = function () { f.mock.calls = []; }; spies.push(f); return f; }
   async function idle() { await wait(0); for (var i = 0; i < 40 && !rootEl.textContent && !document.getElementById('red'); i++) await wait(10); await wait(cfg.settle || 30); }
+
+  var mocks = {}, jest = {
+    fn: fn, requireActual: function (n) { return MODS[n]; }, mock: function () {}, // the real work is done by hoist()
+    spyOn: function (o, k) { var old = o[k], f = fn(function () { return old.apply(o, arguments); }); o[k] = f; f.mockRestore = function () { o[k] = old; }; undo.push(f.mockRestore); return f; }, clearAllMocks: function () { spies.forEach(function (f) { f.mock.calls = []; }); }
+  }, spies = [], undo = [];
+  var render = async function (el, o) { mount(draw(o && o.wrapper ? h(o.wrapper, null, el) : el)); await idle(); return screen; };
+  var api = { screen: screen, within: function (e) { return within(function () { return e; }); }, fireEvent: fireEvent, userEvent: user, waitFor: waitFor, render: render, act: async function (f) { await f(); await wait(0); } };
+  MODS['@testing-library/react-native'] = api;
+  // jest.mock('name', () => …) counts before the imports of the file, as in Jest
+  function hoist(file) {
+    var out = files[file], m, re = /(^|\n)jest\.mock\(\s*(['"])(.+?)\2\s*,?/;
+    while ((m = re.exec(out))) {
+      var i = m.index + m[0].length, depth = 1; while (depth && i < out.length) { if (out[i] === '(') depth++; if (out[i] === ')') depth--; i++; }
+      var body = out.slice(m.index + m[0].length, i - 1).trim();
+      var own = /^(\.|@\/)/.test(m[3]) ? whichFile(m[3], file) : m[3];
+      mocks[own] = body ? new Function('jest', 'React', '__jsx', 'return (' + body + ')()')(jest, React, jsx) : {};
+      out = out.slice(0, m.index) + '\n' + out.slice(i).replace(/^;/, '');
+    }
+    return out;
+  }
+  async function suite(f, swap) {
+    // runs the learner's test file, with files replaced by `swap`, and reports what each test said
+    var keepFiles = files, real = window.fetch, out = [], names = [], pre = [], post = [], group = []; files = Object.assign({}, files, swap || {}); cache = {}; mocks = {};
+    window.test = window.it = function (n, t) { names.push([group.concat(n).join(' › '), t]); }; window.describe = function (n, b) { group.push(n); b(); group.pop(); }; window.expect = expect; window.jest = jest; window.beforeEach = function (b) { pre.push(b); }; window.afterEach = function (b) { post.push(b); };
+    try {
+      files[f] = hoist(f); load(f);
+      for (var i = 0; i < names.length; i++) {
+        orders.length = 0; server.calls.length = 0; mount(draw(null));
+        try { for (var k = 0; k < pre.length; k++) await pre[k](); await names[i][1](); var bad = document.getElementById('red'); if (bad) throw A(bad.children[1].textContent); out.push({ name: names[i][0], pass: true }); } catch (e) { out.push({ name: names[i][0], pass: false, message: words(e).text }); }
+        for (var n = 0; n < post.length; n++) await post[n]();
+      }
+      if (!names.length) out.push({ name: f, pass: false, message: 'Your test suite must contain at least one test.' });
+    } catch (e) { out.push({ name: f, pass: false, message: words(e).text }); }
+    undo.forEach(function (u) { u(); }); undo = []; window.fetch = real; files = keepFiles; cache = {}; mocks = {}; return out;
+  }
+  // knob 'test': like npx jest, on the phone that you see
+  async function runSuites() {
+    var ok = 0, bad = 0, t0 = performance.now();
+    for (var f of Object.keys(files).filter(function (x) { return /\.test\.[jt]sx?$/.test(x); })) {
+      var r = await suite(f), broken = r.some(function (x) { return !x.pass; });
+      send('log', { level: broken ? 'error' : 'log', text: (broken ? 'FAIL  ' : 'PASS  ') + f + r.map(function (x) { return '\n  ' + (x.pass ? '✓ ' : '✕ ') + x.name + (x.pass ? '' : '\n      ' + x.message); }).join('') });
+      r.forEach(function (x) { if (x.pass) ok++; else bad++; });
+    }
+    send('log', { level: bad ? 'error' : 'log', text: 'Tests: ' + (bad ? bad + ' failed, ' : '') + ok + ' passed, ' + (ok + bad) + ' total\nTime:  ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s' });
+    mount(draw(h(App)));
+  }
 
   async function runChecks() {
     var list = [], before = [];
     var phone = { home: function () { home(); return wait(30); }, open: function () { homeEl.querySelector('button').click(); return wait(60); }, back: function () { back(); return wait(80); }, set: function (k, v) { change(k, v); return wait(40); }, os: env.os, server: server, saved: saved, secret: secret, restart: async function () { cache = {}; dbs = {}; mount(draw(h(App))); await idle(); }, link: async function (u) { X.modules['expo-router'].router.navigate(u); await wait(80); }, layout: function (el) { var b = el.getBoundingClientRect(); return { x: b.left, y: b.top, width: b.width, height: b.height }; }, dialog: function () { return document.querySelector('.dlg'); }, keyboard: function () { return kbHeight; }, size: function (w, t) { send('size', { w: w, h: t }); return wait(150); } };
     Object.assign(phone, device.phone, { module: function (n) { return MODS[n]; } });
-    var jest = { fn: fn };
     function test(name, f) { list.push([name, f]); }
-    var render = async function (el) { mount(draw(el)); await idle(); return screen; };
-    var api = { screen: screen, within: function (e) { return within(function () { return e; }); }, fireEvent: fireEvent, userEvent: user, waitFor: waitFor, render: render, act: async function (f) { await f(); await wait(0); } };
-    MODS['@testing-library/react-native'] = api;
-    async function suite(f, swap) {
-      // runs the learner's test file, with files replaced by `swap`, and reports what each test said
-      var keepFiles = files, out = [], names = [], pre = []; files = Object.assign({}, files, swap || {}); cache = {};
-      window.test = window.it = function (n, t) { names.push([n, t]); }; window.describe = function (n, b) { b(); }; window.expect = expect; window.jest = jest; window.beforeEach = function (b) { pre.push(b); };
-      try { load(f); for (var i = 0; i < names.length; i++) { try { for (var k = 0; k < pre.length; k++) await pre[k](); await names[i][1](); out.push({ name: names[i][0], pass: true }); } catch (e) { out.push({ name: names[i][0], pass: false, message: words(e).text }); } } }
-      catch (e) { out.push({ name: f, pass: false, message: words(e).text }); }
-      files = keepFiles; cache = {}; return out;
-    }
     function call(f, a) { return f.apply(null, a); }
     try {
-      new Function('test', 'expect', 'screen', 'within', 'fireEvent', 'user', 'waitFor', 'wait', 'phone', 'render', 'load', 'jest', 'source', 'suite', 'React', 'RN', 'h', cfg.tests)(test, expect, screen, api.within, fireEvent, user, waitFor, wait, phone, render, function (n) { return load(find(n)); }, jest, cfg.source, suite, React, RNmod, h);
+      new Function('test', 'expect', 'screen', 'within', 'fireEvent', 'user', 'waitFor', 'wait', 'phone', 'render', 'load', 'jest', 'source', 'suite', 'React', 'RN', 'h', cfg.tests)(test, expect, screen, api.within, fireEvent, user, waitFor, wait, phone, render, Object.assign(function (n) { return load(find(n)); }, { file: function (n) { return files[n]; } }), jest, cfg.source, suite, React, RNmod, h);
     } catch (e) { send('results', { results: [], error: 'The checks could not start: ' + e.message }); return; }
     var results = [];
     for (var i = 0; i < list.length; i++) {

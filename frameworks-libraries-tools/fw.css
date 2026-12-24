@@ -447,16 +447,16 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 
 /* Flutter chapter: editor with a phone */
 .fl-ws{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:16px;align-items:start}
-.fl-ws.fl-tablet,.fl-ws.fl-desktop{grid-template-columns:minmax(0,1fr)}
+.fl-ws.fl-tablet,.fl-ws.fl-fold,.fl-ws.fl-desktop{grid-template-columns:minmax(0,1fr)}
 @media (max-width:1000px){.fl-ws{grid-template-columns:minmax(0,1fr)}}
 .fl-left,.fl-right{min-width:0}
 .fl-bar{flex-wrap:wrap}
 .fl-dev{width:max-content;max-width:100%;margin:0 auto;padding:11px;border-radius:34px;background:#3b3430;box-shadow:0 14px 30px #6b4a2233,inset 0 0 0 2px #5a4d44}
-.fl-tablet .fl-dev{border-radius:22px}
+.fl-tablet .fl-dev,.fl-fold .fl-dev{border-radius:22px}
 .fl-desktop .fl-dev{border-radius:12px;padding:26px 8px 8px;position:relative}
 .fl-desktop .fl-dev::before{content:"";position:absolute;left:12px;top:9px;width:9px;height:9px;border-radius:50%;background:#d9622b;box-shadow:15px 0 #d99a12,30px 0 #5f8a2e}
 .fl-glass{position:relative;overflow:hidden;border-radius:24px;background:#f3eadb}
-.fl-tablet .fl-glass{border-radius:12px}.fl-desktop .fl-glass{border-radius:4px}
+.fl-tablet .fl-glass,.fl-fold .fl-glass{border-radius:12px}.fl-desktop .fl-glass{border-radius:4px}
 .fl-host{position:absolute;left:0;top:0;transform-origin:0 0}
 .fl-frame{display:block;width:100%;height:100%;border:0;background:#f3eadb}
 .fl-cover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:#f3eadb;color:#2b2219;text-align:center}
@@ -747,3 +747,6 @@ svg.fw-rtsvg{width:100%;height:auto;background:#f3e8d6;border:1px solid #e0cfb3;
 .rn-ly .st small{font:13px ui-monospace,Menlo,monospace;margin-left:9px;color:#5c4a38}.rn-ly .st span{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.rn-ly .st i{font:12.5px ui-monospace,Menlo,monospace;background:#fbf4e8;border-radius:7px;padding:4px 8px}.rn-ly .ar{font-size:12.5px;text-align:center;color:#5c4a38}
 .rn-ly .de{background:#f3e4cc;border-radius:14px;padding:16px;align-self:start}.rn-ly h4{margin:0 0 6px}.rn-ly .de p{margin:0 0 12px}.rn-ly pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:12px;background:#2e241c;color:#f3e6d2;font:12.5px/1.6 ui-monospace,Menlo,monospace}.rn-ly .de .up{margin:12px 0 0;font-size:14px;color:#8a2f20}
 @media(max-width:640px){.rn-ly-g{grid-template-columns:minmax(0,1fr)}}
+/* 26.18 two threads race */
+.rn-rc{display:grid;gap:12px}.rn-rc-b{display:flex;flex-wrap:wrap;gap:8px}.rn-rc-b button{border:1px solid #b89a6e;border-radius:11px;background:#f3e4cc;color:#3a2a1c;font:inherit;font-size:14px;padding:8px 13px;cursor:pointer}.rn-rc-b button[aria-pressed=true]{background:#3f5b4b;border-color:#3f5b4b;color:#fbf4e6}
+.rn-rc pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:11px 13px;border-radius:12px;background:#2e241c;color:#f3e8d8;font-size:13.5px}.rn-rc svg{display:block;width:100%;height:auto}.rn-rc .lane b{font-size:14px}.rn-rc .lane span{display:block;position:relative;height:42px;margin-top:4px;border-radius:21px;background:#e9d8ba}.rn-rc .lane i{position:absolute;top:4px;font-style:normal;font-size:26px;line-height:34px;width:34px;text-align:center}.rn-rc p{margin:0}

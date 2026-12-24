@@ -70,7 +70,7 @@ Notifications.setNotificationHandler({
     { heading: 'Worked example', html: fm`
 **The scanner** reads the tag of a bread. This phone has a drawn camera: with the small pictures you choose what it looks at.
 
-Pay attention to one line: ‹if (scanned) return›. A camera reports a code **ten times in a second**, as long as it sees it. Without this line, the bread would be in the basket twelve times.
+Pay attention to one line: ‹if (code) return›. A camera reports a code **ten times in a second**, as long as it sees it. Without this line, the bread would be in the basket twelve times.
 
 **The way to the shop** shows a map with your place. Press "Walk on" next to the phone.
 
