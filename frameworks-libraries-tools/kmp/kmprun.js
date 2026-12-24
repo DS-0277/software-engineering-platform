@@ -3,7 +3,8 @@
  *
  *   exercise kind 'kmp'   { id, kind: 'kmp', title, instructions, starter, solution, tests, hint }
  *                         tests: Kotlin, as in the Kotlin course: test("name") { assertEquals(...) }. They run once for each phone;
- *                         `thisPhone` is "android" or "ios", `output` is what main() printed, `source` is the learner's code.
+ *                         `thisPhone` is "android" or "ios", `output` is what main() printed, `source` is the learner's code,
+ *                         allTests() gives the @Test functions that the learner wrote in commonTest.
  *   lesson.shared         live examples: [{ id, title, brief, code, after?, tryit? }], placed by visuals/visuals.js
  *
  * Files of a project: "// === commonMain/Price.kt ===" (commonMain, androidMain, iosMain, commonTest). kmpjoin.js joins them.

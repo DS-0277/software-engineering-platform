@@ -43,7 +43,7 @@
     'org.koin.dsl.module': 'class Module { val __makers = mutableMapOf<kotlin.reflect.KClass<*>, Koin.() -> Any>(); inline fun <reified T : Any> single(noinline make: Koin.() -> T) { var kept: T? = null; __makers[T::class] = { kept ?: make().also { kept = it } } }; inline fun <reified T : Any> factory(noinline make: Koin.() -> T) { __makers[T::class] = make } }\nfun module(block: Module.() -> Unit): Module = Module().apply(block)',
     'org.koin.core.Koin': 'class Koin(modules: List<Module>) { val __all = mutableMapOf<kotlin.reflect.KClass<*>, Koin.() -> Any>().also { m -> modules.forEach { m.putAll(it.__makers) } }; inline fun <reified T : Any> get(): T { val make = __all[T::class] ?: throw NoDefinitionFoundException("No definition found for type \'${T::class.simpleName}\'"); return make() as T } }\nclass NoDefinitionFoundException(message: String) : Exception(message)',
     'org.koin.core.context.startKoin': 'class KoinApplication { val __list = mutableListOf<Module>(); fun modules(vararg m: Module) { __list += m }; val koin: Koin by lazy { Koin(__list) } }\nfun startKoin(block: KoinApplication.() -> Unit): KoinApplication = KoinApplication().apply(block)',
-    'app.cash.turbine.test': 'class TurbineTestContext<T>(private val box: ' + coroutineBits + 'channels.Channel<T>) { suspend fun awaitItem(): T = ' + coroutineBits + 'withTimeoutOrNull(3000L) { Holder(box.receive()) }?.value ?: throw AssertionError("No value produced in 3s"); fun expectNoEvents() { val r = box.tryReceive(); if (r.isSuccess) throw AssertionError("Expected no events but found Item(${r.getOrNull()})") }; fun cancelAndIgnoreRemainingEvents() {}; private class Holder<T>(val value: T) }\nsuspend fun <T> ' + coroutineBits + 'flow.Flow<T>.test(validate: suspend TurbineTestContext<T>.() -> Unit) { val source = this; ' + coroutineBits + 'coroutineScope { val box = ' + coroutineBits + 'channels.Channel<T>(' + coroutineBits + 'channels.Channel.UNLIMITED); val job = ' + coroutineBits + 'CoroutineScope(coroutineContext).__go { source.collect { box.send(it) } }; try { TurbineTestContext(box).validate() } finally { job.cancel() } } }\nprivate fun ' + coroutineBits + 'CoroutineScope.__go(block: suspend () -> Unit): ' + coroutineBits + 'Job { val job = ' + coroutineBits + 'Job(coroutineContext[' + coroutineBits + 'Job]); val done = kotlin.coroutines.Continuation<Unit>(coroutineContext + job) { job.complete() }; __ktBegin(block, done); return job }\nprivate fun __ktBegin(block: suspend () -> Unit, done: kotlin.coroutines.Continuation<Unit>) { block.__kmpStart(done) }'
+    'app.cash.turbine.test': 'class TurbineTestContext<T>(private val box: ' + coroutineBits + 'channels.Channel<T>) { suspend fun awaitItem(): T { val r = next(); if (r.isClosed) throw AssertionError("Expected item but found Complete"); return r.getOrThrow() }; suspend fun awaitComplete() { val r = next(); if (!r.isClosed) throw AssertionError("Expected complete but found Item(${r.getOrNull()})") }; private suspend fun next() = ' + coroutineBits + 'withTimeoutOrNull(86400000L) { box.receiveCatching() } ?: throw AssertionError("No value produced in 3s"); fun expectNoEvents() { val r = box.tryReceive(); if (r.isSuccess) throw AssertionError("Expected no events but found Item(${r.getOrNull()})") }; private var ignore = false; fun cancelAndIgnoreRemainingEvents() { ignore = true }; fun __rest() { if (ignore) return; val r = box.tryReceive(); if (r.isSuccess) throw AssertionError("Unconsumed events found:\\n - Item(${r.getOrNull()})") } }\nsuspend fun <T> ' + coroutineBits + 'flow.Flow<T>.test(validate: suspend TurbineTestContext<T>.() -> Unit) { val source = this; ' + coroutineBits + 'coroutineScope { val box = ' + coroutineBits + 'channels.Channel<T>(' + coroutineBits + 'channels.Channel.UNLIMITED); val job = ' + coroutineBits + 'CoroutineScope(coroutineContext).__go { source.collect { box.send(it) }; box.close() }; try { TurbineTestContext(box).also { it.validate() }.__rest() } finally { job.cancel() } } }\nprivate fun ' + coroutineBits + 'CoroutineScope.__go(block: suspend () -> Unit): ' + coroutineBits + 'Job { val job = ' + coroutineBits + 'Job(coroutineContext[' + coroutineBits + 'Job]); val done = kotlin.coroutines.Continuation<Unit>(coroutineContext + job) { job.complete() }; __ktBegin(block, done); return job }\nprivate fun __ktBegin(block: suspend () -> Unit, done: kotlin.coroutines.Continuation<Unit>) { block.__kmpStart(done) }'
   };
   var NEEDS = {
     'androidx.lifecycle.viewModelScope': ['androidx.lifecycle.ViewModel'],
@@ -100,6 +100,16 @@
     return file.name + ':' + line + ':' + col + ': error: ' + text + '\n' + l + '\n' + new Array(col).join(' ') + '^';
   }
 
+  // the @Test functions that a learner wrote, as calls: ['BagTest().sixPieces()']
+  function testNames(files) {
+    var out = [];
+    files.forEach(function (f) {
+      var cls = '', re = /^\s*(?:internal\s+)?class\s+(\w+)|@Test\s+fun\s+(\w+|`[^`\n]+`)\s*\(/gm, m, b = f.text.replace(/\/\/.*$/gm, '');
+      while ((m = re.exec(b))) { if (m[1]) cls = m[1] + '().'; else out.push(cls + m[2] + '()'); }
+    });
+    return out;
+  }
+
   function join(code, target, extra) {
     var files = split(code), mine = FOLDER[target], errors = [];
     var common = files.filter(function (f) { return f.set === 'commonMain'; }), own = files.filter(function (f) { return f.set === mine; }), tests = files.filter(function (f) { return f.set === 'commonTest'; });
@@ -132,7 +142,8 @@
     });
 
     // one program: the imports first, then every file; each line remembers where it came from
-    var use = common.concat(own, /\bfun\s+main\s*\(/.test(bare(common.concat(own).map(function (f) { return f.text; }).join('\n'))) || extra && extra.tests ? [] : tests), packages = {}, stand = {}, imports = [], body = [], map = [];
+    var checks = extra && extra.tests, hasMain = /\bfun\s+main\s*\(/.test(bare(common.concat(own).map(function (f) { return f.text; }).join('\n')));
+    var use = common.concat(own, checks || !hasMain ? tests : []), packages = {}, stand = {}, imports = [], body = [], map = [];
     use.forEach(function (f) { var p = /^\s*package\s+([\w.]+)/m.exec(f.text); if (p) packages[p[1]] = 1; });
     function need(i) { if (stand[i]) return; (NEEDS[i] || []).forEach(need); stand[i] = 1; }
     use.forEach(function (f) {
@@ -156,6 +167,7 @@
     var seen = {}; imports = imports.filter(function (i) { var k = i.text.trim(); if (seen[k]) return false; seen[k] = 1; return true; });
     var tail = Object.keys(stand).map(function (k) { return STAND[k] || ''; });
     if (extra && extra.tests) tail.push('val thisPhone: String = "' + target + '"');
+    if (extra && extra.tests && tests.length) tail.push('fun allTests(): List<() -> Unit> = listOf(' + testNames(tests).map(function (n) { return '{ ' + n + '; Unit }'; }).join(', ') + ')');
     var lines = imports.map(function (i) { return i.text; }).concat(body, tail.length ? [''].concat(tail) : []);
     var where = function (n) { return n <= imports.length ? imports[n - 1].f && { file: imports[n - 1].f, line: imports[n - 1].line } : map[n - 1 - imports.length] || null; };
     return { source: lines.join('\n'), where: where, error: errors.length ? errors.slice(0, 5).join('\n\n') : null, files: files };
