@@ -1,105 +1,185 @@
-// Chapter 27 · labs: an upgrade simulator in 3D, publishing to npm and TestPyPI in a terminal, and two pictures
+// Chapter 27 · labs: an API investigation with curl and HTTPie, a monorepo task graph and cache in 3D,
+// an error's trip into Sentry, Docker Compose start-up order, and two pictures
 (function () {
   var C = FW3D.C;
 
-  FWPICS.push({ lesson: 'evallibs', file: 'ch26-library-health.jpg', title: 'A library health check',
-    alt: 'A warm infographic titled "LIBRARY HEALTH CHECK". A clipboard with a stethoscope and a parcel labelled "new dependency?" sits in the middle, surrounded by six check tiles: "Releases: recent?", "Maintainers: more than one?", "Size + deps: kB, tree", "Types + docs", "Licence: MIT? GPL?" and "Security: scripts, advisories", each with a green tick or an amber question mark. On the left, a pie chart labelled "weight your criteria" and a red strip "Stars are not health". The banner reads "Check the platform first, then the package".',
-    caption: 'Stars measure attention, not health. Check releases, maintainers, size, dependencies, types, licence and security before a package joins your app.' });
+  FWPICS.push({ lesson: 'apitools', file: 'ch25-http-request.jpg', title: 'Anatomy of a request',
+    alt: 'A warm infographic titled "ANATOMY OF AN HTTP REQUEST". A REQUEST card has four bands: "POST /orders (method + path)", "Headers: Authorization, Content-Type", "blank line" and "Body: {item, qty: 12}". An arrow passes a server to a RESPONSE card: "201 Created", "Headers: Location: /orders/981", "blank line", "Body: {id: 981, total: 25.92}". Badges for curl, HTTPie, Postman and Bruno each point to the request, labelled "builds the same message". A red strip reads "422: qty sent as a string"; the banner says "Every tool sends the same message".',
+    caption: 'Every API tool, from curl to Bruno, builds the same message: a method and path, headers, a blank line and a body. The response comes back as a status, headers and a body.' });
 
-  FWPICS.push({ lesson: 'minireact', file: 'ch26-mini-react.jpg', title: 'React in four moves',
-    alt: 'A warm infographic titled "REACT IN FOUR MOVES". Four numbered panels joined by arrows: 1 "JSX" with <Item name="Croissant" />, "compiles to" 2 "createElement()" with createElement(Item, { name }), "returns" 3 "Plain object" with type, props and children boxes, "render" 4 "DOM" with a browser window showing an "Add Croissant" button. Below, a strip "useState: slots by call order" shows slot 0: item, slot 1: note, slot 2: qty with a cursor arrow, and a red note "hook inside an if = slots shift". The banner reads "No magic: objects, functions and call order".',
-    caption: 'JSX becomes function calls, the calls return plain objects, a renderer turns objects into DOM, and hooks find their state by the order they are called.' });
+  FWPICS.push({ lesson: 'utilitylibs', file: 'ch25-everyday-libs.jpg', title: 'The everyday toolbox',
+    alt: 'A cosy isometric workshop with a wooden bench under a banner "THE EVERYDAY TOOLBOX". Six labelled stations stand on the bench: a clock with New York and Tokyo dials ("Dates: Temporal, date-fns"), a green toolbox ("Utilities: Lodash, native"), a printer printing id tickets ("IDs: randomUUID, uuid"), a globe with Hello, Bonjour and Japanese speech bubbles ("i18n: Intl, i18next"), an easel with a bar chart ("Charts: Chart.js, D3") and a glowing cube ("3D: Three.js"). A note pinned to the bench says "Check the platform first".',
+    caption: 'Most projects lean on the same small set of helpers. Check what the platform already provides before adding a package.' });
 
-  /* --------------------------------------------------------------- 3D: upgrade simulator */
-  FW3D.labs.push({
-    id: 'upgrade-sim-3d', lesson: 'upgrades', kicker: '3D lab · upgrade simulator', title: 'Bump a major, fix what breaks',
-    brief: 'Upgrade the bakery app from React Router 6 to 7. First a safe minor update, then the major without reading the guide, then the proper way: codemod, one manual fix, tests and a preview.',
-    stats: ['Upgrade', 'Now at', 'App'],
-    stations: [
-      { id: 'pkg', name: 'package.json', sub: 'react-router-dom 6.28', color: C.mustard, model: 'book', x: -13, z: 0 },
-      { id: 'bot', name: 'Renovate', sub: 'opens the PR', color: C.lake, model: 'robot', x: -13, z: -7 },
-      { id: 'codemod', name: 'codemod', sub: 'rewrites imports', color: C.plum, model: 'press', x: -5, z: 6 },
-      { id: 'routes', name: 'routes.tsx', sub: 'createBrowserRouter', color: C.teal, model: 'monitor', x: -2, z: -5 },
-      { id: 'links', name: '42 components', sub: 'Link, useParams', color: C.teal, model: 'stack', x: 4, z: 1 },
-      { id: 'loader', name: 'menu loader', sub: 'return json(data)', color: C.persimmon, model: 'gears', x: 3, z: -8 },
-      { id: 'ci', name: 'CI', sub: 'tests + build', color: C.moss, model: 'gate', x: 10, z: -2 },
-      { id: 'preview', name: 'PREVIEW', sub: 'deploy per PR', color: C.lake, model: 'phone', x: 13, z: 5 }
+  /* --------------------------------------------------------------- terminal: curl + HTTPie */
+  var ORDER_BAD = '{"item":"croissant","qty":"12"}', ORDER_OK = '{"item":"croissant","qty":12}';
+  FWTERM.labs.push({
+    id: 'api-term', lesson: 'apitools', kicker: 'Terminal lab · curl and HTTPie', title: 'Why is the order rejected?',
+    brief: 'The mobile app says "Could not place order". Reproduce its request with curl, read the status and body, fix the request, and confirm it with HTTPie.',
+    window: 'zsh — ~/code/bakery', prompt: '~/code/bakery $', intro: ['TOKEN is already exported in this shell.', 'Try: curl -i https://api.bakery.example/health'],
+    init: function () { return { health: false, noauth: false, unauth: false, bad: false, verbose: false, created: false, httpie: false, listed: false }; },
+    commands: [
+      { re: /^curl -i https:\/\/api\.bakery\.example\/health$/, help: 'curl -i https://api.bakery.example/health', run: function (s) { s.health = true; return 'HTTP/2 200\ncontent-type: application/json\nx-request-id: 7c1e0a\n\n{"status":"ok","version":"2.3.1"}'; } },
+      { re: /^curl -i -X POST https:\/\/api\.bakery\.example\/orders -H 'Content-Type: application\/json' -d '(.+)'$/, help: 'curl -i -X POST https://api.bakery.example/orders -H \'Content-Type: application/json\' -d \'' + ORDER_BAD + '\'', run: function (s) { s.unauth = true; return { out: 'HTTP/2 401\nwww-authenticate: Bearer\ncontent-type: application/problem+json\n\n{"title":"Unauthorized","detail":"Missing bearer token"}', err: true }; } },
+      { re: /^curl (-i|-v) -X POST https:\/\/api\.bakery\.example\/orders -H "Authorization: Bearer \$TOKEN" -H 'Content-Type: application\/json' -d '(.+)'$/, help: 'curl -i -X POST https://api.bakery.example/orders -H "Authorization: Bearer $TOKEN" -H \'Content-Type: application/json\' -d \'' + ORDER_BAD + '\'', run: function (s, m) {
+        var verbose = m[1] === '-v', body = m[2];
+        var parsed = null; try { parsed = JSON.parse(body); } catch (e) { parsed = null; }
+        var pre = verbose ? '> POST /orders HTTP/2\n> Host: api.bakery.example\n> authorization: Bearer eyJhbGciOi…\n> content-type: application/json\n> content-length: ' + body.length + '\n>\n' + body + '\n' : '';
+        if (verbose) s.verbose = true;
+        if (!parsed) return { out: pre + (verbose ? '< ' : '') + 'HTTP/2 400\n' + (verbose ? '< ' : '') + 'content-type: application/problem+json\n\n{"title":"Bad Request","detail":"Body is not valid JSON"}', err: true };
+        if (typeof parsed.qty !== 'number') { s.bad = true; return { out: pre + (verbose ? '< ' : '') + 'HTTP/2 422\n' + (verbose ? '< ' : '') + 'content-type: application/problem+json\n\n{"title":"Validation failed","errors":{"qty":"must be a number"}}', err: true }; }
+        s.created = true; return pre + (verbose ? '< ' : '') + 'HTTP/2 201\n' + (verbose ? '< ' : '') + 'location: /orders/981\n' + (verbose ? '< ' : '') + 'content-type: application/json\n\n{"id":981,"item":"croissant","qty":12,"total":25.92}';
+      } },
+      { re: /^http POST api\.bakery\.example\/orders "Authorization:Bearer \$TOKEN" item=croissant qty(:?=)12$/, help: 'http POST api.bakery.example/orders "Authorization:Bearer $TOKEN" item=croissant qty:=12', run: function (s, m) {
+        if (m[1] === '=') return { out: 'HTTP/1.1 422 Unprocessable Entity\nContent-Type: application/problem+json\n\n{\n    "errors": { "qty": "must be a number" },\n    "title": "Validation failed"\n}\n\n(qty=12 sends the string "12"; qty:=12 sends a JSON number)', err: true };
+        s.httpie = true; return 'HTTP/1.1 201 Created\nContent-Type: application/json\nLocation: /orders/982\n\n{\n    "id": 982,\n    "item": "croissant",\n    "qty": 12,\n    "total": 25.92\n}';
+      } },
+      { re: /^curl -s https:\/\/api\.bakery\.example\/orders\?mine=true -H "Authorization: Bearer \$TOKEN" \| jq '\.\[\]\.id'$/, help: 'curl -s https://api.bakery.example/orders?mine=true -H "Authorization: Bearer $TOKEN" | jq \'.[].id\'', run: function (s) { s.listed = true; return s.httpie ? '981\n982' : s.created ? '981' : '(empty)'; } }
     ],
-    tracks: [['bot', 'pkg'], ['pkg', 'codemod'], ['pkg', 'routes'], ['codemod', 'links'], ['routes', 'links'], ['routes', 'loader'], ['links', 'ci'], ['loader', 'ci'], ['ci', 'preview']],
+    missions: [
+      { text: 'Check the API is up and read its headers', done: function (s) { return s.health; } },
+      { text: 'Send the app\'s order and read the error (auth first, then validation)', done: function (s) { return s.unauth && s.bad; } },
+      { text: 'Fix the body so the order is created (201)', done: function (s) { return s.created; } },
+      { text: 'Create a second order with HTTPie and list your orders with jq', done: function (s) { return s.httpie && s.listed; } }
+    ],
+    solution: [
+      'curl -i https://api.bakery.example/health',
+      'curl -i -X POST https://api.bakery.example/orders -H \'Content-Type: application/json\' -d \'' + ORDER_BAD + '\'',
+      'curl -i -X POST https://api.bakery.example/orders -H "Authorization: Bearer $TOKEN" -H \'Content-Type: application/json\' -d \'' + ORDER_BAD + '\'',
+      'curl -i -X POST https://api.bakery.example/orders -H "Authorization: Bearer $TOKEN" -H \'Content-Type: application/json\' -d \'' + ORDER_OK + '\'',
+      'http POST api.bakery.example/orders "Authorization:Bearer $TOKEN" item=croissant qty:=12',
+      'curl -s https://api.bakery.example/orders?mine=true -H "Authorization: Bearer $TOKEN" | jq \'.[].id\''
+    ],
+    panel: function (s) {
+      function tag(ok, bad, t) { return '<span class="' + (ok ? 'stg' : bad ? 'bad' : '') + '">' + t + '</span>'; }
+      return '<h5>Health</h5><div class="files">' + tag(s.health, false, s.health ? '200 ok' : 'not checked') + '</div>' +
+        '<h5>Order attempts</h5><div class="files">' + tag(false, s.unauth, '401 no token') + tag(false, s.bad, '422 qty string') + tag(s.created, false, s.created ? '201 created' : '201 ?') + '</div>' +
+        '<h5>Diagnosis</h5><div class="files">' + (s.bad ? '<span>The app sends qty as "12" (a string). Fix the client.</span>' : '<span>…</span>') + '</div>';
+    }
+  });
+
+  /* --------------------------------------------------------------- 3D: monorepo task graph */
+  FW3D.labs.push({
+    id: 'monorepo-cache-3d', lesson: 'monorepos', kicker: '3D lab · Turborepo task graph', title: 'Build only what changed',
+    brief: 'Watch Turborepo build a bakery monorepo in dependency order, then change one file in the ui package and see which tasks are cache hits. Finally, an undeclared import breaks the build in CI.',
+    stats: ['Task', 'Now at', 'Cache'],
+    stations: [
+      { id: 'utils', name: '@bakery/utils', sub: 'packages/utils', color: C.moss, model: 'box', x: -12, z: 0 },
+      { id: 'ui', name: '@bakery/ui', sub: 'packages/ui', color: C.plum, model: 'box', x: -4, z: -5 },
+      { id: 'db', name: '@bakery/db', sub: 'packages/db', color: C.mustard, model: 'drum', x: -4, z: 5 },
+      { id: 'web', name: 'apps/web', sub: 'Next.js', color: C.teal, model: 'monitor', x: 5, z: -7 },
+      { id: 'admin', name: 'apps/admin', sub: 'Vite + React', color: C.lake, model: 'monitor', x: 5, z: -1 },
+      { id: 'api', name: 'apps/api', sub: 'NestJS', color: C.persimmon, model: 'server', x: 5, z: 6 },
+      { id: 'cache', name: 'REMOTE CACHE', sub: 'hash → dist/**', color: C.mustard, model: 'shelf', x: 13, z: 0 }
+    ],
+    tracks: [['utils', 'ui'], ['utils', 'db'], ['ui', 'web'], ['ui', 'admin'], ['utils', 'web'], ['db', 'api'], ['utils', 'api'], ['web', 'cache'], ['admin', 'cache'], ['api', 'cache']],
     code: [
-      { f: 'package.json · src/' },
-      { id: 'l1', t: '"react-router-dom": "6.28.0"  →  "6.30.1"   (minor)' },
-      { id: 'l2', t: '"react-router-dom": "6.30.1"  →  "react-router": "7.1.1"   (major)' },
-      { id: 'l3', t: 'import { Link, useParams } from "react-router-dom";' },
-      { id: 'l4', t: '$ npx codemod react-router/7/migration' },
-      { id: 'l5', t: 'import { Link, useParams } from "react-router";' },
-      { id: 'l6', t: 'return json(menu);        // removed in v7' },
-      { id: 'l7', t: 'return menu;              // loaders return plain data' }
+      { f: 'turbo.json · apps/web/package.json' },
+      { id: 'l1', t: '"build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**"] }' },
+      { id: 'l2', t: '$ turbo run build --filter=...[origin/main]' },
+      { id: 'l3', t: 'import { formatPrice } from "@bakery/pricing"   // apps/web, not declared' },
+      { id: 'l4', t: '"dependencies": { "@bakery/ui": "workspace:*", "@bakery/pricing": "workspace:*" }' }
     ],
     scenarios: [
-      { key: 'minor', label: 'Minor update', tone: 'ok', item: '6.30.1', steps: [
-        { at: 'bot', pk: 'req', tag: 'PR #212', result: 'opened', title: 'Renovate opens a PR', text: 'A minor update inside the 6.x line: new features, no breaking changes. The changelog mentions new deprecation warnings for v7.', lines: ['l1'] },
-        { at: 'pkg', pk: 'req', tag: '6.30.1', result: 'bumped', title: 'Manifest and lockfile updated', text: 'Renovate changes package.json and the lockfile together.' },
-        { at: 'ci', pk: 'res', tag: 'tests ✓', result: 'green', title: 'CI passes', text: 'All 318 tests pass. The console shows future-flag warnings: early alarms for v7.' },
-        { at: 'preview', pk: 'res', tag: 'merged', result: 'up to date', title: 'Automerged', text: 'Green minor updates merge automatically on Monday morning.' }
+      { key: 'first', label: 'First build', tone: 'ok', item: 'build', steps: [
+        { at: 'utils', pk: 'req', tag: 'build', result: 'miss', title: 'Dependencies first', text: 'utils has no workspace dependencies, so it builds first. Its input hash has never been seen: cache miss.', lines: ['l1'] },
+        { at: 'ui', pk: 'req', tag: 'build', result: 'miss', title: 'ui and db in parallel', text: 'Both depend only on utils, so Turborepo runs them at the same time.' },
+        { at: 'db', pk: 'req', tag: 'build', result: 'miss', title: 'db builds alongside', text: 'Independent tasks share the CPU cores.' },
+        { at: 'web', pk: 'req', tag: 'build', result: 'miss', title: 'Then the apps', text: 'web and admin wait for ui; api waits for db.' },
+        { at: 'api', pk: 'req', tag: 'build', result: 'miss', title: 'api builds', text: 'Six tasks, all executed: 48 seconds.' },
+        { at: 'cache', pk: 'res', tag: 'store', result: '6 stored', title: 'Outputs go to the cache', text: 'Each task\'s dist folder and logs are stored under its hash, locally and in the remote cache CI shares.' }
       ] },
-      { key: 'blind', label: 'Major, no guide', tone: 'bad', item: '7.1.1', bad: ['l3', 'l6'], steps: [
-        { at: 'pkg', pk: 'req', tag: 'npm i react-router@7', result: '…', title: 'Install v7 and hope', text: 'v7 merges react-router-dom into react-router. The old package is gone from package.json.', lines: ['l2'] },
-        { at: 'links', pk: 'stuck', tag: '42 import errors', result: 'build broken', title: 'Imports break everywhere', text: 'Every file that imports from "react-router-dom" fails to resolve. Then the loader calls json(), which v7 removed.', lines: ['l3', 'l6'],
-          pop: { kind: 'red', t: 'Flow broken: a major upgrade without the migration guide', p: 'Majors list their breaking changes. Read the guide, enable the future flags on 6.x first, run the official codemod, and fix what remains by hand, one major per branch.', fix: 'proper', fixStep: 0 } }
+      { key: 'affected', label: 'Change one file in ui', tone: 'ok', item: 'Button.tsx', steps: [
+        { at: 'ui', pk: 'req', tag: 'Button.tsx changed', result: 'miss', title: 'One file changes', text: 'A pull request edits packages/ui/src/Button.tsx. ui\'s input hash changes.', lines: ['l2'] },
+        { at: 'utils', pk: 'res', tag: 'cache hit', result: 'hit', title: 'utils: cache hit', text: 'Same inputs as before, so its outputs and logs are restored in milliseconds.' },
+        { at: 'web', pk: 'req', tag: 'rebuild', result: 'miss', title: 'Dependents rebuild', text: 'web and admin depend on ui, so their hashes change too.' },
+        { at: 'admin', pk: 'req', tag: 'rebuild', result: 'miss', title: 'admin rebuilds', text: 'Affected through ui.' },
+        { at: 'api', pk: 'res', tag: 'not affected', result: 'skipped', title: 'api is untouched', text: 'Nothing api depends on changed, so the filter skips it entirely. 21 seconds instead of 48.' }
       ] },
-      { key: 'proper', label: 'Codemod and fix', tone: 'ok', item: '7.1.1', steps: [
-        { at: 'pkg', pk: 'req', tag: 'branch upgrade/rr7', result: 'v7', title: 'A branch for one major', text: 'Future flags were already on in 6.30, so behaviour matches v7. Now install v7.', lines: ['l2'] },
-        { at: 'codemod', pk: 'req', tag: 'codemod', result: '42 files', title: 'Run the codemod', text: 'It parses each file into a syntax tree and rewrites the import sources: 42 files changed in 3 seconds.', lines: ['l4'] },
-        { at: 'links', pk: 'res', tag: 'imports ✓', result: 'resolved', title: 'Components compile', text: 'Link and useParams now come from "react-router".', lines: ['l5'] },
-        { at: 'loader', pk: 'res', tag: 'manual fix', result: 'fixed', title: 'One thing by hand', text: 'The guide says loaders return plain data; the codemod left a TODO. Replace json(menu) with menu.', lines: ['l7'] },
-        { at: 'ci', pk: 'res', tag: 'tests ✓', result: 'green', title: 'Tests and build pass', text: '318 tests green; the bundle is 6 kB smaller.' },
-        { at: 'preview', pk: 'res', tag: 'checked', result: 'on v7', title: 'Click through the preview', text: 'A quick manual check of navigation on the preview deploy, then merge. The next major will be just as boring.' }
+      { key: 'undeclared', label: 'Undeclared import', tone: 'bad', item: 'formatPrice', bad: ['l3'], steps: [
+        { at: 'web', pk: 'req', tag: 'import @bakery/pricing', result: '…', title: 'A shortcut import', text: 'A developer imports @bakery/pricing in apps/web without adding it to web\'s package.json. On their laptop it happens to resolve.', lines: ['l3'] },
+        { at: 'web', pk: 'stuck', tag: 'Cannot find module', result: 'CI failed',
+          title: 'CI fails',
+          text: 'In CI, pnpm\'s strict node_modules only links declared dependencies: Cannot find module \'@bakery/pricing\'. Turborepo also did not know web depends on pricing, so it would not rebuild web when pricing changes.',
+          pop: { kind: 'red', t: 'Flow broken: dependency not declared', p: 'Every workspace import must be listed in package.json with workspace:*. That puts it in the task graph, links it in node_modules and makes cache hashes include it.', fix: 'declared', fixStep: 0 } }
+      ] },
+      { key: 'declared', label: 'Declare it', tone: 'ok', item: 'formatPrice', steps: [
+        { at: 'web', pk: 'req', tag: 'workspace:*', result: 'declared', title: 'Add the dependency', text: 'pnpm -F @bakery/web add @bakery/pricing --workspace writes it to package.json.', lines: ['l4'] },
+        { at: 'utils', pk: 'res', tag: 'cache hit', result: 'hit', title: 'The graph knows', text: 'pricing now sits in web\'s upstream; a change to it will rebuild web.' },
+        { at: 'cache', pk: 'res', tag: 'stored', result: 'green', title: 'CI passes', text: 'Strict install links the package; the build is green and cached.' }
       ] }
     ]
   });
 
-  /* --------------------------------------------------------------- terminal: publish */
+  /* --------------------------------------------------------------- workflow: an error reaches Sentry */
+  FWFLOW.labs.push({
+    id: 'sentry-flow', lesson: 'observability', kicker: 'Workflow · error tracking', title: 'From a crash to a readable issue',
+    brief: 'Follow a checkout crash from a customer\'s browser to an alert, and see why the source maps uploaded at build time matter.',
+    w: 940, h: 340,
+    nodes: [
+      { id: 'build', x: 20, y: 40, w: 190, h: 64, label: 'CI build', sub: 'release 2.3.1 + source maps', color: '#7a4a8c' },
+      { id: 'browser', x: 20, y: 230, w: 190, h: 64, label: 'Customer\'s browser', sub: 'TypeError in checkout', color: '#3f7fb3' },
+      { id: 'sdk', x: 260, y: 230, w: 190, h: 64, label: 'Sentry SDK', sub: 'breadcrumbs, user, release', color: '#d99a12' },
+      { id: 'sentry', x: 500, y: 135, w: 200, h: 64, label: 'Sentry', sub: 'symbolicate + group', color: '#c8372d' },
+      { id: 'issue', x: 740, y: 40, w: 180, h: 64, label: 'Issue CHECKOUT-42', sub: 'Checkout.tsx:42 · 312 users', color: '#17807a', shape: 'doc' },
+      { id: 'alert', x: 740, y: 230, w: 180, h: 64, label: 'Alert', sub: 'team chat + on-call', color: '#5f8a2e', shape: 'pill' }
+    ],
+    edges: [{ from: 'build', to: 'sentry' }, { from: 'browser', to: 'sdk' }, { from: 'sdk', to: 'sentry' }, { from: 'sentry', to: 'issue' }, { from: 'issue', to: 'alert' }],
+    steps: [
+      { title: 'At build time', text: 'The Vite plugin uploads source maps for release 2.3.1 to Sentry, then deletes them from the public bundle.', on: ['build', 'sentry'], go: [['build', 'sentry']] },
+      { title: 'A crash', text: 'In a customer\'s browser, checkout throws "Cannot read properties of null (reading \'id\')" at assets/index-9f1c.js:1:48213.', on: ['browser'] },
+      { title: 'The SDK captures it', text: 'The global handler catches it and adds the release, environment, browser, user id and the last clicks and requests (breadcrumbs).', on: ['browser', 'sdk'], go: [['browser', 'sdk']] },
+      { title: 'Sent and symbolicated', text: 'Sentry uses the 2.3.1 source map to turn the minified frame into src/Checkout.tsx line 42: basket.pickup.id.', on: ['sdk', 'sentry'], go: [['sdk', 'sentry']] },
+      { title: 'Grouped into one issue', text: 'Same fingerprint as 311 earlier events: one issue, 312 users, first seen in 2.3.1.', on: ['sentry', 'issue'], go: [['sentry', 'issue']] },
+      { title: 'Alert', text: 'A new issue in a new release triggers an alert. The on-call developer turns off the new-checkout flag and opens the issue.', on: ['issue', 'alert'], go: [['issue', 'alert']] },
+      { title: 'Without source maps', text: 'Had the upload step been skipped, the issue would only show index-9f1c.js:1:48213, a single minified line, and grouping would split on every build. Always upload maps per release.', on: ['build', 'sentry'], bad: ['build'] }
+    ]
+  });
+
+  /* --------------------------------------------------------------- terminal: Docker Compose */
   FWTERM.labs.push({
-    id: 'publish-term', lesson: 'publishpkg', kicker: 'Terminal lab · npm and TestPyPI', title: 'A first publish, mistakes and all',
-    brief: 'Publish the bakery pricing helpers. Check the tarball, keep secrets out, deal with a taken name, 2FA and an immutable version, then upload the Python port to TestPyPI.',
-    window: 'zsh — ~/code/pricing', prompt: '~/code/pricing $', intro: ['You are logged in to npm as bakery-dev (2FA on).', 'Try: npm pack --dry-run'],
-    init: function () { return { packed: false, sawEnv: false, filesFixed: false, built: false, nameTaken: false, scoped: false, otpAsked: false, published: false, republishFail: false, bumped: false, published2: false, pyBuilt: false, pyUp: false }; },
+    id: 'compose-term', lesson: 'aiassist', kicker: 'Terminal lab · Docker Compose', title: 'One command to a running API',
+    brief: 'Start the bakery\'s PostgreSQL, Redis and API with Docker Compose. The API crashes on the first try: find out why from the logs, add a healthcheck, and start again.',
+    window: 'zsh — ~/code/bakery', prompt: '~/code/bakery $', intro: ['Try: cat compose.yaml'],
+    init: function () { return { read: false, up: false, crashed: false, logs: false, fixed: false, healthy: false, ps: false, curl: false, down: false }; },
     commands: [
-      { re: /^npm pack --dry-run$/, help: 'npm pack --dry-run', run: function (s) {
-        s.packed = true;
-        if (!s.filesFixed) { s.sawEnv = true; return { out: 'npm notice 📦  ' + (s.scoped ? '@bakery-dev/pricing' : 'bakery-pricing') + '@1.0.0\nnpm notice Tarball Contents\nnpm notice 1.1kB .env\nnpm notice 2.3kB src/index.ts\nnpm notice 4.0kB src/index.test.ts\nnpm notice 0.6kB tsconfig.json\nnpm notice 0.9kB package.json\nnpm notice 1.2kB README.md\nnpm notice total files: 6\n\n(no dist/ folder, and .env is in the tarball!)', err: true }; }
-        return 'npm notice 📦  ' + (s.scoped ? '@bakery-dev/pricing' : 'bakery-pricing') + '@' + (s.bumped ? '1.0.1' : '1.0.0') + '\nnpm notice Tarball Contents\nnpm notice 1.1kB LICENSE\nnpm notice 1.2kB README.md\nnpm notice 1.8kB dist/index.js\nnpm notice 0.7kB dist/index.d.ts\nnpm notice 0.9kB package.json\nnpm notice total files: 5';
+      { re: /^cat compose\.yaml$/, help: 'cat compose.yaml', run: function (s) { s.read = true; return 'services:\n  db:\n    image: postgres:17\n    environment: { POSTGRES_PASSWORD: dev, POSTGRES_DB: bakery }\n' + (s.fixed ? '    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 2s, retries: 10 }\n' : '') + '  redis:\n    image: redis:7\n  api:\n    build: ./apps/api\n    environment: { DATABASE_URL: "postgres://postgres:dev@db:5432/bakery" }\n    ports: ["3000:3000"]\n    depends_on:\n' + (s.fixed ? '      db: { condition: service_healthy }\n      redis: { condition: service_started }' : '      - db\n      - redis'); } },
+      { re: /^docker compose up -d$/, help: 'docker compose up -d', run: function (s) {
+        s.up = true;
+        if (!s.fixed) { s.crashed = true; return '[+] Running 4/4\n ✔ Network bakery_default    Created\n ✔ Container bakery-db-1     Started\n ✔ Container bakery-redis-1  Started\n ✔ Container bakery-api-1    Started'; }
+        s.healthy = true; return '[+] Running 4/4\n ✔ Network bakery_default    Created\n ✔ Container bakery-db-1     Healthy\n ✔ Container bakery-redis-1  Started\n ✔ Container bakery-api-1    Started';
       } },
-      { re: /^fix files$/, help: 'fix files   (package.json: "files": ["dist"], "prepublishOnly": "npm run build && npm test")', run: function (s) { s.filesFixed = true; return 'EDIT package.json\n+  "files": ["dist"],\n+  "scripts": { "build": "tsc -p tsconfig.build.json", "prepublishOnly": "npm run build && npm test" }'; } },
-      { re: /^npm run build$/, help: 'npm run build', run: function (s) { s.built = true; return '> tsc -p tsconfig.build.json\n\n(dist/index.js and dist/index.d.ts written)'; } },
-      { re: /^npm publish(?: --access public)?(?: --otp=(\d{6}))?$/, help: 'npm publish --access public --otp=123456', run: function (s, m) {
-        if (!s.filesFixed) return { out: 'Stop: run npm pack --dry-run and fix what goes into the tarball first.', err: true };
-        if (!s.scoped) { s.nameTaken = true; return { out: '> prepublishOnly\n✔ 24 tests passed\nnpm error code E403\nnpm error 403 403 Forbidden - PUT https://registry.npmjs.org/bakery-pricing - You do not have permission to publish "bakery-pricing". Are you logged in as the correct user?\n\n(the name is already taken by someone else)', err: true }; }
-        if (!/--access public/.test(m[0])) return { out: 'npm error code E402\nnpm error 402 Payment Required - PUT https://registry.npmjs.org/@bakery-dev%2fpricing - You must sign up for private packages\n\n(scoped packages are private by default: add --access public)', err: true };
-        if (!m[1]) { s.otpAsked = true; return { out: 'npm error code EOTP\nnpm error This operation requires a one-time password from your authenticator.\nnpm error You can provide a one-time password by passing --otp=<code> to the command you ran.', err: true }; }
-        if (s.published && !s.bumped) { s.republishFail = true; return { out: 'npm error code E403\nnpm error 403 Forbidden - You cannot publish over the previously published versions: 1.0.0.', err: true }; }
-        if (s.bumped) { s.published2 = true; return '> prepublishOnly\n✔ 25 tests passed\nnpm notice Publishing to https://registry.npmjs.org/ with tag latest and public access\n+ @bakery-dev/pricing@1.0.1'; }
-        s.published = true; return '> prepublishOnly\n> npm run build && npm test\n✔ 24 tests passed\nnpm notice Publishing to https://registry.npmjs.org/ with tag latest and public access\n+ @bakery-dev/pricing@1.0.0';
+      { re: /^docker compose ps$/, help: 'docker compose ps', run: function (s) {
+        if (!s.up) return 'NAME   IMAGE   STATUS\n(no containers running)';
+        s.ps = true;
+        if (s.healthy) return 'NAME             IMAGE        STATUS                   PORTS\nbakery-api-1     bakery-api   Up 9 seconds             0.0.0.0:3000->3000/tcp\nbakery-db-1      postgres:17  Up 15 seconds (healthy)  5432/tcp\nbakery-redis-1   redis:7      Up 15 seconds            6379/tcp';
+        return { out: 'NAME             IMAGE        STATUS                     PORTS\nbakery-api-1     bakery-api   Exited (1) 3 seconds ago\nbakery-db-1      postgres:17  Up 6 seconds               5432/tcp\nbakery-redis-1   redis:7      Up 6 seconds               6379/tcp', err: true };
       } },
-      { re: /^npm pkg set name=@bakery-dev\/pricing$/, help: 'npm pkg set name=@bakery-dev/pricing', run: function (s) { s.scoped = true; return '(package.json name is now "@bakery-dev/pricing")'; } },
-      { re: /^fix rounding$/, help: 'fix rounding   (a bug found after 1.0.0: 0.1 + 0.2 pence)', run: function (s) { return 'EDIT src/index.ts\n-  return total;\n+  return Math.round(total);'; } },
-      { re: /^npm version patch$/, help: 'npm version patch', run: function (s) { s.bumped = true; return 'v1.0.1\n(package.json bumped, committed and tagged v1.0.1)'; } },
-      { re: /^uv build$/, help: 'uv build   (in python/)', run: function (s) { s.pyBuilt = true; return 'Building source distribution...\nBuilding wheel from source distribution...\nSuccessfully built dist/bakery_pricing-1.0.0.tar.gz\nSuccessfully built dist/bakery_pricing-1.0.0-py3-none-any.whl'; } },
-      { re: /^uv publish --publish-url https:\/\/test\.pypi\.org\/legacy\/$/, help: 'uv publish --publish-url https://test.pypi.org/legacy/', run: function (s) { if (!s.pyBuilt) return { out: 'error: No files found to publish in dist/. Run uv build first.', err: true }; s.pyUp = true; return 'Publishing 2 files https://test.pypi.org/legacy/\nUploading bakery_pricing-1.0.0-py3-none-any.whl (4.1KiB)\nUploading bakery_pricing-1.0.0.tar.gz (3.8KiB)\n\nView at: https://test.pypi.org/project/bakery-pricing/1.0.0/'; } }
+      { re: /^docker compose logs api$/, help: 'docker compose logs api', run: function (s) {
+        if (!s.up) return 'no such service running: api';
+        s.logs = true;
+        if (s.healthy) return 'api-1  | [Nest] LOG Connected to postgres://db:5432/bakery\napi-1  | [Nest] LOG Nest application successfully started on :3000';
+        return { out: 'api-1  | [Nest] LOG Starting Nest application...\napi-1  | [Nest] ERROR Unable to connect to the database. connect ECONNREFUSED 172.20.0.2:5432\napi-1  | Error: connect ECONNREFUSED 172.20.0.2:5432\napi-1  | exited with code 1\n\n(db was started, but PostgreSQL was still initialising and not yet accepting connections)', err: true };
+      } },
+      { re: /^fix healthcheck$/, help: 'fix healthcheck   (edit compose.yaml: add a db healthcheck and depends_on condition: service_healthy)', run: function (s) { s.fixed = true; return 'EDIT compose.yaml\n   db:\n+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 2s, retries: 10 }\n   api:\n     depends_on:\n-      - db\n-      - redis\n+      db: { condition: service_healthy }\n+      redis: { condition: service_started }'; } },
+      { re: /^docker compose down$/, help: 'docker compose down', run: function (s) { s.up = false; s.healthy = false; s.down = true; return '[+] Running 4/4\n ✔ Container bakery-api-1    Removed\n ✔ Container bakery-redis-1  Removed\n ✔ Container bakery-db-1     Removed\n ✔ Network bakery_default    Removed'; } },
+      { re: /^curl -s localhost:3000\/health$/, help: 'curl -s localhost:3000/health', run: function (s) { if (!s.healthy) return { out: 'curl: (7) Failed to connect to localhost port 3000: Connection refused', err: true }; s.curl = true; return '{"status":"ok","db":"up","redis":"up"}'; } }
     ],
     missions: [
-      { text: 'Check the tarball and keep .env out of it', done: function (s) { return s.sawEnv && s.filesFixed; } },
-      { text: 'Publish 1.0.0 under a scoped name, with 2FA', done: function (s) { return s.nameTaken && s.published; } },
-      { text: 'Ship a bug fix as 1.0.1', done: function (s) { return s.published2; } },
-      { text: 'Upload the Python port to TestPyPI', done: function (s) { return s.pyUp; } }
+      { text: 'Start the stack and spot the crashed container', done: function (s) { return s.crashed && s.ps; } },
+      { text: 'Read the API logs to find the cause', done: function (s) { return s.logs && s.crashed; } },
+      { text: 'Add a healthcheck and restart cleanly', done: function (s) { return s.fixed && s.healthy; } },
+      { text: 'Call the API\'s health endpoint', done: function (s) { return s.curl; } }
     ],
-    solution: ['npm pack --dry-run', 'fix files', 'npm run build', 'npm pack --dry-run', 'npm publish --access public', 'npm pkg set name=@bakery-dev/pricing', 'npm publish --access public', 'npm publish --access public --otp=123456', 'fix rounding', 'npm publish --access public --otp=654321', 'npm version patch', 'npm publish --access public --otp=654321', 'uv build', 'uv publish --publish-url https://test.pypi.org/legacy/'],
+    solution: ['cat compose.yaml', 'docker compose up -d', 'docker compose ps', 'docker compose logs api', 'fix healthcheck', 'docker compose down', 'docker compose up -d', 'docker compose ps', 'curl -s localhost:3000/health'],
     panel: function (s) {
-      function sp(cls, t) { return '<span class="' + cls + '">' + t + '</span>'; }
-      return '<h5>Tarball</h5><div class="files">' + (s.filesFixed ? sp('stg', 'files: ["dist"]') : s.sawEnv ? sp('bad', '.env and src/ included') : sp('', 'not checked')) + '</div>' +
-        '<h5>npm</h5><div class="files">' + sp(s.scoped ? 'stg' : s.nameTaken ? 'bad' : '', s.scoped ? '@bakery-dev/pricing' : 'bakery-pricing' + (s.nameTaken ? ' (taken)' : '')) + (s.published ? sp('stg', '1.0.0') : '') + (s.republishFail && !s.published2 ? sp('bad', '1.0.0 is immutable') : '') + (s.published2 ? sp('stg', '1.0.1 latest') : '') + '</div>' +
-        '<h5>TestPyPI</h5><div class="files">' + (s.pyUp ? sp('stg', 'bakery-pricing 1.0.0') : s.pyBuilt ? sp('', 'wheel + sdist built') : sp('', 'nothing yet')) + '</div>';
+      function c(name, st, cls) { return '<span class="' + cls + '">' + name + ' · ' + st + '</span>'; }
+      var running = s.up;
+      return '<h5>Containers</h5><div class="files">' +
+        c('db', running ? (s.healthy ? 'healthy' : 'starting') : 'stopped', running ? 'stg' : '') +
+        c('redis', running ? 'up' : 'stopped', running ? 'stg' : '') +
+        c('api', running ? (s.healthy ? 'up :3000' : 'exited (1)') : 'stopped', running ? (s.healthy ? 'stg' : 'bad') : '') + '</div>' +
+        '<h5>compose.yaml</h5><div class="files"><span class="' + (s.fixed ? 'stg' : '') + '">' + (s.fixed ? 'db healthcheck + service_healthy' : 'depends_on: [db, redis]') + '</span></div>';
     }
   });
 })();

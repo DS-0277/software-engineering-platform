@@ -195,101 +195,187 @@ fun main() = application { Window(onCloseRequest = ::exitApplication, title = "B
 
 window.LESSONS.push({
   id: 'reactnative',
-  title: 'React Native and Expo: React components as native apps',
-  summary: 'Building iOS and Android apps with React: core components (View, Text, Pressable, FlatList, Image), StyleSheet and Flexbox, Expo for tooling (Expo Go, development builds, Expo Router, EAS Build and Update), native modules, and how the New Architecture renders real native views.',
+  title: 'React Native at a glance',
+  summary: 'A first look at React Native and Expo: React components that become real views of iOS and Android, how it differs from Flutter and Kotlin Multiplatform, a small app that you can change right here, and when to choose it. Chapter 26 teaches it in detail.',
   sections: [
-    { heading: 'The problem', html: `<p>Web teams know React and TypeScript, but React DOM renders <code>&lt;div&gt;</code>s in a browser. Phones need native views, store builds and access to device APIs. React Native brings the React model (components, props, state, hooks) to native UI, and Expo removes most of the native tooling pain, so a React team can ship to both stores.</p>${MOBILE_NOTE}` },
-    { heading: 'How it works', html: `<ul><li><b>Core components</b> replace HTML: <code>&lt;View&gt;</code> (like a div), <code>&lt;Text&gt;</code> (all text must be inside one), <code>&lt;Image&gt;</code>, <code>&lt;Pressable&gt;</code>, <code>&lt;TextInput&gt;</code>, <code>&lt;ScrollView&gt;</code> and <code>&lt;FlatList&gt;</code> for long lists.</li><li><b>Styling</b>: <code>StyleSheet.create({ row: { flexDirection: \'row\', padding: 12 } })</code>, Flexbox by default with <code>flexDirection: \'column\'</code>; no CSS cascade. NativeWind brings Tailwind classes.</li><li><b>Hooks and state</b> work exactly like React on the web (Chapter 9): <code>useState</code>, <code>useEffect</code>, TanStack Query for server data.</li><li><b>Expo</b>: <code>npx create-expo-app</code>, run with Expo Go or a <b>development build</b>, file-based navigation with <b>Expo Router</b>, SDK modules (camera, notifications, secure store), <b>EAS Build</b> (cloud builds and signing), <b>EAS Submit</b> and <b>EAS Update</b> (over-the-air JavaScript updates).</li><li><b>Native modules</b>: when you need a platform API Expo doesn\'t cover, write a module in Swift/Kotlin with the Expo Modules API.</li></ul><p>Fix a React Native screen in the simulated VS Code with Expo.</p>` },
-    { heading: 'Under the hood', html: `<p>Your JavaScript runs in the <b>Hermes</b> engine on the device (compiled to bytecode at build time). In the <b>New Architecture</b> (the default since React Native 0.76), React\'s renderer <b>Fabric</b> creates a shadow tree, lays it out with the <b>Yoga</b> Flexbox engine in C++, and mounts real platform views: a <code>&lt;Text&gt;</code> becomes a UILabel-like view on iOS and a TextView on Android. JavaScript calls native code synchronously through <b>JSI</b> and TurboModules instead of the old asynchronous JSON bridge. Because the UI is native, it feels platform-correct; because logic is JavaScript, an OTA update can change it without a store release (within store rules: no changing the app\'s purpose).</p>` },
-    { heading: 'Worked example', html: `<pre><code>// app/index.tsx (Expo Router)
-import { FlatList, Pressable, Text, View, StyleSheet } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { Link } from 'expo-router';
+    { heading: 'The problem', html: fm`
+A web team knows React and TypeScript. Now the company wants an app for iPhone and Android. Two new teams with two new languages are expensive, and a website in a frame does not feel like an app.
 
-export default function Menu() {
-  const { data = [], isPending, error, refetch } = useQuery({ queryKey: ['menu'], queryFn: fetchMenu });
-  if (isPending) return &lt;Text style={s.center}&gt;Loading…&lt;/Text&gt;;
-  if (error) return &lt;Pressable onPress={() =&gt; refetch()}&gt;&lt;Text&gt;Can't load. Tap to retry.&lt;/Text&gt;&lt;/Pressable&gt;;
+**React Native brings the way React works to the phone.** This lesson is only the overview that you need to compare the approaches in this chapter. **A whole chapter is about React Native**, with 26 lessons and real apps that run in the page: [[#rn-libraries|start with its libraries]].` },
+    { heading: 'How it works', html: fm`
+- **React stays React:** components, props, state and hooks, as in [[#react-jsx|the React chapter]].
+- **Other building blocks:** ‹<View>›, ‹<Text>›, ‹<Pressable>› and ‹<FlatList>› in place of HTML. Styles are objects, and the layout is Flexbox.
+- **Expo** is the framework around it: new projects, navigation with files, camera and notifications, builds for both stores.
+- **Fast Refresh** brings a change into the running app in less than a second.
+- **Updates over the air:** a repair in JavaScript can reach installed apps without a new version in the store.` },
+    { heading: 'Under the hood', html: fm`
+Your JavaScript runs in the engine **Hermes** inside the app. React Native's renderer turns the components into **real views of the system**: a text is a text view of iOS or Android, and scrolling is the scrolling of the phone. There is no browser in it. If something is missing, you write a small module in Swift and Kotlin.
+
+The price: the app carries an engine and your JavaScript with it, and the two systems do not look exactly the same, because their views are not the same.` },
+    { heading: 'Worked example', html: fm`
+A small menu with a basket. It is real React Native code: tap on the phone, then change something and press **Run**. It runs in this page with React Native's web version, so the look can differ a little from a real phone.` },
+    { heading: 'In real tools', html: fm`
+<table><tr><th></th><th>React Native</th><th>Flutter</th><th>Kotlin Multiplatform</th></tr><tr><td>Language</td><td>TypeScript</td><td>Dart</td><td>Kotlin, and Swift for the iPhone screens if you like</td></tr><tr><td>What you see</td><td>Views of the system</td><td>Widgets painted by Flutter</td><td>Native screens, or shared ones with Compose</td></tr><tr><td>What is shared</td><td>Nearly everything</td><td>Nearly everything</td><td>As much as you want: only the logic, or the screens too</td></tr><tr><td>Strong when</td><td>your team knows React</td><td>the design is your own and the same everywhere</td><td>you already have an Android team</td></tr></table>
+
+Discord, Shopify, Coinbase and Bluesky ship apps with React Native.` },
+    { heading: 'Common mistakes', html: fm`
+- **Expecting the website to run in it.** You share logic and types, not HTML and CSS.
+- **Text without ‹<Text>›**, the first red screen of every web developer.
+- **Judging it by articles from 2019.** The slow "bridge" that they describe is gone.
+- **Never testing on Android**, because the whole team has iPhones.` },
+    { heading: 'Best practices', html: fm`
+- Start with Expo.
+- Take it when React is already in the house, and when the app consists of lists, forms and pages.
+- For a game or a video editor, look at other tools.
+- Try it with one real screen before you decide.` }
+  ],
+  apps: [
+    { id: 'glance-menu', title: 'A menu with a basket', after: 'Worked example', knobs: ['os'],
+      brief: 'Tap the breads. Then add one of your own to the list at the top.',
+      code: fl`
+import { useState } from 'react';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+const menu = [
+  { id: 1, name: '🥐 Croissant', price: 2.4 },
+  { id: 2, name: '🥖 Baguette', price: 1.9 },
+  { id: 3, name: '🥨 Pretzel', price: 1.7 },
+];
+
+export default function App() {
+  const [total, setTotal] = useState(0);
+
   return (
-    &lt;FlatList
-      data={data}
-      keyExtractor={p =&gt; String(p.id)}
-      renderItem={({ item }) =&gt; (
-        &lt;Link href={\`/product/\${item.id}\`} asChild&gt;
-          &lt;Pressable style={s.row}&gt;
-            &lt;Text style={s.name}&gt;{item.name}&lt;/Text&gt;
-            &lt;Text&gt;£{item.price.toFixed(2)}&lt;/Text&gt;
-          &lt;/Pressable&gt;
-        &lt;/Link&gt;
-      )}
-    /&gt;
+    <SafeAreaView style={s.screen}>
+      <Text style={s.title}>Little Oven</Text>
+      <FlatList
+        data={menu}
+        keyExtractor={bread => String(bread.id)}
+        renderItem={({ item }) => (
+          <Pressable accessibilityRole="button" style={s.row} onPress={() => setTotal(total + item.price)}>
+            <Text style={s.text}>{item.name}</Text>
+            <Text style={s.text}>£{item.price.toFixed(2)}</Text>
+          </Pressable>
+        )}
+      />
+      <View style={s.bar}>
+        <Text style={s.barText}>Basket: £{total.toFixed(2)}</Text>
+      </View>
+    </SafeAreaView>
   );
 }
+
 const s = StyleSheet.create({
-  row: { flexDirection: 'row', justifyContent: 'space-between', padding: 14 },
-  name: { fontWeight: '600' }, center: { textAlign: 'center', marginTop: 40 }
-});</code></pre>` },
-    { heading: 'In real tools', html: `<ul><li>Meta, Microsoft (Office, Teams parts), Shopify and many others ship React Native apps; Expo is the recommended way to start.</li><li>React Native DevTools and the Expo dev menu (shake the device) for debugging; Reactotron for state.</li><li>Libraries: React Navigation (under Expo Router), Reanimated and Gesture Handler for fluid animations, FlashList for very long lists.</li><li>Testing: Jest with React Native Testing Library, Maestro or Detox for end-to-end.</li></ul>` },
-    { heading: 'Common mistakes', html: `<ul><li>Writing HTML elements (<code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>) or raw strings outside <code>&lt;Text&gt;</code>.</li><li><code>ScrollView</code> with <code>map()</code> for hundreds of items instead of <code>FlatList</code>/<code>FlashList</code>.</li><li>Missing or index-based <code>keyExtractor</code>.</li><li>Expecting CSS: no cascade, no <code>%</code> everywhere, different shadow properties per platform.</li><li>Shipping native code changes through OTA updates (they need a new binary).</li></ul>` },
-    { heading: 'Best practices', html: `<ul><li>Start with Expo and development builds; eject from nothing.</li><li>Lists with FlatList/FlashList and stable keys.</li><li>Server state with TanStack Query; local state with hooks.</li><li>Use platform conventions (<code>Platform.select</code>) where iOS and Android differ.</li><li>Use EAS Update for JS fixes, with runtime versions so updates only reach compatible binaries.</li></ul>` }
+  screen: { flex: 1, padding: 16, backgroundColor: '#efe4d2' },
+  title: { fontSize: 28, fontWeight: '700', color: '#3a2a1c', marginVertical: 12 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, marginBottom: 8, borderRadius: 12, backgroundColor: '#fbf4e8' },
+  text: { fontSize: 17, color: '#3a2a1c' },
+  bar: { padding: 16, borderRadius: 14, backgroundColor: '#3f5b4b' },
+  barText: { fontSize: 17, fontWeight: '600', color: '#fbf4e6' },
+});
+`,
+      tests: "test('adds up', async () => { fireEvent.press(screen.getByText(/Croissant/)); fireEvent.press(screen.getByText(/Pretzel/)); expect(screen.getByText('Basket: £4.10')).toBeOnTheScreen(); });" }
   ],
   recap: [
-    'React components rendered as native views (Fabric + Yoga + JSI, Hermes).',
-    'View, Text, Pressable, FlatList, StyleSheet (Flexbox, column by default).',
-    'Expo: Router, dev builds, EAS Build/Submit/Update.',
-    'Native modules for anything missing.'
+    'React components become real views of iOS and Android.',
+    'Expo gives you the project, the navigation, the phone features and the builds.',
+    'You share nearly everything, except HTML and CSS from the web.',
+    'It fits best when a team already knows React.',
+    'Chapter 26 has the details.'
   ],
   exercises: [
-    {
-      id: 'rn-flex', title: 'React Native Flexbox defaults',
-      instructions: '<p>React Native lays out with Flexbox but with different defaults from the web. Write <code>layout(style, children)</code> for a single container of fixed size <code>style.width × style.height</code> containing children <code>{ w, h, flex? }</code>. Rules:</p><ul><li><code>flexDirection</code> defaults to <code>\'column\'</code> (not row like the web).</li><li>Children are placed one after another along the main axis starting at 0 (ignore justifyContent), with <code>style.gap</code> (default 0) between them.</li><li>Children with <code>flex &gt; 0</code> share the remaining main-axis space (container size minus fixed children and gaps) in proportion to <code>flex</code>; their own main size is ignored. Remaining space never goes below 0.</li><li>Cross axis: if <code>alignItems</code> is <code>\'stretch\'</code> (the default) a child fills the container\'s cross size; otherwise it keeps its own.</li></ul><p>Return an array of <code>{ x, y, w, h }</code>.</p>',
-      starter: `function layout(style, children) {
-  return children.map(c => ({ x: 0, y: 0, w: c.w, h: c.h }));
-}`,
-      solution: `function layout(style, children) {
-  const row = (style.flexDirection || 'column') === 'row';
-  const main = row ? style.width : style.height, cross = row ? style.height : style.width;
-  const gap = style.gap || 0, stretch = (style.alignItems || 'stretch') === 'stretch';
-  const fixed = children.filter(c => !(c.flex > 0)).reduce((a, c) => a + (row ? c.w : c.h), 0);
-  const flexSum = children.reduce((a, c) => a + (c.flex > 0 ? c.flex : 0), 0);
-  const free = Math.max(0, main - fixed - gap * Math.max(0, children.length - 1));
-  let pos = 0;
-  return children.map(c => {
-    const m = c.flex > 0 ? free * c.flex / flexSum : (row ? c.w : c.h);
-    const cr = stretch ? cross : (row ? c.h : c.w);
-    const box = row ? { x: pos, y: 0, w: m, h: cr } : { x: 0, y: pos, w: cr, h: m };
-    pos += m + gap;
-    return box;
-  });
-}`,
+    { kind: 'native', id: 'rn-glance-change', title: 'Add "Empty the basket"',
+      instructions: fm`
+Tap a few breads, then complete the app: when the total is more than 0, a button ‹Empty› appears in the bar at the bottom. It sets the total back to 0, and disappears again.`,
+      starter: fl`
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function App() {
+  const [total, setTotal] = useState(0);
+
+  return (
+    <SafeAreaView style={s.screen}>
+      <Pressable accessibilityRole="button" style={s.row} onPress={() => setTotal(total + 2)}>
+        <Text style={s.text}>🥐 Croissant, £2.00</Text>
+      </Pressable>
+      <View style={s.bar}>
+        <Text style={s.barText}>Basket: £{total.toFixed(2)}</Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const s = StyleSheet.create({
+  screen: { flex: 1, padding: 16, justifyContent: 'space-between', backgroundColor: '#efe4d2' },
+  row: { padding: 16, borderRadius: 12, backgroundColor: '#fbf4e8' },
+  text: { fontSize: 17, color: '#3a2a1c' },
+  bar: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, borderRadius: 14, backgroundColor: '#3f5b4b' },
+  barText: { fontSize: 17, fontWeight: '600', color: '#fbf4e6' },
+});
+`,
+      solution: fl`
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function App() {
+  const [total, setTotal] = useState(0);
+
+  return (
+    <SafeAreaView style={s.screen}>
+      <Pressable accessibilityRole="button" style={s.row} onPress={() => setTotal(total + 2)}>
+        <Text style={s.text}>🥐 Croissant, £2.00</Text>
+      </Pressable>
+      <View style={s.bar}>
+        <Text style={s.barText}>Basket: £{total.toFixed(2)}</Text>
+        {total > 0 && (
+          <Pressable accessibilityRole="button" onPress={() => setTotal(0)}>
+            <Text style={s.barText}>Empty</Text>
+          </Pressable>
+        )}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const s = StyleSheet.create({
+  screen: { flex: 1, padding: 16, justifyContent: 'space-between', backgroundColor: '#efe4d2' },
+  row: { padding: 16, borderRadius: 12, backgroundColor: '#fbf4e8' },
+  text: { fontSize: 17, color: '#3a2a1c' },
+  bar: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, borderRadius: 14, backgroundColor: '#3f5b4b' },
+  barText: { fontSize: 17, fontWeight: '600', color: '#fbf4e6' },
+});
+`,
       tests: `
-        test('column by default, stretch', () => assertEqual(layout({ width: 300, height: 600 }, [{ w: 50, h: 40 }, { w: 80, h: 60 }]), [{ x: 0, y: 0, w: 300, h: 40 }, { x: 0, y: 40, w: 300, h: 60 }]));
-        test('row with flex spacer', () => assertEqual(layout({ width: 300, height: 56, flexDirection: 'row', alignItems: 'center' }, [{ w: 56, h: 56 }, { w: 0, h: 0, flex: 1 }, { w: 32, h: 32 }]), [{ x: 0, y: 0, w: 56, h: 56 }, { x: 56, y: 0, w: 212, h: 0 }, { x: 268, y: 0, w: 32, h: 32 }]));
-        test('gap', () => assertEqual(layout({ width: 100, height: 100, gap: 10 }, [{ w: 10, h: 20 }, { w: 10, h: 20 }]).map(b => b.y), [0, 30]));
-        test('flex shares', () => assertEqual(layout({ width: 100, height: 300 }, [{ w: 0, h: 0, flex: 1 }, { w: 0, h: 0, flex: 2 }]).map(b => b.h), [100, 200]));
-        test('no negative space', () => assertEqual(layout({ width: 50, height: 50, flexDirection: 'row' }, [{ w: 60, h: 10 }, { w: 0, h: 0, flex: 1 }])[1].w, 0));
-      `,
-      hint: 'Swap width and height depending on the direction and do the maths on "main" and "cross".'
-    },
-    {
-      kind: 'scenario', type: 'choice', id: 'rn-ota', title: 'Can we fix it over the air?',
-      instructions: '<p>A React Native (Expo) app in the stores has two bugs: (1) a wrong price format in a JavaScript component; (2) it needs a new native SDK for Apple Pay. What can EAS Update fix without a new store build?</p>',
+test('no button for an empty basket', async () => { expect(screen.queryByText('Empty')).toBeNull(); });
+test('the button empties the basket and goes away', async () => {
+  fireEvent.press(screen.getByText(/Croissant/));
+  fireEvent.press(screen.getByRole('button', { name: 'Empty' }));
+  expect(screen.getByText('Basket: £0.00')).toBeOnTheScreen();
+  expect(screen.queryByText('Empty')).toBeNull();
+});
+`,
+      hint: '{total > 0 && ( … )} shows something only for a total above 0. Inside the bar, after the text.' },
+    { kind: 'scenario', type: 'choice', id: 'rn-glance-fit', title: 'Which project fits best?',
+      instructions: '<p>Four companies ask you about React Native. For which one is it the clearest yes?</p>',
       options: [
-        { text: 'Only the price format: JS and assets can update over the air; new native code needs a new binary and review', why: 'OTA updates ship JavaScript bundles to compatible binaries.' },
-        { text: 'Both', why: 'Native modules are compiled into the binary.' },
-        { text: 'Neither: every change needs App Review', why: 'JS updates are allowed within store guidelines.' },
-        { text: 'Only the Apple Pay SDK', why: 'Backwards.' }
+        { text: 'A shop with a React website. Three web developers should build an app with a menu, orders and notifications', why: 'The team knows React, and the app consists of lists and forms.' },
+        { text: 'A studio that makes a 3D racing game', why: 'That is a job for a game engine such as Unity.' },
+        { text: 'A bank with twenty Kotlin developers that wants to share its rules with a new iPhone app', why: 'Kotlin Multiplatform fits better: they share the logic in their own language.' },
+        { text: 'A shop that only wants its website to have an icon on the home screen', why: 'A Progressive Web App is enough.' }
       ],
       answer: 0,
-      hint: 'What lives in the JS bundle and what lives in the binary?'
-    }
+      hint: 'What does the team already know, and what does the app consist of?' }
   ],
   quiz: [
-    { q: 'In React Native, all text must be inside:', options: ['<Text>', '<View>', '<p>'], answer: 0, explain: 'Raw strings in a View throw an error.' },
-    { q: 'The default flexDirection in React Native is:', options: ['column', 'row', 'grid'], answer: 0, explain: 'Unlike the web.' },
-    { q: 'What renders React Native UI in the New Architecture?', options: ['Fabric creating real native views', 'A WebView', 'Skia only'], answer: 0, explain: 'Yoga lays them out.' },
-    { q: 'Which Expo service builds and signs apps in the cloud?', options: ['EAS Build', 'Expo Go', 'Metro'], answer: 0, explain: 'EAS Submit uploads.' },
-    { q: 'For a list of 1,000 products use:', options: ['FlatList or FlashList with keyExtractor', 'ScrollView + map', 'A table element'], answer: 0, explain: 'Virtualised.' }
+    { q: 'What does a <Text> become on an iPhone?', options: ['A real text view of iOS', 'A piece of a web page', 'A picture of the text'], answer: 0, explain: 'There is no browser in the app.' },
+    { q: 'What is Expo?', options: ['A framework around React Native', 'A competitor of React Native', 'A programming language'], answer: 0, explain: 'Tools, navigation, phone features, builds.' },
+    { q: 'What can a React team take from its website into the app?', options: ['Rules, types and requests to the server', 'The CSS files', 'The HTML of the pages'], answer: 0, explain: 'Everything that does not draw.' },
+    { q: 'How does Flutter differ?', options: ['It paints everything itself', 'It only works on Android', 'It uses JavaScript'], answer: 0, explain: 'React Native uses the views of the system.' },
+    { q: 'All text in a React Native app must be inside of:', options: ['<Text>', '<View>', '<p>'], answer: 0, explain: 'A bare word in a View gives an error.' }
   ],
   project: {
     id: 'rn-project', title: 'Plan the bakery app in React Native',
@@ -297,7 +383,7 @@ const s = StyleSheet.create({
     instructions: '<p>Your web team (React, TypeScript, TanStack Query) will build the bakery\'s mobile app. Plan the stack, navigation, native features (camera barcode scanner, push notifications, Apple Pay / Google Pay) and the release process.</p>',
     prompts: [{ label: 'Stack and structure.', rows: 4 }, { label: 'Native features and releases.', rows: 4 }],
     checklist: ['Expo + TypeScript + Expo Router.', 'TanStack Query, shared API types with the web.', 'expo-camera, expo-notifications; Stripe/Pay via its RN SDK in a dev build.', 'EAS Build + Submit; EAS Update for JS fixes with runtime versions.', 'Jest + RNTL; Maestro for checkout E2E.'],
-    model: '<p>Expo with TypeScript and Expo Router (file-based routes: <code>app/(tabs)/menu.tsx</code>, <code>app/product/[id].tsx</code>), TanStack Query with API types shared with the web app in a package. Camera via <code>expo-camera</code>\'s barcode scanning, push via <code>expo-notifications</code>, payments via Stripe\'s React Native SDK; these need a development build, not Expo Go. EAS Build for signed binaries, EAS Submit to TestFlight and the Play internal track, EAS Update channels for JS-only fixes tied to a runtime version. Tests: Jest + React Native Testing Library, Maestro flows for menu → checkout.</p>',
+    model: '<p>Expo with TypeScript and Expo Router (file-based routes: <code>src/app/(tabs)/menu.tsx</code>, <code>src/app/product/[id].tsx</code>), TanStack Query with API types shared with the web app in a package. Camera via <code>expo-camera</code>\'s barcode scanning, push via <code>expo-notifications</code>, payments via Stripe\'s React Native SDK; these need a development build, not Expo Go. EAS Build for signed binaries, EAS Submit to TestFlight and the Play internal track, EAS Update channels for JS-only fixes tied to a runtime version. Tests: Jest + React Native Testing Library, Maestro flows for menu → checkout.</p>',
     hint: 'Reuse what the web team already knows; go native only where you must.'
   }
 });
