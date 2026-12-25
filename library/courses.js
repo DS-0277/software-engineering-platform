@@ -81,7 +81,13 @@ window.LIBRARY_SECTIONS = [
       href: '../cloud-computing/index.html', ready: true
     }
   ] },
-  { id: 'devops', title: 'DevOps Engineering', blurb: 'Build, test, deploy and operate software automatically.', courses: [] },
+  { id: 'devops', title: 'DevOps Engineering', blurb: 'Build, test, deploy and operate software automatically.', courses: [
+      {
+        id: 'devops', title: 'DevOps', badge: 'DO', color: 0x1f6f78,
+        blurb: 'From the first commit to a system that repairs itself: Linux, CI/CD pipelines, Docker, Kubernetes, Helm, GitOps, OpenTofu, Ansible, monitoring, security and incidents. Practise everything in the page: a real small Linux, real Helm and PromQL, and consoles for Docker, Kubernetes, GitHub Actions and the cloud, with 49 scenes in a 3D harbour. All 27 chapters ready, with nine break-fix sets, five capstones, an interview room and a 100-question final exam.',
+        href: '../devops/index.html', ready: true
+      }
+    ] },
   { id: 'networking', title: 'Networking Engineering', short: 'Networking', blurb: 'How computers talk: IP, DNS, routing, HTTP and more.', courses: [] },
   { id: 'math', title: 'Mathematics & Science', blurb: 'The maths and science behind computing.', courses: [] },
   { id: 'sdlc', title: 'Software Development Life Cycle (SDLC)', short: 'SDLC', blurb: 'How software goes from idea to release and beyond.', courses: [] },

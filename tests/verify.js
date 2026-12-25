@@ -194,6 +194,11 @@ async function checkTask(task, label) {
     console.log('\n---- Data Structures & Algorithms course ----');
     failures += await require('./verify-dsa').verifyDsa();
   }
+  // the DevOps course: every console exercise solved, every set-up and goal checked (the real Linux ones need a browser: tests/verify-devops-linux.js)
+  if (fs.existsSync(path.join(root, 'devops', 'lessons'))) {
+    console.log('\n---- DevOps course ----');
+    failures += await require('./verify-devops').verifyDevops();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {

@@ -241,11 +241,11 @@ def town():
             t = (i+.5)/18; x = -6.6+13.2*t; y = .6+.8*math.sin(math.pi*t); z = 3.48-.45*math.sin(math.pi*t)-.06*math.sin(math.pi*2*t)**2
             me = bpy.data.meshes.new('b'); me.from_pydata([(-.16, 0, 0), (.16, 0, 0), (0, 0, -.34)], [], [(0, 1, 2)]); place(link(bpy.data.objects.new('b', me), mat(COL[i % 7], .8)), (x, y, z), (0, 0, 0))
 
-# the other courses' rooms are in tools/dart-3d/rooms.py and tools/swift-3d/rooms.py
-COURSE = 'kotlin' if SET in globals() else 'dart' if SET in ('station', 'yard', 'hall') else 'data-structures-algorithms' if SET in ('square', 'depot', 'townmap') else 'swift'
+# the other courses' rooms are in tools/dart-3d/rooms.py, tools/swift-3d/rooms.py, tools/dsa-3d/rooms.py and tools/devops-3d/rooms.py
+COURSE = 'kotlin' if SET in globals() else 'dart' if SET in ('station', 'yard', 'hall') else 'data-structures-algorithms' if SET in ('square', 'depot', 'townmap') else 'devops' if SET in ('dock', 'bay', 'watchroom') else 'swift'
 if COURSE != 'kotlin': exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', {'data-structures-algorithms': 'dsa'}.get(COURSE, COURSE)+'-3d', 'rooms.py')).read())
 globals()[SET]()
-world(0xf3dfc0, .62 if SET in ('workshop', 'post', 'study', 'hall', 'boathouse', 'depot') else .8)
+world(0xf3dfc0, .62 if SET in ('workshop', 'post', 'study', 'hall', 'boathouse', 'depot', 'watchroom') else .8)
 light('SUN', (-9, -6, 9), (0, 1, 0), 3.2, (1, .86, .66), .05); light('AREA', (5, -9, 7), (0, 0, 1), 260, (1, .9, .78), 5)
 if MODE == 'look':
     cam((1.2, -13.2, 8.0), (0, .55, 1.75), 38); render(f'{OUT}/look-{SET}.png', 900, 560, 20); sys.exit()
