@@ -99,6 +99,18 @@ async function verifyDevops(only) {
   W.VIS.list.forEach((v) => { if (!byId[v.lesson]) fail(`visual ${v.name} belongs to no lesson`); });
   // the 3D scenes: every part exists, every step moves a known actor
   const props = {}; for (const f of ['kotlin/visuals/sets/props.js', 'dart/visuals/sets/trains.js', 'swift/visuals/sets/boats.js', 'data-structures-algorithms/visuals/sets/parts.js', 'devops/visuals/sets/cargo.js']) { const pc = vm.createContext({}); pc.window = pc; vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), pc); Object.keys(pc.KT_PROPS || {}).forEach((k) => { props[k] = 1; }); }
+  // sliders and menus: every goal must be reachable, and none met before anything was moved
+  for (const [name, d] of Object.entries((W.HARBOUR && W.HARBOUR.dials.all) || {})) {
+    const opts = d.controls.map((c) => c.options ? c.options.map((o) => (Array.isArray(o) ? o[0] : o)) : c.min === undefined ? [false, true] : Array.from({ length: Math.floor((c.max - c.min) / (c.step || 1)) + 1 }, (x, i) => +(c.min + i * (c.step || 1)).toFixed(6))), left = new Set((d.goals || []).map((g, i) => i));
+    let start = {}; d.controls.forEach((c, i) => { start[c.id] = c.value === undefined ? opts[i][0] : c.value; });
+    const all = opts.reduce((a, o) => a * o.length, 1);
+    const at = (n) => { if (all <= 20000) { const v = {}; d.controls.forEach((c, i) => { v[c.id] = opts[i][n % opts[i].length]; n = Math.floor(n / opts[i].length); }); return v; } const v = {}; d.controls.forEach((c, i) => { v[c.id] = opts[i][Math.floor(Math.random() * opts[i].length)]; }); return v; };
+    try {
+      const r0 = d.run(start); (d.goals || []).forEach((g, i) => { if (g[1](start, r0)) fail(`dials ${name}: goal ${i + 1} is met at the start: ${g[0]}`); });
+      for (let n = 0; n < Math.min(all, 20000) && (left.size || n < 500); n++) { const v = at(n), r = d.run(v); if (r.table && !Array.isArray(r.table)) { fail(`dials ${name}: table is not a list`); break; } left.forEach((i) => { if (d.goals[i][1](v, r)) left.delete(i); }); }
+      left.forEach((i) => fail(`dials ${name}: goal ${i + 1} cannot be reached: ${d.goals[i][0]}`));
+    } catch (e) { fail(`dials ${name}: ${e.message}`); }
+  }
   for (const [name, lab] of Object.entries(W.KT3D.labs)) {
     try { lab.scenes.forEach((s) => W.KT3D.statesOf(lab, s)); } catch (e) { fail(`3D lab ${name}: ${e.message}`); }
     if (!['dock', 'bay', 'watchroom'].includes(lab.set) && !fs.existsSync(path.join(root, 'kotlin/visuals/sets', lab.set + '.js'))) fail(`3D lab ${name}: no room ${lab.set}`);

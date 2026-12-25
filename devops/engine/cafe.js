@@ -21,4 +21,15 @@
   C.wf = function (t, name) { var o = {}; o['.github/workflows/' + (name || 'ci.yml')] = t; return o; };
   // the usual first half of a job
   C.setup = '      - uses: actions/checkout@v6\n      - uses: actions/setup-node@v6\n        with:\n          node-version: 24\n          cache: npm\n      - run: npm ci\n';
+  // objects for a cluster. CAFE.db: the database with its service; CAFE.k(name, image, { replicas, port, svc, env, ns, pod, spec })
+  C.k = function (n, img, o) {
+    o = o || {}; var port = o.port || (/web/.test(n) ? 8080 : 3000), c = Object.assign({ name: n, image: img, ports: [{ containerPort: port }] }, o.env ? { env: Object.keys(o.env).map(function (k) { return { name: k, value: o.env[k] }; }) } : {}, o.box), m = Object.assign({ name: n, labels: { app: n } }, o.ns ? { namespace: o.ns } : {});
+    var d = { apiVersion: 'apps/v1', kind: 'Deployment', metadata: m, spec: Object.assign({ replicas: o.replicas || 1, selector: { matchLabels: { app: n } }, template: { metadata: { labels: Object.assign({ app: n }, o.labels) }, spec: Object.assign({ containers: [c] }, o.pod) } }, o.spec) };
+    return JSON.stringify(d) + '\n---\n' + JSON.stringify({ apiVersion: 'v1', kind: 'Service', metadata: m, spec: Object.assign({ selector: { app: n }, ports: [{ port: o.svc || 80, targetPort: port }] }, o.type ? { type: o.type } : {}) }) + '\n';
+  };
+  C.dbUrl = 'postgres://postgres:sesame@db/postgres';
+  C.db = C.k('db', 'postgres:18', { port: 5432, svc: 5432, env: { POSTGRES_PASSWORD: 'sesame' } });
+  // a door to the outside, and guests who keep asking for the menu
+  C.guests = function (rps, path) { return { dns: { 'cafe.example': '203.0.113.10' }, visitors: { url: 'http://cafe.example' + (path || '/menu'), rps: rps || 20 } }; };
+  C.kapi = function (v, o) { o = o || {}; return C.k('api', 'ghcr.io/harbour/api:' + (v || '1.5.0'), Object.assign({}, o, { env: Object.assign({ DATABASE_URL: C.dbUrl }, o.env) })); };
 })();

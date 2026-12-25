@@ -67,5 +67,11 @@ window.CHAPTERS = [
     title: 'Kubernetes foundations',
     summary: 'What Kubernetes does and what it costs, how it compares wish and reality over and over, and what happens between kubectl apply and a running container.',
     lessons: ['why-kubernetes', 'desired-state', 'cluster-parts', 'kubectl-manifests', 'k8s-pods', 'labels-namespaces', 'what-happens-apply']
+  },
+  {
+    id: 'k8s-workloads',
+    title: 'Kubernetes workloads',
+    summary: 'Deployments, probes, updates without a break, databases with their own disks, and jobs that end.',
+    lessons: ['k8s-deployments', 'k8s-rollouts', 'k8s-probes', 'k8s-shutdown', 'k8s-statefulsets', 'k8s-jobs', 'workloads-break-fix']
   }
 ];

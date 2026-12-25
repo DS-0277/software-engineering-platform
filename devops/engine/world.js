@@ -33,7 +33,7 @@
     this.opts = o;
     var w = this;
     Object.keys(o.files || {}).forEach(function (p) { w.write(p, o.files[p]); });
-    NEWS.forEach(function (f) { f(w, o); });
+    NEWS.forEach(function (f) { f(w, o); }); if (this.settleFor) { this.tick(this.settleFor); this.settleFor = 0; if (this.visits) this.visits = { ok: 0, bad: 0, list: [] }; }
   }
   var P = World.prototype;
   OPS.World = World;

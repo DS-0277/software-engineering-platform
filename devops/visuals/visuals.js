@@ -87,4 +87,12 @@
   v('k8s-pods', 'A raft with one or more cabins', 'pods-raft-3d', 'Cabins on one raft', 'What belongs into one pod, and what does not? See a sidecar, an init container, and a bad idea.');
   v('labels-namespaces', 'Stickers instead of lists', 'selector-matcher', 'The selector matcher', 'Put together a selector and see which pods it finds.');
   v('what-happens-apply', 'Seven stations', 'follow-order-3d', 'Follow the order', 'Accompany one Deployment through the tower and out to the raft.');
+  // Chapter 12
+  v('k8s-deployments', 'Three floors', 'self-healing-3d', 'A cabin falls, another one rises', 'Lose a pod, lose a whole raft, and bring out a new version. Who reacts to what?');
+  v('k8s-rollouts', 'Pod by pod', 'rollout-tuner', 'Tune the rollout', 'Ten copies, 60 % of them needed at noon. Turn the numbers: how long does it take, and how close does it get?');
+  v('k8s-probes', 'Three different questions', 'probe-tuner', 'Probe tuner', 'A program with a slow start and a database that sometimes hiccups. Set the probes so that neither guests nor restarts suffer.');
+  v('k8s-shutdown', 'The last two seconds', 'quiet-deploy', 'A deploy nobody notices', 'Twenty guests per second ask for the menu. Bring out new versions until not a single one is lost.');
+  v('k8s-statefulsets', 'When the copies are not all the same', 'numbered-berths-3d', 'Numbered berths', 'Start three databases, lose one, make it smaller again. What happens to the chests?');
+  v('k8s-jobs', 'Not everything is a website', 'which-workload-info', 'Which workload?', 'One look at the question, one look at the answer.');
+  v('workloads-break-fix', 'Two commands find most of it', 'read-the-events', 'Read the events', 'Six real outputs. What is the cause?');
 })();

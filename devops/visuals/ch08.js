@@ -105,7 +105,7 @@
     controls: [
       { id: 'cpu', label: 'CPU limit', options: ['0.2', '0.5', '1.0', 'none'], value: '0.5' },
       { id: 'mem', label: 'Memory limit', options: ['256 MB', '512 MB', '1024 MB', 'none'], value: '512 MB' },
-      { id: 'day', label: 'What is happening?', options: ['Quiet morning', 'Lunchtime', 'Daily report', 'Memory leak'], value: 'Lunchtime' }
+      { id: 'day', label: 'What is happening?', options: ['Quiet morning', 'Lunchtime', 'Daily report', 'Memory leak'], value: 'Quiet morning' }
     ],
     run: function (v) {
       var need = { 'Quiet morning': [0.1, 300], Lunchtime: [0.8, 330], 'Daily report': [0.6, 900], 'Memory leak': [0.3, 4000] }[v.day];

@@ -236,7 +236,8 @@
       var sum = sets.reduce(function (a, r) { return a + r.spec.replicas; }, 0), room = want + surge - sum; if (cur.spec.replicas < want && room > 0) scale(cur, Math.min(want, cur.spec.replicas + room));
       if (cur.spec.replicas > want) scale(cur, want);
       // old pods that never became ready go first, then as many ready ones as the budget allows
-      olds.forEach(function (r) { var P2 = me.children('Pod', r).filter(function (p) { return me.alive(p); }), sick = P2.filter(function (p) { return !me.r(p).ready; }).length; if (sick && avail >= want - un && r.spec.replicas > 0) scale(r, Math.max(0, r.spec.replicas - sick)); });
+      var clean = sets.reduce(function (x, r) { return x + r.spec.replicas; }, 0) - (want - un) - (cur.spec.replicas - me.children('Pod', cur).filter(function (p) { return me.alive(p) && me.r(p).ready; }).length);
+      olds.forEach(function (r) { var sick = me.children('Pod', r).filter(function (p) { return me.alive(p) && !me.r(p).ready; }).length, off = Math.min(sick, clean, r.spec.replicas); if (off > 0) { clean -= off; scale(r, r.spec.replicas - off); } });
       var spare = avail - (want - un); olds.forEach(function (r) { while (spare > 0 && r.spec.replicas > 0 && r.spec.replicas > me.children('Pod', r).filter(function (p) { return me.alive(p); }).length - spare) { scale(r, r.spec.replicas - 1); spare--; } });
     }
     this.dStatus(d, sets, cur);
@@ -479,6 +480,6 @@
   OPS.onTick(function (w) { if (w.k8s) w.k8s.step(); });
   OPS.onNew(function (w, o) {
     if (!o.cluster) return; w.k8s = new Cluster(w, o.cluster);
-    (o.manifests || []).forEach(function (t) { (w.read(t) !== null ? [w.read(t)] : [t]).forEach(function (x) { OPS.yamlAll(x).forEach(function (d) { w.k8s.apply(d, { src: 'setup' }); }); }); }); if (o.settle) w.tick(o.settle);
+    (o.manifests || []).forEach(function (t) { (w.read(t) !== null ? [w.read(t)] : [t]).forEach(function (x) { OPS.yamlAll(x).forEach(function (d) { w.k8s.apply(d, { src: 'setup' }); }); }); }); w.settleFor = o.settle || 0;
   });
 })();
