@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Heaps and Priority Queues',
     summary: 'The most urgent parcel first. A heap keeps only as much order as it needs, and that makes it quick.',
     lessons: ['binary-heap', 'build-heap', 'heapsort', 'top-k', 'running-median', 'heap-problems']
+  },
+  {
+    id: 'text-search',
+    title: 'Tries and Text Search',
+    summary: 'Trees made of letters, and clever ways to find a word in a long text without reading anything twice.',
+    lessons: ['tries', 'autocomplete', 'simple-search', 'kmp', 'rolling-hashes', 'suffix-arrays', 'text-problems']
   }
 ];

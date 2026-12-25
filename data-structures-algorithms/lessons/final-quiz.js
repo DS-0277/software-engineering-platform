@@ -107,6 +107,16 @@ print(heapq.heappop(h), heapq.heappop(h))
 `);
   ask(12, 'You need the 10 biggest of a billion numbers that arrive one after the other. What do you keep in memory?', ['All numbers', 'The first 10 numbers', 'A max-heap with a billion items', 'A min-heap with the 10 biggest so far'], 3, 'A new number only has to beat the smallest of the ten.');
   ask(12, 'What does building a heap with heapify cost?', ['<code>O(log n)</code>', '<code>O(n)</code>', '<code>O(n log n)</code>', '<code>O(n²)</code>'], 1, 'Most nodes are near the bottom and sink only a little.');
+  ask(13, 'A trie holds car, card, cat and dog. How many letter nodes does it have?', ['4', '8', '13', '7'], 1, 'c, a, r, d, t for the first three words, and d, o, g for the last one.');
+  ask(13, 'What does this print?', ['<code>0 car</code>', '<code>1 cat</code>', '<code>2 cat</code>', '<code>1 card</code>'], 3, 'In a sorted list, all words with the same beginning stand side by side.', py`
+from bisect import bisect_left
+
+words = ["cab", "car", "card", "cat", "dog"]
+i = bisect_left(words, "car")
+print(i, words[i + 1])
+`);
+  ask(13, 'What is the failure table of the pattern <code>abab</code>?', ['<code>[0, 0, 1, 2]</code>', '<code>[0, 1, 2, 3]</code>', '<code>[0, 0, 0, 0]</code>', '<code>[1, 2, 1, 2]</code>'], 0, '<code>aba</code> begins and ends with <code>a</code>, and <code>abab</code> begins and ends with <code>ab</code>.');
+  ask(13, 'One big text never changes, and thousands of people search in it. What do you prepare?', ['A failure table for each search', 'A heap of all letters', 'A suffix array of the text', 'Nothing'], 2, 'Prepare once, then each search needs only <code>O(m log n)</code>.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

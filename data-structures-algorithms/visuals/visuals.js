@@ -110,4 +110,13 @@
   v('top-k', 'The podium', 'podium-3d', 'The podium', 'Six runners, three places. Watch who is asked to leave.');
   v('running-median', 'Two halves', 'balance-heaps', 'Balance the heaps', 'Add numbers and watch the two heaps stay equal.');
   v('heap-problems', 'Signs of a heap', 'heap-patterns', 'Which pattern fits?', 'One heap, a heap of size k, two heaps, or no heap at all?');
+
+  // Chapter 13: Tries and Text Search
+  v('tries', 'Follow the letters', 'signposts-3d', 'Branching signposts', 'Add words one by one. Which part of the path is already there?');
+  v('autocomplete', 'Two steps', 'type-and-watch', 'Type and watch', 'Type a beginning. Each word has a number: how often people look for it.');
+  v('simple-search', 'Slide and compare', 'slide-the-pattern', 'Slide the pattern', 'Choose your own text and pattern. Watch how often a letter is read again.');
+  v('kmp', 'The failure table', 'failure-table-stepper', 'Failure table stepper', 'First build the table, then search. The pointer in the text never moves back.');
+  v('rolling-hashes', 'Like a number with digits', 'sliding-stamp-3d', 'The sliding stamp', 'The stamp prints one number for each window. Watch what leaves and what comes in.');
+  v('suffix-arrays', 'The other way round', 'text-to-suffix-array', 'From a text to a suffix array', 'How "banana" becomes a list of six numbers.');
+  v('text-problems', 'Which one is prepared?', 'which-search', 'Which search fits?', 'Put each job on the right shelf.');
 })();
