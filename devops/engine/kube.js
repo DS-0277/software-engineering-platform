@@ -96,7 +96,7 @@
     if (!m.name && !m.generateName) throw E('', 'error: error when retrieving current configuration of:\nResource: "' + kd[2] + '", Kind=' + o.kind + '\nresource name may not be empty');
     var R = o.kind + (kd[2].indexOf('/') > 0 ? '.' + kd[2].split('/')[0] : '');
     if (m.name && !/^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$/.test(m.name) && !/^(Role|ClusterRole)/.test(o.kind)) throw E('Invalid', 'The ' + o.kind + ' "' + m.name + '" is invalid: metadata.name: Invalid value: "' + m.name + '": a lowercase RFC 1123 subdomain must consist of lower case alphanumeric characters, \'-\' or \'.\', and must start and end with an alphanumeric character');
-    var bad = [], s = o.spec || {}, tpl = o.kind === 'Pod' ? o : o.kind === 'CronJob' ? ((s.jobTemplate || {}).spec || {}).template : s.template;
+    if (/^(SealedSecret|ApplicationSet)$/.test(o.kind)) return; var bad = [], s = o.spec || {}, tpl = o.kind === 'Pod' ? o : o.kind === 'CronJob' ? ((s.jobTemplate || {}).spec || {}).template : s.template;
     if (/^(Deployment|ReplicaSet|StatefulSet|DaemonSet|Rollout)$/.test(o.kind)) {
       if (!s.selector) bad.push('spec.selector: Required value'); if (!s.template && o.kind !== 'Rollout') bad.push('spec.template: Required value');
       else if (s.selector && s.template && !OPS.matches(s.selector, (s.template.metadata || {}).labels)) bad.push('spec.template.metadata.labels: Invalid value: ' + JSON.stringify((s.template.metadata || {}).labels || null) + ': `selector` does not match template `labels`');

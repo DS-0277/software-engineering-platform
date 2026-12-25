@@ -55,6 +55,7 @@
     VolumeSnapshot: [['NAME', 'READYTOUSE', 'SOURCEPVC', 'AGE'], function (k, v) { return [v.metadata.name, String(!!(v.status || {}).readyToUse), v.spec.source.persistentVolumeClaimName, A(k, v)]; }],
     Application: [['NAME', 'SYNC STATUS', 'HEALTH STATUS'], function (k, a) { return [a.metadata.name, (a.status || {}).sync || 'Unknown', (a.status || {}).health || 'Missing']; }], Rollout: [['NAME', 'DESIRED', 'CURRENT', 'UP-TO-DATE', 'AVAILABLE', 'AGE'], function (k, r) { var s = r.status || {}; return [r.metadata.name, r.spec.replicas || 1, s.replicas || 0, s.updated || 0, s.ready || 0, A(k, r)]; }]
   };
+  T.ExternalSecret = [['NAME', 'STORE', 'REFRESH INTERVAL', 'STATUS', 'READY'], function (k, e) { var S = e.status || {}; return [e.metadata.name, e.spec.secretStoreRef.name, e.spec.refreshInterval || '1h', S.ready ? 'SecretSynced' : 'SecretSyncedError', S.ready ? 'True' : 'False']; }]; T.SealedSecret = [['NAME', 'STATUS', 'SYNCED', 'AGE'], function (k, s) { var ok = !!k.get('Secret', s.metadata.namespace, s.metadata.name); return [s.metadata.name, ok ? '' : 'no key could decrypt secret (' + Object.keys(s.spec.encryptedData || {}).join(', ') + ')', ok ? 'True' : 'False', A(k, s)]; }];
   OPS.PRINT = T;
   function img(o, f) { return ((o.spec.template || { spec: {} }).spec.containers || []).map(function (c) { return c[f]; }).join(','); }
   function modes(m) { return (m || []).map(function (x) { return { ReadWriteOnce: 'RWO', ReadOnlyMany: 'ROX', ReadWriteMany: 'RWX', ReadWriteOncePod: 'RWOP' }[x]; }).join(','); }

@@ -109,5 +109,11 @@ window.CHAPTERS = [
     title: 'Helm and Kustomize',
     summary: 'One description, many environments: with templates that you fill in, or with patches that you lay over it.',
     lessons: ['copy-paste-problem', 'first-chart', 'chart-templates', 'sharing-charts', 'kustomize-overlays']
+  },
+  {
+    id: 'gitops',
+    title: 'GitOps and progressive delivery',
+    summary: 'Git says what should be, the cluster fetches it by itself, and a new version has to prove itself before everybody gets it.',
+    lessons: ['gitops-idea', 'argo-cd', 'gitops-repos', 'gitops-secrets', 'automatic-canaries', 'flux-and-choosing']
   }
 ];

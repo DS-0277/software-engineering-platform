@@ -135,4 +135,11 @@
   v('chart-templates', 'Whole blocks: toYaml and nindent', 'fix-the-indent', 'Fix the indent', 'A template with three typical space mistakes. The real Helm tells you when it fits.');
   v('sharing-charts', 'Look inside first', 'chart-review', 'Chart review', 'Six excerpts from strangers\' charts. Harmless, or a reason to say no?');
   v('kustomize-overlays', 'Base and overlay', 'overlay-builder', 'Overlay builder', 'Build the overlay for production, layer by layer. The real Kustomize shows the result.');
+  // Chapter 19
+  v('gitops-idea', 'Four rules', 'ledger-and-dock-3d', 'The ledger and the dock', 'Pushing or fetching? And what happens when somebody quietly moves a crate at night?');
+  v('argo-cd', 'Two traffic lights', 'argo-console', 'The Argo CD console', 'An application, two traffic lights, and a cluster that defends itself.');
+  v('gitops-repos', 'Promoting is a one-line change', 'promote-a-release', 'Promote a release', 'Version 2.0.0 has proved itself in the test environment. Let it walk, step by step, only through Git.');
+  v('gitops-secrets', 'The contradiction', 'secret-approaches-info', 'Three approaches', 'Encrypt it, or only write down where it lies?');
+  v('automatic-canaries', 'Why the normal rollout is not enough', 'test-pier-3d', 'The test pier', 'A new boat first takes ten guests. Who decides whether the others follow? Watch a good and a bad version.');
+  v('flux-and-choosing', 'The other big one', 'argo-or-flux-info', 'Argo CD and Flux side by side', 'The same tasks, two characters. What suits your team?');
 })();

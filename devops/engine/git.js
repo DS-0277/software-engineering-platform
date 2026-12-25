@@ -36,7 +36,7 @@
   function tree(w) { var h = head(w); return h ? w.git.repo.commits[h].tree : {}; }
   function put(w, T) { var g = w.git, old = Object.assign({}, g.index); Object.keys(old).forEach(function (f) { if (T[f] === undefined) delete w.files[g.dir + '/' + f]; }); Object.keys(T).forEach(function (f) { w.files[g.dir + '/' + f] = T[f]; }); g.index = Object.assign({}, T); w.fileStamp = (w.fileStamp || 0) + 1; }
   function moveHead(w, id, why) { var g = w.git; if (g.head) g.repo.refs[g.head] = id; else g.at = id; g.reflog.unshift({ id: id, why: why }); }
-  function commit(w, msg, parents, o) { var g = w.git, c = Object.assign({ msg: msg, at: w.now, n: (w.gitN = (w.gitN || 1000) + 1), author: w.user || 'learner', parents: parents, tree: Object.assign({}, g.index) }, o); return g.repo.add(c); }
+  function commit(w, msg, parents, o) { var g = w.git, c = Object.assign({ msg: msg, at: w.now, n: (w.gitN = (w.gitN || 1000) + 1), author: (g.cfg || {})['user.name'] || w.user || 'learner', parents: parents, tree: Object.assign({}, g.index) }, o); return g.repo.add(c); }
   OPS.onNew(function (w, o) {
     if (!o.git) return; var G = o.git, R = new Repo(G.name || 'harbour/cafe'), files = Object.assign({}, w.files), prev = null, t = {}, first = (G.log || [['Start the café', null]]); w.user = G.user || 'learner';
     w.git = { repo: R, dir: G.dir ? w.path(G.dir) : w.cwd, head: 'main', index: {}, reflog: [], cfg: {} }; var base = {}; Object.keys(files).forEach(function (p) { if (p.indexOf(w.git.dir + '/') === 0 && !/node_modules|\.keep$/.test(p)) base[p.slice(w.git.dir.length + 1)] = files[p]; });
