@@ -160,4 +160,17 @@
   v('clocks', 'NTP and its strata', 'four-times', 'Four times, one result', 'Move the clock and the way. When does the calculation go wrong?');
   v('voice-video', 'Late is as bad as lost', 'call-tuner', 'Tune a call', 'Change the line and the buffer, and see which packets come in time.');
   v('voice-video', 'One stream for many', 'one-for-many', 'One film, many screens', 'Compare three ways, and count the copies on each cable.');
+  // Chapter 20
+  v('attack-surface', 'What you don\'t know, you can\'t protect', 'house-doors-3d', 'A house with many doors', 'Walk around the house once, as a stranger would.');
+  v('access-lists', 'A list, read from the top', 'rule-bench', 'The rule bench', 'Choose a packet and watch it going down the list. Then swap two rules.');
+  v('stateful-firewalls', 'The gatekeeper with a notebook', 'gatehouse-3d', 'The gatehouse', 'See the notebook at work, then what happens without it.');
+  v('stateful-firewalls', 'Zones and "default deny"', 'conn-table', 'Read the notebook', 'Press the buttons, and see which entry appears, and what gets through because of it.');
+  v('local-attacks', 'Behind the firewall, everybody trusts everybody', 'liar-3d', 'The liar on the cable', 'Three tricks, and what the switch can do about them.');
+  v('zero-trust', 'One hall or many rooms', 'rooms-3d', 'Rooms, not one hall', 'The same break-in, in three buildings.');
+  v('zero-trust', 'Zero trust: never trust, always verify', 'zt-gate', 'Would you open the door?', 'Put a request together and see what the gateway decides.');
+  v('who-may-connect', 'A login before the first packet', 'dot1x-talk', 'From the cable to the network', 'Follow a login step by step, once with success, and in three other cases.');
+  v('ddos', 'Too much of everything', 'flood-3d', 'The flood on the line', 'See where the line gets full, and where you have to stand to stop it.');
+  v('ddos', 'Amplification: small question, large answer', 'amp-calc', 'A small question with big consequences', 'Choose a service and see what becomes of the attacker\'s 10 Mbit/s.');
+  v('watching', 'Nobody blocks everything', 'watch-sources', 'Four ways of watching', 'What each one sees, and what it misses.');
+  v('fix-rules', 'First ask, then change', 'rule-triage', 'Who has blocked it?', 'From the complaint to the rule, in seven questions.');
 })();

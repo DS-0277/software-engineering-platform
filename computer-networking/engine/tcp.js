@@ -123,8 +123,8 @@
       const p = pkt.p, c = this.conns.get(p.dp + '|' + pkt.src + '|' + p.sp); if (c && !(c.state === 'TIME_WAIT' && /S/.test(p.flags))) return c.input(p, pkt); if (c) this.conns.delete(c.key);
       const l = this.ports.get(p.dp); if (/R/.test(p.flags)) return;
       if (l && /S/.test(p.flags) && !/A/.test(p.flags) && (!l.addr || l.addr === pkt.dst)) {
-        const half = [...this.conns.values()].filter((x) => x.lp === p.dp && x.state === 'SYN_RCVD').length; if (l.backlog && half >= l.backlog || l.full && l.full()) { this.stack.lose(i, pkt, 'the queue of half-open connections is full'); return; }
-        const n = new Conn(this, pkt.dst, p.dp, pkt.src, p.sp); if (this.cc) n.cc = this.cc; n.rnxt = add(p.seq, 1); n.options(p); n.wnd = p.win; this.conns.set(n.key, n); n.server = l; if (l.synTries) n.synTries = l.synTries; n.onopen = () => l.fn(n); n.go('SYN_RCVD'); n.syn(true); return;
+        const half = [...this.conns.values()].filter((x) => x.lp === p.dp && x.state === 'SYN_RCVD').length; const most = this.maxHalf || l.backlog, over = most && half >= most; if (over && this.cookies === false || l.full && l.full()) { this.stack.lose(i, pkt, 'the queue of half-open connections is full'); return; }
+        const n = new Conn(this, pkt.dst, p.dp, pkt.src, p.sp); if (this.cc) n.cc = this.cc; n.rnxt = add(p.seq, 1); n.options(p); n.wnd = p.win; this.conns.set(n.key, n); n.server = l; if (l.synTries) n.synTries = l.synTries; n.onopen = () => l.fn(n); n.go('SYN_RCVD'); n.syn(true); if (over) this.net.after(3000, () => { if (n.state === 'SYN_RCVD') { this.net.cancel(n.timer); this.conns.delete(n.key); } }, true); /* a SYN cookie: nothing is kept in memory */ return;
       }
       // nobody listens here
       const q = /A/.test(p.flags) ? { flags: 'R', seq: p.ack, ack: 0 } : { flags: 'RA', seq: 0, ack: add(p.seq, p.data.length + (/[SF]/.test(p.flags) ? 1 : 0)) }; this.stack.send({ dst: pkt.src, proto: 'tcp', df: true, p: Object.assign({ sp: p.dp, dp: p.sp, win: 0, data: '' }, q) }, { src: pkt.dst });

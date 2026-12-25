@@ -115,5 +115,11 @@ window.CHAPTERS = [
     title: 'Mail, files, time and voice',
     summary: 'The services behind everyday work, each with its own way over the network.',
     lessons: ['email', 'email-auth', 'ssh-files', 'clocks', 'voice-video']
+  },
+  {
+    id: 'security',
+    title: 'Network security',
+    summary: 'Who can reach what, and how you keep strangers out without locking yourself out.',
+    lessons: ['attack-surface', 'access-lists', 'stateful-firewalls', 'local-attacks', 'zero-trust', 'who-may-connect', 'ddos', 'watching', 'fix-rules']
   }
 ];
