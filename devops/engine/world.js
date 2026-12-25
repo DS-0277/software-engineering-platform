@@ -125,6 +125,7 @@
     var t = [], i = 0, cur = null, here = [];
     function push() { if (cur) { t.push(cur); cur = null; } }
     function add(s, q) { cur = cur || { w: [] }; cur.w.push({ s: s, q: q }); }
+    function inTest() { for (var n = t.length - 1; n >= 0 && !t[n].op; n--) { var s = t[n].w[0].s; if (s === ']]') return false; if (s === '[[') return true; } return false; }
     while (i < src.length) {
       var c = src[i];
       if (c === '\\' && src[i + 1] === '\n') { i += 2; continue; }
@@ -149,13 +150,14 @@
       }
       if (c === '\\') { add(src[i + 1] || '', 1); i += 2; continue; }
       if (c === '$' && src[i + 1] === '(') { var k2 = close(src, i + 1); add(src.slice(i, k2 + 1), 0); i = k2 + 1; continue; }
-      var m = /^(?:&&|\|\||2>&1|2>\/dev\/null|&>|>>|<<-?|[|;<>&])/.exec(src.slice(i));
-      if (m && !(m[0][0] === '2' && cur)) {
+      var m = /^(?:&&|\|\||2>&1|2>\/dev\/null|1?>&2|&>|>>|<<-?|[|;<>&])/.exec(src.slice(i));
+      if (m && /^(&&|\|\||[<>])$/.test(m[0]) && inTest()) { push(); t.push({ w: [{ s: m[0], q: 1 }] }); i += m[0].length; continue; }
+      if (m && !(/^\d/.test(m[0]) && cur)) {
         push(); i += m[0].length;
         if (m[0].slice(0, 2) === '<<') {
           var h = /^\s*(['"]?)([\w.-]+)\1/.exec(src.slice(i)); if (!h) throw new Err('syntax error near <<');
           i += h[0].length; var ho = { op: '<<', word: h[2], raw: !!h[1], dash: m[0] === '<<-', text: '' }; here.push(ho); t.push(ho);
-        } else t.push({ op: m[0] });
+        } else t.push({ op: m[0] === '1>&2' ? '>&2' : m[0] });
         continue;
       }
       var s = ''; while (i < src.length && !/[\s'"\\|;<>&]/.test(src[i]) && !(src[i] === '$' && src[i + 1] === '(')) s += src[i++];
@@ -166,12 +168,17 @@
   }
   function close(s, i) { var d = 0; for (; i < s.length; i++) { if (s[i] === '(') d++; else if (s[i] === ')' && !--d) return i; } throw new Err('unexpected end of line: a ( is still open'); }
 
+  function sum(s, env) { s = s.replace(/\$?\{?([A-Za-z_]\w*)\}?/g, function (_, k) { return +env[k] || 0; }); if (!/^[\d\s+*\/%()<>=!&|?:.-]*$/.test(s)) throw new Err('syntax error in $(( ))'); return String(Math.trunc(Number(Function('return (' + s + ')')()))); }
+  function cutOff(v, op, pat) { var r = '(' + pat.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, op.length === 2 ? '.*' : '.*?').replace(/\?/g, '.') + ')'; if (op[0] === '#') return v.replace(new RegExp('^' + r), ''); var m = new RegExp('^(' + (op.length === 2 ? '.*?' : '.*') + ')' + r + '$').exec(v); return m ? m[1] : v; }
   P.expand = function (s, env) {
     var w = this;
-    return s.replace(/\$\(((?:[^()]|\([^()]*\))*)\)|\$\{(\w+)(?::-([^}]*))?\}|\$(\w+|\?)/g, function (_, cmd, a, d, b) {
-      if (cmd !== undefined) return w.exec(cmd, env).out.replace(/\n+$/, '');
-      var k = a || b; if (k === '?') return w.last;
-      var v = env[k]; return v === undefined || v === '' ? (d || '') : v;
+    return s.replace(/\$\(\(((?:[^()]|\([^()]*\))*)\)\)|\$\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)|\$\{(#?)(\w+|@)((?::-|:=|:\?|:\+|##?|%%?|\/\/?|:|-)[^}]*)?\}|\$(\w+|[?@#])/g, function (_, calc, cmd, len, a, op, b) {
+      if (calc !== undefined) return sum(calc, env);
+      if (cmd !== undefined) { var r = w.exec(cmd, Object.assign({}, env), null, { pipefail: false }); w.subCode = r.code; return r.out.replace(/\n+$/, ''); }
+      var k = a || b, v = k === '?' ? w.last : env[k], m; if (len) return String(v || '').length;
+      if (op && (m = /^(:-|:=|:\?|:\+|-)([\s\S]*)$/.exec(op))) { if (m[1] === ':+') return v ? w.expand(m[2], env) : ''; if (v !== undefined && v !== '') return v; if (m[1] === ':?') { var x = new Exit(1); x.text = 'bash: ' + k + ': ' + (w.expand(m[2], env) || 'parameter null or not set') + '\n'; throw x; } var d = w.expand(m[2], env); if (m[1] === ':=') env[k] = d; return d; }
+      if (v === undefined) { if (w.nounset && !/^[@#]$/.test(k)) { var u = new Exit(1); u.text = 'bash: ' + k + ': unbound variable\n'; throw u; } v = ''; } v = String(v);
+      if (!op) return v; if (/^[#%]/.test(op)) { m = /^(##?|%%?)([\s\S]*)$/.exec(op); return cutOff(v, m[1], w.expand(m[2], env)); } if (op[0] === '/') { m = /^(\/\/?)([^\/]*)\/?([\s\S]*)$/.exec(op); return m[1] === '//' ? v.split(m[2]).join(m[3]) : v.replace(m[2], function () { return m[3]; }); } m = op.slice(1).split(':'); return v.substr(+m[0] || 0, m[1] === undefined ? undefined : +m[1]);
     }).replace(/\u0001/g, '$');
   };
   P.words = function (tok, env) {
@@ -191,62 +198,93 @@
     return [text];
   };
 
-  // runs a whole script text; out is what the screen shows
-  P.exec = function (src, env, sink) {
-    var w = this, out = '', code = 0;
-    env = env || w.env;
-    var loop = /^([\s\S]*?)(?:^|[;\n])\s*(for\s+(\w+)\s+in\s+([^;\n]*)|while\s+([^;\n]*)|if\s+([^;\n]*))\s*[;\n]\s*(do|then)\s([\s\S]*?)[;\n]\s*(done|fi)\s*(?:;|\n|$)([\s\S]*)$/.exec(src);
-    if (loop && !/<<|\bfor\b|\bwhile\b|\bif\b/.test(loop[1])) {
-      var all = '', r0 = { code: 0 }, run = function (s) { r0 = w.exec(s, env, sink); all += r0.out; return r0.code; };
-      if (loop[1].trim()) run(loop[1]);
-      if (loop[3]) { var ws = [].concat.apply([], lex(loop[4]).filter(function (x) { return x.w; }).map(function (x) { return w.words(x, env); })); ws.forEach(function (v) { env[loop[3]] = v; run(loop[8]); }); }
-      else if (loop[5]) { for (var g = 0; g < 200 && !run(loop[5]); g++) run(loop[8]); r0 = { code: 0 }; }
-      else { var alt = loop[8].split(/[;\n]\s*else\s/); if (!run(loop[6])) run(alt[0]); else { r0 = { code: 0 }; if (alt[1]) run(alt[1]); } }
-      if (loop[10].trim()) run(loop[10]);
-      return { code: r0.code, out: all };
+  // Reading a script: lists of pipelines, with if, for, while, { } and functions inside.
+  function parse(t) {
+    var i = 0;
+    function key(x) { return x && x.w && x.w.length === 1 && !x.w[0].q ? x.w[0].s : ''; }
+    function skip() { while (t[i] && t[i].op === ';') i++; }
+    function need(k) { skip(); if (key(t[i]) !== k) throw new Err('syntax error: `' + k + "' is missing"); i++; }
+    function part() {
+      var k = key(t[i]), n;
+      if (k === 'if') { i++; n = { k: 'if', arms: [], other: null }; for (;;) { var c = list(['then']); need('then'); n.arms.push([c, list(['elif', 'else', 'fi'])]); if (key(t[i]) === 'elif') { i++; continue; } if (key(t[i]) === 'else') { i++; n.other = list(['fi']); } need('fi'); break; } }
+      else if (k === 'while' || k === 'until') { i++; n = { k: 'while', not: k === 'until', cond: list(['do']) }; need('do'); n.body = list(['done']); need('done'); }
+      else if (k === 'for') { i++; n = { k: 'for', name: key(t[i++]), words: [] }; if (key(t[i]) === 'in') { i++; while (t[i] && t[i].w) n.words.push(t[i++]); } need('do'); n.body = list(['done']); need('done'); }
+      else if (k === '{') { i++; n = { k: 'group', body: list(['}']) }; need('}'); }
+      else if (/^[\w-]+\(\)$/.test(k)) { i++; skip(); if (key(t[i]) !== '{') throw new Err('syntax error: a function needs { }'); n = { k: 'fn', name: k.slice(0, -2), body: part() }; return n; }
+      else if (/^(then|do|done|fi|elif|else|\})$/.test(k)) throw new Err('syntax error near unexpected token `' + k + "'");
+      else n = { k: 'cmd' };
+      n.t = []; while (t[i] && (t[i].w || /[<>]/.test(t[i].op))) n.t.push(t[i++]); return n;
     }
+    function list(end) {
+      var L = [], join = ';';
+      for (;;) {
+        skip(); if (!t[i]) { if (end) throw new Err('syntax error: unexpected end of file, `' + end[end.length - 1] + "' is missing"); return L; }
+        if (end && end.indexOf(key(t[i])) >= 0) return L;
+        if (!t[i].w && !/[<>]/.test(t[i].op)) throw new Err('syntax error near unexpected token `' + t[i].op + "'");
+        var p = { pipe: [], join: join, neg: false }; if (key(t[i]) === '!') { p.neg = true; i++; }
+        p.pipe.push(part()); while (t[i] && t[i].op === '|') { i++; skip(); p.pipe.push(part()); }
+        L.push(p); var o = t[i] && t[i].op; join = o === '&&' || o === '||' ? o : ';'; p.next = join; if (o === '&') p.bg = true; if (o) { i++; if (join !== ';') skip(); }
+      }
+    }
+    return list(null);
+  }
+  function Exit(c) { this.exit = c; }
+
+  // runs a whole script text; out is what the screen shows. set -e, -u, -x and pipefail count inside one text.
+  P.exec = function (src, env, sink, S) {
+    var w = this, out = '', code = 0, tree, oldU = w.nounset; env = env || w.env; S = S || {}; w.nounset = S.u;
     function say(s) { out += s; if (sink) sink(s); }
-    var t;
-    try { t = lex(src); } catch (e) { if (!(e instanceof Err)) throw e; say('bash: ' + e.message + '\n'); w.last = 2; return { code: 2, out: out }; }
-    var lists = [], cur = { pipe: [[]], join: ';' };
-    t.forEach(function (x) {
-      if (x.op === '|') cur.pipe.push([]);
-      else if (x.op === ';' || x.op === '&&' || x.op === '||' || x.op === '&') { lists.push(cur); cur = { pipe: [[]], join: x.op === '&' ? ';' : x.op }; if (x.op === '&') lists[lists.length - 1].bg = true; }
-      else cur.pipe[cur.pipe.length - 1].push(x);
-    });
-    lists.push(cur);
-    lists.forEach(function (l) {
-      if (!l.pipe[0].length) return;
-      if ((l.join === '&&' && code) || (l.join === '||' && !code)) return;
-      var input = '', piped = false;
-      l.pipe.forEach(function (part, n) {
-        var last = n === l.pipe.length - 1, toFile = null, append = false, buf = '', args = [], local = env, errToOut = false, errNull = false, errs = '';
-        for (var i = 0; i < part.length; i++) {
-          var x = part[i];
-          if (x.op === '>' || x.op === '>>' || x.op === '&>') { append = x.op === '>>'; toFile = w.words(part[++i] || { w: [{ s: '', q: 1 }] }, env)[0]; if (x.op === '&>') errToOut = true; }
-          else if (x.op === '<') { var f = w.words(part[++i], env)[0]; input = f === '/dev/null' ? '' : w.read(f); if (input === null) { say('bash: ' + f + ': No such file or directory\n'); code = 1; return; } piped = true; }
-          else if (x.op === '<<') { input = x.raw ? x.text : w.expand(x.text, env); piped = true; }
-          else if (x.op === '2>&1') errToOut = true;
-          else if (x.op === '2>/dev/null') errNull = true;
-          else args = args.concat(w.words(x, env));
-        }
-        while (args.length && /^[A-Za-z_]\w*=/.test(args[0])) { var eq = args[0].indexOf('='); if (local === env) local = Object.assign({}, env); local[args[0].slice(0, eq)] = args[0].slice(eq + 1); args.shift(); if (!args.length) { Object.assign(env, local); code = 0; } }
-        if (!args.length) { if (toFile !== null) w.write(toFile, ''); return; }
-        var io = {
-          in: input, piped: piped, env: local, tty: last && toFile === null, bg: l.bg,
-          out: function (s) { buf += s; if (last && toFile === null) say(s); },
-          err: function (s) { if (errNull) return; if (errToOut) io.out(s); else { errs += s; say(s); } }
-        };
-        code = w.command(args, io);
-        if (toFile !== null && toFile !== '/dev/null') {
-          if (w.isDir(toFile) && w.read(toFile) === null) { say('bash: ' + toFile + ': Is a directory\n'); code = 1; }
-          else w.write(toFile, (append ? w.read(toFile) || '' : '') + buf);
-        }
-        input = buf; piped = true;
+    try { tree = parse(lex(src)); } catch (e) { w.nounset = oldU; if (!(e instanceof Err)) throw e; say('bash: ' + e.message + '\n'); w.last = 2; return { code: 2, out: out }; }
+    function list(L, cx, soft) {
+      L.forEach(function (l) {
+        if ((l.join === '&&' && code) || (l.join === '||' && !code)) return;
+        var safe = soft || l.neg || l.next !== ';', input = cx.in, piped = cx.piped, worst = 0;
+        l.pipe.forEach(function (p, n) {
+          var last = n === l.pipe.length - 1, buf = '', c2 = { in: input, h: n ? { v: input } : cx.h, piped: piped, bg: l.bg, tty: last && cx.tty, err: cx.err, out: last ? cx.out : function (s) { buf += s; } };
+          part(p, c2, safe || !last); if (code) worst = code; input = buf; piped = true;
+        });
+        if (S.pipefail && worst) code = worst; if (l.neg) code = code ? 0 : 1; w.last = code;
+        if (code && S.e && !safe) throw new Exit(code);
       });
-      w.last = code;
-    });
-    return { code: code, out: out };
+    }
+    function part(p, cx, soft) {
+      var args = [], file = null, append = false, buf = '', both = false, quiet = false, toErr = false, i, r;
+      if (p.k === 'fn') { (w.fns = w.fns || {})[p.name] = p.body; code = 0; return; }
+      for (i = 0; i < p.t.length; i++) {
+        var x = p.t[i];
+        if (x.op === '>' || x.op === '>>' || x.op === '&>') { append = x.op === '>>'; file = w.words(p.t[++i] || { w: [{ s: '', q: 1 }] }, env)[0]; if (x.op === '&>') both = true; }
+        else if (x.op === '<') { r = w.words(p.t[++i], env)[0]; cx.in = r === '/dev/null' ? '' : w.read(r); cx.h = { v: cx.in }; if (cx.in === null) { cx.err('bash: ' + r + ': No such file or directory\n'); code = 1; return; } cx.piped = true; }
+        else if (x.op === '<<') { cx.in = x.raw ? x.text : w.expand(x.text, env); cx.h = { v: cx.in }; cx.piped = true; }
+        else if (x.op === '2>&1') both = true; else if (x.op === '2>/dev/null') quiet = true; else if (x.op === '>&2') toErr = true;
+        else if (x.w) args = args.concat(w.words(x, env));
+      }
+      var o0 = cx.out, e0 = cx.err, o = file === null ? o0 : function (s) { buf += s; }, er = quiet ? function () {} : both ? o : e0; if (toErr) o = e0;
+      var c3 = { in: cx.in, h: cx.h, piped: cx.piped, bg: cx.bg, tty: cx.tty && file === null, out: o, err: er };
+      if (p.k === 'cmd') simple(args, c3, soft); else block(p, c3, soft);
+      if (file !== null && file !== '/dev/null') { if (w.isDir(file) && w.read(file) === null) { e0('bash: ' + file + ': Is a directory\n'); code = 1; } else w.write(file, (append ? w.read(file) || '' : '') + buf); }
+    }
+    function block(p, cx, soft) {
+      var i;
+      if (p.k === 'group') return list(p.body, cx, soft);
+      if (p.k === 'if') { for (i = 0; i < p.arms.length; i++) { code = 0; list(p.arms[i][0], cx, true); if (!code) return list(p.arms[i][1], cx, soft); } code = 0; if (p.other) list(p.other, cx, soft); return; }
+      if (p.k === 'for') { var ws = [].concat.apply([], p.words.map(function (x) { return w.words(x, env); })); code = 0; ws.some(function (v) { env[p.name] = v; try { list(p.body, cx, soft); } catch (e) { if (e.brk) return e.brk === 'break'; throw e; } }); return; }
+      var last = 0; for (i = 0; i < 500; i++) { code = 0; list(p.cond, cx, true); if (!!code !== p.not) break; try { list(p.body, cx, soft); last = code; } catch (e) { if (!e.brk) throw e; if (e.brk === 'break') break; } } code = last;
+    }
+    function simple(args, cx, soft) {
+      var local = env, a = args[0], eq;
+      while (args.length && /^[A-Za-z_]\w*=/.test(args[0])) { eq = args[0].indexOf('='); if (local === env) local = Object.assign({}, env); local[args[0].slice(0, eq)] = args[0].slice(eq + 1); args.shift(); if (!args.length) { Object.assign(env, local); code = /\$\(/.test(src) && w.subCode || 0; w.subCode = 0; return; } }
+      if (!args.length) { code = 0; return; } a = args[0]; if (S.x) cx.err('+ ' + args.join(' ') + '\n');
+      if (a === 'set') { args.slice(1).forEach(function (f, n) { var on = f[0] === '-'; if (/^[-+]\w*o$/.test(f) && args[n + 2] === 'pipefail') S.pipefail = on; if (/^[-+][a-z]+$/.test(f)) { if (/e/.test(f)) S.e = on; if (/u/.test(f)) w.nounset = S.u = on; if (/x/.test(f)) S.x = on; } }); code = 0; return; }
+      if (a === 'exit') throw new Exit(args[1] === undefined ? w.last || 0 : +args[1] || 0); if (a === 'return') throw { ret: +args[1] || 0 }; if (a === 'break' || a === 'continue') throw { brk: a };
+      if (a === 'export' || a === 'local' || a === 'readonly' || a === 'declare') { args.slice(1).forEach(function (x) { var i = x.indexOf('='); if (i > 0) env[x.slice(0, i)] = x.slice(i + 1); }); code = 0; return; }
+      if (a === 'unset') { args.slice(1).forEach(function (x) { delete env[x]; }); code = 0; return; }
+      if (a === 'read') { var v = args.filter(function (x, i) { return i && x[0] !== '-'; }), nl = cx.h.v.indexOf('\n'), ln = nl < 0 ? cx.h.v : cx.h.v.slice(0, nl); if (!cx.h.v) { code = 1; return; } cx.h.v = nl < 0 ? '' : cx.h.v.slice(nl + 1); var ws = ln.trim().split(/\s+/); v.forEach(function (k, i) { env[k] = v.length === 1 ? ln : i === v.length - 1 ? ws.slice(i).join(' ') : ws[i] || ''; }); code = 0; return; }
+      if (a === 'source' || a === '.') { var t = w.read(args[1]); if (t === null) { cx.err('bash: ' + args[1] + ': No such file or directory\n'); code = 1; return; } list(parse(lex(t)), cx, soft); return; }
+      if (w.fns && w.fns[a] && !cx.noFn) { var keep = {}; ['1', '2', '3', '4', '5', '@', '#'].forEach(function (k, n) { keep[k] = env[k]; if (n < 5) env[k] = args[n + 1]; }); env['@'] = args.slice(1).join(' '); env['#'] = String(args.length - 1); try { part(w.fns[a], cx, soft); } catch (e) { if (e.ret === undefined) throw e; code = e.ret; } Object.assign(env, keep); return; }
+      code = w.command(args, { in: cx.in, piped: cx.piped, env: local, tty: cx.tty, bg: cx.bg, out: cx.out, err: cx.err });
+    }
+    try { list(tree, { in: '', h: { v: '' }, piped: false, tty: true, out: say, err: say }, false); } catch (e) { if (e && e.exit !== undefined) { code = e.exit; if (e.text) say(e.text); } else if (e instanceof Err) { say('bash: ' + e.message + '\n'); code = 2; } else if (!(e && (e.brk || e.ret !== undefined))) { w.nounset = oldU; throw e; } }
+    w.nounset = oldU; w.last = code; return { code: code, out: out };
   };
   P.command = function (args, io) {
     var name = args[0].replace(/^.*\/(?=(?:bash|sh)$)/, ''), fn = CMDS[name];
@@ -290,19 +328,8 @@
   C(['bash', 'sh'], function (a, io, w) {
     var i = 0, x = false; while (/^-/.test(a[i] || '')) { if (a[i] === '-c') { var r0 = w.exec(a[i + 1], io.env); io.out(r0.out); return r0.code; } if (/x/.test(a[i])) x = true; i++; }
     var text = a[i] ? w.read(a[i]) : io.in; if (text === null) OPS.fail('bash: ' + a[i] + ': No such file or directory', 127);
-    var env = Object.assign({}, io.env); a.slice(i).forEach(function (v, k) { env[k] = v; });
-    var strict = /^set -\w*e/m.test(text), code = 0;
-    if (!strict) { var r = w.exec(text, env); io.out(r.out); return r.code; }
-    var lines = text.split('\n'), chunk = '';
-    for (var n = 0; n < lines.length; n++) {
-      chunk += lines[n]; var hd = /<<-?\s*['"]?(\w+)/.exec(lines[n]);
-      if (hd) { while (n + 1 < lines.length) { chunk += '\n' + lines[++n]; if (lines[n].trim() === hd[1]) break; } }
-      if (/\\$/.test(lines[n])) { chunk += '\n'; continue; }
-      if (/^\s*set -/.test(chunk)) { chunk = ''; continue; }
-      if (x && chunk.trim() && chunk[0] !== '#') io.out('+ ' + chunk + '\n');
-      var q = w.exec(chunk, env); io.out(q.out); code = q.code; chunk = ''; if (code) return code;
-    }
-    return code;
+    var env = Object.assign({}, io.env), S = { x: x, e: a.slice(0, i).some(function (f) { return /^-\w*e/.test(f); }) }; a.slice(i).forEach(function (v, k) { env[k] = v; }); env['@'] = a.slice(i + 1).join(' '); env['#'] = String(Math.max(0, a.length - i - 1));
+    var r = w.exec(text, env, null, S); io.out(r.out); return r.code;
   });
   function text(a, io, w, cmd) {
     if (!a.length || a[0] === '-') return io.in;
@@ -466,7 +493,17 @@
   C('seq', function (a, io) { var from = a.length > 1 ? +a[0] : 1, to = +a[a.length - 1], o = ''; for (var i = from; i <= to; i++) o += i + '\n'; io.out(o); });
   C('xargs', function (a, io, w) { return w.command(a.filter(function (x) { return x !== '-n1' && x !== '-r'; }).concat(io.in.trim().split(/\s+/).filter(Boolean)), io); });
   C('tr', function (a, io) { var d = a[0] === '-d'; io.out(d ? io.in.split(a[1] === '\\n' ? '\n' : a[1]).join('') : io.in.split(a[0] === '\\n' ? '\n' : a[0]).join(a[1] === '\\n' ? '\n' : a[1])); });
-  C(['test', '['], function (a, io, w) { if (a[a.length - 1] === ']') a.pop(); if (/^-(eq|ne|gt|lt|ge|le)$/.test(a[1])) { var x = +a[0], y = +a[2]; return { '-eq': x === y, '-ne': x !== y, '-gt': x > y, '-lt': x < y, '-ge': x >= y, '-le': x <= y }[a[1]] ? 0 : 1; } if (a[0] === '-f') return w.read(a[1]) !== null ? 0 : 1; if (a[0] === '-d') return w.isDir(a[1]) ? 0 : 1; if (a[0] === '-n') return a[1] ? 0 : 1; if (a[0] === '-z') return a[1] ? 1 : 0; return a[1] === '!=' ? (a[0] !== a[2] ? 0 : 1) : a[0] === a[2] ? 0 : 1; });
+  C(['test', '[', '[['], function (a, io, w) {
+    if (/^\]\]?$/.test(a[a.length - 1])) a.pop();
+    function one(a) {
+      if (a[0] === '!') return !one(a.slice(1)); var f = w.path(a[1] || ''), x = +a[0], y = +a[2];
+      if (/^-(eq|ne|gt|lt|ge|le)$/.test(a[1])) return { '-eq': x === y, '-ne': x !== y, '-gt': x > y, '-lt': x < y, '-ge': x >= y, '-le': x <= y }[a[1]];
+      if (a.length === 2 || a.length === 1 && /^-\w$/.test(a[0])) switch (a[0]) { case '-f': return w.read(a[1]) !== null; case '-d': return w.isDir(a[1]); case '-e': case '-r': case '-w': return w.read(a[1]) !== null || w.isDir(a[1]); case '-s': return !!w.read(a[1]); case '-x': return w.read(a[1]) !== null && ((w.modes || {})[f] ? /[1357]/.test(w.modes[f]) : /\.sh$/.test(f)); case '-n': return !!a[1]; case '-z': return !a[1]; }
+      if (a.length < 3) return !!a[0]; if (a[1] === '=~') return new RegExp(a[2]).test(a[0]); var same = a[0] === a[2] || (/\*/.test(a[2]) && new RegExp('^' + a[2].replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(a[0])); return a[1] === '!=' ? !same : same;
+    }
+    var ors = [[[]]]; a.forEach(function (x) { if (x === '||' || x === '-o') ors.push([[]]); else if (x === '&&' || x === '-a') ors[ors.length - 1].push([]); else { var L = ors[ors.length - 1]; L[L.length - 1].push(x); } });
+    return ors.some(function (A) { return A.every(one); }) ? 0 : 1;
+  });
   C(['nano', 'vim', 'vi', 'code'], function (a, io) { io.out('Edit files in the tabs above the terminal. They save as you type.\n'); });
   C('sha256sum', function (a, io, w) { a.forEach(function (p) { io.out(OPS.hex(text([p], io, w, 'sha256sum'), 64) + '  ' + p + '\n'); }); });
   C('help', function (a, io) { io.out('Commands in this console:\n  ' + Object.keys(CMDS).sort().join('  ').replace(/(.{70,84}) {2}/g, '$1\n  ') + '\n'); });

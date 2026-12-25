@@ -63,7 +63,7 @@
       gate: ['gate', { x: 1.6, z: -0.2, s: 1, tag: 'port 22', info: ['The SSH server', 'It lets in whoever can solve a riddle made with a public key on its list.'] }],
       srv: ['server', { x: 4.1, z: -0.8, tag: 'web-1', tone: 'teal', info: ['The server', 'Its list of padlocks is the file <code>authorized_keys</code>.'] }],
       note: ['paper', { x: 1.6, y: 1.3, z: 1, vis: 0, info: ['The riddle', 'A fresh one for every login. Listening in on it is useless.'] }],
-      jump: ['t_tower', { x: -0.4, z: -0.6, s: 0.8, tint: 'mustard', vis: 0, tag: 'bastion', info: ['The jump host', 'The only machine with a door to the internet.'] }],
+      jump: ['t_hut', { x: -0.4, z: -0.6, s: 1.2, tint: 'mustard', vis: 0, tag: 'bastion', info: ['The jump host', 'The only machine with a door to the internet.'] }],
       thief: ['cleo', { x: -1, z: 2.4, vis: 0, s: 0.95, ry: 0.8, tag: 'a guessing robot', tone: 'red' }],
       way: ['line', { a: 'you', b: 'gate', vis: 0 }], w1: ['line', { a: 'you', b: 'jump', vis: 0 }], w2: ['line', { a: 'jump', b: 'gate', vis: 0 }]
     },

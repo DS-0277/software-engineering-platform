@@ -25,4 +25,25 @@
   v('fail-safely', 'Bash keeps going', 'line-four-lab', 'What happens when line 4 fails?', 'Switch the safety settings on and off, and watch how far the script runs.');
   v('json-yaml', 'The traps of YAML', 'yaml-trap-lab', 'YAML trap finder', 'Read each snippet and say what the machine will make of it.');
   v('bash-or-python', 'Each tool has its place', 'tool-picker-info', 'Pick the right tool', 'A short path from the job to the tool.');
+  // Chapter 4
+  v('ports', 'An address and a door', 'berths-3d', 'The harbour berths', 'See why a program that works on the server cannot be reached from outside.');
+  v('dns', 'TTL: how long an answer lives', 'dns-move', 'Change a record and wait', 'Move the café to a new server, and watch the old answer linger.');
+  v('reverse-proxy', 'Reading the example', 'nginx-bench', 'Nginx config bench', 'Edit a real-looking Nginx configuration, test it, reload it, and send requests.');
+  v('tls', 'Two promises', 'seal-3d', 'The seal inspector', 'Follow a browser as it checks a certificate, and see three ways in which it fails.');
+  v('firewalls', 'One layer at a time', 'detective', 'Connection detective', 'Four addresses, four different reasons. Find each one with the layer method.');
+  // Chapter 5
+  v('branching', 'Three ways to work', 'tracks-3d', 'Tracks into the main line', 'Send short and long branches into the same main line, and watch what happens.');
+  v('protected-branches', 'main must always work', 'rules-lab', 'Set the branch rules', 'Write a ruleset, send it to GitHub, and see that it really stops you.');
+  v('versions', 'A name for a state', 'next-version-lab', 'Which version comes next?', 'Look at real changes and choose the number.');
+  v('repositories', 'The question', 'repos-info', 'Side by side', 'The same café in one repository and in four.');
+  // Chapter 6
+  v('what-is-ci', 'The two letters', 'inspection-3d', 'The inspection line', 'Send changes through the checks, and see what a red light is good for.');
+  v('first-workflow', 'Jobs know nothing of each other', 'workflow-runner', 'Workflow runner', 'Write a workflow, push it, and read what really happened.');
+  v('test-order', 'A pyramid of checks', 'pyramid-3d', 'The pyramid on the quay', 'Send broken changes through the checks, and see where each one is caught.');
+  v('faster-pipelines', 'One exception', 'shorten-pipeline', 'The 24-minute pipeline', 'Everything runs in one long row. Bring it under ten minutes.');
+  v('sharing-pipelines', 'Across many repositories', 'dry-lab', 'Remove the copy-paste', 'Three jobs, the same four steps in each. Write them once.');
+  v('pipeline-secrets', 'Secrets', 'borrowed-key-3d', 'The borrowed key', 'Compare a password in the drawer with a key that is made for one job and melts afterwards.');
+  v('runners', 'Who does the work?', 'runners-info', 'Which runner?', 'Hosted, large, your own: what each costs and what each asks of you.');
+  v('gitlab-jenkins', 'Reading an old Jenkinsfile', 'translate-lab', 'Translate the pipeline', 'Take a GitHub workflow to GitLab, with the same behaviour.');
+  v('ci-break-fix', 'A method for red pipelines', 'red-1', 'Pipeline 1: the file nobody accepts', 'GitHub does not even start the jobs.');
 })();

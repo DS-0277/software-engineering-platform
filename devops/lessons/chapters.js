@@ -19,5 +19,23 @@ window.CHAPTERS = [
     title: 'Shell scripting',
     summary: 'Turn commands you type into scripts you can trust: variables, decisions, loops, and scripts that fail safely.',
     lessons: ['first-script', 'decisions-loops', 'fail-safely', 'json-yaml', 'bash-or-python']
+  },
+  {
+    id: 'networking',
+    title: 'Networking for operators',
+    summary: 'Ports, names, proxies, certificates and firewalls: just enough networking to find out why something cannot connect.',
+    lessons: ['ports', 'dns', 'reverse-proxy', 'tls', 'firewalls']
+  },
+  {
+    id: 'git-delivery',
+    title: 'Git for delivery teams',
+    summary: 'Branching strategies, protected branches, versions and releases, and one repository or many.',
+    lessons: ['branching', 'protected-branches', 'versions', 'repositories']
+  },
+  {
+    id: 'ci',
+    title: 'CI/CD: continuous integration with GitHub Actions',
+    summary: 'Pipelines that check every change: jobs, tests, speed, shared code, secrets and runners, with a real workflow checker in the page.',
+    lessons: ['what-is-ci', 'first-workflow', 'test-order', 'faster-pipelines', 'sharing-pipelines', 'pipeline-secrets', 'runners', 'gitlab-jenkins', 'ci-break-fix']
   }
 ];
