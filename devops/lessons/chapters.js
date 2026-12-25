@@ -139,5 +139,11 @@ window.CHAPTERS = [
     title: 'Reliability and incidents',
     summary: 'How reliable is reliable enough, who gets up at night, and what makes a bad night useful.',
     lessons: ['slos', 'on-call', 'running-incidents', 'blameless-reviews', 'load-testing', 'chaos-engineering', 'disaster-recovery']
+  },
+  {
+    id: 'supply-chain',
+    title: 'Securing the supply chain',
+    summary: 'Your café is made of a thousand parts that others have built. How to know what is inside, who made it, and what to do when one of them is poisoned.',
+    lessons: ['security-in-pipeline', 'managing-secrets', 'scanning-images', 'sbom-signing', 'pipeline-attacks']
   }
 ];

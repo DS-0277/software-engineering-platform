@@ -90,6 +90,10 @@
   ask(23, 'An incident began five minutes after a release. What do you do first?', ['Look for the cause in the code', 'Write the review', 'Roll back, and check that the guests are being served', 'Add more servers'], 2, 'First make it good again, then understand it.');
   ask(23, 'What does a good chaos experiment begin with?', ['With production, because only that counts', 'With a hypothesis about what the guests will (not) notice', 'With the largest possible failure', 'With a secret'], 1, 'Then you can compare, and learn something in either case.');
   ask(23, 'A backup runs each night and reports success. What is missing?', ['A second program that also reports success', 'More compression', 'Restoring regularly, and counting whether everything is there', 'A faster disk'], 2, 'Only the restore proves the backup.');
+  ask(24, 'A cloud key was in a public commit for ten minutes. What do you do first?', ['Delete the commit from the history', 'Disable the key', 'Wait and see whether something happens', 'Change the file name'], 1, 'Bots are faster than you. Only a disabled key is harmless.');
+  ask(24, '246 findings in an image. Which measure usually removes the most at once?', ['A list of exceptions', 'A smaller base image', 'A different scanner', 'More memory'], 1, 'Compilers and tools that nobody needs bring most of the holes with them.');
+  ask(24, 'What does <code>cosign verify</code> have to know, so that the check is worth something?', ['The size of the image', 'The name of the scanner', 'Whose signature you expect', 'The version of Kubernetes'], 2, 'A valid signature by a stranger is worthless.');
+  ask(24, 'Pinned to a commit number, and still foreign code was running. How?', ['Commit numbers are guessed easily', 'Git calculates them wrongly', 'The number belonged to a commit in a fork, reachable under the original\'s name', 'The tag was longer'], 2, 'An impostor commit. Lockfiles check where it belongs.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

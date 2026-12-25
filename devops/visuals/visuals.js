@@ -174,4 +174,10 @@
   v('load-testing', 'k6', 'raise-the-tide', 'Raise the tide', 'More and more guests. Where does it break, and what do you need for the festival?');
   v('chaos-engineering', 'An experiment, not vandalism', 'planned-storm-3d', 'The planned storm', 'The same storm, once planned and once not.');
   v('disaster-recovery', 'Four ways to recover', 'recovery-plan-dials', 'Recovery plan', 'Choose a way, choose a disaster. Does it fit what the kitchen wants?');
+  // Chapter 24
+  v('security-in-pipeline', 'Four questions first', 'security-stages', 'Checks at each stage', 'What finds what, and where does it stop?');
+  v('managing-secrets', 'Once pushed, always burnt', 'leaked-key', 'Respond to a leaked key', 'It is 09:00. A key of the cloud has been in the repository since last night.');
+  v('scanning-images', 'Sort in four questions', 'triage-report', 'Triage the report', '246 findings in the café\'s image. With three moves, almost everything is gone.');
+  v('sbom-signing', 'Three papers for each crate', 'sealed-crate-3d', 'The sealed crate', 'From the workshop to the ship. Where can somebody exchange the content?');
+  v('pipeline-attacks', 'Three real cases', 'impostor-crate-3d', 'The impostor crate', 'Same number on the crate, and still from the wrong harbour.');
 })();
