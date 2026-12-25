@@ -12,6 +12,17 @@
   ask(1, 'A loop of n rounds contains another loop of n rounds. How often does the inner line run?', ['2 × n times', 'n + 2 times', 'n × n times', 'n times'], 2, 'Loops inside loops multiply. Loops one after the other add.');
   ask(1, 'What is a loop invariant?', ['A fact that is true at the start of every round', 'A variable that may not change', 'The number of rounds', 'A test that runs once at the end'], 0, 'When the last round is over, the fact is still true, and it tells you that the answer is right.');
   ask(1, 'You wrote a fast version of a function. What is the best way to look for mistakes in it?', ['Run it once with a big list', 'Read it aloud', 'Make it even faster', 'Compare it with a slow, simple version on many small random inputs'], 3, 'A disagreement gives you a mistake and a tiny example of it at the same time.');
+  ask(2, 'Which list is ordered from the slowest growth to the fastest?', ['<code>O(n)</code>, <code>O(log n)</code>, <code>O(n²)</code>', '<code>O(1)</code>, <code>O(n log n)</code>, <code>O(n)</code>', '<code>O(log n)</code>, <code>O(n log n)</code>, <code>O(n²)</code>', '<code>O(2ⁿ)</code>, <code>O(n²)</code>, <code>O(n)</code>'], 2, 'Logarithmic, then a little more than linear, then quadratic.');
+  ask(2, 'What does this program print?', ['4', '7', 'None', '2'], 0, 'It prints 4, the first item that appears twice. count is a hidden loop, so the worst case is O(n²).', py`
+def f(items):
+    for x in items:
+        if items.count(x) > 1:
+            return x
+
+print(f([4, 7, 4, 7]))
+`);
+  ask(2, 'A search that halves needs 20 steps for a million items. How many for 4 million?', ['80', '40', '21', '22'], 3, 'Four times as many items are two doublings, so two more steps.');
+  ask(2, '<code>append</code> on a dynamic array is amortized <code>O(1)</code>. What does that mean?', ['A single append can be slow, but many appends together cost a constant amount each', 'Every append takes the same time', 'Appends are only quick for small lists', 'The average over random lists is constant'], 0, 'Moving to a bigger place is expensive but rare.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

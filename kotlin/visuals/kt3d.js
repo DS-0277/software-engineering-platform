@@ -35,6 +35,7 @@
   function script(name) {
     return scripts[name] || (scripts[name] = new Promise(function (ok, no) {
       var s = document.createElement('script');
+      s.async = false;   // parts run in the order asked for, so a course's own can replace shared ones
       s.src = ((window.KT3D_FROM || {})[name] || BASE + 'sets/') + name + '.js'; s.onload = ok; s.onerror = function () { scripts[name] = null; no(new Error('missing ' + name)); };
       document.head.appendChild(s);
     }));
