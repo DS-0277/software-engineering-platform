@@ -133,5 +133,11 @@ window.CHAPTERS = [
     title: 'Capstone Projects',
     summary: 'Six programs from beginning to end: a route planner, a search box, a file compressor, a text comparison, a build system and a maze.',
     lessons: ['cap-routes', 'cap-search', 'cap-compressor', 'cap-compare', 'cap-build', 'cap-maze']
+  },
+  {
+    id: 'interview',
+    title: 'Interview Prep and Final Exam',
+    summary: 'Choose the right structure, see the pattern behind a problem, talk while you think, and find your weak spots before the exam.',
+    lessons: ['choosing-structures', 'recognising-patterns', 'talking-through', 'mock-interviews', 'dsa-review']
   }
 ];

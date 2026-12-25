@@ -199,4 +199,11 @@
   v('cap-compare', 'What we are building', 'play-diff', 'The finished tool', 'Change the text on the right and watch the lines.');
   v('cap-build', 'What we are building', 'play-build', 'The finished build system', 'Change a file, then build. Only the orange parts are made again.');
   v('cap-maze', 'What we are building', 'play-maze', 'The finished maze', 'Make a maze, walk through it with the arrow keys, or let the program show the way.');
+
+  // Chapter 23: Interview Prep and Final Exam
+  v('choosing-structures', 'Ask about the work, not about the data', 'structure-chooser', 'The chooser', 'From the question to the structure, with the cost of each.');
+  v('recognising-patterns', 'Read for signals', 'pattern-finder', 'The pattern finder', 'Read the problem, choose the pattern, and see which words gave it away.');
+  v('talking-through', 'What they want to know', 'interview-plan', 'The 45-minute plan', 'What to do when, and what to say.');
+  v('mock-interviews', 'How to practise', 'interview-room', 'The interview room', 'Take a seat. The clock starts when you are ready.');
+  v('dsa-review', 'Where are your gaps?', 'weak-spots', 'Where are your gaps?', 'One question from each chapter, then a report with links.');
 })();
