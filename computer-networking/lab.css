@@ -115,3 +115,6 @@
 .cn-states { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; } .cn-states span { background: #e4d3ae; border-radius: 9px; padding: 6px 12px; } .cn-states .on { background: #2f7f7a; color: #fdf4e0; font-weight: 700; }
 .cn-talk { margin: 8px 0; } .cn-talk > div { background: #f6ead2; border-radius: 10px; padding: 8px 12px; margin: 4px 30px 4px 0; } .cn-talk > div + div { margin: 4px 0 4px 30px; background: #d5e3c2; } .cn-talk > .bad + .bad, .cn-talk > div.bad { background: #f0cbb8; } .cn-talk b { display: block; font-size: .9em; } .cn-talk code { overflow-wrap: anywhere; background: none; padding: 0; } .cn-talk small { display: block; margin-top: 3px; }
 .cn-air > * { margin-top: 10px; margin-bottom: 0; } .cn-air > :first-child { margin-top: 0; }
+.cn-tap button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 7px; color: inherit; font: inherit; padding: 5px 10px; cursor: pointer; white-space: pre-wrap; overflow-wrap: anywhere; } .cn-tap button:hover { background: #4a3c2e; } .cn-tap button.on { background: #d9862b; color: #2b2118; font-weight: 700; }
+.cn-chip2[data-see="1"] { background: #e9c2a8; } .cn-chip2[data-see="0"] { background: #c9d6ae; }
+.quiz .opt, .opt { overflow-wrap: anywhere; } .opt span:last-child { min-width: 0; }

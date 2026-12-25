@@ -120,4 +120,13 @@
   v('udp-retries', 'Which answer belongs to which question?', 'retry-steps', 'What can get lost', 'Go through the three cases: the question gets lost, the answer gets lost, or the answer is only late.');
   v('many-clients', 'One clerk, one window', 'clerk-3d', 'One clerk, many windows', 'Three customers come at the same time. See how the ticket office works alone, with a clerk per customer, and with one clerk who never waits.');
   v('design-protocol', 'The birch chat, version 1', 'chat-check', 'What does the server answer?', 'Send messages to the chat server, good and bad ones, and watch its state. Can you make it throw you out?');
+  // Chapter 16
+  v('name-tree', 'A name is an address read backwards', 'name-tree-3d', 'The name tree', 'Walk from the root to a name, hand over a branch, and see what happens when a server of a branch is missing.');
+  v('dns-lookup', 'Two kinds of questions', 'lookup-steps', 'One question, many answers', 'Play a lookup: with an empty memory, with a full one, and for a name that doesn\'t exist.');
+  v('dns-records', 'More than addresses', 'record-types', 'What stands behind the name?', 'Choose a task and see which record solves it, how it is written, and the usual trap.');
+  v('dig-nslookup', 'The tool of the trade', 'dig-reader', 'Read the answer', 'Tap on a line of the output to learn what it says, and what it can give away.');
+  v('run-a-zone', 'How the copy gets there', 'zone-copy', 'Primary and secondary', 'Change the zone, with and without a new serial number, and watch what the other server does.');
+  v('dnssec', 'The chain of trust', 'trust-chain-3d', 'The chain of trust', 'Follow the seals from the root to the answer, and see what happens with a false answer, a changed key and a late signature.');
+  v('private-dns', 'A postcard for every website', 'who-sees', 'Who sees your lookups?', 'The same visit to a website, with four kinds of DNS. Who learns what?');
+  v('fix-dns', 'From the client to the source', 'dns-triage', 'From the client to the source', 'Five questions, and what the answers tell you.');
 })();

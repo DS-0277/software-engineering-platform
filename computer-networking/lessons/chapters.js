@@ -91,5 +91,11 @@ window.CHAPTERS = [
     title: 'Network programming in Python',
     summary: 'Write your own clients and servers, and watch the packets that every line of code sends.',
     lessons: ['tcp-client', 'tcp-server', 'framing', 'udp-retries', 'many-clients', 'design-protocol']
+  },
+  {
+    id: 'dns',
+    title: 'DNS',
+    summary: 'How a name becomes an address, who answers for it, and what to do when the answer is wrong.',
+    lessons: ['name-tree', 'dns-lookup', 'dns-records', 'dig-nslookup', 'run-a-zone', 'dnssec', 'private-dns', 'fix-dns']
   }
 ];

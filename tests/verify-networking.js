@@ -51,7 +51,7 @@ async function verifyNetworking(only) {
     if (show === id || show === 'all') console.log(`----- ${id}\n${log}`);
     out.forEach((o) => { if (/^% (Invalid|Incomplete|Ambiguous)|command not found/m.test(o) && !spec.odd) fail(`${id}: the solution types something wrong: ${o.trim().split('\n').slice(0, 4).join(' / ')}`); });
     if (!seen.every(Boolean)) fail(`${id}: the solution misses: ${spec.goals.filter((g, i) => !seen[i]).map((g) => g.t + (g.err ? ' (' + g.err.message + ')' : '')).join(' | ')}${show ? '' : '\n' + log.split('\n').slice(-14).join('\n')}`);
-    times.push([Date.now() - t0, id]);
+    times.push([Date.now() - t0, id]);if (process.env.TIMES) console.log(id, Date.now() - t0);
   };
   const ids = new Set(), listed = new Set(), byId = {}; W.LESSONS.forEach((l) => { if (byId[l.id]) fail('two lessons ' + l.id); byId[l.id] = l; });
   const task = (t) => {

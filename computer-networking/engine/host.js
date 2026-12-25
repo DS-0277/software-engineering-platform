@@ -10,7 +10,9 @@
   class Host extends NET.Dev {
     constructor(n, k, name, o) {
       super(n, k, name, o); this.os = o.os || 'linux'; this.cards = o.cards || (o.wifi !== undefined ? [] : this.os === 'windows' ? ['Ethernet'] : this.os === 'mac' ? ['en0'] : ['eth0']); if (o.wifi !== undefined) this.addPort(this.os === 'windows' ? 'Wi-Fi' : this.os === 'mac' ? 'en0' : 'wlan0', { radio: true }); this.cards.forEach((c) => this.addPort(c));
-      this.files = Object.assign({}, o.files); this.hosts = Object.assign({}, o.hosts); this.set = { dhcp: !!o.dhcp, ip: o.ip || '', gw: o.gw || '', dns: [].concat(o.dns || []), ip6: o.ip6 || '', gw6: o.gw6 || '', auto6: o.auto6 }; if (o.wifi !== undefined) { this.set.wifi = o.wifi || ''; this.set.pass = o.pass || ''; } this.more = o.more || []; this.typed = (o.typed || []).slice(); // lines typed at the command line, gone after a restart
+      this.files = Object.assign({}, o.files); this.hosts = Object.assign({}, o.hosts); // /etc/hosts is a file that programs read and people edit
+      Object.defineProperty(this.files, '/etc/hosts', { configurable: true, get: () => '127.0.0.1\tlocalhost\n' + Object.keys(this.hosts).map((k) => this.hosts[k] + '\t' + k + '\n').join(''), set: (t) => { this.hosts = {}; String(t).split('\n').forEach((l) => { const w = l.replace(/#.*/, '').trim().split(/\s+/); if (w.length > 1) w.slice(1).forEach((x) => { if (x !== 'localhost') this.hosts[x.toLowerCase()] = w[0]; }); }); } });
+      this.set = { dhcp: !!o.dhcp, ip: o.ip || '', gw: o.gw || '', dns: [].concat(o.dns || []), ip6: o.ip6 || '', gw6: o.gw6 || '', auto6: o.auto6 }; if (o.wifi !== undefined) { this.set.wifi = o.wifi || ''; this.set.pass = o.pass || ''; } this.more = o.more || []; this.typed = (o.typed || []).slice(); // lines typed at the command line, gone after a restart
       this.serve = o.serve || {}; this.mtu = o.mtu || 1500;
     }
     start(again) {

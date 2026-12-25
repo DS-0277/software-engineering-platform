@@ -41,6 +41,8 @@
 
     /* sending */
     send(x, dst, p) { p = Object.assign({ v: this.v, rid: this.rid, area: x.area, auth: x.auth }, p); this.dev.stack.send({ dst, proto: 'ospf', ttl: 1, tos: 192, p, bg: p.type === 'hello' }, { iface: x.i, src: this.v === 4 ? undefined : this.dev.stack.ll(x.i) }); }
+    // a hello outside the rhythm, because something has changed; not more often than every 20 ms, or two routers could answer each other forever
+    prompt(x) { const t = this.net.t; if (x.asap) return; if (x.said === undefined || t - x.said >= 20) { x.said = t; return this.hello(x); } x.asap = true; this.net.after(20, () => { x.asap = false; if (x.up && Object.values(this.ifs).includes(x)) { x.said = this.net.t; this.hello(x); } }, true); }
     hello(x) { const mask = this.v === 4 ? x.i.v4[0].len : 0; this.send(x, ALL[this.v], { type: 'hello', mask, hello: x.hello, dead: x.dead, prio: x.prio, pid: this.port(x), stub: !!this.stub(x.area), dr: x.dr, bdr: x.bdr, drIp: this.ipOf(x, x.dr), bdrIp: this.ipOf(x, x.bdr), nbrs: [...x.nbrs.values()].filter((n) => n.state !== 'DOWN').map((n) => n.rid) }); }
     mine(x) { return this.v === 4 ? (x.i.v4[0] || {}).a : this.dev.stack.ll(x.i); }
     ipOf(x, rid) { if (!rid) return null; if (rid === this.rid) return this.mine(x); const n = x.nbrs.get(rid); return n ? n.ip : null; }
@@ -68,7 +70,7 @@
         const C = [...x.nbrs.values()].filter((n) => rank(n.state) >= 2 && n.prio > 0).map((n) => ({ rid: n.rid, prio: n.prio, dr: n.dr, bdr: n.bdr })); if (x.prio > 0) C.push({ rid: this.rid, prio: x.prio, dr: x.dr, bdr: x.bdr }); C.sort((a, b) => b.prio - a.prio || ip.cmp(b.rid, a.rid));
         const no = C.filter((c) => c.dr !== c.rid), b = no.find((c) => c.bdr === c.rid) || no[0], d = C.find((c) => c.dr === c.rid) || b, before = x.state; x.dr = d ? d.rid : null; x.bdr = b && b !== d ? b.rid : null; x.state = x.dr === this.rid ? 'DR' : x.bdr === this.rid ? 'BDR' : 'DROTHER'; if (x.state === before && round === 0 && w0 !== 'WAIT') break;
       }
-      if (was !== [x.dr, x.bdr].join() || w0 !== x.state) { x.nbrs.forEach((n) => this.adjacent(x, n)); this.originate(); this.hello(x); x.next = this.net.t + x.hello * 1000; }
+      if (was !== [x.dr, x.bdr].join() || w0 !== x.state) { x.nbrs.forEach((n) => this.adjacent(x, n)); this.originate(); this.prompt(x); x.next = this.net.t + x.hello * 1000; }
     }
     should(x, n) { return x.kind !== 'BCAST' || x.state === 'DR' || x.state === 'BDR' || n.rid === x.dr || n.rid === x.bdr; }
     adjacent(x, n) { if (rank(n.state) < 2) return; const yes = this.should(x, n) && x.state !== 'WAIT'; if (yes && n.state === '2WAY') { n.master = ip.cmp(this.rid, n.rid) > 0; n.dd = Math.floor(this.net.rand() * 60000) + 1; n.need = new Map(); n.asked = this.net.t; this.set(x, n, 'EXSTART'); this.dbd(x, n, true); } else if (!yes && rank(n.state) > 2) { n.rx.clear(); this.set(x, n, '2WAY', 'AdjOK?'); } }
@@ -81,7 +83,7 @@
       if (p.type === 'hello') {
         if (p.hello !== x.hello || p.dead !== x.dead) return bad('mismatched timers, hello ' + p.hello + ' and dead ' + p.dead + ' there, ' + x.hello + ' and ' + x.dead + ' here'); if (this.v === 4 && x.kind !== 'P2P' && p.mask !== x.i.v4[0].len) return bad('mismatched subnet mask'); if (this.v === 4 && !ip.has(x.i.v4[0].a, x.i.v4[0].len, pkt.src)) return bad('the neighbour is in another subnet'); if (!!p.stub !== !!this.stub(x.area)) return bad('mismatched stub area flag'); x.bad = null;
         let n = x.nbrs.get(p.rid); const fresh = !n; if (!n) x.nbrs.set(p.rid, n = { rid: p.rid, state: 'DOWN', rx: new Map(), at: this.net.t }); const old = [n.prio, n.dr, n.bdr].join(); Object.assign(n, { ip: pkt.src, t: this.net.t, prio: p.prio, pid: p.pid, dr: p.dr, bdr: p.bdr }); if (n.state === 'DOWN') this.set(x, n, 'INIT');
-        const sees = p.nbrs.includes(this.rid); if (!sees) { if (rank(n.state) > 1) { this.set(x, n, 'INIT', '1-Way'); if (x.kind === 'BCAST') this.elect(x); } if (fresh) { this.hello(x); } return; } if (n.state === 'INIT') { this.set(x, n, '2WAY'); if (fresh || true) this.hello(x); if (x.state === 'WAIT') { if (p.dr) { x.dr = p.dr; x.bdr = p.bdr; this.elect(x); } else if (p.bdr === p.rid) this.elect(x); } else if (x.kind === 'BCAST') { if (!x.dr || p.dr === p.rid && x.dr !== p.rid) this.elect(x); } this.adjacent(x, n); }
+        const sees = p.nbrs.includes(this.rid); if (!sees) { if (rank(n.state) > 1) { this.set(x, n, 'INIT', '1-Way'); if (x.kind === 'BCAST') this.elect(x); } if (fresh) { this.prompt(x); } return; } if (n.state === 'INIT') { this.set(x, n, '2WAY'); this.prompt(x); if (x.state === 'WAIT') { if (p.dr) { x.dr = p.dr; x.bdr = p.bdr; this.elect(x); } else if (p.bdr === p.rid) this.elect(x); } else if (x.kind === 'BCAST') { if (!x.dr || p.dr === p.rid && x.dr !== p.rid) this.elect(x); } this.adjacent(x, n); }
         else if (x.kind === 'BCAST' && x.state !== 'WAIT' && old !== [n.prio, n.dr, n.bdr].join()) this.elect(x); else if (x.state === 'WAIT' && (p.dr || p.bdr === p.rid)) { x.dr = p.dr; x.bdr = p.bdr; this.elect(x); } return;
       }
       const n = x.nbrs.get(p.rid); if (!n || rank(n.state) < 2) return; const D = this.area(x.area);
@@ -95,7 +97,7 @@
       if (p.type === 'lsu') {
         const ack = []; p.lsas.forEach((l) => {
           const k = key(l), have = D.get(k); if (n.need && n.need.has(k) && l.seq >= n.need.get(k).seq) n.need.delete(k); if (l.type === 5 && this.stub(x.area)) return; const same = have && have.seq === l.seq; const r = n.rx.get(k); if (r && r.l.seq <= l.seq) n.rx.delete(k); else if (!same || true) ack.push({ type: l.type, id: l.id, adv: l.adv, seq: l.seq, len: NET.lsaLen(l, this.v) }); if (same) return;
-          if (!have || have.seq < l.seq) { if (l.adv === this.rid) { this.catchUp(x.area, l); return; } const c = Object.assign({}, l, { t: this.net.t - (l.gone ? 0 : (l.age || 0) * 1000) }); delete c.age; if (l.gone) D.delete(k); else D.set(k, c); (l.type === 5 ? this.areas().filter((a) => !this.stub(a)) : [x.area]).forEach((a) => { if (a !== x.area) { if (l.gone) this.area(a).delete(k); else this.area(a).set(k, c); } this.flood(a, c, x, n); }); this.later(); } else if (have.seq > l.seq) this.lsu(x, n.ip, [have]);
+          if (!have || have.seq < l.seq) { if (l.adv === this.rid) { if (l.gone && !have) return; this.catchUp(x.area, l); return; } const c = Object.assign({}, l, { t: this.net.t - (l.gone ? 0 : (l.age || 0) * 1000) }); delete c.age; if (l.gone) D.delete(k); else D.set(k, c); (l.type === 5 ? this.areas().filter((a) => !this.stub(a)) : [x.area]).forEach((a) => { if (a !== x.area) { if (l.gone) this.area(a).delete(k); else this.area(a).set(k, c); } this.flood(a, c, x, n); }); this.later(); } else if (have.seq > l.seq) this.lsu(x, n.ip, [have]);
         }); if (ack.length) this.send(x, n.ip, { type: 'ack', heads: ack }); if (n.state === 'LOADING' && !n.need.size) this.set(x, n, 'FULL');
       }
     }
