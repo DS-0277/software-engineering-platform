@@ -62,4 +62,12 @@
   v('v6-getting', 'And DHCPv6?', 'dhcpv6-steps', 'Three ways to an address', 'SLAAC, SLAAC with extra information, and DHCPv6 with a memory.');
   v('v6-plan', 'A plan that explains itself', 'v6-planner', 'Plan with digits', 'Choose the size of your prefix and give the digits a meaning.');
   v('v6-both', 'Two versions that don\'t understand each other', 'two-gauges-3d', 'Two gauges, one station', 'Dual stack, and the station that moves the load from one gauge to the other.');
+  // Chapter 9
+  v('dhcp', 'An address without typing', 'watch-lease', 'Watch a lease', 'Press Enter to give the address back and ask for a new one. Then open the four messages.');
+  v('dhcp-relay', 'A shout that stops at the router', 'relay-steps', 'From shout to letter', 'With a relay, without one, and with a missing pool.');
+  v('nat', 'One address for the whole office', 'relabel-desk-3d', 'The relabelling desk', 'Out, back in, and a packet that nobody has asked for.');
+  v('nat-traversal', 'Two people behind two routers', 'nat-ways', 'Four ways to each other', 'Which one fits when.');
+  v('ping-traceroute', 'How traceroute works', 'trace-steps', 'One step further each time', 'Three packets, three answers, and a router that keeps silent.');
+  v('pmtud', 'A low tunnel on the way', 'low-tunnel-3d', 'The low tunnel', 'With a message, without a message, and with smaller wagons from the start.');
+  v('fix-internet', 'From the inside to the outside', 'internet-triage', 'Five steps to the outside', 'What each step proves, and what is broken when it fails.');
 })();

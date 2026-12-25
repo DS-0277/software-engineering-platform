@@ -32,7 +32,7 @@
   NET.dhcpRelease = function (h) { const L = h.lease; if (L && L.ip) h.stack.send({ dst: L.sid, proto: 'udp', p: { sp: 68, dp: 67, app: { proto: 'dhcp', op: 1, type: 7, xid: L.xid, chaddr: L.i.mac, ciaddr: L.ip, sid: L.sid } } }); h.lease = null; h.net.cancel(h.renew); h.stack.statics = h.stack.statics.filter((r) => r.src !== 'D'); h.stack.setV4(h.main, null); };
   // pools: [{ name, net, len, from, to, router, dns, lease, domain, excluded: [[a, b]], fixed: { mac: ip } }]; the server picks by the network the question came from
   NET.dhcpServer = function (dev, get) {
-    const st = dev.stack, B = {}, n = dev.net; const free = (P, a, mac) => { const x = B[a]; return (!x || x.mac === mac || x.until < n.t) && !st.mine(a) && !(P.excluded || []).some(([f, t]) => ip.cmp(a, f) >= 0 && ip.cmp(a, t) <= 0) && !Object.keys(P.fixed || {}).some((m) => P.fixed[m] === a && m !== mac); };
+    const st = dev.stack, B = {}, n = dev.net; const free = (P, a, mac) => { const x = B[a]; return (!x || x.mac === mac || x.until < n.t) && !st.mine(a) && (P.fixed && P.fixed[mac] === a || !(P.excluded || []).some(([f, t]) => ip.cmp(a, f) >= 0 && ip.cmp(a, t) <= 0)) && !Object.keys(P.fixed || {}).some((m) => P.fixed[m] === a && m !== mac); };
     const api = { bindings: B, stats: { discover: 0, request: 0, empty: 0 } };
     st.udp(67, (pkt, reply, i) => {
       const a = pkt.p.app; if (!a) return; if (a.op === 2) { if (dev.relayBack) dev.relayBack(a, i); return; } const pools = get(); if (!pools.length && dev.relay) return dev.relay(a, i, pkt); const near = a.giaddr && a.giaddr !== '0.0.0.0' ? a.giaddr : a.ciaddr && a.ciaddr !== '0.0.0.0' ? a.ciaddr : (i.v4[0] || {}).a; let P = pools.find((p) => near && ip.has(p.net, p.len, near)); if (!P && dev.relay) return dev.relay(a, i, pkt); if (!P) return;
@@ -134,6 +134,13 @@
   };
 
   /* ---------------- small services */
+  // STUN: "from which address do you see me?"
+  A.stun = {
+    ports: [3478], name: 'STUN',
+    build: (a) => u16(a.a ? 0x0101 : 1) + u16(a.a ? 12 : 0) + u32(0x2112a442) + u32(a.id) + u32(a.id ^ 0x5bd1e995) + u32(~a.id) + (a.a ? u16(0x20) + u16(8) + ch(0, 1) + u16(a.p ^ 0x2112) + ch(...ip.bytes(a.a).map((b, i) => b ^ [0x21, 0x12, 0xa4, 0x42][i])) : ''),
+    tree(w, a, d) { w.layer('stun', 'Session Traversal Utilities for NAT'); w.u16('Message type', 'stun.type', a.a ? 0x0101 : 1, a.a ? 'Binding response' : 'Binding request'); w.u16('Length', '', a.a ? 12 : 0); w.u32('Magic cookie', '', 0x2112a442, '0x2112a442', 'The same in every STUN message.'); w.f('Transaction ID', 'stun.id', strB(u32(a.id) + u32(a.id ^ 0x5bd1e995) + u32(~a.id)), NET.hex(a.id, 8)); if (a.a) w.f('XOR mapped address', 'stun.att.ipv4', strB(u16(0x20) + u16(8) + ch(0, 1) + u16(a.p ^ 0x2112) + ch(...ip.bytes(a.a).map((b, i) => b ^ [0x21, 0x12, 0xa4, 0x42][i]))), a.a + ':' + a.p, 'Slightly scrambled, because some routers rewrite every address that they find.'); d.proto = 'STUN'; d.info = a.a ? 'Binding response: I see you as ' + a.a + ':' + a.p : 'Binding request'; }
+  };
+  S.stun = (h) => { h.stack.udp(3478, (k, reply) => { const a = k.p.app; if (a && a.proto === 'stun' && !a.a) reply('', { proto: 'stun', id: a.id, a: k.src, p: k.p.sp }); }); return { stop: () => h.stack.udpPorts.delete(3478) }; };
   S.echo = (h, o) => { const p = (o && o.port) || 7; h.stack.udp(p, (k, reply) => reply(k.p.data)); h.stack.tcp.listen(p, (c) => { c.ondata = (d) => c.send(d); c.onend = () => c.close(); }); return { stop() { h.stack.udpPorts.delete(p); h.stack.tcp.unlisten(p); } }; };
   S.tcp = (h, o) => { const L = [].concat(o.ports || o); L.forEach((p) => h.stack.tcp.listen(p, (c) => { c.onend = () => c.close(); })); return { stop: () => L.forEach((p) => h.stack.tcp.unlisten(p)) }; };
   S.iperf = (h) => { h.stack.tcp.listen(5201, (c) => { c.ondata = () => {}; c.onend = () => c.close(); }); return { stop: () => h.stack.tcp.unlisten(5201) }; };

@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'IPv6',
     summary: 'New addresses, neighbours without ARP, addresses that devices build themselves, and living with both versions.',
     lessons: ['why-ipv6', 'v6-kinds', 'v6-neighbours', 'v6-getting', 'v6-plan', 'v6-both']
+  },
+  {
+    id: 'dhcp-nat-icmp',
+    title: 'DHCP, NAT and ICMP',
+    summary: 'How addresses are handed out and translated, and what the network tells you when something goes wrong.',
+    lessons: ['dhcp', 'dhcp-relay', 'nat', 'nat-traversal', 'ping-traceroute', 'pmtud', 'fix-internet']
   }
 ];

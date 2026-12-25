@@ -35,6 +35,10 @@
   ask(8, 'A company network has IPv6 only for some devices. Phones with Android never get an address. The router sets the M flag, and a DHCPv6 server runs. What is the cause?', ['The phones are too old', 'The prefix is too long', 'Android expects SLAAC and doesn\'t get its address from DHCPv6', 'The DNS server is missing'], 2, 'Offer SLAAC as well, and the phones build their own address.');
   ask(8, 'Which ICMPv6 message tells hosts the prefix and the way out?', ['Neighbour solicitation', 'Echo reply', 'Router advertisement', 'Redirect'], 2, 'Routers send it regularly and when a host asks for it.');
   ask(8, 'A provider gives a branch office the prefix /56. How many separate networks can it build?', ['56', '128', '256', '65,536'], 2, 'Eight bits between /56 and /64.');
+  ask(9, 'A DHCP server is in another network than the clients. What does the router of the clients need?', ['A second address', 'NAT', 'A relay (ip helper-address) towards the server', 'A static ARP entry'], 2, 'It passes on the Discover as a normal packet.');
+  ask(9, 'Ten computers share one public address. How are the answers told apart?', ['By the time', 'By the port number in the translation table', 'By the MAC address', 'By the length of the packets'], 1, 'Port address translation, also called overload.');
+  ask(9, 'SSH over a VPN works until a long text is shown. Then the window freezes. What is the likely cause?', ['Wrong password', 'DNS', 'Packets that are too big for the tunnel, and a blocked ICMP message', 'A missing gateway'], 2, 'Small packets pass, big ones get lost.');
+  ask(9, 'In a traceroute, line 4 shows only stars, but lines 5 to 8 answer. What does this mean?', ['The connection is broken at hop 4', 'Hop 4 is a switch', 'The router at hop 4 passes packets on but doesn\'t answer such questions', 'The target is hop 4'], 2, 'If later hops answer, the packets got through.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

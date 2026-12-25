@@ -68,6 +68,9 @@
   /* the two doors every packet goes through */
   NET.Managed.prototype.hookIn = function (i, pkt, f) { let r = guard(this, i, pkt, 'in'); if (r) return r; for (const h of IOS.hooksIn) { r = h(this, i, pkt, f); if (typeof r === 'string' || r === true) return r; if (r) pkt = r; } return i.ic && i.ic.nat === 'outside' && pkt.v === 4 ? inward(this, pkt) : pkt; };
   NET.Managed.prototype.hookOut = function (i, pkt, from) { if (i.ic && i.ic.nat === 'outside' && pkt.v === 4 && (!from || from.ic && from.ic.nat === 'inside')) { const q = from ? outward(this, pkt, i) : pkt; if (typeof q === 'string') return q; pkt = q; } const r = from && guard(this, i, pkt, 'out'); if (r) return r; for (const h of IOS.hooksOut) { const y = h(this, i, pkt, from); if (typeof y === 'string' || y === true) return y; if (y) pkt = y; } return pkt; }; IOS.hooksIn = []; IOS.hooksOut = [];
+  // make both ends of a TCP connection agree on smaller pieces
+  cmd('if subif', 'ip tcp adjust-mss <500-1460>', (x, a, no) => { x.ic.mss = no ? 0 : a[0]; }, 'Largest TCP piece through this interface'); IOS.ifconf((d, ic, W) => { if (ic.mss) W('ip tcp adjust-mss ' + ic.mss); });
+  const clamp = (d, i, k) => (i.ic && i.ic.mss && k.proto === 'tcp' && k.p && /S/.test(k.p.flags) && k.p.mss > i.ic.mss ? Object.assign({}, k, { p: Object.assign({}, k.p, { mss: i.ic.mss }) }) : null); IOS.hooksIn.push(clamp); IOS.hooksOut.push(clamp);
 
   /* ================================================= DHCP server and relay */
   const dh = (C) => (C.dhcp = C.dhcp || { pools: {}, excluded: [] }); IOS.mode('dhcp', '(dhcp-config)#', 'conf'); IOS.sub('dhcp');
