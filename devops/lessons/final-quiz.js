@@ -75,6 +75,9 @@
   ask(19, 'In Argo CD, an application shows <code>OutOfSync</code> and <code>Healthy</code>. What is the case?', ['It works, but it differs from what is in Git', 'It is broken', 'Git cannot be reached', 'It has just been deleted'], 0, 'Somebody changed something by hand, or a new commit has not been applied yet.');
   ask(19, 'How does a tested version get from staging to production?', ['It is built again with other settings', 'By <code>kubectl set image</code>', 'The same image; its number is entered for production in a pull request', 'By merging the branch staging into prod'], 2, 'Built once, promoted several times.');
   ask(19, 'What decides whether an automatic canary may go on?', ['The time alone', 'The number of pods', 'The person who wrote it', 'Conditions on metrics of the new version'], 3, 'And it goes back by itself when they are not met.');
+  ask(20, 'A plan shows <code>harbour_database.orders must be replaced</code>. What do you do?', ['Stop, and find the field that forces the replacement', 'Apply it, the data will be moved', 'Delete the state', 'Run <code>tofu init</code> again'], 0, 'Replacing means deleting. The data would be gone.');
+  ask(20, 'Where are passwords that you pass to a resource readable?', ['Nowhere, OpenTofu hides them', 'In the state, unless it is encrypted or the value is ephemeral', 'In the lock file', 'Only in the memory of the cloud'], 1, '<code>sensitive</code> only hides them in the output.');
+  ask(20, 'Which command do you run at night to discover changes made by hand?', ['<code>tofu destroy</code>', '<code>tofu fmt</code>', '<code>tofu init -upgrade</code>', '<code>tofu plan -detailed-exitcode</code>'], 3, 'Code 2 means: reality and description differ.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

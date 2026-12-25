@@ -115,5 +115,11 @@ window.CHAPTERS = [
     title: 'GitOps and progressive delivery',
     summary: 'Git says what should be, the cluster fetches it by itself, and a new version has to prove itself before everybody gets it.',
     lessons: ['gitops-idea', 'argo-cd', 'gitops-repos', 'gitops-secrets', 'automatic-canaries', 'flux-and-choosing']
+  },
+  {
+    id: 'infrastructure-as-code',
+    title: 'Infrastructure as code',
+    summary: 'Networks, servers and databases described in files: planned, reviewed, repeated, and never again clicked together by hand.',
+    lessons: ['clicking-to-code', 'first-configuration', 'tofu-expressions', 'tofu-state', 'tofu-modules', 'safe-changes', 'tofu-pipelines', 'tofu-tests', 'iac-tools', 'tofu-break-fix']
   }
 ];

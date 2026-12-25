@@ -142,4 +142,15 @@
   v('gitops-secrets', 'The contradiction', 'secret-approaches-info', 'Three approaches', 'Encrypt it, or only write down where it lies?');
   v('automatic-canaries', 'Why the normal rollout is not enough', 'test-pier-3d', 'The test pier', 'A new boat first takes ten guests. Who decides whether the others follow? Watch a good and a bad version.');
   v('flux-and-choosing', 'The other big one', 'argo-or-flux-info', 'Argo CD and Flux side by side', 'The same tasks, two characters. What suits your team?');
+  // Chapter 20
+  v('clicking-to-code', 'Say what should exist', 'harbour-blueprint-3d', 'The harbour blueprint', 'Two harbours, set up by hand. Then two from one blueprint. What happens when a storm takes one of them?');
+  v('first-configuration', 'The four commands', 'plan-and-apply-bench', 'Plan and apply bench', 'Describe, plan, apply. And then the experiment: what does the same command do a second time?');
+  v('tofu-expressions', 'Several of the same kind', 'expression-bench', 'Expression bench', 'Ask OpenTofu for a value before you build something with it.');
+  v('tofu-state', 'Why there is a register', 'harbour-register-3d', 'The harbour register', 'The code says "one boat". The register says which one. What happens when two people write in it at the same time, or when a page is missing?');
+  v('tofu-modules', 'When a module is too much', 'extract-a-module', 'Extract a module', 'Two services, twice the same text. Pull it out, without a single server being rebuilt.');
+  v('safe-changes', 'Reading a plan, from the bottom to the top', 'spot-the-disaster', 'Spot the disaster in the plan', 'Six plans are waiting for your approval. Some of them must not go through.');
+  v('tofu-pipelines', 'Separate, so that a mistake stays small', 'three-harbours-3d', 'Three harbours, one blueprint', 'A change travels from the pull request through three harbours. And at night, somebody goes round and compares.');
+  v('tofu-tests', 'Not just before, but always', 'write-the-test', 'Write the test', 'The code looks harmless. Your tests are to find out which two promises it does not keep.');
+  v('iac-tools', 'How one became two', 'iac-tools-info', 'Tools compared', 'Language, state, licence: what is different, and which question leads to which tool.');
+  v('tofu-break-fix', 'First look, then act', 'five-tickets', 'Ticket 1: "Locked since yesterday"', 'A pipeline crashed in the middle of its work. Now nobody gets any further.');
 })();
