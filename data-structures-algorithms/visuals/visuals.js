@@ -94,4 +94,20 @@
   v('delete-from-tree', 'Three cases', 'delete-stepper', 'The delete stepper', 'Choose any key and see which case it is.');
   v('ancestors-rebuild', 'Rebuild a tree from two lists', 'rebuild-tree', 'Rebuild from two lists', 'Watch how the preorder names the root and the inorder splits the rest.');
   v('tree-problems', 'Four questions', 'which-traversal', 'Which traversal?', 'Match each task with the walk that fits.');
+
+  // Chapter 11: Balanced Trees
+  v('trees-go-wrong', 'The order decides', 'leaning-tree-3d', 'The leaning tree', 'The same keys in two different orders.');
+  v('rotations-avl', 'The rotation', 'rotate-it-back', 'Rotate it back', 'Add keys and choose the right rotation when the tree leans.');
+  v('red-black', 'The rules', 'colour-checker', 'The colour checker', 'Click a node to change its colour until all rules are kept.');
+  v('b-trees', 'Steps that cost a lot', 'wide-cabinet-3d', 'The wide cabinet', 'Each drawer holds many cards. Three pulls are enough for millions.');
+  v('skip-lists', 'Express lanes', 'express-lanes-3d', 'The express lanes', 'Find 45 with a few hops.');
+  v('choose-ordered', 'The four questions', 'ordered-compared', 'Ordered structures compared');
+
+  // Chapter 12: Heaps and Priority Queues
+  v('binary-heap', 'The rule', 'urgent-parcels-3d', 'Urgent parcels rise', 'Add a parcel and watch it climb. Then take the top one.');
+  v('build-heap', 'From the bottom up', 'heapify-stepper', 'The heapify stepper', 'Start in the middle of the list and go backwards.');
+  v('heapsort', 'The idea', 'heap-and-array', 'Heap and array together', 'The same data as a tree and as a list. The green part is finished.');
+  v('top-k', 'The podium', 'podium-3d', 'The podium', 'Six runners, three places. Watch who is asked to leave.');
+  v('running-median', 'Two halves', 'balance-heaps', 'Balance the heaps', 'Add numbers and watch the two heaps stay equal.');
+  v('heap-problems', 'Signs of a heap', 'heap-patterns', 'Which pattern fits?', 'One heap, a heap of size k, two heaps, or no heap at all?');
 })();

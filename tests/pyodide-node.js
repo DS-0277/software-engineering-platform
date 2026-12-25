@@ -23,6 +23,8 @@ async function startPython() {
   }
   const { loadPyodide } = require(path.join(dir, 'pyodide.js'));
   const py = await loadPyodide({ indexURL: dir + path.sep, stdout: () => {}, stderr: () => {} });
+  const runner = fs.readFileSync(path.join(root, 'python', 'pyrunner.js'), 'utf8');   // the same protection against a full stack as in the browser
+  new Function('py', 'var SAFE_CALLS = 1200;' + runner.match(/function guardStack[\s\S]*?\n    }\n/)[0] + 'guardStack(py);')(py);
   py.runPython(ctx.window.PY_SANDBOX);
   const sandbox = py.globals.get('_sandbox_run');
   py.globals.get('_sandbox_set_limit')(10);   // stop runaway code after 10 s

@@ -44,3 +44,4 @@
 .kl-pick.mono { white-space: pre-wrap; }
 .al-race { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; }
 .k3-pop span b, .k3-card span b { display: inline; font-size: inherit; margin: 0; }
+.al-node.rb-red { fill: #b3382a; stroke: #7d2217; } .al-node.rb-black { fill: #33281f; stroke: #1d1611; } .al-nt.rb-red, .al-nt.rb-black { fill: #fff3e6; }

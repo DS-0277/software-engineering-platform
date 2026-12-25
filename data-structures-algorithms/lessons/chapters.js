@@ -61,5 +61,17 @@ window.CHAPTERS = [
     title: 'Trees',
     summary: 'Data with branches: families, folders, menus, web pages. You learn to walk through them and to search in them.',
     lessons: ['what-is-a-tree', 'depth-first', 'level-order', 'tree-problems-method', 'search-trees', 'delete-from-tree', 'ancestors-rebuild', 'tree-problems']
+  },
+  {
+    id: 'balanced-trees',
+    title: 'Balanced Trees',
+    summary: 'Trees that never become a long chain. You see how AVL trees, red-black trees, B-trees and skip lists keep every search short.',
+    lessons: ['trees-go-wrong', 'rotations-avl', 'red-black', 'b-trees', 'skip-lists', 'choose-ordered']
+  },
+  {
+    id: 'heaps',
+    title: 'Heaps and Priority Queues',
+    summary: 'The most urgent parcel first. A heap keeps only as much order as it needs, and that makes it quick.',
+    lessons: ['binary-heap', 'build-heap', 'heapsort', 'top-k', 'running-median', 'heap-problems']
   }
 ];

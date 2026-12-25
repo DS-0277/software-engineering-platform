@@ -68,7 +68,7 @@
 
   /* ---- everything below this function runs inside the worker ---- */
   function workerMain() {
-    var sandbox = null;
+    var sandbox = null, SAFE_CALLS = 1200;
     self.onmessage = function (e) {
       var m = e.data;
       if (m.type === 'init') {
@@ -84,6 +84,19 @@
         self.postMessage({ type: 'result', id: m.id, result: out });
       }
     };
+    // CPython frees long chains of objects (a linked list with thousands of nodes) step by step only after
+    // 10,000 nested calls, but a browser's stack is full long before that. Python keeps the calls that are
+    // left in a number right behind its recursion limit; a smaller number there makes it switch in time.
+    function guardStack(py) {
+      var MARK = 98765, limit = py.runPython('import sys; _l = sys.getrecursionlimit(); sys.setrecursionlimit(' + MARK + '); _l');
+      var h = py._module.HEAP32, found = [];
+      for (var i = h.indexOf(MARK); i >= 0; i = h.indexOf(MARK, i + 1)) {
+        if (h[i - 1] > MARK - 100 && h[i - 1] <= MARK && h[i + 1] > SAFE_CALLS && h[i + 1] <= 20000) found.push(i + 1);
+      }
+      if (found.length === 1) h[found[0]] = SAFE_CALLS;
+      py.runPython('sys.setrecursionlimit(' + limit + '); del _l, sys');
+      return found;
+    }
     function init(m) {
       var files = m.files, urls = {};
       function nameOf(u) { return String(u).split('?')[0].split('/').pop(); }
@@ -111,6 +124,7 @@
       realImport(blobUrl('pyodide.js'));
       return self.loadPyodide({ indexURL: 'https://pyodide.local/', stdout: function () {}, stderr: function () {} })
         .then(function (py) {
+          guardStack(py);
           py.runPython(m.sandbox);
           sandbox = py.globals.get('_sandbox_run');
         });
@@ -130,7 +144,7 @@
           var m = e.data;
           if (m.type === 'ready') { worker = w; ready = true; status('ready'); resolve(w); }
           else if (m.type === 'fatal') { reject(new Error(m.error)); }
-          else if (m.type === 'result' && pending[m.id]) { pending[m.id](m.result); }
+          else if (m.type === 'result' && pending[m.id]) { var broken = /^Python stopped unexpectedly/.test(m.result.error || ''); pending[m.id](m.result); if (broken) restart(); }   // a crashed Python cannot run anything more
         };
         w.onerror = function (e) { reject(new Error(e.message || 'the Python worker failed to start')); };
         w.postMessage({ type: 'init', files: files, sandbox: window.PY_SANDBOX });

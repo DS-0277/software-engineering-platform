@@ -92,6 +92,21 @@ walk((4, (2, None, (3, None, None)), (6, None, None)))
   ask(10, 'A search tree has a million keys and is bushy. About how many steps does one search need?', ['1', '20', '1,000', '500,000'], 1, 'It goes down one level at each step, and there are about 20 levels.');
   ask(10, 'You delete a node with two children from a search tree. What takes its place?', ['Its left child', 'The last leaf', 'The smallest key of its right subtree', 'Nothing, the place stays empty'], 2, 'It is the next bigger key, so the order stays correct.');
   ask(10, 'Which structure turns a depth-first walk into a level-by-level walk?', ['A bigger stack', 'A sorted list', 'A set', 'A queue in place of the stack'], 3, 'The oldest node is visited first, so one level is finished before the next begins.');
+  ask(11, 'You add the keys 1 to 1000 in sorted order to a plain search tree. What is its height?', ['9', '31', '500', '999'], 3, 'Every key goes to the right of the last one, so the tree is a chain.');
+  ask(11, 'What does a rotation keep the same?', ['The height', 'The sorted order of the keys', 'The root', 'The number of leaves'], 1, 'Inorder gives the same list before and after the turn.');
+  ask(11, 'Why do databases prefer B-trees over binary trees?', ['They need no order', 'They use no memory', 'One node fills a disk page, so only a few slow reads are needed', 'They are easier to write'], 2, 'Hundreds of keys per node make the tree very flat.');
+  ask(11, 'How does a skip list stay quick?', ['It rotates nodes', 'It sorts itself every hour', 'It limits the number of keys', 'Random heights build express lanes over the list'], 3, 'On average half of the nodes reach each next lane.');
+  ask(12, 'Which list is a valid min-heap?', ['<code>[5, 3, 8, 1]</code>', '<code>[1, 4, 2, 9, 5]</code>', '<code>[2, 1, 3]</code>', '<code>[1, 6, 2, 5]</code>'], 1, 'Every parent must be at most as big as its children at 2i + 1 and 2i + 2.');
+  ask(12, 'What does this print?', ['<code>5 1</code>', '<code>8 5</code>', '<code>1 2</code>', '<code>2 1</code>'], 2, 'The heap always gives the smallest item first.', py`
+import heapq
+
+h = [5, 1, 8, 3]
+heapq.heapify(h)
+heapq.heappush(h, 2)
+print(heapq.heappop(h), heapq.heappop(h))
+`);
+  ask(12, 'You need the 10 biggest of a billion numbers that arrive one after the other. What do you keep in memory?', ['All numbers', 'The first 10 numbers', 'A max-heap with a billion items', 'A min-heap with the 10 biggest so far'], 3, 'A new number only has to beat the smallest of the ten.');
+  ask(12, 'What does building a heap with heapify cost?', ['<code>O(log n)</code>', '<code>O(n)</code>', '<code>O(n log n)</code>', '<code>O(n²)</code>'], 1, 'Most nodes are near the bottom and sink only a little.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
