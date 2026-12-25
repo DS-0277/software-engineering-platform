@@ -153,6 +153,18 @@ print(groups)
 `);
   ask(15, 'You connect 12 houses with a minimum spanning tree. How many cables?', ['12', '66', '24', '11'], 3, 'One less than the number of houses.');
   ask(15, 'What does Bellman-Ford find that Dijkstra cannot handle?', ['Ways with negative costs', 'Ways in big graphs', 'Ways in trees', 'Ways with equal costs'], 0, 'It relaxes all edges again and again, so an early mistake is corrected.');
+  ask(16, 'Coins 1, 3 and 4. Which amount shows that "the biggest coin first" can be wrong?', ['5', '4', '6', '7'], 2, 'Greedy: 4 + 1 + 1. Better: 3 + 3.');
+  ask(16, 'What does this print?', ['<code>2</code>', '<code>3</code>', '<code>4</code>', '<code>5</code>'], 1, '(2, 3), then (3, 4), then (4, 7). The last one starts at 6 and overlaps.', py`
+requests = [(1, 5), (2, 3), (3, 4), (4, 7), (6, 8)]
+free, count = 0, 0
+for start, end in sorted(requests, key=lambda r: r[1]):
+    if start >= free:
+        count += 1
+        free = end
+print(count)
+`);
+  ask(16, 'In a Huffman tree, the rarest letters stand', ['near the root', 'always on the left', 'in the middle', 'at the deepest places'], 3, 'They are joined first, and every later join pushes them one step down.');
+  ask(16, 'What is the best proof that a greedy rule is <b>wrong</b>?', ['It is slow', 'One input for which another answer is better', 'It needs sorting', 'It has no loop'], 1, 'One counterexample is enough.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

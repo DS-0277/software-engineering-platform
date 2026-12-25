@@ -91,5 +91,11 @@ window.CHAPTERS = [
     title: 'Shortest Paths and Networks',
     summary: 'Roads have lengths, pipes have sizes, and cables cost money. Find the best way, the cheapest net and the biggest flow.',
     lessons: ['dijkstra', 'bellman-ford', 'floyd-warshall', 'a-star', 'union-find', 'spanning-trees', 'max-flow', 'which-graph-algorithm', 'network-problems']
+  },
+  {
+    id: 'greedy',
+    title: 'Greedy Algorithms',
+    summary: 'Take the best step now and never look back. Sometimes that is perfect, and sometimes it is a trap.',
+    lessons: ['greedy-idea', 'exchange-argument', 'intervals', 'huffman', 'greedy-problems']
   }
 ];

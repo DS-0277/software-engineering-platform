@@ -141,4 +141,11 @@
   v('max-flow', 'Find a way, fill it, repeat', 'pipes-3d', 'Water through the pipes', 'Fill way after way. Then see the narrow place that limits everything.');
   v('which-graph-algorithm', 'Ask in this order', 'algorithm-map', 'The map of graph algorithms', 'From the question to the method, with the costs.');
   v('network-problems', 'Before you begin', 'which-graph-method', 'Which algorithm fits?', 'Read the story and choose the method.');
+
+  // Chapter 16: Greedy Algorithms
+  v('greedy-idea', 'A simple idea', 'greedy-or-not', 'Greedy or not?', 'Choose your coins. Greedy is compared with the real best answer.');
+  v('exchange-argument', 'The exchange argument', 'swap-and-compare', 'Swap and compare', 'The proof for the queue at the post office, step by step.');
+  v('intervals', 'The most meetings in one hall', 'meeting-hall-3d', 'The meeting hall', 'Try three rules for the same requests. Which one fits the most meetings?');
+  v('huffman', 'How to build the best tree', 'code-tree-3d', 'Building the code tree', 'Join the two smallest again and again. Then read the codes.');
+  v('greedy-problems', 'Before you trust your rule', 'find-the-counterexample', 'Find the counterexample', 'Each rule sounds good. Which input destroys it?');
 })();
