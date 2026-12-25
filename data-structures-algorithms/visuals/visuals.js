@@ -169,4 +169,12 @@
   v('comparing-texts', 'Edit distance', 'edit-distance-grid', 'The edit distance grid', 'Type two words and watch the table. Then follow the way back.');
   v('more-shapes', 'What can a state be?', 'state-shapes', 'The shapes of states', 'Six kinds of states, and how to recognise them.');
   v('dp-problems', 'Name the state', 'name-the-state', 'Name the state', 'Which sentence describes the box best?');
+
+  // Chapter 19: Bits, Numbers and Chance
+  v('bit-tricks', 'A row of switches', 'switchboard', 'The switchboard', 'Flip the switches and try the tricks on your own number.');
+  v('primes-and-divisors', 'All primes at once', 'sieve-tiles-3d', 'The sieve of tiles', 'Turn over all multiples. What stays is prime.');
+  v('remainders', 'Calculating with a clock', 'clock-arithmetic', 'Clock arithmetic', 'Add, multiply and raise to powers on your own clock.');
+  v('counting', 'Two questions', 'which-count', 'Which count?', 'Two questions lead to one of four formulas.');
+  v('randomness', 'A fair shuffle', 'fair-shuffle', 'Is the shuffle fair?', 'Shuffle thousands of times and compare the bars.');
+  v('bits-problems', 'Before you start', 'which-trick-fits', 'Which trick fits?', 'Sort the problems by the idea that helps.');
 })();

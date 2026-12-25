@@ -109,5 +109,11 @@ window.CHAPTERS = [
     title: 'Dynamic Programming',
     summary: 'Solve each small question once, write the answer down, and build the big answer from the small ones.',
     lessons: ['memoization', 'tabulation', 'dp-method', 'one-dimension', 'grid-dp', 'knapsack', 'longest-increasing', 'comparing-texts', 'more-shapes', 'dp-problems']
+  },
+  {
+    id: 'bits-numbers-chance',
+    title: 'Bits, Numbers and Chance',
+    summary: 'Small tricks with switches, remainders and dice. They make slow programs quick.',
+    lessons: ['bit-tricks', 'primes-and-divisors', 'remainders', 'counting', 'randomness', 'bits-problems']
   }
 ];

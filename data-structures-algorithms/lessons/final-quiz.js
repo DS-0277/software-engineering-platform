@@ -188,6 +188,15 @@ print(ways)
 `);
   ask(18, 'What is the edit distance between "house" and "mouse"?', ['1', '2', '0', '5'], 0, 'One swap: h for m.');
   ask(18, 'One row, each parcel only once. Why do you fill the knapsack row from right to left?', ['It is quicker', 'The van is loaded from the back', 'The weights are sorted', 'So that the numbers you read do not contain this parcel yet'], 3, 'From left to right, the same parcel could be taken several times.');
+  ask(19, 'What does this print?', ['32', '2', '0', '17'], 1, 'Everything that appears twice cancels out.', py`
+left = 0
+for n in [6, 9, 6, 2, 9]:
+    left ^= n
+print(left)
+`);
+  ask(19, 'You test whether 9,999 is a prime. How far must you look?', ['Up to 9,998', 'Up to 5,000', 'Up to 99', 'Up to 10'], 2, 'One of the two factors is never bigger than the root.');
+  ask(19, 'How many multiplications does <code>pow(a, n, m)</code> need for n = 1,000,000,000?', ['About 30 to 60', '1,000,000,000', 'About 31,000', '500,000,000'], 0, 'The exponent is halved in each round.');
+  ask(19, 'In how many ways can you choose 2 of 10 people, if the order does not matter?', ['20', '90', '100', '45'], 3, '10 · 9 / 2.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
