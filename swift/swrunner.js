@@ -16,7 +16,7 @@
   var BASE = here.replace(/[^\/]*$/, '');
   var COMPILE_LIMIT = 45000, RUN_LIMIT = 6000;
   var PARTS = { compiler: 5, linker: 2, libraries: 2 };
-  var worker = null, workerReady = null, ready = false, pending = {}, nextId = 1, listeners = [], chain = Promise.resolve(), blobs = null;
+  var worker = null, workerReady = null, ready = false, pending = {}, nextId = 1, listeners = [], chain = Promise.resolve(), assets = null;
 
   function status(s) { listeners.forEach(function (fn) { try { fn(s); } catch (e) { /* ignore */ } }); }
   function script(file) {
@@ -28,9 +28,9 @@
       document.head.appendChild(s);
     });
   }
-  // the parts as compressed bytes, kept for a restart (a Blob lives outside the page's own memory)
+  // the parts as compressed bytes, kept for a restart. No Blobs: Safari cannot read them in a page opened from disk
   function load() {
-    if (blobs) return Promise.resolve(blobs);
+    if (assets) return Promise.resolve(assets);
     var names = [], done = 0, out = {};
     Object.keys(PARTS).forEach(function (n) { out[n] = []; for (var i = 1; i <= PARTS[n]; i++) names.push([n, i]); });
     return names.reduce(function (p, x) {
@@ -42,9 +42,12 @@
         progress(++done, names.length);
       });
     }, script('swift-wasi.js')).then(function () {
-      blobs = { wasi: window.SW_ASSETS.wasi };
-      Object.keys(PARTS).forEach(function (n) { blobs[n] = new Blob(out[n]); });
-      return blobs;
+      assets = { wasi: window.SW_ASSETS.wasi };
+      Object.keys(PARTS).forEach(function (n) {
+        var all = assets[n] = new Uint8Array(out[n].reduce(function (sum, b) { return sum + b.length; }, 0)), at = 0;
+        out[n].forEach(function (b) { all.set(b, at); at += b.length; });
+      });
+      return assets;
     });
   }
   // the page's "Starting the Swift compiler…" line also says how far it is
@@ -66,7 +69,7 @@
       worker.postMessage(msg);
     });
   }
-  var BOOT = 'var tool;\nfunction gunzip(b) { return new Response(b.stream().pipeThrough(new DecompressionStream("gzip"))); }\n' +
+  var BOOT = 'var tool;\nfunction gunzip(b) { var d = new DecompressionStream("gzip"), w = d.writable.getWriter(); w.write(b).catch(function () {}); w.close().catch(function () {}); return new Response(d.readable); }\n' +
     'function start(m) { var S = (0, eval)("(function () {" + m.assets.wasi + ";return S; })()"); return Promise.all([gunzip(m.assets.compiler).arrayBuffer().then(function (b) { return WebAssembly.compile(b); }), gunzip(m.assets.linker).arrayBuffer().then(function (b) { return WebAssembly.compile(b); }), gunzip(m.assets.libraries).arrayBuffer()])' +
     '.then(function (a) { tool = make(S, { frontend: a[0], linker: a[1], sysroot: new Uint8Array(a[2]) }); }); }\n' +
     'self.onmessage = function (e) { var m = e.data; Promise.resolve().then(function () { return m.type === "start" ? start(m) : tool.compile(m.program); })' +

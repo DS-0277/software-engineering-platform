@@ -210,5 +210,5 @@ print(boat.name, boat.seats ?? 0)`, ['An error: colour is unknown', 'Tern 0', 'A
   all.forEach(place);
   (window.LESSONS || []).forEach(function (l) { (l.quiz || []).forEach(place); });
 
-  window.FINAL_QUIZ = { title: 'Swift Final Exam', summary: all.length + ' questions about the whole course, four from each chapter. Pass with 70% or more.', questions: all };
+  window.FINAL_QUIZ = { title: 'Swift Final Exam', summary: all.length + ' questions about the whole course, four from each of Chapters 1 to 15. Pass with 70% or more.', questions: all };
 })();
