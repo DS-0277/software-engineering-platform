@@ -23,6 +23,20 @@ print(f([4, 7, 4, 7]))
 `);
   ask(2, 'A search that halves needs 20 steps for a million items. How many for 4 million?', ['80', '40', '21', '22'], 3, 'Four times as many items are two doublings, so two more steps.');
   ask(2, '<code>append</code> on a dynamic array is amortized <code>O(1)</code>. What does that mean?', ['A single append can be slow, but many appends together cost a constant amount each', 'Every append takes the same time', 'Appends are only quick for small lists', 'The average over random lists is constant'], 0, 'Moving to a bigger place is expensive but rare.');
+  ask(3, 'Why is reading <code>a[i]</code> in an array O(1)?', ['The array is sorted', 'The processor remembers all items', 'The address of box i can be calculated directly', 'Arrays are short'], 2, 'Start address plus i times the box size.');
+  ask(3, 'You insert at the front of a list with 1,000 items. What happens?', ['Nothing moves', '1,000 items move one place', 'The list is sorted again', '10 items move'], 1, 'Everybody behind the new item has to make room, so it is O(n).');
+  ask(3, '<code>total</code> holds running totals with a 0 in front. What is the sum of positions 3 to 5?', ['<code>total[5] - total[3]</code>', '<code>total[6] - total[3]</code>', '<code>total[5] - total[2]</code>', '<code>total[6] - total[2]</code>'], 1, 'Everything up to and including 5, minus everything before 3.');
+  ask(3, 'What does this program print?', ['5', '3', '6', '9'], 2, 'The best row is 5, -1, 2.', py`
+here = best = 0
+for x in [3, -4, 5, -1, 2]:
+    here = max(x, here + x)
+    best = max(best, here)
+print(best)
+`);
+  ask(4, 'What is slow in a linked list?', ['Adding in front', 'Reaching the item at position i', 'Removing the head', 'Linking two lists when you hold both ends'], 1, 'You have to follow the links from the head.');
+  ask(4, 'You insert X between B and C. Which order is right?', ['<code>B.next = X</code>, then <code>X.next = B.next</code>', '<code>X.next = B.next</code>, then <code>B.next = X</code>', '<code>C.next = X</code>, then <code>X.next = B</code>', 'The order does not matter'], 1, 'Otherwise the way to C is lost.');
+  ask(4, 'What are a slow and a fast pointer good for?', ['Sorting a list', 'Copying a list', 'Finding the middle and finding loops with O(1) memory', 'Adding numbers'], 2, 'Fast takes two steps, slow takes one.');
+  ask(4, 'Array and linked list are both O(n) to walk through. Why is the array usually faster?', ['Neighbours in memory are loaded into the cache together', 'Arrays have fewer items', 'Linked lists are sorted', 'Python stores arrays on the disk'], 0, 'Big-O drops exactly this kind of constant.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

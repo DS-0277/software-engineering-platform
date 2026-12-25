@@ -13,5 +13,17 @@ window.CHAPTERS = [
     title: 'Big-O: How Cost Grows',
     summary: 'How to say what an algorithm costs, how to read it from the code, and how to check it with a clock.',
     lessons: ['growth', 'reading-cost', 'logarithms', 'memory-cost', 'bounds', 'measuring']
+  },
+  {
+    id: 'arrays',
+    title: 'Arrays and Strings',
+    summary: 'How arrays lie in memory, what each operation costs, and five patterns that solve most array problems: prefix sums, two pointers, sliding window, running best and partitioning.',
+    lessons: ['array-memory', 'insert-delete', 'dynamic-arrays', 'grids', 'strings-as-arrays', 'prefix-sums', 'two-pointers', 'sliding-window', 'best-subarray', 'array-problems']
+  },
+  {
+    id: 'linked-lists',
+    title: 'Linked Lists',
+    summary: 'Items that hold on to each other instead of sitting side by side. You build one, turn it round, and find loops in it.',
+    lessons: ['nodes-links', 'insert-delete-nodes', 'doubly-linked', 'reverse-merge', 'fast-slow', 'array-or-list', 'linked-problems']
   }
 ];

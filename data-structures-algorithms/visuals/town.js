@@ -5,6 +5,7 @@
  *   TOWN.wall('c', 6, { x, dx, z, y, first })                          pigeonholes c0.. with their numbers in front
  *   TOWN.tree({ v, l, r } or { v, kids }, { part, w, top, dy, z, y })  a standing tree: actors 'n'+id, lines 'e'+parent+'-'+child
  *   TOWN.map({ A: [x, z] }, [['A', 'B', 4]], { part, tint })           houses 'A' and roads 'A-B' (a weight becomes a small sign 'wA-B')
+ *   TOWN.rails(z)                                                      a railway line across the room
  *   TOWN.all(actors, actors, ...)                                      joins them
  *   TOWN.each(names, state)                                            the same change for several actors, for a step's `do`
  */
@@ -50,5 +51,6 @@
     });
     return out;
   }
-  window.TOWN = { row: row, wall: wall, tree: tree, map: map, all: all, each: each };
+  function rails(z) { var o = {}; [-5, -3, -1, 1, 3, 5].forEach(function (x, i) { o['rail' + i] = ['track', { x: x, z: z }]; }); return o; }
+  window.TOWN = { rails: rails, row: row, wall: wall, tree: tree, map: map, all: all, each: each };
 })();

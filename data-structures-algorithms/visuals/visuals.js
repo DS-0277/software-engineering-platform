@@ -19,4 +19,25 @@
   v('memory-cost', 'Extra space', 'space-map', 'Time and space on one page');
   v('bounds', 'Three ways to ask', 'which-bound', 'Which bound is it?');
   v('measuring', 'Time it with growing inputs', 'timing-bench', 'The timing bench', 'Choose two programs and an input size. Where is the point at which the clever one wins?');
+
+  // Chapter 3: Arrays and Strings
+  v('array-memory', 'A row of equal boxes', 'pigeonholes-3d', 'The wall of pigeonholes', 'Somebody asks what is in box 5. Watch how the clerk finds it without counting.');
+  v('insert-delete', 'Everyone shuffles along', 'shuffle-3d', 'Everyone shuffles along', 'A parcel wants to go into the middle. Then one leaves. Count who has to move.');
+  v('dynamic-arrays', 'The problem with fixed boxes', 'grow-player', 'Watch it grow', 'Append one item after another. Change how much bigger the new place is.');
+  v('grids', 'The four neighbours', 'grid-walker', 'The grid walker', 'Four walks through one grid. Watch the edges move inwards in the spiral.');
+  v('strings-as-arrays', 'Read like a list, change like a copy', 'string-costs', 'The cost of string work');
+  v('prefix-sums', 'The running total', 'range-totals', 'Range totals', 'Choose a range. Two numbers from the running total are enough.');
+  v('two-pointers', 'From both ends', 'two-walkers-3d', 'Two walkers on one street', 'House numbers go up along the street. Find two houses whose numbers add up to 20.');
+  v('sliding-window', 'A window that grows and shrinks', 'window-slider', 'The window slider', 'Type your own word. The window grows on the right and shrinks on the left.');
+  v('best-subarray', 'Is my past worth keeping?', 'running-best', 'The running best', 'Choose your own gains and losses. Watch when the row starts fresh.');
+  v('array-problems', 'How to work on a problem set', 'array-patterns', 'Which pattern fits?', 'Read the task and choose the pattern. You do not have to solve it.');
+
+  // Chapter 4: Linked Lists
+  v('nodes-links', 'A chain instead of a row', 'parcel-train-3d', 'The parcel train', 'Every wagon knows only the wagon behind it. Walk to wagon 3, then put a new one in front.');
+  v('insert-delete-nodes', 'Insert after a node', 'relink-lab', 'Relink the wagons', 'Put wagon X between B and C. Choose the order of the steps.');
+  v('doubly-linked', 'Links in both directions', 'double-train-3d', 'Wagons coupled both ways', 'Take out the wagon in the middle, without starting at the engine.');
+  v('reverse-merge', 'Three names are enough', 'reversal-stepper', 'The reversal stepper', 'Follow the three names through your own list.');
+  v('fast-slow', 'Is there a loop?', 'two-trains-3d', 'Two trains on a loop', 'The red train is twice as fast. See where they meet, and find where the loop begins.');
+  v('array-or-list', 'The table', 'array-vs-list', 'Array and linked list, side by side');
+  v('linked-problems', 'Before you start', 'fix-links', 'Fix the broken links', 'Four programs damaged their list. Find the line that did it.');
 })();
