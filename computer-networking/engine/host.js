@@ -20,7 +20,7 @@
       const s = this.stack = new NET.Stack(this, { forward: false }); this.services = {}; this.dnsCache = {}; this.lease = null; this.dnsFrom = null;
       this.ports.forEach((p) => { p.mtu = this.mtu; const i = s.addIf({ name: p.name, port: p, mac: p.mac, mtu: this.mtu, auto6: this.set.auto6 === true, up: () => p.up && (!p.radio || !!p.joined), out: (f) => p.send(f) }); p.iface = i; }); s.addIf({ name: 'lo', mac: '00:00:00:00:00:00', mtu: 65536, up: () => true, out() {} }); s.forward = !!this.opts.forward; if (this.opts.reno) s.tcp.cc = 'reno';
       if (this.opts.noping) s.noPing = true; if (this.opts.privacy === false) s.privacy = false; this.apply(); Object.keys(this.serve).forEach((k) => { if (NET.services[k]) this.run(k, this.serve[k]); });
-      if (this.typed.length && NET.shell) { const L = this.typed; this.typed = []; const sh = NET.shell(this); L.forEach((l) => sh.exec(l, () => {}, () => {})); }
+      if (this.typed.length && NET.shell) { const L = this.typed; this.typed = []; const sh = NET.shell(this); L.forEach((l) => sh.exec(this.os === 'linux' ? 'sudo ' + l.replace(/^sudo\s+/, '') : l, () => {}, () => {})); }
     }
     stop() { Object.values(this.services || {}).forEach((s) => s && s.stop && s.stop()); this.net.cancel(this.renew); if (this.stack) { this.stack.ifs.forEach((i) => { i.on = false; }); this.stack.tcp.list().forEach((c) => c.net.cancel(c.timer)); } }
     get main() { return this.stack.ifs[0]; }

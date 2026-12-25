@@ -133,5 +133,11 @@ window.CHAPTERS = [
     title: 'Offices, data centres and wide areas',
     summary: 'Networks as a whole: an office with two of everything, a data centre full of equal paths, several lines between sites, and who may go first when it gets tight.',
     lessons: ['office-design', 'data-centres', 'overlays', 'connecting-sites', 'quality-of-service', 'ai-clusters']
+  },
+  {
+    id: 'linux-cloud-mobile',
+    title: 'Linux, cloud, mobile and satellite networks',
+    summary: 'A switch, a router and whole networks inside one Linux machine, the packet\'s way through the kernel, and what lies under a cloud, a mobile network and a satellite line.',
+    lessons: ['linux-networking', 'network-namespaces', 'kernel-path', 'under-the-cloud', 'mobile-networks', 'satellite-networks']
   }
 ];

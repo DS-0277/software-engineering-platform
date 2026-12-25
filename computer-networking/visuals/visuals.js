@@ -194,4 +194,17 @@
   v('quality-of-service', 'Step 3: shape or police', 'shape-police', 'Wait or throw away?', 'The same burst, once shaped and once policed.');
   v('ai-clusters', 'A computer the size of a hall', 'in-step-3d', 'A thousand in step', 'One round of all-reduce, a slow cable, a full switch, and two ways out.');
   v('ai-clusters', 'Ethernet without loss', 'two-brakes', 'Two brakes', 'Several senders, one receiver. Move the marks and see what the queue does.');
+  // Chapter 23
+  v('linux-networking', 'The switch in the workshop is broken', 'linux-roles', 'One box, five jobs', 'The hardware stays the same. Choose a job and see what a packet meets, and which commands make it.');
+  v('linux-networking', 'One command for everything: ip', 'ip-words', 'The words of ip', 'Old and new, side by side.');
+  v('network-namespaces', 'A computer with walls', 'rooms-3d', 'Rooms and cables', 'Two rooms, a cable between them, then a switch for many rooms. And what is missing when one of them can\'t get out.');
+  v('network-namespaces', 'What "docker run" does', 'docker-by-hand', 'docker run, by hand', 'Go step by step: the command behind each one, and what is still missing until then.');
+  v('kernel-path', 'A packet disappears', 'hook-walk', 'Follow the packet', 'Choose a journey and move the packet from station to station.');
+  v('kernel-path', 'eBPF: your own program in the kernel', 'ebpf-road', 'From an idea to the kernel', 'What happens to a small program before it may look at packets.');
+  v('under-the-cloud', 'Rented rails', 'rented-railway-3d', 'The rented railway', 'Two customers with the same addresses in one hall. Follow a wagon, and see what happens when somebody calls out to everybody.');
+  v('under-the-cloud', 'Who is where? Nobody asks, everybody is told', 'cloud-calls', 'Calling and being told', 'The same ping, once in the office and once in the cloud.');
+  v('mobile-networks', 'Dan is on the train', 'mast-to-mast-3d', 'From mast to mast', 'A journey through the cells, a gap in the network, and a phone abroad.');
+  v('mobile-networks', 'Cells', 'band-chooser', 'Far or fast?', 'Three groups of frequencies, one city, one village, one stadium.');
+  v('satellite-networks', 'A boat outside the harbour', 'sky-line-3d', 'The line in the sky', 'Once very high, once very low, and what happens when the satellite sets.');
+  v('satellite-networks', 'Physics decides', 'orbit-calc', 'How long is the way?', 'Move the satellite up and down. The numbers follow from the speed of light alone.');
 })();

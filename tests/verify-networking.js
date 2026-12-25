@@ -56,7 +56,7 @@ async function verifyNetworking(only) {
   const ids = new Set(), listed = new Set(), byId = {}; W.LESSONS.forEach((l) => { if (byId[l.id]) fail('two lessons ' + l.id); byId[l.id] = l; });
   const task = (t) => {
     if (ids.has(t.id)) fail('duplicate id ' + t.id); ids.add(t.id);
-    if (show && show !== 'all' && show !== t.id) return;
+    if (show && show !== 'all' && show !== t.id || process.env.ONLY && !new RegExp(process.env.ONLY).test(t.id)) return;
     if (t.kind === 'net') console_(t.id, t);
     else if (t.kind === 'linux') { n.linux++; if (!t.goals.length || !t.solution.run) fail(t.id + ' is not complete'); }
     else if (t.kind === 'scenario') { n.scenarios++; if (t.type === 'choice' && !t.options[t.answer]) fail(t.id + ': no answer'); if (t.type === 'choice' && new Set(t.options.map((o) => o.text)).size !== t.options.length) fail(t.id + ': same option twice'); }
