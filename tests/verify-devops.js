@@ -100,6 +100,12 @@ async function verifyDevops(only) {
   // the 3D scenes: every part exists, every step moves a known actor
   const props = {}; for (const f of ['kotlin/visuals/sets/props.js', 'dart/visuals/sets/trains.js', 'swift/visuals/sets/boats.js', 'data-structures-algorithms/visuals/sets/parts.js', 'devops/visuals/sets/cargo.js']) { const pc = vm.createContext({}); pc.window = pc; vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), pc); Object.keys(pc.KT_PROPS || {}).forEach((k) => { props[k] = 1; }); }
   // sliders and menus: every goal must be reachable, and none met before anything was moved
+  for (const [name, d] of Object.entries((W.HARBOUR && W.HARBOUR.preview.all) || {})) {
+    if (!d.goals) continue; const at = (f) => { const r = d.build(d, f); return [r, d.goals.map((g) => { try { return !!g[1](r, f); } catch (e) { return false; } })]; };
+    const [, a0] = at(Object.assign({}, d.files)); a0.forEach((x, i) => { if (x) fail(`preview ${name}: goal ${i + 1} is met at the start: ${d.goals[i][0]}`); });
+    const S = [].concat(d.tries || [], d.solution || []), got = d.goals.map(() => false); let last; S.forEach((s) => { const [r, g] = at(Object.assign({}, d.files, s)); last = r; g.forEach((x, i) => { if (x) got[i] = true; }); });
+    if (last && last.error) fail(`preview ${name}: the solution fails: ${last.error}`); got.forEach((x, i) => { if (!x) fail(`preview ${name}: goal ${i + 1} is not reached: ${d.goals[i][0]}`); });
+  }
   for (const [name, d] of Object.entries((W.HARBOUR && W.HARBOUR.dials.all) || {})) {
     const opts = d.controls.map((c) => c.options ? c.options.map((o) => (Array.isArray(o) ? o[0] : o)) : c.min === undefined ? [false, true] : Array.from({ length: Math.floor((c.max - c.min) / (c.step || 1)) + 1 }, (x, i) => +(c.min + i * (c.step || 1)).toFixed(6))), left = new Set((d.goals || []).map((g, i) => i));
     let start = {}; d.controls.forEach((c, i) => { start[c.id] = c.value === undefined ? opts[i][0] : c.value; });

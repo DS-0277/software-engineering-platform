@@ -129,4 +129,10 @@
   v('sick-clusters', 'First question: which half is ill?', 'storm-in-the-tower-3d', 'Storm in the control tower', 'The tower is dark. What still works, what does not? And what happens when a raft sinks?');
   v('operators-crds', 'What makes a good loop', 'write-a-control-loop', 'Write a control loop', 'A script with ten lines becomes a controller. Something is missing. Switch it on, and then try to fool it.');
   v('cluster-break-fix', 'The rules of the night', 'on-call-night', '22:40, call 1', '"Half of our pods are gone, and the other half is crowded."');
+  // Chapter 18
+  v('copy-paste-problem', 'What is really different?', 'templates-or-patches-info', 'Templates or patches?', 'Two answers to the same problem, and when each one fits.');
+  v('first-chart', 'What is in a chart?', 'chart-preview', 'A live preview with the real Helm', 'Change the values, and see at once what Helm makes of it. This is Helm\'s own template engine, running in this page.');
+  v('chart-templates', 'Whole blocks: toYaml and nindent', 'fix-the-indent', 'Fix the indent', 'A template with three typical space mistakes. The real Helm tells you when it fits.');
+  v('sharing-charts', 'Look inside first', 'chart-review', 'Chart review', 'Six excerpts from strangers\' charts. Harmless, or a reason to say no?');
+  v('kustomize-overlays', 'Base and overlay', 'overlay-builder', 'Overlay builder', 'Build the overlay for production, layer by layer. The real Kustomize shows the result.');
 })();

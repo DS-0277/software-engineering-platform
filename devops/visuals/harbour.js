@@ -10,6 +10,8 @@
  *       messages between parts, one at a time
  *   HARBOUR.pick(name, { intro, items: [{ title, code, lang, q, options: [[text, why, right]] }] })
  *       a case to judge: look, choose, learn why
+ *   HARBOUR.preview(name, { intro, tool: 'helm'|'kustomize', dir, release, files: { path: text }, open: path, goals: [[text, fn(r, files)]], solution: { path: text } })
+ *       edit on the left, the real tool answers on the right; r = { text, error, objs }
  *   HARBOUR.each(names, state)       the same change for several actors of a 3D scene
  */
 (function () {
@@ -94,5 +96,35 @@
     });
   }
   pick.all = {};
-  window.HARBOUR = { dials: dials, steps: steps, pick: pick, graph: graph, each: function (names, s) { var o = {}; names.forEach(function (n, i) { o[n] = typeof s === 'function' ? s(n, i) : Object.assign({}, s); }); return o; } };
+  // the real Helm or Kustomize, on every keystroke
+  function build(spec, files) {
+    var r = {}, a; try {
+      if (spec.tool === 'kustomize') { a = window.OPSTOOLS.call('kustomize.build', { files: files, dir: spec.dir }); r.error = a.error; r.text = a.yaml || ''; }
+      else {
+        var v = {}; try { v = window.jsyaml.load(files['values.yaml'] || '') || {}; } catch (e) { return { text: '', objs: [], error: 'cannot load values.yaml: ' + e.reason + ' (line ' + (((e.mark || {}).line || 0) + 1) + ')' }; }
+        a = window.OPSTOOLS.call('helm.render', { files: files, values: [v], name: spec.release || 'cafe', namespace: 'default', revision: 1 }); r.error = a.error; r.text = (a.files || []).map(function (f) { var t = f.text || f.content || ''; return t.trim() ? '# Source: ' + (f.name || f.path) + '\n' + t.replace(/^\s*---\n/, '').replace(/^\n+|\s+$/g, '') + '\n' : ''; }).filter(Boolean).join('---\n');
+      }
+      r.objs = []; if (!r.error) try { window.jsyaml.loadAll(r.text, function (o) { if (o) r.objs.push(o); }); } catch (e) { r.error = 'YAML parse error in the result: ' + e.reason + ' (line ' + (((e.mark || {}).line || 0) + 1) + ')'; r.objs = []; }
+    } catch (e) { r.error = String(e.message || e); r.objs = []; }
+    return r;
+  }
+  function preview(name, spec) {
+    preview.all[name] = spec; spec.build = build;
+    lab(name, function (box) {
+      if (spec.intro) box.appendChild(el('p', { class: 'hb-intro', html: spec.intro })); var g = spec.goals ? goals(spec.goals.map(function (x) { return x[0]; })) : null;
+      var go = el('button', { type: 'button', class: 'btn check', text: '▶ Start the real ' + (spec.tool === 'kustomize' ? 'Kustomize' : 'Helm') }), info = el('span', { class: 'hb-load' }), cover = el('div', { class: 'hb-start' }, [go, info]); box.appendChild(cover);
+      go.onclick = function () { go.disabled = true; info.textContent = 'Loading…'; window.OPSTOOLS.ready(function (p) { info.textContent = 'Loading… ' + Math.round(p * 100) + '%'; }).then(start, function (e) { go.disabled = false; info.textContent = 'That did not work: ' + e.message; }); };
+      function start() {
+        cover.remove(); var files, cur, ed, lz, tabs = el('div', { class: 'hb-tabs' }), pane = el('div', { class: 'hb-ed' }), out = el('pre', { class: 'kl-code hb-res', 'aria-live': 'polite' }), left = el('div', {}, [tabs, pane]), right = el('div', {}, [el('div', { class: 'hb-tabs' }, [el('b', { text: spec.tool === 'kustomize' ? 'kustomize build ' + spec.dir : 'helm template ' + (spec.release || 'cafe') + ' .' })]), out]);
+        box.appendChild(el('div', { class: 'hb-two even' }, [left, right])); if (g) box.appendChild(g);
+        box.appendChild(el('div', { class: 'hb-row' }, [el('button', { type: 'button', class: 'btn small', text: 'Start again', onclick: function () { reset(spec.files); } }), spec.solution ? el('button', { type: 'button', class: 'btn small', text: 'Show solution', onclick: function () { reset(Object.assign({}, spec.files, spec.solution)); } }) : el('span')]));
+        function reset(f) { files = Object.assign({}, f); show(spec.open || Object.keys(files)[0]); render(); }
+        function show(p) { cur = p; tabs.innerHTML = ''; Object.keys(files).forEach(function (f) { tabs.appendChild(el('button', { type: 'button', class: 'oc-tab' + (f === p ? ' on' : ''), text: f, onclick: function () { show(f); } })); }); pane.innerHTML = ''; ed = window.createEditor(pane, { value: files[p], lang: 'yaml', minLines: 16, maxLines: 16, label: p, onChange: function (v) { files[p] = v; clearTimeout(lz); lz = setTimeout(render, 250); } }); }
+        function render() { var r = build(spec, files); out.classList.toggle('bad', !!r.error); if (r.error) out.textContent = r.error; else out.innerHTML = window.highlightCode(r.text, 'yaml'); (spec.goals || []).forEach(function (x, i) { try { if (x[1](r, files)) g.done(i); } catch (e) { } }); }
+        reset(spec.files);
+      }
+    });
+  }
+  preview.all = {};
+  window.HARBOUR = { dials: dials, steps: steps, pick: pick, preview: preview, graph: graph, each: function (names, s) { var o = {}; names.forEach(function (n, i) { o[n] = typeof s === 'function' ? s(n, i) : Object.assign({}, s); }); return o; } };
 })();

@@ -103,5 +103,11 @@ window.CHAPTERS = [
     title: 'Running and fixing a cluster',
     summary: 'Where clusters come from, how they get new versions, and how to find out calmly what is broken, even at three in the morning.',
     lessons: ['cluster-options', 'cluster-upgrades', 'k8s-troubleshooting', 'pods-wont-start', 'sick-clusters', 'operators-crds', 'cluster-break-fix']
+  },
+  {
+    id: 'helm-kustomize',
+    title: 'Helm and Kustomize',
+    summary: 'One description, many environments: with templates that you fill in, or with patches that you lay over it.',
+    lessons: ['copy-paste-problem', 'first-chart', 'chart-templates', 'sharing-charts', 'kustomize-overlays']
   }
 ];
