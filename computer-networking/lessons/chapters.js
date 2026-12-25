@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Routing',
     summary: 'How a router finds the way, how you tell it the way, and how routers tell each other.',
     lessons: ['routing-table', 'router-console', 'static-routes', 'backup-gateway', 'dynamic-routing', 'fix-routing']
+  },
+  {
+    id: 'ospf',
+    title: 'OSPF',
+    summary: 'The routing protocol that most companies use inside their own network.',
+    lessons: ['ospf-map', 'ospf-setup', 'ospf-neighbours', 'ospf-costs', 'fix-ospf']
   }
 ];

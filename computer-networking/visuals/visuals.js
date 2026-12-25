@@ -77,4 +77,10 @@
   v('backup-gateway', 'A gateway may fail', 'second-box-3d', 'The second signal box', 'One is on duty, one listens, and the address moves.');
   v('dynamic-routing', 'Two ways of thinking', 'news-3d', 'News along the line', 'Hearsay, the map, and bad news that runs in circles.');
   v('fix-routing', 'Follow the packet', 'route-triage', 'Follow the packet', 'Which sign points to which fault.');
+  // Chapter 11
+  v('ospf-map', 'Four steps to a full table', 'every-box-draws-3d', 'Every box draws the map', 'From the first hello to the finished map, and what happens when a line breaks.');
+  v('ospf-setup', 'Quiet towards the computers', 'ospf-who', 'Which interfaces take part?', 'Change the line, and see what it does on each interface.');
+  v('ospf-neighbours', 'From the first hello to full', 'ospf-states', 'Step by step to Full', 'A good start, a one-sided one, and one that gets stuck.');
+  v('ospf-costs', 'What does a line cost?', 'cost-map', 'Turn the costs', 'Change the costs, cut a line, and see how the way from R1 to R5 moves.');
+  v('fix-ospf', 'What has to match', 'ospf-triage', 'Why no neighbour?', 'From the sign to the setting.');
 })();

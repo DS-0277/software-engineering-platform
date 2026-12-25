@@ -43,6 +43,10 @@
   ask(10, 'What is the administrative distance?', ['The number of routers on the way', 'How much a router trusts the source of a route', 'The length of the cable', 'The time until a route expires'], 1, 'The smaller, the better: connected 0, static 1, OSPF 110, RIP 120.');
   ask(10, 'Two routers share a virtual gateway address with HSRP. What do the computers notice when the active one fails?', ['They need a new address', 'They have to be restarted', 'A short interruption of some seconds, then everything goes on', 'They have to change the gateway'], 2, 'The other router takes over the address and the virtual MAC.');
   ask(10, 'What tells a link-state protocol apart from a distance-vector protocol?', ['It only works with IPv6', 'It counts the routers up to 15', 'Every router knows the whole map and works out the ways itself', 'It doesn\'t need any neighbours'], 2, 'OSPF is the best-known example.');
+  ask(11, 'Which protocol uses hellos to 224.0.0.5 and builds a complete map of the network?', ['RIP', 'BGP', 'OSPF', 'HSRP'], 2, 'A link-state protocol.');
+  ask(11, 'On one switch, there are five OSPF routers. What is the state between two that are neither DR nor BDR?', ['Down', 'Init', '2-Way', 'Full'], 2, 'That is normal.');
+  ask(11, 'How does OSPF choose between two ways to the same network?', ['By the number of routers', 'By the smaller sum of the costs', 'By the higher router ID', 'By the time of day'], 1, 'The cost comes from the bandwidth, or you set it yourself.');
+  ask(11, 'Two OSPF routers have a direct link. One has area 0, the other area 1 on it. What happens?', ['They exchange summaries', 'They don\'t become neighbours', 'They elect a DR', 'They use area 0'], 1, 'The area is written in every hello and has to match.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
