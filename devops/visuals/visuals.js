@@ -157,4 +157,13 @@
   v('ansible-basics', 'Running twice, harmlessly', 'playbook-runner', 'Playbook runner', 'Two web servers, still empty. Run a playbook twice and compare the last lines.');
   v('ansible-roles', 'Which value wins?', 'build-a-role', 'Build a role', 'A long playbook becomes a short one. The result on the server must stay exactly the same.');
   v('machine-images', 'Mend it, or replace it?', 'mend-or-replace-3d', 'Mend it or replace it', 'Three boats need a new engine. One team repairs them at sea, the other builds new ones in the dock.');
+  // Chapter 22
+  v('why-observe', '"It is slow"', 'lighthouse-3d', 'The lighthouse', 'Three kinds of signals from the same harbour. Which one tells you what?');
+  v('prometheus-metrics', 'Too many labels', 'scrape-and-store', 'Scrape and store', 'Three services show their numbers. Your Prometheus does not know any of them yet.');
+  v('promql', 'The usual mistakes', 'query-bench', 'Query bench', 'Real PromQL. Eight questions about three hours at the café.');
+  v('grafana-dashboards', 'Small things with a large effect', 'dashboard-builder', 'Dashboard builder', 'Real queries, a real dashboard file. Build the first row.');
+  v('logs', 'LogQL', 'log-explorer', 'Log explorer', '900 lines, one question: why do some orders fail?');
+  v('traces-otel', 'Where does the time go?', 'parcel-trace-3d', 'A parcel with a tracking tag', 'One order goes through four stations. Without a tag, nobody knows where it was lying about.');
+  v('alerting', 'A rule', 'alert-tuner', 'Alert tuner', 'Three hours of history: two real problems and two false alarms. Set the rules so that only the real ones wake somebody.');
+  v('observe-break-fix', 'A way through the data', 'find-the-cause', 'Find the cause: incident 1', '"Every third order fails. Only sometimes. When I try again, it works."');
 })();

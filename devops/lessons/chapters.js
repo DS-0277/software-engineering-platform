@@ -127,5 +127,11 @@ window.CHAPTERS = [
     title: 'Configuring machines',
     summary: 'From an empty server to a working one: with Ansible, and with finished images that are replaced instead of repaired.',
     lessons: ['ansible-basics', 'ansible-roles', 'machine-images']
+  },
+  {
+    id: 'observability',
+    title: 'Observability',
+    summary: 'Metrics, logs and traces: three ways to ask a system you cannot see how it is doing, and an alarm that rings only when it must.',
+    lessons: ['why-observe', 'prometheus-metrics', 'promql', 'grafana-dashboards', 'logs', 'traces-otel', 'alerting', 'observe-break-fix']
   }
 ];
