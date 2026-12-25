@@ -61,7 +61,7 @@
     { title: 'CKA: what counts how much', bars: [['Troubleshooting', 30, 'Chapter 17, and the break-fix sets in 12, 13'], ['Architecture, installation', 25, 'Chapters 11, 16, 17, 18'], ['Services and networking', 20, 'Chapter 13'], ['Workloads and scheduling', 15, 'Chapters 12, 14, 15'], ['Storage', 10, 'Chapter 14']], unit: ' %' },
     { title: 'CKAD: what counts how much', c: 'teal', bars: [['Environment, configuration, security', 25, 'Chapters 14 to 17'], ['Design and build', 20, 'Chapters 9, 12'], ['Deployment', 20, 'Chapters 12, 18, 19'], ['Services and networking', 20, 'Chapter 13'], ['Observability and maintenance', 15, 'Chapters 12, 17, 22']], unit: ' %' },
     { title: 'Terraform Associate', head: ['Topic', 'Where in this course'], table: [['Basics and workflow', '20.1 and 20.2'], ['Configuration', '20.3'], ['State, drift, import', '20.4 and 20.6'], ['Modules', '20.5'], ['HCP Terraform', '✕ not here: read the official pages'], ['Commands', 'here `tofu`, there `terraform`: the same words']] },
-    { title: 'What this course does not practise for the CKA', c: 'persimmon', list: [['A new cluster with kubeadm', 'practise it three times on two virtual machines'], ['Restoring etcd', 'on the same machines, from your own backup'], ['The clock', 'a mock exam against the time, two are included in the price']] },
+    { title: 'What this course does not practise for the CKA', c: 'persimmon', list: [['A new cluster with kubeadm', 'practise it three times on two virtual machines'], ['Restoring etcd', 'on the same machines, from your own backup'], ['The clock', 'a mock exam against the time, a simulator is included in the price']] },
     { note: 'An exam opens the door to a conversation. Your own project convinces in the conversation.' }
   ] });
 

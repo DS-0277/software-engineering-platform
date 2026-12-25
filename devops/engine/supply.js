@@ -18,7 +18,7 @@
     w.stolen = []; w.blocked = []; w.keys = OPS.clone(o.keys || []); w.auditLog = (o.audit || []).slice();
     Object.keys(o.actions || {}).forEach(function (n) { if (!OPS.ACTIONS[n]) OPS.ACTIONS[n] = guard(n, function (S, W, say) { say(((S.w.opts.actions || {})[n] || {}).out || 'done\n'); return 0; }); });
     Object.keys(o.registry || {}).forEach(function (r) { var x = o.registry[r], im = Object.assign({}, OPS.CATALOG[OPS.ref(x.like || 'node:24-slim').full], x, { digest: 'sha256:' + OPS.hex('im' + r, 64) }); w.docker.registry[OPS.ref(r).full] = im; w.oci = w.oci || {}; w.oci[im.digest] = { sigs: (x.sigs || []).slice(), att: (x.att || []).slice() }; });
-    if (o.vault) { var v = w.vault = { kv: {}, roles: OPS.clone(o.vault.roles || {}), leases: [], policies: {}, tokens: {}, n: 0 }; Object.keys(o.vault.kv || {}).forEach(function (k) { v.kv[k] = [OPS.clone(o.vault.kv[k])]; }); }
+    if (o.vault && (o.vault.kv || o.vault.roles)) { var v = w.vault = { kv: {}, roles: OPS.clone(o.vault.roles || {}), leases: [], policies: {}, tokens: {}, n: 0 }; Object.keys(o.vault.kv || {}).forEach(function (k) { v.kv[k] = [OPS.clone(o.vault.kv[k])]; }); }
   });
 
   /* --------------------------------------------------------------- actions of other people */
