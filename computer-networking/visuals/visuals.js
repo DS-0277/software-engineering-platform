@@ -70,4 +70,11 @@
   v('ping-traceroute', 'How traceroute works', 'trace-steps', 'One step further each time', 'Three packets, three answers, and a router that keeps silent.');
   v('pmtud', 'A low tunnel on the way', 'low-tunnel-3d', 'The low tunnel', 'With a message, without a message, and with smaller wagons from the start.');
   v('fix-internet', 'From the inside to the outside', 'internet-triage', 'Five steps to the outside', 'What each step proves, and what is broken when it fails.');
+  // Chapter 10
+  v('routing-table', 'The most precise line wins', 'longest-match', 'Which line wins?', 'Type a target, and see bit by bit which lines fit.');
+  v('router-console', 'The same levels as on the switch', 'router-look', 'A router without settings', 'Try out: enable, then show ip interface brief. The question mark shows what is possible.');
+  v('static-routes', 'There and back', 'there-and-back', 'There and back', 'The same ping, with and without a way back.');
+  v('backup-gateway', 'A gateway may fail', 'second-box-3d', 'The second signal box', 'One is on duty, one listens, and the address moves.');
+  v('dynamic-routing', 'Two ways of thinking', 'news-3d', 'News along the line', 'Hearsay, the map, and bad news that runs in circles.');
+  v('fix-routing', 'Follow the packet', 'route-triage', 'Follow the packet', 'Which sign points to which fault.');
 })();

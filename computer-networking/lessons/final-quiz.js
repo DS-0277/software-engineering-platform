@@ -39,6 +39,10 @@
   ask(9, 'Ten computers share one public address. How are the answers told apart?', ['By the time', 'By the port number in the translation table', 'By the MAC address', 'By the length of the packets'], 1, 'Port address translation, also called overload.');
   ask(9, 'SSH over a VPN works until a long text is shown. Then the window freezes. What is the likely cause?', ['Wrong password', 'DNS', 'Packets that are too big for the tunnel, and a blocked ICMP message', 'A missing gateway'], 2, 'Small packets pass, big ones get lost.');
   ask(9, 'In a traceroute, line 4 shows only stars, but lines 5 to 8 answer. What does this mean?', ['The connection is broken at hop 4', 'Hop 4 is a switch', 'The router at hop 4 passes packets on but doesn\'t answer such questions', 'The target is hop 4'], 2, 'If later hops answer, the packets got through.');
+  ask(10, 'A router knows 10.0.0.0/8, 10.1.0.0/16 and 0.0.0.0/0. Which line does it use for 10.1.4.4?', ['0.0.0.0/0', '10.0.0.0/8', '10.1.0.0/16', 'All three in turn'], 2, 'The longest prefix that fits wins.');
+  ask(10, 'What is the administrative distance?', ['The number of routers on the way', 'How much a router trusts the source of a route', 'The length of the cable', 'The time until a route expires'], 1, 'The smaller, the better: connected 0, static 1, OSPF 110, RIP 120.');
+  ask(10, 'Two routers share a virtual gateway address with HSRP. What do the computers notice when the active one fails?', ['They need a new address', 'They have to be restarted', 'A short interruption of some seconds, then everything goes on', 'They have to change the gateway'], 2, 'The other router takes over the address and the virtual MAC.');
+  ask(10, 'What tells a link-state protocol apart from a distance-vector protocol?', ['It only works with IPv6', 'It counts the routers up to 15', 'Every router knows the whole map and works out the ways itself', 'It doesn\'t need any neighbours'], 2, 'OSPF is the best-known example.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

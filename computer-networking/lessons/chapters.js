@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'DHCP, NAT and ICMP',
     summary: 'How addresses are handed out and translated, and what the network tells you when something goes wrong.',
     lessons: ['dhcp', 'dhcp-relay', 'nat', 'nat-traversal', 'ping-traceroute', 'pmtud', 'fix-internet']
+  },
+  {
+    id: 'routing',
+    title: 'Routing',
+    summary: 'How a router finds the way, how you tell it the way, and how routers tell each other.',
+    lessons: ['routing-table', 'router-console', 'static-routes', 'backup-gateway', 'dynamic-routing', 'fix-routing']
   }
 ];

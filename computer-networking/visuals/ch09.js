@@ -52,7 +52,7 @@
     { tab: 'One keeps silent', intro: 'R2 is set not to answer such questions.', cols: ['Anna', 'R1', 'R2', 'Server'], steps: [
       ['Anna', 'R1', 'TTL 1', 'As before.'], ['R1', 'Anna', 'Time exceeded', 'Line 1: R1.'], ['Anna', 'R2', 'TTL 2', 'R2 throws the packet away and says nothing.'], ['Anna', 'Anna', '* * *', 'Three tries, three stars.'], ['Anna', 'Server', 'TTL 3', 'R2 passes this one on without any problem.'], ['Server', 'Anna', 'Port unreachable', 'Line 3 is there. So the stars in line 2 don\'t matter.']] },
     { tab: 'It really ends', intro: 'The cable between R2 and the server is broken.', cols: ['Anna', 'R1', 'R2', 'Server'], steps: [
-      ['Anna', 'R1', 'TTL 1', ''], ['R1', 'Anna', 'Time exceeded', 'Line 1: R1.'], ['Anna', 'R2', 'TTL 2', ''], ['R2', 'Anna', 'Time exceeded', 'Line 2: R2.'], ['Anna', 'R2', 'TTL 3', 'R2 looks for the server and finds nobody.', 'bad'], ['R2', 'Anna', 'Host unreachable (!H)', 'The message comes from R2. So that is where you look.', 'bad']] }
+      ['Anna', 'R1', 'TTL 1', 'As before.'], ['R1', 'Anna', 'Time exceeded', 'Line 1: R1.'], ['Anna', 'R2', 'TTL 2', 'As before.'], ['R2', 'Anna', 'Time exceeded', 'Line 2: R2.'], ['Anna', 'R2', 'TTL 3', 'R2 looks for the server and finds nobody.', 'bad'], ['R2', 'Anna', 'Host unreachable (!H)', 'The message comes from R2. So that is where you look.', 'bad']] }
   ] });
 
   KT3D.lab('low-tunnel-3d', { set: 'layout', view: V, actors: Object.assign({
