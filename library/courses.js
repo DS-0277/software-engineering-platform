@@ -47,6 +47,11 @@ window.LIBRARY_SECTIONS = [
         id: 'dart', title: 'Dart', badge: 'Dt', color: 0x9c4a2f,
         blurb: 'The real Dart compiler in your browser: null safety, patterns, collections, async, streams, isolates, testing, six capstones and interview prep. 100 lessons.',
         href: '../dart/index.html', ready: true
+      },
+      {
+        id: 'swift', title: 'Swift', badge: 'Sw', color: 0xb04a2c,
+        blurb: 'The real Swift 6 compiler in your browser: optionals, structs, enums, protocols, generics, ARC, actors, ownership, testing, six capstones and interview prep. 110 lessons.',
+        href: '../swift/index.html', ready: true
       }
     ]
   },

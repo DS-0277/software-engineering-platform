@@ -519,6 +519,7 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 /* ---------- SQL course ---------- */
 .logo.kt { background: linear-gradient(135deg, #7a4b78 0 50%, #c2653a 50% 100%); color: #fdf1df; font-size: 17px; }
 .logo.dt { background: linear-gradient(135deg, #2f6791 0 50%, #17807a 50% 100%); color: #fdf1df; font-size: 17px; }
+.logo.sw { background: linear-gradient(135deg, #d9622b 0 50%, #a83c22 50% 100%); color: #fdf1df; font-size: 17px; }
 .logo.sql { background: linear-gradient(135deg, #0e7490, #155e75); color: #fff; font-size: 15px; letter-spacing: .5px; }
 .result-grid { margin: 6px 0 12px; overflow-x: auto; }
 .result-grid table { border-collapse: collapse; font-family: var(--mono); font-size: 14px; min-width: 40%; }

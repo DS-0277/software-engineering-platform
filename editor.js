@@ -192,6 +192,38 @@
     return out + esc(src.slice(last));
   }
 
+  // Swift (the Swift course). \(...) inside a string is coloured as code.
+  var SW_KEYWORDS = new Set(('actor any as associatedtype async await borrowing break case catch class consume consuming continue convenience copy default defer deinit didSet discard do dynamic each else enum extension ' +
+    'fallthrough fileprivate final for func get guard if import in indirect infix init inout internal is isolated lazy let macro mutating nonisolated nonmutating open operator optional override package postfix precedencegroup prefix ' +
+    'private protocol public repeat required rethrows return self Self sending set some static struct subscript super switch throw throws try typealias unowned var weak where while willSet').split(' '));
+  var SW_SOFT = new Set('actor any async borrowing consume consuming convenience copy didSet discard dynamic each final get indirect infix isolated lazy macro mutating nonmutating open optional package postfix prefix required sending set some unowned weak willSet'.split(' '));
+  var SW_LITERALS = new Set(['true', 'false', 'nil']);
+  function highlightSwift(src) {
+    var re = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(#+"(?:[^"\n]|"(?!#))*(?:"#+)?|"""[\s\S]*?(?:"""|$)|"(?:[^"\\\n]|\\\((?:[^()\n]|\((?:[^()\n]|\([^()\n]*\))*\))*\)|\\.)*"?)|([@#][A-Za-z_][\w.]*|\$\d+|\$[a-z]\w*)|(\b0[xb][\da-fA-F_]+\b|\b\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][-+]?\d+)?\b)|(`\w+`|[A-Za-z_]\w*)/g;
+    var out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      last = re.lastIndex;
+      var t = m[0], cls = '', after = src.slice(last, last + 24), before = src.charAt(m.index - 1);
+      if (m[2]) {
+        out += /^#/.test(t) ? '<span class="tk-s">' + esc(t) + '</span>' : t.replace(/\\\(((?:[^()\n]|\((?:[^()\n]|\([^()\n]*\))*\))*)\)|\\[\s\S]|[^\\]+|\\/g, function (part, code) {
+          if (code !== undefined) return '<span class="tk-l">\\(</span>' + highlightSwift(code) + '<span class="tk-l">)</span>';
+          return '<span class="tk-s">' + esc(part) + '</span>';
+        });
+        continue;
+      }
+      if (m[1]) cls = 'tk-c';
+      else if (m[3]) cls = 'tk-b';
+      else if (m[4]) cls = 'tk-n';
+      else if (SW_LITERALS.has(t)) cls = 'tk-l';
+      else if (SW_KEYWORDS.has(t) && (before !== '.' || t === 'self') && !/^\s*:(?!:)/.test(t === 'default' || t === 'self' ? '' : after) && !(SW_SOFT.has(t) && /^\s*[.,=(+)]/.test(after) && !/^(unowned|any|some)$/.test(t))) cls = 'tk-k';
+      else if (/^[A-Z]/.test(t)) cls = 'tk-t';
+      else if (/^\s*(?:<[^>()]*>)?\(/.test(after) || (/^\s*\{/.test(after) && before === '.')) cls = 'tk-f';
+      out += cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t);
+    }
+    return out + esc(src.slice(last));
+  }
+
   // Shell commands and YAML: only comments, quoted text and `key:` are coloured. Plain text stays plain.
   function highlightConfig(src, lang) {
     if (lang === 'text') return esc(src);
@@ -207,7 +239,7 @@
   var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
   function highlightAny(src, lang) {
     lang = lang || DEFAULT_LANG;
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : highlight(src, lang === 'ts');
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : lang === 'swift' ? highlightSwift(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;
@@ -220,7 +252,7 @@
     var maxLines = opts.maxLines || 18;
     var lang = opts.lang || DEFAULT_LANG;
     var py = lang === 'python';
-    var TAB = py || lang === 'kotlin' ? '    ' : '  ';
+    var TAB = py || lang === 'kotlin' || lang === 'swift' ? '    ' : '  ';
 
     var root = document.createElement('div');
     root.className = 'editor';
