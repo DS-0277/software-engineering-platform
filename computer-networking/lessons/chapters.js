@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'QUIC and newer transports',
     summary: 'Why the web is moving away from TCP after forty years, and what the new way of sending can do.',
     lessons: ['why-quic', 'quic-inside', 'quic-migration', 'choosing-transport']
+  },
+  {
+    id: 'net-programming',
+    title: 'Network programming in Python',
+    summary: 'Write your own clients and servers, and watch the packets that every line of code sends.',
+    lessons: ['tcp-client', 'tcp-server', 'framing', 'udp-retries', 'many-clients', 'design-protocol']
   }
 ];

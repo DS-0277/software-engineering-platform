@@ -90,7 +90,7 @@
       }
       if (this.state === 'SYN_RCVD') return;
       const len = p.data.length; let ack = p.probe;
-      if (len) { const d = diff(p.seq, this.rnxt); ack = true; if (len > this.window && d >= 0) { this.seg('A'); return; } if (d === 0) this.take(p.data, p.app); else if (d > 0 && !this.ooo.some((o) => o.seq === p.seq)) { this.ooo.push({ no: this.oooNo = (this.oooNo || 0) + 1, seq: p.seq, data: p.data, app: p.app }); this.ooo.sort((x, y) => diff(x.seq, y.seq)); } let o; while (this.ooo.length && diff((o = this.ooo[0]).seq, this.rnxt) <= 0) { this.ooo.shift(); if (diff(o.seq, this.rnxt) === 0) this.take(o.data, o.app); } }
+      if (len) { const d = diff(p.seq, this.rnxt); ack = true; if (len > this.window && d >= 0) { this.seg('A'); return; } if (d === 0) this.take(p.data, p.app); else if (d > 0 && !this.ooo.some((o) => o.seq === p.seq)) { this.ooo.push({ no: this.oooNo = (this.oooNo || 0) + 1, seq: p.seq, data: p.data, app: p.app }); this.ooo.sort((x, y) => diff(x.seq, y.seq)); } let o; while (this.ooo.length && diff((o = this.ooo[0]).seq, this.rnxt) <= 0) { this.ooo.shift(); if (diff(o.seq, this.rnxt) === 0) this.take(o.data, o.app); } if (this.onheld) { this.onheld(); if (this.state === 'CLOSED') return; } }
       if (/F/.test(f)) this.finAt = add(p.seq, len);
       if (this.finAt !== undefined && this.finAt === this.rnxt && !this.finGot) { this.finGot = true; this.rnxt = add(this.rnxt, 1); ack = true; if (this.state === 'ESTABLISHED') this.go('CLOSE_WAIT'); else if (this.state === 'FIN_WAIT_1') this.go('CLOSING'); else if (this.state === 'FIN_WAIT_2') { this.seg('A'); this.wait2(); return; } const n = this.sent; this.seg('A'); ack = false; if (this.onend) this.onend(); return this.pump(); }
       if (/F/.test(f) && this.finGot) ack = true;
@@ -123,7 +123,7 @@
       const p = pkt.p, c = this.conns.get(p.dp + '|' + pkt.src + '|' + p.sp); if (c && !(c.state === 'TIME_WAIT' && /S/.test(p.flags))) return c.input(p, pkt); if (c) this.conns.delete(c.key);
       const l = this.ports.get(p.dp); if (/R/.test(p.flags)) return;
       if (l && /S/.test(p.flags) && !/A/.test(p.flags) && (!l.addr || l.addr === pkt.dst)) {
-        const half = [...this.conns.values()].filter((x) => x.lp === p.dp && x.state === 'SYN_RCVD').length; if (l.backlog && half >= l.backlog) { this.stack.lose(i, pkt, 'the queue of half-open connections is full'); return; }
+        const half = [...this.conns.values()].filter((x) => x.lp === p.dp && x.state === 'SYN_RCVD').length; if (l.backlog && half >= l.backlog || l.full && l.full()) { this.stack.lose(i, pkt, 'the queue of half-open connections is full'); return; }
         const n = new Conn(this, pkt.dst, p.dp, pkt.src, p.sp); if (this.cc) n.cc = this.cc; n.rnxt = add(p.seq, 1); n.options(p); n.wnd = p.win; this.conns.set(n.key, n); n.server = l; if (l.synTries) n.synTries = l.synTries; n.onopen = () => l.fn(n); n.go('SYN_RCVD'); n.syn(true); return;
       }
       // nobody listens here

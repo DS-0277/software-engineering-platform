@@ -111,4 +111,13 @@
   v('quic-migration', 'A number instead of an address', 'leave-house', 'Out of the door', 'The same walk twice, with TCP and with QUIC.');
   v('quic-migration', 'It also happens while you sit still', 'walk-away', 'Leave the house', 'Press Enter to start the download. While it is running, drag the phone away from the access point, down to the mobile mast. Watch the numbers.');
   v('choosing-transport', 'Four questions', 'choose-transport', 'How to choose', 'Four questions, five apps, and the reasons.');
+  // Chapter 15
+  v('tcp-client', 'A client in eight lines', 'code-wire', 'From line to packet', 'Step through the program. See what each line does, and which packets leave because of it.');
+  v('tcp-server', 'Four calls instead of one', 'two-sockets', 'The door and the counters', 'A server has two kinds of sockets. Send customers, let the program accept them, and see which socket does what.');
+  v('framing', 'The mistake everybody makes once', 'framing', 'Where does it end?', 'Send three messages, let the network cut them up somewhere, and choose how the receiver finds the ends.');
+  v('framing', 'Byte order: which end first?', 'endian', 'Which end first?', 'Move the slider and see the bytes of a number in both orders, and what comes out if somebody reads them the wrong way round.');
+  v('udp-retries', 'Ask again', 'backoff', 'A thousand clients come back', 'The server was away for a moment. See how the questions pile up with a fixed waiting time, with doubling, and with a bit of chance.');
+  v('udp-retries', 'Which answer belongs to which question?', 'retry-steps', 'What can get lost', 'Go through the three cases: the question gets lost, the answer gets lost, or the answer is only late.');
+  v('many-clients', 'One clerk, one window', 'clerk-3d', 'One clerk, many windows', 'Three customers come at the same time. See how the ticket office works alone, with a clerk per customer, and with one clerk who never waits.');
+  v('design-protocol', 'The birch chat, version 1', 'chat-check', 'What does the server answer?', 'Send messages to the chat server, good and bad ones, and watch its state. Can you make it throw you out?');
 })();
