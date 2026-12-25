@@ -68,6 +68,8 @@
   dials.all = {};
   function steps(name, spec) {
     steps.all[name] = spec;
+    // columns may be given by number or by name
+    spec.tabs.forEach(function (x) { x.steps.forEach(function (s) { [0, 1].forEach(function (i) { if (typeof s[i] === 'string') { var k = x.cols.indexOf(s[i]); if (k < 0) throw Error(name + ': no column ' + s[i]); s[i] = k; } }); }); });
     lab(name, function (box) {
       var t = 0, n = 0, tabs = el('div', { class: 'kl-seg' }), body = el('div', { class: 'hb-seq' });
       if (spec.tabs.length > 1) { spec.tabs.forEach(function (x, i) { tabs.appendChild(el('button', { type: 'button', text: x.tab, onclick: function () { t = i; n = 0; show(); } })); }); box.appendChild(tabs); }

@@ -109,5 +109,11 @@ window.CHAPTERS = [
     title: 'HTTP on the wire',
     summary: 'Three versions of the same language, the machines in between, and where the time goes.',
     lessons: ['http-1', 'http-2', 'http-3', 'proxies', 'cdns', 'long-lived', 'http-timing']
+  },
+  {
+    id: 'services',
+    title: 'Mail, files, time and voice',
+    summary: 'The services behind everyday work, each with its own way over the network.',
+    lessons: ['email', 'email-auth', 'ssh-files', 'clocks', 'voice-video']
   }
 ];

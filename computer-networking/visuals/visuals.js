@@ -151,4 +151,13 @@
   v('cdns', 'Two kinds of files', 'cache-clock', 'What does the visitor get?', 'Change the price on the origin, and see when browser and edge notice it.');
   v('long-lived', 'When the server wants to speak first', 'long-lived', 'Who speaks when?', 'Compare polling, Server-Sent Events, WebSocket and gRPC, message by message.');
   v('http-timing', 'Five pieces', 'timing-bars', 'Take a visit apart', 'Choose a complaint, guess the cause, and see the five pieces.');
+  // Chapter 19
+  v('email', 'Two ways, two languages', 'mail-wagon-3d', 'The mail wagon', 'Follow one letter, then see three ways in which it can go wrong.');
+  v('email', 'The envelope and the letter', 'smtp-talk', 'Listen in', 'Go through the talk between two servers, then through the reading of the mailbox.');
+  v('email-auth', 'DMARC ties both to what you see', 'mail-checks', 'Six letters', 'Choose a letter, and see how the three checks turn out, one after the other.');
+  v('ssh-files', 'Tunnels', 'ssh-ways', 'Three tunnels and a jump', 'Follow the packets, and see who can read what.');
+  v('clocks', 'Every clock drifts', 'station-clocks-3d', 'The station clocks', 'One good clock, many followers, and one that lies.');
+  v('clocks', 'NTP and its strata', 'four-times', 'Four times, one result', 'Move the clock and the way. When does the calculation go wrong?');
+  v('voice-video', 'Late is as bad as lost', 'call-tuner', 'Tune a call', 'Change the line and the buffer, and see which packets come in time.');
+  v('voice-video', 'One stream for many', 'one-for-many', 'One film, many screens', 'Compare three ways, and count the copies on each cable.');
 })();
