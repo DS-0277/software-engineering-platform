@@ -30,7 +30,7 @@
   const start = NET.Host.prototype.start; NET.Host.prototype.start = function (again) { if (this.opts.certs && !this.certsDone) { this.certsDone = true; Object.keys(this.opts.certs).forEach((f) => { if (this.files[f] === undefined) this.files[f] = NET.pem(NET.issue(this.net, this.opts.certs[f])); }); } start.call(this, again); };
   const nameFits = NET.nameFits = (p, n) => { p = p.toLowerCase(); n = n.toLowerCase(); if (p === n) return true; return p.startsWith('*.') && n.split('.').length === p.split('.').length && n.endsWith(p.slice(1)); };
   const now = (h) => h.net.epoch + h.net.t + (h.skew || 0);
-  const roots = NET.roots = (h) => [ROOT, 'Harbour Trust Root G2'].map((r) => CA[r]).concat(Object.keys(h.files).filter((f) => /^\/usr\/local\/share\/ca-certificates\//.test(f)).flatMap((f) => NET.unpem(h.files[f]))).filter((c) => !(h.opts.distrust || []).includes(c.s));
+  const roots = NET.roots = (h) => [ROOT, 'Harbour Trust Root G2'].map((r) => CA[r]).concat(h.ownRoots || []).filter((c) => !(h.opts.distrust || []).includes(c.s));
   // what a browser checks: null, or { code, why, alert }
   NET.checkCert = function (h, chain, name, o) {
     o = o || {}; const T = o.cacert !== undefined ? NET.unpem(o.cacert) : roots(h), leaf = chain[0], t = now(h), bad = (why, alert) => ({ code: 60, why: 'SSL certificate problem: ' + why, cert: true, alert }); if (!leaf) return bad('no certificate', 'handshake failure');
@@ -125,11 +125,11 @@
   NET.tlsServer = function (h, c, o, fn) {
     const n = h.net, conf = h.files[o.conf || '/etc/nginx/nginx.conf'] || '', pv = /ssl_protocols\s+([^;]+);/.exec(conf), V = pv ? pv[1].match(/1(\.\d)?(?=\s|$)/g).map((x) => (x === '1' ? '1.0' : x)) : o.tls || ['1.2', '1.3']; let T = null, buf = '', name = '';
     const reply = (hello) => {
-      name = hello.real; const v = hello.versions.find((x) => V.includes(x)), random = noise('srv' + hello.random, 32); T.v = v || '1.2'; if (!v) { T.alert('protocol version'); T.dead = true; return c.close(); } const L = o.certs || certs(h, o), chain = L.find((x) => hello.real && x[0].n.some((p) => nameFits(p, hello.real))) || L[0] || [], alpn = (o.alpn || ['http/1.1']).find((x) => hello.alpn.includes(x)); T.sni = hello.sni; T.name = name; T.alpn = alpn; const psk = hello.psk && v === '1.3' && !o.noTickets, group = hello.groups.find((g) => (o.groups || Object.keys(GROUP)).includes(g)) || 'x25519'; T.group = group;
+      name = hello.real; const v = hello.versions.find((x) => V.includes(x)), random = noise('srv' + hello.random, 32); T.v = v || '1.2'; if (!v) { T.alert('protocol version'); T.dead = true; return c.close(); } if (o.byName) o = Object.assign({}, o, o.byName(hello.real)); const L = o.certs || certs(h, o), chain = L.find((x) => hello.real && x[0].n.some((p) => nameFits(p, hello.real))) || L[0] || [], alpn = (o.alpn || ['http/1.1']).find((x) => hello.alpn.includes(x)); T.sni = hello.sni; T.name = name; T.alpn = alpn; const psk = hello.psk && v === '1.3' && !o.noTickets, group = hello.groups.find((g) => (o.groups || Object.keys(GROUP)).includes(g)) || 'x25519'; T.group = group;
       if (v === '1.3') { const M2 = [{ m: 'EncryptedExtensions', alpn }]; if (!psk) { if (o.clientCert) M2.push({ m: 'CertificateRequest' }); M2.push({ m: 'Certificate', chain }, { m: 'CertificateVerify', random }); } M2.push({ m: 'Finished', random, who: 's' }); T.put([{ t: 'hs', msgs: [{ m: 'ServerHello', v, random, group, psk, alpn }] }, { t: 'ccs' }, { t: 'hs', enc: true, msgs: M2 }]); }
       else T.put([{ t: 'hs', msgs: [{ m: 'ServerHello', v, random, group: 'x25519', alpn }] }, { t: 'hs', msgs: [{ m: 'Certificate', chain }] }, { t: 'hs', msgs: [{ m: 'ServerKeyExchange', random }] }, { t: 'hs', msgs: [{ m: 'ServerHelloDone' }] }]);
       let theirs = null; T.on = (r) => { if (r.t === 'alert') { T.dead = true; h.net.emit('tls', { h, alert: r.alert }); return c.close(); } if (r.t !== 'hs') return; r.msgs.forEach((m) => {
-        if (m.m === 'Certificate') theirs = m.chain; if (m.m !== 'Finished') return; if (o.clientCert && !psk) { const bad = !theirs || !theirs.length ? { alert: 'certificate required' } : NET.checkCert(h, theirs, null, { cacert: typeof o.clientCert === 'string' ? h.files[o.clientCert] : undefined }); if (bad) { T.alert(bad.alert || 'bad certificate', true); T.dead = true; return c.close(); } T.client = theirs[0]; }
+        if (m.m === 'Certificate') theirs = m.chain; if (m.m !== 'Finished') return; if (o.clientCert && !psk && o.ask) { T.client = theirs && theirs[0]; T.clientBad = T.client ? NET.checkCert(h, theirs, null, { cacert: o.clientCert }) : null; (h.known = h.known || {})[hello.random] = T; } else if (o.clientCert && !psk) { const bad = !theirs || !theirs.length ? { alert: 'certificate required' } : NET.checkCert(h, theirs, null, { cacert: typeof o.clientCert === 'string' ? h.files[o.clientCert] : undefined }); if (bad) { T.alert(bad.alert || 'bad certificate', true); T.dead = true; return c.close(); } T.client = theirs[0]; }
         if (T.v === '1.2') T.put([{ t: 'ccs' }, { t: 'hs', enc: true, msgs: [{ m: 'Finished', random, who: 's' }] }]); else if (!o.noTickets) T.put([{ t: 'hs', enc: true, msgs: [{ m: 'NewSessionTicket', random }] }]); T.ready(); fn(T);
       }); };
     };
@@ -139,7 +139,7 @@
 
   /* the web server with a certificate */
   S.https = (h, o) => {
-    const site = NET.site(h, o), port = o.port || 443, x = Object.assign({ alpn: ['http/1.1'] }, o); if (NET.h2Server && o.h2 !== false) x.alpn = ['h2', 'http/1.1'];
+    const site = NET.site(h, o), port = o.port || 443, x = Object.assign({ alpn: ['http/1.1'] }, o); if (NET.h2Server && o.h2 !== false && !o.tls) x.alpn = ['h2', 'http/1.1'];
     h.stack.tcp.listen(port, (c) => NET.tlsServer(h, c, x, (s) => { if (s.alpn === 'h2') NET.h2Server(h, s, site); else site.serve(s); }), { backlog: o.backlog, addr: o.addr || null }); const q = o.h3 && NET.quicListen ? NET.quicListen(h, port, Object.assign({}, x, { alpn: ['h3'] }), (k) => NET.h3Server(h, k, site)) : null; site.stop = () => { h.stack.tcp.unlisten(port); if (q) q.stop(); }; return site;
   };
 })();

@@ -97,5 +97,11 @@ window.CHAPTERS = [
     title: 'DNS',
     summary: 'How a name becomes an address, who answers for it, and what to do when the answer is wrong.',
     lessons: ['name-tree', 'dns-lookup', 'dns-records', 'dig-nslookup', 'run-a-zone', 'dnssec', 'private-dns', 'fix-dns']
+  },
+  {
+    id: 'tls',
+    title: 'TLS and HTTPS',
+    summary: 'What the padlock promises, how two strangers agree on a secret, and how to keep certificates in order.',
+    lessons: ['http-or-https', 'tls-tools', 'tls-handshake', 'certificates', 'acme', 'modern-tls', 'fix-tls']
   }
 ];

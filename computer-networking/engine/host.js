@@ -13,7 +13,7 @@
       this.files = Object.assign({}, o.files); this.hosts = Object.assign({}, o.hosts); // /etc/hosts is a file that programs read and people edit
       Object.defineProperty(this.files, '/etc/hosts', { configurable: true, get: () => '127.0.0.1\tlocalhost\n' + Object.keys(this.hosts).map((k) => this.hosts[k] + '\t' + k + '\n').join(''), set: (t) => { this.hosts = {}; String(t).split('\n').forEach((l) => { const w = l.replace(/#.*/, '').trim().split(/\s+/); if (w.length > 1) w.slice(1).forEach((x) => { if (x !== 'localhost') this.hosts[x.toLowerCase()] = w[0]; }); }); } });
       this.set = { dhcp: !!o.dhcp, ip: o.ip || '', gw: o.gw || '', dns: [].concat(o.dns || []), ip6: o.ip6 || '', gw6: o.gw6 || '', auto6: o.auto6 }; if (o.wifi !== undefined) { this.set.wifi = o.wifi || ''; this.set.pass = o.pass || ''; } this.more = o.more || []; this.typed = (o.typed || []).slice(); // lines typed at the command line, gone after a restart
-      this.serve = o.serve || {}; this.mtu = o.mtu || 1500;
+      this.serve = Object.assign({}, o.serve); this.mtu = o.mtu || 1500;
     }
     start(again) {
     if (again) this.typed = [];
@@ -37,7 +37,7 @@
     linkChange(p) { const i = p.iface; if (!i || !this.power) return; this.stack.changed(); if (p.up && (!p.radio || p.joined)) { if (this.set.dhcp && i === this.main && !(this.lease && this.lease.busy)) NET.dhcpClient && NET.dhcpClient(this, i); this.stack.linkUp(i); } else this.stack.linkDown(i); }
     run(k, o) { this.halt(k); this.services[k] = NET.services[k](this, o === true ? {} : o) || {}; this.serve[k] = o; }
     halt(k) { const s = this.services[k]; if (s && s.stop) s.stop(); delete this.services[k]; delete this.serve[k]; }
-    export() { const o = Object.assign({}, this.opts, { serve: this.serve, files: this.files, hosts: this.hosts, dhcp: this.set.dhcp, ip: this.set.ip, gw: this.set.gw, dns: this.set.dns, ip6: this.set.ip6, gw6: this.set.gw6, auto6: this.set.auto6, wifi: this.set.wifi, pass: this.set.pass, more: this.more, typed: this.typed }); ['x', 'y', 'label', 'no', 'kind', 'name', 'power'].forEach((k) => delete o[k]); return JSON.parse(JSON.stringify(o)); }
+    export() { const o = Object.assign({}, this.opts, { serve: this.serve, files: this.files, hosts: this.hosts, dhcp: this.set.dhcp, ip: this.set.ip, gw: this.set.gw, dns: this.set.dns, ip6: this.set.ip6, gw6: this.set.gw6, auto6: this.set.auto6, wifi: this.set.wifi, pass: this.set.pass, more: this.more, typed: this.typed, stopped: this.stopped, failed: this.failed, nginxLoaded: this.serve && this.serve.nginx ? this.nginxLoaded : undefined, ownRoots: this.ownRoots }); ['x', 'y', 'label', 'no', 'kind', 'name', 'power'].forEach((k) => delete o[k]); return JSON.parse(JSON.stringify(o)); }
   }
   ['pc', 'laptop', 'server', 'phone', 'printer', 'camera', 'machine'].forEach((k) => { NET.kinds[k] = Host; });
   NET.Host = Host; NET.services = NET.services || {};

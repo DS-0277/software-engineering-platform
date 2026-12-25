@@ -129,4 +129,15 @@
   v('dnssec', 'The chain of trust', 'trust-chain-3d', 'The chain of trust', 'Follow the seals from the root to the answer, and see what happens with a false answer, a changed key and a late signature.');
   v('private-dns', 'A postcard for every website', 'who-sees', 'Who sees your lookups?', 'The same visit to a website, with four kinds of DNS. Who learns what?');
   v('fix-dns', 'From the client to the source', 'dns-triage', 'From the client to the source', 'Five questions, and what the answers tell you.');
+  // Chapter 17
+  v('http-or-https', 'One letter more', 'http-https', 'What does the owner of the Wi-Fi see?', 'The same visit with HTTP and with HTTPS, through the eyes of the café router.');
+  v('tls-tools', 'Four tools', 'two-key-box-3d', 'Two padlocks, one box', 'See why a single key isn\'t enough, how two strangers agree on a secret, and how a signature works the other way round.');
+  v('tls-tools', 'Agreeing on a secret in public', 'key-mix', 'A secret in public', 'Choose two secret numbers, and see what travels over the line, and what both have at the end.');
+  v('tls-handshake', 'Before the first word', 'handshake-13', 'Message by message', 'Step through the handshake of TLS 1.3, and compare it with the old 1.2, with a second visit, and with a failed one.');
+  v('certificates', 'The chain', 'cert-inspector', 'The border control', 'Put different certificates before the browser. It checks name, date, chain and signature, and tells you what it complains about.');
+  v('acme', 'Proof of control', 'acme-steps', 'A robot gets a certificate', 'Follow the talk between server and authority, and see at which points it can fail.');
+  v('acme', 'Ever shorter', 'cert-life', 'How often must you renew?', 'Move the date, and see how much handwork a year means, and when a failed renewal would be noticed.');
+  v('modern-tls', 'When the client shows its card too', 'mtls-3d', 'Both show their card', 'The normal case, a visitor without a card, one with a card from somewhere else, and one whose card was withdrawn.');
+  v('modern-tls', 'A computer that doesn\'t exist yet', 'key-sizes', 'What travels in the handshake', 'Compare the sizes of the key parts and signatures, old and new, and count the packets.');
+  v('fix-tls', 'Read the message, it is honest', 'tls-triage', 'What does the message mean?', 'The usual messages, and where to look.');
 })();
