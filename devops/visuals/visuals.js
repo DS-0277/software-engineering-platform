@@ -95,4 +95,12 @@
   v('k8s-statefulsets', 'When the copies are not all the same', 'numbered-berths-3d', 'Numbered berths', 'Start three databases, lose one, make it smaller again. What happens to the chests?');
   v('k8s-jobs', 'Not everything is a website', 'which-workload-info', 'Which workload?', 'One look at the question, one look at the answer.');
   v('workloads-break-fix', 'Two commands find most of it', 'read-the-events', 'Read the events', 'Six real outputs. What is the cause?');
+  // Chapter 13
+  v('pod-addresses', 'Every cabin has its own address', 'streets-3d', 'Streets between the rafts', 'Send a letter from one cabin to another: on the same raft, on another one, and to a cabin that no longer exists.');
+  v('k8s-services', 'One desk, many workers', 'service-desk-3d', 'One desk, many workers', 'Guests at the desk, a new worker, a tired one, and a desk that nobody is standing behind.');
+  v('k8s-dns', 'Every Service has a name', 'name-finder', 'What does this name reach?', 'The same Services exist in several namespaces. Where are you asking from, and what do you type?');
+  v('gateway-api', 'The harbour gate', 'harbour-gate-3d', 'The harbour gate', 'Guests with different wishes at one gate. Then split them between two versions, and close the wrong door.');
+  v('ingress-migration', 'Which way?', 'migrate-rules', 'Migrate the rules', 'Six old annotations. Which part of the Gateway API replaces them?');
+  v('network-policies', 'Two rules that you must know', 'draw-the-walls', 'Draw the walls', 'Open only the doors the café needs, and see what a burglar in the website still reaches.');
+  v('network-break-fix', 'From the inside to the outside', 'way-to-the-pod', 'The way to the pod', 'Five stations, five typical errors. What does each one look like from outside?');
 })();

@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Kubernetes workloads',
     summary: 'Deployments, probes, updates without a break, databases with their own disks, and jobs that end.',
     lessons: ['k8s-deployments', 'k8s-rollouts', 'k8s-probes', 'k8s-shutdown', 'k8s-statefulsets', 'k8s-jobs', 'workloads-break-fix']
+  },
+  {
+    id: 'k8s-networking',
+    title: 'Kubernetes networking',
+    summary: 'How pods find each other, how guests get in from outside, and how to draw walls inside the cluster.',
+    lessons: ['pod-addresses', 'k8s-services', 'k8s-dns', 'gateway-api', 'ingress-migration', 'network-policies', 'network-break-fix']
   }
 ];
