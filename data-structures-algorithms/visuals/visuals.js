@@ -177,4 +177,13 @@
   v('counting', 'Two questions', 'which-count', 'Which count?', 'Two questions lead to one of four formulas.');
   v('randomness', 'A fair shuffle', 'fair-shuffle', 'Is the shuffle fair?', 'Shuffle thousands of times and compare the bars.');
   v('bits-problems', 'Before you start', 'which-trick-fits', 'Which trick fits?', 'Sort the problems by the idea that helps.');
+
+  // Chapter 20: Advanced Structures
+  v('lru-cache', 'A shelf with little room', 'crowded-shelf-3d', 'The crowded shelf', 'Three places, many wishes. Watch who has to leave.');
+  v('segment-trees', 'A tournament of sums', 'segment-tree-player', 'The segment tree', 'Ask for any part, change a number, and watch how few nodes are touched.');
+  v('fenwick-trees', 'A row of boxes with a secret', 'which-boxes-add-up', 'Which boxes add up?', 'Choose the boxes for a sum yourself. The bits tell you which.');
+  v('bloom-filters', 'A card with stamps', 'stamp-card-3d', 'The stamp card', 'Three stamps for each name. Then ask for a name that was never there.');
+  v('counting-streams', 'Too much to write down', 'small-memory', 'Small memory, close answers', 'Four sketches, what they answer and what they cost.');
+  v('sweep-and-hull', 'The fence round the town', 'town-fence-3d', 'The fence round the town', 'Post by post, and out goes every post that bends inwards.');
+  v('advanced-problems', 'Signs', 'which-structure-fits', 'Which structure fits?', 'Put each job on the shelf of its tool.');
 })();

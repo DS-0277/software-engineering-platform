@@ -115,5 +115,11 @@ window.CHAPTERS = [
     title: 'Bits, Numbers and Chance',
     summary: 'Small tricks with switches, remainders and dice. They make slow programs quick.',
     lessons: ['bit-tricks', 'primes-and-divisors', 'remainders', 'counting', 'randomness', 'bits-problems']
+  },
+  {
+    id: 'advanced-structures',
+    title: 'Advanced Structures',
+    summary: 'Seven clever tools for special jobs: caches, sums that change, tiny memories, and the shape around a cloud of points.',
+    lessons: ['lru-cache', 'segment-trees', 'fenwick-trees', 'bloom-filters', 'counting-streams', 'sweep-and-hull', 'advanced-problems']
   }
 ];

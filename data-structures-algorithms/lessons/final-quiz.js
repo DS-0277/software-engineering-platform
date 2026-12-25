@@ -197,6 +197,17 @@ print(left)
   ask(19, 'You test whether 9,999 is a prime. How far must you look?', ['Up to 9,998', 'Up to 5,000', 'Up to 99', 'Up to 10'], 2, 'One of the two factors is never bigger than the root.');
   ask(19, 'How many multiplications does <code>pow(a, n, m)</code> need for n = 1,000,000,000?', ['About 30 to 60', '1,000,000,000', 'About 31,000', '500,000,000'], 0, 'The exponent is halved in each round.');
   ask(19, 'In how many ways can you choose 2 of 10 people, if the order does not matter?', ['20', '90', '100', '45'], 3, '10 · 9 / 2.');
+  ask(20, 'An LRU cache is full. A new thing comes. What is thrown out?', ['The biggest thing', 'The thing that was used most often', 'The thing that was not used for the longest time', 'The newest thing'], 2, 'Least recently used.');
+  ask(20, 'What does this print?', ['28', '11', '39', '48'], 0, 'Boxes 6 (110) and 4 (100): 11 + 17.', py`
+box = [0, 5, 8, 8, 17, 9, 11, 7, 39]
+i, total = 6, 0
+while i:
+    total += box[i]
+    i -= i & -i
+print(total)
+`);
+  ask(20, 'A Bloom filter says that a name was never added. How sure is that?', ['It is always right', 'It is right in 99 of 100 cases', 'It is a guess', 'It depends on the number of names'], 0, 'Only a "yes" can be wrong.');
+  ask(20, 'Numbers change often, and you ask for sums of parts. How long does each step take with a segment tree?', ['O(1)', 'O(n)', 'O(n log n)', 'O(log n)'], 3, 'Only one way through the tree is touched.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
