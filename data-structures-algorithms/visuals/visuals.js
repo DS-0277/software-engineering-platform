@@ -1,0 +1,14 @@
+/*
+ * Which visual appears where in the course.
+ *   v(lesson id, start of a section heading, visual name, title, one line of introduction)
+ */
+(function () {
+  function v(lesson, after, name, title, intro) { VIS.list.push({ lesson: lesson, after: after, kind: 'widget', name: name, title: title, intro: intro }); }
+
+  // Chapter 1: Thinking in Algorithms
+  v('what-is-dsa', 'Two words, one idea', 'two-ways-3d', 'Two ways to find a parcel', 'The same eight parcels, stored twice. Watch how many doors have to open.');
+  v('python-you-need', 'What you should already know', 'python-page', 'The Python of this course on one page');
+  v('counting-steps', 'Why not just use a stopwatch?', 'step-counter', 'The step counter', 'Use your own list. Look for the first item, the last item and one that is not there.');
+  v('problem-to-plan', 'Five questions before the first line', 'plan-builder', 'The plan builder', 'Put the steps of a plan in order, then test the plan against strange inputs.');
+  v('is-it-correct', 'A fact that never breaks', 'invariant-checker', 'The invariant checker', 'One loop is right, and one has a small mistake. Watch the invariant to catch it.');
+})();

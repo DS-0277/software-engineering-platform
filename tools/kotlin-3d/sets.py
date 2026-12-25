@@ -4,6 +4,7 @@
   python sets.py <workshop|post|study|garden|town> bake <samples>  bakes the light, writes kotlin/visuals/sets/<set>.js
   <station|yard|hall>                              the Dart course's rooms, from tools/dart-3d/rooms.py
   <harbour|quay|boathouse>                         the Swift course's rooms, from tools/swift-3d/rooms.py
+  <square|depot|townmap>                           Parcel Town, for Data Structures & Algorithms, from tools/dsa-3d/rooms.py
 
 Needs: pip install bpy numpy opencv-python-headless pillow. OUT (env) is a scratch folder.
 The middle of every room (x -5.5..5.5, y -3.5..1.6) stays empty: that is where the labs act.
@@ -241,10 +242,10 @@ def town():
             me = bpy.data.meshes.new('b'); me.from_pydata([(-.16, 0, 0), (.16, 0, 0), (0, 0, -.34)], [], [(0, 1, 2)]); place(link(bpy.data.objects.new('b', me), mat(COL[i % 7], .8)), (x, y, z), (0, 0, 0))
 
 # the other courses' rooms are in tools/dart-3d/rooms.py and tools/swift-3d/rooms.py
-COURSE = 'kotlin' if SET in globals() else 'dart' if SET in ('station', 'yard', 'hall') else 'swift'
-if COURSE != 'kotlin': exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', COURSE+'-3d', 'rooms.py')).read())
+COURSE = 'kotlin' if SET in globals() else 'dart' if SET in ('station', 'yard', 'hall') else 'data-structures-algorithms' if SET in ('square', 'depot', 'townmap') else 'swift'
+if COURSE != 'kotlin': exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', {'data-structures-algorithms': 'dsa'}.get(COURSE, COURSE)+'-3d', 'rooms.py')).read())
 globals()[SET]()
-world(0xf3dfc0, .62 if SET in ('workshop', 'post', 'study', 'hall', 'boathouse') else .8)
+world(0xf3dfc0, .62 if SET in ('workshop', 'post', 'study', 'hall', 'boathouse', 'depot') else .8)
 light('SUN', (-9, -6, 9), (0, 1, 0), 3.2, (1, .86, .66), .05); light('AREA', (5, -9, 7), (0, 0, 1), 260, (1, .9, .78), 5)
 if MODE == 'look':
     cam((1.2, -13.2, 8.0), (0, .55, 1.75), 38); render(f'{OUT}/look-{SET}.png', 900, 560, 20); sys.exit()

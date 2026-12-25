@@ -455,7 +455,22 @@
     return wrap;
   }
 
+  // one idea in two languages (ex.js holds the JavaScript version): a switch above the editor
+  function renderTwoLanguages(ex) {
+    var box = h('div', { class: 'two-langs' }), views = {}, bar = h('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Language of this example' });
+    var kinds = [[COURSE.langLabel, Object.assign({}, ex, { js: undefined })], ['JavaScript', { code: ex.js, lang: 'js', caption: ex.jsCaption || 'The same in JavaScript. You can edit this too:', engine: window.runJs }]];
+    function show(i) {
+      if (!views[i]) { views[i] = renderExample(kinds[i][1]); box.appendChild(views[i]); }
+      kinds.forEach(function (k, n) { if (views[n]) views[n].hidden = n !== i; bar.children[n].setAttribute('aria-pressed', String(n === i)); });
+    }
+    kinds.forEach(function (k, i) { bar.appendChild(h('button', { type: 'button', text: k[0], onclick: function () { show(i); } })); });
+    box.appendChild(bar);
+    show(0);
+    return box;
+  }
+
   function renderExample(ex) {
+    if (ex.js && window.runJs) return renderTwoLanguages(ex);
     var wrap = h('div', { class: 'example' });
     if (ex.preview) return renderPreviewExample(ex, wrap);
     if (ex.noRun) {
@@ -472,12 +487,12 @@
 
     function run() {
       runBtn.disabled = true;
-      runAny(editor.getValue(), '', { inputs: inp.lines(), files: ex.files, db: ex.db, setup: ex.setup }, out).then(function (res) {
+      (ex.engine ? ex.engine(editor.getValue(), '') : runAny(editor.getValue(), '', { inputs: inp.lines(), files: ex.files, db: ex.db, setup: ex.setup }, out)).then(function (res) {
         renderOutput(out, res);
         runBtn.disabled = false;
       });
     }
-    editor = createEditor(wrap, { value: ex.code, minLines: 2, maxLines: 16, onRun: run, label: 'Example code', onChange: function (v) { inp.sync(v); } });
+    editor = createEditor(wrap, { lang: ex.lang, value: ex.code, minLines: 2, maxLines: 16, onRun: run, label: 'Example code', onChange: function (v) { inp.sync(v); } });
     var extras = engineExtras(ex);
     inp.sync(ex.code);
     wrap.appendChild(inp.el);

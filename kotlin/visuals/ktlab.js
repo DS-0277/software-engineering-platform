@@ -67,7 +67,7 @@
       var n = 0, score = 0, body = el('div', { style: 'display:grid;gap:12px' }); box.appendChild(body);
       function show() {
         body.innerHTML = '';
-        if (n >= list.length) { body.appendChild(el('div', { class: 'kl-card' }, [el('h4', { text: score + ' of ' + list.length + ' right' }), el('p', { text: score === list.length ? 'You read ' + ((window.COURSE || {}).name || 'code') + ' like the compiler does.' : 'Go again: the ones you missed are the ones worth learning.' })])); body.appendChild(el('div', { class: 'kl-row' }, [resetBtn(function () { n = score = 0; show(); })])); return; }
+        if (n >= list.length) { body.appendChild(el('div', { class: 'kl-card' }, [el('h4', { text: score + ' of ' + list.length + ' right' }), el('p', { text: score === list.length ? (window.COURSE || {}).allRight || 'You read ' + ((window.COURSE || {}).name || 'code') + ' like the compiler does.' : 'Go again: the ones you missed are the ones worth learning.' })])); body.appendChild(el('div', { class: 'kl-row' }, [resetBtn(function () { n = score = 0; show(); })])); return; }
         var q = list[n], why = el('div', { class: 'kl-card' }), row = el('div', { style: 'display:grid;gap:8px' }), next = btn(n + 1 < list.length ? 'Next program →' : 'See the score', function () { n++; show(); }, 'run');
         why.hidden = next.hidden = true;
         row.appendChild(el('b', { text: (q.q || 'What does this print?') + '  (' + (n + 1) + ' of ' + list.length + ')' }));
@@ -129,7 +129,7 @@
       box.appendChild(tabs); box.appendChild(body);
       function show() {
         tabs.set(n); body.innerHTML = '';
-        var c = list[n], pre = code(cured[n] ? c.fixed : c.code, cured[n] ? {} : { bad: [].concat(c.line) }), out = el('pre', { class: 'kl-out' + (cured[n] ? '' : ' bad'), text: cured[n] ? 'It compiles.' : c.error }), why = el('div', { class: 'kl-card', html: cured[n] ? '<p>' + c.why + '</p>' : '<p>' + (c.ask || 'Read the message. What is the right treatment?') + '</p>' });
+        var c = list[n], pre = code(cured[n] ? c.fixed : c.code, cured[n] ? {} : { bad: [].concat(c.line) }), out = el('pre', { class: 'kl-out' + (cured[n] ? '' : ' bad'), text: cured[n] ? (window.COURSE || {}).cured || 'It compiles.' : c.error }), why = el('div', { class: 'kl-card', html: cured[n] ? '<p>' + c.why + '</p>' : '<p>' + (c.ask || 'Read the message. What is the right treatment?') + '</p>' });
         var row = el('div', { style: 'display:grid;gap:8px' });
         if (!cured[n]) c.options.forEach(function (o, i) { row.appendChild(el('button', { type: 'button', class: 'kl-pick', text: o[0], onclick: function () { if (i === c.answer) { cured[n] = 1; show(); } else { this.classList.add('wrong'); why.innerHTML = '<p>' + o[1] + '</p>'; } } })); });
         body.appendChild(el('div', { class: 'kl-two' }, [el('div', { style: 'display:grid;gap:10px' }, [pre, out]), el('div', { style: 'display:grid;gap:10px' }, [why, row])]));
