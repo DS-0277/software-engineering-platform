@@ -43,5 +43,17 @@ window.CHAPTERS = [
     title: 'Recursion and Divide and Conquer',
     summary: 'A function that calls itself, on a smaller problem each time. You learn to trust it, to measure it and to know when not to use it.',
     lessons: ['thinking-recursively', 'call-stack', 'recursion-trees', 'divide-and-conquer', 'recursive-cost', 'recursion-or-loop', 'recursion-problems']
+  },
+  {
+    id: 'searching',
+    title: 'Searching',
+    summary: 'Twenty questions are enough for a million items. Binary search is short, famous for its small mistakes, and useful far beyond sorted lists.',
+    lessons: ['binary-search', 'boundaries', 'rotated-lists', 'search-the-answer', 'search-problems']
+  },
+  {
+    id: 'sorting',
+    title: 'Sorting',
+    summary: 'Sorted data makes almost everything easier. You learn how to get there, from the simple ways to the ones that real languages use.',
+    lessons: ['simple-sorts', 'merge-sort', 'quicksort', 'quickselect', 'counting-sorts', 'stability', 'real-sorts', 'sorting-problems']
   }
 ];

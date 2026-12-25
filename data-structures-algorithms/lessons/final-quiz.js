@@ -63,6 +63,22 @@ print(f(4))
   ask(7, 'A recursion has depth n and makes one call per level. What does it cost in memory?', ['<code>O(1)</code>', '<code>O(log n)</code>', '<code>O(n)</code>, for the waiting calls', '<code>O(n²)</code>'], 2, 'Each waiting call keeps its frame on the call stack.');
   ask(7, '<code>T(n) = 2 T(n/2) + n</code>. What is the total?', ['<code>O(log n)</code>', '<code>O(n)</code>', '<code>O(n log n)</code>', '<code>O(n²)</code>'], 2, 'All log n levels cost n each.');
   ask(7, 'Which recursion becomes a simple loop with constant memory?', ['One where the recursive call is the last thing that happens', 'One with two calls', 'One without a base case', 'One over a tree'], 0, 'Nothing waits, so nothing must be remembered.');
+  ask(8, 'Which data can you search with plain binary search?', ['Any list', 'A sorted list with fast access to every position', 'A linked list', 'A set'], 1, 'It must jump to the middle, and one look must tell the direction.');
+  ask(8, 'What does this print?', ['<code>2</code>', '<code>4</code>', '<code>3</code>', '<code>1</code>'], 2, 'The distance of the two borders is the number of 3s.', py`
+from bisect import bisect_left, bisect_right
+
+a = [1, 3, 3, 3, 8]
+print(bisect_right(a, 3) - bisect_left(a, 3))
+`);
+  ask(8, 'About how many looks does binary search need for a billion sorted items?', ['30', '1,000', '31,623', '500 million'], 0, '2³⁰ is about a billion.');
+  ask(8, 'You want the smallest van that makes the job in 5 trips. Which idea is best?', ['Try all sizes from 1', 'Sort the parcels and take the median', 'Take the biggest parcel times 5', 'Search between "surely too small" and "surely enough", and check each guess'], 3, 'If one size works, every bigger one works too, so there is one border.');
+  ask(9, 'Which sort always needs O(n log n), whatever the input looks like?', ['Quicksort', 'Insertion sort', 'Merge sort', 'Bubble sort'], 2, 'It always splits in the middle and merges every level once.');
+  ask(9, 'What does this print?', ['<code>[\'fig\', \'pear\', \'plum\', \'kiwi\', \'apple\']</code>', '<code>[\'fig\', \'kiwi\', \'pear\', \'plum\', \'apple\']</code>', '<code>[\'apple\', \'fig\', \'kiwi\', \'pear\', \'plum\']</code>', '<code>[\'fig\', \'kiwi\', \'plum\', \'pear\', \'apple\']</code>'], 0, 'Python\'s sort is stable, so words with the same length keep their order.', py`
+words = ["pear", "fig", "plum", "kiwi", "apple"]
+print(sorted(words, key=len))
+`);
+  ask(9, 'When does quicksort become O(n²)?', ['When the list has more than a million items', 'When all items are different', 'When the pivot is again and again the smallest or biggest item', 'Never'], 2, 'Then each pass finishes only one item. Random pivots protect you.');
+  ask(9, 'You need the median of a million unsorted numbers, once. What is the best choice?', ['Bubble sort and the middle', 'A linked list', 'Binary search', 'Quickselect'], 3, 'It goes on with only one side, so it is O(n) on average.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

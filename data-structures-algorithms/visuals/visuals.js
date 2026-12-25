@@ -67,4 +67,21 @@
   v('recursive-cost', 'Write down what one call does', 'three-shapes', 'Three common shapes');
   v('recursion-or-loop', 'Three cases', 'convert-it', 'Convert it', 'Choose the loop that does the same as the recursion.');
   v('recursion-problems', 'A recipe', 'find-base-case', 'Find the base case', 'Which first line saves the function?');
+
+  // Chapter 8: Searching
+  v('binary-search', 'Binary search', 'long-shelf-3d', 'The long shelf', 'Find number 70, first step by step, then by halves.');
+  v('boundaries', 'Look for a border, not for a number', 'boundary-finder', 'The border finder', 'Green means yes, grey means no. Watch the border get caught between lo and hi.');
+  v('rotated-lists', 'A rotated list', 'which-half', 'Which half is sorted?', 'Look for a number in a list that was cut and swapped.');
+  v('search-the-answer', 'The right-sized van', 'right-van-3d', 'The right-sized van', 'Try a size, count the trips, and halve the range.');
+  v('search-problems', 'Before you start', 'search-patterns', 'Which pattern fits?', 'Linear, border, half that is sorted, or searching the answer?');
+
+  // Chapter 9: Sorting
+  v('simple-sorts', 'Three simple ideas', 'sort-player', 'The sort player', 'Three sorts on your own numbers. Compare the counts on a list that is almost sorted.');
+  v('merge-sort', 'Join two sorted belts', 'merging-belts-3d', 'The merging belts', 'Two sorted belts become one.');
+  v('quicksort', 'The gate', 'pivot-gate-3d', 'The pivot gate', 'Watch the smaller ones collect at the left.');
+  v('quickselect', 'Half of quicksort', 'narrow-it-down', 'Narrow it down', 'Watch how the range gets smaller until only the answer is left.');
+  v('counting-sorts', 'Letter bins', 'letter-bins-3d', 'The letter bins', 'Two rounds through the bins sort all two-digit numbers.');
+  v('stability', 'Stable or not', 'sort-decisions', 'A sort is a chain of questions');
+  v('real-sorts', 'Introsort: quicksort with a safety net', 'sorts-compared', 'All sorts compared');
+  v('sorting-problems', 'What does sorting give you?', 'sorting-race', 'The sorting race', 'Four sorts, the same numbers. Guess the winner before you press Start.');
 })();
