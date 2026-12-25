@@ -94,6 +94,8 @@
   function gb(n) { return n >= 1 ? (Math.round(n * 10) / 10) + 'G' : Math.round(n * 1024) + 'M'; }
   var N_ = {
     hostname: function (a, io) { io.out(this.N.name + '\n'); }, uptime: function (a, io) { io.out(' ' + this.w.iso().slice(11, 19) + ' up 41 days,  3:07,  1 user,  load average: 0.31, 0.28, 0.22\n'); }, whoami: function (a, io) { io.out('learner\n'); },
+    // pulls the plug: the node is gone at once, its pods answer nobody, and are replaced after five minutes
+    poweroff: function (a, io) { var N = this.N, k = this.k; if (N.name === 'control') fail('This would end the exercise for everybody. Choose a raft.'); N.kubelet = 'inactive'; N.off = true; k.nodeDown(N.name, false); io.err('Connection to ' + N.name + ' closed by remote host.\n'); },
     systemctl: function (a, io) {
       var N = this.N, k = this.k, c = a[0], u = (a[1] || '').replace('.service', ''); if (c === 'daemon-reload') return; if (u !== 'kubelet' && u !== 'containerd') fail('Unit ' + u + '.service could not be found.', 4);
       if (u === 'containerd') { if (c === 'status') io.out('● containerd.service - containerd container runtime\n     Active: active (running)\n'); return; }

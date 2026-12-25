@@ -166,4 +166,12 @@
   v('traces-otel', 'Where does the time go?', 'parcel-trace-3d', 'A parcel with a tracking tag', 'One order goes through four stations. Without a tag, nobody knows where it was lying about.');
   v('alerting', 'A rule', 'alert-tuner', 'Alert tuner', 'Three hours of history: two real problems and two false alarms. Set the rules so that only the real ones wake somebody.');
   v('observe-break-fix', 'A way through the data', 'find-the-cause', 'Find the cause: incident 1', '"Every third order fails. Only sometimes. When I try again, it works."');
+  // Chapter 23
+  v('slos', 'The budget decides', 'error-budget-dials', 'Error budget planner', 'Set a goal, let a month happen, and see what you may still do.');
+  v('on-call', 'Being on call without breaking', 'healthy-rotation', 'A healthy rotation', 'The week, the rules, and warning signs.');
+  v('running-incidents', 'Roles', 'storm-room-3d', 'The storm room', 'The same storm, once without and once with roles.');
+  v('blameless-reviews', 'Several causes', 'review-workshop', 'Write the review', 'Five passages from a first draft. Which version helps the team?');
+  v('load-testing', 'k6', 'raise-the-tide', 'Raise the tide', 'More and more guests. Where does it break, and what do you need for the festival?');
+  v('chaos-engineering', 'An experiment, not vandalism', 'planned-storm-3d', 'The planned storm', 'The same storm, once planned and once not.');
+  v('disaster-recovery', 'Four ways to recover', 'recovery-plan-dials', 'Recovery plan', 'Choose a way, choose a disaster. Does it fit what the kitchen wants?');
 })();

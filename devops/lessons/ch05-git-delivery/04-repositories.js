@@ -20,7 +20,7 @@ window.LESSONS.push({
       heading: 'What many repositories make easy, and what they need',
       html: `
 <p>Every team has its own small world: its own pipeline, rules and rhythm. A build is quick, because there is little to build.</p>
-<p>In return, a change across three services becomes three pull requests, merged in the right order. Shared code must be published as a package with versions. And the same pipeline file is copied twenty times, until you build shared workflows (lesson 6.7).</p>
+<p>In return, a change across three services becomes three pull requests, merged in the right order. Shared code must be published as a package with versions. And the same pipeline file is copied twenty times, until you build shared workflows (lesson 6.5).</p>
 `
     },
     {

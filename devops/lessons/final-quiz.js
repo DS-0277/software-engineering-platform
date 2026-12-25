@@ -86,6 +86,10 @@
   ask(22, 'What does a trace show better than metrics and logs?', ['In which service, and in which step, one request spends its time', 'How many guests there are today', 'Whether the disk is getting full', 'The exact error text of the database'], 0, 'For this, all services have to pass on the trace ID.');
   ask(22, 'Which rule is best for waking somebody at night?', ['<code>node_load1 &gt; 4</code>', '<code>kube_pod_container_status_restarts_total &gt; 0</code>', '<code>up == 0</code>, without <code>for</code>', 'Share of failed orders above 5 %, for 5 minutes'], 3, 'A symptom, with a threshold and some patience.');
   ask(22, 'Which log line is the most useful?', ['<code>Something went wrong!!!</code>', '<code>ERROR ERROR ERROR</code>', '<code>{"level":"error","msg":"order failed","order":"4711","reason":"payment refused"}</code>', '<code>at 9:14 ann@example.com paid with 4000 1234 …</code>'], 2, 'Searchable, countable, with details, and without personal data.');
+  ask(23, 'SLO 99.9 % over 30 days. How long may everything be down altogether?', ['About 4 minutes', 'About 43 minutes', 'About 4 hours', 'About 7 hours'], 1, '0.1 % of 43 200 minutes.');
+  ask(23, 'An incident began five minutes after a release. What do you do first?', ['Look for the cause in the code', 'Write the review', 'Roll back, and check that the guests are being served', 'Add more servers'], 2, 'First make it good again, then understand it.');
+  ask(23, 'What does a good chaos experiment begin with?', ['With production, because only that counts', 'With a hypothesis about what the guests will (not) notice', 'With the largest possible failure', 'With a secret'], 1, 'Then you can compare, and learn something in either case.');
+  ask(23, 'A backup runs each night and reports success. What is missing?', ['A second program that also reports success', 'More compression', 'Restoring regularly, and counting whether everything is there', 'A faster disk'], 2, 'Only the restore proves the backup.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
