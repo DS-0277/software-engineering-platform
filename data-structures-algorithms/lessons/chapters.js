@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'Sorting',
     summary: 'Sorted data makes almost everything easier. You learn how to get there, from the simple ways to the ones that real languages use.',
     lessons: ['simple-sorts', 'merge-sort', 'quicksort', 'quickselect', 'counting-sorts', 'stability', 'real-sorts', 'sorting-problems']
+  },
+  {
+    id: 'trees',
+    title: 'Trees',
+    summary: 'Data with branches: families, folders, menus, web pages. You learn to walk through them and to search in them.',
+    lessons: ['what-is-a-tree', 'depth-first', 'level-order', 'tree-problems-method', 'search-trees', 'delete-from-tree', 'ancestors-rebuild', 'tree-problems']
   }
 ];

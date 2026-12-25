@@ -43,3 +43,4 @@
 @container (max-width: 700px) { .al .kl-two { grid-template-columns: minmax(0, 1fr); } }
 .kl-pick.mono { white-space: pre-wrap; }
 .al-race { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+.k3-pop span b, .k3-card span b { display: inline; font-size: inherit; margin: 0; }

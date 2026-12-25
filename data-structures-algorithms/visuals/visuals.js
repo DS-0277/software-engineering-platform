@@ -84,4 +84,14 @@
   v('stability', 'Stable or not', 'sort-decisions', 'A sort is a chain of questions');
   v('real-sorts', 'Introsort: quicksort with a safety net', 'sorts-compared', 'All sorts compared');
   v('sorting-problems', 'What does sorting give you?', 'sorting-race', 'The sorting race', 'Four sorts, the same numbers. Guess the winner before you press Start.');
+
+  // Chapter 10: Trees
+  v('what-is-a-tree', 'Nodes, parents, children', 'town-oak-3d', 'The town\'s oak', 'Learn the words at a tree with name tags.');
+  v('depth-first', 'Three orders', 'traversal-player', 'The traversal player', 'The same walk, three orders. Type your own tree.');
+  v('level-order', 'First come, first served', 'lanterns-3d', 'The lanterns light up', 'The queue at the bottom shows who is next.');
+  v('tree-problems-method', 'Values travel up', 'values-up', 'Values travel up', 'Height, diameter and best path. See what each node reports.');
+  v('search-trees', 'One rule', 'left-right-3d', 'Smaller left, bigger right', 'Send a new parcel down the tree until it finds a free place.');
+  v('delete-from-tree', 'Three cases', 'delete-stepper', 'The delete stepper', 'Choose any key and see which case it is.');
+  v('ancestors-rebuild', 'Rebuild a tree from two lists', 'rebuild-tree', 'Rebuild from two lists', 'Watch how the preorder names the root and the inorder splits the rest.');
+  v('tree-problems', 'Four questions', 'which-traversal', 'Which traversal?', 'Match each task with the walk that fits.');
 })();

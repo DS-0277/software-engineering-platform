@@ -79,6 +79,19 @@ print(sorted(words, key=len))
 `);
   ask(9, 'When does quicksort become O(n²)?', ['When the list has more than a million items', 'When all items are different', 'When the pivot is again and again the smallest or biggest item', 'Never'], 2, 'Then each pass finishes only one item. Random pivots protect you.');
   ask(9, 'You need the median of a million unsorted numbers, once. What is the best choice?', ['Bubble sort and the middle', 'A linked list', 'Binary search', 'Quickselect'], 3, 'It goes on with only one side, so it is O(n) on average.');
+  ask(10, 'What does this print?', ['<code>4236</code>', '<code>2346</code>', '<code>3264</code>', '<code>4263</code>'], 1, 'It is inorder: left, node, right. For a search tree the result is sorted.', py`
+def walk(node):
+    if node:
+        value, left, right = node
+        walk(left)
+        print(value, end="")
+        walk(right)
+
+walk((4, (2, None, (3, None, None)), (6, None, None)))
+`);
+  ask(10, 'A search tree has a million keys and is bushy. About how many steps does one search need?', ['1', '20', '1,000', '500,000'], 1, 'It goes down one level at each step, and there are about 20 levels.');
+  ask(10, 'You delete a node with two children from a search tree. What takes its place?', ['Its left child', 'The last leaf', 'The smallest key of its right subtree', 'Nothing, the place stays empty'], 2, 'It is the next bigger key, so the order stays correct.');
+  ask(10, 'Which structure turns a depth-first walk into a level-by-level walk?', ['A bigger stack', 'A sorted list', 'A set', 'A queue in place of the stack'], 3, 'The oldest node is visited first, so one level is finished before the next begins.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
