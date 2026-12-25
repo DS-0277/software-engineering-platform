@@ -127,5 +127,11 @@ window.CHAPTERS = [
     title: 'Hard Problems',
     summary: 'For some problems nobody knows a quick exact way. How to notice it, and what to do then.',
     lessons: ['p-and-np', 'spotting-hard', 'good-enough']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone Projects',
+    summary: 'Six programs from beginning to end: a route planner, a search box, a file compressor, a text comparison, a build system and a maze.',
+    lessons: ['cap-routes', 'cap-search', 'cap-compressor', 'cap-compare', 'cap-build', 'cap-maze']
   }
 ];

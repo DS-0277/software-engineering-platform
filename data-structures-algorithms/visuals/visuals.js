@@ -191,4 +191,12 @@
   v('p-and-np', 'Two kinds of work', 'problem-classes', 'Four kinds of problems', 'From easy to impossible, with an example for each.');
   v('spotting-hard', 'Twins that look alike', 'hard-or-not', 'Hard or not?', 'Look closely. One word makes the difference.');
   v('good-enough', 'Four ways to live with hard problems', 'long-route-3d', 'The postman\'s long route', 'Start with a tangle. Cut it open until no crossing is left.');
+
+  // Chapter 22: Capstone Projects
+  v('cap-routes', 'What we are building', 'play-routes', 'The finished planner', 'Choose the stops and close a road. The program plans again.');
+  v('cap-search', 'What we are building', 'play-search', 'The finished search box', 'Type a few letters. Then make a mistake on purpose.');
+  v('cap-compressor', 'What we are building', 'play-huffman', 'The finished compressor', 'Type a text. See the codes and how many bits are saved.');
+  v('cap-compare', 'What we are building', 'play-diff', 'The finished tool', 'Change the text on the right and watch the lines.');
+  v('cap-build', 'What we are building', 'play-build', 'The finished build system', 'Change a file, then build. Only the orange parts are made again.');
+  v('cap-maze', 'What we are building', 'play-maze', 'The finished maze', 'Make a maze, walk through it with the arrow keys, or let the program show the way.');
 })();
