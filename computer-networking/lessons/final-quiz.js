@@ -55,6 +55,10 @@
   ask(13, 'After how many duplicate ACKs does a sender repeat a piece at once?', ['1', '3', '10', 'It never does'], 1, 'One or two could also just be overtaking.');
   ask(13, 'A line has 100 Mbit/s and a travel time of 80 ms. The window is limited to 64 kilobytes. About how fast is one transfer?', ['100 Mbit/s', '50 Mbit/s', '6.5 Mbit/s', '0.1 Mbit/s'], 2, '65,535 bytes × 8 / 0.08 s.');
   ask(13, 'Many connections in CLOSE-WAIT: whose fault is it?', ['The client\'s', 'The network\'s', 'The program\'s on this computer', 'The firewall\'s'], 2, 'The other side has hung up, but the program here hasn\'t closed.');
+  ask(14, 'What is head-of-line blocking?', ['A firewall that blocks the first packet', 'One lost packet holds up everything behind it in the same row', 'A cable that is too long', 'A server with too many visitors'], 1, 'QUIC limits it to the stream that is affected.');
+  ask(14, 'How many round trips pass before the first byte of the answer arrives, for a new QUIC connection?', ['1', '2', '3', '4'], 1, 'One for the greeting and the encryption, one for the question and the answer.');
+  ask(14, 'What may be sent with 0-RTT?', ['Only requests that do no harm if they arrive twice', 'Everything, because it is encrypted', 'Only passwords', 'Nothing larger than 100 bytes'], 0, 'Somebody could record the packet and repeat it.');
+  ask(14, 'By what does a server recognise a QUIC connection after the phone has changed networks?', ['The source port', 'The MAC address', 'The connection ID', 'The name of the Wi-Fi'], 2, 'That is why the download goes on.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

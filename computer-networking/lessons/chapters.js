@@ -79,5 +79,11 @@ window.CHAPTERS = [
     title: 'TCP and UDP',
     summary: 'How data gets to the right program, in the right order, at the right speed, although packets get lost all the time.',
     lessons: ['ports-sockets', 'udp', 'handshake', 'reliable', 'flow-control', 'congestion', 'tcp-states', 'fix-tcp']
+  },
+  {
+    id: 'quic',
+    title: 'QUIC and newer transports',
+    summary: 'Why the web is moving away from TCP after forty years, and what the new way of sending can do.',
+    lessons: ['why-quic', 'quic-inside', 'quic-migration', 'choosing-transport']
   }
 ];

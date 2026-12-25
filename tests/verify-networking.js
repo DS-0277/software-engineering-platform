@@ -76,7 +76,7 @@ async function verifyNetworking(only) {
     }
     l.exercises.forEach(task); if (l.project) { n.projects++; task(l.project); } else fail(id + ': no project');
     quiz(id, l.quiz); if (l.quiz.length < 3) fail(id + ': fewer than three questions');
-    const text = JSON.stringify(l); if (/undefined|\bTODO\b|[—→]/.test(text.replace(/[^"]*undefined (?:name|variable|reference|symbol)[^"]*/g, ''))) fail(`${id}: stray text: ${/.{30}(undefined|\bTODO\b|[—→]).{20}/.exec(text)}`);
+    const text = JSON.stringify(l, (k, v) => (typeof v === 'string' && v.length > 1e5 ? v.slice(0, 2000) : v)); if (/undefined|\bTODO\b|[—→]/.test(text.replace(/[^"]*undefined (?:name|variable|reference|symbol)[^"]*/g, ''))) fail(`${id}: stray text: ${/.{30}(undefined|\bTODO\b|[—→]).{20}/.exec(text)}`);
     for (const m of text.matchAll(/href=\\"\.\.\/([^#\\"]+)/g)) if (!fs.existsSync(path.join(root, m[1]))) fail(`${id}: link to a missing page ${m[1]}`);
     for (const m of text.matchAll(/href=\\"#\/lesson\/([^\\"]+)/g)) if (!byId[m[1]]) fail(`${id}: link to a missing lesson ${m[1]}`);
   }

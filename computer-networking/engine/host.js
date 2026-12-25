@@ -9,7 +9,7 @@
   const NET = window.NET, ip = NET.ip;
   class Host extends NET.Dev {
     constructor(n, k, name, o) {
-      super(n, k, name, o); this.os = o.os || 'linux'; this.cards = o.cards || (o.wifi !== undefined ? [] : this.os === 'windows' ? ['Ethernet'] : this.os === 'mac' ? ['en0'] : ['eth0']); this.cards.forEach((c) => this.addPort(c)); if (o.wifi !== undefined) this.addPort(this.os === 'windows' ? 'Wi-Fi' : this.os === 'mac' ? 'en0' : 'wlan0', { radio: true });
+      super(n, k, name, o); this.os = o.os || 'linux'; this.cards = o.cards || (o.wifi !== undefined ? [] : this.os === 'windows' ? ['Ethernet'] : this.os === 'mac' ? ['en0'] : ['eth0']); if (o.wifi !== undefined) this.addPort(this.os === 'windows' ? 'Wi-Fi' : this.os === 'mac' ? 'en0' : 'wlan0', { radio: true }); this.cards.forEach((c) => this.addPort(c));
       this.files = Object.assign({}, o.files); this.hosts = Object.assign({}, o.hosts); this.set = { dhcp: !!o.dhcp, ip: o.ip || '', gw: o.gw || '', dns: [].concat(o.dns || []), ip6: o.ip6 || '', gw6: o.gw6 || '', auto6: o.auto6 }; if (o.wifi !== undefined) { this.set.wifi = o.wifi || ''; this.set.pass = o.pass || ''; } this.more = o.more || []; this.typed = (o.typed || []).slice(); // lines typed at the command line, gone after a restart
       this.serve = o.serve || {}; this.mtu = o.mtu || 1500;
     }
@@ -26,7 +26,7 @@
     apply(o) {
       Object.assign(this.set, o); if (o && (o.wifi !== undefined || o.pass !== undefined) && NET.wifi) NET.wifi.set(this, this.set.wifi); const S = this.set, s = this.stack, i = this.main; s.statics = s.statics.filter((r) => r.ra || r.typed); this.net.cancel(this.renew); this.lease = null; const c = S.ip && ip.cidr(S.ip);
       if (S.dhcp) { s.setV4(i, null); if (NET.dhcpClient && s.live(i)) NET.dhcpClient(this, i); } else { s.setV4(i, c ? c.a : null, c ? c.len : 0); if (S.gw && ip.ok(S.gw, 4)) s.statics.push({ net: '0.0.0.0', len: 0, via: S.gw, ad: 1, metric: 0, src: 'S' }); }
-      this.more.forEach((m) => { if (m.ip) { const x = ip.cidr(m.ip), j = s.iface(m.on || i.name); if (x.v === 4) s.setV4(j, x.a, x.len, j === i); else s.setV6(j, x.a, x.len); } else if (m.route) { const r = ip.cidr(m.route); s.statics = s.statics.filter((y) => !(y.net === r.a && y.len === r.len && !y.ra)); s.statics.push({ net: r.a, len: r.len, via: m.via, ad: 1, metric: 0, src: 'S', typed: true }); } });
+      this.more.forEach((m) => { if (m.ip) { const x = ip.cidr(m.ip), j = s.iface(m.on || i.name); if (x.v === 4) s.setV4(j, x.a, x.len, j === i); else s.setV6(j, x.a, x.len); } else if (m.route) { const r = ip.cidr(m.route); s.statics = s.statics.filter((y) => m.metric || !(y.net === r.a && y.len === r.len && !y.ra)); s.statics.push({ net: r.a, len: r.len, via: m.via, ad: 1, metric: m.metric || 0, src: 'S', typed: true }); } });
       i.auto6 = S.auto6 === true; if (S.ip6 || S.auto6) { if (!i.v6on) s.enable6(i); i.v6 = i.v6.filter((x) => x.how !== 'manual'); const d = S.ip6 && ip.cidr(S.ip6); if (d) s.setV6(i, d.a, d.len); if (S.gw6) s.statics.push({ net: '::', len: 0, via: S.gw6, iface: ip.ll(S.gw6) ? i : undefined, ad: 1, metric: 0, src: 'S' }); } s.changed();
     }
     get dns() { return this.set.dns.length ? this.set.dns : this.lease && this.lease.dns || this.dnsFrom || []; }

@@ -103,4 +103,12 @@
   v('congestion', 'Slow start isn\'t slow', 'cc-race', 'The window over time', 'The same line, three methods. This isn\'t a drawing: the simulated network really runs here, for 12 seconds.');
   v('tcp-states', 'Hanging up politely', 'state-walk', 'Walk the states', 'Press the buttons on both sides and watch the states. Try to reach every one of them.');
   v('fix-tcp', 'A short method', 'tcp-sheet', 'The check sheet', 'Keep it open next to the tickets.');
+  // Chapter 14
+  v('why-quic', '1. One queue for everything', 'one-queue-3d', 'One queue or many', 'Three files travel to Anna. One wagon gets lost. Who has to wait?');
+  v('why-quic', '1. One queue for everything', 'lose-one', 'Lose a packet yourself', 'Tap one of the packets. It gets lost, and arrives one round trip later. See which files are held up with TCP, and which with QUIC.');
+  v('quic-inside', 'Encryption is built in', 'quic-start', 'A QUIC start', 'Press Enter, then open the packets in the list. Compare the first one with the later ones: how much can still be read?');
+  v('quic-inside', '0-RTT: no waiting at all', 'zero-rtt', 'Three ways to start', 'The same page three times: over TCP, over QUIC, and with a ticket from the last visit. The last tab shows the catch.');
+  v('quic-migration', 'A number instead of an address', 'leave-house', 'Out of the door', 'The same walk twice, with TCP and with QUIC.');
+  v('quic-migration', 'It also happens while you sit still', 'walk-away', 'Leave the house', 'Press Enter to start the download. While it is running, drag the phone away from the access point, down to the mobile mast. Watch the numbers.');
+  v('choosing-transport', 'Four questions', 'choose-transport', 'How to choose', 'Four questions, five apps, and the reasons.');
 })();
