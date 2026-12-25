@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'How containers really work',
     summary: 'A container is not a small machine, but a Linux process with a private view and fixed limits. Take one apart, build one by hand, and see what Docker adds.',
     lessons: ['vms-to-containers', 'namespaces', 'cgroups', 'overlay', 'by-hand', 'docker-stack']
+  },
+  {
+    id: 'docker-images',
+    title: 'Building Docker images',
+    summary: 'Write Dockerfiles that are fast to build, small, safe, and stop when they are told to. Then give the images names that can be trusted.',
+    lessons: ['first-dockerfile', 'build-cache', 'multi-stage', 'base-images', 'startup-signals', 'platforms', 'tags-registries', 'dockerfile-break-fix']
   }
 ];

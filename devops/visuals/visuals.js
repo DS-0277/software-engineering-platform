@@ -62,4 +62,13 @@
   v('overlay', 'Sheets of glass', 'glass-layers-3d', 'Look through the glass', 'Read, change and delete a file, and watch in which layer it really happens.');
   v('by-hand', 'Change the root', 'by-hand-term', 'A container without Docker', 'In `/srv/images/harbour` there is a small image: a folder with a few hundred small programs. Step inside, one ingredient at a time.');
   v('docker-stack', 'A chain of command', 'chain-command-3d', 'The chain of command', 'Follow one `docker run` from the keyboard to the running process.');
+  // Chapter 9
+  v('first-dockerfile', 'The dot at the end', 'dockerfile-bench', 'The Dockerfile bench', 'Write the file, build, run, and see each layer appear.');
+  v('build-cache', 'What has not changed is not done again', 'which-layers-dials', 'Which layers are rebuilt?', 'Choose what has changed and how the Dockerfile is ordered. The bars show the time of each step.');
+  v('multi-stage', 'The workshop stays at home', 'workshop-crate-3d', 'The workshop and the shipping crate', 'Build the café\'s website in one image, then in two stages. Watch what gets on board.');
+  v('base-images', 'You move into a furnished house', 'base-images-info', 'Base images compared', 'The same program on five foundations.');
+  v('startup-signals', 'Process 1 has duties', 'ten-seconds-lab', 'Why does it take 10 seconds to stop?', 'A container that says goodbye badly. Measure, find the reason, repair.');
+  v('platforms', 'Two languages of processors', 'two-crates-3d', 'One label, two crates', 'One name in the registry, and each server takes the right crate. Then see what happens when one is missing.');
+  v('tags-registries', 'A good plan for tags', 'moved-tag-term', 'The tag that moved', 'See with your own eyes that the same name can mean two different things.');
+  v('dockerfile-break-fix', 'How to read a Dockerfile', 'dockerfile-review', 'Five image reviews', 'Read the snippet, find the worst line, and learn why.');
 })();

@@ -15,6 +15,8 @@
     '.gitignore': 'node_modules/\ndist/\n'
   };
   C.files = function (more) { var f = Object.assign({}, C.app, more); Object.keys(f).forEach(function (k) { if (f[k] === null) delete f[k]; }); return f; };
+  // the café's API (server.js, worker.js, db.js, ...), for everything with containers
+  C.api = function (more) { return OPS.apiFiles(more); };
   C.repo = function (more, o) { return Object.assign({ user: 'maya', log: [['Start the café', C.files(more)]] }, o); };
   C.wf = function (t, name) { var o = {}; o['.github/workflows/' + (name || 'ci.yml')] = t; return o; };
   // the usual first half of a job
