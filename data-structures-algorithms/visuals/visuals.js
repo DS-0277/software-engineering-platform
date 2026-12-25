@@ -49,4 +49,13 @@
   v('monotonic-stack', 'The largest rectangle under a skyline', 'skyline-stepper', 'The skyline stepper', 'Houses wait on the stack until a lower one comes. Then their rectangle is finished.');
   v('window-maximum', 'Who can still win?', 'window-queue', 'The window with a queue', 'Candidates join at the back. Losers leave at the back, old ones at the front.');
   v('stack-queue-problems', 'The question behind all of them', 'waiting-patterns', 'Which pattern fits?', 'Who is waiting, and who leaves first?');
+
+  // Chapter 6: Hash Tables
+  v('hashing-idea', 'From key to box', 'sorting-office-3d', 'The sorting office', 'Every parcel goes through the machine, which prints a box number on it.');
+  v('collisions', 'It is not bad luck', 'two-parcels-3d', 'Two parcels, one slot', 'Ben and Cleo both get box 3. See two ways to solve it.');
+  v('load-factor', 'How full is it?', 'fill-it-up', 'Fill it up', 'Add keys and watch the searches get longer. Then let the table grow.');
+  v('build-hash-table', 'The trap when you remove', 'probe-stepper', 'The probe stepper', 'Add, find and remove keys in 8 boxes. Try removing without a tombstone.');
+  v('sets-counting', 'Pattern 4: what belongs together?', 'hashing-patterns', 'Four patterns on one page');
+  v('good-keys', 'A bad day: everything in one box', 'break-the-hash', 'Break the hash', 'You are the attacker. Find keys that all land in one box.');
+  v('hash-problems', 'The question that helps', 'hash-patterns', 'Which pattern fits?', 'Choose what the dictionary should hold.');
 })();

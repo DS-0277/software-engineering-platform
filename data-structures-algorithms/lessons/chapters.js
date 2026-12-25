@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Stacks and Queues',
     summary: 'Two simple rules, last in first out and first in first out, and the surprising number of problems they solve.',
     lessons: ['stacks', 'stacks-at-work', 'queues', 'deques', 'monotonic-stack', 'window-maximum', 'stack-queue-problems']
+  },
+  {
+    id: 'hash-tables',
+    title: 'Hash Tables',
+    summary: 'The most useful structure of all: find anything by its key in about one step. You build one, break one and repair it.',
+    lessons: ['hashing-idea', 'collisions', 'load-factor', 'build-hash-table', 'sets-counting', 'good-keys', 'hash-problems']
   }
 ];

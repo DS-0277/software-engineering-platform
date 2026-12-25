@@ -48,6 +48,10 @@ for x in [2, 5, 3, 4]:
     waiting.append(x)
 print(answer)
 `);
+  ask(6, 'What does a hash function do?', ['It turns a key into a number that leads to a box', 'It sorts the keys', 'It makes a password safe', 'It removes doubles'], 0, 'The same key must always give the same number.');
+  ask(6, 'What is a collision?', ['A key is missing', 'The table is full', 'Two different keys get the same box', 'Two equal keys'], 2, 'Chaining and probing are the two answers to it.');
+  ask(6, 'In a table with linear probing you remove a key. Why is a tombstone needed?', ['To count the removed keys', 'Otherwise searches stop too early and miss keys behind it', 'To save memory', 'To keep the order'], 1, 'An empty box means "not here", and that would be a lie.');
+  ask(6, 'Which value can be a dictionary key in Python?', ['<code>[1, 2]</code>', '<code>{1, 2}</code>', '<code>{"a": 1}</code>', '<code>(1, 2)</code>'], 3, 'A tuple of unchangeable values cannot change, so its hash stays the same.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
