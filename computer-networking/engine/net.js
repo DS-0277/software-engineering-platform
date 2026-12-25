@@ -31,7 +31,7 @@
     }
     port(n) { return this.ports.find((p) => p.name === n) || null; }
     addPort(name, o) { const p = new Port(this, name, o); this.ports.push(p); return p; }
-    free() { return this.ports.find((p) => !p.link) || null; }
+    free() { return this.ports.find((p) => !p.link && !p.radio) || null; }
     receive() {} linkChange() {} start() {} export() { return {}; }
     log(sev, tag, text) { const l = { t: this.net.t, sev, tag, text }; this.logs.push(l); if (this.logs.length > 300) this.logs.shift(); this.net.emit('log', { dev: this, l }); }
   }
@@ -89,7 +89,7 @@
     drop(port, f, why, fly) { this.emit('drop', { port, f, why, fly }); }
 
     save() {
-      return { seed: this.opts.seed, devs: Object.values(this.devs).map((d) => Object.assign({ kind: d.kind, name: d.name, no: d.no, x: d.x, y: d.y, label: d.label, power: d.power }, d.export())), links: this.links.map((L) => { const o = { a: L.a.id, b: L.b.id }; ['ms', 'loss', 'cut', 'kind', 'rate', 'queue', 'jitter'].forEach((k) => { if (L[k] !== undefined) o[k] = L[k]; }); return o; }) };
+      return { seed: this.opts.seed, devs: Object.values(this.devs).map((d) => Object.assign({ kind: d.kind, name: d.name, no: d.no, x: d.x, y: d.y, label: d.label, power: d.power }, d.export())), links: this.links.filter((L) => L.kind !== 'radio').map((L) => { const o = { a: L.a.id, b: L.b.id }; ['ms', 'loss', 'cut', 'kind', 'rate', 'queue', 'jitter'].forEach((k) => { if (L[k] !== undefined) o[k] = L[k]; }); return o; }) };
     }
   }
   const less = (a, b) => a.t < b.t || (a.t === b.t && a.n < b.n);

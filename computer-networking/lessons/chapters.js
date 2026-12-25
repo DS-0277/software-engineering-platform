@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'VLANs and loops',
     summary: 'Several networks on one switch, trunks, routing between them, spanning tree, bundled links, and finding neighbours.',
     lessons: ['vlans-why', 'trunks', 'inter-vlan', 'loops', 'rapid-stp', 'etherchannel', 'neighbours', 'fix-vlans']
+  },
+  {
+    id: 'wifi',
+    title: 'Wi-Fi',
+    summary: 'Radio in plain words, sharing the air, generations, security, roaming, and planning where the access points go.',
+    lessons: ['radio', 'sharing-air', 'wifi-generations', 'wifi-security', 'many-aps', 'planning', 'fix-wifi']
   }
 ];

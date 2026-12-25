@@ -23,6 +23,10 @@
   ask(5, 'Which ports should have PortFast and BPDU guard?', ['Links to other switches', 'Ports for computers, printers and phones', 'Only the port to the internet', 'All ports of the root bridge'], 1, 'At a desk, no switch should appear. If one does, the port closes.');
   ask(5, 'A bundle of two 1 Gbit/s cables carries one single backup job. How fast can it get?', ['About 1 Gbit/s', 'About 2 Gbit/s', 'Half a Gbit/s', '4 Gbit/s'], 0, 'One flow stays on one cable. Many flows share both.');
   ask(5, 'The oldest switch in the attic is the root of the spanning tree. Why is that a problem?', ['Old switches can\'t be root', 'Much traffic takes a detour through the attic, and better links are blocked', 'The attic is too warm', 'It isn\'t a problem, it saves work'], 1, 'Choose the root yourself: a strong switch in the middle.');
+  ask(6, 'Which three channels do you use in the 2.4 GHz band?', ['1, 2, 3', '1, 4, 8', '1, 6, 11', '36, 40, 44'], 2, 'Only these three don\'t overlap.');
+  ask(6, 'An employee leaves. With which method do you have to change nothing on the other devices?', ['Open network', 'WPA2-Personal', 'WPA3-Personal', 'WPA3-Enterprise with own accounts'], 3, 'You close one account. With a shared password, everybody needs a new one.');
+  ask(6, 'Devices cling to a distant access point although a closer one is there. What helps?', ['More power everywhere', 'Less power, so that the distant signal gets weak sooner', 'A different network name for each access point', 'A longer password'], 1, 'The device decides by the signal. Smaller areas make it change earlier.');
+  ask(6, 'Guests should reach the internet but nothing else. What do you set up?', ['An own SSID in its own VLAN, with isolated clients', 'The same SSID with a second password on the wall', 'A hidden SSID in the office VLAN', 'A filter for MAC addresses'], 0, 'Separation is the job of the VLAN, and isolation protects the guests from each other.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

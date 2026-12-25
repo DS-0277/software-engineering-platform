@@ -38,4 +38,12 @@
   v('etherchannel', 'Two cables don\'t make one download twice as fast', 'hash-lab', 'Which cable?', 'Send conversations through a bundle and see how they are shared out.');
   v('neighbours', 'What they tell', 'neighbour-sheet', 'Reading the neighbour table', 'Which column belongs to which side.');
   v('fix-vlans', 'Three commands find most of it', 'vlan-check', 'Along the path', 'Where a frame can get stuck, and which command shows it.');
+  // Chapter 6
+  v('radio', 'A cable made of air', 'radio-waves-3d', 'Waves through the office', 'The same signal, a wall, and a neighbour on the same channel.');
+  v('sharing-air', 'Only one at a time', 'airtime-lab', 'Too many talkers', 'Add devices, let some of them be old and slow, and hide them from each other.');
+  v('wifi-generations', 'Names and numbers', 'wifi-generations', 'Five generations', 'What was new, and what you notice of it.');
+  v('wifi-security', 'Proving without telling', 'wpa-handshake', 'The four messages', 'The greeting with the right password, with a wrong one, and what a listener can do.');
+  v('many-aps', 'One name, many senders', 'walking-3d', 'Walking between lamps', 'A phone on its way through the building.');
+  v('planning', 'Plan for people, not for metres', 'planner', 'Place the access points', 'Walls, channels and power. Reach a good signal everywhere, with as little disturbance as possible.');
+  v('fix-wifi', 'Three questions first', 'wifi-triage', 'One complaint, one direction', 'Which clue leads where.');
 })();
