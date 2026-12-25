@@ -56,6 +56,10 @@
   ask(14, 'Which statement about Secrets is right?', ['They are encrypted with base64', 'They can only be read by the pod that uses them', 'Without further measures they lie unencrypted in etcd, and everybody with the right permissions can read them', 'They are stored in Git automatically'], 2, 'Permissions, encryption at rest, and a vault make them safe.');
   ask(14, 'A claim with a StorageClass with <code>reclaimPolicy: Retain</code> is deleted. What remains?', ['The disk with the data, in the status Released', 'Nothing', 'Only a snapshot, for 30 days', 'The pod'], 0, 'Somebody has to decide what happens to it.');
   ask(14, 'Who is responsible for backing up the data of your pods in a managed cluster?', ['The provider', 'You', 'The Kubernetes project', 'The scheduler'], 1, 'The provider only backs up the control plane.');
+  ask(15, 'The scheduler decides where a pod fits. What does it calculate with?', ['The current CPU use of the nodes', 'The requests of the pods', 'The limits of the pods', 'The size of the images'], 1, 'That is why a node can be full and bored at the same time.');
+  ask(15, 'Only pods for image recognition should run on the GPU node, and these only there. What do you need?', ['Only a taint', 'Only a nodeSelector', 'A taint on the node, and toleration plus nodeSelector in the pods', 'A PodDisruptionBudget'], 2, 'The taint keeps the others away, the selector attracts the right ones.');
+  ask(15, 'Copies are created by the HPA, but they stay in Pending. Which part has to help now?', ['KEDA', 'The VPA', 'Cluster Autoscaler or Karpenter, with more nodes', 'A NetworkPolicy'], 2, 'First pods, then servers. Two thermostats that belong together.');
+  ask(15, 'A node is to be emptied, and <code>drain</code> hangs. What is the most frequent reason?', ['A disruption budget that allows no copy to leave', 'Too many labels', 'The node has too much memory', 'A missing Ingress'], 0, '<code>kubectl get pdb</code> shows 0 under ALLOWED DISRUPTIONS.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

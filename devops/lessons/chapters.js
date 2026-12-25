@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'Configuration and storage',
     summary: 'Settings and secrets from outside, disks that outlive the pod, and restoring them when it counts.',
     lessons: ['configmaps', 'k8s-secrets', 'k8s-volumes', 'k8s-backups', 'databases-on-k8s']
+  },
+  {
+    id: 'k8s-scaling',
+    title: 'Scheduling and scaling',
+    summary: 'How pods find a place, how the café survives the lunch rush, and how to empty a server without anybody noticing.',
+    lessons: ['requests-limits', 'placing-pods', 'scaling-pods', 'right-sizing', 'scaling-nodes', 'node-maintenance']
   }
 ];

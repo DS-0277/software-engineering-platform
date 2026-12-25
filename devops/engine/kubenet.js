@@ -28,15 +28,16 @@
   P.lbIp = function () { this.lbs = (this.lbs || 9) + 1; return '203.0.113.' + this.lbs; };
   OPS.onNew(function (w, o) { w.dnsNames = Object.assign({}, o.dns); if (o.visitors) w.visitors = Object.assign({}, o.visitors); w.visits = { ok: 0, bad: 0, list: [] }; w.forwards = []; });
   function visit(w, v) {
-    var m = /^(https?):\/\/([^/:]+)(?::(\d+))?(\/.*)?$/.exec(v.url), row = { t: w.now, ok: 0, bad: 0, ver: {}, ms: 0 }, n = Math.min(12, v.rps || 5), k8 = w.k8s, load = {};
+    var rps = typeof v.rps === 'function' ? v.rps(w.now) : v.rps;      // a number, or a day with a rush hour: function (t)
+    var m = /^(https?):\/\/([^/:]+)(?::(\d+))?(\/.*)?$/.exec(v.url), row = { t: w.now, ok: 0, bad: 0, ver: {}, ms: 0 }, n = Math.min(12, rps || 5), k8 = w.k8s, load = {};
     for (var i = 0; i < n; i++) {
       var q = { host: m[2], port: +(m[3] || (m[1] === 'https' ? 443 : 80)), path: m[4] || '/', method: 'GET', headers: Object.assign({ host: m[2] }, v.headers), from: 'visitor', tls: m[1] === 'https', trace: {} }, r = w.http(q);
       // a pod far above its CPU limit gets slow, and then drops some requests
       if (q.trace.pod) { var ov = k8.overload(k8.get('Pod', q.trace.pod.split('/')[0], q.trace.pod.split('/')[1])); if (ov > 1 && r) { r.ms = Math.round((r.ms || 10) * ov * ov); if (ov > 1.6 && i / n < 1 - 1.6 / ov) r = { error: 'Operation timed out', timeout: true }; } }
       if (r && !r.error && r.status < 500 && r.status !== 404) row.ok++; else { row.bad++; row.why = r.error || 'HTTP ' + r.status; } row.ms += (r && r.ms) || 0;
-      if (q.trace.pod) { var pd = q.trace.pod; load[pd] = (load[pd] || 0) + (v.rps || 5) / n; var img = q.trace.img || ''; row.ver[img] = (row.ver[img] || 0) + 1; if (w.hits) { var pq = pd.split('/'), hk = JSON.stringify({ job: q.trace.app || '', namespace: pq[0], pod: pq[1], version: img, code: String((r && r.status) || 504) }); w.hits[hk] = (w.hits[hk] || 0) + (v.rps || 5) / n; } }
+      if (q.trace.pod) { var pd = q.trace.pod; load[pd] = (load[pd] || 0) + (rps || 5) / n; var img = q.trace.img || ''; row.ver[img] = (row.ver[img] || 0) + 1; if (w.hits) { var pq = pd.split('/'), hk = JSON.stringify({ job: q.trace.app || '', namespace: pq[0], pod: pq[1], version: img, code: String((r && r.status) || 504) }); w.hits[hk] = (w.hits[hk] || 0) + (rps || 5) / n; } }
     }
-    row.ms /= n; row.rps = v.rps; w.visits.ok += row.ok; w.visits.bad += row.bad; w.visits.list.push(row); if (w.visits.list.length > 240) w.visits.list.shift();
+    row.ms /= n; row.rps = rps; w.visits.ok += row.ok; w.visits.bad += row.bad; w.visits.list.push(row); if (w.visits.list.length > 240) w.visits.list.shift();
     if (k8) k8.all('Pod').forEach(function (p) { var r = k8.r(p), k = p.metadata.namespace + '/' + p.metadata.name; r.load = Math.round((r.load || 0) * 0.6 + (load[k] || 0) * (v.cost || 8) * 0.4); if (r.load < 2) r.load = 0; });
   }
 

@@ -109,4 +109,11 @@
   v('k8s-volumes', 'A cloakroom for data', 'claim-ticket-3d', 'The claim ticket', 'From the wish to the disk, a move to another raft, and two different endings.');
   v('k8s-backups', 'Two numbers and one rule', 'restore-drill', 'The restore drill', 'A snapshot, an accident, and a clock that is running.');
   v('databases-on-k8s', 'The operator: a colleague made of code', 'run-or-rent-info', 'Run it or rent it?', 'Two ways side by side, with their costs and their work.');
+  // Chapter 15
+  v('requests-limits', 'What a pod asks for, and what it may take', 'loading-rafts-3d', 'Loading the rafts', 'Crates with and without a weight on the label. What happens when a raft is overloaded?');
+  v('placing-pods', '2. Repel: taints and tolerations', 'place-the-pods', 'Place the pods', 'Four pods, three nodes with different properties. Turn the rules, and see who ends up where.');
+  v('scaling-pods', 'A thermostat for copies', 'lunch-rush', 'The lunch rush', 'Traffic becomes five times as high after one minute. Will the café manage it?');
+  v('right-sizing', 'The most expensive number in the cluster', 'request-tuner', 'Request tuner', 'A week of measurements of three programs. Find the numbers: safe and still not wasteful.');
+  v('scaling-nodes', 'Pods need rafts', 'new-rafts-3d', 'New rafts arrive', 'The lunch rush needs more rafts than there are. Watch them arrive, and leave again in the evening. Then a cheap raft is called back.');
+  v('node-maintenance', 'The disruption budget', 'empty-a-node', 'Empty a node safely', 'All copies on one raft, guests at the door. Drain it once without, and once with a budget.');
 })();
