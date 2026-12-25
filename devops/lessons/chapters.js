@@ -145,5 +145,11 @@ window.CHAPTERS = [
     title: 'Securing the supply chain',
     summary: 'Your café is made of a thousand parts that others have built. How to know what is inside, who made it, and what to do when one of them is poisoned.',
     lessons: ['security-in-pipeline', 'managing-secrets', 'scanning-images', 'sbom-signing', 'pipeline-attacks']
+  },
+  {
+    id: 'platforms-cost-ai',
+    title: 'Platforms, cost and AI',
+    summary: 'Make the right way the easy way, know what it costs, and let machines help without handing them the keys.',
+    lessons: ['platform-engineering', 'cloud-cost', 'ai-in-operations']
   }
 ];

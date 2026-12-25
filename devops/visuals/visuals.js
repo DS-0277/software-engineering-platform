@@ -180,4 +180,8 @@
   v('scanning-images', 'Sort in four questions', 'triage-report', 'Triage the report', '246 findings in the café\'s image. With three moves, almost everything is gone.');
   v('sbom-signing', 'Three papers for each crate', 'sealed-crate-3d', 'The sealed crate', 'From the workshop to the ship. Where can somebody exchange the content?');
   v('pipeline-attacks', 'Three real cases', 'impostor-crate-3d', 'The impostor crate', 'Same number on the crate, and still from the wrong harbour.');
+  // Chapter 25
+  v('platform-engineering', 'The problem with "You build it, you run it"', 'harbour-office-3d', 'The harbour office', 'Three captains want to dock. Once with tickets, once with a paved road.');
+  v('cloud-cost', 'Three steps, in this order', 'cut-the-bill', 'Cut the bill', 'More than 800 dollars a month. Half of it helps nobody.');
+  v('ai-in-operations', 'Where it goes wrong', 'ai-pull-request', 'Review the AI\'s pull request', '"Scale the API to four copies, and add automatic scaling. All tests passed!"');
 })();

@@ -94,6 +94,10 @@
   ask(24, '246 findings in an image. Which measure usually removes the most at once?', ['A list of exceptions', 'A smaller base image', 'A different scanner', 'More memory'], 1, 'Compilers and tools that nobody needs bring most of the holes with them.');
   ask(24, 'What does <code>cosign verify</code> have to know, so that the check is worth something?', ['The size of the image', 'The name of the scanner', 'Whose signature you expect', 'The version of Kubernetes'], 2, 'A valid signature by a stranger is worthless.');
   ask(24, 'Pinned to a commit number, and still foreign code was running. How?', ['Commit numbers are guessed easily', 'Git calculates them wrongly', 'The number belonged to a commit in a fork, reachable under the original\'s name', 'The tag was longer'], 2, 'An impostor commit. Lockfiles check where it belongs.');
+  ask(25, 'A paved road is offered, but half of the teams do not use it. What do you do?', ['Make it compulsory', 'Ask them why, and improve the road', 'Remove the other possibilities', 'Build a second platform'], 1, 'The platform is a product, and these are its customers.');
+  ask(25, 'What is the first step when the cloud bill is too high?', ['Buy a discount for three years', 'Halve all servers', 'Make visible what belongs to whom and what is really being used', 'Change the provider'], 2, 'Without numbers, you cut in the wrong place.');
+  ask(25, 'Which line in an AI\'s proposal must make you suspicious at once?', ['<code>replicas: 3</code>', '<code>runAsNonRoot: true</code>', '<code>privileged: true   # needed for performance</code>', '<code>memory: 256Mi</code>'], 2, 'The reason sounds plausible, and is wrong. Nearly nothing needs these rights.');
+  ask(25, 'An agent is to help with troubleshooting. Which rights does it get?', ['Yours, that is the simplest', 'Administrator, but only by day', 'Its own account, reading only, without secrets', 'None, it should guess'], 2, 'Changes are proposed as a pull request, and a person decides.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
