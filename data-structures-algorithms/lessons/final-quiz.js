@@ -117,6 +117,23 @@ print(i, words[i + 1])
 `);
   ask(13, 'What is the failure table of the pattern <code>abab</code>?', ['<code>[0, 0, 1, 2]</code>', '<code>[0, 1, 2, 3]</code>', '<code>[0, 0, 0, 0]</code>', '<code>[1, 2, 1, 2]</code>'], 0, '<code>aba</code> begins and ends with <code>a</code>, and <code>abab</code> begins and ends with <code>ab</code>.');
   ask(13, 'One big text never changes, and thousands of people search in it. What do you prepare?', ['A failure table for each search', 'A heap of all letters', 'A suffix array of the text', 'Nothing'], 2, 'Prepare once, then each search needs only <code>O(m log n)</code>.');
+  ask(14, 'A graph without directions has 10 edges. What is the sum of all degrees?', ['10', '5', '20', '100'], 2, 'Each edge has two ends.');
+  ask(14, 'What does this print?', ['<code>ABCD</code>', '<code>ABDC</code>', '<code>ACBD</code>', '<code>ABCDD</code>'], 0, 'A queue gives breadth-first order: ring by ring.', py`
+from collections import deque
+
+graph = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+seen, queue, order = {"A"}, deque(["A"]), []
+while queue:
+    node = queue.popleft()
+    order.append(node)
+    for near in graph[node]:
+        if near not in seen:
+            seen.add(near)
+            queue.append(near)
+print("".join(order))
+`);
+  ask(14, 'You want the path with the fewest roads. Which search?', ['DFS, because it is deep', 'BFS, because it goes ring by ring', 'Both always find it', 'Topological sort'], 1, 'DFS finds a path, but perhaps a long one.');
+  ask(14, 'Kahn\'s method stops, and some tasks were never ready. What does it mean?', ['The queue was too small', 'These tasks have no arrows', 'The tasks are finished', 'These tasks are in a cycle, or wait for one'], 3, 'Each of them still waits for another one that never gets ready.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

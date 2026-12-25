@@ -45,3 +45,4 @@
 .al-race { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; }
 .k3-pop span b, .k3-card span b { display: inline; font-size: inherit; margin: 0; }
 .al-node.rb-red { fill: #b3382a; stroke: #7d2217; } .al-node.rb-black { fill: #33281f; stroke: #1d1611; } .al-nt.rb-red, .al-nt.rb-black { fill: #fff3e6; }
+.al-node.gc-blue { fill: #2f6791; stroke: #234f70; } .al-node.gc-orange { fill: #d9622b; stroke: #a8431a; } .al-node.gc-green { fill: #5d7d2c; stroke: #48691f; } .al-nt.gc-blue, .al-nt.gc-orange, .al-nt.gc-green { fill: #fff3e6; }

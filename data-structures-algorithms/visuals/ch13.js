@@ -46,7 +46,7 @@ def has(self, word):
   });
 
   /* search players */
-  var TX = [['text', 'Text', 'abababcab', { kind: 'text', len: 18, need: 1 }], ['pattern', 'Pattern', 'ababc', { kind: 'text', len: 8, need: 1 }]], few = 'comparisons';
+  var TX = [['text', 'Text', 'abababcab', { kind: 'text', max: 18, need: 1 }], ['pattern', 'Pattern', 'ababc', { kind: 'text', max: 8, need: 1 }]], few = 'comparisons';
   function line(t, p, s, o) { var row = []; for (var i = 0; i < t.length; i++) row.push(i >= s && i < s + p.length ? p[i - s] : ' '); return { grid: [t.split(''), row], rows: ['text', 'pattern'], small: t.length > 12, hot: (o.i !== undefined ? [[0, s + o.i], [1, s + o.i]] : []), ok: upto(0, (o.good || 0) - 1).map(function (j) { return [1, s + j]; }), bad: o.bad !== undefined ? [[0, s + o.bad], [1, s + o.bad]] : [] }; }
   ALGO.player('slide-the-pattern', { inputs: TX, presets: [['The bad case', { text: 'aaaaaaaaab', pattern: 'aaab' }], ['Normal words', { text: 'the cat sat', pattern: 'sat' }]], call: 'find({text}, {pattern})', code: py`
 def find(text, pattern):

@@ -119,4 +119,15 @@
   v('rolling-hashes', 'Like a number with digits', 'sliding-stamp-3d', 'The sliding stamp', 'The stamp prints one number for each window. Watch what leaves and what comes in.');
   v('suffix-arrays', 'The other way round', 'text-to-suffix-array', 'From a text to a suffix array', 'How "banana" becomes a list of six numbers.');
   v('text-problems', 'Which one is prepared?', 'which-search', 'Which search fits?', 'Put each job on the right shelf.');
+
+  // Chapter 14: Graphs
+  v('what-is-a-graph', 'Nodes and edges', 'town-map-3d', 'The town map', 'Look at the same town as three kinds of graph.');
+  v('storing-graphs', 'Three ways', 'three-ways-to-store', 'Three ways to store the same town', 'Same town, three forms, and what each one costs.');
+  v('breadth-first', 'Ring by ring', 'news-spreads-3d', 'News spreads through town', 'Follow the queue. Who hears it when?');
+  v('graph-depth-first', 'The explorer\'s string', 'explorers-string-3d', 'The explorer\'s string', 'Watch the string get longer and shorter again.');
+  v('regions', 'Maps and pictures', 'flood-the-map', 'Flood the map', 'Click fields to make land and water. Then watch the islands being counted.');
+  v('cycles-colours', 'Two colours', 'colour-the-houses', 'Colour the houses', 'Click a house to change its colour. Can you finish all three towns?');
+  v('topological-sort', 'Kahn\'s way', 'assembly-line-3d', 'The parcel assembly line', 'The numbers show how many things each task still waits for.');
+  v('weak-points', 'Bridges and cut nodes', 'which-road-matters', 'Which road matters most?', 'Click a road or a house to close it. Find all bridges and all cut nodes.');
+  v('graph-problems', 'First ask: what is a node?', 'model-it', 'Model it as a graph', 'Choose the nodes, the edges and the method for each story.');
 })();
