@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Ethernet and switches',
     summary: 'Frames, MAC addresses, how a switch learns, ARP, your first switch console, and frame sizes.',
     lessons: ['frames', 'how-switches-learn', 'arp', 'switch-console', 'frame-size', 'fix-ethernet']
+  },
+  {
+    id: 'vlans',
+    title: 'VLANs and loops',
+    summary: 'Several networks on one switch, trunks, routing between them, spanning tree, bundled links, and finding neighbours.',
+    lessons: ['vlans-why', 'trunks', 'inter-vlan', 'loops', 'rapid-stp', 'etherchannel', 'neighbours', 'fix-vlans']
   }
 ];

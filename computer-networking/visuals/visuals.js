@@ -29,4 +29,13 @@
   v('switch-console', 'Changes work at once, but they are not saved', 'switch-console-tour', 'Look around', 'This is a real console. Try each command from the list.');
   v('frame-size', 'Bigger wagons', 'mtu-lab', 'The frame that won\'t fit', 'Choose the sizes along the way and send a packet.');
   v('fix-ethernet', 'Work from the bottom up', 'ethernet-check', 'From the lamp to the ping', 'The questions, what they prove, and what usually breaks at each step.');
+  // Chapter 5
+  v('vlans-why', 'The problem', 'coloured-tracks-3d', 'Coloured tracks', 'One switch, two groups, and what a guest can reach.');
+  v('trunks', 'The tag', 'tag-explorer', 'Find the tag', 'Anna (VLAN 10) and Cleo (VLAN 20) have each sent a ping to their partner on the other switch.');
+  v('inter-vlan', 'The way out of a VLAN', 'one-arm-3d', 'Up and down the stick', 'Follow one packet from VLAN 10 to VLAN 20.');
+  v('loops', 'A good idea with a trap', 'storm-3d', 'The storm in the loop', 'Two paths, no protection. Then the same with spanning tree.');
+  v('rapid-stp', 'Guards', 'guard-choice', 'Which guard fits?', 'Six ports, six decisions.');
+  v('etherchannel', 'Two cables don\'t make one download twice as fast', 'hash-lab', 'Which cable?', 'Send conversations through a bundle and see how they are shared out.');
+  v('neighbours', 'What they tell', 'neighbour-sheet', 'Reading the neighbour table', 'Which column belongs to which side.');
+  v('fix-vlans', 'Three commands find most of it', 'vlan-check', 'Along the path', 'Where a frame can get stuck, and which command shows it.');
 })();
