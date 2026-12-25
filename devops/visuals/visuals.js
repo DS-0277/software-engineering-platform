@@ -103,4 +103,10 @@
   v('ingress-migration', 'Which way?', 'migrate-rules', 'Migrate the rules', 'Six old annotations. Which part of the Gateway API replaces them?');
   v('network-policies', 'Two rules that you must know', 'draw-the-walls', 'Draw the walls', 'Open only the doors the café needs, and see what a burglar in the website still reaches.');
   v('network-break-fix', 'From the inside to the outside', 'way-to-the-pod', 'The way to the pod', 'Five stations, five typical errors. What does each one look like from outside?');
+  // Chapter 14
+  v('configmaps', 'When does a change arrive?', 'who-sees-it', 'Which pods see the change?', 'Choose how a setting is used, and wait. Who has the new value, and after how long?');
+  v('k8s-secrets', 'A safe made of glass', 'glass-safe-3d', 'The glass safe', 'Who can see the password? Look at the four places where it lies open, and close them.');
+  v('k8s-volumes', 'A cloakroom for data', 'claim-ticket-3d', 'The claim ticket', 'From the wish to the disk, a move to another raft, and two different endings.');
+  v('k8s-backups', 'Two numbers and one rule', 'restore-drill', 'The restore drill', 'A snapshot, an accident, and a clock that is running.');
+  v('databases-on-k8s', 'The operator: a colleague made of code', 'run-or-rent-info', 'Run it or rent it?', 'Two ways side by side, with their costs and their work.');
 })();

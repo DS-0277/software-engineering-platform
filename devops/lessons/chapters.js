@@ -79,5 +79,11 @@ window.CHAPTERS = [
     title: 'Kubernetes networking',
     summary: 'How pods find each other, how guests get in from outside, and how to draw walls inside the cluster.',
     lessons: ['pod-addresses', 'k8s-services', 'k8s-dns', 'gateway-api', 'ingress-migration', 'network-policies', 'network-break-fix']
+  },
+  {
+    id: 'k8s-config-storage',
+    title: 'Configuration and storage',
+    summary: 'Settings and secrets from outside, disks that outlive the pod, and restoring them when it counts.',
+    lessons: ['configmaps', 'k8s-secrets', 'k8s-volumes', 'k8s-backups', 'databases-on-k8s']
   }
 ];
