@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Hash Tables',
     summary: 'The most useful structure of all: find anything by its key in about one step. You build one, break one and repair it.',
     lessons: ['hashing-idea', 'collisions', 'load-factor', 'build-hash-table', 'sets-counting', 'good-keys', 'hash-problems']
+  },
+  {
+    id: 'recursion',
+    title: 'Recursion and Divide and Conquer',
+    summary: 'A function that calls itself, on a smaller problem each time. You learn to trust it, to measure it and to know when not to use it.',
+    lessons: ['thinking-recursively', 'call-stack', 'recursion-trees', 'divide-and-conquer', 'recursive-cost', 'recursion-or-loop', 'recursion-problems']
   }
 ];

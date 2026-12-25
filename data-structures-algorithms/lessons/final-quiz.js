@@ -52,6 +52,17 @@ print(answer)
   ask(6, 'What is a collision?', ['A key is missing', 'The table is full', 'Two different keys get the same box', 'Two equal keys'], 2, 'Chaining and probing are the two answers to it.');
   ask(6, 'In a table with linear probing you remove a key. Why is a tombstone needed?', ['To count the removed keys', 'Otherwise searches stop too early and miss keys behind it', 'To save memory', 'To keep the order'], 1, 'An empty box means "not here", and that would be a lie.');
   ask(6, 'Which value can be a dictionary key in Python?', ['<code>[1, 2]</code>', '<code>{1, 2}</code>', '<code>{"a": 1}</code>', '<code>(1, 2)</code>'], 3, 'A tuple of unchangeable values cannot change, so its hash stays the same.');
+  ask(7, 'What does this print?', ['<code>4321</code>', '<code>1234</code>', '<code>01234</code>', '<code>10</code>'], 1, 'The number is added after the inner call has finished, so 1 comes first.', py`
+def f(n):
+    if n == 0:
+        return ""
+    return f(n - 1) + str(n)
+
+print(f(4))
+`);
+  ask(7, 'A recursion has depth n and makes one call per level. What does it cost in memory?', ['<code>O(1)</code>', '<code>O(log n)</code>', '<code>O(n)</code>, for the waiting calls', '<code>O(n²)</code>'], 2, 'Each waiting call keeps its frame on the call stack.');
+  ask(7, '<code>T(n) = 2 T(n/2) + n</code>. What is the total?', ['<code>O(log n)</code>', '<code>O(n)</code>', '<code>O(n log n)</code>', '<code>O(n²)</code>'], 2, 'All log n levels cost n each.');
+  ask(7, 'Which recursion becomes a simple loop with constant memory?', ['One where the recursive call is the last thing that happens', 'One with two calls', 'One without a base case', 'One over a tree'], 0, 'Nothing waits, so nothing must be remembered.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

@@ -58,4 +58,13 @@
   v('sets-counting', 'Pattern 4: what belongs together?', 'hashing-patterns', 'Four patterns on one page');
   v('good-keys', 'A bad day: everything in one box', 'break-the-hash', 'Break the hash', 'You are the attacker. Find keys that all land in one box.');
   v('hash-problems', 'The question that helps', 'hash-patterns', 'Which pattern fits?', 'Choose what the dictionary should hold.');
+
+  // Chapter 7: Recursion and Divide and Conquer
+  v('thinking-recursively', 'Crates inside crates', 'crates-3d', 'Crates inside crates', 'Each crate asks the crates inside it, and waits for their answers.');
+  v('call-stack', 'A note for each call', 'call-stack-player', 'The call stack player', 'Watch the notes pile up on the way down and disappear on the way back.');
+  v('recursion-trees', 'Two calls inside one', 'branching-tree-3d', 'The branching tree', 'Each call becomes a ball in the tree. Look for balls with the same number.');
+  v('divide-and-conquer', 'Three steps', 'split-combine', 'Split and combine', 'The biggest number and the largest sum, found by halves.');
+  v('recursive-cost', 'Write down what one call does', 'three-shapes', 'Three common shapes');
+  v('recursion-or-loop', 'Three cases', 'convert-it', 'Convert it', 'Choose the loop that does the same as the recursion.');
+  v('recursion-problems', 'A recipe', 'find-base-case', 'Find the base case', 'Which first line saves the function?');
 })();
