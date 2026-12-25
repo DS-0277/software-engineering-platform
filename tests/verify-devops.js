@@ -48,7 +48,7 @@ async function verifyDevops(only) {
   const U = W.OPSUI, show = process.env.SHOW, times = [];
   const console_ = (id, spec) => {
     n.consoles++; const t0 = Date.now(); let w;
-    try { w = U.build(spec); } catch (e) { return fail(`${id}: the set-up stops: ${e.stack.split('\n').slice(0, 3).join(' ')}`); }
+    try { w = U.build(spec); } catch (e) { return fail(`${id}: the set-up stops: ${(e.stack || e.ops || e.message || JSON.stringify(e)).split('\n').slice(0, 3).join(' ')}`); }
     if (w.setupErrors) fail(`${id}: set-up errors: ${w.setupErrors.join(' | ').slice(0, 400)}`);
     for (const p of spec.open || []) if (w.read(p) === null) fail(`${id}: no file ${p} to open`);
     if (!spec.goals || !spec.goals.length) return;

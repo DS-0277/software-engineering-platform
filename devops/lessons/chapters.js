@@ -91,5 +91,11 @@ window.CHAPTERS = [
     title: 'Scheduling and scaling',
     summary: 'How pods find a place, how the café survives the lunch rush, and how to empty a server without anybody noticing.',
     lessons: ['requests-limits', 'placing-pods', 'scaling-pods', 'right-sizing', 'scaling-nodes', 'node-maintenance']
+  },
+  {
+    id: 'k8s-security',
+    title: 'Kubernetes security',
+    summary: 'Who may do what, what a pod may do, which rules nobody gets around, and how an attacker thinks.',
+    lessons: ['k8s-rbac', 'pod-security', 'policy-as-code', 'k8s-attack-paths']
   }
 ];

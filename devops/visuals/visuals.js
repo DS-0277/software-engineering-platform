@@ -116,4 +116,9 @@
   v('right-sizing', 'The most expensive number in the cluster', 'request-tuner', 'Request tuner', 'A week of measurements of three programs. Find the numbers: safe and still not wasteful.');
   v('scaling-nodes', 'Pods need rafts', 'new-rafts-3d', 'New rafts arrive', 'The lunch rush needs more rafts than there are. Watch them arrive, and leave again in the evening. Then a cheap raft is called back.');
   v('node-maintenance', 'The disruption budget', 'empty-a-node', 'Empty a node safely', 'All copies on one raft, guests at the door. Drain it once without, and once with a budget.');
+  // Chapter 16
+  v('k8s-rbac', 'Four objects, one sentence', 'can-they-delete-it', 'Can they delete it?', 'Four people and programs, four sets of rights. Ask the cluster instead of guessing.');
+  v('pod-security', 'Three levels, one label', 'pass-the-inspection', 'Pass the inspection', 'The namespace is on "restricted". The inspector refuses the pods. Work through the list.');
+  v('policy-as-code', 'The last check before the notebook', 'gatekeeper-3d', 'The gatekeeper', 'Three parcels arrive at the gate. One is allowed in, one is completed, one is sent back.');
+  v('k8s-attack-paths', 'Attackers do not think in lists', 'stolen-badge-3d', 'One stolen badge', 'A visitor finds a badge in the café kitchen. Follow the way to the master key, and then shut the doors.');
 })();

@@ -125,6 +125,7 @@
   P.admit = function (o, op) {
     var me = this, m = o.metadata, kd = this.kinds[o.kind], full = kd[0] + (kd[2].indexOf('/') > 0 ? '.' + kd[2].split('/')[0] : '');
     if (kd[3] && !this.get('Namespace', '', m.namespace || 'default')) throw E('NotFound', 'Error from server (NotFound): error when creating: namespaces "' + m.namespace + '" not found');
+    var tpl = o.kind === 'Pod' ? o.spec : o.spec && o.spec.template && o.spec.template.spec, wl = tpl && kd[3] && ((this.get('Namespace', '', m.namespace).metadata.labels || {})['pod-security.kubernetes.io/warn']); if (wl && wl !== 'privileged' && !(m.ownerReferences || []).length && OPS.psa(tpl, wl).length) this.warn = 'Warning: would violate PodSecurity "' + wl + ':latest": ' + OPS.psa(tpl, wl).join(', ');
     if (o.kind === 'Pod' && op === 'CREATE') {
       var ns = this.get('Namespace', '', m.namespace), lv = (ns.metadata.labels || {})['pod-security.kubernetes.io/enforce']; if (lv && lv !== 'privileged') { var v = OPS.psa(o.spec, lv); if (v.length) throw E('Forbidden', 'pods "' + m.name + '" is forbidden: violates PodSecurity "' + lv + ':latest": ' + v.join(', ')); }
       this.all('LimitRange', m.namespace).forEach(function (l) { (l.spec.limits || []).forEach(function (x) { if (x.type === 'Container') o.spec.containers.forEach(function (c) { c.resources = c.resources || {}; ['requests', 'limits'].forEach(function (k) { var d = x[k === 'requests' ? 'defaultRequest' : 'default'] || (k === 'requests' ? x.default : null); if (d) c.resources[k] = Object.assign({}, d, c.resources[k]); }); }); }); });
@@ -149,6 +150,8 @@
     if ((x = nm(function (c) { return sc(c).privileged; }))) bad.push('privileged (' + x + ' must not set securityContext.privileged=true)');
     if (s.hostNetwork || s.hostPID || s.hostIPC) bad.push('host namespaces (' + ['hostNetwork', 'hostPID', 'hostIPC'].filter(function (k) { return s[k]; }).join('=true, ') + '=true)');
     if ((s.volumes || []).some(function (v) { return v.hostPath; })) bad.push('hostPath volumes (volume "' + s.volumes.filter(function (v) { return v.hostPath; })[0].name + '")');
+    var CAP = ['AUDIT_WRITE', 'CHOWN', 'DAC_OVERRIDE', 'FOWNER', 'FSETID', 'KILL', 'MKNOD', 'NET_BIND_SERVICE', 'SETFCAP', 'SETGID', 'SETPCAP', 'SETUID', 'SYS_CHROOT'], add = function (c) { return ((sc(c).capabilities || {}).add || []).filter(function (n) { return level === 'restricted' ? n !== 'NET_BIND_SERVICE' : CAP.indexOf(n) < 0; }); };
+    if ((x = nm(function (c) { return add(c).length; }))) bad.push('non-default capabilities (' + x + ' must not include ' + C.map(add).join(',').split(',').filter(Boolean).map(function (n) { return '"' + n + '"'; }).join(', ') + ' in securityContext.capabilities.add)');
     if (level === 'restricted') {
       if ((x = nm(function (c) { return sc(c).allowPrivilegeEscalation !== false; }))) bad.push('allowPrivilegeEscalation != false (' + x + ' must set securityContext.allowPrivilegeEscalation=false)');
       if ((x = nm(function (c) { return ((sc(c).capabilities || {}).drop || []).indexOf('ALL') < 0; }))) bad.push('unrestricted capabilities (' + x + ' must set securityContext.capabilities.drop=["ALL"])');
@@ -238,7 +241,7 @@
       if (cur.spec.replicas > want) scale(cur, want);
       // old pods that never became ready go first, then as many ready ones as the budget allows
       var clean = sets.reduce(function (x, r) { return x + r.spec.replicas; }, 0) - (want - un) - (cur.spec.replicas - me.children('Pod', cur).filter(function (p) { return me.alive(p) && me.r(p).ready; }).length);
-      olds.forEach(function (r) { var sick = me.children('Pod', r).filter(function (p) { return me.alive(p) && !me.r(p).ready; }).length, off = Math.min(sick, clean, r.spec.replicas); if (off > 0) { clean -= off; scale(r, r.spec.replicas - off); } });
+      olds.forEach(function (r) { var sick = me.children('Pod', r).filter(function (p) { return me.alive(p) && !me.r(p).ready; }).length + Math.max(0, r.spec.replicas - me.children('Pod', r).filter(function (p) { return me.alive(p); }).length), off = Math.min(sick, clean, r.spec.replicas); if (off > 0) { clean -= off; scale(r, r.spec.replicas - off); } });
       var spare = avail - (want - un); olds.forEach(function (r) { while (spare > 0 && r.spec.replicas > 0 && r.spec.replicas > me.children('Pod', r).filter(function (p) { return me.alive(p); }).length - spare) { scale(r, r.spec.replicas - 1); spare--; } });
     }
     this.dStatus(d, sets, cur);
@@ -373,7 +376,7 @@
     var lim = (s.resources || {}).limits || {};
     c.sp = { argv: argv, env: Object.assign({}, im.env, { KUBERNETES_SERVICE_HOST: '10.96.0.1' }, q.env), dir: s.workingDir || im.dir || '/', user: user, image: im, name: p.metadata.name, mem: OPS.memMi(lim.memory), readonly: sc.readOnlyRootFilesystem, tmp: (s.volumeMounts || []).map(function (m) { return m.mountPath; }), data: data, kube: this, pod: p, dns: '10.96.0.10', lowPorts: ((sc.capabilities || {}).drop || []).indexOf('ALL') >= 0 && ((sc.capabilities || {}).add || []).indexOf('NET_BIND_SERVICE') < 0 ? false : true,
       resolv: 'search ' + p.metadata.namespace + '.svc.cluster.local svc.cluster.local cluster.local\nnameserver 10.96.0.10\noptions ndots:5\n',
-      connect: function (h, port) { return me.connect(p, h, port); }, lookup: function (h) { return me.lookup(p, h); }, fs: function () { var v = me.podFiles(p, s), all = Object.assign({}, im.files, c.own); Object.keys(all).forEach(function (f) { if (v.gone.some(function (g) { return f.indexOf(g + '/') === 0; })) delete all[f]; }); return Object.assign(all, v.files); }, read: function (f) { var v = this.fs()[f]; return v === undefined ? null : v; },
+      connect: function (h, port) { return me.connect(p, h, port); }, lookup: function (h) { return me.lookup(p, h); }, fs: function () { var v = me.podFiles(p, s), all = Object.assign({}, im.files, c.own); Object.keys(all).forEach(function (f) { if (v.gone.some(function (g) { return f.indexOf(g + '/') === 0; })) delete all[f]; }); return Object.assign(all, OPS.saFiles ? OPS.saFiles(me, p) : {}, v.files); }, read: function (f) { var v = this.fs()[f]; return v === undefined ? null : v; },
       canWrite: function (f) { var m = (s.volumeMounts || []).filter(function (x) { return f.indexOf(x.mountPath) === 0; })[0]; if (m) { var v = p.spec.volumes.filter(function (x) { return x.name === m.name; })[0]; return m.readOnly || v.configMap || v.secret ? 'Read-only file system' : ''; } return sc.readOnlyRootFilesystem ? 'Read-only file system' : user && !/^(root|0)$/.test(user) && !/^\/(tmp|home)/.test(f) ? 'Permission denied' : ''; },
       onWrite: function (f, t) { var m = (s.volumeMounts || []).filter(function (x) { return f.indexOf(x.mountPath) === 0; })[0]; if (m) { var v = p.spec.volumes.filter(function (x) { return x.name === m.name; })[0], rel = f.slice(m.mountPath.replace(/\/$/, '').length); if (v.persistentVolumeClaim) { var c3 = me.get('PersistentVolumeClaim', ns, v.persistentVolumeClaim.claimName), pv3 = me.get('PersistentVolume', '', c3.spec.volumeName); pv3._files[rel] = t; } else { r.empty = r.empty || {}; (r.empty[m.name] = r.empty[m.name] || {})[rel] = t; } } else { c.own = c.own || {}; c.own[f] = t; } } };
     if (im.badUser) { c.state = 'waiting'; c.reason = 'CreateContainerError'; c.msg = 'unable to find user ' + im.badUser; return; }
@@ -482,6 +485,6 @@
   OPS.onTick(function (w) { if (w.k8s) w.k8s.step(); });
   OPS.onNew(function (w, o) {
     if (!o.cluster) return; w.k8s = new Cluster(w, o.cluster);
-    (o.manifests || []).forEach(function (t) { (w.read(t) !== null ? [w.read(t)] : [t]).forEach(function (x) { OPS.yamlAll(x).forEach(function (d) { w.k8s.apply(d, { src: 'setup' }); }); }); }); w.settleFor = o.settle || 0;
+    (o.manifests || []).forEach(function (t) { (typeof t === 'object' ? [JSON.stringify(t)] : w.read(t) !== null ? [w.read(t)] : [t]).forEach(function (x) { OPS.yamlAll(x).forEach(function (d) { w.k8s.apply(d, { src: 'setup' }); }); }); }); w.settleFor = o.settle || 0;
   });
 })();
