@@ -32,7 +32,7 @@
     for (var i = 0; i < n; i++) {
       var q = { host: m[2], port: +(m[3] || (m[1] === 'https' ? 443 : 80)), path: m[4] || '/', method: 'GET', headers: Object.assign({ host: m[2] }, v.headers), from: 'visitor', tls: m[1] === 'https', trace: {} }, r = w.http(q);
       if (r && !r.error && r.status < 500 && r.status !== 404) row.ok++; else { row.bad++; row.why = r.error || 'HTTP ' + r.status; } row.ms += (r && r.ms) || 0;
-      if (q.trace.pod) { var pd = q.trace.pod; load[pd] = (load[pd] || 0) + (v.rps || 5) / n; var img = q.trace.img || ''; row.ver[img] = (row.ver[img] || 0) + 1; }
+      if (q.trace.pod) { var pd = q.trace.pod; load[pd] = (load[pd] || 0) + (v.rps || 5) / n; var img = q.trace.img || ''; row.ver[img] = (row.ver[img] || 0) + 1; if (w.hits) { var pq = pd.split('/'), hk = JSON.stringify({ job: q.trace.app || '', namespace: pq[0], pod: pq[1], version: img, code: String((r && r.status) || 504) }); w.hits[hk] = (w.hits[hk] || 0) + (v.rps || 5) / n; } }
     }
     row.ms /= n; row.rps = v.rps; w.visits.ok += row.ok; w.visits.bad += row.bad; w.visits.list.push(row); if (w.visits.list.length > 240) w.visits.list.shift();
     if (k8) k8.all('Pod').forEach(function (p) { var r = k8.r(p), k = p.metadata.namespace + '/' + p.metadata.name; r.load = Math.round((r.load || 0) * 0.6 + (load[k] || 0) * (v.cost || 8) * 0.4); if (r.load < 2) r.load = 0; });
@@ -82,7 +82,7 @@
     var k = s.metadata.namespace + '/' + s.metadata.name, E = (this.eps || {})[k] || [], sp = (s.spec.ports || []).filter(function (x) { return x.port === port; })[0]; if (s.spec.clusterIP === 'None') { if (!E.length) return { why: 'dns' }; return this.toPod(from, E[(this.w.seq++) % E.length].pod, port); }
     if (!sp) return { why: 'timeout' }; if (!E.length) return { why: 'refused', empty: true }; s._rr = (s._rr || 0) + 1; var e = E[s._rr % E.length]; return this.toPod(from, e.pod, this.portNo(e.pod, sp.targetPort === undefined ? sp.port : sp.targetPort));
   };
-  function answer(t, q) { if (t.proc) { var r = t.proc.http(q) || { error: 'Empty reply from server', code: 52 }; if (q.trace && t.pod) { q.trace.pod = t.pod.metadata.namespace + '/' + t.pod.metadata.name; q.trace.img = t.c.spec.image.split(':').pop(); } return r; } return t.why === 'dns' ? { error: 'Could not resolve host: ' + q.host, code: 6 } : t.why === 'timeout' ? { error: 'Connection timed out after 5000 milliseconds', code: 28, wait: 5 } : { error: 'Failed to connect to ' + q.host + ' port ' + q.port + ' after 1 ms: Could not connect to server', code: 7 }; }
+  function answer(t, q) { if (t.proc) { var r = t.proc.http(q) || { error: 'Empty reply from server', code: 52 }; if (q.trace && t.pod) { q.trace.pod = t.pod.metadata.namespace + '/' + t.pod.metadata.name; q.trace.img = t.c.spec.image.split(':').pop(); q.trace.app = (t.pod.metadata.labels || {}).app || ''; } return r; } return t.why === 'dns' ? { error: 'Could not resolve host: ' + q.host, code: 6 } : t.why === 'timeout' ? { error: 'Connection timed out after 5000 milliseconds', code: 28, wait: 5 } : { error: 'Failed to connect to ' + q.host + ' port ' + q.port + ' after 1 ms: Could not connect to server', code: 7 }; }
 
   /* Gateway API and Ingress */
   P.gwIp = function () { var g = this.all('Gateway').filter(function (x) { return x.status && x.status.ip; })[0]; return g ? g.status.ip : this.ingIp || (this.all('Service').filter(function (s) { return s.status && s.status.ip; })[0] || { status: {} }).status.ip; };

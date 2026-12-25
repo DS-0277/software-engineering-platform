@@ -75,7 +75,7 @@
   P.cron = function (file) { var h = this, sha = h.repo.refs.main, tree = h.repo.commits[sha].tree; return h.workflows(tree).filter(function (f) { return f.wf && 'schedule' in onOf(f.wf) && (!file || f.file.indexOf(file) >= 0); }).map(function (f) { return h.start(f, 'schedule', { ref: 'refs/heads/main', ref_name: 'main', sha: sha, actor: 'schedule', tree: tree }); }); };
 
   /* -------------------------------------------------------- running a workflow */
-  function lintWf(f) { if (!window.OPSTOOLS || !OPSTOOLS.call) return []; var r = OPSTOOLS.call('actions.lint', { text: f.text, name: f.file }); return arr(r.problems || r.errors || r.items || (Array.isArray(r) ? r : [])); }
+  function lintWf(f) { if (!window.OPSTOOLS || !OPSTOOLS.call) return []; var r = OPSTOOLS.call('actions.lint', { text: f.text, name: f.file }); return arr(r.errors).map(function (e) { return { line: e.line, col: e.col, kind: e.kind, message: e.msg }; }); }
   OPS.wfLint = lintWf;
   P.start = function (f, event, ev) {
     var h = this, w = h.w, wf = f.wf, bad = lintWf(f).filter(function (e) { return /syntax-check|expression|job-needs|events|id/.test(e.kind || e.Kind || '') && !/shellcheck/.test(e.kind || e.Kind || ''); });

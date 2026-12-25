@@ -236,10 +236,29 @@
     return out + esc(src.slice(last));
   }
 
+  // the DevOps course: Dockerfile, HCL (OpenTofu), JSON, Nginx, unit files, PromQL, and console transcripts
+  var OPS_RE = {
+    dockerfile: /(^[ \t]*#[^\n]*)|("(?:[^"\\\n]|\\.)*")|(^[ \t]*(?:FROM|RUN|COPY|ADD|CMD|ENTRYPOINT|WORKDIR|USER|ENV|ARG|EXPOSE|HEALTHCHECK|LABEL|VOLUME|STOPSIGNAL|SHELL|ONBUILD)\b|\bAS\b)|(--[\w-]+)/gm,
+    hcl: /((?:#|\/\/)[^\n]*)|("(?:[^"\\\n]|\\.)*")|(^[ \t]*[\w-]+(?=[ \t]*=(?!=))|^[ \t]*[\w]+(?=[ \t"\w-]*\{))|(\b(?:true|false|null|\d+)\b)/gm,
+    json: /(\u0000)|("(?:[^"\\\n]|\\.)*"(?!\s*:))|("(?:[^"\\\n]|\\.)*"(?=\s*:))|(\b(?:true|false|null|\d+(?:\.\d+)?)\b)/gm,
+    nginx: /(#[^\n]*)|('[^'\n]*'|"[^"\n]*")|(^[ \t]*[a-z_]+(?=[ ;{])|(?<=[{;] )[a-z_]+(?= ))|(\$\w+)/gm,
+    ini: /(^[ \t]*[#;][^\n]*)|("[^"\n]*")|(^[ \t]*[\w.-]+(?==)|^\[[^\]]+\])|(\u0000)/gm,
+    promql: /(#[^\n]*)|("[^"\n]*")|(\b(?:sum|rate|irate|increase|avg|max|min|count|histogram_quantile|by|without|topk|absent|offset|and|or|unless|on|ignoring|group_left|predict_linear|avg_over_time|max_over_time|bool)\b)|(\[[^\]]+\]|\b\d+(?:\.\d+)?\b)/gm,
+    console: /(^#[^\n]*)|(\u0000)|(^\$ [^\n]*)|(\u0001)/gm
+  };
+  function highlightOps(src, lang) {
+    var re = new RegExp(OPS_RE[lang].source, 'gm'), out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index)) + '<span class="' + (m[1] ? 'tk-c' : m[2] ? 'tk-s' : m[3] ? 'tk-k' : 'tk-n') + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
   var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
   function highlightAny(src, lang) {
     lang = lang || DEFAULT_LANG;
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : lang === 'swift' ? highlightSwift(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : highlight(src, lang === 'ts');
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : lang === 'swift' ? highlightSwift(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : /^(dockerfile|hcl|json|nginx|ini|promql|console)$/.test(lang) ? highlightOps(src, lang) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;
@@ -252,7 +271,7 @@
     var maxLines = opts.maxLines || 18;
     var lang = opts.lang || DEFAULT_LANG;
     var py = lang === 'python';
-    var TAB = py || lang === 'kotlin' || lang === 'swift' ? '    ' : '  ';
+    var TAB = py || lang === 'kotlin' || lang === 'swift' || lang === 'nginx' ? '    ' : '  ';
 
     var root = document.createElement('div');
     root.className = 'editor';

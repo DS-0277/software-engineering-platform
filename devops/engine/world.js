@@ -24,7 +24,7 @@
     this.files = {};
     this.now = 0;
     this.home = '/home/learner';
-    this.cwd = this.home + (o.cwd ? '/' + o.cwd : '');
+    this.cwd = /^\//.test(o.cwd || '') ? o.cwd : this.home + (o.cwd ? '/' + o.cwd : '');
     this.env = Object.assign({ HOME: this.home, USER: 'learner', PATH: '/usr/local/bin:/usr/bin:/bin', PWD: this.cwd }, o.env);
     this.history = [];
     this.log = [];          // every command line that ran: { line, code, out }
@@ -224,7 +224,7 @@
         for (var i = 0; i < part.length; i++) {
           var x = part[i];
           if (x.op === '>' || x.op === '>>' || x.op === '&>') { append = x.op === '>>'; toFile = w.words(part[++i] || { w: [{ s: '', q: 1 }] }, env)[0]; if (x.op === '&>') errToOut = true; }
-          else if (x.op === '<') { var f = w.words(part[++i], env)[0]; input = w.read(f); if (input === null) { say('bash: ' + f + ': No such file or directory\n'); code = 1; return; } piped = true; }
+          else if (x.op === '<') { var f = w.words(part[++i], env)[0]; input = f === '/dev/null' ? '' : w.read(f); if (input === null) { say('bash: ' + f + ': No such file or directory\n'); code = 1; return; } piped = true; }
           else if (x.op === '<<') { input = x.raw ? x.text : w.expand(x.text, env); piped = true; }
           else if (x.op === '2>&1') errToOut = true;
           else if (x.op === '2>/dev/null') errNull = true;
@@ -384,10 +384,10 @@
   OPS.bre = function (p) { return p.replace(/\\\|/g, '\u0003').replace(/\\([()+?{}])/g, '\u0002$1').replace(/([()+?{}|])/g, function (m, c, i, s) { return s[i - 1] === '\u0002' ? c : '\\' + c; }).replace(/\u0002/g, '').replace(/\u0003/g, '|'); };
   C('sed', function (a, io, w) {
     var f = OPS.flags(a, {}, ['i', 'E', 'n', 'r']), src = f.e || f._.shift(), jobs = [], re = function (x) { x = x.replace(/\\([/|#,])/g, '$1'); return f.E || f.r ? x : OPS.bre(x); };
-    (/^(s(.)|.*;)/.test(src) && !/^s(.).*\1.*\1[gI]*$/.test(src) ? src.split(/;\s*/) : [src]).forEach(function (s) { var m; s = s.trim(); if (!s) return; if ((m = /^(?:\/((?:\\.|[^/])+)\/|(\d+))?s(.)((?:\\.|(?!\3).)*)\3((?:\\.|(?!\3).)*)\3([gI]*)$/.exec(s))) jobs.push({ at: m[1] && new RegExp(re(m[1])), no: m[2], re: new RegExp(re(m[4]), m[6].toLowerCase()), to: m[5].replace(/\$/g, '$$$$').replace(/(\\)?&/g, function (x, e) { return e ? '&' : '$$&'; }).replace(/\\([/|#])/g, '$1').replace(/\\n/g, '\n').replace(/\\(\d)/g, '$$$1') }); else if ((m = /^(\d+)(?:,(\d+|\$))?([pd])$/.exec(s))) jobs.push({ a: +m[1], b: m[2] === '$' ? 1e9 : +(m[2] || m[1]), op: m[3] }); else if ((m = /^\/((?:\\.|[^/])+)\/([pd])$/.exec(s))) jobs.push({ at: new RegExp(re(m[1])), op: m[2] }); else OPS.fail("sed: this console knows sed 's/old/new/g', sed '/text/d' and sed -n '3,5p'"); });
+    (/^(s(.)|.*;)/.test(src) && !/^s(.).*\1.*\1[gI]*$/.test(src) ? src.split(/;\s*/) : [src]).forEach(function (s) { var m; s = s.trim(); if (!s) return; if ((m = /^(?:\/((?:\\.|[^/])+)\/|(\d+))?s(.)((?:\\.|(?!\3).)*)\3((?:\\.|(?!\3).)*)\3([gI]*)$/.exec(s))) jobs.push({ at: m[1] && new RegExp(re(m[1])), no: m[2], re: new RegExp(re(m[4]), m[6].toLowerCase()), to: m[5].replace(/\$/g, '$$$$').replace(/(\\)?&/g, function (x, e) { return e ? '&' : '$$&'; }).replace(/\\([/|#])/g, '$1').replace(/\\n/g, '\n').replace(/\\(\d)/g, '$$$1') }); else if ((m = /^(\d+)(?:,(\d+|\$))?([pd])$/.exec(s))) jobs.push({ a: +m[1], b: m[2] === '$' ? 1e9 : +(m[2] || m[1]), op: m[3] }); else if ((m = /^\/((?:\\.|[^/])+)\/([pd])$/.exec(s))) jobs.push({ at: new RegExp(re(m[1])), op: m[2] }); else if ((m = /^(?:\/((?:\\.|[^/])+)\/|(\d+|\$))?([aic])\s*\\?\s?([\s\S]*)$/.exec(s))) jobs.push({ at: m[1] && new RegExp(re(m[1])), no: m[2], op: m[3], txt: m[4].replace(/\\n/g, '\n') }); else OPS.fail("sed: this console knows sed 's/old/new/g', sed '/text/d' and sed -n '3,5p'"); });
     var go = function (t) {
       var nl = /\n$/.test(t), L = t.replace(/\n$/, '').split('\n'), o = [];
-      L.forEach(function (l, i) { var keep = !f.n; for (var j = 0; j < jobs.length; j++) { var x = jobs[j], hit = x.a ? i + 1 >= x.a && i + 1 <= x.b : (!x.at || x.at.test(l)) && (!x.no || +x.no === i + 1); if (!hit) continue; if (x.op === 'd') { keep = false; break; } if (x.op === 'p') { o.push(l); continue; } l = l.replace(x.re, x.to); } if (keep) o.push(l); });
+      L.forEach(function (l, i) { var keep = !f.n, after = []; for (var j = 0; j < jobs.length; j++) { var x = jobs[j], hit = x.a ? i + 1 >= x.a && i + 1 <= x.b : (!x.at || x.at.test(l)) && (!x.no || (x.no === '$' ? i === L.length - 1 : +x.no === i + 1)); if (!hit) continue; if (x.op === 'a') { after.push(x.txt); continue; } if (x.op === 'i') { o.push(x.txt); continue; } if (x.op === 'c') { l = x.txt; continue; } if (x.op === 'd') { keep = false; break; } if (x.op === 'p') { o.push(l); continue; } l = l.replace(x.re, x.to); } if (keep) o.push(l); o.push.apply(o, after); });
       return o.join('\n') + (nl && o.length ? '\n' : '');
     };
     if (f.i) f._.forEach(function (p) { w.write(p, go(text([p], io, w, 'sed'))); }); else io.out(go(text(f._, io, w, 'sed')));
