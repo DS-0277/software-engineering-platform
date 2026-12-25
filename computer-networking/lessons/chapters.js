@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'BGP and how the internet fits together',
     summary: 'How tens of thousands of separate networks become one internet, and what happens when one of them says something wrong.',
     lessons: ['internet-map', 'bgp-sessions', 'bgp-paths', 'bgp-incidents', 'bgp-security', 'anycast-cables', 'fix-bgp']
+  },
+  {
+    id: 'tcp-udp',
+    title: 'TCP and UDP',
+    summary: 'How data gets to the right program, in the right order, at the right speed, although packets get lost all the time.',
+    lessons: ['ports-sockets', 'udp', 'handshake', 'reliable', 'flow-control', 'congestion', 'tcp-states', 'fix-tcp']
   }
 ];

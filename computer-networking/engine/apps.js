@@ -117,10 +117,10 @@
   NET.httpText = (first, H, body) => first + '\r\n' + Object.keys(H).map((k) => k + ': ' + H[k] + '\r\n').join('') + '\r\n' + (body || '');
   // { pages: { '/': 'text' or { status, headers, body } }, port, name, slow }   or a function (request, respond)
   S.http = (h, o) => {
-    const port = o.port || 80, api = { hits: [], stop: () => h.stack.tcp.unlisten(port) }, pages = o.pages || o;
+    const lis = !o.port && /listen\s+(?:([\d.]+):)?(\d+)\s*;/.exec(h.files['/etc/nginx/nginx.conf'] || ''), port = o.port || (lis ? +lis[2] : 80), api = { hits: [], stop: () => h.stack.tcp.unlisten(port) }, pages = o.pages || o;
     api.answer = (q, cb, who) => { api.hits.push({ t: h.net.t, from: who, path: q.path, host: q.headers.host, headers: q.headers }); if (q.bad) return cb({ status: 400 }); if (o.handle) return o.handle(q, cb, who, h); let r = pages[q.path] !== undefined && q.path[0] === '/' ? pages[q.path] : pages['*']; if (r === undefined || /^(port|pages|name|slow)$/.test(q.path)) r = { status: 404, body: '<h1>404 Not Found</h1>\n' }; if (typeof r === 'string') r = { body: r }; h.net.after(o.slow || 1, () => cb(r)); };
     api.write = (q, r) => { const b = NET.utf8(r.body === undefined ? '' : r.body), st = r.status || 200, H = Object.assign({ Server: o.name || 'birch-web', Date: new Date(h.net.epoch + h.net.t).toUTCString() }, r.headers); if (!(st === 204 || st === 304)) { if (!H['Content-Type']) H['Content-Type'] = 'text/html; charset=utf-8'; H['Content-Length'] = b.length; } if (/close/i.test(q.headers && q.headers.connection || '')) H.Connection = 'close'; return NET.httpText('HTTP/1.1 ' + st + ' ' + (STAT[st] || ''), H, q.method === 'HEAD' ? '' : b); };
-    h.stack.tcp.listen(port, (c) => { const q = []; let busy = false; const next = () => { if (busy || !q.length) return; busy = true; const r = q.shift(); api.answer(r, (x) => { busy = false; if (x === null) return c.abort(); c.send(api.write(r, x)); if (/close/i.test((r.headers || {}).connection || '') || r.bad) c.close(); else next(); }, c.ra); }; const rd = NET.httpReader((r) => { q.push(r); next(); }, true); c.ondata = rd; c.onend = () => c.close(); }, { backlog: o.backlog, addr: o.addr || null }); return api;
+    h.stack.tcp.listen(port, (c) => { const q = []; let busy = false; const next = () => { if (busy || !q.length) return; busy = true; const r = q.shift(); api.answer(r, (x) => { busy = false; if (x === null) return c.abort(); c.send(api.write(r, x)); if (/close/i.test((r.headers || {}).connection || '') || r.bad) c.close(); else next(); }, c.ra); }; const rd = NET.httpReader((r) => { q.push(r); next(); }, true); c.ondata = rd; c.onend = () => c.close(); }, { backlog: o.backlog, addr: o.addr || (lis && lis[1] !== '0.0.0.0' ? lis[1] : null) || null }); return api;
   };
   S.localweb = (h, o) => S.http(h, o); // a second web server, for example { port: 8080, addr: '127.0.0.1', pages: {...} }
   NET.url = (u) => { const m = /^(?:(https?):\/\/)?(\[[^\]]+\]|[^/:?#]+)(?::(\d+))?([/?#].*)?$/i.exec(u); if (!m) return null; const tls = /^https$/i.test(m[1] || ''); return { tls, scheme: tls ? 'https' : 'http', host: m[2].replace(/^\[|\]$/g, ''), port: +m[3] || (tls ? 443 : 80), path: (m[4] || '/').replace(/#.*$/, '') || '/', typed: !!m[1], hostport: m[2] + (m[3] ? ':' + m[3] : '') }; };
@@ -143,5 +143,9 @@
   S.stun = (h) => { h.stack.udp(3478, (k, reply) => { const a = k.p.app; if (a && a.proto === 'stun' && !a.a) reply('', { proto: 'stun', id: a.id, a: k.src, p: k.p.sp }); }); return { stop: () => h.stack.udpPorts.delete(3478) }; };
   S.echo = (h, o) => { const p = (o && o.port) || 7; h.stack.udp(p, (k, reply) => reply(k.p.data)); h.stack.tcp.listen(p, (c) => { c.ondata = (d) => c.send(d); c.onend = () => c.close(); }); return { stop() { h.stack.udpPorts.delete(p); h.stack.tcp.unlisten(p); } }; };
   S.tcp = (h, o) => { const L = [].concat(o.ports || o); L.forEach((p) => h.stack.tcp.listen(p, (c) => { c.onend = () => c.close(); })); return { stop: () => L.forEach((p) => h.stack.tcp.unlisten(p)) }; };
-  S.iperf = (h) => { h.stack.tcp.listen(5201, (c) => { c.ondata = () => {}; c.onend = () => c.close(); }); return { stop: () => h.stack.tcp.unlisten(5201) }; };
+  S.iperf = (h) => {
+    const U = new Map(); h.stack.tcp.listen(5201, (c) => { c.ondata = () => {}; c.onend = () => c.close(); });
+    h.stack.udp(5201, (k, reply) => { const [id, no, at] = k.p.data.slice(0, 60).split(' '), u = U.get(id) || { got: 0, jit: 0 }; U.set(id, u); if (no === 'end') return reply(JSON.stringify({ got: u.got, jit: u.jit })); u.got++; const way = h.net.t - at; if (u.way !== undefined) u.jit += (Math.abs(way - u.way) - u.jit) / 16; u.way = way; });
+    return { stop() { h.stack.tcp.unlisten(5201); h.stack.udpPorts.delete(5201); } };
+  };
 })();

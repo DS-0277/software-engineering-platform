@@ -91,4 +91,16 @@
   v('bgp-security', 'Step two: who may announce this?', 'roa-check', 'Valid or invalid?', 'Set the statement, change the announcement, and see the verdict.');
   v('anycast-cables', 'At the bottom of the sea', 'sea-floor-3d', 'The sea floor', 'Three ways across the sea, an anchor, and a repair ship.');
   v('fix-bgp', 'Session, route, way', 'bgp-triage', 'Session, route, way', 'Three questions and what they lead to.');
+  // Chapter 13
+  v('ports-sockets', 'One address, many programs', 'platforms-3d', 'The numbered platforms', 'One station, many platforms. Watch what happens to a wagon with the right number, and to one with the wrong number.');
+  v('udp', 'Just send it', 'udp-exchange', 'A UDP exchange', 'Press Enter. A name is looked up: one question, one answer, done. Open the packets and look at the UDP part.');
+  v('udp', 'Just send it', 'udp-tcp-heads', 'Two headers side by side', 'What each of the two writes in front of your data.');
+  v('handshake', 'First agree, then talk', 'handshake-steps', 'Four ways it can go', 'Each tab is a different answer to the same SYN.');
+  v('handshake', 'Why the numbers?', 'open-connection', 'Open a connection', 'Press Enter to fetch a page. The first three packets are the handshake. Open them and look at the flags and numbers.');
+  v('reliable', 'Packets do get lost', 'repair-steps', 'How a hole gets repaired', 'Compare the two ways, and see what SACK is good for.');
+  v('flow-control', 'Not faster than the other one can read', 'ramp-3d', 'The loading ramp', 'A ramp with four places. Whoever unloads slowly makes the others wait, but nothing gets broken.');
+  v('flow-control', 'The product that counts', 'window-calc', 'How large must the window be?', 'Move the sliders. The road shows how much of it is filled.');
+  v('congestion', 'Slow start isn\'t slow', 'cc-race', 'The window over time', 'The same line, three methods. This isn\'t a drawing: the simulated network really runs here, for 12 seconds.');
+  v('tcp-states', 'Hanging up politely', 'state-walk', 'Walk the states', 'Press the buttons on both sides and watch the states. Try to reach every one of them.');
+  v('fix-tcp', 'A short method', 'tcp-sheet', 'The check sheet', 'Keep it open next to the tickets.');
 })();

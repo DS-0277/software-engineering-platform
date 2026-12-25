@@ -51,6 +51,10 @@
   ask(12, 'Two ways to the same network: one with local preference 200 and four networks, the other with 100 and one network. Which one is chosen?', ['The one with local preference 200', 'The one with only one network', 'Both', 'The older one'], 0, 'Local preference comes before the length of the path.');
   ask(12, 'What does RPKI protect against?', ['Against broken cables', 'Against every leak', 'Against announcements from an origin that isn\'t allowed to announce them', 'Against slow lines'], 2, 'It only checks the origin. For the path, there is ASPA.');
   ask(12, 'The same address answers in many cities. What is this technique called?', ['Multicast', 'Anycast', 'Broadcast', 'NAT'], 1, 'Several places announce the same network.');
+  ask(13, 'What identifies a TCP connection?', ['Only the destination port', 'The MAC addresses', 'Source address, source port, destination address and destination port together', 'The name of the program'], 2, 'That is why thousands can use port 443 at the same time.');
+  ask(13, 'After how many duplicate ACKs does a sender repeat a piece at once?', ['1', '3', '10', 'It never does'], 1, 'One or two could also just be overtaking.');
+  ask(13, 'A line has 100 Mbit/s and a travel time of 80 ms. The window is limited to 64 kilobytes. About how fast is one transfer?', ['100 Mbit/s', '50 Mbit/s', '6.5 Mbit/s', '0.1 Mbit/s'], 2, '65,535 bytes × 8 / 0.08 s.');
+  ask(13, 'Many connections in CLOSE-WAIT: whose fault is it?', ['The client\'s', 'The network\'s', 'The program\'s on this computer', 'The firewall\'s'], 2, 'The other side has hung up, but the program here hasn\'t closed.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

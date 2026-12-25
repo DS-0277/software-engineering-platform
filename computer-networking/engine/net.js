@@ -72,11 +72,11 @@
       const L = port.link, to = port.peer, size = NET.size ? NET.size(f) : 100, rate = L.rate || Math.min(port.speed, to.speed), wireMs = (size + 20) * 8 / (rate * 1000);
       f = Object.assign({}, f, { id: ++this.fid }); port.tx++;
       // frames leave one after the other: a port that is busy lets them wait, and its queue has an end (counted in full-size frames)
-      const k = L.a === port ? 'freeA' : 'freeB', start = Math.max(this.t, L[k] || 0), room = L.queue === undefined ? 200 : L.queue;
+      const k = L.a === port ? 'freeA' : 'freeB', start = Math.max(this.t, L[k] || 0), room = port.queue !== undefined ? port.queue : L.queue === undefined ? 200 : L.queue;
       if (start > this.t && (start - this.t) * rate / 12.304 > room) { port.drops++; this.drop(port, f, 'the queue is full'); return; }
       L[k] = start + wireMs;
       const t0 = start, t1 = start + wireMs + L.ms + (L.jitter ? this.rand() * L.jitter : 0), half = port.duplex !== to.duplex;
-      const lost = (L.loss && this.rand() < L.loss) || (half && this.rand() < 0.12), fly = { f, link: L, from: port, to, t0, t1, lost, quiet: chatter(f) };
+      const lost = (L.loss && this.rand() < L.loss) || (half && this.rand() < 0.12) || this.pick(L, port, f), fly = { f, link: L, from: port, to, t0, t1, lost, quiet: chatter(f) };
       this.note(port, f, t0); this.air.push(fly); this.emit('tx', fly);
       this.at(t1, () => {
         this.air = this.air.filter((x) => x !== fly);
@@ -85,11 +85,14 @@
         to.rx++; this.emit('rx', fly); to.dev.receive(to, f);
       }, fly.quiet);
     }
+    // drop=srv:3,5 on a cable loses the third and the fifth packet with contents that leave srv; lose() takes the next one
+    pick(L, port, f) { if (!L.drop && !L.next) return false; const p = f.p && f.p.p; if (!p || !(p.data || p.app)) return false; if (L.next) { L.next--; return true; } const m = /^([^:]+):(.+)$/.exec(L.drop); if (!m || m[1] !== port.dev.name) return false; L.seen = (L.seen || 0) + 1; return m[2].split(',').some((x) => +x === L.seen); }
+    lose(L) { L.next = (L.next || 0) + 1; }
     note(port, f, t) { const c = { no: ++this.capNo || (this.capNo = 1), t, port: port.id, to: port.peer && port.peer.id, f, link: port.link && port.link.id, quiet: chatter(f) }; this.cap.push(c); if (this.cap.length > this.capMax) this.cap.splice(0, this.capMax / 5); this.emit('cap', c); }
     drop(port, f, why, fly) { this.emit('drop', { port, f, why, fly }); }
 
     save() {
-      return { seed: this.opts.seed, devs: Object.values(this.devs).map((d) => Object.assign({ kind: d.kind, name: d.name, no: d.no, x: d.x, y: d.y, label: d.label, power: d.power }, d.export())), links: this.links.filter((L) => L.kind !== 'radio').map((L) => { const o = { a: L.a.id, b: L.b.id }; ['ms', 'loss', 'cut', 'kind', 'rate', 'queue', 'jitter'].forEach((k) => { if (L[k] !== undefined) o[k] = L[k]; }); return o; }) };
+      return { seed: this.opts.seed, devs: Object.values(this.devs).map((d) => Object.assign({ kind: d.kind, name: d.name, no: d.no, x: d.x, y: d.y, label: d.label, power: d.power }, d.export())), links: this.links.filter((L) => L.kind !== 'radio').map((L) => { const o = { a: L.a.id, b: L.b.id }; ['ms', 'loss', 'cut', 'kind', 'rate', 'queue', 'jitter', 'drop'].forEach((k) => { if (L[k] !== undefined) o[k] = L[k]; }); return o; }) };
     }
   }
   const less = (a, b) => a.t < b.t || (a.t === b.t && a.n < b.n);
