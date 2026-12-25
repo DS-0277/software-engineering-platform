@@ -118,6 +118,11 @@ window.LIBRARY_SECTIONS = [
         id: 'frameworks-libraries-tools', title: 'Frameworks, Libraries & Tools', badge: 'FT', color: 0xb5562a,
         blurb: 'How real software is built: terminals, Git, package managers, bundlers, linters and test tools, then web, backend and mobile frameworks, with 3D labs, simulated terminals and workflows. All 31 chapters ready: the everyday toolbox, web frontend, backend, mobile with full chapters on SwiftUI and Xcode, on Jetpack Compose and Android Studio, on Flutter, and on React Native and Expo, then developer tools, capstones, interview prep and a 195-question final exam.',
         href: '../frameworks-libraries-tools/index.html', ready: true
+      },
+      {
+        id: 'data-structures-algorithms', title: 'Data Structures & Algorithms', badge: 'DS', color: 0x2c7a78,
+        blurb: 'From your first loop count to dynamic programming: arrays, hash tables, trees, graphs, sorting, searching, minimax and more. Play every algorithm forward and back on your own input, walk through Parcel Town in 3D, and solve graded problems in real Python (with JavaScript versions of the core lessons). All 23 chapters ready, with six capstones, an interview room and a final exam.',
+        href: '../data-structures-algorithms/index.html', ready: true
       }
     ]
   }

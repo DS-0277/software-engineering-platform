@@ -189,6 +189,11 @@ async function checkTask(task, label) {
     console.log('\n---- Swift course ----');
     failures += await require('./verify-swift').verifySwift();
   }
+  // the Data Structures & Algorithms course: every example, solution and algorithm run, on real Python
+  if (fs.existsSync(path.join(root, 'data-structures-algorithms', 'lessons'))) {
+    console.log('\n---- Data Structures & Algorithms course ----');
+    failures += await require('./verify-dsa').verifyDsa();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {

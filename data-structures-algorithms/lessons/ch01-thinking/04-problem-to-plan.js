@@ -15,7 +15,9 @@ window.LESSONS.push({
         <p>The problem: find the second biggest number in a list.</p>`,
       examples: [
         { caption: 'A plan in plain words', noRun: true, lang: 'text', code: py`
-if there are fewer than two different numbers: there is no answer
+look at the list
+if there are not two different numbers:
+    no answer
 
 biggest = nothing yet, second = nothing yet
 for each number:

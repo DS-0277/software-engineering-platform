@@ -34,7 +34,7 @@ for n in (1_000, 1_000_000, 1_000_000_000):
       heading: 'The B+ tree',
       html: `
         <p>Databases mostly use a variant, the <b>B+ tree</b>. All data lies in the leaves, and the inner nodes are only signposts. The leaves are linked in a chain, so a range such as "all orders of May" is read from left to right.</p>
-        <p>How databases store and use these trees is part of the Data Engineering course, in the chapter <a href="../data-engineering/index.html">Storage engines and indexes</a>. Here it is enough to know the structure.</p>`
+        <p>How databases store and use these trees is part of the Data Engineering course, in the chapter <a href="../data-engineering/index.html#/lesson/btree">Storage engines and indexes</a>. Here it is enough to know the structure.</p>`
     },
     {
       heading: 'Cost card',

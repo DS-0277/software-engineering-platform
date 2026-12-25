@@ -7,11 +7,11 @@ window.LESSONS.push({
       heading: 'The rotation',
       html: `
         <p>A node leans to the left: its left child is too heavy. Then let the <b>left child move up</b>, and the node becomes its right child. The subtree in the middle changes its parent. The order of the keys stays exactly the same: <code>A &lt; x &lt; B &lt; y &lt; C</code>.</p>
-        <pre>        y                x
-       / \\              / \\
-      x   C    →       A   y
-     / \\                  / \\
-    A   B                B   C</pre>
+        <pre>    y           x
+   / \\         / \\
+  x   C   →   A   y
+ / \\             / \\
+A   B           B   C</pre>
 Two links change, so it is <code>O(1)</code>.`
     },
     {

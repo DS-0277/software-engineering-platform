@@ -26,18 +26,18 @@
   });
 
   /* the sieve */
-  var A = {}; function X(n) { return ((n - 1) % 8 - 3.5) * 1.25; } function Z(n) { return (Math.floor((n - 1) / 8) - 1.5) * 1.25 + 1.1; }
-  for (var n = 1; n <= 32; n++) A['t' + n] = ['t_tile', { x: X(n), z: Z(n), y: 0.02, s: 1.08, tint: n === 1 ? 'grey' : 'cream', tag: String(n), info: ['The number ' + n, 'If a prime crosses it out, it is not a prime.'] }];
-  A.bot = ['bot', { x: X(1) - 1.2, z: Z(1), s: 0.5, info: ['The clerk', 'Turns over every multiple.'] }];
-  function mult(p, from, tint) { var d = {}, i = 0; for (var m = from; m <= 32; m += p) d['t' + m] = { tint: tint, y: 0.02, tag: '', wait: i++ * 0.12, hop: 0.3 }; return d; } function prime(p) { var d = {}; d['t' + p] = { tint: 'gold', idle: 'pulse' }; d.bot = { x: X(p), z: Z(p) + 0.35, y: 0.1, hop: 0.4 }; return d; } function calm(p, d) { d['t' + p] = Object.assign({ tint: 'gold', idle: '' }, d['t' + p]); return d; }
-  var REST = [7, 11, 13, 17, 19, 23, 29, 31], R = {}; REST.forEach(function (p, i) { R['t' + p] = { tint: 'gold', wait: i * 0.1 }; });
-  KT3D.lab('sieve-tiles-3d', { set: 'townmap', view: { dist: 13.6, pitch: 0.75, y: 0.4 }, actors: A, scenes: [{ tab: 'The sieve', code: py`
+  var A = {}; function X(n) { return ((n - 1) % 6 - 2.5) * 1.65; } function Z(n) { return (Math.floor((n - 1) / 6) - 2) * 1.12 + 1.15; }
+  for (var n = 1; n <= 30; n++) A['t' + n] = ['t_tile', { x: X(n), z: Z(n), y: 0.02, s: 1.08, tint: n === 1 ? 'grey' : 'cream', tag: String(n), info: ['The number ' + n, 'If a prime crosses it out, it is not a prime.'] }];
+  A.bot = ['bot', { x: X(1) - 1, z: Z(1), s: 0.5, info: ['The clerk', 'Turns over every multiple.'] }];
+  function mult(p, from, tint) { var d = {}, i = 0; for (var m = from; m <= 30; m += p) d['t' + m] = { tint: tint, y: 0.02, tag: '', wait: i++ * 0.12, hop: 0.3 }; return d; } function prime(p) { var d = {}; d['t' + p] = { tint: 'gold', idle: 'pulse' }; d.bot = { x: X(p), z: Z(p) + 0.35, y: 0.1, hop: 0.4 }; return d; } function calm(p, d) { d['t' + p] = Object.assign({ tint: 'gold', idle: '' }, d['t' + p]); return d; }
+  var REST = [7, 11, 13, 17, 19, 23, 29], R = {}; REST.forEach(function (p, i) { R['t' + p] = { tint: 'gold', wait: i * 0.1 }; });
+  KT3D.lab('sieve-tiles-3d', { set: 'townmap', view: { dist: 13.4, pitch: 0.75, y: 0.4 }, actors: A, scenes: [{ tab: 'The sieve', code: py`
 while p * p <= n:
     if prime[p]:
         for m in range(p * p, n + 1, p):
             prime[m] = False
     p += 1
-`, start: ['The numbers 1 to 32', '1 is not a prime. We begin with 2.'], steps: [{ t: '2 is a prime', p: 'Nobody crossed it out.', line: [2], do: prime(2) }, { t: 'Cross out its multiples', p: '4, 6, 8 and so on. 15 tiles are gone.', line: [3, 4], do: calm(2, mult(2, 4, 'lake')) }, { t: '3 is a prime', p: 'Start at 9, because 6 is already gone. 9, 15, 21, 27 are new.', line: [2, 3, 4], do: Object.assign(mult(3, 9, 'teal'), prime(3)) }, { t: '4 is already gone', p: 'Its multiples are multiples of 2. Skip it.', line: [2, 5], do: calm(3, { bot: { x: X(4), z: Z(4) + 0.35, hop: 0.3 }, t4: { idle: 'shake' } }) }, { t: '5 is a prime', p: 'Start at 25. That is the only new one.', line: [2, 3, 4], do: Object.assign(mult(5, 25, 'moss'), prime(5), { t4: { idle: '' } }) }, { t: 'Stop at 6', p: '6 · 6 = 36 is more than 32. All that is left is prime.', line: [1], do: calm(5, Object.assign(R, { bot: { x: X(6), z: Z(6) + 0.35, hop: 0.3 } })), out: '2 3 5 7 11 13 17 19 23 29 31' }] },
+`, start: ['The numbers 1 to 30', '1 is not a prime. We begin with 2.'], steps: [{ t: '2 is a prime', p: 'Nobody crossed it out.', line: [2], do: prime(2) }, { t: 'Cross out its multiples', p: '4, 6, 8 and so on. 14 tiles are gone.', line: [3, 4], do: calm(2, mult(2, 4, 'lake')) }, { t: '3 is a prime', p: 'Start at 9, because 6 is already gone. 9, 15, 21, 27 are new.', line: [2, 3, 4], do: Object.assign(mult(3, 9, 'teal'), prime(3)) }, { t: '4 is already gone', p: 'Its multiples are multiples of 2. Skip it.', line: [2, 5], do: calm(3, { bot: { x: X(4), z: Z(4) + 0.35, hop: 0.3 }, t4: { idle: 'shake' } }) }, { t: '5 is a prime', p: 'Start at 25. That is the only new one.', line: [2, 3, 4], do: Object.assign(mult(5, 25, 'moss'), prime(5), { t4: { idle: '' } }) }, { t: 'Stop at 6', p: '6 · 6 = 36 is more than 30. All that is left is prime.', line: [1], do: calm(5, Object.assign(R, { bot: { x: X(6), z: Z(6) + 0.35, hop: 0.3 } })), out: '2 3 5 7 11 13 17 19 23 29' }] },
     { tab: 'Forget the squares', code: py`
 while p * p <= n:
     if prime[p]:

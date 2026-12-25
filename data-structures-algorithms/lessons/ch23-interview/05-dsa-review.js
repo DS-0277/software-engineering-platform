@@ -11,7 +11,7 @@ window.LESSONS.push({
     {
       heading: 'The costs to know by heart',
       html: `
-        <table><tr><th>Structure</th><th>Find</th><th>Add</th><th>Remove</th><th>Good at</th></tr><tr><td>Array</td><td>O(1) by place</td><td>O(1) at the end</td><td>O(n) in the middle</td><td>walking through</td></tr><tr><td>Linked list</td><td>O(n)</td><td>O(1) at a known node</td><td>O(1) at a known node</td><td>taking things out of the middle</td></tr><tr><td>Hash table</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>looking up</td></tr><tr><td>Balanced tree</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>order and ranges</td></tr><tr><td>Heap</td><td>O(1) smallest</td><td>O(log n)</td><td>O(log n) smallest</td><td>always the next one</td></tr><tr><td>Trie</td><td>O(length)</td><td>O(length)</td><td>O(length)</td><td>beginnings of words</td></tr></table>`
+        <div class="al-scroll"><table><tr><th>Structure</th><th>Find</th><th>Add</th><th>Remove</th><th>Good at</th></tr><tr><td>Array</td><td>O(1) by place</td><td>O(1) at the end</td><td>O(n) in the middle</td><td>walking through</td></tr><tr><td>Linked list</td><td>O(n)</td><td>O(1) at a known node</td><td>O(1) at a known node</td><td>taking things out of the middle</td></tr><tr><td>Hash table</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>looking up</td></tr><tr><td>Balanced tree</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>order and ranges</td></tr><tr><td>Heap</td><td>O(1) smallest</td><td>O(log n)</td><td>O(log n) smallest</td><td>always the next one</td></tr><tr><td>Trie</td><td>O(length)</td><td>O(length)</td><td>O(length)</td><td>beginnings of words</td></tr></table></div>`
     },
     {
       heading: 'Where are your gaps?',
