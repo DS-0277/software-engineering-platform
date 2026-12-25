@@ -16,7 +16,7 @@
  *
  * Actor state: x y z rx ry rz s sx sy sz tint tag tone vis, idle: bob|spin|shake|nod|glow, hop (arc height
  * of a move), wait (0..1, start later). Special actors: 'bot' (arm: [left, right], look, eye), 'glass' (a jar),
- * 'link' (a: actor, b: actor), 'beam'. A part t_x with a part x_kit brings it along untinted. Every step's state is the sum of the steps before it, so any step can
+ * 'link' (a: actor, b: actor), 'road' and 'line' (a, b: a flat path or a thin line between two actors, no arrow), 'beam'. A part t_x with a part x_kit brings it along untinted. Every step's state is the sum of the steps before it, so any step can
  * be shown at any time.
  */
 (function () {
@@ -35,6 +35,7 @@
   function script(name) {
     return scripts[name] || (scripts[name] = new Promise(function (ok, no) {
       var s = document.createElement('script');
+      s.async = false;   // parts run in the order asked for, so a course's own can replace shared ones
       s.src = ((window.KT3D_FROM || {})[name] || BASE + 'sets/') + name + '.js'; s.onload = ok; s.onerror = function () { scripts[name] = null; no(new Error('missing ' + name)); };
       document.head.appendChild(s);
     }));
@@ -203,6 +204,9 @@
       } else if (kind === 'link') {
         o.line = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 10), new THREE.MeshStandardMaterial({ color: 0x5c3559, roughness: 0.5 }));
         o.tip = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.26, 16), o.line.material); o.line.castShadow = o.tip.castShadow = true; root.add(o.line, o.tip);
+      } else if (kind === 'road' || kind === 'line') {
+        o.line = new THREE.Mesh(kind === 'road' ? new THREE.BoxGeometry(0.3, 1, 0.05) : new THREE.CylinderGeometry(0.03, 0.03, 1, 10), new THREE.MeshStandardMaterial({ color: 0xb48a58, roughness: 0.8 }));
+        o.line.castShadow = kind === 'line'; o.line.receiveShadow = true; root.add(o.line); o.top = 0.1;
       } else if (kind === 'beam') {
         o.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.9, 1, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false })); o.beam.position.y = -0.5; root.add(o.beam);
       } else {
@@ -255,6 +259,18 @@
           o.eyes.material.color.setHex(tint(b.eye, 0xffd98a)); var blink = (now + v.x) % 3.4 < 0.12; o.eyes.scale.y = blink ? 0.12 : 1; o.eyes.position.y = blink ? 0.33 : 0;
         } else if (/^(ann|ben|cleo|postie|guard)$/.test(o.kind) && moving && Math.abs(a.x - b.x) + Math.abs(a.z - b.z) > 0.3) o.root.position.y += 0.07 * Math.abs(Math.sin(now * 10));
         o.now = v; o.b = q > 0.5 ? b : a;
+      });
+      Object.keys(actors).forEach(function (key) {
+        var o = actors[key]; if (o.kind !== 'road' && o.kind !== 'line') return;
+        var from = actors[o.b.a], to = actors[o.b.b], ok = from && to && o.root.visible && from.root.visible && to.root.visible;
+        o.root.visible = !!ok; if (!ok) return;
+        var p = from.root.position.clone(), e = to.root.position.clone(), flat = o.kind === 'road', h = o.now.y;
+        if (flat) { p.y = 0.06 + h; e.y = 0.06 + h; } else { p.y += h; e.y += h; }
+        var d = e.clone().sub(p), len = d.length() || 0.01; d.normalize();
+        o.root.position.copy(p).lerp(e, 0.5); o.root.scale.setScalar(1); o.root.rotation.set(0, 0, 0);
+        if (flat) { o.line.rotation.order = 'YXZ'; o.line.rotation.set(Math.PI / 2, Math.atan2(d.x, d.z), 0); } else o.line.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+        o.line.scale.set(o.now.sx, len, 1);
+        o.line.material.color.setHex(tint(o.b.tint, 0xb48a58)).convertSRGBToLinear();
       });
       Object.keys(actors).forEach(function (key) {
         var o = actors[key]; if (o.kind !== 'link') return;

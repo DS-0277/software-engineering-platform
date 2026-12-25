@@ -10,6 +10,7 @@ body.theme-warm.course-py   { --accent: #3b6f9e; --accent-dark: #2c5680; }
 body.theme-warm.course-kt   { --accent: #7a4b78; --accent-dark: #5c3559; }
 body.theme-warm.course-dt   { --accent: #2f6791; --accent-dark: #234f70; }
 body.theme-warm.course-sw   { --accent: #b04a2c; --accent-dark: #8f3a22; }
+body.theme-warm.course-ds   { --accent: #b0532b; --accent-dark: #8a3f1e; }
 body.theme-warm.course-ts   { --accent: #2f6fb3; --accent-dark: #245a94; }
 body.theme-warm.course-sql  { --accent: #0e7490; --accent-dark: #0b5c72; }
 body.theme-warm.course-arch { --accent: #5b4bc4; --accent-dark: #46389f; }
@@ -250,3 +251,9 @@ body.theme-warm {
 :where(body.theme-warm) .w-json { background: #efe5d3; border-color: #d6c6ab; }
 :where(body.theme-warm) .w-chain-step.on { background: var(--accent-soft); }
 :where(body.theme-warm) .w-dialect.mine, :where(body.theme-warm) .w-layer.on, :where(body.theme-warm) .w-chain-step.on { border-color: var(--accent); }
+
+/* the Python | JavaScript switch above an example (Data Structures & Algorithms) */
+.two-langs { margin: 14px 0; } .two-langs > .example { margin-top: 8px; } .two-langs [hidden] { display: none; }
+.lang-switch { display: inline-flex; gap: 4px; background: #d9c39a; border-radius: 10px; padding: 4px; }
+.lang-switch button { border: 0; border-radius: 7px; background: transparent; color: #4a3a2a; font: 600 14.5px/1.3 inherit; font-family: inherit; padding: 6px 14px; cursor: pointer; }
+.lang-switch button[aria-pressed=true] { background: var(--accent-dark); color: #fdf1df; }

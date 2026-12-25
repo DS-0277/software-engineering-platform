@@ -2,7 +2,7 @@
  * KTLAB: ready-made 2D labs for the Kotlin and Dart courses, plus the pieces to build others.
  *
  *   KTLAB.trace(name, { code, steps: [{ line, vars: { x: '1' }, out, note, bad }] })     walk through a program
- *   KTLAB.predict(name, [{ code, options, answer, why }])                                 what does it print?
+ *   KTLAB.predict(name, [{ code, options, answer, why }])                                 what does it print? (or q: a question, with or without code)
  *   KTLAB.slots(name, { code: '..{{a}}..', slots: { a: [...] }, check(v) -> { out, bad, note }, goals: [[text, fn(v, r)]] })
  *   KTLAB.sort(name, { bins: [...], items: [[text, bin, why]] })                          put each card where it belongs
  *   KTLAB.clinic(name, [{ code, line, error, options, answer, fixed, why }])              read a compiler error, pick the fix
@@ -67,19 +67,22 @@
       var n = 0, score = 0, body = el('div', { style: 'display:grid;gap:12px' }); box.appendChild(body);
       function show() {
         body.innerHTML = '';
-        if (n >= list.length) { body.appendChild(el('div', { class: 'kl-card' }, [el('h4', { text: score + ' of ' + list.length + ' right' }), el('p', { text: score === list.length ? 'You read ' + ((window.COURSE || {}).name || 'code') + ' like the compiler does.' : 'Go again: the ones you missed are the ones worth learning.' })])); body.appendChild(el('div', { class: 'kl-row' }, [resetBtn(function () { n = score = 0; show(); })])); return; }
-        var q = list[n], why = el('div', { class: 'kl-card' }), row = el('div', { style: 'display:grid;gap:8px' }), next = btn(n + 1 < list.length ? 'Next program →' : 'See the score', function () { n++; show(); }, 'run');
+        if (n >= list.length) { body.appendChild(el('div', { class: 'kl-card' }, [el('h4', { text: score + ' of ' + list.length + ' right' }), el('p', { text: score === list.length ? (window.COURSE || {}).allRight || 'You read ' + ((window.COURSE || {}).name || 'code') + ' like the compiler does.' : 'Go again: the ones you missed are the ones worth learning.' })])); body.appendChild(el('div', { class: 'kl-row' }, [resetBtn(function () { n = score = 0; show(); })])); return; }
+        var q = list[n], why = el('div', { class: 'kl-card' }), row = el('div', { style: 'display:grid;gap:8px' }), next = btn(n + 1 < list.length ? (q.code ? 'Next program →' : 'Next question →') : 'See the score', function () { n++; show(); }, 'run');
         why.hidden = next.hidden = true;
         row.appendChild(el('b', { text: (q.q || 'What does this print?') + '  (' + (n + 1) + ' of ' + list.length + ')' }));
-        q.options.forEach(function (o, i) {
-          row.appendChild(el('button', { type: 'button', class: 'kl-pick mono', text: o, onclick: function () {
+        var order = q.options.map(function (_, i) { return q.code ? i : (i + n) % q.options.length; });   // a question without code: vary where the answer stands
+        order.forEach(function (i) {
+          var o = q.options[i];
+          row.appendChild(el('button', { type: 'button', class: 'kl-pick' + (q.code ? ' mono' : ''), text: o, onclick: function () {
             if (!why.hidden) return;
             var ok = i === q.answer; if (ok) score++;
-            [].forEach.call(row.querySelectorAll('.kl-pick'), function (b, j) { b.classList.toggle('good', j === q.answer); b.classList.toggle('wrong', j === i && !ok); });
+            [].forEach.call(row.querySelectorAll('.kl-pick'), function (b, k) { var j = order[k]; b.classList.toggle('good', j === q.answer); b.classList.toggle('wrong', j === i && !ok); });
             why.innerHTML = '<h4>' + (ok ? 'Right' : 'Not this time') + '</h4><p>' + safe(q.why) + '</p>'; why.hidden = next.hidden = false;
           } }));
         });
-        body.appendChild(el('div', { class: 'kl-two' }, [code(q.code), el('div', { style: 'display:grid;gap:10px' }, [row, why, el('div', { class: 'kl-row' }, [next])])]));
+        var ask = el('div', { style: 'display:grid;gap:10px' }, [row, why, el('div', { class: 'kl-row' }, [next])]);
+        body.appendChild(q.code ? el('div', { class: 'kl-two' }, [code(q.code), ask]) : ask);
       }
       show();
     });
@@ -129,7 +132,7 @@
       box.appendChild(tabs); box.appendChild(body);
       function show() {
         tabs.set(n); body.innerHTML = '';
-        var c = list[n], pre = code(cured[n] ? c.fixed : c.code, cured[n] ? {} : { bad: [].concat(c.line) }), out = el('pre', { class: 'kl-out' + (cured[n] ? '' : ' bad'), text: cured[n] ? 'It compiles.' : c.error }), why = el('div', { class: 'kl-card', html: cured[n] ? '<p>' + c.why + '</p>' : '<p>' + (c.ask || 'Read the message. What is the right treatment?') + '</p>' });
+        var c = list[n], pre = code(cured[n] ? c.fixed : c.code, cured[n] ? {} : { bad: [].concat(c.line) }), out = el('pre', { class: 'kl-out' + (cured[n] ? '' : ' bad'), text: cured[n] ? (window.COURSE || {}).cured || 'It compiles.' : c.error }), why = el('div', { class: 'kl-card', html: cured[n] ? '<p>' + c.why + '</p>' : '<p>' + (c.ask || 'Read the message. What is the right treatment?') + '</p>' });
         var row = el('div', { style: 'display:grid;gap:8px' });
         if (!cured[n]) c.options.forEach(function (o, i) { row.appendChild(el('button', { type: 'button', class: 'kl-pick', text: o[0], onclick: function () { if (i === c.answer) { cured[n] = 1; show(); } else { this.classList.add('wrong'); why.innerHTML = '<p>' + o[1] + '</p>'; } } })); });
         body.appendChild(el('div', { class: 'kl-two' }, [el('div', { style: 'display:grid;gap:10px' }, [pre, out]), el('div', { style: 'display:grid;gap:10px' }, [why, row])]));

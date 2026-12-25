@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Structures &amp; Algorithms: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../theme-warm.css">
+  <link rel="stylesheet" href="../kotlin/visuals/kt.css">
+  <link rel="stylesheet" href="visuals/algo.css">
+</head>
+<body class="theme-warm course-ds">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    // Lessons write Python code as py`...`: backslashes stay exactly as typed
+    // (like String.raw), and \${ becomes ${.
+    window.py = function (s) {
+      return String.raw.apply(null, arguments).replace(/\\\$\{/g, '${').replace(/^\n/, '').replace(/\s+$/, '');
+    };
+    window.COURSE = {
+      lang: 'python',
+      langLabel: 'Python',
+      logo: 'DS',
+      logoClass: 'ds',
+      name: 'Algorithms',
+      subtitle: 'Data structures too',
+      title: 'Data Structures & Algorithms',
+      heroTitle: 'Data structures and algorithms, step by step',
+      storeKey: 'dsacourse.progress.v1',
+      libraryHref: '../library/index.html',
+      printHint: 'Use print(...) to see values.',
+      allRight: 'You read these like someone who has met them many times.',
+      cured: 'It works now.',
+      chapterReport: true,
+      playgroundLead: 'Real Python 3.13 runs right here, offline. Build a structure, time an idea, or test a solution before you trust it.',
+      playgroundStart: '# The Algorithm Playground\n# Write any Python you like, then press Run (or Ctrl/Cmd + Enter).\n# heapq, bisect, collections, functools, random and time are all here.\n\nfrom time import perf_counter\n\ndef has_double(items):\n    seen = set()\n    for item in items:\n        if item in seen:\n            return True\n        seen.add(item)\n    return False\n\nstart = perf_counter()\nprint(has_double(list(range(200_000)) + [7]))\nprint(f"{(perf_counter() - start) * 1000:.1f} ms")\n'
+    };
+  </script>
+  <script src="../editor.js"></script>
+  <!-- two engines: runner.js runs the JavaScript versions, pyrunner.js everything else -->
+  <script src="../runner.js"></script>
+  <script>window.runJs = window.runCode;</script>
+  <script src="../python/sandbox.js"></script>
+  <script src="../python/pyrunner.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/dsa-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/ch01-thinking/01-what-is-dsa.js"></script>
+  <script src="lessons/ch01-thinking/02-python-you-need.js"></script>
+  <script src="lessons/ch01-thinking/03-counting-steps.js"></script>
+  <script src="lessons/ch01-thinking/04-problem-to-plan.js"></script>
+  <script src="lessons/ch01-thinking/05-is-it-correct.js"></script>
+  <script src="lessons/ch02-big-o/01-growth.js"></script>
+  <script src="lessons/ch02-big-o/02-reading-cost.js"></script>
+  <script src="lessons/ch02-big-o/03-logarithms.js"></script>
+  <script src="lessons/ch02-big-o/04-memory-cost.js"></script>
+  <script src="lessons/ch02-big-o/05-bounds.js"></script>
+  <script src="lessons/ch02-big-o/06-measuring.js"></script>
+  <script src="lessons/ch03-arrays/01-array-memory.js"></script>
+  <script src="lessons/ch03-arrays/02-insert-delete.js"></script>
+  <script src="lessons/ch03-arrays/03-dynamic-arrays.js"></script>
+  <script src="lessons/ch03-arrays/04-grids.js"></script>
+  <script src="lessons/ch03-arrays/05-strings-as-arrays.js"></script>
+  <script src="lessons/ch03-arrays/06-prefix-sums.js"></script>
+  <script src="lessons/ch03-arrays/07-two-pointers.js"></script>
+  <script src="lessons/ch03-arrays/08-sliding-window.js"></script>
+  <script src="lessons/ch03-arrays/09-best-subarray.js"></script>
+  <script src="lessons/ch03-arrays/10-array-problems.js"></script>
+  <script src="lessons/ch04-linked-lists/01-nodes-links.js"></script>
+  <script src="lessons/ch04-linked-lists/02-insert-delete-nodes.js"></script>
+  <script src="lessons/ch04-linked-lists/03-doubly-linked.js"></script>
+  <script src="lessons/ch04-linked-lists/04-reverse-merge.js"></script>
+  <script src="lessons/ch04-linked-lists/05-fast-slow.js"></script>
+  <script src="lessons/ch04-linked-lists/06-array-or-list.js"></script>
+  <script src="lessons/ch04-linked-lists/07-linked-problems.js"></script>
+  <script src="lessons/ch05-stacks-queues/01-stacks.js"></script>
+  <script src="lessons/ch05-stacks-queues/02-stacks-at-work.js"></script>
+  <script src="lessons/ch05-stacks-queues/03-queues.js"></script>
+  <script src="lessons/ch05-stacks-queues/04-deques.js"></script>
+  <script src="lessons/ch05-stacks-queues/05-monotonic-stack.js"></script>
+  <script src="lessons/ch05-stacks-queues/06-window-maximum.js"></script>
+  <script src="lessons/ch05-stacks-queues/07-stack-queue-problems.js"></script>
+  <script src="lessons/ch06-hash-tables/01-hashing-idea.js"></script>
+  <script src="lessons/ch06-hash-tables/02-collisions.js"></script>
+  <script src="lessons/ch06-hash-tables/03-load-factor.js"></script>
+  <script src="lessons/ch06-hash-tables/04-build-hash-table.js"></script>
+  <script src="lessons/ch06-hash-tables/05-sets-counting.js"></script>
+  <script src="lessons/ch06-hash-tables/06-good-keys.js"></script>
+  <script src="lessons/ch06-hash-tables/07-hash-problems.js"></script>
+  <script src="lessons/ch07-recursion/01-thinking-recursively.js"></script>
+  <script src="lessons/ch07-recursion/02-call-stack.js"></script>
+  <script src="lessons/ch07-recursion/03-recursion-trees.js"></script>
+  <script src="lessons/ch07-recursion/04-divide-and-conquer.js"></script>
+  <script src="lessons/ch07-recursion/05-recursive-cost.js"></script>
+  <script src="lessons/ch07-recursion/06-recursion-or-loop.js"></script>
+  <script src="lessons/ch07-recursion/07-recursion-problems.js"></script>
+  <script src="lessons/ch08-searching/01-binary-search.js"></script>
+  <script src="lessons/ch08-searching/02-boundaries.js"></script>
+  <script src="lessons/ch08-searching/03-rotated-lists.js"></script>
+  <script src="lessons/ch08-searching/04-search-the-answer.js"></script>
+  <script src="lessons/ch08-searching/05-search-problems.js"></script>
+  <script src="lessons/ch09-sorting/01-simple-sorts.js"></script>
+  <script src="lessons/ch09-sorting/02-merge-sort.js"></script>
+  <script src="lessons/ch09-sorting/03-quicksort.js"></script>
+  <script src="lessons/ch09-sorting/04-quickselect.js"></script>
+  <script src="lessons/ch09-sorting/05-counting-sorts.js"></script>
+  <script src="lessons/ch09-sorting/06-stability.js"></script>
+  <script src="lessons/ch09-sorting/07-real-sorts.js"></script>
+  <script src="lessons/ch09-sorting/08-sorting-problems.js"></script>
+  <script src="lessons/ch10-trees/01-what-is-a-tree.js"></script>
+  <script src="lessons/ch10-trees/02-depth-first.js"></script>
+  <script src="lessons/ch10-trees/03-level-order.js"></script>
+  <script src="lessons/ch10-trees/04-tree-problems-method.js"></script>
+  <script src="lessons/ch10-trees/05-search-trees.js"></script>
+  <script src="lessons/ch10-trees/06-delete-from-tree.js"></script>
+  <script src="lessons/ch10-trees/07-ancestors-rebuild.js"></script>
+  <script src="lessons/ch10-trees/08-tree-problems.js"></script>
+  <script src="lessons/ch11-balanced-trees/01-trees-go-wrong.js"></script>
+  <script src="lessons/ch11-balanced-trees/02-rotations-avl.js"></script>
+  <script src="lessons/ch11-balanced-trees/03-red-black.js"></script>
+  <script src="lessons/ch11-balanced-trees/04-b-trees.js"></script>
+  <script src="lessons/ch11-balanced-trees/05-skip-lists.js"></script>
+  <script src="lessons/ch11-balanced-trees/06-choose-ordered.js"></script>
+  <script src="lessons/ch12-heaps/01-binary-heap.js"></script>
+  <script src="lessons/ch12-heaps/02-build-heap.js"></script>
+  <script src="lessons/ch12-heaps/03-heapsort.js"></script>
+  <script src="lessons/ch12-heaps/04-top-k.js"></script>
+  <script src="lessons/ch12-heaps/05-running-median.js"></script>
+  <script src="lessons/ch12-heaps/06-heap-problems.js"></script>
+  <script src="lessons/ch13-text-search/01-tries.js"></script>
+  <script src="lessons/ch13-text-search/02-autocomplete.js"></script>
+  <script src="lessons/ch13-text-search/03-simple-search.js"></script>
+  <script src="lessons/ch13-text-search/04-kmp.js"></script>
+  <script src="lessons/ch13-text-search/05-rolling-hashes.js"></script>
+  <script src="lessons/ch13-text-search/06-suffix-arrays.js"></script>
+  <script src="lessons/ch13-text-search/07-text-problems.js"></script>
+  <script src="lessons/ch14-graphs/01-what-is-a-graph.js"></script>
+  <script src="lessons/ch14-graphs/02-storing-graphs.js"></script>
+  <script src="lessons/ch14-graphs/03-breadth-first.js"></script>
+  <script src="lessons/ch14-graphs/04-graph-depth-first.js"></script>
+  <script src="lessons/ch14-graphs/05-regions.js"></script>
+  <script src="lessons/ch14-graphs/06-cycles-colours.js"></script>
+  <script src="lessons/ch14-graphs/07-topological-sort.js"></script>
+  <script src="lessons/ch14-graphs/08-weak-points.js"></script>
+  <script src="lessons/ch14-graphs/09-graph-problems.js"></script>
+  <script src="lessons/ch15-shortest-paths/01-dijkstra.js"></script>
+  <script src="lessons/ch15-shortest-paths/02-bellman-ford.js"></script>
+  <script src="lessons/ch15-shortest-paths/03-floyd-warshall.js"></script>
+  <script src="lessons/ch15-shortest-paths/04-a-star.js"></script>
+  <script src="lessons/ch15-shortest-paths/05-union-find.js"></script>
+  <script src="lessons/ch15-shortest-paths/06-spanning-trees.js"></script>
+  <script src="lessons/ch15-shortest-paths/07-max-flow.js"></script>
+  <script src="lessons/ch15-shortest-paths/08-which-graph-algorithm.js"></script>
+  <script src="lessons/ch15-shortest-paths/09-network-problems.js"></script>
+  <script src="lessons/ch16-greedy/01-greedy-idea.js"></script>
+  <script src="lessons/ch16-greedy/02-exchange-argument.js"></script>
+  <script src="lessons/ch16-greedy/03-intervals.js"></script>
+  <script src="lessons/ch16-greedy/04-huffman.js"></script>
+  <script src="lessons/ch16-greedy/05-greedy-problems.js"></script>
+  <script src="lessons/ch17-backtracking/01-try-every-choice.js"></script>
+  <script src="lessons/ch17-backtracking/02-subsets-permutations.js"></script>
+  <script src="lessons/ch17-backtracking/03-pruning.js"></script>
+  <script src="lessons/ch17-backtracking/04-queens-sudoku.js"></script>
+  <script src="lessons/ch17-backtracking/05-branch-and-bound.js"></script>
+  <script src="lessons/ch17-backtracking/06-minimax.js"></script>
+  <script src="lessons/ch17-backtracking/07-backtracking-problems.js"></script>
+  <script src="lessons/ch18-dynamic-programming/01-memoization.js"></script>
+  <script src="lessons/ch18-dynamic-programming/02-tabulation.js"></script>
+  <script src="lessons/ch18-dynamic-programming/03-dp-method.js"></script>
+  <script src="lessons/ch18-dynamic-programming/04-one-dimension.js"></script>
+  <script src="lessons/ch18-dynamic-programming/05-grid-dp.js"></script>
+  <script src="lessons/ch18-dynamic-programming/06-knapsack.js"></script>
+  <script src="lessons/ch18-dynamic-programming/07-longest-increasing.js"></script>
+  <script src="lessons/ch18-dynamic-programming/08-comparing-texts.js"></script>
+  <script src="lessons/ch18-dynamic-programming/09-more-shapes.js"></script>
+  <script src="lessons/ch18-dynamic-programming/10-dp-problems.js"></script>
+  <script src="lessons/ch19-bits-numbers-chance/01-bit-tricks.js"></script>
+  <script src="lessons/ch19-bits-numbers-chance/02-primes-and-divisors.js"></script>
+  <script src="lessons/ch19-bits-numbers-chance/03-remainders.js"></script>
+  <script src="lessons/ch19-bits-numbers-chance/04-counting.js"></script>
+  <script src="lessons/ch19-bits-numbers-chance/05-randomness.js"></script>
+  <script src="lessons/ch19-bits-numbers-chance/06-bits-problems.js"></script>
+  <script src="lessons/ch20-advanced-structures/01-lru-cache.js"></script>
+  <script src="lessons/ch20-advanced-structures/02-segment-trees.js"></script>
+  <script src="lessons/ch20-advanced-structures/03-fenwick-trees.js"></script>
+  <script src="lessons/ch20-advanced-structures/04-bloom-filters.js"></script>
+  <script src="lessons/ch20-advanced-structures/05-counting-streams.js"></script>
+  <script src="lessons/ch20-advanced-structures/06-sweep-and-hull.js"></script>
+  <script src="lessons/ch20-advanced-structures/07-advanced-problems.js"></script>
+  <script src="lessons/ch21-hard-problems/01-p-and-np.js"></script>
+  <script src="lessons/ch21-hard-problems/02-spotting-hard.js"></script>
+  <script src="lessons/ch21-hard-problems/03-good-enough.js"></script>
+  <script src="lessons/ch22-capstones/01-cap-routes.js"></script>
+  <script src="lessons/ch22-capstones/02-cap-search.js"></script>
+  <script src="lessons/ch22-capstones/03-cap-compressor.js"></script>
+  <script src="lessons/ch22-capstones/04-cap-compare.js"></script>
+  <script src="lessons/ch22-capstones/05-cap-build.js"></script>
+  <script src="lessons/ch22-capstones/06-cap-maze.js"></script>
+  <script src="lessons/ch23-interview/01-choosing-structures.js"></script>
+  <script src="lessons/ch23-interview/02-recognising-patterns.js"></script>
+  <script src="lessons/ch23-interview/03-talking-through.js"></script>
+  <script src="lessons/ch23-interview/04-mock-interviews.js"></script>
+  <script src="lessons/ch23-interview/05-dsa-review.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script>
+    // the visual toolkits are shared with the Kotlin course, some moving parts with Dart and Swift; Parcel Town is this course's own
+    window.KT_PICS = 'visuals/pics/';
+    window.KT3D_FROM = { square: 'visuals/sets/', depot: 'visuals/sets/', townmap: 'visuals/sets/', parts: 'visuals/sets/', trains: '../dart/visuals/sets/', boats: '../swift/visuals/sets/' };
+    window.KT3D_MORE = ['trains', 'boats', 'parts'];
+  </script>
+  <script src="../kotlin/visuals/ktinfo.js"></script>
+  <script src="../kotlin/visuals/ktlab.js"></script>
+  <script src="../kotlin/visuals/kt3d.js"></script>
+  <script src="visuals/algo.js"></script>
+  <script src="visuals/town.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/ch01.js"></script>
+  <script src="visuals/ch02.js"></script>
+  <script src="visuals/ch03.js"></script>
+  <script src="visuals/ch04.js"></script>
+  <script src="visuals/ch05.js"></script>
+  <script src="visuals/ch06.js"></script>
+  <script src="visuals/ch07.js"></script>
+  <script src="visuals/ch08.js"></script>
+  <script src="visuals/ch09.js"></script>
+  <script src="visuals/ch10.js"></script>
+  <script src="visuals/ch11.js"></script>
+  <script src="visuals/ch12.js"></script>
+  <script src="visuals/ch13.js"></script>
+  <script src="visuals/ch14.js"></script>
+  <script src="visuals/ch15.js"></script>
+  <script src="visuals/ch16.js"></script>
+  <script src="visuals/ch17.js"></script>
+  <script src="visuals/ch18.js"></script>
+  <script src="visuals/ch19.js"></script>
+  <script src="visuals/ch20.js"></script>
+  <script src="visuals/ch21.js"></script>
+  <script src="visuals/ch22.js"></script>
+  <script src="visuals/ch23.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>
