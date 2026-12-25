@@ -352,7 +352,7 @@
   C(['grep', 'egrep'], function (a, io, w) {
     var f = OPS.flags(a, { A: 'after', B: 'before', C: 'context', e: 'pat' }, ['i', 'v', 'n', 'c', 'q', 'E', 'F', 'r', 'R', 'o', 'w', 'l', 'P', 'h']), pat = f.pat || f._.shift(), re;
     if (pat === undefined) OPS.fail('usage: grep [options] pattern [file...]', 2);
-    if (f.F) pat = pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); else if (!f.E && !f.P) pat = pat.replace(/\\\|/g, '|').replace(/\\([()+?{}])/g, '\u0002$1').replace(/([()+?{}])/g, function (m, c, i, s) { return s[i - 1] === '\u0002' ? c : '\\' + c; }).replace(/\u0002/g, '');
+    if (f.F) pat = pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); else if (!f.E && !f.P) pat = OPS.bre(pat);
     if (f.w) pat = '\\b(?:' + pat + ')\\b';
     try { re = new RegExp(pat, f.i ? 'i' : ''); } catch (e) { OPS.fail('grep: that pattern is not valid', 2); }
     var src = [], files = f._; if (f.r || f.R) { files = []; (f._.length ? f._ : ['.']).forEach(function (d) { if (w.read(d) !== null) files.push(d); w.tree(d).forEach(function (p) { files.push(w.rel(p)); }); }); }
@@ -380,13 +380,16 @@
   C('uniq', function (a, io) { var out = [], L = lines(io.in); L.forEach(function (l) { var t = out[out.length - 1]; if (t && t[1] === l) t[0]++; else out.push([1, l]); }); io.out(out.map(function (t) { return (a[0] === '-c' ? ('      ' + t[0]).slice(-7) + ' ' : '') + t[1] + '\n'; }).join('')); });
   C('cut', function (a, io, w) { var f = OPS.flags(a, { d: 'd', f: 'f' }, []), ks = String(f.f || 1).split(',').map(Number); io.out(lines(text(f._, io, w, 'cut')).map(function (l) { var p = l.split(f.d || '\t'); return ks.map(function (k) { return p[k - 1] || ''; }).join(f.d || '\t') + '\n'; }).join('')); });
   C('awk', function (a, io, w) { var F = null; if (a[0] === '-F') { F = a[1]; a = a.slice(2); } var m = /^\s*(?:\/(.*)\/\s*)?\{\s*print\s+(.*?)\s*\}\s*$/.exec(a[0]); if (!m) OPS.fail("awk: this console only knows awk '{print $1, $2}' and awk '/text/ {print $1}'"); var re = m[1] && new RegExp(m[1]); io.out(lines(text(a.slice(1), io, w, 'awk')).filter(function (l) { return !re || re.test(l); }).map(function (l) { var p = l.trim().split(F || /\s+/); return m[2].split(/\s*,\s*/).map(function (e) { return e.replace(/\$NF/g, p[p.length - 1]).replace(/\$(\d+)/g, function (_, n) { return n === '0' ? l : p[n - 1] || ''; }).replace(/"/g, ''); }).join(' ') + '\n'; }).join('')); });
+  // a basic regular expression (grep, sed) as JavaScript writes it
+  OPS.bre = function (p) { return p.replace(/\\\|/g, '\u0003').replace(/\\([()+?{}])/g, '\u0002$1').replace(/([()+?{}|])/g, function (m, c, i, s) { return s[i - 1] === '\u0002' ? c : '\\' + c; }).replace(/\u0002/g, '').replace(/\u0003/g, '|'); };
   C('sed', function (a, io, w) {
-    var f = OPS.flags(a, {}, ['i', 'E', 'n', 'r']), s = f._.shift() || f.e, m = /^s(.)((?:\\.|(?!\1).)*)\1((?:\\.|(?!\1).)*)\1([gI]*)$/.exec(s), pr = /^(\d+)(?:,(\d+))?p$/.exec(s);
+    var f = OPS.flags(a, {}, ['i', 'E', 'n', 'r']), src = f.e || f._.shift(), jobs = [], re = function (x) { x = x.replace(/\\([/|#,])/g, '$1'); return f.E || f.r ? x : OPS.bre(x); };
+    (/^(s(.)|.*;)/.test(src) && !/^s(.).*\1.*\1[gI]*$/.test(src) ? src.split(/;\s*/) : [src]).forEach(function (s) { var m; s = s.trim(); if (!s) return; if ((m = /^(?:\/((?:\\.|[^/])+)\/|(\d+))?s(.)((?:\\.|(?!\3).)*)\3((?:\\.|(?!\3).)*)\3([gI]*)$/.exec(s))) jobs.push({ at: m[1] && new RegExp(re(m[1])), no: m[2], re: new RegExp(re(m[4]), m[6].toLowerCase()), to: m[5].replace(/\$/g, '$$$$').replace(/(\\)?&/g, function (x, e) { return e ? '&' : '$$&'; }).replace(/\\([/|#])/g, '$1').replace(/\\n/g, '\n').replace(/\\(\d)/g, '$$$1') }); else if ((m = /^(\d+)(?:,(\d+|\$))?([pd])$/.exec(s))) jobs.push({ a: +m[1], b: m[2] === '$' ? 1e9 : +(m[2] || m[1]), op: m[3] }); else if ((m = /^\/((?:\\.|[^/])+)\/([pd])$/.exec(s))) jobs.push({ at: new RegExp(re(m[1])), op: m[2] }); else OPS.fail("sed: this console knows sed 's/old/new/g', sed '/text/d' and sed -n '3,5p'"); });
     var go = function (t) {
-      if (pr) return t.split('\n').slice(pr[1] - 1, pr[2] || pr[1]).join('\n') + '\n';
-      return t.split('\n').map(function (l) { return l.replace(new RegExp(m[2].replace(/\\([/|#])/g, '$1'), m[4].toLowerCase()), m[3].replace(/\\([/|#&])/g, '$1').replace(/\\(\d)/g, '$$$1')); }).join('\n');
+      var nl = /\n$/.test(t), L = t.replace(/\n$/, '').split('\n'), o = [];
+      L.forEach(function (l, i) { var keep = !f.n; for (var j = 0; j < jobs.length; j++) { var x = jobs[j], hit = x.a ? i + 1 >= x.a && i + 1 <= x.b : (!x.at || x.at.test(l)) && (!x.no || +x.no === i + 1); if (!hit) continue; if (x.op === 'd') { keep = false; break; } if (x.op === 'p') { o.push(l); continue; } l = l.replace(x.re, x.to); } if (keep) o.push(l); });
+      return o.join('\n') + (nl && o.length ? '\n' : '');
     };
-    if (!m && !pr) OPS.fail("sed: this console knows sed 's/old/new/' and sed -n '3,5p'");
     if (f.i) f._.forEach(function (p) { w.write(p, go(text([p], io, w, 'sed'))); }); else io.out(go(text(f._, io, w, 'sed')));
   });
   C('base64', function (a, io, w) { var d = /^(-d|--decode|-D)$/.test(a[0]), rest = a.filter(function (x) { return x[0] !== '-'; }), t = text(rest, io, w, 'base64'); if (d) { try { io.out(new TextDecoder().decode(Uint8Array.from(atob(t.trim()), function (c) { return c.charCodeAt(0); }))); } catch (e) { OPS.fail('base64: invalid input'); } } else io.out(OPS.b64(t) + '\n'); });
