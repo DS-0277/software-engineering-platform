@@ -121,4 +121,12 @@
   v('pod-security', 'Three levels, one label', 'pass-the-inspection', 'Pass the inspection', 'The namespace is on "restricted". The inspector refuses the pods. Work through the list.');
   v('policy-as-code', 'The last check before the notebook', 'gatekeeper-3d', 'The gatekeeper', 'Three parcels arrive at the gate. One is allowed in, one is completed, one is sent back.');
   v('k8s-attack-paths', 'Attackers do not think in lists', 'stolen-badge-3d', 'One stolen badge', 'A visitor finds a badge in the café kitchen. Follow the way to the master key, and then shut the doors.');
+  // Chapter 17
+  v('cluster-options', 'Three questions first', 'cluster-options-info', 'Where does the cluster come from?', 'Small, rented or self-built: what you get, and what you have to do yourself.');
+  v('cluster-upgrades', 'Before you begin', 'refit-3d', 'A refit without closing', 'The café stays open while the harbour gets new rafts, one after the other. And what happens if you take two at the same time?');
+  v('k8s-troubleshooting', 'Do not guess, narrow down', 'decision-tree-info', 'The decision tree', '"The café does not answer." Seven questions, and each one has a command.');
+  v('pods-wont-start', 'The status is the first clue', 'name-that-failure', 'Name that failure', 'Eight outputs from real days. What is the cause? Decide in ten seconds each.');
+  v('sick-clusters', 'First question: which half is ill?', 'storm-in-the-tower-3d', 'Storm in the control tower', 'The tower is dark. What still works, what does not? And what happens when a raft sinks?');
+  v('operators-crds', 'What makes a good loop', 'write-a-control-loop', 'Write a control loop', 'A script with ten lines becomes a controller. Something is missing. Switch it on, and then try to fool it.');
+  v('cluster-break-fix', 'The rules of the night', 'on-call-night', '22:40, call 1', '"Half of our pods are gone, and the other half is crowded."');
 })();

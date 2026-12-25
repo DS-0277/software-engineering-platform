@@ -97,5 +97,11 @@ window.CHAPTERS = [
     title: 'Kubernetes security',
     summary: 'Who may do what, what a pod may do, which rules nobody gets around, and how an attacker thinks.',
     lessons: ['k8s-rbac', 'pod-security', 'policy-as-code', 'k8s-attack-paths']
+  },
+  {
+    id: 'k8s-operations',
+    title: 'Running and fixing a cluster',
+    summary: 'Where clusters come from, how they get new versions, and how to find out calmly what is broken, even at three in the morning.',
+    lessons: ['cluster-options', 'cluster-upgrades', 'k8s-troubleshooting', 'pods-wont-start', 'sick-clusters', 'operators-crds', 'cluster-break-fix']
   }
 ];
