@@ -54,7 +54,7 @@
       ] },
       { tab: 'Delete a file', start: ['A key in the image', 'It got into layer 2 by mistake.'], steps: [
         { t: 'Delete it', p: 'The lower layer cannot be changed. The top one gets a marker: not there.', do: { mark: { vis: 1, hop: 0.3 } } },
-        { t: 'From above, all is well', p: '`ls` no longer shows the key.', do: { old: { tag: 'hidden' }, ann: { idle: 'nod' } } },
+        { t: 'From above, all is well', p: 'ls no longer shows the key.', do: { old: { tag: 'hidden' }, ann: { idle: 'nod' } } },
         { t: 'From the side, it is not', p: 'Whoever has the image can take the layers apart.', do: { thief: { vis: 1, idle: 'nod' }, old: { tag: 'id_rsa', x: 2.6, hop: 0.5, tone: 'red' } }, pop: ['red', 'Flow broken: the key is still there', 'Deleting only hides. Replace the key, and give secrets to the build in a way that leaves no layer.', 0, 'Start again'] }
       ] },
       { tab: 'Remove the container', start: ['A container has worked for a while', 'It has written files.'], steps: [
@@ -78,14 +78,14 @@
     },
     scenes: [
       { tab: 'docker run', start: ['One line', 'docker run -d nginx'], steps: [
-        { t: 'A request', p: 'The command sends it to `/var/run/docker.sock`, and dockerd reads it.', do: { you: { idle: 'nod' }, msg: { vis: 1, x: -1.8, y: 1.3, z: -0.4, hop: 0.6 } } },
+        { t: 'A request', p: 'The command sends it to /var/run/docker.sock, and dockerd reads it.', do: { you: { idle: 'nod' }, msg: { vis: 1, x: -1.8, y: 1.3, z: -0.4, hop: 0.6 } } },
         { t: 'Prepare', p: 'dockerd creates the network and passes the job on to containerd. If the image is missing, containerd fetches it.', do: { you: { idle: '' }, msg: { x: 0.7, y: 1.7, z: -0.6, hop: 0.6 }, cd: { idle: 'glow' } } },
         { t: 'The craftsman comes', p: 'containerd starts a shim, and the shim calls runc.', do: { cd: { idle: '' }, msg: { vis: 0 }, shim: { vis: 1 }, runc: { vis: 1, idle: 'nod' } } },
         { t: 'Room, limits, start', p: 'runc creates namespaces and control groups, changes the root folder, and starts your process.', do: { box: { vis: 1, hop: 0.5 } } },
         { t: 'And leaves', p: 'runc is done. The shim stays, for as long as the container lives.', do: { runc: { vis: 0 }, shim: { idle: 'glow' } } }
       ] },
       { tab: 'Update Docker', set: { box: { vis: 1 }, shim: { vis: 1 } }, start: ['A container is running', 'Docker needs an update.'], steps: [
-        { t: 'dockerd stops', p: 'With `live-restore`, that does not concern the container.', do: { dd: { idle: 'shake', tag: 'dockerd: restarting', tone: 'red' } } },
+        { t: 'dockerd stops', p: 'With live-restore, that does not concern the container.', do: { dd: { idle: 'shake', tag: 'dockerd: restarting', tone: 'red' } } },
         { t: 'The guests notice nothing', p: 'The parent of the process is the shim, and the shim is still there.', do: { shim: { idle: 'glow' }, box: { idle: 'glow' } } },
         { t: 'Back again', p: 'The new dockerd asks who is running, and picks up the threads.', do: { dd: { idle: 'glow', tag: 'dockerd', tone: 'green' } } }
       ] },

@@ -35,15 +35,15 @@
   KTINFO.sheet('tool-picker-info', { title: 'Pick the right tool', sub: 'Start from the job, not from the language you like best.', c: 'moss', blocks: [
     { title: 'Four questions', path: [
       ['Is it one command, or two?', 'Just type it', 'Write it into the runbook, so that others find it.'],
-      ['Does it call programs one after the other?', 'Bash', 'With `set -euo pipefail` and ShellCheck.'],
+      ['Does it call programs one after the other?', 'Bash', 'With set -euo pipefail and ShellCheck.'],
       ['Does it read, compare or build data?', 'Python', 'JSON, dates, API calls, tests.'],
       ['Do many teams install it on many machines?', 'Go', 'One file, no dependencies, easy to hand out.']
     ] },
     { cols: [
-      { title: 'A good Bash script', c: 'teal', list: [['Short', 'Under about a hundred lines.'], ['Quoted', '`"$name"`, everywhere.'], ['Repeatable', 'A second run does no harm.'], ['Loud', 'It fails with a code and a message.']] },
-      { title: 'Time to move on', c: 'persimmon', list: [['Lists in lists', 'You fight with arrays.'], ['Riddles', 'Nobody can read the `sed` lines.'], ['No tests', 'Everyone is afraid to touch it.'], ['Text as data', 'You cut JSON with `grep`.']] }
+      { title: 'A good Bash script', c: 'teal', list: [['Short', 'Under about a hundred lines.'], ['Quoted', '"$name", everywhere.'], ['Repeatable', 'A second run does no harm.'], ['Loud', 'It fails with a code and a message.']] },
+      { title: 'Time to move on', c: 'persimmon', list: [['Lists in lists', 'You fight with arrays.'], ['Riddles', 'Nobody can read the sed lines.'], ['No tests', 'Everyone is afraid to touch it.'], ['Text as data', 'You cut JSON with grep.']] }
     ] },
-    { title: 'A line in a crontab', c: 'plum', head: ['`30`', '`7`', '`*`', '`*`', '`1-5`', '`/srv/report.sh`'], table: [['minute', 'hour', 'day', 'month', 'weekday', 'on working days at 07:30']] },
+    { title: 'A line in a crontab', c: 'plum', head: ['30', '7', '*', '*', '1-5', '/srv/report.sh'], table: [['minute', 'hour', 'day', 'month', 'weekday', 'on working days at 07:30']] },
     { note: 'Whatever you choose: keep it in Git, let a linter read it, and let a machine start it.' }
   ] });
 })();

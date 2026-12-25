@@ -363,6 +363,17 @@
     io.out(p + '\n');
     (function go(d, pre) { var L = w.list(d).filter(function (x) { return x.name !== '.keep' && x.name !== '.git'; }); L.forEach(function (x, i) { var end = i === L.length - 1; io.out(pre + (end ? '└── ' : '├── ') + x.name + '\n'); if (x.dir) go(d + '/' + x.name, pre + (end ? '    ' : '│   ')); }); })(p, '');
   });
+  // tar: an archive is kept as a readable list of its files
+  C('tar', function (a, io, w) {
+    var f = a[0].replace(/^-/, ''), dir = '', names = [], arc = '', i; for (i = 1; i < a.length; i++) { if (a[i] === '-C') dir = a[++i]; else if (!arc && /f/.test(f)) arc = a[i]; else if (a[i][0] !== '-') names.push(a[i]); }
+    var base = dir ? w.path(dir) : w.path('.'); if (dir && !w.isDir(dir)) OPS.fail('tar: ' + dir + ': Cannot open: No such file or directory', 2);
+    if (/c/.test(f)) {
+      var o = {}; names.forEach(function (n) { var p = n === '.' ? base : OPS.World.prototype.path.call({ home: w.home, cwd: base }, n), hit = 0; Object.keys(w.files).forEach(function (k) { if (k === p || k.indexOf(p.replace(/\/$/, '') + '/') === 0) { hit++; if (k !== w.path(arc)) o[k.slice(base.replace(/\/$/, '').length + 1)] = w.files[k]; } }); if (!hit && n !== '.') OPS.fail('tar: ' + n + ': Cannot stat: No such file or directory', 2); });
+      w.write(arc, '#tar\n' + JSON.stringify(o)); if (/v/.test(f)) io.out(Object.keys(o).join('\n') + '\n'); return 0;
+    }
+    var t = w.read(arc); if (t === null) OPS.fail('tar: ' + arc + ': Cannot open: No such file or directory', 2); if (!/^#tar\n/.test(t)) OPS.fail('tar: This does not look like a tar archive', 2);
+    var m = JSON.parse(t.slice(5)); Object.keys(m).forEach(function (k) { if (/x/.test(f)) w.write(base.replace(/\/$/, '') + '/' + k, m[k]); if (/t|v/.test(f)) io.out(k + '\n'); });
+  });
   C('mkdir', function (a, io, w) { a.filter(function (x) { return x[0] !== '-'; }).forEach(function (p) { if (!w.isDir(p)) w.write(p + '/.keep', ''); }); });
   C('touch', function (a, io, w) { a.forEach(function (p) { if (w.read(p) === null) w.write(p, ''); }); });
   C('chmod', function () { return 0; });

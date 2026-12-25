@@ -232,7 +232,7 @@ test('adds the prices of an order', () => {
     p.port = +(env.PORT || (/\|\|\s*(\d+)/.exec((/port\s*=\s*([^;]*)/.exec(src0) || [0, ''])[1]) || [0, parseInt(lm[1], 10) || 3000])[1]);
     if (lm[2] === '127.0.0.1') p.bind = '127.0.0.1';
     if (p.port < 1024 && s.user && s.user !== 'root' && s.user !== '0' && s.lowPorts === false) { p.log('Error: listen EACCES: permission denied 0.0.0.0:' + p.port); p.exit(1); return; }
-    var wait = props.slowStart || +env.START_SECONDS || 1, born = p.w.now, version = env.APP_VERSION || (/version = '([^']+)'/.exec(src0) || [0, 'dev'])[1];
+    var wait = props.slowStart || +env.START_SECONDS || 1, born = p.w.now, version = env.APP_VERSION || (/version\s*=\s*(?:process\.env\.APP_VERSION\s*\|\|\s*)?'([^']+)'/.exec(src0) || [0, 'dev'])[1];
     p.opensAt = born + wait; if (wait > 5) p.log('warming the menu cache, this takes ' + wait + ' s');
     var said = false, step0 = p.step; p.step = function () { if (step0) step0(); if (!said && p.isReadyToListen()) { said = true; p.log('api listening on port ' + p.port); } };
     if (term) p.onTerm = function () { p.log('SIGTERM: finishing open requests'); p.leaving = p.w.now + (+env.DRAIN_SECONDS || 1); };
@@ -372,7 +372,7 @@ test('adds the prices of an order', () => {
     if (im.shell === false && !/^\/?nodejs/.test(line)) return { code: 127, out: 'exec: "' + line.split(' ')[0] + '": executable file not found in $PATH\n', noshell: true };
     var box = Object.create(w), tick = w.tick;
     box.files = s.fs ? s.fs() : {}; if (s.image && s.image.os && !box.files['/etc/os-release']) box.files['/etc/os-release'] = OPS.osRelease(s.image.os); box.cwd = s.dir || '/'; box.home = '/root'; box.env = Object.assign({ HOSTNAME: s.name, HOME: '/root', PWD: s.dir || '/', PATH: '/usr/local/bin:/usr/bin:/bin' }, s.env); box.history = []; box.box = s; box.proc = proc;
-    box.tick = function () { }; box.isDir = function (p) { p = this.path(p); return /^\/(tmp|etc|var|usr|app|proc|root|home)?$/.test(p) || OPS.World.prototype.isDir.call(this, p); };
+    box.tick = function () { }; box.isDir = function (p) { p = this.path(p); return (s.mountsAt || []).indexOf(p.replace(/(.)\/$/, '$1')) >= 0 || /^\/(tmp|etc|var|usr|app|proc|root|home)?$/.test(p) || OPS.World.prototype.isDir.call(this, p); };
     var wrote = box.write; box.write = function (p, t) { var f = this.path(p); if (s.canWrite) { var no = s.canWrite(f); if (no) OPS.fail('sh: can\'t create ' + p + ': ' + no); } this.files[f] = String(t); if (s.onWrite) s.onWrite(f, String(t)); };
     var own = { hostname: function (a, io) { io.out((s.hostname || s.name) + '\n'); }, uname: function (a, io) { io.out(OPS.uname(a, s.hostname || s.name, w) + '\n'); }, whoami: function (a, io) { io.out((/^\d+$/.test(s.user) ? 'I have no name!' : s.user || 'root') + '\n'); },
       id: function (a, io) { var u = { '': 0, root: 0, node: 1000 }[s.user || '']; u = u === undefined ? parseInt(s.user, 10) || 1000 : u; io.out('uid=' + u + (u ? '' : '(root)') + ' gid=' + u + (u ? '' : '(root)') + '\n'); },
@@ -383,6 +383,15 @@ test('adds the prices of an order', () => {
       nc: function (a, io) { var h = a.filter(function (x) { return x[0] !== '-'; }), t = s.connect && s.connect(h[0], +h[1]); if (t && t.proc) { io.out(h[0] + ' (' + h[1] + ') open\n'); return 0; } io.err('nc: ' + (t && t.why === 'dns' ? "bad address '" + h[0] + "'" : t && t.why === 'timeout' ? h[0] + ' (' + h[1] + '): Connection timed out' : h[0] + ' (' + h[1] + '): Connection refused') + '\n'); return 1; },
       pg_isready: function (a, io) { var ok = proc && proc.isDb && proc.isReadyToListen(); io.out('/var/run/postgresql:5432 - ' + (ok ? 'accepting connections' : 'no response') + '\n'); return ok ? 0 : 2; },
       psql: function (a, io) { var f = OPS.flags(a, { c: 'c', U: 'U', h: 'h', d: 'd' }, ['t', 'A']); var db = proc && proc.isDb ? proc : null; if (f.h || f._[0]) { var u = OPS.dbUrl(f._[0]) || { host: f.h, port: 5432 }, t = s.connect && s.connect(u.host, u.port); db = t && t.proc; } if (!db || !db.tables) OPS.fail('psql: error: connection to server failed: Connection refused', 2); var r = OPS.psql(db, f.c || io.in); if (f.t) r = r.split('\n').slice(2).filter(function (l) { return l && !/^\(\d+ rows?\)/.test(l); }).join('').trim(); io.out(r.replace(/\n?$/, '\n')); },
+      pg_dump: function (a, io) {
+        var f = OPS.flags(a, { U: 'U', h: 'h', d: 'd', f: 'f', F: 'F' }, ['clean', 'if-exists']), db = proc && proc.isDb ? proc : null; if (f.h) { var t = s.connect && s.connect(f.h, 5432); db = t && t.proc; }
+        if (!db || !db.tables) OPS.fail('pg_dump: error: connection to server failed: Connection refused');
+        var o = '-- PostgreSQL database dump\n\n'; Object.keys(db.tables).forEach(function (n) {
+          var T = db.tables[n], C = T.cols || Object.keys(T[0] || {}); if (f.clean) o += 'DROP TABLE IF EXISTS ' + n + ';\n';
+          o += 'CREATE TABLE ' + n + ' (' + C.map(function (c) { return c + ((T.auto || ['id']).indexOf(c) >= 0 ? ' serial' : typeof (T[0] || {})[c] === 'number' ? ' numeric' : ' text') + ((T.must || []).indexOf(c) >= 0 ? ' NOT NULL' : ''); }).join(', ') + ');\n';
+          T.forEach(function (r) { o += 'INSERT INTO ' + n + ' (' + C.join(', ') + ') VALUES (' + C.map(function (c) { return r[c] === null || r[c] === undefined ? 'NULL' : typeof r[c] === 'number' ? r[c] : "'" + String(r[c]).replace(/'/g, "''") + "'"; }).join(', ') + ');\n'; });
+        }); o += '\n-- PostgreSQL database dump complete\n'; if (f.f) box.write(f.f, o); else io.out(o);
+      },
       node: function (a, io) { var c = a[a.indexOf('-e') + 1] || '', m = /fetch\('([^']+)'\)/.exec(c); if (a[0] === '--version') { io.out('v24.12.0\n'); return 0; } if (m) { var q = { code: 0 }; q.code = OPS.curl(['-s', '-f', m[1]], { out: function () { }, err: function () { } }, box, s); return q.code ? 1 : 0; } if (/\.js$/.test(a[0] || '')) { io.out('done\n'); } return 0; },
       kill: function (a, io) { if (proc && a.indexOf('1') >= 0) proc.signal(/KILL|9/.test(a[0]) ? 'SIGNOOP' : 'SIGTERM'); },
       tr: OPS.commands.tr, free: function (a, io) { io.out('              total   used\nMem:           ' + (s.mem || 7900) + '    ' + Math.round((proc || {}).mem || 5) + '  (Mi)\n'); } };

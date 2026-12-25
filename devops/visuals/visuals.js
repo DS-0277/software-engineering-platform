@@ -71,4 +71,12 @@
   v('platforms', 'Two languages of processors', 'two-crates-3d', 'One label, two crates', 'One name in the registry, and each server takes the right crate. Then see what happens when one is missing.');
   v('tags-registries', 'A good plan for tags', 'moved-tag-term', 'The tag that moved', 'See with your own eyes that the same name can mean two different things.');
   v('dockerfile-break-fix', 'How to read a Dockerfile', 'dockerfile-review', 'Five image reviews', 'Read the snippet, find the worst line, and learn why.');
+  // Chapter 10
+  v('container-lifecycle', 'The ten commands', 'command-bench', 'The command bench', 'One container, its whole life. Follow the tasks from the start to the end.');
+  v('docker-volumes', 'The cabin is torn down, the warehouse stays', 'warehouse-3d', 'The warehouse behind the cabin', 'Update the database, with and without a volume.');
+  v('docker-networks', 'A small network of its own', 'footbridges-3d', 'Footbridges between the cabins', 'Who reaches whom? Connect the café\'s containers, and pull up the bridge to the database.');
+  v('docker-compose', 'Settings and profiles', 'one-machine-lab', 'Harbour Café on one machine', 'Complete the file, and bring the café to life with one command.');
+  v('compose-dev', 'The inner loop', 'inner-loop-lab', 'The inner loop', 'Change the code and see it live, without building anything by hand.');
+  v('container-hardening', 'Five locks', 'lock-down-dials', 'Lock it down', 'An attacker is in the container. Set the locks and see which of their plans still work.');
+  v('docker-break-fix', 'The same five questions every time', 'first-look-steps', 'The way of a request', 'Where can it break between the browser and the program? Go through the stations.');
 })();

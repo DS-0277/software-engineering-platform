@@ -47,8 +47,8 @@
 
   KTINFO.sheet('repos-info', { title: 'One repository or four', sub: 'The same café, sorted in two ways.', c: 'lake', blocks: [
     { cols: [
-      { title: 'One repository', c: 'teal', tree: ['`cafe`', 'one pipeline that tests what changed', [['`web`', 'website'], ['`api`', 'orders and menu'], ['`worker`', 'emails'], ['`infra`', 'servers and settings']]] },
-      { title: 'Four repositories', c: 'persimmon', tree: ['`harbour`', 'four pipelines, four sets of rules', [['`cafe-web`', 'released daily'], ['`cafe-api`', 'released daily'], ['`cafe-worker`', 'released monthly'], ['`cafe-infra`', 'only the platform team']]] }
+      { title: 'One repository', c: 'teal', tree: ['cafe', 'one pipeline that tests what changed', [['web', 'website'], ['api', 'orders and menu'], ['worker', 'emails'], ['infra', 'servers and settings']]] },
+      { title: 'Four repositories', c: 'persimmon', tree: ['harbour', 'four pipelines, four sets of rules', [['cafe-web', 'released daily'], ['cafe-api', 'released daily'], ['cafe-worker', 'released monthly'], ['cafe-infra', 'only the platform team']]] }
     ] },
     { title: 'What everyday work feels like', head: ['Situation', 'One repository', 'Four repositories'], table: [
       ['A change in the API and the website', 'One pull request', 'Two, merged in the right order'],

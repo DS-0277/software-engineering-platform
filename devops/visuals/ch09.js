@@ -39,7 +39,7 @@
       ] },
       { tab: 'Two stages', start: ['The workshop stays on the dock', 'Stage 1 builds. Stage 2 is shipped.'], steps: [
         { t: 'Stage 1: build', p: 'The same work, with the same tools.', do: { mach: { idle: 'shake', tag: 'stage 1: build' }, out: { vis: 1, x: -0.9, y: 0.1, z: 0.3, hop: 0.6 } } },
-        { t: 'Stage 2: a fresh start', p: 'A second `FROM`: a small web server, and nothing else.', do: { mach: { idle: '' }, ngx: { vis: 1, hop: 0.6 }, scale: { tag: '62 MB' } } },
+        { t: 'Stage 2: a fresh start', p: 'A second FROM: a small web server, and nothing else.', do: { mach: { idle: '' }, ngx: { vis: 1, hop: 0.6 }, scale: { tag: '62 MB' } } },
         { t: 'COPY --from=build', p: 'Only the finished folder is lifted on board.', do: { out: { x: 3.2, y: 0.4, z: 0.6, hop: 1.4 }, scale: { tag: '64 MB', tone: 'green' }, crate: { idle: 'glow' } } },
         { t: 'Quick everywhere', p: 'A new server has it within two seconds, and an attacker finds nothing to work with.', do: { thief: { vis: 1, idle: 'shake', tag: 'nothing here' } } }
       ] }
