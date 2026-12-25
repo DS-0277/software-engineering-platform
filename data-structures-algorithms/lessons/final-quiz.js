@@ -179,6 +179,15 @@ print(len(out), out[-1])
 `);
   ask(17, 'In minimax it is the opponent\'s turn, and the moves are worth 4, −1 and 7 for you. What is the position worth?', ['7', '4', '10', '−1'], 3, 'A perfect opponent takes the move that is worst for you.');
   ask(17, 'How many subsets does a set with 20 things have?', ['1,048,576', '400', '20', '190'], 0, '2 to the power of 20.');
+  ask(18, 'When is dynamic programming useful?', ['When all small questions are different', 'When the same small questions come again and again', 'When the data is sorted', 'When there is only one choice'], 1, 'Each answer is worked out once and written down.');
+  ask(18, 'What does this print?', ['<code>[1, 1, 2, 3, 5]</code>', '<code>[1, 2, 3, 4, 5, 6]</code>', '<code>[1, 1, 2, 3, 5, 8]</code>', '<code>[1, 1, 2, 4, 8, 16]</code>'], 2, 'Each number is the sum of the two before it.', py`
+ways = [1, 1]
+for i in range(2, 6):
+    ways.append(ways[i - 1] + ways[i - 2])
+print(ways)
+`);
+  ask(18, 'What is the edit distance between "house" and "mouse"?', ['1', '2', '0', '5'], 0, 'One swap: h for m.');
+  ask(18, 'One row, each parcel only once. Why do you fill the knapsack row from right to left?', ['It is quicker', 'The van is loaded from the back', 'The weights are sorted', 'So that the numbers you read do not contain this parcel yet'], 3, 'From left to right, the same parcel could be taken several times.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

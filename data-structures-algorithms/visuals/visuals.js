@@ -157,4 +157,16 @@
   v('branch-and-bound', 'Branch and bound', 'work-saved', 'Work saved', 'How much is left after each trick?');
   v('minimax', 'Two players', 'noughts-and-crosses', 'Play against minimax', 'You are X. The numbers show what each of your moves is worth. Can you win?');
   v('backtracking-problems', 'Before you write', 'subsets-or-permutations', 'Subsets or permutations?', 'Which shape does each problem have, and how big does it get?');
+
+  // Chapter 18: Dynamic Programming
+  v('memoization', 'The same question a thousand times', 'folding-tree-3d', 'The tree that folds up', 'See the same questions again and again. Then switch on the notes.');
+  v('tabulation', 'From the bottom up', 'table-filler', 'The table filler', 'Fill the table for the stairs. Then see how little of it is needed.');
+  v('dp-method', 'The five questions', 'five-questions', 'The five questions', 'One problem from the question to the finished code.');
+  v('one-dimension', 'Coin change', 'coin-change-stepper', 'Coin change stepper', 'Choose your coins and fill the row.');
+  v('grid-dp', 'Count the ways', 'tiles-light-up-3d', 'The tiles light up', 'Each tile adds the one above and the one to its left.');
+  v('knapsack', 'Whole parcels only', 'packing-van-3d', 'Packing the van', 'Fill the table parcel by parcel. Which one is worth its place?');
+  v('longest-increasing', 'Patience piles', 'patience-piles', 'Patience piles', 'Lay your own numbers on piles and count them.');
+  v('comparing-texts', 'Edit distance', 'edit-distance-grid', 'The edit distance grid', 'Type two words and watch the table. Then follow the way back.');
+  v('more-shapes', 'What can a state be?', 'state-shapes', 'The shapes of states', 'Six kinds of states, and how to recognise them.');
+  v('dp-problems', 'Name the state', 'name-the-state', 'Name the state', 'Which sentence describes the box best?');
 })();

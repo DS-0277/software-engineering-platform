@@ -103,5 +103,11 @@ window.CHAPTERS = [
     title: 'Backtracking and Games',
     summary: 'Try a choice, go on, and take it back if it leads nowhere. This solves puzzles, and it plays games perfectly.',
     lessons: ['try-every-choice', 'subsets-permutations', 'pruning', 'queens-sudoku', 'branch-and-bound', 'minimax', 'backtracking-problems']
+  },
+  {
+    id: 'dynamic-programming',
+    title: 'Dynamic Programming',
+    summary: 'Solve each small question once, write the answer down, and build the big answer from the small ones.',
+    lessons: ['memoization', 'tabulation', 'dp-method', 'one-dimension', 'grid-dp', 'knapsack', 'longest-increasing', 'comparing-texts', 'more-shapes', 'dp-problems']
   }
 ];
