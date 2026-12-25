@@ -83,4 +83,12 @@
   v('ospf-neighbours', 'From the first hello to full', 'ospf-states', 'Step by step to Full', 'A good start, a one-sided one, and one that gets stuck.');
   v('ospf-costs', 'What does a line cost?', 'cost-map', 'Turn the costs', 'Change the costs, cut a line, and see how the way from R1 to R5 moves.');
   v('fix-ospf', 'What has to match', 'ospf-triage', 'Why no neighbour?', 'From the sign to the setting.');
+  // Chapter 12
+  v('internet-map', 'Who pays whom?', 'great-map-3d', 'The great map', 'A letter travels from Birch & Co. to a web shop, on two different ways.');
+  v('bgp-sessions', 'An announcement', 'bgp-session', 'From the cable to the route', 'How a session starts, and three ways in which it doesn\'t.');
+  v('bgp-paths', 'Many ways, one decision', 'path-choice', 'Step by step to the best way', 'Change the values of two ways, and see which step decides.');
+  v('bgp-incidents', 'Built on trust', 'false-signpost-3d', 'The false signpost', 'One wrong sign, and everybody follows it.');
+  v('bgp-security', 'Step two: who may announce this?', 'roa-check', 'Valid or invalid?', 'Set the statement, change the announcement, and see the verdict.');
+  v('anycast-cables', 'At the bottom of the sea', 'sea-floor-3d', 'The sea floor', 'Three ways across the sea, an anchor, and a repair ship.');
+  v('fix-bgp', 'Session, route, way', 'bgp-triage', 'Session, route, way', 'Three questions and what they lead to.');
 })();

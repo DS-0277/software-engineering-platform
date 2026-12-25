@@ -47,6 +47,10 @@
   ask(11, 'On one switch, there are five OSPF routers. What is the state between two that are neither DR nor BDR?', ['Down', 'Init', '2-Way', 'Full'], 2, 'That is normal.');
   ask(11, 'How does OSPF choose between two ways to the same network?', ['By the number of routers', 'By the smaller sum of the costs', 'By the higher router ID', 'By the time of day'], 1, 'The cost comes from the bandwidth, or you set it yourself.');
   ask(11, 'Two OSPF routers have a direct link. One has area 0, the other area 1 on it. What happens?', ['They exchange summaries', 'They don\'t become neighbours', 'They elect a DR', 'They use area 0'], 1, 'The area is written in every hello and has to match.');
+  ask(12, 'Which protocol do autonomous systems use to tell each other what they can reach?', ['OSPF', 'RIP', 'BGP', 'DNS'], 2, 'Over TCP, port 179.');
+  ask(12, 'Two ways to the same network: one with local preference 200 and four networks, the other with 100 and one network. Which one is chosen?', ['The one with local preference 200', 'The one with only one network', 'Both', 'The older one'], 0, 'Local preference comes before the length of the path.');
+  ask(12, 'What does RPKI protect against?', ['Against broken cables', 'Against every leak', 'Against announcements from an origin that isn\'t allowed to announce them', 'Against slow lines'], 2, 'It only checks the origin. For the path, there is ASPA.');
+  ask(12, 'The same address answers in many cities. What is this technique called?', ['Multicast', 'Anycast', 'Broadcast', 'NAT'], 1, 'Several places announce the same network.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

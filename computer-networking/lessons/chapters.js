@@ -67,5 +67,11 @@ window.CHAPTERS = [
     title: 'OSPF',
     summary: 'The routing protocol that most companies use inside their own network.',
     lessons: ['ospf-map', 'ospf-setup', 'ospf-neighbours', 'ospf-costs', 'fix-ospf']
+  },
+  {
+    id: 'bgp',
+    title: 'BGP and how the internet fits together',
+    summary: 'How tens of thousands of separate networks become one internet, and what happens when one of them says something wrong.',
+    lessons: ['internet-map', 'bgp-sessions', 'bgp-paths', 'bgp-incidents', 'bgp-security', 'anycast-cables', 'fix-bgp']
   }
 ];
