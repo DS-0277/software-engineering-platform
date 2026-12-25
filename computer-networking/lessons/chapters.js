@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Wi-Fi',
     summary: 'Radio in plain words, sharing the air, generations, security, roaming, and planning where the access points go.',
     lessons: ['radio', 'sharing-air', 'wifi-generations', 'wifi-security', 'many-aps', 'planning', 'fix-wifi']
+  },
+  {
+    id: 'ipv4',
+    title: 'IPv4 addresses and subnets',
+    summary: 'Masks, gateways, subnetting by hand, networks of different sizes, and special addresses.',
+    lessons: ['address-mask', 'near-or-far', 'subnetting', 'vlsm', 'special-addresses', 'set-address', 'subnet-drill']
   }
 ];

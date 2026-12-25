@@ -64,7 +64,7 @@
     flip(L) { L.a.dev.linkChange(L.a); L.b.dev.linkChange(L.b); this.emit('change'); }
     // a port was switched on or off: both ends notice
     touch(port) { port.dev.linkChange(port); if (port.peer) port.peer.dev.linkChange(port.peer); this.emit('change'); }
-    power(name, on) { const d = this.devs[name]; d.power = on; if (!on && d.stop) d.stop(); d.ports.forEach((p) => { if (p.link) this.flip(p.link); }); if (on) d.start(true); this.emit('change'); }
+    power(name, on) { const d = this.devs[name]; d.power = on; if (on) d.boots = (d.boots || 0) + 1; else if (d.stop) d.stop(); d.ports.forEach((p) => { if (p.link) this.flip(p.link); }); if (on) d.start(true); this.emit('change'); }
 
     /* a frame on a cable */
     tx(port, f) {

@@ -46,4 +46,12 @@
   v('many-aps', 'One name, many senders', 'walking-3d', 'Walking between lamps', 'A phone on its way through the building.');
   v('planning', 'Plan for people, not for metres', 'planner', 'Place the access points', 'Walls, channels and power. Reach a good signal everywhere, with as little disturbance as possible.');
   v('fix-wifi', 'Three questions first', 'wifi-triage', 'One complaint, one direction', 'Which clue leads where.');
+  // Chapter 7
+  v('address-mask', 'Two parts in one number', 'mask-slider', 'Slide the mask', 'Move the border and watch which addresses belong together.');
+  v('near-or-far', 'One question before every packet', 'near-far-3d', 'The journey of a wagon', 'A near target, a far target, and two mistakes.');
+  v('subnetting', 'Four steps', 'subnet-bench', 'Subnet workbench', 'Type any address, choose a prefix, and see all four steps.');
+  v('vlsm', 'One size doesn\'t fit all', 'vlsm-plan', 'Plan the new building', 'Choose the sizes and the order. Does everything fit into 256 addresses?');
+  v('special-addresses', 'Not every address is a normal one', 'address-map', 'The address map', 'The ranges that you will see again and again.');
+  v('set-address', 'Look first', 'three-terminals', 'Three terminals', 'Linux, Windows and macOS side by side. Click a computer and look up its four values.');
+  v('subnet-drill', 'Practice beats talent', 'subnet-drill', 'Practice', 'Choose a level. After each answer, you see the working.');
 })();
