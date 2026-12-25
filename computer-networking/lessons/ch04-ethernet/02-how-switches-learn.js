@@ -120,7 +120,7 @@ x -- sw2:g0/5`,
     ask: [
     { q: 'On SW1, the address appears at port g0/8. What does that mean?', options: [['It is somewhere behind that cable, so search on in SW2', 'A port that leads to another switch shows many addresses.'], ['SW1 is broken', 'That is quite normal.'], ['The device is plugged into g0/8 of SW1', 'Follow the cable at g0/8.']], answer: 0 }
   ],
-    hint: 'On SW2: <code>configure terminal</code>, <code>interface g0/5</code>, <code>shutdown</code>.',
+    hint: '<code>show mac address-table address 02b1.0000.7001</code> searches for one address. Cisco writes MAC addresses in three groups of four digits.<br>On SW2: <code>configure terminal</code>, <code>interface g0/5</code>, <code>shutdown</code>.',
     solution: `@anna
 ping -c 1 192.168.1.66
 ip neigh

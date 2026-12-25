@@ -69,7 +69,7 @@ prn -- sw`,
       { t: 'Cleo reaches the printer', f: function (n, h) { return (h.ping('cleo', '192.168.1.30')); } },
       { t: 'The printer keeps its address, with the same mask as everybody', f: function (n, h) { return (/192\.168\.1\.30/.test(JSON.stringify(h.dev('prn').export())) && !/"len":30/.test(JSON.stringify(h.dev('prn').export()))); }, keep: true }
     ],
-      hint: 'The mask /30 means that the printer thinks its network has only two computers. All others seem to be far away, and it has no gateway.',
+      hint: 'Look at the packet list: the question reaches the printer, and it even answers the ARP question. But where does the printer send its ping answer?<br>The mask /30 means that the printer thinks its network has only two computers. All others seem to be far away, and it has no gateway.',
       solution: `@set prn ip=192.168.1.30/24`
     },
     {
@@ -99,13 +99,13 @@ ping -c 1 192.168.1.77`,
       hint: 'Filter with <code>arp</code>. How many answers are there to one question?',
       solution: `@set scan ip=192.168.1.78/24
 @lena
-ip neigh flush all`
+sudo ip neigh flush all`
     },
     {
       id: 'fix-ethernet-4',
       title: 'Ticket 4: only the little things',
       instructions: `<p>"I can see the folder on the server, but every file I open hangs." (Cleo)</p>
-<p>Test with large pings, find the device with the wrong size, and set its MTU back to 1500. On Linux, <code>ip link</code> shows the MTU, and <code>ip link set eth0 mtu 1500</code> changes it.</p>`,
+<p>Test with large pings, find the device with the wrong size, and set its MTU back to 1500. On Linux, <code>ip link</code> shows the MTU, and <code>sudo ip link set eth0 mtu 1500</code> changes it.</p>`,
       kind: 'net',
       net: `pc cleo 14,50 ip=192.168.1.13/24
 switch sw1 50,50 host=SW1
@@ -118,7 +118,7 @@ anna -- sw1:g0/3`,
       h: 220,
       cap: 'cleo',
       play: `@files
-ip link set eth0 mtu 600`,
+sudo ip link set eth0 mtu 600`,
       goals: [
       { t: 'You tested with a large ping', f: function (n, h) { return (h.ran('cleo', /ping .*-s \d{3,}/) || h.ran('anna', /ping .*-s \d{3,}/) || h.ran('files', /ip link/)); } },
       { t: 'The file server uses 1500 bytes again', f: function (n, h) { return (/mtu 1500/.test(h.show('files', 'ip link show eth0'))); } },
@@ -129,7 +129,7 @@ ip link set eth0 mtu 600`,
 ping -c 1 -M do -s 1472 192.168.1.90
 @files
 ip link
-ip link set eth0 mtu 1500`
+sudo ip link set eth0 mtu 1500`
     }
   ],
   quiz: [
@@ -172,15 +172,15 @@ end`,
     h: 240,
     cap: 'sw2',
     play: `@tom
-ip addr del 192.168.1.110/25 dev eth0
-ip addr add 192.168.1.210/25 dev eth0`,
+sudo ip addr del 192.168.1.110/25 dev eth0
+sudo ip addr add 192.168.1.210/25 dev eth0`,
     goals: [
     { t: 'Ben reaches the file server', f: function (n, h) { return (h.ping('ben', '192.168.1.90')); } },
     { t: 'The saw reaches the file server, with full duplex', f: function (n, h) { return (h.ping('saw', '192.168.1.90') && h.real('sw2', 'g0/2').duplex === 'full'); } },
     { t: 'Tom reaches the file server', f: function (n, h) { return (h.ping('tom', '192.168.1.90')); } },
     { t: 'The settings of SW-Workshop are saved', f: function (n, h) { return (/hostname SW-Workshop/.test(h.show('sw2', 'show startup-config')) && !/to SW-Office\s+shutdown/.test(h.show('sw2', 'show startup-config'))); } }
   ],
-    hint: 'Tom\'s laptop has 192.168.1.210/25. In which network does it think it is? Everybody else has /24.',
+    hint: 'Start with <code>show interfaces status</code> on SW-Workshop. Two lines look wrong.<br>Tom\'s laptop has 192.168.1.210/25. In which network does it think it is? Everybody else has /24.',
     solution: `@sw2
 show interfaces status
 configure terminal
@@ -192,8 +192,8 @@ duplex auto
 end
 copy running-config startup-config
 @tom
-ip addr del 192.168.1.210/25 dev eth0
-ip addr add 192.168.1.210/24 dev eth0
+sudo ip addr del 192.168.1.210/25 dev eth0
+sudo ip addr add 192.168.1.210/24 dev eth0
 @wait 40`
   }
 });

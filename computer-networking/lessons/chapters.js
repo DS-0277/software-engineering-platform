@@ -139,5 +139,11 @@ window.CHAPTERS = [
     title: 'Linux, cloud, mobile and satellite networks',
     summary: 'A switch, a router and whole networks inside one Linux machine, the packet\'s way through the kernel, and what lies under a cloud, a mobile network and a satellite line.',
     lessons: ['linux-networking', 'network-namespaces', 'kernel-path', 'under-the-cloud', 'mobile-networks', 'satellite-networks']
+  },
+  {
+    id: 'running-networks',
+    title: 'Running and automating networks',
+    summary: 'Building a network takes days, running it takes years. Good records, a watchful eye, changes that can be taken back, and programs that do the boring part: with Python, Ansible, RESTCONF, and an AI assistant that is kept on a lead.',
+    lessons: ['network-records', 'monitoring', 'safe-changes', 'python-automation', 'ansible-networks', 'restconf', 'sdn-controllers', 'ai-network-ops']
   }
 ];

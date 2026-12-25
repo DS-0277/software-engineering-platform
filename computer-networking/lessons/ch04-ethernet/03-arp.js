@@ -30,7 +30,7 @@ window.LESSONS.push({
 <p><b>A gratuitous ARP</b> is an announcement that nobody asked for: "192.168.1.1 is at …". A device sends it after it got an address, or when a backup router takes over, so that everybody corrects their cache.</p>
 <p><b>ARP believes everybody.</b> There is no proof that the answer is honest. An attacker can claim to be the router and read everything. Switches can stop this with Dynamic ARP Inspection, see Chapter 20.</p>
 `,
-      tip: 'If a new device with an old IP address can\'t be reached for some minutes, think of an old ARP entry at its partners. On Linux, <code>ip neigh flush all</code> deletes the cache, on Windows <code>arp -d *</code>.'
+      tip: 'If a new device with an old IP address can\'t be reached for some minutes, think of an old ARP entry at its partners. On Linux, <code>sudo ip neigh flush all</code> deletes the cache, on Windows <code>arp -d *</code>.'
     }
   ],
   exercises: [
@@ -103,7 +103,7 @@ ip neigh`
     id: 'arp-p',
     title: 'The stale entry',
     instructions: `<p>The web server was replaced this morning. The new one has the same IP address, <code>192.168.1.80</code>. Ben sees the shop. Anna only gets errors. Somebody "optimised" Anna's computer last year.</p>
-<ol><li>Compare the caches of Anna and Ben with <code>ip neigh</code>.</li><li>Find out what is different, and repair it on Anna's computer. <code>ip neigh del 192.168.1.80 dev eth0</code> deletes an entry.</li><li>Check with <code>curl http://192.168.1.80/</code>.</li></ol>`,
+<ol><li>Compare the caches of Anna and Ben with <code>ip neigh</code>.</li><li>Find out what is different, and repair it on Anna's computer. <code>sudo ip neigh del 192.168.1.80 dev eth0</code> deletes an entry.</li><li>Check with <code>curl http://192.168.1.80/</code>.</li></ol>`,
     kind: 'net',
     net: `pc anna 14,20 ip=192.168.1.10/24
 pc ben 14,80 ip=192.168.1.11/24
@@ -117,7 +117,7 @@ web -- sw`,
     h: 220,
     cap: 'anna',
     play: `@anna
-ip neigh add 192.168.1.80 lladdr 02:0d:ea:d0:00:01 dev eth0
+sudo ip neigh add 192.168.1.80 lladdr 02:0d:ea:d0:00:01 dev eth0
 @ben
 curl http://192.168.1.80/`,
     goals: [
@@ -130,7 +130,7 @@ ip neigh
 @ben
 ip neigh
 @anna
-ip neigh del 192.168.1.80 dev eth0
+sudo ip neigh del 192.168.1.80 dev eth0
 curl http://192.168.1.80/`
   }
 });

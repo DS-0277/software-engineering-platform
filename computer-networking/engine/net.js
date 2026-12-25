@@ -70,7 +70,7 @@
     tx(port, f) {
       if (!port.up) { this.drop(port, f, 'the link is down'); return; }
       const L = port.link, to = port.peer, size = NET.size ? NET.size(f) : 100, rate = L.rate || Math.min(port.speed, to.speed), wireMs = (size + 20) * 8 / (rate * 1000);
-      f = Object.assign({}, f, { id: ++this.fid }); port.tx++;
+      f = Object.assign({}, f, { id: ++this.fid }); port.tx++; port.txb = (port.txb || 0) + size;
       // frames leave one after the other: a port that is busy lets them wait, and its queue has an end (counted in full-size frames)
       const k = L.a === port ? 'freeA' : 'freeB', start = Math.max(this.t, L[k] || 0), room = port.queue !== undefined ? port.queue : L.queue === undefined ? 200 : L.queue;
       if (start > this.t && (start - this.t) * rate / 12.304 > room) { port.drops++; this.drop(port, f, 'the queue is full'); return; }
@@ -82,7 +82,7 @@
         this.air = this.air.filter((x) => x !== fly);
         if (L.a.link !== L || !to.up) return this.drop(to, f, 'the link went down', fly);
         if (lost) { to.crc++; if (half) (port.duplex === 'half' ? port : to).late++; return this.drop(to, f, 'damaged on the way', fly); }
-        to.rx++; this.emit('rx', fly); to.dev.receive(to, f);
+        to.rx++; to.rxb = (to.rxb || 0) + size; this.emit('rx', fly); to.dev.receive(to, f);
       }, fly.quiet);
     }
     // drop=srv:3,5 on a cable loses the third and the fifth packet with contents that leave srv; lose() takes the next one

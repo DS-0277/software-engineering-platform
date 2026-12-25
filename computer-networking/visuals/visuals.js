@@ -207,4 +207,23 @@
   v('mobile-networks', 'Cells', 'band-chooser', 'Far or fast?', 'Three groups of frequencies, one city, one village, one stadium.');
   v('satellite-networks', 'A boat outside the harbour', 'sky-line-3d', 'The line in the sky', 'Once very high, once very low, and what happens when the satellite sets.');
   v('satellite-networks', 'Physics decides', 'orbit-calc', 'How long is the way?', 'Move the satellite up and down. The numbers follow from the speed of light alone.');
+  // Chapter 24
+  v('network-records', 'The day Tom is on holiday', 'three-records', 'What has to be written down', 'Three records answer nearly every question on a bad day.');
+  v('network-records', 'The address plan', 'address-planner', 'Find the next free network', 'Give out networks until the block is full. The planner takes the first place that fits.');
+  v('monitoring', 'Who notices first?', 'four-sources', 'Four ways to know', 'Choose a question. Which source has the answer?');
+  v('monitoring', 'Syslog: the diary of the devices', 'severity-ladder', 'From 0 to 7', 'Set the level. Which messages are still sent?');
+  v('safe-changes', 'Friday, ten to five', 'change-steps', 'Before, during, after', 'What you do before pressing Enter decides how the evening ends.');
+  v('safe-changes', 'Sawing off the branch you sit on', 'parachute', 'The parachute', 'You are logged in from far away, and the line that you type is wrong. What happens then?');
+  v('python-automation', 'The twelfth switch', 'by-hand', 'By hand or by program?', 'Move the sliders. When does the program pay off?');
+  v('python-automation', 'Data here, form there', 'template-machine', 'The template machine', 'The table on top, the form in the middle, and the configuration comes out at the bottom. Change the table.');
+  v('ansible-networks', 'Commands or states?', 'desired-state', 'Describe, compare, change', 'Break something by hand, then let the playbook run. And then once more.');
+  v('ansible-networks', 'The network in Git', 'network-as-code', 'The way of a change', 'From the idea to the switch, and what can stop it on the way.');
+  v('restconf', 'YANG: the plan of a tree', 'yang-tree', 'Walk through the tree', 'Tap on a branch. The address, the data and the old command change along with it.');
+  v('restconf', 'RESTCONF: the device as a website', 'rest-methods', 'Five methods', 'What each of them does with a port, and what the device answers.');
+  v('restconf', 'NETCONF: the careful one', 'three-messengers', 'One change, three messengers', 'The same description for the same port.');
+  v('sdn-controllers', 'One tower for all', 'one-tower-3d', 'One tower, many signals', 'Three scenes: everybody thinks alone, one thinks for all, and what happens when the tower fails.');
+  v('sdn-controllers', 'North and south', 'flow-table', 'OpenFlow in small', 'You are the controller. Write rules into the switch, and see what it does with the packets.');
+  v('sdn-controllers', 'North and south', 'sdn-kinds', 'Where you will meet it', 'Four kinds that are sold today.');
+  v('ai-network-ops', 'What it is good at', 'good-question', 'A question it can answer', 'Switch the parts on and off, and see how the answer changes.');
+  v('ai-network-ops', 'From adviser to agent', 'agent-rights', 'How long is the lead?', 'Choose what the agent may do. Then see what happens on a bad day.');
 })();
