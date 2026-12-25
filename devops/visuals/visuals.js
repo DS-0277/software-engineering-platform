@@ -79,4 +79,12 @@
   v('compose-dev', 'The inner loop', 'inner-loop-lab', 'The inner loop', 'Change the code and see it live, without building anything by hand.');
   v('container-hardening', 'Five locks', 'lock-down-dials', 'Lock it down', 'An attacker is in the container. Set the locks and see which of their plans still work.');
   v('docker-break-fix', 'The same five questions every time', 'first-look-steps', 'The way of a request', 'Where can it break between the browser and the program? Go through the stations.');
+  // Chapter 11
+  v('why-kubernetes', 'The price', 'need-it-info', 'Do you need it?', 'Start with your situation, not with the tool.');
+  v('desired-state', 'Two ways of giving orders', 'harbour-plan-3d', 'The harbour master\'s plan', 'The plan says three. Take a cabin away, add one by hand, change the plan, and watch the harbour master.');
+  v('cluster-parts', 'Tower and rafts', 'control-tower-3d', 'The control tower', 'Click on the parts. Then switch one off and see what still works.');
+  v('kubectl-manifests', 'Let it write the first draft', 'cluster-console', 'The cluster console', 'Three small tasks with the most important commands. The board shows the cluster live.');
+  v('k8s-pods', 'A raft with one or more cabins', 'pods-raft-3d', 'Cabins on one raft', 'What belongs into one pod, and what does not? See a sidecar, an init container, and a bad idea.');
+  v('labels-namespaces', 'Stickers instead of lists', 'selector-matcher', 'The selector matcher', 'Put together a selector and see which pods it finds.');
+  v('what-happens-apply', 'Seven stations', 'follow-order-3d', 'Follow the order', 'Accompany one Deployment through the tower and out to the raft.');
 })();

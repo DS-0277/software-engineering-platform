@@ -353,6 +353,8 @@ test('adds the prices of an order', () => {
     else {
       // a short command: run it with the console's own shell, inside this container
       var line2 = /^(sh|bash)$/.test(name) ? a[2] : a.map(function (x) { return /[\s$'"|&;<>()]/.test(x) ? "'" + x.replace(/'/g, "'\\''") + "'" : x; }).join(' ');
+      var un = /^\s*(?:until\s+|while\s+!\s*)([\s\S]*?)\s*;\s*do\s+([\s\S]*?);?\s*done\s*;?\s*$/.exec(line2);
+      if (un) { var gap = +(/sleep (\d+)/.exec(un[2]) || [0, 1])[1], b2 = un[2].replace(/;?\s*sleep [\d.]+/, ''), t0 = w.now, poll = function () { var r = OPS.inside(w, s, un[1], p); if (r.out) p.log(r.out.replace(/\n$/, '')); if (!r.code) { p.exit(0); return; } if (b2.trim()) { r = OPS.inside(w, s, b2, p); if (r.out) p.log(r.out.replace(/\n$/, '')); } }; p.mem = 1; p.cpu = 0; p.step = function () { if (w.now - t0 >= gap) { t0 = w.now; poll(); } }; poll(); return p; }
       var lp = /while (?:true|:)\s*;\s*do([\s\S]*?);?\s*done/.exec(line2);
       if (lp) { var every = +(/sleep (\d+)/.exec(lp[1]) || [0, 5])[1], body = lp[1].replace(/;?\s*sleep [\d.]+/, ''), n0 = w.now; p.ignores = s.pid1 !== false; var go = function () { var r = OPS.inside(w, s, body, p); if (r.out) p.log(r.out.replace(/\n$/, '')); }; go(); p.step = function () { if ((w.now - n0) % every === 0) go(); }; return p; }
       var fin = / *(?:&&|;) *(exec )?(sleep (?:infinity|\d+[mhd]?))$/.exec(line2), r = OPS.inside(w, s, fin ? line2.slice(0, fin.index) : line2, p);

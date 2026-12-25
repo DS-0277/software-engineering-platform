@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Running Docker containers',
     summary: 'Start, watch and stop containers, keep their data, connect them, describe a whole application in one file, and take away the rights nobody needs.',
     lessons: ['container-lifecycle', 'docker-volumes', 'docker-networks', 'docker-compose', 'compose-dev', 'container-hardening', 'docker-break-fix']
+  },
+  {
+    id: 'k8s-foundations',
+    title: 'Kubernetes foundations',
+    summary: 'What Kubernetes does and what it costs, how it compares wish and reality over and over, and what happens between kubectl apply and a running container.',
+    lessons: ['why-kubernetes', 'desired-state', 'cluster-parts', 'kubectl-manifests', 'k8s-pods', 'labels-namespaces', 'what-happens-apply']
   }
 ];
