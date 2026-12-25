@@ -1,0 +1,33 @@
+/*
+ * The final exam. ask(chapter, question, options, index of the right one, explanation)
+ */
+(function () {
+  var all = [];
+  function ask(chapter, q, options, answer, explain) { all.push({ q: q, options: options, answer: answer, explain: explain, chapter: chapter }); }
+  ask(1, 'How many cables are needed to connect 8 computers directly with each other, each with each?', ['8', '16', '28', '64'], 2, '8 × 7 / 2 = 28. With a switch, 8 are enough.');
+  ask(1, 'In which order are the headers in a frame that carries a web request, from the outside in?', ['IP, Ethernet, HTTP, TCP', 'Ethernet, IP, TCP, HTTP', 'HTTP, TCP, IP, Ethernet', 'TCP, IP, Ethernet, HTTP'], 1, 'The link layer is on the outside, the application inside.');
+  ask(1, 'A connection has 1 Gbit/s, 2% loss and 200 ms round-trip time. What will a single large download probably reach?', ['Almost 1 Gbit/s', 'Exactly 980 Mbit/s', 'Only a few Mbit/s or less', '2 Gbit/s, because it is compressed'], 2, 'Loss together with a long way slows TCP far below the bandwidth.');
+  ask(2, 'What is the byte 0xe0 in decimal?', ['14', '192', '224', '240'], 2, 'e is 1110, so the byte is 11100000: 128 + 64 + 32.');
+  ask(2, 'You capture on a client. SYN packets leave, no answer comes. What do you do next to learn where they get lost?', ['Capture on the server at the same time', 'Use a smaller display filter', 'Restart the client', 'Send larger packets'], 0, 'Only the second capture tells you whether the SYN arrives there.');
+  ask(2, 'Which field stops packets from running in circles for ever?', ['The header checksum', 'The time to live', 'The identification', 'The sequence number'], 1, 'Every router subtracts 1. At 0 the packet is dropped.');
+  ask(2, 'You need a capture of a server with a lot of traffic, only for port 5432, written to a file. Which command?', ['<code>tcpdump -n tcp.port == 5432 &gt; file</code>', '<code>tcpdump -n -w db.pcap port 5432</code>', '<code>wireshark port 5432</code>', '<code>ping -p 5432 -w db.pcap</code>'], 1, 'tcpdump uses capture filters, and -w writes a file that Wireshark can open.');
+  ask(3, 'A line has to go to another building, 70 m away. Why is fibre the better choice although copper would reach?', ['Copper is slower than 1 Gbit/s', 'Glass conducts no current, so lightning and earth potential can\'t harm the devices', 'Fibre carries power for cameras', 'Copper is not allowed outdoors'], 1, 'Two buildings often have different earth potentials. Glass separates them.');
+  ask(3, 'The receiver needs -14 dBm. The sender gives -3 dBm, and the line loses 8 dB. What arrives?', ['-5 dBm, not enough', '-11 dBm, enough with 3 dB in reserve', '-24 dBm, not enough', '11 dBm, too much'], 1, '-3 minus 8 is -11, and that is 3 dB above the need.');
+  ask(3, '<code>show interfaces status</code> shows a-half and a-100 for one server. What is most likely?', ['A normal state for servers', 'The server\'s side is fixed by hand, so autonegotiation failed on the switch', 'The cable is a fibre', 'The switch has no power left'], 1, 'The switch could only feel the speed and had to assume half duplex.');
+  ask(3, 'A switch gives 30 W per port and 370 W altogether. Which plan works?', ['24 access points with 25 W each', '14 access points with 25 W each', '40 cameras with 12 W each', '1 screen with 60 W'], 1, '14 times 25 W are 350 W. The other plans break the total budget or the limit of one port.');
+
+  // Before the app starts, the options of every question are rotated, always in the same way,
+  // so that the right one lands in a spread-out position.
+  function place(q) {
+    if (q.placed) return;
+    var n = q.options.length, h = 7, out = new Array(n);
+    for (var i = 0; i < q.q.length; i++) h = (h * 31 + q.q.charCodeAt(i)) >>> 0;
+    var want = (h >>> 5) % n;
+    q.options.forEach(function (o, k) { out[(k + want - q.answer + n) % n] = o; });
+    q.options = out; q.answer = want; q.placed = true;
+  }
+  all.forEach(place);
+  (window.LESSONS || []).forEach(function (l) { (l.quiz || []).forEach(place); });
+
+  window.FINAL_QUIZ = { title: 'Final Exam', summary: all.length + ' questions about the whole course. Pass with 70% or more.', questions: all };
+})();

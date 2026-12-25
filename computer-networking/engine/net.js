@@ -71,9 +71,9 @@
       if (!port.up) { this.drop(port, f, 'the link is down'); return; }
       const L = port.link, to = port.peer, size = NET.size ? NET.size(f) : 100, rate = L.rate || Math.min(port.speed, to.speed), wireMs = (size + 20) * 8 / (rate * 1000);
       f = Object.assign({}, f, { id: ++this.fid }); port.tx++;
-      // frames leave one after the other: a port that is busy lets them wait, and its queue has an end
+      // frames leave one after the other: a port that is busy lets them wait, and its queue has an end (counted in full-size frames)
       const k = L.a === port ? 'freeA' : 'freeB', start = Math.max(this.t, L[k] || 0), room = L.queue === undefined ? 200 : L.queue;
-      if (start > this.t && (start - this.t) / wireMs > room) { port.drops++; this.drop(port, f, 'the queue is full'); return; }
+      if (start > this.t && (start - this.t) * rate / 12.304 > room) { port.drops++; this.drop(port, f, 'the queue is full'); return; }
       L[k] = start + wireMs;
       const t0 = start, t1 = start + wireMs + L.ms + (L.jitter ? this.rand() * L.jitter : 0), half = port.duplex !== to.duplex;
       const lost = (L.loss && this.rand() < L.loss) || (half && this.rand() < 0.12), fly = { f, link: L, from: port, to, t0, t1, lost, quiet: chatter(f) };

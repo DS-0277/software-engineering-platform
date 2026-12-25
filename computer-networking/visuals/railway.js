@@ -7,6 +7,8 @@
  *   RAILWAY.train('w', { x: -4, z: 1, frame: 'mustard', packet: 'teal', letter: 'cream', vis: 0 })
  *                                                                                 the actors w, wP and wL: wagon, crate, letter
  *   RAILWAY.go('w', { x: 2 }, more)                                               moves all three together; more = extra changes per actor
+ *   RAILWAY.at('t_yard', x, z, 'teal', 'switch', ['Title', 'Text'], { s: 0.9 })     one labelled thing
+ *   RAILWAY.all(['a', 'b'], { vis: 1 })                                           the same change for several actors
  */
 (function () {
   'use strict';
@@ -31,5 +33,7 @@
     ['', 'P', 'L'].forEach(function (k) { o[name + k] = Object.assign({}, to, more && more[k || 'W']); });
     return o;
   }
-  window.RAILWAY = { each: each, line: line, train: train, go: go, RIDE: RIDE };
+  function at(part, x, z, tint, tag, info, more) { return [part, Object.assign({ x: x, z: z, tint: tint || null, tag: tag || '', tone: tint && tint !== 'cream' ? tint : 'dark' }, info ? { info: info } : {}, more)]; }
+  function all(names, st) { return each(names, function (n, i) { return typeof st === 'function' ? st(n, i) : Object.assign({}, st); }); }
+  window.RAILWAY = { at: at, all: all, each: each, line: line, train: train, go: go, RIDE: RIDE };
 })();

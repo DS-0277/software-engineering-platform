@@ -19,6 +19,14 @@ PROPS = {}
 def prop(f): PROPS[f.__name__] = f; return f
 def mesh(vs, fs, m):
     me = bpy.data.meshes.new('m'); me.from_pydata(vs, [], fs); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(me); bm.free(); return link(bpy.data.objects.new('m', me), m)
+def coil(pts, r, m, k=8):      # a light tube through many points: one ring per point
+    vs, fs, P = [], [], [Vector(p) for p in pts]
+    for i, p in enumerate(P):
+        t = (P[min(i+1, len(P)-1)]-P[max(i-1, 0)]).normalized(); a = t.orthogonal() if i == 0 else (a-t*a.dot(t)); a.normalize(); b = t.cross(a); vs += [tuple(p+(a*math.cos(j*2*math.pi/k)+b*math.sin(j*2*math.pi/k))*r) for j in range(k)]
+    for i in range(len(P)-1): fs += [(i*k+j, i*k+(j+1) % k, (i+1)*k+(j+1) % k, (i+1)*k+j) for j in range(k)]
+    fs += [tuple(range(k)), tuple(range((len(P)-1)*k, len(P)*k))]; o = mesh(vs, fs, m)
+    for f in o.data.polygons: f.use_smooth = len(f.vertices) == 4
+    return o
 def gable(w, d, z, h, m, over=.12, y=0):       # a roof with its ridge along x
     a, b = w/2+over, d/2+over; mesh([(e*a, y+q, z+v) for e in (-1, 1) for q, v in ((-b, 0), (b, 0), (0, h))], [(0, 1, 2), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], m)
 def windows(xs, y, z, w=.2, h=.26):
@@ -169,7 +177,7 @@ def pole_kit(): tube([(0, 0, 0), (0, 0, 2.3)], .06, W('walnut', 'z')); box((1.1,
 @prop
 def t_drum(): [cyl(.55, .08, (0, y+.04, .55), mat(PALE, .7), (90, 0, 0), b=.02) for y in (-.32, .32)]     # a cable drum
 @prop
-def drum_kit(): cyl(.4, .56, (0, .28, .55), mat('persimmon', .6), (90, 0, 0), b=.02); [tube([(.41*math.cos(a), -.24+i*.08, .55+.41*math.sin(a)) for a in [j*math.pi/12 for j in range(24)]], .03, mat('persimmon', .5), cyc=True) for i in range(7)]; [cyl(.1, .06, (0, y+.03, .55), br(), (90, 0, 0)) for y in (-.38, .38)]
+def drum_kit(): cyl(.4, .56, (0, .28, .55), mat('persimmon', .6), (90, 0, 0), b=.02); [coil([(.41*math.cos(a), -.24+i*.08, .55+.41*math.sin(a)) for a in [j*math.pi/12 for j in range(25)]], .03, mat('persimmon', .5)) for i in range(7)]; [cyl(.1, .06, (0, y+.03, .55), br(), (90, 0, 0)) for y in (-.38, .38)]
 @prop
 def t_flag(): box((.62, .03, .4), (.33, 0, 1.25), mat(PALE, .8), .01)
 @prop
@@ -188,14 +196,79 @@ def t_cone(): lathe([(.24, .04), (.24, .04), (.06, .62), (.04, .64), (0, .64)], 
 @prop
 def cone_kit(): lathe([(.19, 0), (.145, .13)], (0, 0, .2), mat('cream', .6)); lathe([(.115, 0), (.085, .09)], (0, 0, .43), mat('cream', .6))
 
+# ---- inside a cable, and things for later chapters -------------------------------------------------------------------
+def twist(x0, x1, y, z, r, turns, ph, n=40): return [(x0+(x1-x0)*i/n, y+r*math.cos(ph+turns*2*math.pi*i/n), z+r*math.sin(ph+turns*2*math.pi*i/n)) for i in range(n+1)]
+@prop
+def c_cable():     # a network cable, cut open: jacket on the left, four twisted pairs on the right
+    cyl(.72, 3.2, (-3.6, 0, .75), mat(0x5f8f8b, .6), (0, 90, 0), b=.04)
+    for (y, z), c, t in zip(((-.3, .45), (.3, .45), (-.3, 1.05), (.3, 1.05)), (0xc8742b, 0x4f8a4a, 0x3f78ab, 0x84563a), (5, 6, 7, 5.5)):
+        coil(twist(-.7, 3.6, y, z, .12, t, 0, 50), .1, mat(c, .45)); coil(twist(-.7, 3.6, y, z, .12, t, math.pi, 50), .1, mat('cream', .5))
+@prop
+def t_strand(): coil(twist(-3.6, 3.6, 0, 1.0, .2, 6, 0, 72), .13, mat(PALE, .45))
+@prop
+def t_strandb(): coil(twist(-3.6, 3.6, 0, 1.0, .2, 6, math.pi, 72), .13, mat(PALE, .45))
+@prop
+def t_shell():     # the cladding of a glass fibre, cut open towards the viewer
+    pts = [(math.cos(a), math.sin(a)) for a in [math.radians(20+i*14) for i in range(18)]]; pts = [(y, z) for y, z in pts if True]
+    vs, fs = [], []; n = 16
+    for r in (.62, .82):
+        for i in range(n+1):
+            a = math.radians(205+i*250/n); y, z = r*math.cos(a), r*math.sin(a)
+            vs += [(-3.7, y, z+.95), (3.7, y, z+.95)]
+    m = 2*(n+1)
+    for i in range(n):
+        a = 2*i; fs += [(a, a+1, a+3, a+2), (m+a, m+a+2, m+a+3, m+a+1), (a, a+2, m+a+2, m+a), (a+1, m+a+1, m+a+3, a+3)]
+    fs += [(0, m, m+1, 1), (2*n, 2*n+1, m+2*n+1, m+2*n)]; mesh(vs, fs, mat(PALE, .35))
+@prop
+def shell_kit(): [box((.3, .9, .2), (x, .1, .06), W('walnut'), .03) for x in (-2.6, 2.6)]
+@prop
+def t_core(): cyl(.3, 7.4, (-3.7, 0, 0), mat(PALE, .2), (0, 90, 0), b=.01)
+@prop
+def t_thin(): cyl(.1, 7.4, (-3.7, 0, 0), mat(PALE, .2), (0, 90, 0), b=.01)
+@prop
+def t_spark(): ball(.15, (0, 0, 0), mat(PALE, .3, 0, 2.2), n=14)
+@prop
+def t_plug():      # an RJ45 plug
+    box((.7, .9, .5), (0, 0, .4), mat(PALE, .3), .04); tube([(0, .45, .4), (0, 1.0, .4), (0, 1.5, .1)], .16, mat(PALE, .6))
+@prop
+def plug_kit(): [box((.045, .34, .05), (-.26+i*.075, -.3, .66), br(), .005) for i in range(8)]; box((.22, .7, .05), (0, .05, .1), mat('cream', .4), .01, (8, 0, 0))
+@prop
+def t_sfp():       # a transceiver
+    box((.62, 1.3, .42), (0, 0, .3), mat(PALE, .4), .03)
+@prop
+def sfp_kit(): [cyl(.12, .1, (e*.15, -.62, .3), mat('lake', .4), (90, 0, 0), b=.01) for e in (-1, 1)]; tube([(-.3, -.6, .5), (-.3, -.95, .55), (.3, -.95, .55), (.3, -.6, .5)], .03, st()); [box((.05, .3, .02), (-.2+i*.1, .62, .1), br(), .004) for i in range(5)]
+@prop
+def t_wall(): box((.26, 2.4, 1.8), (0, 0, .9), mat(PALE, .9), .02)
+@prop
+def t_rack(): [box((.1, .9, 2.7), (e*.72, 0, 1.35), mat(PALE, .5), .02) for e in (-1, 1)]; [box((1.54, .9, .1), (0, 0, z), mat(PALE, .5), .02) for z in (.05, 2.7)]
+@prop
+def rack_kit():
+    for z, c, k in ((2.35, 0xe9dcc2, 0), (2.02, 0x4a6b68, 1), (1.69, 0xe9dcc2, 0), (1.36, 0x4a6b68, 1), (.85, 0x5b4a3e, 2), (.4, 0x5b4a3e, 2)):
+        h = .26 if k < 2 else .4; box((1.32, .8, h), (0, 0, z), mat(c, .5), .02)
+        if k < 2: [box((.07, .03, .08), (-.5+i*.092, -.41, z), dk(), .005) for i in range(12)]
+        else: [ball(.03, (.4+i*.09, -.41, z), mat(0x9ed069, .4, 0, 2.5), n=8) for i in range(2)]
+    [tube([(-.5+i*.184, -.42, 2.35), (-.5+i*.184, -.56, 2.2), (-.5+i*.184, -.42, 2.02)], .022, mat(c, .5)) for i, c in enumerate(('teal', 'mustard', 'persimmon', 'teal', 'mustard', 'teal'))]
+@prop
+def t_ship(): lathe([(0, 0), (0, 0), (.4, .08), (.5, .4), (.52, .5), (0, .5)], (0, 0, 0), mat(PALE, .6)); box((1.6, .7, .4), (0, 0, .3), mat(PALE, .6), .12)
+@prop
+def ship_kit(): box((.5, .46, .4), (-.35, 0, .68), mat('cream', .7), .03); cyl(.1, .4, (-.35, 0, .85), mat('persimmon', .6)); tube([(.6, 0, .5), (.95, 0, 1.0), (1.05, 0, .1)], .035, st()); cyl(.2, .1, (.35, -.05, .62), mat('persimmon', .6), (90, 0, 0))
+@prop
+def t_sat(): box((.5, .4, .5), (0, 0, 0), mat(PALE, .4), .04)
+@prop
+def sat_kit(): [box((.8, .03, .4), (e*.72, 0, 0), mat(0x3f78ab, .3, .3), .01) for e in (-1, 1)]; lathe([(0, 0), (0, 0), (.2, .06), (.26, .14)], (0, 0, -.42), mat('cream', .5))
+@prop
+def t_tower(): box((.24, .12, .6), (-.2, -.12, 2.5), mat(PALE, .5), .03); box((.24, .12, .6), (.2, -.12, 2.5), mat(PALE, .5), .03)     # a mobile phone mast
+@prop
+def tower_kit(): [tube([(e*.42, q*.42, 0), (e*.08, q*.08, 2.7)], .035, st()) for e in (-1, 1) for q in (-1, 1)]; [box((.74-.13*k*1.6, .74-.13*k*1.6, .04), (0, 0, .5+k*.55), st(), .005) for k in range(4)]
+
 if __name__ == '__main__':
     look = 'look' in sys.argv; out = {}; import kit
     if look:
-        names = [n for n in PROPS if not n.endswith('_kit')]; n = 8
+        names = [n for n in PROPS if not n.endswith('_kit')]; n = 9
         for i, k in enumerate(names):
             kit.GROUP = k; kit.GROUPS[k] = []; PROPS[k]()
             if k[:2] == 't_' and k[2:]+'_kit' in PROPS: PROPS[k[2:]+'_kit']()
-            for o in kit.GROUPS[k]: o.location = Vector(o.location)+Vector(((i % n)*3.0-10.5, -(i//n)*3.4, 0))
+            for o in kit.GROUPS[k]: o.location = Vector(o.location)+Vector(((i % n)*3.0-12.0, -(i//n)*3.4, 0))
         box((40, 34, .1), (0, -6, -.06), mat('oat')); world(0xf3dfc0, .8); light('SUN', (-9, -9, 12), (0, 0, 0), 3, (1, .9, .75), .1); cam((0, -31, 20), (0, -6.5, .3), 40); render(os.environ.get('OUT', '/tmp')+'/look-parts.png', 1400, 850, 12); sys.exit()
     for k, f in PROPS.items(): kit.GROUP = k; kit.GROUPS[k] = []; f(); out[k] = dyn_export(k, (0, 0, 0)); out[k].pop('e', None); out[k].pop('pivot', None); out[k].pop('tris', None)
     dst = os.path.join(HERE, '..', '..', 'computer-networking', 'visuals', 'sets', 'rail.js'); open(dst, 'w').write('Object.assign(window.KT_PROPS = window.KT_PROPS || {}, '+json.dumps(out, separators=(',', ':'))+');\n'); print(len(out), 'parts', os.path.getsize(dst)/1e6, 'MB')
