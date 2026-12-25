@@ -314,6 +314,7 @@
     io.out(t && !/\n$/.test(t) ? t + '\n' : t);
   });
   C('tee', function (a, io, w) { var ap = a[0] === '-a'; if (ap) a = a.slice(1); a.forEach(function (p) { w.write(p, (ap ? w.read(p) || '' : '') + io.in); }); io.out(io.in); });
+  function mode(w, p, x) { var m = (w.modes || {})[p] || (x.dir || /\.sh$/.test(x.name) ? '755' : '644'); return (x.dir ? 'd' : '-') + m.split('').map(function (d) { return (d & 4 ? 'r' : '-') + (d & 2 ? 'w' : '-') + (d & 1 ? 'x' : '-'); }).join(''); }
   C(['ls', 'll'], function (a, io, w) {
     var f = OPS.flags(a, {}, ['l', 'a', 'A', 'R', '1', 'h', 't']), many = f._.length > 1;
     (f._.length ? f._ : ['.']).forEach(function (p, n) {
@@ -323,7 +324,7 @@
       var L = w.list(p).filter(function (x) { return (f.a || f.A || x.name[0] !== '.') && x.name !== '.keep'; });
       if (many) io.out((n ? '\n' : '') + p + ':\n');
       if (!L.length) return;
-      if (f.l) io.out(OPS.table(L.map(function (x) { return [x.dir ? 'drwxr-xr-x' : /\.sh$/.test(x.name) ? '-rwxr-xr-x' : '-rw-r--r--', 'learner', String(x.dir ? 4096 : w.read(w.path(p) + '/' + x.name).length), x.name + (x.dir ? '/' : '')]; }), 1));
+      if (f.l) io.out(OPS.table(L.map(function (x) { return [mode(w, w.path(p) + '/' + x.name, x), 'learner', String(x.dir ? 4096 : w.read(w.path(p) + '/' + x.name).length), x.name + (x.dir ? '/' : '')]; }), 1));
       else io.out(L.map(function (x) { return x.name + (x.dir ? '/' : ''); }).join(io.tty ? '  ' : '\n') + '\n');
     });
   });

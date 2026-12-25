@@ -57,11 +57,13 @@
       });
     }, function () { queue = Promise.resolve(); return L.run(script); }));
   };
+  // the machine's own usermod lacks a library: this stand-in does the part the lessons use (usermod -aG group,group user)
+  var FIX = "printf '#!/bin/sh\\nprintf \"\\\\033[H\\\\033[2J\"\\n' > /usr/bin/clear; chmod 755 /usr/bin/clear\ncat > /usr/sbin/usermod <<'X'\n#!/bin/bash\n[ $(id -u) = 0 ] || { echo 'usermod: Permission denied.'; exit 1; }\nadd=0; while getopts ':aG:' o; do case $o in a) add=1;; G) G=$OPTARG;; *) echo 'usermod: this small machine only knows -aG'; exit 2;; esac; done; shift $((OPTIND-1)); U=$1\nid \"$U\" >/dev/null 2>&1 || { echo \"usermod: user '$U' does not exist\"; exit 6; }\nfor g in ${G//,/ }; do grep -q \"^$g:\" /etc/group || { echo \"usermod: group '$g' does not exist\"; exit 6; }; done\nawk -F: -v OFS=: -v u=\"$U\" -v want=\"$G\" -v add=$add 'BEGIN{n=split(want,a,\",\");for(i=1;i<=n;i++)w[a[i]]=1}{m=split($4,b,\",\");s=\"\";has=0;for(i=1;i<=m;i++){if(b[i]==u){has=1;if(!add&&!($1 in w))continue}s=s (s==\"\"?\"\":\",\") b[i]}if(($1 in w)&&!has)s=s (s==\"\"?\"\":\",\") u;$4=s;print}' /etc/group > /etc/group.new && cat /etc/group.new > /etc/group && rm /etc/group.new\nX\nchmod 755 /usr/sbin/usermod\n";
   L.reset = function (script) {
     waiting = null; agent = ''; held = []; queue = Promise.resolve();
     return vm.restore_state(buf(state)).then(function () {
       held = [];
-      return script ? L.run(script) : { code: 0, out: '' };
+      return L.run(FIX + (script || ''));
     });
   };
   L.type = function (text) { if (vm) vm.serial_send_bytes(0, new TextEncoder().encode(text)); };
