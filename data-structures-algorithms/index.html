@@ -38,6 +38,7 @@
       printHint: 'Use print(...) to see values.',
       allRight: 'You read these like someone who has met them many times.',
       cured: 'It works now.',
+      chapterReport: true,
       playgroundLead: 'Real Python 3.13 runs right here, offline. Build a structure, time an idea, or test a solution before you trust it.',
       playgroundStart: '# The Algorithm Playground\n# Write any Python you like, then press Run (or Ctrl/Cmd + Enter).\n# heapq, bisect, collections, functools, random and time are all here.\n\nfrom time import perf_counter\n\ndef has_double(items):\n    seen = set()\n    for item in items:\n        if item in seen:\n            return True\n        seen.add(item)\n    return False\n\nstart = perf_counter()\nprint(has_double(list(range(200_000)) + [7]))\nprint(f"{(perf_counter() - start) * 1000:.1f} ms")\n'
     };
@@ -193,6 +194,9 @@
   <script src="lessons/ch20-advanced-structures/05-counting-streams.js"></script>
   <script src="lessons/ch20-advanced-structures/06-sweep-and-hull.js"></script>
   <script src="lessons/ch20-advanced-structures/07-advanced-problems.js"></script>
+  <script src="lessons/ch21-hard-problems/01-p-and-np.js"></script>
+  <script src="lessons/ch21-hard-problems/02-spotting-hard.js"></script>
+  <script src="lessons/ch21-hard-problems/03-good-enough.js"></script>
   <script src="lessons/chapters.js"></script>
   <script src="lessons/final-quiz.js"></script>
   <!-- lessons:end -->
@@ -231,6 +235,7 @@
   <script src="visuals/ch18.js"></script>
   <script src="visuals/ch19.js"></script>
   <script src="visuals/ch20.js"></script>
+  <script src="visuals/ch21.js"></script>
   <script src="visuals/visuals.js"></script>
   <!-- visuals:end -->
   <script src="../app.js"></script>

@@ -872,8 +872,10 @@
   /* ------------------------------------------------------------------ quiz */
   function renderQuiz(box, quizId, questions, extras) {
     var n = questions.length;
+    var missed = [];   // the questions answered wrong, for the report by chapter
 
     function show(i, score) {
+      if (i === 0) missed = [];
       box.innerHTML = '';
       var q = questions[i];
       var card = h('section', { class: 'card' });
@@ -905,7 +907,7 @@
         if (answered) return;
         answered = true;
         var correct = k === q.answer;
-        if (correct) score++;
+        if (correct) score++; else missed.push(q);
         buttons.forEach(function (b, idx) {
           b.disabled = true;
           if (idx === q.answer) b.classList.add('right');
@@ -944,6 +946,23 @@
       if (extras && extras.next && passed) row.appendChild(h('a', { class: 'btn primary', href: extras.next.href, text: extras.next.label }));
       card.appendChild(row);
       box.appendChild(card);
+      if (COURSE.chapterReport && questions[0].chapter) box.appendChild(chapterReport());
+    }
+
+    // the exam shows which chapters are worth another look
+    function chapterReport() {
+      var card = h('section', { class: 'card' }), list = h('div', { class: 'chapter-report' });
+      card.appendChild(h('h2', { text: 'Your result by chapter' }));
+      (window.CHAPTERS || []).forEach(function (c, i) {
+        var all = questions.filter(function (q) { return q.chapter === i + 1; }).length, bad = missed.filter(function (q) { return q.chapter === i + 1; }).length;
+        if (!all) return;
+        list.appendChild(h('a', { class: bad * 2 >= all ? 'weak' : bad ? 'some' : 'good', href: '#/lesson/' + c.lessons[0] }, [
+          h('span', { text: (i + 1) + '. ' + c.title }), h('b', { text: (all - bad) + ' of ' + all })
+        ]));
+      });
+      card.appendChild(h('p', { text: missed.length ? 'The coloured edge shows where points were lost: red chapters first, then yellow ones. Click one to go there.' : 'Every chapter is solid.' }));
+      card.appendChild(list);
+      return card;
     }
 
     show(0, 0);

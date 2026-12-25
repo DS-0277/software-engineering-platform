@@ -121,5 +121,11 @@ window.CHAPTERS = [
     title: 'Advanced Structures',
     summary: 'Seven clever tools for special jobs: caches, sums that change, tiny memories, and the shape around a cloud of points.',
     lessons: ['lru-cache', 'segment-trees', 'fenwick-trees', 'bloom-filters', 'counting-streams', 'sweep-and-hull', 'advanced-problems']
+  },
+  {
+    id: 'hard-problems',
+    title: 'Hard Problems',
+    summary: 'For some problems nobody knows a quick exact way. How to notice it, and what to do then.',
+    lessons: ['p-and-np', 'spotting-hard', 'good-enough']
   }
 ];

@@ -186,4 +186,9 @@
   v('counting-streams', 'Too much to write down', 'small-memory', 'Small memory, close answers', 'Four sketches, what they answer and what they cost.');
   v('sweep-and-hull', 'The fence round the town', 'town-fence-3d', 'The fence round the town', 'Post by post, and out goes every post that bends inwards.');
   v('advanced-problems', 'Signs', 'which-structure-fits', 'Which structure fits?', 'Put each job on the shelf of its tool.');
+
+  // Chapter 21: Hard Problems
+  v('p-and-np', 'Two kinds of work', 'problem-classes', 'Four kinds of problems', 'From easy to impossible, with an example for each.');
+  v('spotting-hard', 'Twins that look alike', 'hard-or-not', 'Hard or not?', 'Look closely. One word makes the difference.');
+  v('good-enough', 'Four ways to live with hard problems', 'long-route-3d', 'The postman\'s long route', 'Start with a tangle. Cut it open until no crossing is left.');
 })();
