@@ -121,5 +121,11 @@ window.CHAPTERS = [
     title: 'Infrastructure as code',
     summary: 'Networks, servers and databases described in files: planned, reviewed, repeated, and never again clicked together by hand.',
     lessons: ['clicking-to-code', 'first-configuration', 'tofu-expressions', 'tofu-state', 'tofu-modules', 'safe-changes', 'tofu-pipelines', 'tofu-tests', 'iac-tools', 'tofu-break-fix']
+  },
+  {
+    id: 'configuring-machines',
+    title: 'Configuring machines',
+    summary: 'From an empty server to a working one: with Ansible, and with finished images that are replaced instead of repaired.',
+    lessons: ['ansible-basics', 'ansible-roles', 'machine-images']
   }
 ];

@@ -78,6 +78,9 @@
   ask(20, 'A plan shows <code>harbour_database.orders must be replaced</code>. What do you do?', ['Stop, and find the field that forces the replacement', 'Apply it, the data will be moved', 'Delete the state', 'Run <code>tofu init</code> again'], 0, 'Replacing means deleting. The data would be gone.');
   ask(20, 'Where are passwords that you pass to a resource readable?', ['Nowhere, OpenTofu hides them', 'In the state, unless it is encrypted or the value is ephemeral', 'In the lock file', 'Only in the memory of the cloud'], 1, '<code>sensitive</code> only hides them in the output.');
   ask(20, 'Which command do you run at night to discover changes made by hand?', ['<code>tofu destroy</code>', '<code>tofu fmt</code>', '<code>tofu init -upgrade</code>', '<code>tofu plan -detailed-exitcode</code>'], 3, 'Code 2 means: reality and description differ.');
+  ask(21, 'A playbook contains <code>shell: echo "vm.swappiness=10" &gt;&gt; /etc/sysctl.conf</code>. What is the problem?', ['<code>shell</code> is forbidden', 'The value is too small', 'Each run adds the line once more', 'The server restarts'], 2, 'Use a module that describes the state, such as <code>lineinfile</code> or <code>sysctl</code>.');
+  ask(21, 'What is the difference between OpenTofu and Ansible in everyday work?', ['None', 'Ansible is only for Windows', 'OpenTofu needs an agent on each server', 'OpenTofu creates the things in the cloud, Ansible sets up what is inside a server'], 3, 'They work well one after the other.');
+  ask(21, 'You run "immutable" servers and must close a security hole. What do you do?', ['Log in and run <code>apt upgrade</code>', 'Bake a new image, test it, and exchange the servers', 'Restart the servers', 'Wait for the next release'], 1, 'And the old image stays there for a rollback.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

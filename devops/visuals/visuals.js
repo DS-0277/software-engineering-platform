@@ -153,4 +153,8 @@
   v('tofu-tests', 'Not just before, but always', 'write-the-test', 'Write the test', 'The code looks harmless. Your tests are to find out which two promises it does not keep.');
   v('iac-tools', 'How one became two', 'iac-tools-info', 'Tools compared', 'Language, state, licence: what is different, and which question leads to which tool.');
   v('tofu-break-fix', 'First look, then act', 'five-tickets', 'Ticket 1: "Locked since yesterday"', 'A pipeline crashed in the middle of its work. Now nobody gets any further.');
+  // Chapter 21
+  v('ansible-basics', 'Running twice, harmlessly', 'playbook-runner', 'Playbook runner', 'Two web servers, still empty. Run a playbook twice and compare the last lines.');
+  v('ansible-roles', 'Which value wins?', 'build-a-role', 'Build a role', 'A long playbook becomes a short one. The result on the server must stay exactly the same.');
+  v('machine-images', 'Mend it, or replace it?', 'mend-or-replace-3d', 'Mend it or replace it', 'Three boats need a new engine. One team repairs them at sea, the other builds new ones in the dock.');
 })();
