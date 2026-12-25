@@ -46,4 +46,20 @@
   v('runners', 'Who does the work?', 'runners-info', 'Which runner?', 'Hosted, large, your own: what each costs and what each asks of you.');
   v('gitlab-jenkins', 'Reading an old Jenkinsfile', 'translate-lab', 'Translate the pipeline', 'Take a GitHub workflow to GitLab, with the same behaviour.');
   v('ci-break-fix', 'A method for red pipelines', 'red-1', 'Pipeline 1: the file nobody accepts', 'GitHub does not even start the jobs.');
+  // Chapter 7
+  v('build-once', 'The same crate for every dock', 'three-docks-3d', 'One crate, three docks', 'Move one build through test and staging to production, and see what happens when each dock packs its own.');
+  v('environments', 'Drift', 'works-in-staging', 'Why does it work in staging?', 'The same build, two environments, and only one of them works.');
+  v('delivery-deployment', 'Two meanings of CD', 'two-cds-info', 'The two CDs', 'What each one needs, and which one fits you.');
+  v('release-strategies', 'Never everybody at once', 'piers-3d', 'Moving traffic between piers', 'Watch the three strategies with a good version and with a bad one.');
+  v('database-changes', 'Expand and contract', 'rename-live', 'Rename a column live', 'Two versions of the café use one database. Rename the column without breaking either of them.');
+  v('feature-flags', 'What this gives you', 'flag-room', 'Flag control room', 'Turn the switches for the café, and see who gets what.');
+  v('rolling-back', 'Ten minutes after the release', 'ten-minutes', 'Ten minutes after the release', 'Look at each situation and decide.');
+  // Chapter 8
+  v('vms-to-containers', 'Two ways to share one machine', 'houses-cabins-3d', 'Houses and cabins', 'Four programs, one island. See what you build in each way, and what happens in a storm.');
+  v('namespaces', 'Make a private room', 'private-room-term', 'Make a private room', 'This is a real Linux kernel in your page. Try the commands below, one after the other.');
+  v('cgroups', 'Hit the limit', 'hit-limit-term', 'Hit the limit', 'Build a group with 20 megabytes of memory, then start a program that never has enough.');
+  v('cgroups', 'Memory is hard, CPU is soft', 'throttle-dials', 'CPU or memory?', 'Set the limits for a program and see whether it becomes slow, dies, or is fine.');
+  v('overlay', 'Sheets of glass', 'glass-layers-3d', 'Look through the glass', 'Read, change and delete a file, and watch in which layer it really happens.');
+  v('by-hand', 'Change the root', 'by-hand-term', 'A container without Docker', 'In `/srv/images/harbour` there is a small image: a folder with a few hundred small programs. Step inside, one ingredient at a time.');
+  v('docker-stack', 'A chain of command', 'chain-command-3d', 'The chain of command', 'Follow one `docker run` from the keyboard to the running process.');
 })();

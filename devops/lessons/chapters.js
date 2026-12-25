@@ -37,5 +37,17 @@ window.CHAPTERS = [
     title: 'CI/CD: continuous integration with GitHub Actions',
     summary: 'Pipelines that check every change: jobs, tests, speed, shared code, secrets and runners, with a real workflow checker in the page.',
     lessons: ['what-is-ci', 'first-workflow', 'test-order', 'faster-pipelines', 'sharing-pipelines', 'pipeline-secrets', 'runners', 'gitlab-jenkins', 'ci-break-fix']
+  },
+  {
+    id: 'cd',
+    title: 'CI/CD: artifacts and continuous delivery',
+    summary: 'Build once and deliver safely: environments, approvals, canary and blue-green releases, database changes, feature flags and the way back.',
+    lessons: ['build-once', 'environments', 'delivery-deployment', 'release-strategies', 'database-changes', 'feature-flags', 'rolling-back']
+  },
+  {
+    id: 'containers',
+    title: 'How containers really work',
+    summary: 'A container is not a small machine, but a Linux process with a private view and fixed limits. Take one apart, build one by hand, and see what Docker adds.',
+    lessons: ['vms-to-containers', 'namespaces', 'cgroups', 'overlay', 'by-hand', 'docker-stack']
   }
 ];
