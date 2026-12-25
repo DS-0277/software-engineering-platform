@@ -127,5 +127,11 @@ window.CHAPTERS = [
     title: 'VPNs and tunnels',
     summary: 'One private network over other people\'s cables: packets inside packets, IPsec between two sites, WireGuard on a laptop, and the tickets that come with them.',
     lessons: ['tunnels', 'ipsec', 'wireguard', 'remote-access', 'fix-vpn']
+  },
+  {
+    id: 'wide-areas',
+    title: 'Offices, data centres and wide areas',
+    summary: 'Networks as a whole: an office with two of everything, a data centre full of equal paths, several lines between sites, and who may go first when it gets tight.',
+    lessons: ['office-design', 'data-centres', 'overlays', 'connecting-sites', 'quality-of-service', 'ai-clusters']
   }
 ];

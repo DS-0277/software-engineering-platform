@@ -36,7 +36,7 @@
     // p = null: the frame comes from the switch itself
     pass(p, f, v) {
       const own = this.dev.svi && this.dev.svi(v, f); if (own && !NET.mac.group(f.dst)) { own.stack.receive(own, Object.assign({}, f, { vlan: undefined })); return; }
-      const out = NET.mac.group(f.dst) ? null : this.find(v, f.dst); if (out) { if (out !== p) this.out(out, f, v); } else this.flood(p, f, v); if (own) own.stack.receive(own, Object.assign({}, f, { vlan: undefined }));
+      const out = NET.mac.group(f.dst) ? null : this.find(v, f.dst); if (out) { if (out !== p) this.out(out, f, v); } else this.flood(p, f, v); if (own && p) own.stack.receive(own, Object.assign({}, f, { vlan: undefined }));
     }
     flood(p, f, v) { this.active(v).forEach((q) => { if (q !== p) this.out(q, f, v); }); }
     out(q, f, v) { if (!q.up || !this.carries(q, v)) return; if (this.stpOn && this.state(q, v) !== 'FWD') return; if (this.dev.guardOut && this.dev.guardOut(q, f, v)) return; const tag = q.sw.mode === 'trunk' ? (v !== q.sw.native ? v : undefined) : q.sw.voice && v === q.sw.voice ? v : undefined; q.send(Object.assign({}, f, { vlan: tag })); }

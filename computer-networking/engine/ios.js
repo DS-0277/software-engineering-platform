@@ -12,7 +12,7 @@
   'use strict';
   const NET = window.NET, ip = NET.ip;
   const IOS = NET.IOS = { cmds: {}, confs: [], ifconfs: [], syncs: [], modes: {} };
-  const LONG = [['GigabitEthernet', 'Gi'], ['TenGigabitEthernet', 'Te'], ['FastEthernet', 'Fa'], ['Vlan', 'Vl'], ['Loopback', 'Lo'], ['Port-channel', 'Po'], ['Tunnel', 'Tu'], ['Null', 'Nu']];
+  const LONG = [['GigabitEthernet', 'Gi'], ['TenGigabitEthernet', 'Te'], ['FastEthernet', 'Fa'], ['Vlan', 'Vl'], ['Loopback', 'Lo'], ['Port-channel', 'Po'], ['Tunnel', 'Tu'], ['Null', 'Nu'], ['nve', 'nve']];
   const longName = NET.longName = (s) => { const m = /^([a-z-]+)\s*([\d/.]+)$/i.exec(String(s).trim()); if (!m) return null; const w = m[1].toLowerCase(), h = LONG.filter((l) => l[0].toLowerCase().startsWith(w)); return h.length ? (w === 't' ? null : h[0][0] + m[2]) : null; };
   const short = NET.shortName = (s) => { for (const [l, k] of LONG) if (s.startsWith(l)) return k + s.slice(l.length); return s; };
   IOS.cmd = (modes, pattern, fn, help) => { modes.split(' ').forEach((m) => { (IOS.cmds[m] = IOS.cmds[m] || []).push({ p: pattern.split(' '), fn, help, src: pattern }); }); };
@@ -55,9 +55,9 @@
     get dns() { return this.cfg.dns; }
     get hosts() { return this.cfg.hosts || {}; }
     config() {
-      const o = [], C = this.cfg, W = (l) => o.push(l); W('hostname ' + C.host); IOS.confs.filter((x) => x[0] < 50).forEach((x) => x[1](this, W)); if (this.isSwitch) Object.keys(C.vlans).filter((v) => +v !== 1).forEach((v) => { W('vlan ' + v); if (C.vlans[v].name !== vname(v)) W(' name ' + C.vlans[v].name); if (C.vlans[v].shut) W(' shutdown'); });
+      const o = [], C = this.cfg, W = (l) => o.push(l); W('hostname ' + C.host); IOS.confs.filter((x) => x[0] < 50).forEach((x) => x[1](this, W)); if (this.isSwitch) Object.keys(C.vlans).filter((v) => +v !== 1).forEach((v) => { W('vlan ' + v); if (C.vlans[v].name !== vname(v)) W(' name ' + C.vlans[v].name); if (C.vlans[v].vni) W(' vn-segment ' + C.vlans[v].vni); if (C.vlans[v].shut) W(' shutdown'); });
       Object.values(C.if).sort(byName).forEach((ic) => { W('interface ' + ic.name); this.ifconfig(ic).forEach((l) => W(' ' + l)); }); IOS.confs.filter((x) => x[0] >= 50).forEach((x) => x[1](this, W));
-      C.routes.forEach((r) => { if (!r.auto) W('ip route ' + r.net + ' ' + ip.mask(r.len) + ' ' + (r.null0 ? 'Null0' : [r.iface, r.via].filter(Boolean).join(' ')) + (r.ad && r.ad !== 1 ? ' ' + r.ad : '')); }); if (C.gateway) W('ip default-gateway ' + C.gateway); C.routes6.forEach((r) => W('ipv6 route ' + r.net + '/' + r.len + ' ' + [r.iface, r.via].filter(Boolean).join(' ') + (r.ad && r.ad !== 1 ? ' ' + r.ad : ''))); return o;
+      C.routes.forEach((r) => { if (!r.auto) W('ip route ' + r.net + ' ' + ip.mask(r.len) + ' ' + (r.null0 ? 'Null0' : [r.iface, r.via].filter(Boolean).join(' ')) + (r.ad && r.ad !== 1 ? ' ' + r.ad : '') + (r.track ? ' track ' + r.track : '')); }); if (C.gateway) W('ip default-gateway ' + C.gateway); C.routes6.forEach((r) => W('ipv6 route ' + r.net + '/' + r.len + ' ' + [r.iface, r.via].filter(Boolean).join(' ') + (r.ad && r.ad !== 1 ? ' ' + r.ad : ''))); return o;
     }
     ifconfig(ic) { const o = [], W = (l) => o.push(l), s = ic.sw; if (ic.desc) W('description ' + ic.desc); if (ic.sub && ic.tag) W('encapsulation dot1Q ' + ic.tag + (ic.native ? ' native' : ''));
       if (s) { if (s.routed) W('no switchport'); else { if (s.vlan !== 1) W('switchport access vlan ' + s.vlan); if (s.native !== 1) W('switchport trunk native vlan ' + s.native); if (s.allowed) W('switchport trunk allowed vlan ' + (NET.ranges(s.allowed) || 'none')); if (s.mode === 'trunk') W('switchport mode trunk'); else if (s.typed) W('switchport mode access'); if (s.voice) W('switchport voice vlan ' + s.voice); if (s.nonego) W('switchport nonegotiate'); } }

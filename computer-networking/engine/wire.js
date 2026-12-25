@@ -49,14 +49,16 @@
 
   /* the whole frame */
   const done = new WeakMap();
-  NET.dissect = function (f) {
-    if (done.has(f)) return done.get(f);
-    const w = new B(), d = { proto: '', info: '', src: f.src, dst: f.dst };
+  const frameTree = NET.frameTree = function (w, f, d) {
     w.layer('eth', 'Ethernet II'); w.mac('Destination', 'eth.dst', f.dst, f.dst === NET.mac.all ? 'All ones: everybody on this network.' : 'The next device on this cable, not always the final one.'); w.key('eth.addr', f.dst); w.mac('Source', 'eth.src', f.src, 'The device that put the frame on this cable.'); w.key('eth.addr', f.src);
     const ty = { arp: 0x0806, ip4: 0x0800, ip6: 0x86dd, lacp: 0x8809, lldp: 0x88cc, eap: 0x888e }, l2 = NET.l2 && NET.l2[f.type];
     if (f.vlan) { w.f('Type', 'eth.type', [0x81, 0], 0x8100, '802.1Q VLAN tag (0x8100)', 'A tag follows before the real contents.'); w.layer('vlan', '802.1Q VLAN tag'); w.u16('VLAN ID', 'vlan.id', ((f.pcp || 0) << 13) | f.vlan, String(f.vlan) + (f.pcp ? ', priority ' + f.pcp : ''), 'The network this frame belongs to. Priority uses the first three bits.'); w.keys['vlan.id'] = [f.vlan]; }
     if (l2 && l2.llc) w.u16('Length', 'eth.len', (typeof l2.size === 'function' ? l2.size(f.p) : l2.size), undefined, 'Up to 1500, this field is a length. From 1536, it is a type.'); else w.u16(f.vlan ? 'Type of the contents' : 'Type', f.vlan ? 'vlan.etype' : 'eth.type', ty[f.type] || 0x88b5, ({ arp: 'ARP', ip4: 'IPv4', ip6: 'IPv6', lacp: 'Slow protocols', lldp: 'LLDP', eap: '802.1X' }[f.type] || f.type) + ' (' + hex(ty[f.type] || 0x88b5) + ')', 'What is inside this frame.');
     if (f.type === 'arp') arp(w, f.p, d); else if (f.type === 'ip4' || f.type === 'ip6') packet(w, f.p, d); else if (l2) l2.tree(w, f.p, d, f); else d.proto = f.type.toUpperCase();
+  };
+  NET.dissect = function (f) {
+    if (done.has(f)) return done.get(f);
+    const w = new B(), d = { proto: '', info: '', src: f.src, dst: f.dst }; frameTree(w, f, d);
     const min = 60 - (0); if (w.n < min) { w.l = w.layers[0]; const keep = w.l.to; w.f('Padding', '', Array(min - w.n).fill(0), 0, (min - w.n) + ' empty bytes', 'An Ethernet frame has at least 60 bytes, without its checksum.'); w.l.to = keep; }
     d.bytes = Uint8Array.from(w.b); d.layers = w.layers; d.keys = w.keys; w.key('frame.len', w.n); w.key('frame.protocols', w.layers.map((l) => l.key).join(':')); d.len = w.n; done.set(f, d); return d;
   };

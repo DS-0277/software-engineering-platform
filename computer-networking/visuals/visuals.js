@@ -183,4 +183,15 @@
   v('remote-access', 'Which packets go through the tunnel?', 'hotel-view', 'Who sees what?', 'Cleo is in a hotel. Choose her way out, and see what each one on the way learns.');
   v('remote-access', 'Four ways to work from afar', 'remote-ways', 'Which one fits?', 'The four common ways, and three questions that lead you to one.');
   v('fix-vpn', 'Two different illnesses', 'vpn-triage', 'Why does nothing get through?', 'Two paths, one for each illness.');
+  // Chapter 22
+  v('office-design', 'From a cupboard to a building', 'office-plan', 'Pull the plug', 'Break something in three plans, and see who still works.');
+  v('data-centres', 'Spine and leaf', 'spine-hall-3d', 'The spine hall', 'Four journeys through the hall: equal ways, a failure, growth, and an elephant.');
+  v('data-centres', 'Growing, and the arithmetic', 'fabric-calc', 'Build a fabric', 'Choose ports and spines, and see how many servers fit and how tight it gets.');
+  v('overlays', 'VXLAN: a whole Ethernet frame in a UDP packet', 'vxlan-onion', 'Open the packet', 'Two sets of addresses. Click on the layers from the outside in.');
+  v('overlays', 'Who sits where?', 'evpn-talk', 'Who tells whom', 'Flooding, EVPN, and a virtual machine that moves house.');
+  v('connecting-sites', 'The old way, and why it no longer fits', 'line-chooser', 'Which line for which program?', 'Choose a program and compare what three lines do to it.');
+  v('quality-of-service', 'The bottleneck', 'express-lane-3d', 'The express lane', 'The same junction without rules, with a fast lane, with a limit, and with a narrow bridge behind it.');
+  v('quality-of-service', 'Step 3: shape or police', 'shape-police', 'Wait or throw away?', 'The same burst, once shaped and once policed.');
+  v('ai-clusters', 'A computer the size of a hall', 'in-step-3d', 'A thousand in step', 'One round of all-reduce, a slow cable, a full switch, and two ways out.');
+  v('ai-clusters', 'Ethernet without loss', 'two-brakes', 'Two brakes', 'Several senders, one receiver. Move the marks and see what the queue does.');
 })();
