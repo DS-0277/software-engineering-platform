@@ -165,6 +165,20 @@ print(count)
 `);
   ask(16, 'In a Huffman tree, the rarest letters stand', ['near the root', 'always on the left', 'in the middle', 'at the deepest places'], 3, 'They are joined first, and every later join pushes them one step down.');
   ask(16, 'What is the best proof that a greedy rule is <b>wrong</b>?', ['It is slow', 'One input for which another answer is better', 'It needs sorting', 'It has no loop'], 1, 'One counterexample is enough.');
+  ask(17, 'What are the three steps inside the loop of a backtracking program?', ['Sort, search, stop', 'Choose, explore, take back', 'Push, pop, peek', 'Split, solve, combine'], 1, 'Taking the choice back makes room for the next one.');
+  ask(17, 'What does this print?', ['<code>12 DC</code>', '<code>6 AB</code>', '<code>6 CD</code>', '<code>16 DD</code>'], 2, 'Pairs without order: AB, AC, AD, BC, BD, CD.', py`
+out = []
+def go(text, start):
+    if len(text) == 2:
+        out.append(text)
+        return
+    for i in range(start, 4):
+        go(text + "ABCD"[i], i + 1)
+go("", 0)
+print(len(out), out[-1])
+`);
+  ask(17, 'In minimax it is the opponent\'s turn, and the moves are worth 4, −1 and 7 for you. What is the position worth?', ['7', '4', '10', '−1'], 3, 'A perfect opponent takes the move that is worst for you.');
+  ask(17, 'How many subsets does a set with 20 things have?', ['1,048,576', '400', '20', '190'], 0, '2 to the power of 20.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

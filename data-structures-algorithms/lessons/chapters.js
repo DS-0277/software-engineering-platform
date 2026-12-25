@@ -97,5 +97,11 @@ window.CHAPTERS = [
     title: 'Greedy Algorithms',
     summary: 'Take the best step now and never look back. Sometimes that is perfect, and sometimes it is a trap.',
     lessons: ['greedy-idea', 'exchange-argument', 'intervals', 'huffman', 'greedy-problems']
+  },
+  {
+    id: 'backtracking',
+    title: 'Backtracking and Games',
+    summary: 'Try a choice, go on, and take it back if it leads nowhere. This solves puzzles, and it plays games perfectly.',
+    lessons: ['try-every-choice', 'subsets-permutations', 'pruning', 'queens-sudoku', 'branch-and-bound', 'minimax', 'backtracking-problems']
   }
 ];

@@ -148,4 +148,13 @@
   v('intervals', 'The most meetings in one hall', 'meeting-hall-3d', 'The meeting hall', 'Try three rules for the same requests. Which one fits the most meetings?');
   v('huffman', 'How to build the best tree', 'code-tree-3d', 'Building the code tree', 'Join the two smallest again and again. Then read the codes.');
   v('greedy-problems', 'Before you trust your rule', 'find-the-counterexample', 'Find the counterexample', 'Each rule sounds good. Which input destroys it?');
+
+  // Chapter 17: Backtracking and Games
+  v('try-every-choice', 'Choose, explore, take back', 'hedge-maze-3d', 'The hedge maze', 'Follow the clerk. Where does a choice have to be taken back?');
+  v('subsets-permutations', 'Three questions', 'choice-tree-player', 'Choice tree player', 'The same letters, three questions, three trees.');
+  v('pruning', 'Stop early', 'cut-the-branches', 'Cut the branches', 'Compare the tree with and without the scissors.');
+  v('queens-sudoku', 'The queens', 'queens-board-3d', 'Queens on the board', 'Row by row on a 4 × 4 board. Watch a queen being taken back.');
+  v('branch-and-bound', 'Branch and bound', 'work-saved', 'Work saved', 'How much is left after each trick?');
+  v('minimax', 'Two players', 'noughts-and-crosses', 'Play against minimax', 'You are X. The numbers show what each of your moves is worth. Can you win?');
+  v('backtracking-problems', 'Before you write', 'subsets-or-permutations', 'Subsets or permutations?', 'Which shape does each problem have, and how big does it get?');
 })();
