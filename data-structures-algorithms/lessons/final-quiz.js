@@ -37,6 +37,17 @@ print(best)
   ask(4, 'You insert X between B and C. Which order is right?', ['<code>B.next = X</code>, then <code>X.next = B.next</code>', '<code>X.next = B.next</code>, then <code>B.next = X</code>', '<code>C.next = X</code>, then <code>X.next = B</code>', 'The order does not matter'], 1, 'Otherwise the way to C is lost.');
   ask(4, 'What are a slow and a fast pointer good for?', ['Sorting a list', 'Copying a list', 'Finding the middle and finding loops with O(1) memory', 'Adding numbers'], 2, 'Fast takes two steps, slow takes one.');
   ask(4, 'Array and linked list are both O(n) to walk through. Why is the array usually faster?', ['Neighbours in memory are loaded into the cache together', 'Arrays have fewer items', 'Linked lists are sorted', 'Python stores arrays on the disk'], 0, 'Big-O drops exactly this kind of constant.');
+  ask(5, 'You push A, B, C on a stack and pop once. Then you push D. What comes off if you pop everything?', ['A, B, D', 'D, B, A', 'D, C, B, A', 'B, A, D'], 1, 'C left first. Then D is on top of B and A.');
+  ask(5, 'Why does a ring buffer use <code>%</code>?', ['To count the items', 'To sort them', 'To go on at place 0 after the last place', 'To save memory'], 2, '(front + count) % capacity takes you round the corner.');
+  ask(5, 'You need the 10 newest messages, and older ones may disappear. What fits best?', ['<code>deque(maxlen=10)</code>', 'A stack', 'A sorted list', 'A dictionary'], 0, 'The oldest one falls out by itself.');
+  ask(5, 'What does this program print?', ['{2: 5, 5: 3}', '{2: 5, 3: 4, 4: None}', '{2: 5, 3: 4}', '{5: 2, 4: 3}'], 2, '5 answers 2, and 4 answers 3. 5 and 4 are still waiting.', py`
+waiting, answer = [], {}
+for x in [2, 5, 3, 4]:
+    while waiting and waiting[-1] < x:
+        answer[waiting.pop()] = x
+    waiting.append(x)
+print(answer)
+`);
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

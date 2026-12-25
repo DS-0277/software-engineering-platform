@@ -40,4 +40,13 @@
   v('fast-slow', 'Is there a loop?', 'two-trains-3d', 'Two trains on a loop', 'The red train is twice as fast. See where they meet, and find where the loop begins.');
   v('array-or-list', 'The table', 'array-vs-list', 'Array and linked list, side by side');
   v('linked-problems', 'Before you start', 'fix-links', 'Fix the broken links', 'Four programs damaged their list. Find the line that did it.');
+
+  // Chapter 5: Stacks and Queues
+  v('stacks', 'Last in, first out', 'tray-tower-3d', 'The tray tower', 'Put trays on, take them off, and try to take one from an empty tower.');
+  v('stacks-at-work', 'Working out an expression', 'expression-stepper', 'The expression stepper', 'Type your own sum. Watch which operators have to wait.');
+  v('queues', 'A round counter', 'round-counter-3d', 'The round counter', 'Parcels arrive and leave. Nobody moves, only the front does.');
+  v('deques', 'Open at both ends', 'stack-queue-deque', 'Stack, queue or deque?');
+  v('monotonic-stack', 'The largest rectangle under a skyline', 'skyline-stepper', 'The skyline stepper', 'Houses wait on the stack until a lower one comes. Then their rectangle is finished.');
+  v('window-maximum', 'Who can still win?', 'window-queue', 'The window with a queue', 'Candidates join at the back. Losers leave at the back, old ones at the front.');
+  v('stack-queue-problems', 'The question behind all of them', 'waiting-patterns', 'Which pattern fits?', 'Who is waiting, and who leaves first?');
 })();

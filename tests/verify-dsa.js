@@ -112,7 +112,7 @@ async function verifyDsa(only) {
         const lines = code.split('\n').length;
         r.frames.forEach((f, i) => { f.line.forEach((x) => { if (code && x > lines) fail(`${label}, frame ${i + 1}: line ${x} does not exist`); }); if (/undefined|NaN/.test(JSON.stringify([f.note, f.views]))) fail(`${label}, frame ${i + 1}: ${f.note}`); });
         const call = a.call; if (!call) continue;
-        const src = code + '\nimport json as _j\nprint("=>" + _j.dumps(' + call.replace(/\{(\w+)\}/g, (_, k) => literal(r.values[k])) + '))';
+        const src = 'import bisect, functools, heapq, math, random\nfrom collections import *\n' + code + '\nimport json as _j\nprint("=>" + _j.dumps(' + call.replace(/\{(\w+)\}/g, (_, k) => literal(r.values[k])) + '))';
         const got = run({ code: src }), last = got.logs.map((x) => x.text).join('\n').split('=>').pop();
         const norm = (x) => { try { return JSON.stringify(JSON.parse(x)); } catch (e) { return x; } };
         if (got.error) fail(`${label}: Python stops: ${got.error}`);

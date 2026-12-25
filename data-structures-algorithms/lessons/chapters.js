@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Linked Lists',
     summary: 'Items that hold on to each other instead of sitting side by side. You build one, turn it round, and find loops in it.',
     lessons: ['nodes-links', 'insert-delete-nodes', 'doubly-linked', 'reverse-merge', 'fast-slow', 'array-or-list', 'linked-problems']
+  },
+  {
+    id: 'stacks-queues',
+    title: 'Stacks and Queues',
+    summary: 'Two simple rules, last in first out and first in first out, and the surprising number of problems they solve.',
+    lessons: ['stacks', 'stacks-at-work', 'queues', 'deques', 'monotonic-stack', 'window-maximum', 'stack-queue-problems']
   }
 ];
