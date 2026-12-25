@@ -173,4 +173,14 @@
   v('ddos', 'Amplification: small question, large answer', 'amp-calc', 'A small question with big consequences', 'Choose a service and see what becomes of the attacker\'s 10 Mbit/s.');
   v('watching', 'Nobody blocks everything', 'watch-sources', 'Four ways of watching', 'What each one sees, and what it misses.');
   v('fix-rules', 'First ask, then change', 'rule-triage', 'Who has blocked it?', 'From the complaint to the rule, in seven questions.');
+  // Chapter 21
+  v('tunnels', 'Two offices, one provider between them', 'covered-track-3d', 'The covered track', 'A wagon on a wagon. Four journeys from the office to the shop.');
+  v('tunnels', 'What it costs', 'overhead-calc', 'How much fits in?', 'Choose a kind of tunnel and a payload, and see what is left of 1500 bytes.');
+  v('ipsec', 'The old standard that everybody speaks', 'ike-talk', 'Four messages, then a tunnel', 'Follow the two routers, once with success and in three other cases.');
+  v('ipsec', 'What ESP does to a packet', 'esp-anatomy', 'Open the locked packet', 'Click on the parts, and switch between tunnel mode and transport mode.');
+  v('wireguard', 'The one line that everybody gets wrong', 'allowed-ips', 'Who may send what?', 'Choose a packet, and see which key it is locked with, or why it is thrown away.');
+  v('wireguard', 'It keeps quiet', 'wg-talk', 'One question, one answer, done', 'The handshake, the data, and the silence in between.');
+  v('remote-access', 'Which packets go through the tunnel?', 'hotel-view', 'Who sees what?', 'Cleo is in a hotel. Choose her way out, and see what each one on the way learns.');
+  v('remote-access', 'Four ways to work from afar', 'remote-ways', 'Which one fits?', 'The four common ways, and three questions that lead you to one.');
+  v('fix-vpn', 'Two different illnesses', 'vpn-triage', 'Why does nothing get through?', 'Two paths, one for each illness.');
 })();

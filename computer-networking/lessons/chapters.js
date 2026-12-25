@@ -121,5 +121,11 @@ window.CHAPTERS = [
     title: 'Network security',
     summary: 'Who can reach what, and how you keep strangers out without locking yourself out.',
     lessons: ['attack-surface', 'access-lists', 'stateful-firewalls', 'local-attacks', 'zero-trust', 'who-may-connect', 'ddos', 'watching', 'fix-rules']
+  },
+  {
+    id: 'vpns',
+    title: 'VPNs and tunnels',
+    summary: 'One private network over other people\'s cables: packets inside packets, IPsec between two sites, WireGuard on a laptop, and the tickets that come with them.',
+    lessons: ['tunnels', 'ipsec', 'wireguard', 'remote-access', 'fix-vpn']
   }
 ];

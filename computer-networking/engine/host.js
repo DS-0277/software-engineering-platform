@@ -31,7 +31,7 @@
       this.more.forEach((m) => { if (m.ip) { const x = ip.cidr(m.ip), j = s.iface(m.on || i.name); if (x.v === 4) s.setV4(j, x.a, x.len, j === i); else s.setV6(j, x.a, x.len); } else if (m.route) { const r = ip.cidr(m.route); s.statics = s.statics.filter((y) => m.metric || !(y.net === r.a && y.len === r.len && !y.ra)); s.statics.push({ net: r.a, len: r.len, via: m.via, ad: 1, metric: m.metric || 0, src: 'S', typed: true }); } });
       i.auto6 = S.auto6 === true; if (S.ip6 || S.auto6) { if (!i.v6on) s.enable6(i); i.v6 = i.v6.filter((x) => x.how !== 'manual'); const d = S.ip6 && ip.cidr(S.ip6); if (d) s.setV6(i, d.a, d.len); if (S.gw6) s.statics.push({ net: '::', len: 0, via: S.gw6, iface: ip.ll(S.gw6) ? i : undefined, ad: 1, metric: 0, src: 'S' }); } s.changed();
     }
-    get dns() { return this.set.dns.length ? this.set.dns : this.lease && this.lease.dns || this.dnsFrom || []; }
+    get dns() { return this.tunDns ? this.tunDns : this.set.dns.length ? this.set.dns : this.lease && this.lease.dns || this.dnsFrom || []; }
     setDns(L) { this.dnsFrom = L; }
     receive(p, f) { if (f.type === 'eap') return; if (p.iface) { if (f.vlan) { const s = this.stack.ifs.find((i) => i.port === p && i.tag === f.vlan); if (s) this.stack.receive(s, f); return; } this.stack.receive(p.iface, f); if (this.sniff) this.sniff(p, f); } }
     linkChange(p) { const i = p.iface; if (!i || !this.power) return; this.stack.changed(); if (p.up && (!p.radio || p.joined)) { if (this.set.dhcp && i === this.main && !(this.lease && this.lease.busy)) NET.dhcpClient && NET.dhcpClient(this, i); this.stack.linkUp(i); } else this.stack.linkDown(i); }

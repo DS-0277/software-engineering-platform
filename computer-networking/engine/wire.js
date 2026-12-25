@@ -40,7 +40,7 @@
   function bytesOf(p) { if (!p.app || !NET.apps[p.app.proto] || !NET.apps[p.app.proto].build || p.data) return p.data || ''; let b = appBytes.get(p.app); if (b === undefined) { b = NET.apps[p.app.proto].build(p.app); appBytes.set(p.app, b); } return b; }
   function body(pkt) {
     const p = pkt.p; if (sizes.has(p)) return sizes.get(p); let n;
-    if (pkt.proto === 'tcp') n = 20 + tcpOpts(p).length + p.data.length; else if (pkt.proto === 'udp') n = 8 + bytesOf(p).length; else if (pkt.proto === 'icmp' || pkt.proto === 'icmp6') n = p.orig ? 8 + Math.min(pkt.v === 4 ? 28 : 1232, NET.ipSize(p.orig)) : p.type === 134 ? 16 + 8 + 32 * (p.prefixes || []).length + (p.dns && p.dns.length ? 8 + 16 * p.dns.length : 0) : p.type >= 133 && p.type <= 136 ? (p.type === 133 ? 8 : 24) + (p.lla ? 8 : 0) : 8 + (p.len || 0); else if (pkt.proto === 'gre') n = 4 + NET.ipSize(p); else if (NET.raw && NET.raw[pkt.proto]) n = NET.raw[pkt.proto].size(p); else n = 40;
+    if (pkt.proto === 'tcp') n = 20 + tcpOpts(p).length + p.data.length; else if (pkt.proto === 'udp') n = 8 + bytesOf(p).length; else if (pkt.proto === 'icmp' || pkt.proto === 'icmp6') n = p.orig ? 8 + Math.min(pkt.v === 4 ? 28 : 1232, NET.ipSize(p.orig)) : p.type === 134 ? 16 + 8 + 32 * (p.prefixes || []).length + (p.dns && p.dns.length ? 8 + 16 * p.dns.length : 0) : p.type >= 133 && p.type <= 136 ? (p.type === 133 ? 8 : 24) + (p.lla ? 8 : 0) : 8 + (p.len || 0); else if (pkt.proto === 'gre') n = 4 + (pkt.gkey === undefined ? 0 : 4) + NET.ipSize(p); else if (NET.raw && NET.raw[pkt.proto]) n = NET.raw[pkt.proto].size(p); else n = 40;
     sizes.set(p, n); return n;
   }
   NET.ipSize = (pkt) => pkt.frag ? (pkt.v === 4 ? 20 : 48) + pkt.frag.len : (pkt.v === 4 ? 20 : 40) + body(pkt);
@@ -80,7 +80,7 @@
     if (fr && fr.off) { d.proto = pkt.v === 4 ? 'IPv4' : 'IPv6'; d.info = 'Fragment of a ' + PNAME[pkt.proto] + ' packet, offset ' + fr.off; w.layer('data', 'Data'); w.f('A later piece', 'data.len', Array(fr.len).fill(0x61), fr.len, fr.len + ' bytes'); return; }
     const p = pkt.p, start = w.n;
     if (pkt.proto === 'tcp') tcp(w, pkt, d, start); else if (pkt.proto === 'udp') udp(w, pkt, d, start); else if (pkt.proto === 'icmp' || pkt.proto === 'icmp6') icmp(w, pkt, d, start);
-    else if (pkt.proto === 'gre') { w.layer('gre', 'Generic Routing Encapsulation'); w.u16('Flags and version', 'gre.flags', 0, 'none'); w.u16('Protocol type', 'gre.proto', p.v === 4 ? 0x800 : 0x86dd, p.v === 4 ? 'IPv4' : 'IPv6', 'A whole packet follows, with addresses of its own.'); const o = {}; packet(w, p, o); d.proto = 'GRE'; d.info = 'Inside: ' + o.src + ' > ' + o.dst + ' ' + o.proto + ', ' + o.info; }
+    else if (pkt.proto === 'gre') { w.layer('gre', 'Generic Routing Encapsulation'); w.u16('Flags and version', 'gre.flags', pkt.gkey === undefined ? 0 : 0x2000, pkt.gkey === undefined ? 'none' : 'a key follows'); w.u16('Protocol type', 'gre.proto', p.v === 4 ? 0x800 : 0x86dd, p.v === 4 ? 'IPv4' : 'IPv6', 'A whole packet follows, with addresses of its own.'); if (pkt.gkey !== undefined) w.u32('Key', 'gre.key', pkt.gkey, undefined, 'Both ends must use the same number. It is no secret.'); const o = {}; packet(w, p, o); d.proto = 'GRE'; d.info = 'Inside: ' + o.src + ' > ' + o.dst + ' ' + o.proto + ', ' + o.info; }
     else if (NET.raw && NET.raw[pkt.proto]) NET.raw[pkt.proto].tree(w, p, d, pkt); else d.proto = PNAME[pkt.proto] || pkt.proto;
     if (fr) { d.info += ' (first fragment)'; w.b.length = Math.min(w.n, start + fr.len); }
   }

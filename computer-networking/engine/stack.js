@@ -51,7 +51,9 @@
       }
       return v ? this._t.filter((r) => ip.v(r.net) === v) : this._t;
     }
-    route(dst, key) { this.table(); let L = this._c.get(dst); if (L === undefined) { L = bestAll(this._t, dst); this._c.set(dst, L); } return L.length ? L[L.length > 1 && key ? hash(key) % L.length : 0] : null; }
+    // `full`: a tunnel that takes everything for which only the default route is left, except its own outer packets (main)
+    route(dst, key, main) { const r = this.main(dst, key); return this.full && !main && (!r || r.len === 0) && (ip.v(dst) === 6 ? this.full6 : this.full4) ? { net: ip.v(dst) === 6 ? '::' : '0.0.0.0', len: 0, iface: this.full, ad: 0, metric: 0, src: 'S' } : r; }
+    main(dst, key) { this.table(); let L = this._c.get(dst); if (L === undefined) { L = bestAll(this._t, dst); this._c.set(dst, L); } return L.length ? L[L.length > 1 && key ? hash(key) % L.length : 0] : null; }
 
     /* sending */
     source(i, dst) { const v = ip.v(dst); if (v === 4) return ((i.v4.find((x) => ip.has(x.a, x.len, dst)) || i.v4[0]) || {}).a || null; if (ip.ll(dst) || ip.has('ff02::', 16, dst)) return this.ll(i); const c = i.v6.filter((x) => !ip.ll(x.a) && !x.dup); return ((c.find((x) => ip.has(x.a, x.len, dst)) || c.find((x) => x.how === 'temp') || c[0]) || {}).a || this.ll(i); }
@@ -61,7 +63,7 @@
       if (o.iface) { if (!pkt.src) pkt.src = this.source(o.iface, q.dst) || (v === 4 ? '0.0.0.0' : '::'); return this.emit(o.iface, pkt, o.via || q.dst, null); }
       if (ip.multi(q.dst)) { const i = this.ifs.find((x) => this.live(x) && (v === 4 ? x.v4.length : x.v6on)); if (!i) return false; if (!pkt.src) pkt.src = this.source(i, q.dst); return this.emit(i, pkt, q.dst, null); }
       if (v === 6 && ip.ll(q.dst)) { const known = this.arp.get(q.dst), i = known && known.iface || this.ifs.find((x) => x.name !== 'lo' && this.live(x) && x.v6on); if (!i) return false; if (!pkt.src) pkt.src = this.ll(i); return this.emit(i, pkt, q.dst, null); }
-      const r = this.route(q.dst, flow(pkt)); if (!r || r.null0) return false;
+      const r = this.route(q.dst, flow(pkt), o.mark); if (!r || r.null0) return false;
       if (!pkt.src) pkt.src = r.prefSrc || this.source(r.iface, v === 6 ? q.dst : r.hop || r.via || q.dst); if (!pkt.src) { const any = this.ifs.find((i) => (v === 4 ? i.v4.length : i.v6.length)); pkt.src = any ? this.source(any, q.dst) : (v === 4 ? '0.0.0.0' : '::'); }
       return this.emit(r.iface, pkt, r.hop || r.via || q.dst, null, r);
     }
@@ -69,12 +71,12 @@
     emit(i, pkt, hop, from, r) {
       if (!this.live(i)) return false; const was = pkt; // errors speak of the packet as it was before any translation
       if (this.dev.hookOut) { const x = this.dev.hookOut(i, pkt, from); if (typeof x === 'string') { this.lose(i, pkt, x); if (/^filter/.test(x) && from) this.fail(was, was.v === 4 ? 3 : 1, was.v === 4 ? 13 : 1, from); return false; } if (x === true) return true; pkt = x || pkt; }
-      if (i.tunnel) return i.tunnel(pkt, hop);
       const size = NET.ipSize(pkt), mtu = i.mtu;
       if (size > mtu) {
         if (pkt.v === 6 && from || pkt.df) { this.lose(i, pkt, 'too big for the next link (' + size + ' > ' + mtu + ')'); this.fail(was, pkt.v === 4 ? 3 : 2, pkt.v === 4 ? 4 : 0, from, { mtu }); return false; }
         return this.split(i, pkt, hop, mtu);
       }
+      if (i.tunnel) return i.tunnel(pkt, hop);
       if (hop === '255.255.255.255' || i.v4.some((x) => x.len < 31 && ip.last(x.a, x.len) === hop)) return this.frame(i, NET.mac.all, pkt);
       if (ip.multi(hop)) return this.frame(i, NET.mac.of(hop), pkt);
       if (i.p2p) return this.frame(i, NET.mac.all, pkt);
