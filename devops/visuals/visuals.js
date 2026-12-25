@@ -184,4 +184,16 @@
   v('platform-engineering', 'The problem with "You build it, you run it"', 'harbour-office-3d', 'The harbour office', 'Three captains want to dock. Once with tickets, once with a paved road.');
   v('cloud-cost', 'Three steps, in this order', 'cut-the-bill', 'Cut the bill', 'More than 800 dollars a month. Half of it helps nobody.');
   v('ai-in-operations', 'Where it goes wrong', 'ai-pull-request', 'Review the AI\'s pull request', '"Scale the API to four copies, and add automatic scaling. All tests passed!"');
+  // Chapter 26
+  v('capstone-pipeline', 'The assignment', 'pipeline-target', 'The target on one page', 'From the commit to the signed image: who checks what, and what stops the way.');
+  v('capstone-kubernetes', 'The assignment', 'move-target', 'The café in the cluster', 'Who talks to whom, and what each part needs.');
+  v('capstone-environments', 'The assignment', 'environments-target', 'Three environments, one module', 'What is equal everywhere, and which four lines differ.');
+  v('capstone-gitops', 'The assignment', 'gitops-target', 'The way of a release', 'A good version and a bad one, side by side.');
+  v('capstone-bad-night', 'The assignment', 'night-target', 'The night plan', 'A page to hang next to the telephone.');
+  // Chapter 27
+  v('concept-questions', 'What is really being asked', 'question-deck', 'The question deck', 'Eighteen questions that come up again and again. Aloud, against the clock.');
+  v('troubleshooting-interviews', 'How it works', 'interview-room', 'The interview room', 'Three conversations. After each answer, you see how it goes down.');
+  v('design-interviews', 'What is being tested here', 'design-one-page', 'The answer on one page', 'The clock, the main road, the decisions, the arithmetic.');
+  v('certifications', 'Is it worth it?', 'exam-map', 'Which chapter for which exam?', 'The three most important exams, their weights, and what this course does not cover.');
+  v('devops-review', 'The whole course in ten sentences', 'gap-finder', 'The gap finder', 'Rate yourself honestly, and get a list with links.');
 })();

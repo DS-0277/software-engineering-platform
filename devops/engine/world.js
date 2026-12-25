@@ -325,6 +325,7 @@
   C('uname', function (a, io, w) { io.out(OPS.uname(a, 'laptop', w) + '\n'); });
   C('hostname', function (a, io) { io.out('laptop\n'); });
   C('env', function (a, io) { io.out(Object.keys(io.env).sort().map(function (k) { return k + '=' + io.env[k]; }).join('\n') + '\n'); });
+  C('printenv', function (a, io) { var K = a.filter(function (x) { return x[0] !== '-'; }), H = K.filter(function (k) { return io.env[k] !== undefined; }); if (!K.length) H = Object.keys(io.env).sort(); io.out(H.map(function (k) { return (K.length ? '' : k + '=') + io.env[k] + '\n'; }).join('')); return H.length < K.length ? 1 : 0; });
   C('export', function (a, io, w) { a.forEach(function (x) { var i = x.indexOf('='); if (i > 0) w.env[x.slice(0, i)] = x.slice(i + 1); }); });
   C('unset', function (a, io, w) { a.forEach(function (x) { delete w.env[x]; }); });
   C(['which', 'command'], function (a, io) { var n = a[a.length - 1], ok = CMDS[n]; if (ok) io.out('/usr/local/bin/' + n + '\n'); return ok ? 0 : 1; });

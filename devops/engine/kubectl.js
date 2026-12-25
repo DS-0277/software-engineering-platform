@@ -10,7 +10,7 @@
     q = String(q).toLowerCase(); var base = q.replace(/\..*$/, ''); for (var n in k.kinds) { var d = k.kinds[n]; if (n.toLowerCase() === base || d[0] === base || d[1].split(',').indexOf(base) >= 0 || (d[0].slice(0, -1) === base)) return n; } fail('error: the server doesn\'t have a resource type "' + q + '"');
   }
   function full(k, kind) { var d = k.kinds[kind], g = d[2].indexOf('/') > 0 ? '.' + d[2].split('/')[0] : ''; return kind.toLowerCase() + g; }
-  function selOf(s) { return function (o) { var L = o.metadata.labels || {}; return String(s).split(',').every(function (e) { var m; if ((m = /^([^!=]+)!=(.*)$/.exec(e))) return L[m[1]] !== m[2]; if ((m = /^([^=]+)==?(.*)$/.exec(e))) return L[m[1]] === m[2]; if (e[0] === '!') return L[e.slice(1)] === undefined; if ((m = /^(\S+) in \((.*)\)$/.exec(e))) return m[2].split(/,\s*/).indexOf(L[m[1]]) >= 0; return L[e] !== undefined; }); }; }
+  function selOf(s) { return function (o) { var L = o.metadata.labels || {}; return String(s).split(/,(?![^(]*\))/).every(function (e) { var m; if ((m = /^([^!=]+)!=(.*)$/.exec(e))) return L[m[1]] !== m[2]; if ((m = /^([^=]+)==?(.*)$/.exec(e))) return L[m[1]] === m[2]; if (e[0] === '!') return L[e.slice(1)] === undefined; if ((m = /^(\S+) in \((.*)\)$/.exec(e))) return m[2].split(/,\s*/).indexOf(L[m[1]]) >= 0; if ((m = /^(\S+) notin \((.*)\)$/.exec(e))) return m[2].split(/,\s*/).indexOf(L[m[1]]) < 0; return L[e] !== undefined; }); }; }
   function wrap(fn) { try { return fn(); } catch (e) { if (e && e.k8s !== undefined) fail(/^(Error|error|The|Warning)/.test(e.msg) ? e.msg : 'Error from server (' + e.k8s + '): ' + e.msg); throw e; } }
   OPS.k8wrap = wrap;
 

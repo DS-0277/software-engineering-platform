@@ -151,5 +151,17 @@ window.CHAPTERS = [
     title: 'Platforms, cost and AI',
     summary: 'Make the right way the easy way, know what it costs, and let machines help without handing them the keys.',
     lessons: ['platform-engineering', 'cloud-cost', 'ai-in-operations']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone projects',
+    summary: 'Five larger jobs without step-by-step instructions. All that you have learned, together, as in real life.',
+    lessons: ['capstone-pipeline', 'capstone-kubernetes', 'capstone-environments', 'capstone-gitops', 'capstone-bad-night']
+  },
+  {
+    id: 'interviews',
+    title: 'Interview prep and final exam',
+    summary: 'Show what you can do: answer clearly, search aloud, design on a whiteboard. And at the end, 100 questions.',
+    lessons: ['concept-questions', 'troubleshooting-interviews', 'design-interviews', 'certifications', 'devops-review']
   }
 ];

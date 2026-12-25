@@ -12,6 +12,12 @@
  *       a case to judge: look, choose, learn why
  *   HARBOUR.preview(name, { intro, tool: 'helm'|'kustomize', dir, release, files: { path: text }, open: path, goals: [[text, fn(r, files)]], solution: { path: text } })
  *       edit on the left, the real tool answers on the right; r = { text, error, objs }
+ *   HARBOUR.deck(name, { intro, cards: [{ topic, q, points: [...], say, trap }] })
+ *       interview questions: answer aloud, then tick what you really said; the weak topics at the end
+ *   HARBOUR.room(name, { intro, cases: [{ title, start, turns: [{ say, options: [[text, reply, points 0-2]] }], end }] })
+ *       a conversation with an interviewer: each answer gets a reaction, then an honest score
+ *   HARBOUR.gaps(name, { intro, items: [[chapter, 'I can …', lesson id]] })
+ *       rate yourself, and get the list of chapters to repeat
  *   HARBOUR.each(names, state)       the same change for several actors of a 3D scene
  */
 (function () {
@@ -96,6 +102,74 @@
     });
   }
   pick.all = {};
+  function deck(name, spec) {
+    deck.all[name] = spec;
+    lab(name, function (box) {
+      var topics = spec.cards.map(function (c) { return c.topic; }).filter(function (x, i, A) { return A.indexOf(x) === i; }), topic = '', left = [], got = {}, timer = null;
+      box.appendChild(el('p', { class: 'hb-intro', html: spec.intro }));
+      var tabs = el('div', { class: 'kl-seg' }), body = el('div', { class: 'hb-case' }); box.appendChild(tabs); box.appendChild(body);
+      ['All'].concat(topics).forEach(function (x) { tabs.appendChild(el('button', { type: 'button', text: x, onclick: function () { topic = x === 'All' ? '' : x; begin(); } })); });
+      function begin() { got = {}; left = spec.cards.filter(function (c) { return !topic || c.topic === topic; }); [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-pressed', String(b.textContent === (topic || 'All'))); }); show(); }
+      function show() {
+        clearInterval(timer); body.innerHTML = '';
+        var total = spec.cards.filter(function (c) { return !topic || c.topic === topic; }).length;
+        if (!left.length) return report();
+        var c = left[0], secs = 90, clock = el('b', { class: 'hb-time', text: '1:30' });
+        body.appendChild(el('p', { class: 'hb-count' }, [el('span', { text: 'Question ' + (total - left.length + 1) + ' of ' + total + ' · ' + c.topic + ' · ' }), clock]));
+        body.appendChild(el('p', { class: 'hb-text', text: c.q }));
+        var open = el('button', { type: 'button', class: 'btn small run', text: 'I have answered, show the points', onclick: reveal }); body.appendChild(open);
+        timer = setInterval(function () { if (!body.isConnected) return clearInterval(timer); if (secs > 0) secs--; clock.textContent = Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2); if (!secs) clock.classList.add('over'); }, 1000);
+        function reveal() {
+          clearInterval(timer); open.remove();
+          var list = el('div', { class: 'hb-ticks' }, c.points.map(function (p) { return el('label', {}, [el('input', { type: 'checkbox' }), el('span', { html: p })]); }));
+          body.appendChild(el('p', { class: 'hb-intro', text: 'Tick only what you really said:' })); body.appendChild(list);
+          body.appendChild(el('p', { class: 'hb-note', html: '<b>In two sentences: </b>' + c.say })); if (c.trap) body.appendChild(el('p', { class: 'hb-text bad', html: '<b>Careful: </b>' + c.trap }));
+          body.appendChild(el('button', { type: 'button', class: 'btn small run', text: left.length > 1 ? 'Next question' : 'See the result', onclick: function () { var n = list.querySelectorAll('input:checked').length, g = got[c.topic] = got[c.topic] || [0, 0]; g[0] += n; g[1] += c.points.length; left.shift(); show(); } }));
+        }
+      }
+      function report() {
+        var K = Object.keys(got).sort(function (a, b) { return got[a][0] / got[a][1] - got[b][0] / got[b][1]; });
+        body.innerHTML = draw({ bars: K.map(function (k) { var v = got[k][0] / got[k][1]; return [k, got[k][0], got[k][1], got[k][0] + ' of ' + got[k][1], v < 0.5 ? 'bad' : v > 0.79 ? 'good' : '']; }), text: got[K[0]][0] / got[K[0]][1] > 0.79 ? 'Good everywhere. Now say the answers to a real person.' : 'Begin with <b>' + K[0] + '</b>: most was missing there.' });
+        body.appendChild(el('button', { type: 'button', class: 'btn small', text: 'Start again', onclick: begin }));
+      }
+      begin();
+    });
+  }
+  deck.all = {};
+  function room(name, spec) {
+    room.all[name] = spec;
+    lab(name, function (box) {
+      var n = 0, tabs = el('div', { class: 'kl-seg' }), body = el('div', { class: 'hb-talk' }); box.appendChild(el('p', { class: 'hb-intro', html: spec.intro })); box.appendChild(tabs); box.appendChild(body);
+      spec.cases.forEach(function (c, i) { tabs.appendChild(el('button', { type: 'button', text: c.title, onclick: function () { n = i; begin(); } })); });
+      function say(who, html, cls) { var p = el('div', { class: 'hb-say ' + who + (cls ? ' ' + cls : '') }, [el('b', { text: who === 'you' ? 'You' : 'Interviewer' }), el('p', { html: html })]); body.appendChild(p); return p; }
+      function begin() {
+        var C = spec.cases[n], t = 0, score = 0, miss = []; body.innerHTML = ''; [].forEach.call(tabs.children, function (b, i) { b.setAttribute('aria-pressed', String(i === n)); }); say('they', C.start); turn();
+        function turn() {
+          if (t >= C.turns.length) { var max = C.turns.length * 2; body.appendChild(el('div', { class: 'hb-text' + (score < max * 0.6 ? ' bad' : ''), html: '<b>' + score + ' of ' + max + ' points.</b> ' + (miss.length ? 'What was missing: ' + miss.join(' ') : 'You thought aloud, looked before acting, and went from the guest inwards.') + '<br><b>What it was:</b> ' + C.end })); body.appendChild(el('button', { type: 'button', class: 'btn small', text: 'Once more', onclick: begin })); return; }
+          var T = C.turns[t], ask = el('div', { class: 'hb-ask' }); if (T.say) say('they', T.say);
+          T.options.map(function (o, i) { return T.options[(i + t + 1) % T.options.length]; }).forEach(function (o) { ask.appendChild(el('button', { type: 'button', class: 'kl-pick', html: o[0], onclick: function () { ask.remove(); say('you', o[0]); say('they', o[1], ['no', 'half', 'yes'][o[2]]); score += o[2]; if (o[2] < 2 && T.best && miss.indexOf(T.best) < 0) miss.push(T.best); t++; turn(); } })); });
+          body.appendChild(ask);
+        }
+      }
+      begin();
+    });
+  }
+  room.all = {};
+  function gaps(name, spec) {
+    gaps.all[name] = spec;
+    lab(name, function (box) {
+      var v = spec.items.map(function () { return -1; }), out = el('div', {}), rows = el('div', { class: 'hb-gaps' }); box.appendChild(el('p', { class: 'hb-intro', html: spec.intro }));
+      spec.items.forEach(function (it, i) { var seg = el('div', { class: 'kl-seg' }); ['Not yet', 'With help', 'Alone'].forEach(function (x, k) { seg.appendChild(el('button', { type: 'button', text: x, 'aria-pressed': 'false', onclick: function () { v[i] = k; [].forEach.call(seg.children, function (b, j) { b.setAttribute('aria-pressed', String(j === k)); }); show(); } })); }); rows.appendChild(el('div', {}, [el('span', { html: '<b>' + it[0] + '</b> ' + it[1] }), seg])); });
+      box.appendChild(rows); box.appendChild(out);
+      function show() {
+        var done = v.filter(function (x) { return x >= 0; }).length; if (done < 5) { out.innerHTML = '<p class="hb-note">Rate at least five, then your list appears here. (' + done + ' so far)</p>'; return; }
+        var L = spec.items.map(function (it, i) { return [v[i], it]; }).filter(function (x) { return x[0] === 0 || x[0] === 1; }).sort(function (a, b) { return a[0] - b[0] || a[1][0] - b[1][0]; });
+        out.innerHTML = L.length ? '<p class="hb-intro"><b>Your list, the biggest gaps first:</b></p><ol class="hb-list">' + L.map(function (x) { return '<li class="' + (x[0] ? '' : 'bad') + '"><a href="#/lesson/' + x[1][2] + '">Chapter ' + x[1][0] + '</a> ' + (x[0] ? 'once more without help' : 'again from the beginning') + '</li>'; }).join('') + '</ol>' : '<p class="hb-text">Nothing on the list so far. Off to the exam!</p>';
+      }
+      show();
+    });
+  }
+  gaps.all = {};
   // the real Helm or Kustomize, on every keystroke
   function build(spec, files) {
     var r = {}, a; try {
@@ -126,5 +200,5 @@
     });
   }
   preview.all = {};
-  window.HARBOUR = { dials: dials, steps: steps, pick: pick, preview: preview, graph: graph, each: function (names, s) { var o = {}; names.forEach(function (n, i) { o[n] = typeof s === 'function' ? s(n, i) : Object.assign({}, s); }); return o; } };
+  window.HARBOUR = { dials: dials, steps: steps, pick: pick, preview: preview, deck: deck, room: room, gaps: gaps, graph: graph, each: function (names, s) { var o = {}; names.forEach(function (n, i) { o[n] = typeof s === 'function' ? s(n, i) : Object.assign({}, s); }); return o; } };
 })();

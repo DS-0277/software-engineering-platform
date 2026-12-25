@@ -106,6 +106,10 @@ async function verifyDevops(only) {
     const S = [].concat(d.tries || [], d.solution || []), got = d.goals.map(() => false); let last; S.forEach((s) => { const [r, g] = at(Object.assign({}, d.files, s)); last = r; g.forEach((x, i) => { if (x) got[i] = true; }); });
     if (last && last.error) fail(`preview ${name}: the solution fails: ${last.error}`); got.forEach((x, i) => { if (!x) fail(`preview ${name}: goal ${i + 1} is not reached: ${d.goals[i][0]}`); });
   }
+  // the interview helpers: each turn has a best answer, each card has points, each gap leads to a lesson
+  for (const [name, d] of Object.entries((W.HARBOUR && W.HARBOUR.room.all) || {})) d.cases.forEach((c) => c.turns.forEach((t, i) => { if (t.options.filter((o) => o[2] === 2).length !== 1 || t.options.some((o) => ![0, 1, 2].includes(o[2]) || !o[1]) || !t.best) fail(`room ${name}, ${c.title}, turn ${i + 1}: needs one best answer`); }));
+  for (const [name, d] of Object.entries((W.HARBOUR && W.HARBOUR.deck.all) || {})) d.cards.forEach((c) => { if (!c.topic || !c.say || (c.points || []).length < 3) fail(`deck ${name}: "${c.q}" is incomplete`); });
+  for (const [name, d] of Object.entries((W.HARBOUR && W.HARBOUR.gaps.all) || {})) d.items.forEach((x) => { const c = W.CHAPTERS[x[0] - 1]; if (!c || !c.lessons.includes(x[2])) fail(`gaps ${name}: ${x[2]} is not in chapter ${x[0]}`); });
   for (const [name, d] of Object.entries((W.HARBOUR && W.HARBOUR.dials.all) || {})) {
     const opts = d.controls.map((c) => c.options ? c.options.map((o) => (Array.isArray(o) ? o[0] : o)) : c.min === undefined ? [false, true] : Array.from({ length: Math.floor((c.max - c.min) / (c.step || 1)) + 1 }, (x, i) => +(c.min + i * (c.step || 1)).toFixed(6))), left = new Set((d.goals || []).map((g, i) => i));
     let start = {}; d.controls.forEach((c, i) => { start[c.id] = c.value === undefined ? opts[i][0] : c.value; });
