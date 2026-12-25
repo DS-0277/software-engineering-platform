@@ -134,6 +134,25 @@ print("".join(order))
 `);
   ask(14, 'You want the path with the fewest roads. Which search?', ['DFS, because it is deep', 'BFS, because it goes ring by ring', 'Both always find it', 'Topological sort'], 1, 'DFS finds a path, but perhaps a long one.');
   ask(14, 'Kahn\'s method stops, and some tasks were never ready. What does it mean?', ['The queue was too small', 'These tasks have no arrows', 'The tasks are finished', 'These tasks are in a cycle, or wait for one'], 3, 'Each of them still waits for another one that never gets ready.');
+  ask(15, 'The roads of a map have different lengths, all above 0. Which method finds the shortest ways from one place?', ['BFS', 'Dijkstra', 'Topological sort', 'Kruskal'], 1, 'BFS counts roads, not kilometres.');
+  ask(15, 'What does this print?', ['<code>1</code>', '<code>3</code>', '<code>2</code>', '<code>5</code>'], 2, 'Three pairs join groups. "AC" are together already. E stays alone.', py`
+parent = {x: x for x in "ABCDE"}
+
+def find(x):
+    while parent[x] != x:
+        x = parent[x]
+    return x
+
+groups = 5
+for a, b in ("AB", "CD", "BD", "AC"):
+    ra, rb = find(a), find(b)
+    if ra != rb:
+        parent[ra] = rb
+        groups -= 1
+print(groups)
+`);
+  ask(15, 'You connect 12 houses with a minimum spanning tree. How many cables?', ['12', '66', '24', '11'], 3, 'One less than the number of houses.');
+  ask(15, 'What does Bellman-Ford find that Dijkstra cannot handle?', ['Ways with negative costs', 'Ways in big graphs', 'Ways in trees', 'Ways with equal costs'], 0, 'It relaxes all edges again and again, so an early mistake is corrected.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

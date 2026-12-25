@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'Graphs',
     summary: 'Towns and roads, friends and friends of friends, tasks that wait for other tasks. All of them are the same thing.',
     lessons: ['what-is-a-graph', 'storing-graphs', 'breadth-first', 'graph-depth-first', 'regions', 'cycles-colours', 'topological-sort', 'weak-points', 'graph-problems']
+  },
+  {
+    id: 'shortest-paths',
+    title: 'Shortest Paths and Networks',
+    summary: 'Roads have lengths, pipes have sizes, and cables cost money. Find the best way, the cheapest net and the biggest flow.',
+    lessons: ['dijkstra', 'bellman-ford', 'floyd-warshall', 'a-star', 'union-find', 'spanning-trees', 'max-flow', 'which-graph-algorithm', 'network-problems']
   }
 ];

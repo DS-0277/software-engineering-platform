@@ -130,4 +130,15 @@
   v('topological-sort', 'Kahn\'s way', 'assembly-line-3d', 'The parcel assembly line', 'The numbers show how many things each task still waits for.');
   v('weak-points', 'Bridges and cut nodes', 'which-road-matters', 'Which road matters most?', 'Click a road or a house to close it. Find all bridges and all cut nodes.');
   v('graph-problems', 'First ask: what is a node?', 'model-it', 'Model it as a graph', 'Choose the nodes, the edges and the method for each story.');
+
+  // Chapter 15: Shortest Paths and Networks
+  v('dijkstra', 'The idea', 'postal-van-3d', 'The postal van', 'Which place is finished next? Watch the times change.');
+  v('bellman-ford', 'Relax every edge, again and again', 'relax-the-edges', 'Relax the edges', 'Go through the list of edges, round after round. Change the costs and see what happens.');
+  v('floyd-warshall', 'A table of all distances', 'distance-table-stepper', 'Distance table stepper', 'Change the numbers and watch each place being allowed as a stop.');
+  v('a-star', 'Add an estimate', 'guided-van-3d', 'The guided van', 'Compare how many fields the two methods look at.');
+  v('union-find', 'Groups that only grow', 'join-hands-3d', 'Neighbours join hands', 'Watch who points to whom, and how the way up gets short.');
+  v('spanning-trees', 'Kruskal: the cheapest cable first', 'wiring-the-town-3d', 'Wiring the town', 'Take the cheapest cable. But not if it only closes a circle.');
+  v('max-flow', 'Find a way, fill it, repeat', 'pipes-3d', 'Water through the pipes', 'Fill way after way. Then see the narrow place that limits everything.');
+  v('which-graph-algorithm', 'Ask in this order', 'algorithm-map', 'The map of graph algorithms', 'From the question to the method, with the costs.');
+  v('network-problems', 'Before you begin', 'which-graph-method', 'Which algorithm fits?', 'Read the story and choose the method.');
 })();
