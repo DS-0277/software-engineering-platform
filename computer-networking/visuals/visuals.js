@@ -22,4 +22,11 @@
   v('signals', 'Bits need a clock and a level', 'noise-lab', 'Send bits through noise', 'Choose the number of levels and turn up the noise. How many bits arrive wrong?');
   v('racks-power', 'Power over Ethernet', 'rack-lab', 'Wire the rack', 'Connect every room socket to a fitting switch port. Watch the power.');
   v('bad-cable', 'Clues of a bad line', 'error-triage', 'Which clue, which cause?', 'Six ports, six complaints. Look at the numbers and decide.');
+  // Chapter 4
+  v('frames', 'Who should take the frame?', 'frame-explorer', 'Three kinds of frames', 'Anna\'s computer has sent a few frames. Open them and compare the destinations.');
+  v('how-switches-learn', 'Nobody tells the switch anything', 'switching-yard-3d', 'The switching yard', 'Watch the table fill up, frame by frame.');
+  v('arp', 'Two addresses, one question', 'who-has-3d', 'Who has this address?', 'Follow the question, the answer, and an entry that has become wrong.');
+  v('switch-console', 'Changes work at once, but they are not saved', 'switch-console-tour', 'Look around', 'This is a real console. Try each command from the list.');
+  v('frame-size', 'Bigger wagons', 'mtu-lab', 'The frame that won\'t fit', 'Choose the sizes along the way and send a packet.');
+  v('fix-ethernet', 'Work from the bottom up', 'ethernet-check', 'From the lamp to the ping', 'The questions, what they prove, and what usually breaks at each step.');
 })();

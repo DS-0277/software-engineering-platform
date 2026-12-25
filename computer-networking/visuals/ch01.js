@@ -34,7 +34,7 @@
   });
 
   KT3D.lab('junction-3d', {
-    set: 'depotyard', view: { dist: 12.5, pitch: 0.55, y: 0.9, z: 0.6 },
+    set: 'depotyard', view: { dist: 12.5, pitch: 0.55, y: 1.5, z: 0.2 },
     actors: Object.assign(R.line({ a: [-4.6, -0.6], b: [-4.6, 2.2], j: [-0.6, 0.8], e: [4.6, 0.8] }, [['a', 'j'], ['b', 'j'], ['j', 'e']]), {
       anna: R.at('t_laptop', -5.2, -1.6, 'persimmon', 'Anna: a big photo', null, { s: 0.9 }), ben: R.at('t_phone', -5.4, 3, 'teal', 'Ben: a phone call', null, { s: 0.9 }), box: R.at('t_sigbox', -0.6, -0.8, 'mustard', 'router', ['The router', 'Two lines come in, one line goes out. Whatever cannot leave at once waits here in a queue.']), net: R.at('t_cloud', 5.2, -0.6, 'lake', 'the internet', null, { s: 0.9 }),
       p1: ['t_crate', { x: -4.6, z: -0.6, y: 0.1, tint: 'persimmon', vis: 0 }], p2: ['t_crate', { x: -4.6, z: -0.6, y: 0.1, tint: 'persimmon', vis: 0 }], p3: ['t_crate', { x: -4.6, z: -0.6, y: 0.1, tint: 'persimmon', vis: 0 }], p4: ['t_crate', { x: -4.6, z: -0.6, y: 0.1, tint: 'persimmon', vis: 0 }], q1: ['t_crate', { x: -4.6, z: 2.2, y: 0.1, tint: 'teal', vis: 0 }], q2: ['t_crate', { x: -4.6, z: 2.2, y: 0.1, tint: 'teal', vis: 0 }]

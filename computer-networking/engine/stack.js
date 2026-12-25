@@ -90,9 +90,9 @@
       if (e && e.mac && e.iface === i && (e.fixed || now - e.t < this.arpAge)) { if (!e.fixed && a.indexOf(':') > 0 && now - e.t > 30000 && !e.probe) { e.probe = true; this.solicit(i, a, e.mac); } return cb(e.mac); }
       if (e && !e.mac) { if (e.q.length < 40) e.q.push(cb); return; }
       const w = { mac: null, iface: i, q: [cb], t: now, n: 0 }; this.arp.set(a, w);
-      const ask = () => { if (w.mac || this.arp.get(a) !== w) return; if (w.n++ >= 3) { this.arp.delete(a); const q = w.q; w.q = []; q.forEach((f) => f(null)); return; } if (ip.v(a) === 4) this.arpOut(i, 1, this.source(i, a) || '0.0.0.0', a, NET.mac.all); else this.solicit(i, a); this.net.after(1000, ask, true); }; ask();
+      const ask = () => { if (w.mac || this.arp.get(a) !== w) return; if (w.n++ >= 3) { this.arp.delete(a); (this.noArp = this.noArp || new Map()).set(a, { t: this.net.t, iface: i }); const q = w.q; w.q = []; q.forEach((f) => f(null)); return; } if (ip.v(a) === 4) this.arpOut(i, 1, this.source(i, a) || '0.0.0.0', a, NET.mac.all); else this.solicit(i, a); this.net.after(1000, ask, true); }; ask();
     }
-    learn(i, a, mac, soft) { const e = this.arp.get(a); if (!e && soft) return; if (e && e.fixed) return; const old = e && e.mac; this.arp.set(a, { mac, iface: i, t: this.net.t, q: [] }); if (old && old !== mac) this.net.emit('arpChange', { dev: this.dev, a, old, mac }); if (e && e.q) { const q = e.q; e.q = []; q.forEach((f) => f(mac)); } }
+    learn(i, a, mac, soft) { const e = this.arp.get(a); if (!e && soft) return; if (e && e.fixed) return; const old = e && e.mac; if (this.noArp) this.noArp.delete(a); this.arp.set(a, { mac, iface: i, t: this.net.t, q: [] }); if (old && old !== mac) this.net.emit('arpChange', { dev: this.dev, a, old, mac }); if (e && e.q) { const q = e.q; e.q = []; q.forEach((f) => f(mac)); } }
     arpOut(i, op, spa, tpa, dst, quiet) { i.out({ src: i.mac, dst, type: 'arp', bg: quiet, p: { op, sha: i.mac, spa, tha: op === 1 ? '00:00:00:00:00:00' : dst, tpa } }); }
     onArp(i, f) {
       const p = f.p, mine = i.v4.some((x) => x.a === p.tpa), vip = i.vips && i.vips.includes(p.tpa);

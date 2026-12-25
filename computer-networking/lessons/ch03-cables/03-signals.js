@@ -88,8 +88,8 @@ end`,
 iperf3 -c 192.168.1.90 -t 1`,
     goals: [
     { t: 'You looked at the errors of the ports', f: function (n, h) { return (h.ran('sw1', /show int(erfaces?)? (counters|g|gi)/i) || h.ran('sw1', /sh\w* int\w*/)); } },
-    { t: 'The port to the file server runs with full duplex', f: function (n, h) { return (h.port('sw1', 'g0/2').duplex === 'full'); } },
-    { t: 'And with 1,000 Mbit/s', f: function (n, h) { return (h.port('sw1', 'g0/2').speed === 1000); } },
+    { t: 'The port to the file server runs with full duplex', f: function (n, h) { return (h.real('sw1', 'g0/2').duplex === 'full'); } },
+    { t: 'And with 1,000 Mbit/s', f: function (n, h) { return (h.real('sw1', 'g0/2').speed === 1000); } },
     { t: 'You measured again from Anna\'s computer', f: function (n, h) { return (h.ran('anna', /iperf3 -c/)); } }
   ],
     hint: 'In the port settings: <code>duplex auto</code> and <code>speed auto</code>.',

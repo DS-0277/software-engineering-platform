@@ -53,8 +53,8 @@ ping -c 20 -s 1400 192.168.1.90
 ping -c 5 -s 1400 192.168.1.90
 @sw1
 show interfaces counters errors
-@unwire ben sw1
-@wire ben sw1:g0/2
+@unwire ben:eth0
+@wire ben:eth0 sw1:g0/2
 @wait 3`
     }
   ],
@@ -99,7 +99,7 @@ iperf3 -c 192.168.1.90 -t 1`,
     goals: [
     { t: 'You looked at the light on the fibre', f: function (n, h) { return (h.ran('sw1', /transceiver/) || h.ran('sw2', /transceiver/)); } },
     { t: 'You looked at the errors on SW2', f: function (n, h) { return (h.ran('sw2', /count.* err/) || h.ran('sw2', /show int/i)); } },
-    { t: 'The port of the saw runs with full duplex', f: function (n, h) { return (h.port('sw2', 'g0/2').duplex === 'full'); } }
+    { t: 'The port of the saw runs with full duplex', f: function (n, h) { return (h.real('sw2', 'g0/2').duplex === 'full'); } }
   ],
     ask: [
     { q: 'Is the fibre dirty?', options: [['That can\'t be said without a microscope', 'The level and the error counter of the port tell you enough here.'], ['No, about -5 dBm arrive on both sides, and there are no damaged frames on these ports', 'Good. One suspect less, and nobody has to climb a ladder.'], ['Yes, because it is a fibre', 'Fibre is rarely the culprit when the light level is fine.']], answer: 1 },
