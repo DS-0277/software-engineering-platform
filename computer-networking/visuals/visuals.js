@@ -140,4 +140,15 @@
   v('modern-tls', 'When the client shows its card too', 'mtls-3d', 'Both show their card', 'The normal case, a visitor without a card, one with a card from somewhere else, and one whose card was withdrawn.');
   v('modern-tls', 'A computer that doesn\'t exist yet', 'key-sizes', 'What travels in the handshake', 'Compare the sizes of the key parts and signatures, old and new, and count the packets.');
   v('fix-tls', 'Read the message, it is honest', 'tls-triage', 'What does the message mean?', 'The usual messages, and where to look.');
+  // Chapter 18
+  v('http-1', 'Readable text', 'raw-http', 'Read a request and its answer', 'Tap a line, and see what it is for.');
+  v('http-1', 'One after the other', 'conn-reuse', 'Twelve files', 'Compare one connection for each file, one that stays open, and six at once.');
+  v('http-2', 'The same words, packed differently', 'one-train-3d', 'Many loads, one train', 'Six small trains against a single long one, and what happens when a wagon falls off the track.');
+  v('http-2', 'Streams and frames', 'h2-frames', 'On the line', 'See the same three files with HTTP/1.1 and with HTTP/2, in the order in which the pieces travel.');
+  v('http-3', 'Down to the foundation', 'http-race', 'Three versions on the same way', 'Set the distance and the loss, and let the three load a page with thirty files.');
+  v('proxies', 'The porter', 'sorting-hall-3d', 'The sorting hall', 'Watch the porter distribute the loads: in turn, by the shortest queue, by the content of the letter, and with a broken platform.');
+  v('cdns', 'The speed of light can\'t be bought', 'cdn-map', 'Near or far?', 'Choose where the visitor is, and compare the way to the origin with the way to the nearest edge.');
+  v('cdns', 'Two kinds of files', 'cache-clock', 'What does the visitor get?', 'Change the price on the origin, and see when browser and edge notice it.');
+  v('long-lived', 'When the server wants to speak first', 'long-lived', 'Who speaks when?', 'Compare polling, Server-Sent Events, WebSocket and gRPC, message by message.');
+  v('http-timing', 'Five pieces', 'timing-bars', 'Take a visit apart', 'Choose a complaint, guess the cause, and see the five pieces.');
 })();

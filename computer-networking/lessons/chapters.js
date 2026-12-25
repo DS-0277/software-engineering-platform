@@ -103,5 +103,11 @@ window.CHAPTERS = [
     title: 'TLS and HTTPS',
     summary: 'What the padlock promises, how two strangers agree on a secret, and how to keep certificates in order.',
     lessons: ['http-or-https', 'tls-tools', 'tls-handshake', 'certificates', 'acme', 'modern-tls', 'fix-tls']
+  },
+  {
+    id: 'http',
+    title: 'HTTP on the wire',
+    summary: 'Three versions of the same language, the machines in between, and where the time goes.',
+    lessons: ['http-1', 'http-2', 'http-3', 'proxies', 'cdns', 'long-lived', 'http-timing']
   }
 ];
