@@ -226,4 +226,17 @@
   v('sdn-controllers', 'North and south', 'sdn-kinds', 'Where you will meet it', 'Four kinds that are sold today.');
   v('ai-network-ops', 'What it is good at', 'good-question', 'A question it can answer', 'Switch the parts on and off, and see how the answer changes.');
   v('ai-network-ops', 'From adviser to agent', 'agent-rights', 'How long is the lead?', 'Choose what the agent may do. Then see what happens on a bad day.');
+  // Chapter 25
+  v('troubleshooting-method', '"Have you tried restarting it?"', 'method-sheet', 'The method on one page', 'Seven steps, from the call to the entry in the diary.');
+  v('troubleshooting-method', 'Three ways to search', 'halve-it', 'Search in halves', 'Sixteen stations, one of them is broken. Tap on a station: do packets still arrive there?');
+  v('troubleshooting-toolbox', 'One tool, one question', 'tool-questions', 'Which tool answers what?', 'The questions from the bottom to the top, and how a good answer looks.');
+  v('troubleshooting-toolbox', 'One tool, one question', 'right-tool', 'Right tool first', 'Six complaints. Choose the first tool, and see what it tells you.');
+  v('troubleshooting-toolbox', 'mtr: the way, with numbers', 'mtr-reader', 'Reading an mtr report', 'Four reports. Is there a problem, and where?');
+  v('troubleshooting-slow', 'The most difficult of all complaints', 'slow-causes', 'Four causes, four signs', 'Change one cause at a time, and see what the measuring tools show.');
+  v('troubleshooting-now-and-then', '"It\'s working again"', 'fault-diary', 'What fits the rhythm?', 'Four events of a day. Choose a complaint and find the one that always happens at the same time.');
+  v('troubleshooting-now-and-then', 'A trap that runs by itself', 'capture-ring', 'How far back?', 'A ring buffer holds only so much. Will it still contain the fault when somebody calls you?');
+  v('not-the-network', '"It must be the network"', 'evidence-board', 'Who did it?', 'Four cases with their evidence. Whom do you suspect?');
+  v('not-the-network', 'Three questions that settle nearly every case', 'receipt-3d', 'Question, receipt, answer', 'Three scenes, the same waiting time. Only the capture shows who is to blame.');
+  v('not-the-network', 'Hand it over so that it isn\'t sent back', 'good-report', 'A report that helps', 'Six lines. If one is missing, a question comes back.');
+  v('fix-everything', 'The night before you begin', 'oncall-card', 'The card for your wallet', 'What professionals look at first, when it is 3 am and the telephone rings.');
 })();

@@ -145,5 +145,11 @@ window.CHAPTERS = [
     title: 'Running and automating networks',
     summary: 'Building a network takes days, running it takes years. Good records, a watchful eye, changes that can be taken back, and programs that do the boring part: with Python, Ansible, RESTCONF, and an AI assistant that is kept on a lead.',
     lessons: ['network-records', 'monitoring', 'safe-changes', 'python-automation', 'ansible-networks', 'restconf', 'sdn-controllers', 'ai-network-ops']
+  },
+  {
+    id: 'troubleshooting',
+    title: 'Troubleshooting',
+    summary: 'A method instead of luck: find the fault, prove it, repair it, and stay calm while others are standing behind you.',
+    lessons: ['troubleshooting-method', 'troubleshooting-toolbox', 'troubleshooting-slow', 'troubleshooting-now-and-then', 'not-the-network', 'fix-everything']
   }
 ];

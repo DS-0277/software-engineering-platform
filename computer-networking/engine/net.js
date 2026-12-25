@@ -69,7 +69,7 @@
     /* a frame on a cable */
     tx(port, f) {
       if (!port.up) { this.drop(port, f, 'the link is down'); return; }
-      const L = port.link, to = port.peer, size = NET.size ? NET.size(f) : 100, rate = L.rate || Math.min(port.speed, to.speed), wireMs = (size + 20) * 8 / (rate * 1000);
+      const L = port.link, to = port.peer, size = NET.size ? NET.size(f) : 100, sp = Math.min(port.speed, to.speed), rate = !L.rate ? sp : sp < 1000 ? Math.min(sp, L.rate) : L.rate, wireMs = (size + 20) * 8 / (rate * 1000);
       f = Object.assign({}, f, { id: ++this.fid }); port.tx++; port.txb = (port.txb || 0) + size;
       // frames leave one after the other: a port that is busy lets them wait, and its queue has an end (counted in full-size frames)
       const k = L.a === port ? 'freeA' : 'freeB', start = Math.max(this.t, L[k] || 0), room = port.queue !== undefined ? port.queue : L.queue === undefined ? 200 : L.queue;

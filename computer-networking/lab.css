@@ -130,3 +130,6 @@
 .nd-dev.up { border-color: #4f7139; } .nd-dev.down { border-color: #c0503a; background: #f3d3c3; } .nd-dev em { font-size: 13px; font-style: normal; color: #5c4629; overflow-wrap: anywhere; }
 .nd-port { display: grid; grid-template-columns: auto minmax(0, 1fr) 90px; gap: 0 8px; align-items: center; font-size: 13px; border-top: 1px solid #e0cba0; padding-top: 3px; } .nd-port b { font: 600 13px ui-monospace, Menlo, monospace; } .nd-port span { text-align: right; } .nd-port.off span { color: #a03a26; font-weight: 700; } .nd-port small { grid-column: 1 / -1; } .nd-port svg { width: 90px; height: 17px; } .nd-port polyline { fill: none; stroke: #2f7f86; stroke-width: 1.6; }
 .nd .nd-log { grid-column: 1 / -1; border-color: #c99a2e; } .nd-log p { margin: 0; font-size: 13px; overflow-wrap: anywhere; line-height: 1.4; } .nd-log i { display: inline-block; min-width: 20px; text-align: center; margin-right: 7px; border-radius: 6px; background: #d9c79c; font-style: normal; font-weight: 700; } .nd-log .s0, .nd-log .s1, .nd-log .s2, .nd-log .s3 { background: #dd8a70; } .nd-log .s4 { background: #e7bd5c; }
+
+/* the clock of the on-call tickets */
+.nl-call { align-self: center; } .nl-call.late { background: #efc9b4; color: #7c2f1c; }
