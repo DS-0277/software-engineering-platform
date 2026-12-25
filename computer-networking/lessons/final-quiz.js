@@ -31,6 +31,10 @@
   ask(7, 'A packet goes from a PC over one router to a server, without NAT. What is different behind the router?', ['Source and target IP address', 'Source and target MAC address, and the TTL', 'Only the target IP address', 'Nothing'], 1, 'Every router builds a new frame around the packet and lowers the TTL by one.');
   ask(7, 'You need networks for 100, 50 and 25 devices and have one /24. What do you do?', ['That isn\'t possible', 'Three /26 networks', 'A /25, then a /26, then a /27', 'Three /25 networks'], 2, '128 + 64 + 32 = 224 addresses, largest first.');
   ask(7, 'A web server answers on http://127.0.0.1 but not on the computer\'s own network address. What is the reason?', ['The cable is broken', 'The program only listens on the loopback address', 'The default gateway is missing', 'The name server is wrong'], 1, 'It has to listen on the network address or on 0.0.0.0.');
+  ask(8, 'Which is a correct short form of 2001:0db8:0a00:0000:0000:0000:0000:0100?', ['2001:db8:a::1', '2001:db8:a00::100', '2001:db8:a00::1', '2001:0db8:a::0100'], 1, 'Only zeros on the left of a group may be left out.');
+  ask(8, 'A company network has IPv6 only for some devices. Phones with Android never get an address. The router sets the M flag, and a DHCPv6 server runs. What is the cause?', ['The phones are too old', 'The prefix is too long', 'Android expects SLAAC and doesn\'t get its address from DHCPv6', 'The DNS server is missing'], 2, 'Offer SLAAC as well, and the phones build their own address.');
+  ask(8, 'Which ICMPv6 message tells hosts the prefix and the way out?', ['Neighbour solicitation', 'Echo reply', 'Router advertisement', 'Redirect'], 2, 'Routers send it regularly and when a host asks for it.');
+  ask(8, 'A provider gives a branch office the prefix /56. How many separate networks can it build?', ['56', '128', '256', '65,536'], 2, 'Eight bits between /56 and /64.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

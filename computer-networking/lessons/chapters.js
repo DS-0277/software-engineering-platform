@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'IPv4 addresses and subnets',
     summary: 'Masks, gateways, subnetting by hand, networks of different sizes, and special addresses.',
     lessons: ['address-mask', 'near-or-far', 'subnetting', 'vlsm', 'special-addresses', 'set-address', 'subnet-drill']
+  },
+  {
+    id: 'ipv6',
+    title: 'IPv6',
+    summary: 'New addresses, neighbours without ARP, addresses that devices build themselves, and living with both versions.',
+    lessons: ['why-ipv6', 'v6-kinds', 'v6-neighbours', 'v6-getting', 'v6-plan', 'v6-both']
   }
 ];

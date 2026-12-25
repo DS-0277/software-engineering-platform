@@ -54,4 +54,12 @@
   v('special-addresses', 'Not every address is a normal one', 'address-map', 'The address map', 'The ranges that you will see again and again.');
   v('set-address', 'Look first', 'three-terminals', 'Three terminals', 'Linux, Windows and macOS side by side. Click a computer and look up its four values.');
   v('subnet-drill', 'Practice beats talent', 'subnet-drill', 'Practice', 'Choose a level. After each answer, you see the working.');
+  // Chapter 8
+  v('why-ipv6', 'How to read it', 'shorten-v6', 'Shorten it', 'See both rules at work, then try it yourself.');
+  v('v6-kinds', 'Look at the beginning', 'five-kinds', 'Five kinds of address', 'Where they are valid, and what they are for.');
+  v('v6-neighbours', 'Asked first, then used', 'neighbours-meet', 'Neighbours meet', 'Ping Ben from Anna\'s laptop (it is typed in already, press Enter) and look at the question, the answer, and the group address.');
+  v('v6-getting', 'Build it yourself', 'nameplate-3d', 'The self-made nameplate', 'From the question to the finished address, and what happens with a false router.');
+  v('v6-getting', 'And DHCPv6?', 'dhcpv6-steps', 'Three ways to an address', 'SLAAC, SLAAC with extra information, and DHCPv6 with a memory.');
+  v('v6-plan', 'A plan that explains itself', 'v6-planner', 'Plan with digits', 'Choose the size of your prefix and give the digits a meaning.');
+  v('v6-both', 'Two versions that don\'t understand each other', 'two-gauges-3d', 'Two gauges, one station', 'Dual stack, and the station that moves the load from one gauge to the other.');
 })();

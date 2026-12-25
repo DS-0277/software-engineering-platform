@@ -60,8 +60,9 @@
       if (this.mine(q.dst)) { if (!pkt.src) pkt.src = q.dst; this.net.at(this.net.t, () => this.deliver(o.iface || this.ifs[0], pkt), true); return true; }
       if (o.iface) { if (!pkt.src) pkt.src = this.source(o.iface, q.dst) || (v === 4 ? '0.0.0.0' : '::'); return this.emit(o.iface, pkt, o.via || q.dst, null); }
       if (ip.multi(q.dst)) { const i = this.ifs.find((x) => this.live(x) && (v === 4 ? x.v4.length : x.v6on)); if (!i) return false; if (!pkt.src) pkt.src = this.source(i, q.dst); return this.emit(i, pkt, q.dst, null); }
+      if (v === 6 && ip.ll(q.dst)) { const known = this.arp.get(q.dst), i = known && known.iface || this.ifs.find((x) => x.name !== 'lo' && this.live(x) && x.v6on); if (!i) return false; if (!pkt.src) pkt.src = this.ll(i); return this.emit(i, pkt, q.dst, null); }
       const r = this.route(q.dst, flow(pkt)); if (!r || r.null0) return false;
-      if (!pkt.src) pkt.src = r.prefSrc || this.source(r.iface, r.hop || r.via || q.dst); if (!pkt.src) { const any = this.ifs.find((i) => (v === 4 ? i.v4.length : i.v6.length)); pkt.src = any ? this.source(any, q.dst) : (v === 4 ? '0.0.0.0' : '::'); }
+      if (!pkt.src) pkt.src = r.prefSrc || this.source(r.iface, v === 6 ? q.dst : r.hop || r.via || q.dst); if (!pkt.src) { const any = this.ifs.find((i) => (v === 4 ? i.v4.length : i.v6.length)); pkt.src = any ? this.source(any, q.dst) : (v === 4 ? '0.0.0.0' : '::'); }
       return this.emit(r.iface, pkt, r.hop || r.via || q.dst, null, r);
     }
     // the last stretch: filters, size, and the MAC address of the next hop
@@ -95,7 +96,7 @@
     learn(i, a, mac, soft) { const e = this.arp.get(a); if (!e && soft) return; if (e && e.fixed) return; const old = e && e.mac; if (this.noArp) this.noArp.delete(a); this.arp.set(a, { mac, iface: i, t: this.net.t, q: [] }); if (old && old !== mac) this.net.emit('arpChange', { dev: this.dev, a, old, mac }); if (e && e.q) { const q = e.q; e.q = []; q.forEach((f) => f(mac)); } }
     arpOut(i, op, spa, tpa, dst, quiet) { i.out({ src: i.mac, dst, type: 'arp', bg: quiet, p: { op, sha: i.mac, spa, tha: op === 1 ? '00:00:00:00:00:00' : dst, tpa } }); }
     onArp(i, f) {
-      const p = f.p, mine = i.v4.some((x) => x.a === p.tpa), vip = i.vips && i.vips.includes(p.tpa);
+      const p = f.p, mine = i.v4.some((x) => x.a === p.tpa), vip = i.vips && i.vips.includes(p.tpa) || i.also && i.also.includes(p.tpa);
       if (p.spa !== '0.0.0.0' && i.v4.some((x) => x.a === p.spa) && p.sha !== i.mac) { this.clash = { a: p.spa, mac: p.sha }; this.dev.log(4, 'IP-4-DUPADDR', 'Duplicate address ' + p.spa + ' on ' + i.name + ', sourced by ' + NET.mac.dots(p.sha)); if (p.op === 1 && p.tpa === p.spa) this.arpOut(i, 2, p.spa, p.spa, p.sha); return; }
       if (this.dev.arpGuard && this.dev.arpGuard(i, f)) return;
       if (p.spa !== '0.0.0.0') this.learn(i, p.spa, p.sha, !(mine || vip) || p.op !== 1 && !this.arp.has(p.spa) && !this.trusting);
@@ -106,7 +107,7 @@
     /* the same for IPv6: neighbour discovery */
     solicit(i, a, mac, src) { const s = src || this.source(i, a) || '::'; this.frame(i, mac || NET.mac.of(ip.solicited(a)), { v: 6, src: s, dst: mac ? a : ip.solicited(a), ttl: 255, proto: 'icmp6', tos: 0, p: { type: 135, code: 0, target: a, lla: s === '::' ? null : i.mac } }); }
     dad(i, a) { this.frame(i, NET.mac.of(ip.solicited(a)), { v: 6, src: '::', dst: ip.solicited(a), ttl: 255, proto: 'icmp6', tos: 0, bg: true, p: { type: 135, code: 0, target: a, lla: null } }); }
-    solicitRouter(i) { if (!this.live(i) || i.ra) return; this.frame(i, NET.mac.of(RTR6), { v: 6, src: this.ll(i), dst: RTR6, ttl: 255, proto: 'icmp6', tos: 0, p: { type: 133, code: 0, lla: i.mac } }); }
+    solicitRouter(i, n) { if (!this.live(i) || i.ra) return; if (i.auto6 === true && (n || 0) < 5) this.net.after([4000, 8000, 16000, 8000, 30000][n || 0], () => this.solicitRouter(i, (n || 0) + 1), true); this.frame(i, NET.mac.of(RTR6), { v: 6, src: this.ll(i), dst: RTR6, ttl: 255, proto: 'icmp6', tos: 0, bg: !!n, p: { type: 133, code: 0, lla: i.mac } }); }
     advertise(i, o) { if (!i.v6on || !this.live(i)) return; const px = (o && o.prefixes) || i.v6.filter((x) => !ip.ll(x.a)).map((x) => ({ net: ip.net(x.a, x.len), len: x.len, auto: x.len === 64 && !i.noAuto })); this.frame(i, NET.mac.of(ALL6), { v: 6, src: this.ll(i), dst: ALL6, ttl: 255, proto: 'icmp6', tos: 0, bg: !(o && o.asked), p: Object.assign({ type: 134, code: 0, life: 1800, m: !!i.raM, o: !!i.raO, lla: i.mac, prefixes: px, dns: i.raDns || [] }, o && o.p) }); }
     onNd(i, pkt) {
       const p = pkt.p;
@@ -154,7 +155,7 @@
     onIcmp(i, pkt) {
       const p = pkt.p;
       if (p.type >= 133 && p.type <= 136 && pkt.v === 6) return this.onNd(i, pkt);
-      if (pkt.v === 4 ? p.type === 8 : p.type === 128) { if (this.noPing) return; this.send({ dst: pkt.src, proto: pkt.proto, p: { type: pkt.v === 4 ? 0 : 129, code: 0, id: p.id, seq: p.seq, len: p.len }, df: pkt.df, tos: pkt.tos }, ip.multi(pkt.dst) ? { iface: i } : { src: this.mine(pkt.dst) && pkt.dst.length ? pkt.dst : undefined }); return; }
+      if (pkt.v === 4 ? p.type === 8 : p.type === 128) { if (this.noPing) return; this.send({ dst: pkt.src, proto: pkt.proto, p: { type: pkt.v === 4 ? 0 : 129, code: 0, id: p.id, seq: p.seq, len: p.len }, df: pkt.df, tos: pkt.tos }, ip.multi(pkt.dst) || ip.v(pkt.src) === 6 && ip.ll(pkt.src) ? { iface: i } : { src: this.mine(pkt.dst) && pkt.dst.length ? pkt.dst : undefined }); return; }
       if (pkt.v === 4 ? p.type === 0 : p.type === 129) { const w = this.waits.get(p.id + ':' + p.seq); if (w) { this.waits.delete(p.id + ':' + p.seq); w({ ok: true, from: pkt.src, ttl: pkt.ttl, len: p.len }); } return; }
       const o = p.orig; if (!o) return; const why = NET.icmpName(pkt.v, p);
       if ((pkt.v === 4 ? p.type === 3 && p.code === 4 : p.type === 2) && p.mtu) this.pmtu.set(o.dst, p.mtu);

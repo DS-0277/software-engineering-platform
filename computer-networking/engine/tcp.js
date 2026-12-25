@@ -96,7 +96,7 @@
     listen(port, fn, o) { if (this.ports.has(port)) return null; const l = Object.assign({ port, fn, addr: null }, o); this.ports.set(port, l); return l; }
     unlisten(port) { this.ports.delete(port); }
     connect(ra, rp, h, o) {
-      const s = this.stack, lp = (o && o.lp) || s.ephemeral(), me = s.mine(ra), r = me ? null : s.route(ra), la = (o && o.src) || (me ? ra : r && r.iface && s.source(r.iface, r.hop || r.via || ra)); const c = new Conn(this, la, lp, ra, rp, h);
+      const s = this.stack, lp = (o && o.lp) || s.ephemeral(), me = s.mine(ra), r = me ? null : s.route(ra), la = (o && o.src) || (me ? ra : r && r.iface && s.source(r.iface, ra.includes(":") ? ra : r.hop || r.via || ra)); const c = new Conn(this, la, lp, ra, rp, h);
       if (!la) { this.net.at(this.net.t, () => { c.state = 'SYN_SENT'; c.kill('Network is unreachable'); }); return c; } if (this.cc) c.cc = this.cc; this.conns.set(c.key, c); c.go('SYN_SENT'); c.syn(false); return c;
     }
     input(i, pkt) {
