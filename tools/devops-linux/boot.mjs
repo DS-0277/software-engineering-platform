@@ -1,0 +1,14 @@
+import {V86} from '/tmp/linux/node_modules/v86/build/libv86.mjs';import fs from 'fs';import zlib from 'zlib';
+const ab=f=>{const b=fs.readFileSync(f);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};
+const t0=Date.now();
+const e=new V86({wasm_path:'/tmp/linux/node_modules/v86/build/v86.wasm',memory_size:160*1048576,vga_memory_size:2*1048576,bios:{buffer:ab('/usr/share/seabios/bios-256k.bin')},vga_bios:{buffer:ab('/usr/share/seabios/vgabios-stdvga.bin')},bzimage:{buffer:ab('/tmp/linux/linux-6.8/arch/x86/boot/bzImage')},initrd:{buffer:ab('/tmp/linux/initrd.gz')},cmdline:'console=ttyS0 quiet tsc=reliable mitigations=off init_on_free=1',autostart:true,uart1:true,disable_keyboard:true,disable_mouse:true,disable_speaker:true,net_device:{type:'none'}});
+let o='',a='';e.add_listener('serial0-output-byte',b=>{o+=String.fromCharCode(b)});e.add_listener('serial1-output-byte',b=>{a+=String.fromCharCode(b)});
+const send=(n,s)=>e.serial_send_bytes?e.serial_send_bytes(n,Buffer.from(s)):e.bus.send('serial'+n+'-input',s);
+const wait=(f,ms)=>new Promise((r,j)=>{const t=Date.now(),i=setInterval(()=>{if(f()){clearInterval(i);r()}else if(Date.now()-t>ms){clearInterval(i);j(Error('timeout'))}},20)});
+const ag=async s=>{a='';send(1,Buffer.from(s).toString('base64')+'\n');await wait(()=>/@\d+ .*\n/.test(a),20000);const m=/@(\d+) (.*)/.exec(a);return [m[1],Buffer.from(m[2].trim(),'base64')+'']};
+(async()=>{try{await wait(()=>/\$ $/.test(o)&&/@ready/.test(a),70000);console.log('prompt after',Date.now()-t0);
+let t=Date.now();console.log(await ag('id; free -m; dmesg | tail -3'),Date.now()-t);t=Date.now();
+await ag('sync; echo 3 > /proc/sys/vm/drop_caches; mount -o remount,size=100% /dev/shm; F=$(free -m | awk "/Mem/{print \$4}"); dd if=/dev/zero of=/dev/shm/z bs=1M count=$((F-3)) 2>&1 | tail -1; rm /dev/shm/z; free -m');console.log('zeroed',Buffer.from(a.split(' ')[1]||'','base64')+'',Date.now()-t);
+t=Date.now();o='';send(0,'for i in 1 2 3 4 5 6 7 8 9 10; do ls -la /usr/bin | wc -l; done; echo do""ne\n');await wait(()=>/\ndone/.test(o),20000);console.log('10 pipelines',Date.now()-t);
+const s=await e.save_state();const b=Buffer.from(s);fs.writeFileSync('/tmp/linux/state.bin',b);console.log('state',b.length,'gz',zlib.gzipSync(b,{level:9}).length);
+}catch(x){console.log(x.message,o.slice(-1500),a.slice(-300))}process.exit()})();
