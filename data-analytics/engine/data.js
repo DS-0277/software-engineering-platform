@@ -110,6 +110,12 @@
       return { order_id: o.order_id, date: o.order_date, shop: S[o.shop_id].shop, customer_id: o.customer_id, town: c.town || null, channel: c.channel || null, product: p.product, category: p.category, quantity: l.quantity, unit_price: l.unit_price, discount: o.discount, sales: cents(l.quantity * l.unit_price * (1 - o.discount)), cost: cents(l.quantity * p.cost), returned: l.returned };
     }));
   }
-  var api = { tables: tables, sales: sales, TRUTH: TRUTH, START: START, END: END, rng: rng, iso: iso, utc: utc };
+  // one row for each order that was not cancelled, from one day to another
+  function orderList(from, to) {
+    var D = {}, O = {}, L = []; tables().orders.forEach(function (o) { D[o.order_id] = o.delivered; });
+    sales().forEach(function (r) { if (r.date < from || r.date > to) return; var o = O[r.order_id]; if (!o) { o = O[r.order_id] = { order_id: r.order_id, date: r.date, shop: r.shop, customer_id: r.customer_id, town: r.town, pieces: 0, amount: 0, discount: r.discount, delivered: D[r.order_id] }; L.push(o); } o.pieces += r.quantity; o.amount = cents(o.amount + r.sales); });
+    return L;
+  }
+  var api = { tables: tables, sales: sales, orderList: orderList, TRUTH: TRUTH, START: START, END: END, rng: rng, iso: iso, utc: utc };
   root.FERN = api; if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

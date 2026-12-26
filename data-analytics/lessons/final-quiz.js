@@ -14,6 +14,9 @@
   ask(3, 'Which column is an identifier, although it consists of digits?', ['Quantity', 'Unit price', 'Order number', 'Days until delivery'], 2, 'You can look it up and count different ones, but its sum or average has no meaning.');
   ask(3, 'A survey among people who have been customers for years shows 95% happy customers. What is the main problem?', ['95% is not enough', 'The question is too short', 'Unhappy customers have already left and couldn\'t be asked', 'Long-time customers don\'t like surveys'], 2, 'Survivorship bias: only those who are left are in the data.');
   ask(3, 'How do you make the table "shop, Jan, Feb, Mar" tidy?', ['Add a row with totals', 'Merge the cells of the months', 'One row per shop and month, with the columns shop, month and sales', 'Make one table per month'], 2, 'This step is called unpivot.');
+  ask(4, 'You fill <code>=B2/B7</code> down, and from the second row on you get #DIV/0!. What is missing?', ['<code>=B2/B7*100</code>', 'A dollar sign: <code>=B2/B$7</code>', '<code>IFERROR</code>', 'A second pair of brackets'], 1, 'The total has to stay in place while the row moves along.');
+  ask(4, 'Which formula adds up the May sales, if real dates stand in column A?', ['<code>=SUMIFS(B:B, A:A, "May")</code>', '<code>=SUMIFS(B:B, A:A, 5)</code>', '<code>=SUMIFS(B:B, A:A, "&gt;="&amp;DATE(2026,5,1), A:A, "&lt;"&amp;DATE(2026,6,1))</code>', '<code>=SUM(MONTH(A:A)=5)</code>'], 2, 'A period needs a beginning and an end. "Before the first of the next month" also catches times on the last day.');
+  ask(4, 'You filter a list to one shop. What does <code>=SUM(C2:C500)</code> show now?', ['Only the visible rows', 'All rows, as before', '0', 'An error'], 1, '<code>SUBTOTAL(109, ...)</code> leaves out hidden rows.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

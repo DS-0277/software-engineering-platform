@@ -19,5 +19,11 @@ window.CHAPTERS = [
     title: 'Data and where it comes from',
     summary: 'What one row stands for, which kinds of columns there are, how data is collected, what goes wrong in files, who is missing, and what a tidy table looks like.',
     lessons: ['grain', 'kinds-of-data', 'collecting-data', 'files', 'who-is-missing', 'tidy-tables']
+  },
+  {
+    id: 'sheets',
+    title: 'Spreadsheet foundations',
+    summary: 'Cells, formulas and references, sorting and filtering, sums with conditions, decisions, text and dates, and the errors that nobody sees.',
+    lessons: ['cells-and-tables', 'formulas-references', 'sort-and-filter', 'sums-with-conditions', 'decisions', 'text-and-dates', 'numbers-and-errors', 'sheet-tickets']
   }
 ];

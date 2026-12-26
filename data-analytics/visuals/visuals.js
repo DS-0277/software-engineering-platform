@@ -22,4 +22,15 @@
   v('files', 'A CSV file is only text', 'repair-the-import', 'Repair the import', 'A file from a supplier in Austria. Set the import until every column makes sense.');
   v('who-is-missing', 'The rows that aren\'t there', 'missing-customers', 'Find the missing customers', 'Decide who is asked about the plant box, and watch what the average rating does.');
   v('tidy-tables', 'Three rules', 'wide-and-long', 'Wide and long', 'The same nine numbers in two shapes. See which questions become easy.');
+  // Chapter 4
+  v('cells-and-tables', 'Turn a list into a table', 'first-workbook', 'Your first workbook', 'A list of all orders of June. Make it a table, name it, and ask it two questions.');
+  v('formulas-references', 'The dollar sign holds on', 'copied-formula-3d', 'The copied formula', 'The same formula walks down the bed, once without and once with a dollar sign.');
+  v('sort-and-filter', 'Sorting changes the sheet', 'sort-one-column', 'One column sorted alone', 'Watch what happens to four orders.');
+  v('sort-and-filter', 'Filtering hides, it doesn\'t delete', 'find-ten-orders', 'Find the ten orders', '650 orders of June. Which were the largest, and which shop did they come from?');
+  v('sums-with-conditions', 'How to write conditions', 'sales-by-shop', 'Sales by shop', 'Build the report from the list: one row per shop, one column per question.');
+  v('decisions', 'Empty isn\'t zero', 'order-of-rules', 'The order of the rules', 'The same rules in another order put the same orders into other groups.');
+  v('decisions', 'Empty isn\'t zero', 'flag-late-orders', 'Flag the late orders', 'Online orders of the first days of June. Which ones were late, and which are still on the way?');
+  v('text-and-dates', 'A date is a number', 'day-counter', 'Count the days', 'Choose two dates and compare calendar days with working days.');
+  v('numbers-and-errors', 'Don\'t sweep it under the carpet', 'error-clinic', 'The error clinic', 'Eight broken cells. What does each one need?');
+  v('sheet-tickets', 'How to search', 'five-suspects', 'Five suspects', 'Click every cell in the report that you would check first.');
 })();
