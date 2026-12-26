@@ -239,4 +239,11 @@
   v('not-the-network', 'Three questions that settle nearly every case', 'receipt-3d', 'Question, receipt, answer', 'Three scenes, the same waiting time. Only the capture shows who is to blame.');
   v('not-the-network', 'Hand it over so that it isn\'t sent back', 'good-report', 'A report that helps', 'Six lines. If one is missing, a question comes back.');
   v('fix-everything', 'The night before you begin', 'oncall-card', 'The card for your wallet', 'What professionals look at first, when it is 3 am and the telephone rings.');
+  // Chapter 26
+  v('capstone-office', 'The job', 'capstone-tour-3d', 'Five jobs, one railway', 'A look ahead at the five projects of this chapter.');
+  v('capstone-office', 'The plan first', 'office-plan', 'The plan on the wall', 'Everything you need for the three stages. Come back here whenever you are unsure.');
+  v('capstone-sites', 'The job', 'sites-map', 'Three sites, four ways', 'Cut a line, and see how packets go then.');
+  v('capstone-shop', 'The job', 'shop-parts', 'What happens if it breaks?', 'Tap on a part to make it fail, and see whether the shop survives. First with the simple version, then with the finished one.');
+  v('capstone-lockdown', 'The job', 'four-rings', 'Four rings around the accounts', 'The same attack from four starting points. Which ring stops it?');
+  v('capstone-tool', 'The job', 'tool-loop', 'Plan, check, repair', 'The tool at work. Change something at the switch, and let it find out.');
 })();

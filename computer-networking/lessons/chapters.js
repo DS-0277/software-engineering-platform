@@ -151,5 +151,11 @@ window.CHAPTERS = [
     title: 'Troubleshooting',
     summary: 'A method instead of luck: find the fault, prove it, repair it, and stay calm while others are standing behind you.',
     lessons: ['troubleshooting-method', 'troubleshooting-toolbox', 'troubleshooting-slow', 'troubleshooting-now-and-then', 'not-the-network', 'fix-everything']
+  },
+  {
+    id: 'network-capstones',
+    title: 'Capstone projects',
+    summary: 'Five complete jobs from the plan to the handover. No new material: here, everything you have learned comes together.',
+    lessons: ['capstone-office', 'capstone-sites', 'capstone-shop', 'capstone-lockdown', 'capstone-tool']
   }
 ];
