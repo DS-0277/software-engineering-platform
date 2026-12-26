@@ -14,9 +14,11 @@
  *     ] }]
  *   });
  *
+ * The button of a pop opens another scene (its number), goes one step on ('next') or only closes it ('close').
+ *
  * Actor state: x y z rx ry rz s sx sy sz tint tag tone vis, idle: bob|spin|shake|nod|glow, hop (arc height
  * of a move), wait (0..1, start later). Special actors: 'bot' (arm: [left, right], look, eye), 'glass' (a jar),
- * 'link' (a: actor, b: actor), 'road' and 'line' (a, b: a flat path or a thin line between two actors, no arrow), 'beam'. A part t_x with a part x_kit brings it along untinted. Every step's state is the sum of the steps before it, so any step can
+ * 'link' (a: actor, b: actor), 'road' and 'line' (a, b: a flat path or a thin line between two actors, no arrow), 'rails' (a, b: a railway line, wagons stand on it at y 0), 'beam'. A part t_x with a part x_kit brings it along untinted. Every step's state is the sum of the steps before it, so any step can
  * be shown at any time.
  */
 (function () {
@@ -140,7 +142,7 @@
       pop._p = p; pop.className = 'k3-pop ' + p[0]; pop.innerHTML = '';
       pop.appendChild(el('b', { text: p[1] })); pop.appendChild(el('span', { html: safe(p[2]) }));
       pop.appendChild(el('button', { type: 'button', class: 'x', 'aria-label': 'Close', text: '✕', onclick: function () { popOff = true; pop.hidden = true; } }));
-      if (p[3] !== undefined) pop.appendChild(el('button', { type: 'button', class: 'fix', text: p[4] || 'Show the fix', onclick: function () { open(p[3]); play(true); go(1); } }));
+      if (p[3] !== undefined) pop.appendChild(el('button', { type: 'button', class: 'fix', text: p[4] || 'Show the fix', onclick: function () { if (p[3] === 'close') { popOff = true; pop.hidden = true; return; } if (p[3] === 'next') { go(step + 1); return; } open(p[3]); play(true); go(1); } }));
     }
 
     /* ---- three.js ---- */
@@ -207,6 +209,9 @@
       } else if (kind === 'road' || kind === 'line') {
         o.line = new THREE.Mesh(kind === 'road' ? new THREE.BoxGeometry(0.3, 1, 0.05) : new THREE.CylinderGeometry(0.03, 0.03, 1, 10), new THREE.MeshStandardMaterial({ color: 0xb48a58, roughness: 0.8 }));
         o.line.castShadow = kind === 'line'; o.line.receiveShadow = true; root.add(o.line); o.top = 0.1;
+      } else if (kind === 'rails') {      // a railway line between two actors: two rails, and as many sleepers as fit
+        o.rail = [-1, 1].map(function (e) { var m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.09, 1), new THREE.MeshStandardMaterial({ color: 0x9c968d, roughness: 0.4, metalness: 0.3 })); m.position.set(e * 0.3, 0.12, 0); m.castShadow = true; root.add(m); return m; });
+        o.beds = new THREE.InstancedMesh(new THREE.BoxGeometry(0.88, 0.07, 0.15), new THREE.MeshStandardMaterial({ color: 0x5a3b25, roughness: 0.8 }), 80); o.beds.receiveShadow = true; o.beds.frustumCulled = false; root.add(o.beds); o.top = 0.2;
       } else if (kind === 'beam') {
         o.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.9, 1, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false })); o.beam.position.y = -0.5; root.add(o.beam);
       } else {
@@ -271,6 +276,14 @@
         if (flat) { o.line.rotation.order = 'YXZ'; o.line.rotation.set(Math.PI / 2, Math.atan2(d.x, d.z), 0); } else o.line.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
         o.line.scale.set(o.now.sx, len, 1);
         o.line.material.color.setHex(tint(o.b.tint, 0xb48a58)).convertSRGBToLinear();
+      });
+      Object.keys(actors).forEach(function (key) {
+        var o = actors[key]; if (o.kind !== 'rails') return;
+        var from = actors[o.b.a], to = actors[o.b.b]; o.root.visible = !!(from && to && o.root.visible); if (!o.root.visible) return;
+        var p = from.root.position, e = to.root.position, dx = e.x - p.x, dz = e.z - p.z, len = Math.hypot(dx, dz) || 0.01, n = Math.min(80, Math.floor(len / 0.34));
+        o.root.position.set((p.x + e.x) / 2, 0.01 + o.now.y, (p.z + e.z) / 2); o.root.rotation.set(0, Math.atan2(dx, dz), 0); o.root.scale.setScalar(1);
+        o.rail.forEach(function (m) { m.scale.z = len; m.material.color.setHex(tint(o.b.tint, 0x9c968d)).convertSRGBToLinear(); });
+        if (o.len !== len) { o.len = len; o.beds.count = n; for (var i = 0; i < n; i++) o.beds.setMatrixAt(i, new THREE.Matrix4().makeTranslation(0, 0.04, (i - (n - 1) / 2) * len / n)); o.beds.instanceMatrix.needsUpdate = true; }
       });
       Object.keys(actors).forEach(function (key) {
         var o = actors[key]; if (o.kind !== 'link') return;

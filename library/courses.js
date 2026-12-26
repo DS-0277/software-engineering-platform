@@ -88,7 +88,13 @@ window.LIBRARY_SECTIONS = [
         href: '../devops/index.html', ready: true
       }
     ] },
-  { id: 'networking', title: 'Networking Engineering', short: 'Networking', blurb: 'How computers talk: IP, DNS, routing, HTTP and more.', courses: [] },
+  { id: 'networking', title: 'Networking Engineering', short: 'Networking', blurb: 'How computers talk: IP, DNS, routing, HTTP and more.', courses: [
+      {
+        id: 'computer-networking', title: 'Computer Networking', badge: 'CN', color: 0x3f7fb3,
+        blurb: 'From two computers and a cable to the whole internet: switches, Wi-Fi, IP, routing with OSPF and BGP, TCP and QUIC, DNS, TLS, HTTP, security, VPNs, data centres, cloud and automation. Practise in a simulated network that runs in the page, with switch and router consoles, Linux, a packet list and real faults, and follow the packets in a 3D model railway. All 27 chapters ready, with 13 break-fix sets, five capstones, an interview room and a 100-question final exam.',
+        href: '../computer-networking/index.html', ready: true
+      }
+    ] },
   { id: 'math', title: 'Mathematics & Science', blurb: 'The maths and science behind computing.', courses: [] },
   { id: 'sdlc', title: 'Software Development Life Cycle (SDLC)', short: 'SDLC', blurb: 'How software goes from idea to release and beyond.', courses: [] },
   { id: 'quantum', title: 'Quantum Computing', blurb: 'Qubits, gates and quantum algorithms.', courses: [] },

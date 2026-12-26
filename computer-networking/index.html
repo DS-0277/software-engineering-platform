@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer Networking: Interactive Lessons</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../design-kit/design-kit.css">
+  <link rel="stylesheet" href="../theme-warm.css">
+  <link rel="stylesheet" href="../kotlin/visuals/kt.css">
+  <link rel="stylesheet" href="../devops/console.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body class="theme-warm course-cn">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course menu"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main"></main>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+
+  <script>
+    window.LESSONS = [];
+    window.COURSE = {
+      lang: 'console',
+      langLabel: 'Networking',
+      logo: 'CN',
+      logoClass: 'cnw',
+      name: 'Networking',
+      subtitle: 'From one cable to the internet',
+      title: 'Computer Networking',
+      heroTitle: 'Computer Networking, from one cable to the whole internet',
+      storeKey: 'networkingcourse.progress.v1',
+      libraryHref: '../library/index.html',
+      homeLine: 'Every lesson has ideas to read, a network to practise on, a quiz, and a project.',
+      practiceIntro: '<p><b>How this works:</b> click a device to open its console, type commands and watch the packets. A goal gets its tick as soon as you reach it. <b>Hint</b> gives you a push, and <b>Show solution</b> types the whole answer for you. The network is a simulation: it follows the real rules closely, and nothing you do here can break a real one.</p>',
+      projectIntro: '<p><b>Project time!</b> Now you use the lesson at Birch &amp; Co., the furniture maker that grows through the whole course. It is bigger than an exercise, so take one goal at a time. You can start again whenever you like.</p>',
+      allRight: 'You read these like someone who has carried the pager.',
+      cured: 'The packets arrive now.',
+      chapterReport: true,
+      playgroundLabel: 'Network table',
+      playgroundIcon: '🛤️',
+      renderPlayground: function (page, tools) { window.NETLAB.playground(page, tools); }
+    };
+  </script>
+  <script src="../editor.js"></script>
+
+  <!-- Lessons (this list is kept up to date by: node tools/networking-index.js) -->
+  <!-- lessons:start -->
+  <script src="lessons/ch01-networks/01-two-computers.js"></script>
+  <script src="lessons/ch01-networks/02-packets.js"></script>
+  <script src="lessons/ch01-networks/03-layers.js"></script>
+  <script src="lessons/ch01-networks/04-speed.js"></script>
+  <script src="lessons/ch01-networks/05-birch-lab.js"></script>
+  <script src="lessons/ch02-reading-packets/01-binary-hex.js"></script>
+  <script src="lessons/ch02-reading-packets/02-packet-bytes.js"></script>
+  <script src="lessons/ch02-reading-packets/03-capturing.js"></script>
+  <script src="lessons/ch02-reading-packets/04-capture-detective.js"></script>
+  <script src="lessons/ch03-cables/01-copper.js"></script>
+  <script src="lessons/ch03-cables/02-fibre.js"></script>
+  <script src="lessons/ch03-cables/03-signals.js"></script>
+  <script src="lessons/ch03-cables/04-racks-power.js"></script>
+  <script src="lessons/ch03-cables/05-bad-cable.js"></script>
+  <script src="lessons/ch04-ethernet/01-frames.js"></script>
+  <script src="lessons/ch04-ethernet/02-how-switches-learn.js"></script>
+  <script src="lessons/ch04-ethernet/03-arp.js"></script>
+  <script src="lessons/ch04-ethernet/04-switch-console.js"></script>
+  <script src="lessons/ch04-ethernet/05-frame-size.js"></script>
+  <script src="lessons/ch04-ethernet/06-fix-ethernet.js"></script>
+  <script src="lessons/ch05-vlans/01-vlans-why.js"></script>
+  <script src="lessons/ch05-vlans/02-trunks.js"></script>
+  <script src="lessons/ch05-vlans/03-inter-vlan.js"></script>
+  <script src="lessons/ch05-vlans/04-loops.js"></script>
+  <script src="lessons/ch05-vlans/05-rapid-stp.js"></script>
+  <script src="lessons/ch05-vlans/06-etherchannel.js"></script>
+  <script src="lessons/ch05-vlans/07-neighbours.js"></script>
+  <script src="lessons/ch05-vlans/08-fix-vlans.js"></script>
+  <script src="lessons/ch06-wifi/01-radio.js"></script>
+  <script src="lessons/ch06-wifi/02-sharing-air.js"></script>
+  <script src="lessons/ch06-wifi/03-wifi-generations.js"></script>
+  <script src="lessons/ch06-wifi/04-wifi-security.js"></script>
+  <script src="lessons/ch06-wifi/05-many-aps.js"></script>
+  <script src="lessons/ch06-wifi/06-planning.js"></script>
+  <script src="lessons/ch06-wifi/07-fix-wifi.js"></script>
+  <script src="lessons/ch07-ipv4/01-address-mask.js"></script>
+  <script src="lessons/ch07-ipv4/02-near-or-far.js"></script>
+  <script src="lessons/ch07-ipv4/03-subnetting.js"></script>
+  <script src="lessons/ch07-ipv4/04-vlsm.js"></script>
+  <script src="lessons/ch07-ipv4/05-special-addresses.js"></script>
+  <script src="lessons/ch07-ipv4/06-set-address.js"></script>
+  <script src="lessons/ch07-ipv4/07-subnet-drill.js"></script>
+  <script src="lessons/ch08-ipv6/01-why-ipv6.js"></script>
+  <script src="lessons/ch08-ipv6/02-v6-kinds.js"></script>
+  <script src="lessons/ch08-ipv6/03-v6-neighbours.js"></script>
+  <script src="lessons/ch08-ipv6/04-v6-getting.js"></script>
+  <script src="lessons/ch08-ipv6/05-v6-plan.js"></script>
+  <script src="lessons/ch08-ipv6/06-v6-both.js"></script>
+  <script src="lessons/ch09-dhcp-nat-icmp/01-dhcp.js"></script>
+  <script src="lessons/ch09-dhcp-nat-icmp/02-dhcp-relay.js"></script>
+  <script src="lessons/ch09-dhcp-nat-icmp/03-nat.js"></script>
+  <script src="lessons/ch09-dhcp-nat-icmp/04-nat-traversal.js"></script>
+  <script src="lessons/ch09-dhcp-nat-icmp/05-ping-traceroute.js"></script>
+  <script src="lessons/ch09-dhcp-nat-icmp/06-pmtud.js"></script>
+  <script src="lessons/ch09-dhcp-nat-icmp/07-fix-internet.js"></script>
+  <script src="lessons/ch10-routing/01-routing-table.js"></script>
+  <script src="lessons/ch10-routing/02-router-console.js"></script>
+  <script src="lessons/ch10-routing/03-static-routes.js"></script>
+  <script src="lessons/ch10-routing/04-backup-gateway.js"></script>
+  <script src="lessons/ch10-routing/05-dynamic-routing.js"></script>
+  <script src="lessons/ch10-routing/06-fix-routing.js"></script>
+  <script src="lessons/ch11-ospf/01-ospf-map.js"></script>
+  <script src="lessons/ch11-ospf/02-ospf-setup.js"></script>
+  <script src="lessons/ch11-ospf/03-ospf-neighbours.js"></script>
+  <script src="lessons/ch11-ospf/04-ospf-costs.js"></script>
+  <script src="lessons/ch11-ospf/05-fix-ospf.js"></script>
+  <script src="lessons/ch12-bgp/01-internet-map.js"></script>
+  <script src="lessons/ch12-bgp/02-bgp-sessions.js"></script>
+  <script src="lessons/ch12-bgp/03-bgp-paths.js"></script>
+  <script src="lessons/ch12-bgp/04-bgp-incidents.js"></script>
+  <script src="lessons/ch12-bgp/05-bgp-security.js"></script>
+  <script src="lessons/ch12-bgp/06-anycast-cables.js"></script>
+  <script src="lessons/ch12-bgp/07-fix-bgp.js"></script>
+  <script src="lessons/ch13-tcp-udp/01-ports-sockets.js"></script>
+  <script src="lessons/ch13-tcp-udp/02-udp.js"></script>
+  <script src="lessons/ch13-tcp-udp/03-handshake.js"></script>
+  <script src="lessons/ch13-tcp-udp/04-reliable.js"></script>
+  <script src="lessons/ch13-tcp-udp/05-flow-control.js"></script>
+  <script src="lessons/ch13-tcp-udp/06-congestion.js"></script>
+  <script src="lessons/ch13-tcp-udp/07-tcp-states.js"></script>
+  <script src="lessons/ch13-tcp-udp/08-fix-tcp.js"></script>
+  <script src="lessons/ch14-quic/01-why-quic.js"></script>
+  <script src="lessons/ch14-quic/02-quic-inside.js"></script>
+  <script src="lessons/ch14-quic/03-quic-migration.js"></script>
+  <script src="lessons/ch14-quic/04-choosing-transport.js"></script>
+  <script src="lessons/ch15-net-programming/01-tcp-client.js"></script>
+  <script src="lessons/ch15-net-programming/02-tcp-server.js"></script>
+  <script src="lessons/ch15-net-programming/03-framing.js"></script>
+  <script src="lessons/ch15-net-programming/04-udp-retries.js"></script>
+  <script src="lessons/ch15-net-programming/05-many-clients.js"></script>
+  <script src="lessons/ch15-net-programming/06-design-protocol.js"></script>
+  <script src="lessons/ch16-dns/01-name-tree.js"></script>
+  <script src="lessons/ch16-dns/02-dns-lookup.js"></script>
+  <script src="lessons/ch16-dns/03-dns-records.js"></script>
+  <script src="lessons/ch16-dns/04-dig-nslookup.js"></script>
+  <script src="lessons/ch16-dns/05-run-a-zone.js"></script>
+  <script src="lessons/ch16-dns/06-dnssec.js"></script>
+  <script src="lessons/ch16-dns/07-private-dns.js"></script>
+  <script src="lessons/ch16-dns/08-fix-dns.js"></script>
+  <script src="lessons/ch17-tls/01-http-or-https.js"></script>
+  <script src="lessons/ch17-tls/02-tls-tools.js"></script>
+  <script src="lessons/ch17-tls/03-tls-handshake.js"></script>
+  <script src="lessons/ch17-tls/04-certificates.js"></script>
+  <script src="lessons/ch17-tls/05-acme.js"></script>
+  <script src="lessons/ch17-tls/06-modern-tls.js"></script>
+  <script src="lessons/ch17-tls/07-fix-tls.js"></script>
+  <script src="lessons/ch18-http/01-http-1.js"></script>
+  <script src="lessons/ch18-http/02-http-2.js"></script>
+  <script src="lessons/ch18-http/03-http-3.js"></script>
+  <script src="lessons/ch18-http/04-proxies.js"></script>
+  <script src="lessons/ch18-http/05-cdns.js"></script>
+  <script src="lessons/ch18-http/06-long-lived.js"></script>
+  <script src="lessons/ch18-http/07-http-timing.js"></script>
+  <script src="lessons/ch19-services/01-email.js"></script>
+  <script src="lessons/ch19-services/02-email-auth.js"></script>
+  <script src="lessons/ch19-services/03-ssh-files.js"></script>
+  <script src="lessons/ch19-services/04-clocks.js"></script>
+  <script src="lessons/ch19-services/05-voice-video.js"></script>
+  <script src="lessons/ch20-security/01-attack-surface.js"></script>
+  <script src="lessons/ch20-security/02-access-lists.js"></script>
+  <script src="lessons/ch20-security/03-stateful-firewalls.js"></script>
+  <script src="lessons/ch20-security/04-local-attacks.js"></script>
+  <script src="lessons/ch20-security/05-zero-trust.js"></script>
+  <script src="lessons/ch20-security/06-who-may-connect.js"></script>
+  <script src="lessons/ch20-security/07-ddos.js"></script>
+  <script src="lessons/ch20-security/08-watching.js"></script>
+  <script src="lessons/ch20-security/09-fix-rules.js"></script>
+  <script src="lessons/ch21-vpns/01-tunnels.js"></script>
+  <script src="lessons/ch21-vpns/02-ipsec.js"></script>
+  <script src="lessons/ch21-vpns/03-wireguard.js"></script>
+  <script src="lessons/ch21-vpns/04-remote-access.js"></script>
+  <script src="lessons/ch21-vpns/05-fix-vpn.js"></script>
+  <script src="lessons/ch22-wide-areas/01-office-design.js"></script>
+  <script src="lessons/ch22-wide-areas/02-data-centres.js"></script>
+  <script src="lessons/ch22-wide-areas/03-overlays.js"></script>
+  <script src="lessons/ch22-wide-areas/04-connecting-sites.js"></script>
+  <script src="lessons/ch22-wide-areas/05-quality-of-service.js"></script>
+  <script src="lessons/ch22-wide-areas/06-ai-clusters.js"></script>
+  <script src="lessons/ch23-linux-cloud-mobile/01-linux-networking.js"></script>
+  <script src="lessons/ch23-linux-cloud-mobile/02-network-namespaces.js"></script>
+  <script src="lessons/ch23-linux-cloud-mobile/03-kernel-path.js"></script>
+  <script src="lessons/ch23-linux-cloud-mobile/04-under-the-cloud.js"></script>
+  <script src="lessons/ch23-linux-cloud-mobile/05-mobile-networks.js"></script>
+  <script src="lessons/ch23-linux-cloud-mobile/06-satellite-networks.js"></script>
+  <script src="lessons/ch24-running-networks/01-network-records.js"></script>
+  <script src="lessons/ch24-running-networks/02-monitoring.js"></script>
+  <script src="lessons/ch24-running-networks/03-safe-changes.js"></script>
+  <script src="lessons/ch24-running-networks/04-python-automation.js"></script>
+  <script src="lessons/ch24-running-networks/05-ansible-networks.js"></script>
+  <script src="lessons/ch24-running-networks/06-restconf.js"></script>
+  <script src="lessons/ch24-running-networks/07-sdn-controllers.js"></script>
+  <script src="lessons/ch24-running-networks/08-ai-network-ops.js"></script>
+  <script src="lessons/ch25-troubleshooting/01-troubleshooting-method.js"></script>
+  <script src="lessons/ch25-troubleshooting/02-troubleshooting-toolbox.js"></script>
+  <script src="lessons/ch25-troubleshooting/03-troubleshooting-slow.js"></script>
+  <script src="lessons/ch25-troubleshooting/04-troubleshooting-now-and-then.js"></script>
+  <script src="lessons/ch25-troubleshooting/05-not-the-network.js"></script>
+  <script src="lessons/ch25-troubleshooting/06-fix-everything.js"></script>
+  <script src="lessons/ch26-network-capstones/01-capstone-office.js"></script>
+  <script src="lessons/ch26-network-capstones/02-capstone-sites.js"></script>
+  <script src="lessons/ch26-network-capstones/03-capstone-shop.js"></script>
+  <script src="lessons/ch26-network-capstones/04-capstone-lockdown.js"></script>
+  <script src="lessons/ch26-network-capstones/05-capstone-tool.js"></script>
+  <script src="lessons/ch27-network-interviews/01-network-concept-questions.js"></script>
+  <script src="lessons/ch27-network-interviews/02-network-troubleshooting-interviews.js"></script>
+  <script src="lessons/ch27-network-interviews/03-network-design-interviews.js"></script>
+  <script src="lessons/ch27-network-interviews/04-network-certifications.js"></script>
+  <script src="lessons/ch27-network-interviews/05-network-review.js"></script>
+  <script src="lessons/chapters.js"></script>
+  <script src="lessons/final-quiz.js"></script>
+  <!-- lessons:end -->
+
+  <!-- the simulated network: every frame, packet and table is worked out in the page -->
+  <script src="engine/addr.js"></script>
+  <script src="engine/net.js"></script>
+  <script src="engine/stack.js"></script>
+  <script src="engine/tcp.js"></script>
+  <script src="engine/wire.js"></script>
+  <script src="engine/switch.js"></script>
+  <script src="engine/host.js"></script>
+  <script src="engine/apps.js"></script>
+  <script src="engine/ios.js"></script>
+  <script src="engine/features.js"></script>
+  <script src="engine/office.js"></script>
+  <script src="engine/ospf.js"></script>
+  <script src="engine/bgp.js"></script>
+  <script src="engine/shell.js"></script>
+  <script src="engine/tls.js"></script>
+  <script src="engine/dns.js"></script>
+  <script src="engine/quic.js"></script>
+  <script src="engine/linux.js"></script>
+  <script src="engine/http2.js"></script>
+  <script src="engine/crypt.js"></script>
+  <script src="engine/nginx.js"></script>
+  <script src="engine/ssh.js"></script>
+  <script src="engine/mail.js"></script>
+  <script src="engine/time.js"></script>
+  <script src="engine/media.js"></script>
+  <script src="engine/nft.js"></script>
+  <script src="engine/guard.js"></script>
+  <script src="engine/vpn.js"></script>
+  <script src="engine/wan.js"></script>
+  <script src="engine/fabric.js"></script>
+  <script src="engine/pylang.js"></script>
+  <script src="engine/pytypes.js"></script>
+  <script src="engine/pynet.js"></script>
+  <script src="engine/pylib.js"></script>
+  <script src="engine/netns.js"></script>
+  <script src="engine/mgmt.js"></script>
+  <script src="../devops/vendor/js-yaml.js"></script>
+  <script src="engine/auto.js"></script>
+  <script src="engine/doctor.js"></script>
+  <script src="engine/wifi.js"></script>
+  <script src="engine/six.js"></script>
+  <script src="engine/rip.js"></script>
+
+  <script src="../library/vendor/three.min.js"></script>
+  <script src="../visuals/core.js"></script>
+  <script>
+    // the visual toolkits are shared with the Kotlin course, the control panels with DevOps, some moving parts with Dart; the railway is this course's own
+    window.KT_PICS = 'visuals/pics/';
+    window.KT3D_FROM = { layout: 'visuals/sets/', signalroom: 'visuals/sets/', depotyard: 'visuals/sets/', rail: 'visuals/sets/', trains: '../dart/visuals/sets/' };
+    window.KT3D_MORE = ['trains', 'rail'];
+  </script>
+  <script src="../kotlin/visuals/ktinfo.js"></script>
+  <script src="../kotlin/visuals/ktlab.js"></script>
+  <script src="../kotlin/visuals/kt3d.js"></script>
+  <script src="../design-kit/core.js"></script>
+  <script src="../design-kit/exercises.js"></script>
+  <script src="lab.js"></script>
+  <script src="playground.js"></script>
+  <script src="../devops/visuals/harbour.js"></script>
+  <!-- visuals:start -->
+  <script src="visuals/railway.js"></script>
+  <script src="visuals/ch01.js"></script>
+  <script src="visuals/ch02.js"></script>
+  <script src="visuals/ch03.js"></script>
+  <script src="visuals/ch04.js"></script>
+  <script src="visuals/ch05.js"></script>
+  <script src="visuals/ch06.js"></script>
+  <script src="visuals/ch07.js"></script>
+  <script src="visuals/ch08.js"></script>
+  <script src="visuals/ch09.js"></script>
+  <script src="visuals/ch10.js"></script>
+  <script src="visuals/ch11.js"></script>
+  <script src="visuals/ch12.js"></script>
+  <script src="visuals/ch13.js"></script>
+  <script src="visuals/ch14.js"></script>
+  <script src="visuals/ch15.js"></script>
+  <script src="visuals/ch16.js"></script>
+  <script src="visuals/ch17.js"></script>
+  <script src="visuals/ch18.js"></script>
+  <script src="visuals/ch19.js"></script>
+  <script src="visuals/ch20.js"></script>
+  <script src="visuals/ch21.js"></script>
+  <script src="visuals/ch22.js"></script>
+  <script src="visuals/ch23.js"></script>
+  <script src="visuals/ch24.js"></script>
+  <script src="visuals/ch25.js"></script>
+  <script src="visuals/ch26.js"></script>
+  <script src="visuals/ch27.js"></script>
+  <script src="visuals/labs-02.js"></script>
+  <script src="visuals/labs-04.js"></script>
+  <script src="visuals/labs-05.js"></script>
+  <script src="visuals/labs-07.js"></script>
+  <script src="visuals/labs-08.js"></script>
+  <script src="visuals/labs-09.js"></script>
+  <script src="visuals/labs-10.js"></script>
+  <script src="visuals/labs-13.js"></script>
+  <script src="visuals/labs-14.js"></script>
+  <script src="visuals/visuals.js"></script>
+  <!-- visuals:end -->
+  <script src="../app.js"></script>
+</body>
+</html>
