@@ -24,7 +24,7 @@
   }, way), scenes: [
     { tab: 'One key', set: { k1: { vis: 1 }, box: { vis: 1 } }, start: ['One key for both sides', 'Anna can lock the box. But how does Ben open it?'], steps: [
       { t: 'The box travels safely', p: 'Nobody on the way can open it. Neither can Ben.', do: { box: { x: 0, z: 1.9, idle: 'glow' } } },
-      { t: 'Send the key after it?', p: 'It travels on the same line.', do: { box: { x: 3, z: 1.9, idle: '' }, k1: { x: 0, z: 1.9, tone: 'red', idle: 'shake' }, spy: { idle: 'glow' } }, pop: ['red', 'Flow broken: the key was copied', 'Whoever listens now has the key as well. One key is fast, but it can\'t come over the open line.', 0, 'What now?'] }
+      { t: 'Send the key after it?', p: 'It travels on the same line.', do: { box: { x: 3, z: 1.9, idle: '' }, k1: { x: 0, z: 1.9, tone: 'red', idle: 'shake' }, spy: { idle: 'glow' } }, pop: ['red', 'Flow broken: the key was copied', 'Whoever listens now has the key as well. One key is fast, but it can\'t come over the open line.', 1, 'What now?'] }
     ] },
     { tab: 'Agree in public', start: ['Both need the same key', 'And everybody can listen. The solution: mix it on both sides.'], steps: [
       { t: 'Both think up a secret', p: 'Nobody ever tells the other what it is.', do: { k1: { vis: 1, tint: 'teal', tone: 'teal', tag: 'Anna\'s secret' }, k2: { vis: 1, tint: 'persimmon', tone: 'persimmon', tag: 'Ben\'s secret' } } },
@@ -34,11 +34,11 @@
     { tab: 'Sign', set: { priv: { vis: 1 }, box: { vis: 1, x: 3, z: 1.9, tag: 'price list', tint: 'cream' }, pub: { vis: 1, x: -4.4, z: 2.6, tag: 'Ben\'s public key' } }, start: ['Everybody may read it', 'But Anna wants to be sure that it comes from Ben. She already has his public key.'], steps: [
       { t: 'Ben signs', p: 'With the private key. Only he can do that.', do: { priv: { idle: 'glow' }, box: { tag: 'price list, signed', tint: 'plum', tone: 'plum' } } },
       { t: 'Anna checks', p: 'With the public key. The signature fits the text and Ben\'s key.', do: { priv: { idle: '' }, box: { x: -3, z: 1.9, idle: 'glow' }, pub: { idle: 'glow' } } },
-      { t: 'And if somebody changes it?', p: 'The next list is changed on the way: 9 euros instead of 95.', do: { box: { x: -2.2, tag: 'chair: 9 EUR', tint: 'red', tone: 'red', idle: 'shake' }, spy: { idle: 'glow' }, pub: { idle: '' } }, pop: ['red', 'Flow broken: signature doesn\'t fit', 'The thief can change the text, but can\'t sign again, because the private key is missing.', 0, 'Good'] }
+      { t: 'And if somebody changes it?', p: 'The next list is changed on the way: 9 euros instead of 95.', do: { box: { x: -2.2, tag: 'chair: 9 EUR', tint: 'red', tone: 'red', idle: 'shake' }, spy: { idle: 'glow' }, pub: { idle: '' } }, pop: ['red', 'Flow broken: signature doesn\'t fit', 'The thief can change the text, but can\'t sign again, because the private key is missing.', 'close', 'Good'] }
     ] },
     { tab: 'Who are you?', set: { k1: { vis: 1, tag: 'key with the thief' }, spy: { x: 0, z: 0.6, tag: 'the thief in the middle', tint: 'red', tone: 'red' } }, start: ['The thief doesn\'t only listen', 'They sit on the line and pretend to be Ben.'], steps: [
       { t: 'Two secrets', p: 'Anna agrees on a key, but with the thief. The thief agrees on another one with Ben.', do: { k2: { vis: 1, tag: 'key with the thief' }, spy: { idle: 'glow' } } },
-      { t: 'Nobody notices', p: 'The thief opens each box, reads it, and locks it again for the other side.', do: { box: { vis: 1, x: 0.2, z: 2, tag: 'open', tint: 'red', tone: 'red' } }, pop: ['red', 'Flow broken: a stranger in the middle', 'A key exchange alone doesn\'t say with whom. So the server also has to sign, and a certificate says whose key that is.', 0, 'So that is it'] }
+      { t: 'Nobody notices', p: 'The thief opens each box, reads it, and locks it again for the other side.', do: { box: { vis: 1, x: 0.2, z: 2, tag: 'open', tint: 'red', tone: 'red' } }, pop: ['red', 'Flow broken: a stranger in the middle', 'A key exchange alone doesn\'t say with whom. So the server also has to sign, and a certificate says whose key that is.', 'close', 'So that is it'] }
     ] }
   ] });
 
@@ -102,13 +102,13 @@
       { t: 'Come in', p: 'The server knows who is there, before the first request. No password was needed.', do: { cc: { x: 2.8, z: 2.6, idle: '' }, gate: { idle: '', tint: 'moss', tone: 'moss' }, srv: { idle: 'glow' } } }
     ] },
     { tab: 'No card', start: ['A stranger with a browser', 'They know the address, but nothing more.'], steps: [
-      { t: 'Please show your card', p: 'The stranger has none.', do: { a: { tag: 'stranger', tint: 'dark' }, gate: { idle: 'shake' } }, pop: ['red', 'Flow broken: no certificate', 'The entrance stays closed. There isn\'t even a login page where somebody could try out passwords.', 0, 'I see'] }
+      { t: 'Please show your card', p: 'The stranger has none.', do: { a: { tag: 'stranger', tint: 'dark' }, gate: { idle: 'shake' } }, pop: ['red', 'Flow broken: no certificate', 'The entrance stays closed. There isn\'t even a login page where somebody could try out passwords.', 'close', 'I see'] }
     ] },
     { tab: 'A foreign card', set: { cc: { vis: 1, tint: 'plum', tone: 'plum', tag: 'card from elsewhere' } }, start: ['A real card, but from another authority', 'It is valid, only not here.'], steps: [
-      { t: 'The entrance looks at the issuer', p: 'It only accepts cards from Birch\'s authority.', do: { cc: { x: -0.6, idle: 'shake', tone: 'red' }, ca: { idle: 'glow' } }, pop: ['red', 'Flow broken: unknown issuer', 'That is why companies use their own authority for this. A public one would vouch for half the world.', 0, 'I see'] }
+      { t: 'The entrance looks at the issuer', p: 'It only accepts cards from Birch\'s authority.', do: { cc: { x: -0.6, idle: 'shake', tone: 'red' }, ca: { idle: 'glow' } }, pop: ['red', 'Flow broken: unknown issuer', 'That is why companies use their own authority for this. A public one would vouch for half the world.', 'close', 'I see'] }
     ] },
     { tab: 'A lost laptop', set: { cc: { vis: 1, tag: 'valid for 2 years' }, a: { tag: 'stolen laptop', tint: 'dark' } }, start: ['Anna\'s laptop is stolen', 'The card and the key are still on it.'], steps: [
-      { t: 'The thief gets in', p: 'The card is still valid for two years.', do: { cc: { x: 2.8, idle: 'shake', tone: 'red' }, srv: { idle: 'shake' } }, pop: ['red', 'Flow broken: the card still counts', 'Withdraw it, with a list that every server has to look at. Or issue cards that only count for a day.', 0, 'The better way?'] },
+      { t: 'The thief gets in', p: 'The card is still valid for two years.', do: { cc: { x: 2.8, idle: 'shake', tone: 'red' }, srv: { idle: 'shake' } }, pop: ['red', 'Flow broken: the card still counts', 'Withdraw it, with a list that every server has to look at. Or issue cards that only count for a day.', 'next', 'The better way?'] },
       { t: 'Short cards', p: 'Many companies let a program issue a new card every day, or even every hour. After a theft, it simply stops doing so.', do: { cc: { x: -3.4, idle: '', tag: 'valid for 1 day', tint: 'moss', tone: 'moss' }, srv: { idle: '' } } }
     ] }
   ] });

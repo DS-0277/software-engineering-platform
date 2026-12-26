@@ -10,7 +10,7 @@
   }, R.line({ s1: [-3.4, 0.2], e1: [3.3, 0.2], s2: [-3.4, 1.3], e2: [3.3, 1.3], s3: [-3.4, 2.4], e3: [3.3, 2.4] }, [['s1', 'e1', 'persimmon'], ['s2', 'e2', 'mustard'], ['s3', 'e3', 'teal']])), scenes: [
     { tab: 'TCP: one queue', start: ['Three pictures, one queue', 'TCP only sees a single long row.'], steps: [
       { t: 'All three set off', p: 'A in front, then B, then C. All on the same track.', do: { a: { vis: 1, x: 0.6 }, b: { vis: 1, x: -0.8 }, c: { vis: 1, x: -2.2 } } },
-      { t: 'A gets lost', p: 'A router on the way was full and threw it away.', do: { a: { x: 0.4, z: 3.2, rz: 0.6, tag: 'lost', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: everything waits', 'B and C have nothing to do with A. But TCP must not hand over anything as long as something in front is missing.', 0, 'And then?'] },
+      { t: 'A gets lost', p: 'A router on the way was full and threw it away.', do: { a: { x: 0.4, z: 3.2, rz: 0.6, tag: 'lost', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: everything waits', 'B and C have nothing to do with A. But TCP must not hand over anything as long as something in front is missing.', 'next', 'And then?'] },
       { t: 'B and C arrive', p: 'They are there, but the barrier stays down. Anna sees nothing.', do: { a: { idle: '' }, b: { x: 1.1, tag: 'B waits', tone: 'red' }, c: { x: -0.3, tag: 'C waits', tone: 'red' }, gate: { idle: 'shake' } } },
       { t: 'A comes once more', p: 'It took a whole round trip. Only now everything goes through at once.', do: { gate: { idle: '', tag: 'open', tone: 'moss' }, a: { vis: 0 }, d: { vis: 1, x: 2.7, z: 0.2 }, b: { x: 2.7, z: 1.4, tag: 'picture B', tone: 'mustard' }, c: { x: 2.7, z: 2.6, tag: 'picture C', tone: 'teal' }, anna: { idle: 'glow' } } }
     ] },
@@ -54,7 +54,7 @@
     { tab: 'With TCP', start: ['A download over TCP', 'The server has noted the address of the other side.'], steps: [
       { t: 'It is running', p: 'The packets go to the address at home.', do: R.go('w', { x: -0.6, z: 1.3 }, { W: { vis: 1 }, P: { vis: 1, tag: 'to: home', tone: 'persimmon' }, L: { vis: 1 } }) },
       { t: 'Anna leaves the house', p: 'The phone now has another address, from the mobile network.', do: { ph: { x: -0.4, z: 3.3, tag: 'new address', tone: 'lake' } } },
-      { t: 'The packets go to the old place', p: 'Nobody is there any more.', do: Object.assign({ home: { idle: 'shake' } }, R.go('w', { x: -2.4, z: 1 }, { P: { tag: 'nobody here', tone: 'red' } })), pop: ['red', 'Flow broken: the connection is dead', 'Addresses and ports identify a TCP connection. The new address belongs to no connection that the server knows.', 0, 'And then?'] },
+      { t: 'The packets go to the old place', p: 'Nobody is there any more.', do: Object.assign({ home: { idle: 'shake' } }, R.go('w', { x: -2.4, z: 1 }, { P: { tag: 'nobody here', tone: 'red' } })), pop: ['red', 'Flow broken: the connection is dead', 'Addresses and ports identify a TCP connection. The new address belongs to no connection that the server knows.', 'next', 'And then?'] },
       { t: 'All over again', p: 'After a few seconds, the app gives up, connects again and starts from the beginning.', do: Object.assign({ home: { idle: '' }, book: { tag: 'a new customer', tone: 'red', idle: 'glow' } }, R.go('w', { x: 1.6, z: 1.7 }, { P: { tag: 'byte 1 again', tone: 'red' } })) }
     ] },
     { tab: 'With QUIC', set: { key: { vis: 1 }, book: { tag: 'ID 7c41' } }, start: ['The same download over QUIC', 'The server has noted a number instead of the address.'], steps: [

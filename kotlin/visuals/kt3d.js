@@ -14,6 +14,8 @@
  *     ] }]
  *   });
  *
+ * The button of a pop opens another scene (its number), goes one step on ('next') or only closes it ('close').
+ *
  * Actor state: x y z rx ry rz s sx sy sz tint tag tone vis, idle: bob|spin|shake|nod|glow, hop (arc height
  * of a move), wait (0..1, start later). Special actors: 'bot' (arm: [left, right], look, eye), 'glass' (a jar),
  * 'link' (a: actor, b: actor), 'road' and 'line' (a, b: a flat path or a thin line between two actors, no arrow), 'rails' (a, b: a railway line, wagons stand on it at y 0), 'beam'. A part t_x with a part x_kit brings it along untinted. Every step's state is the sum of the steps before it, so any step can
@@ -140,7 +142,7 @@
       pop._p = p; pop.className = 'k3-pop ' + p[0]; pop.innerHTML = '';
       pop.appendChild(el('b', { text: p[1] })); pop.appendChild(el('span', { html: safe(p[2]) }));
       pop.appendChild(el('button', { type: 'button', class: 'x', 'aria-label': 'Close', text: '✕', onclick: function () { popOff = true; pop.hidden = true; } }));
-      if (p[3] !== undefined) pop.appendChild(el('button', { type: 'button', class: 'fix', text: p[4] || 'Show the fix', onclick: function () { open(p[3]); play(true); go(1); } }));
+      if (p[3] !== undefined) pop.appendChild(el('button', { type: 'button', class: 'fix', text: p[4] || 'Show the fix', onclick: function () { if (p[3] === 'close') { popOff = true; pop.hidden = true; return; } if (p[3] === 'next') { go(step + 1); return; } open(p[3]); play(true); go(1); } }));
     }
 
     /* ---- three.js ---- */

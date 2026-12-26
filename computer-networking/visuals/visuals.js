@@ -197,7 +197,7 @@
   // Chapter 23
   v('linux-networking', 'The switch in the workshop is broken', 'linux-roles', 'One box, five jobs', 'The hardware stays the same. Choose a job and see what a packet meets, and which commands make it.');
   v('linux-networking', 'One command for everything: ip', 'ip-words', 'The words of ip', 'Old and new, side by side.');
-  v('network-namespaces', 'A computer with walls', 'rooms-3d', 'Rooms and cables', 'Two rooms, a cable between them, then a switch for many rooms. And what is missing when one of them can\'t get out.');
+  v('network-namespaces', 'A computer with walls', 'linux-rooms-3d', 'Rooms and cables', 'Two rooms, a cable between them, then a switch for many rooms. And what is missing when one of them can\'t get out.');
   v('network-namespaces', 'What "docker run" does', 'docker-by-hand', 'docker run, by hand', 'Go step by step: the command behind each one, and what is still missing until then.');
   v('kernel-path', 'A packet disappears', 'hook-walk', 'Follow the packet', 'Choose a journey and move the packet from station to station.');
   v('kernel-path', 'eBPF: your own program in the kernel', 'ebpf-road', 'From an idea to the kernel', 'What happens to a small program before it may look at packets.');
@@ -241,9 +241,18 @@
   v('fix-everything', 'The night before you begin', 'oncall-card', 'The card for your wallet', 'What professionals look at first, when it is 3 am and the telephone rings.');
   // Chapter 26
   v('capstone-office', 'The job', 'capstone-tour-3d', 'Five jobs, one railway', 'A look ahead at the five projects of this chapter.');
-  v('capstone-office', 'The plan first', 'office-plan', 'The plan on the wall', 'Everything you need for the three stages. Come back here whenever you are unsure.');
+  v('capstone-office', 'The plan first', 'new-office-plan', 'The plan on the wall', 'Everything you need for the three stages. Come back here whenever you are unsure.');
   v('capstone-sites', 'The job', 'sites-map', 'Three sites, four ways', 'Cut a line, and see how packets go then.');
   v('capstone-shop', 'The job', 'shop-parts', 'What happens if it breaks?', 'Tap on a part to make it fail, and see whether the shop survives. First with the simple version, then with the finished one.');
   v('capstone-lockdown', 'The job', 'four-rings', 'Four rings around the accounts', 'The same attack from four starting points. Which ring stops it?');
   v('capstone-tool', 'The job', 'tool-loop', 'Plan, check, repair', 'The tool at work. Change something at the switch, and let it find out.');
+  // Chapter 27
+  v('network-concept-questions', 'The most famous question of all', 'one-click-3d', 'One click, the whole course', 'The famous question as a journey. Each step names the chapter that explains it.');
+  v('network-concept-questions', 'The most famous question of all', 'network-question-deck', 'The question deck', 'Twenty questions that come up again and again. Aloud, against the clock.');
+  v('network-troubleshooting-interviews', 'How it works', 'network-interview-room', 'The interview room', 'Three conversations. After each answer, you see how it goes down.');
+  v('network-design-interviews', 'Ask first', 'design-office-page', 'The answer on one page: an office', '300 people, two floors, a line to the outside.');
+  v('network-design-interviews', 'Ask first', 'design-dc-page', 'The answer on one page: a data centre', '40 racks, much traffic between the servers.');
+  v('network-design-interviews', 'Ask first', 'design-global-page', 'The answer on one page: a service for the world', 'One name, five continents, and one of them fails.');
+  v('network-certifications', 'Is it worth it?', 'network-exam-map', 'Which chapter for which exam?', 'The two best-known exams, their weights, and where this course helps.');
+  v('network-review', 'The whole course in twelve sentences', 'network-gap-finder', 'The gap finder', 'Rate yourself honestly, and get a list with links.');
 })();

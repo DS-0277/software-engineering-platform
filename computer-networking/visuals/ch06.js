@@ -21,7 +21,7 @@
       ] },
       { tab: 'Same channel', set: { r1: { vis: 1 }, r2: { vis: 1 }, nb: { vis: 1 } }, start: ['The neighbour sends too', 'Both access points are on channel 6.'], steps: [
         { t: 'Two at once', p: 'In the middle, both waves arrive with about the same strength.', do: { r3: { vis: 1, s: 5.2 }, q1: { vis: 1 }, q2: { vis: 1 }, q3: { vis: 1, s: 4.4 } } },
-        { t: 'Nobody is understood', p: 'It is like two people reading aloud at the same time. So they have to take turns, and each gets half of the time.', do: { far: { tag: 'half the speed', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: shared channel', 'The signal is strong and the speed is poor. Look at the channel, not at the bars.', 0, 'Change the channel'] },
+        { t: 'Nobody is understood', p: 'It is like two people reading aloud at the same time. So they have to take turns, and each gets half of the time.', do: { far: { tag: 'half the speed', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: shared channel', 'The signal is strong and the speed is poor. Look at the channel, not at the bars.', 'next', 'Change the channel'] },
         { t: 'Channel 1 and channel 11', p: 'Now both can send at the same time. The waves are still there, but the receivers tune them out.', do: { q1: { tint: 'lake' }, q2: { tint: 'lake' }, q3: { tint: 'lake' }, nb: { tag: 'neighbour, channel 11', tone: 'lake' }, ap: { tag: 'channel 1' }, far: { tag: 'full speed', tone: 'moss', idle: 'glow' } } }
       ] }
     ]

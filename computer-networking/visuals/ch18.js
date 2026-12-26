@@ -35,14 +35,14 @@
     { tab: 'HTTP/1.1', start: ['One track, one load at a time', 'The next picture may only leave when the one before it has arrived.'], steps: [
       { t: 'The first picture', p: 'The other five wait.', do: { p0: { x: 0, z: 1.4, idle: 'glow' } } },
       { t: 'Then the second', p: 'And so on. Six pictures, six round trips.', do: { p0: { x: 3.4, z: -0.3, idle: '' }, p1: { x: 0, z: 1.4, idle: 'glow' } } },
-      { t: 'If one takes long', p: 'Picture 2 must first be calculated on the server.', do: { p1: { x: -1.6, idle: 'shake' } }, pop: ['red', 'Flow broken: held up', 'Everything behind it stands still, although the other pictures have long been ready. Browsers open six tracks for that reason.', 0, 'Is there a better way?'] }
+      { t: 'If one takes long', p: 'Picture 2 must first be calculated on the server.', do: { p1: { x: -1.6, idle: 'shake' } }, pop: ['red', 'Flow broken: held up', 'Everything behind it stands still, although the other pictures have long been ready. Browsers open six tracks for that reason.', 1, 'Is there a better way?'] }
     ] },
     { tab: 'HTTP/2', set: { tag: { vis: 1 } }, start: ['Everything on one train', 'Each picture has a number, so the wagons may be mixed.'], steps: [
       { t: 'All leave at once', p: 'One connection, one handshake, six pictures.', do: { p0: { x: -1.9, z: 1.4 }, p1: { x: -1.1, z: 1.4 }, p2: { x: -0.3, z: 1.4 }, p3: { x: 0.5, z: 1.4 }, p4: { x: 1.3, z: 1.4 }, p5: { x: 2.1, z: 1.4 } } },
       { t: 'All arrive together', p: 'The browser sorts them by their number.', do: { p0: { x: 3.3, z: -0.4 }, p1: { x: 3.3, z: 0.2 }, p2: { x: 3.3, z: 0.8 }, p3: { x: 3.3, z: 2.0 }, p4: { x: 3.9, z: 2.0 }, p5: { x: 4.5, z: 2.0 }, me: { idle: 'glow' } } }
     ] },
     { tab: 'A wagon is lost', set: { tag: { vis: 1 }, p0: { x: -1.9, z: 1.4 }, p1: { x: -1.1, z: 1.4 }, p2: { x: -0.3, z: 1.4 }, p3: { x: 0.5, z: 1.4 }, p4: { x: 1.3, z: 1.4 }, p5: { x: 2.1, z: 1.4 } }, start: ['Six pictures on one train', 'Under HTTP/2 lies TCP. It only hands over in the right order.'], steps: [
-      { t: 'One falls off the track', p: 'It is sent again. Until then, TCP holds back everything behind it.', do: { p4: { z: 2.7, rz: 0.4, idle: 'shake' }, p5: { x: 3.4, z: 0.2 }, p3: { idle: 'shake' }, p2: { idle: 'shake' }, p1: { idle: 'shake' }, p0: { idle: 'shake' } }, pop: ['red', 'Flow broken: all have to wait', 'Four pictures have arrived whole. But TCP doesn\'t know anything about pictures, only about one long row of bytes.', 0, 'And with HTTP/3?'] },
+      { t: 'One falls off the track', p: 'It is sent again. Until then, TCP holds back everything behind it.', do: { p4: { z: 2.7, rz: 0.4, idle: 'shake' }, p5: { x: 3.4, z: 0.2 }, p3: { idle: 'shake' }, p2: { idle: 'shake' }, p1: { idle: 'shake' }, p0: { idle: 'shake' } }, pop: ['red', 'Flow broken: all have to wait', 'Four pictures have arrived whole. But TCP doesn\'t know anything about pictures, only about one long row of bytes.', 'next', 'And with HTTP/3?'] },
       { t: 'HTTP/3 knows the pictures', p: 'QUIC hands over the four whole ones at once. Only the lost one comes later.', do: { p0: { x: 3.4, z: 0.8, idle: '' }, p1: { x: 3.4, z: 2.0, idle: '' }, p2: { x: 4.0, z: 2.0, idle: '' }, p3: { x: 4.6, z: 2.0, idle: '' }, p4: { x: 0.5, z: 1.4, rz: 0, idle: 'glow' } } }
     ] }
   ] });
@@ -77,12 +77,12 @@
       { t: '/api goes to the stock', p: 'To the visitor, it looks like a single website.', do: { a1: { idle: '' }, v2: { x: 1.8, z: 0.9 }, a2: { idle: 'glow' } } }
     ] },
     { tab: 'A server fails', set: { v2: { vis: 1 } }, start: ['App 2 has crashed', 'The porter doesn\'t know it yet.'], steps: [
-      { t: 'The request goes nowhere', p: 'It is App 2\'s turn.', do: { a2: { tag: 'App 2, no answer', tone: 'red', tint: 'dark', idle: 'shake' }, v1: { x: 2, z: 0.9, tone: 'red' } }, pop: ['red', 'Flow broken: 502 Bad Gateway', 'Without a second try, every third visitor now gets an error.', 0, 'What does a good porter do?'] },
+      { t: 'The request goes nowhere', p: 'It is App 2\'s turn.', do: { a2: { tag: 'App 2, no answer', tone: 'red', tint: 'dark', idle: 'shake' }, v1: { x: 2, z: 0.9, tone: 'red' } }, pop: ['red', 'Flow broken: 502 Bad Gateway', 'Without a second try, every third visitor now gets an error.', 'next', 'What does a good porter do?'] },
       { t: 'On to the next one', p: 'The porter tries App 3 instead. The visitor only notices a short delay.', do: { a2: { idle: '' }, v1: { x: 2, z: 2.5, tone: 'cream' }, a3: { idle: 'glow' } } },
       { t: 'And leaves App 2 out', p: 'After several failures, it gets nothing for a while. Then the porter tries it carefully once more.', do: { a3: { idle: '' }, v2: { x: 2, z: -0.7 }, a1: { idle: 'glow' }, a2: { tag: 'App 2, left out' } } }
     ] },
     { tab: 'Who is there?', set: { v1: { tag: 'from 198.51.100.10' }, a2: { vis: 0 }, a3: { vis: 0 } }, start: ['Anna\'s request', 'On the envelope stands her address.'], steps: [
-      { t: 'The porter writes a new envelope', p: 'It opens its own connection. Now its own address stands on it.', do: { v1: { x: 1.8, z: -0.6, tag: 'from 203.0.113.80' }, gate: { idle: 'glow' }, a1: { idle: 'bob' } }, pop: ['red', 'Flow broken: who was that?', 'In the log of the app, all visitors have the same address. If it blocks one of them, it blocks all.', 0, 'And the solution?'] },
+      { t: 'The porter writes a new envelope', p: 'It opens its own connection. Now its own address stands on it.', do: { v1: { x: 1.8, z: -0.6, tag: 'from 203.0.113.80' }, gate: { idle: 'glow' }, a1: { idle: 'bob' } }, pop: ['red', 'Flow broken: who was that?', 'In the log of the app, all visitors have the same address. If it blocks one of them, it blocks all.', 'next', 'And the solution?'] },
       { t: 'With a note on it', p: 'X-Forwarded-For: 198.51.100.10. The app may believe it only because it comes from its own porter.', do: { v1: { tag: 'on behalf of ...100.10', tint: 'moss', tone: 'moss' }, gate: { idle: '' }, a1: { idle: 'glow' } } }
     ] }
   ] });

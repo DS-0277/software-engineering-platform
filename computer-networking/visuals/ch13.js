@@ -18,7 +18,7 @@
     ] },
     { tab: 'Nobody there', start: ['A wagon for port 81', 'A typing error, or somebody is just trying it out.'], steps: [
       { t: 'To the station', p: 'The address is right, so it arrives.', do: R.go('w', { x: -1.7, z: 2 }, { W: { vis: 1 }, P: { vis: 1, tag: 'to port 81', tone: 'red' }, L: { vis: 1 } }) },
-      { t: 'No such platform', p: 'No program has opened port 81.', do: { no: { vis: 1, idle: 'shake' }, st: { idle: 'shake' } }, pop: ['red', 'Flow broken: connection refused', 'The server answers with RST: the computer is here, but nobody listens on this port.', 0, 'I see'] },
+      { t: 'No such platform', p: 'No program has opened port 81.', do: { no: { vis: 1, idle: 'shake' }, st: { idle: 'shake' } }, pop: ['red', 'Flow broken: connection refused', 'The server answers with RST: the computer is here, but nobody listens on this port.', 'next', 'I see'] },
       { t: 'Back at once', p: 'Anna knows it immediately. A firewall would simply have kept quiet.', do: Object.assign({ st: { idle: '' }, no: { idle: '' } }, R.go('w', { x: -3.1, z: 2.2 }, { P: { tag: 'refused', tone: 'red' } })) }
     ] }
   ] });
@@ -55,13 +55,13 @@
   }, R.line({ a: [-4.1, 1.2], b: [1.2, 1.6] }, [['a', 'b', 'teal']]), R.train('w', { x: -3, z: 1.9, vis: 0 })), scenes: [
     { tab: 'Slow receiver', start: ['The ramp has four places', 'The sign says: window 4.'], steps: [
       { t: 'Two crates arrive', p: 'The program hasn\'t fetched them yet. Two places are left.', do: Object.assign({ c1: { vis: 1 }, c2: { vis: 1 }, sign: { tag: 'window: 2', tone: 'mustard' } }, R.go('w', { x: 0, z: 2.1 }, { W: { vis: 1 }, P: { vis: 1, tag: 'more data', tone: 'persimmon' }, L: { vis: 1 } })) },
-      { t: 'Two more', p: 'The ramp is full. The ACK says: window 0.', do: Object.assign({ c3: { vis: 1 }, c4: { vis: 1 }, sign: { tag: 'window: 0', tone: 'red', idle: 'shake' } }, R.go('w', { x: -2.6, z: 2 }, { P: { tag: 'must wait', tone: 'red' } })), pop: ['red', 'Flow broken: zero window', 'The sender has to stop. Nothing is lost, and nothing is wrong with the network: the program unloads too slowly.', 0, 'And then?'] },
+      { t: 'Two more', p: 'The ramp is full. The ACK says: window 0.', do: Object.assign({ c3: { vis: 1 }, c4: { vis: 1 }, sign: { tag: 'window: 0', tone: 'red', idle: 'shake' } }, R.go('w', { x: -2.6, z: 2 }, { P: { tag: 'must wait', tone: 'red' } })), pop: ['red', 'Flow broken: zero window', 'The sender has to stop. Nothing is lost, and nothing is wrong with the network: the program unloads too slowly.', 'next', 'And then?'] },
       { t: 'Is there space?', p: 'The sender asks from time to time, with a tiny packet: a window probe.', do: Object.assign({ sign: { idle: '' } }, R.go('w', { x: -0.4, z: 2.1 }, { P: { tag: 'space again?', tone: 'mustard', s: 0.6 } })) },
       { t: 'Three have been unloaded', p: 'The printer reports by itself: window 3. It goes on.', do: Object.assign({ c1: { vis: 0 }, c2: { vis: 0 }, c3: { vis: 0 }, ramp: { idle: 'glow' }, sign: { tag: 'window: 3', tone: 'moss' } }, R.go('w', { x: 0.2, z: 2.1 }, { P: { tag: 'more data', tone: 'persimmon', s: 1 } })) }
     ] },
     { tab: 'Without a window', set: { sign: { vis: 0 } }, start: ['What if nobody counted?', 'The sender drives at full speed.'], steps: [
       { t: 'The ramp fills up', p: 'Four crates, and the next train is already coming.', do: Object.assign({ c1: { vis: 1 }, c2: { vis: 1 }, c3: { vis: 1 }, c4: { vis: 1 } }, R.go('w', { x: 0.2, z: 2.1 }, { W: { vis: 1 }, P: { vis: 1, tag: 'more data', tone: 'persimmon' }, L: { vis: 1 } })) },
-      { t: 'It falls off', p: 'No space, so it is thrown away. Then it has to be sent again.', do: { wP: { x: 0.9, z: 3.1, rz: 0.6, tag: 'thrown away', tone: 'red' } }, pop: ['red', 'Flow broken: data lost', 'With UDP it can really happen like this: if the program doesn\'t read fast enough, datagrams get lost on the receiving computer itself.', 0, 'I see'] }
+      { t: 'It falls off', p: 'No space, so it is thrown away. Then it has to be sent again.', do: { wP: { x: 0.9, z: 3.1, rz: 0.6, tag: 'thrown away', tone: 'red' } }, pop: ['red', 'Flow broken: data lost', 'With UDP it can really happen like this: if the program doesn\'t read fast enough, datagrams get lost on the receiving computer itself.', 'close', 'I see'] }
     ] }
   ] });
 

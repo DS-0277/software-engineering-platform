@@ -16,7 +16,7 @@
     { tab: 'One walk around', start: ['Look at the house from outside', 'What would a stranger try first?'], steps: [
       { t: 'The front door', p: 'The shop. It is open, and it has to be. So look after it: updates, and nothing behind it that isn\'t needed.', do: { look: { vis: 1, x: -2.9, z: 1.9 }, web: { idle: 'glow' } } },
       { t: 'The side entrance', p: 'SSH for the administrators. All day long, programs from all over the world try passwords here.', do: { web: { idle: '' }, look: { x: -0.6, z: 2.6 }, ssh: { idle: 'glow' } } },
-      { t: 'A door that nobody knows', p: 'The database answers as well. It was opened for one test, and stayed open.', do: { ssh: { idle: '' }, look: { x: 1.7, z: 2.6 }, db: { idle: 'shake' } }, pop: ['red', 'Flow broken: open to all', 'Somebody finds this port within minutes. The whole internet is scanned all the time.', 0, 'Further'] },
+      { t: 'A door that nobody knows', p: 'The database answers as well. It was opened for one test, and stayed open.', do: { ssh: { idle: '' }, look: { x: 1.7, z: 2.6 }, db: { idle: 'shake' } }, pop: ['red', 'Flow broken: open to all', 'Somebody finds this port within minutes. The whole internet is scanned all the time.', 'next', 'Further'] },
       { t: 'And a window at the back', p: 'The camera speaks telnet with the password from the box. From here, one gets into the network behind.', do: { db: { idle: '' }, look: { x: 4, z: 1.9 }, cam: { idle: 'shake' } } },
       { t: 'What wasn\'t on the list', p: 'A scan from inside shows a fifth thing: a test shop from 2019. Nobody has updated it since.', do: { cam: { idle: '' }, look: { vis: 0 }, old: { vis: 1, hop: 1, idle: 'glow' } } }
     ] },
@@ -47,16 +47,16 @@
       { t: 'He writes it down', p: 'Anna, port 50412, speaks with the page, port 443.', do: { gate: { idle: '' }, book: { tag: 'Anna:50412 to web:443', idle: 'glow' }, q: { x: 3.4, z: 1.7 } } },
       { t: 'The answer', p: 'No rule permits packets from outside. But the notebook knows this conversation.', do: { q: { x: 1, z: 1.7, tag: 'SYN-ACK' } } },
       { t: 'It passes', p: 'All further packets go through without the rules being read again. That is also fast.', do: { book: { idle: '' }, q: { x: -3.4, z: 1.7 }, anna: { idle: 'glow' } } },
-      { t: 'And a stranger?', p: 'A packet that looks like an answer, but stands in no line of the notebook.', do: { anna: { idle: '' }, bad: { vis: 1, x: 2, z: 2, idle: 'shake' }, gate: { idle: 'glow' } }, pop: ['red', 'Flow broken: not in the notebook', 'New, and from outside. So the rules count: thrown away.', 0, 'Good'] }
+      { t: 'And a stranger?', p: 'A packet that looks like an answer, but stands in no line of the notebook.', do: { anna: { idle: '' }, bad: { vis: 1, x: 2, z: 2, idle: 'shake' }, gate: { idle: 'glow' } }, pop: ['red', 'Flow broken: not in the notebook', 'New, and from outside. So the rules count: thrown away.', 'close', 'Good'] }
     ] },
     { tab: 'Without a memory', set: { book: { vis: 0 }, gate: { tag: 'a simple access list' } }, start: ['The same rule, no notebook', 'Every packet is looked at on its own.'], steps: [
       { t: 'The question gets out', p: 'From inside to outside, allowed.', do: { q: { vis: 1, x: 3.4, z: 1.7 } } },
-      { t: 'The answer comes back', p: 'From outside to inside. For the list, that is a packet like any other.', do: { q: { x: 1, z: 1.7, tag: 'SYN-ACK', idle: 'shake' } }, pop: ['red', 'Flow broken: no rule fits', 'The page never opens, although "outgoing is allowed".', 0, 'And now?'] },
+      { t: 'The answer comes back', p: 'From outside to inside. For the list, that is a packet like any other.', do: { q: { x: 1, z: 1.7, tag: 'SYN-ACK', idle: 'shake' } }, pop: ['red', 'Flow broken: no rule fits', 'The page never opens, although "outgoing is allowed".', 'next', 'And now?'] },
       { t: 'The old way out', p: 'One permits everything that carries an ACK flag. But anybody can set a flag.', do: { q: { x: -3.4, z: 1.7, idle: '' }, bad: { vis: 1, x: -1.4, z: 2.6, tag: 'a stranger with ACK', idle: 'glow' } } }
     ] },
     { tab: 'Notebook full', set: { book: { tag: 'notebook: 262,144 lines' } }, start: ['Even a notebook has an end', 'Somebody sends a flood of new connections.'], steps: [
       { t: 'Every one gets a line', p: 'The gatekeeper writes and writes.', do: { bad: { vis: 1, x: 1.4, z: 1.8, tag: '200,000 SYNs' }, book: { idle: 'shake' } } },
-      { t: 'No line left', p: 'Now Anna wants to open a page.', do: { q: { vis: 1, x: -1.2, z: 1.7, idle: 'shake' } }, pop: ['red', 'Flow broken: table full', 'In the log: nf_conntrack: table full, dropping packet. The firewall itself has become the bottleneck.', 0, 'What helps?'] },
+      { t: 'No line left', p: 'Now Anna wants to open a page.', do: { q: { vis: 1, x: -1.2, z: 1.7, idle: 'shake' } }, pop: ['red', 'Flow broken: table full', 'In the log: nf_conntrack: table full, dropping packet. The firewall itself has become the bottleneck.', 'next', 'What helps?'] },
       { t: 'Limits', p: 'Only so many new connections per second and sender, and shorter times for half-open ones.', do: { bad: { x: 3.6, tag: 'limited' }, book: { idle: '', tag: 'notebook: 900 lines' }, q: { x: 3, z: 1.7, idle: '' } } }
     ] }
   ] });
@@ -79,17 +79,17 @@
   }, R.line({ a: [-4.2, 0.7], s: [0, 0.9], g: [4.2, 0.7], b: [0, 2.5] }, [['a', 's', 'teal'], ['s', 'g', 'lake'], ['s', 'b', 'grey']])), scenes: [
     { tab: '"I am the router"', start: ['ARP believes everybody', 'Anna wants to get to the internet, over 10.0.0.1.'], steps: [
       { t: 'The lie', p: '"10.0.0.1? That\'s me!" Nobody has asked, but Anna\'s laptop writes it down all the same.', do: { lie: { vis: 1, x: -3.4, z: 1.9, tag: '10.0.0.1 is me' }, bad: { idle: 'glow' } } },
-      { t: 'The detour', p: 'Everything that Anna sends to the internet now goes to the stranger first.', do: { lie: { vis: 0 }, l: { vis: 1, x: -0.9, z: 2.9, tag: 'to the internet' } }, pop: ['red', 'Flow broken: somebody in the middle', 'And Anna notices nothing, because the stranger passes everything on.', 0, 'What helps?'] },
+      { t: 'The detour', p: 'Everything that Anna sends to the internet now goes to the stranger first.', do: { lie: { vis: 0 }, l: { vis: 1, x: -0.9, z: 2.9, tag: 'to the internet' } }, pop: ['red', 'Flow broken: somebody in the middle', 'And Anna notices nothing, because the stranger passes everything on.', 'next', 'What helps?'] },
       { t: 'The switch checks', p: 'ARP inspection: at this port, the address 10.0.0.1 was never given out. The lie is thrown away.', do: { l: { x: 3.4, z: 1.5 }, bad: { idle: 'shake' }, sw: { idle: 'glow' }, lie: { vis: 1, x: 0.9, z: 1.9, tag: 'thrown away', tint: 'red', tone: 'red' } } }
     ] },
     { tab: '"Take this address"', set: { gw: { tag: 'router and DHCP' } }, start: ['Who is the DHCP server here?', 'Anna\'s laptop has just been switched on.'], steps: [
       { t: 'The question to all', p: 'DISCOVER: "Is there anybody who can give me an address?" It also reaches the stranger.', do: { l: { vis: 1, x: 0, z: 1.8, tag: 'DISCOVER' } } },
-      { t: 'The faster one wins', p: 'The stranger answers first: "Take this one. The way out leads over me."', do: { l: { vis: 0 }, lie: { vis: 1, x: -3.4, z: 1.9, tag: 'gateway: me' }, anna: { idle: 'shake' } }, pop: ['red', 'Flow broken: false settings', 'False gateway, false DNS server. For the bank, Anna now gets an address that the stranger has chosen.', 0, 'What helps?'] },
+      { t: 'The faster one wins', p: 'The stranger answers first: "Take this one. The way out leads over me."', do: { l: { vis: 0 }, lie: { vis: 1, x: -3.4, z: 1.9, tag: 'gateway: me' }, anna: { idle: 'shake' } }, pop: ['red', 'Flow broken: false settings', 'False gateway, false DNS server. For the bank, Anna now gets an address that the stranger has chosen.', 'next', 'What helps?'] },
       { t: 'DHCP snooping', p: 'Offers may only come from the port of the real server. From everywhere else, the switch throws them away.', do: { anna: { idle: '' }, lie: { x: 0.9, z: 1.9, tag: 'not from this port', tint: 'red', tone: 'red' }, sw: { idle: 'glow' }, gw: { idle: 'glow' } } }
     ] },
     { tab: 'A full table', start: ['The switch has a small memory', 'It remembers which address is at which port.'], steps: [
       { t: 'Thousands of false addresses', p: 'The stranger sends frames with new senders all the time.', do: { lie: { vis: 1, x: 0.9, z: 1.9, tag: 'a new address, again' }, sw: { idle: 'shake', tag: 'table: full' } } },
-      { t: 'Everything to everybody', p: 'The switch no longer finds anybody in its table. So it sends Anna\'s frames to all ports.', do: { lie: { vis: 0 }, l: { vis: 1, x: -0.9, z: 2.9, tag: 'for the router' } }, pop: ['red', 'Flow broken: the switch is now a hub', 'The stranger can read what isn\'t meant for them.', 0, 'What helps?'] },
+      { t: 'Everything to everybody', p: 'The switch no longer finds anybody in its table. So it sends Anna\'s frames to all ports.', do: { lie: { vis: 0 }, l: { vis: 1, x: -0.9, z: 2.9, tag: 'for the router' } }, pop: ['red', 'Flow broken: the switch is now a hub', 'The stranger can read what isn\'t meant for them.', 'next', 'What helps?'] },
       { t: 'Port security', p: 'At most two addresses at this port. The third one is thrown away, or the port switches itself off.', do: { l: { x: 3.4, z: 1.5 }, sw: { idle: 'glow', tag: 'the switch' }, bad: { idle: 'shake', tag: 'cut off' } } }
     ] }
   ] });
@@ -101,7 +101,7 @@
     { tab: 'One hall', start: ['A flat network', 'All computers stand in one large hall.'], steps: [
       { t: 'One wrong click', p: 'At the reception, malware is now running.', do: { bug: { vis: 1 }, desk: { idle: 'shake' } } },
       { t: 'Next to the files', p: 'Nothing stands in the way. It finds the file server within seconds.', do: { bug: { x: -1.3, z: 0.7 }, files: { idle: 'shake', tint: 'red', tone: 'red' } } },
-      { t: 'And on', p: 'Payment, backups, everything.', do: { bug: { x: 3.9, z: 0.7 }, pay: { idle: 'shake', tint: 'red', tone: 'red' }, back: { idle: 'shake', tint: 'red', tone: 'red' } }, pop: ['red', 'Flow broken: everything encrypted', 'From one click to a ransom note, often in a single day.', 0, 'And with walls?'] }
+      { t: 'And on', p: 'Payment, backups, everything.', do: { bug: { x: 3.9, z: 0.7 }, pay: { idle: 'shake', tint: 'red', tone: 'red' }, back: { idle: 'shake', tint: 'red', tone: 'red' } }, pop: ['red', 'Flow broken: everything encrypted', 'From one click to a ransom note, often in a single day.', 1, 'And with walls?'] }
     ] },
     { tab: 'Several rooms', set: { w1: { vis: 1 }, w2: { vis: 1 }, w3: { vis: 1 } }, start: ['The same company, with walls', 'Every door only lets through what is needed.'], steps: [
       { t: 'The same click', p: 'Malware at the reception.', do: { bug: { vis: 1 }, desk: { idle: 'shake' } } },
@@ -144,7 +144,7 @@
     { tab: 'The flood', set: { b1: { vis: 1 }, b2: { vis: 1 } }, start: ['A thousand hired devices', 'Nobody wants to get in. They only want the shop to be full.'], steps: [
       { t: 'An ordinary order', p: 'It gets through without trouble.', do: { o: { vis: 1, x: 4.2, z: 1.9 }, shop: { idle: 'glow' } } },
       { t: 'On command', p: 'All devices send at once, 30 Gbit/s in total.', do: { o: { vis: 0, x: -3.6, z: 0.9 }, shop: { idle: '' }, b1: { idle: 'shake' }, b2: { idle: 'shake' }, f1: { vis: 1 }, f2: { vis: 1 } } },
-      { t: 'The line is full', p: 'Between the provider and the firewall, only 1 Gbit/s fits. 29 of 30 parts are lost here, and the order with them.', do: { f1: { x: 0.8, z: 1.6 }, f2: { x: 1.4, z: 2.2 }, o: { vis: 1, x: -1.4, z: 1.7, idle: 'shake' } }, pop: ['red', 'Flow broken: the line is full', 'The firewall works perfectly. It just gets nothing sensible to see any more.', 0, 'What helps?'] },
+      { t: 'The line is full', p: 'Between the provider and the firewall, only 1 Gbit/s fits. 29 of 30 parts are lost here, and the order with them.', do: { f1: { x: 0.8, z: 1.6 }, f2: { x: 1.4, z: 2.2 }, o: { vis: 1, x: -1.4, z: 1.7, idle: 'shake' } }, pop: ['red', 'Flow broken: the line is full', 'The firewall works perfectly. It just gets nothing sensible to see any more.', 'next', 'What helps?'] },
       { t: 'Stop it before the line', p: 'Only somebody who stands in front of the narrow place can help.', do: { fw: { idle: 'shake' }, isp: { idle: 'glow' } } }
     ] },
     { tab: 'With a cleaning centre', set: { b1: { vis: 1, idle: 'shake' }, b2: { vis: 1, idle: 'shake' }, wash: { vis: 1 } }, start: ['The same flood', 'This time, the way leads through a cleaning centre.'], steps: [
@@ -154,7 +154,7 @@
     ] },
     { tab: 'SYN flood', set: { b1: { vis: 1 }, shop: { tag: 'waiting list: 0 of 128' } }, start: ['Small packets, great effect', 'The line isn\'t full. The list is.'], steps: [
       { t: 'SYN, and then nothing', p: 'Every SYN has another false sender. The server reserves a place for each of them and waits.', do: { b1: { idle: 'shake' }, f1: { vis: 1, x: 3.4, z: 2, tag: 'SYN, SYN, SYN' }, shop: { tag: 'waiting list: 128 of 128', idle: 'shake' } } },
-      { t: 'No place left', p: 'The genuine customer knocks.', do: { o: { vis: 1, x: 3, z: 1.7, tag: 'a real SYN', idle: 'shake' } }, pop: ['red', 'Flow broken: list full', 'The processor is bored, the line is empty, and still nobody gets in.', 0, 'What helps?'] },
+      { t: 'No place left', p: 'The genuine customer knocks.', do: { o: { vis: 1, x: 3, z: 1.7, tag: 'a real SYN', idle: 'shake' } }, pop: ['red', 'Flow broken: list full', 'The processor is bored, the line is empty, and still nobody gets in.', 'next', 'What helps?'] },
       { t: 'SYN cookies', p: 'The server no longer writes anything down. It hides the data in its sequence number. Only those who answer get a place.', do: { shop: { tag: 'no list needed', idle: 'glow' }, o: { x: 4.2, z: 1.9, idle: '', tag: 'order' } } }
     ] }
   ] });

@@ -28,7 +28,7 @@
       ] },
       { tab: 'Ben moves away', set: { board: { tag: 'A: port 1, B: port 2', tone: 'teal' }, prn: { vis: 0 }, ben: { x: 4.1, z: 3.6 } }, start: ['Ben sits at another desk', 'His laptop now hangs on port 4. He hasn\'t sent anything yet.'], steps: [
         { t: 'The table is out of date', p: 'The switch still believes: B is at port 2.', do: R.go('w', { vis: 1, x: 0, z: 1.4 }, { P: { tag: 'A to B', tone: 'teal' } }) },
-        { t: 'Sent to an empty desk', p: 'The frame goes out of port 2, where nobody sits any more.', do: Object.assign(R.go('w', { x: 4.3, z: 0.25, idle: 'shake' }), { board: { tone: 'red' } }), pop: ['red', 'Flow broken: old entry', 'Until the entry is five minutes old, or Ben sends something himself, his frames go to the wrong place.', 0, 'Ben sends something'] },
+        { t: 'Sent to an empty desk', p: 'The frame goes out of port 2, where nobody sits any more.', do: Object.assign(R.go('w', { x: 4.3, z: 0.25, idle: 'shake' }), { board: { tone: 'red' } }), pop: ['red', 'Flow broken: old entry', 'Until the entry is five minutes old, or Ben sends something himself, his frames go to the wrong place.', 'next', 'Ben sends something'] },
         { t: 'One frame from Ben is enough', p: 'The sender B appears at port 4, and the switch corrects the table at once.', do: Object.assign(R.go('w', { x: 1.6, z: 2.5, idle: '' }, { P: { tag: 'B to A' } }), { board: { tag: 'A: port 1, B: port 4', tone: 'teal', idle: 'glow' } }) }
       ] }
     ]
@@ -51,11 +51,11 @@
       ] },
       { tab: 'Nobody answers', start: ['A packet for 192.168.1.99', 'Nobody in this network has that address.'], steps: [
         { t: 'The same question', p: 'Who has 192.168.1.99?', do: { crate: { vis: 1, tag: 'to 192.168.1.99', tone: 'teal' }, q0: { vis: 1, x: 4.3, z: 0.25, tag: 'who has .99?', tone: 'mustard' }, q1: { vis: 1, x: -3, z: 3.4 }, q2: { vis: 1, x: 3, z: 3.4 } } },
-        { t: 'Silence', p: 'After three tries, the computer gives up.', do: { q0: { vis: 0 }, q1: { vis: 0 }, q2: { vis: 0 }, crate: { idle: 'shake', tint: 'red' }, book: { tag: '.99 FAILED', tone: 'red' } }, pop: ['red', 'Flow broken: destination host unreachable', 'This message comes from Anna\'s own computer. The packet has never left it.', 0, 'Close'] }
+        { t: 'Silence', p: 'After three tries, the computer gives up.', do: { q0: { vis: 0 }, q1: { vis: 0 }, q2: { vis: 0 }, crate: { idle: 'shake', tint: 'red' }, book: { tag: '.99 FAILED', tone: 'red' } }, pop: ['red', 'Flow broken: destination host unreachable', 'This message comes from Anna\'s own computer. The packet has never left it.', 'close', 'Close'] }
       ] },
       { tab: 'An old entry', set: { book: { tag: '.11 is at …:99:99', tone: 'red' } }, start: ['Ben got a new laptop', 'The same IP address, but another network card. Anna\'s cache still knows the old one.'], steps: [
         { t: 'No question', p: 'The cache has an answer, so nobody asks.', do: { crate: { vis: 1, tag: 'to 192.168.1.11', tone: 'teal', x: -2.4, z: 0.8 } } },
-        { t: 'A plate that fits nobody', p: 'The switch doesn\'t know the old address and floods the frame. Nobody takes it, not even Ben.', do: { crate: { x: 4, z: 0.4, tint: 'red', idle: 'shake' }, ben: { idle: 'shake' } }, pop: ['red', 'Flow broken: stale ARP entry', 'The IP address is right, the MAC address isn\'t. The new card throws the frame away.', 0, 'Delete the entry'] },
+        { t: 'A plate that fits nobody', p: 'The switch doesn\'t know the old address and floods the frame. Nobody takes it, not even Ben.', do: { crate: { x: 4, z: 0.4, tint: 'red', idle: 'shake' }, ben: { idle: 'shake' } }, pop: ['red', 'Flow broken: stale ARP entry', 'The IP address is right, the MAC address isn\'t. The new card throws the frame away.', 'next', 'Delete the entry'] },
         { t: 'Ask again', p: 'As soon as the entry is deleted or expires, the computer asks again and gets the new address.', do: { crate: { x: 4.2, z: 0.3, tint: 'teal', idle: '' }, book: { tag: '.11 is at …:20:01', tone: 'moss', idle: 'glow' }, ben: { idle: 'glow' } } }
       ] }
     ]

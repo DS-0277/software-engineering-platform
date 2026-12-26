@@ -21,17 +21,17 @@
       { t: 'Ben reads', p: 'IMAP shows him the letter. The original stays on the server, also for his laptop.', do: { box: { idle: '' }, ben: { idle: 'glow' } } }
     ] },
     { tab: 'No such person', set: { l: { x: -1.6, z: 1.7, tag: 'to bne@oak' } }, start: ['A slip of the finger', 'The address says bne in place of ben.'], steps: [
-      { t: 'The server is found', p: 'The part after the @ is right, so the letter comes this far.', do: { l: { x: 1.1, z: 1.7 }, inn: { idle: 'shake' } }, pop: ['red', 'Flow broken: 550 User unknown', 'A 5 at the front means: final. Trying again is pointless.', 0, 'And then?'] },
+      { t: 'The server is found', p: 'The part after the @ is right, so the letter comes this far.', do: { l: { x: 1.1, z: 1.7 }, inn: { idle: 'shake' } }, pop: ['red', 'Flow broken: 550 User unknown', 'A 5 at the front means: final. Trying again is pointless.', 'next', 'And then?'] },
       { t: 'Back to the sender', p: 'Anna\'s own server writes her a letter: Undelivered Mail Returned to Sender.', do: { inn: { idle: '' }, l: { x: -4.2, z: 1.9, tag: 'undeliverable', tint: 'rose', tone: 'rose' } } }
     ] },
     { tab: 'Server away', set: { l: { x: -1.6, z: 1.7 }, inn: { tint: 'dark', tag: 'mail.oak, switched off' } }, start: ['Oak rebuilds its server', 'It will be gone for two hours.'], steps: [
-      { t: 'Nobody opens', p: 'The connection to port 25 doesn\'t come about.', do: { l: { x: 0.2, z: 1.7, idle: 'shake' } }, pop: ['red', 'Flow broken: deferred', 'But nothing is lost. The letter goes back into the queue.', 0, 'How long does it wait?'] },
+      { t: 'Nobody opens', p: 'The connection to port 25 doesn\'t come about.', do: { l: { x: 0.2, z: 1.7, idle: 'shake' } }, pop: ['red', 'Flow broken: deferred', 'But nothing is lost. The letter goes back into the queue.', 'next', 'How long does it wait?'] },
       { t: 'In the queue', p: 'The server tries again after a few minutes, then less and less often, for up to five days.', do: { l: { x: -1.6, z: 1.7, idle: '', tag: 'waiting' } } },
       { t: 'Two hours later', p: 'On the next try, the door is open. Ben only notices that the letter is late.', do: { inn: { tint: 'lake', tag: 'mail.oak', idle: 'glow' }, l: { x: 1.6, z: 2.1, y: 0.75, tag: 'to ben@oak' } } }
     ] },
     { tab: 'Open to all', set: { thief: { vis: 1 }, anna: { vis: 0 }, l: { x: -4.3, z: 1.7, tag: 'spam to everybody', tint: 'dark', tone: 'dark' } }, start: ['A server that asks nobody', 'It carries letters from anybody to anybody: an open relay.'], steps: [
       { t: 'A stranger hands in', p: 'A hundred thousand letters. The server accepts them all.', do: { l: { x: -1.6 }, out: { idle: 'shake' } } },
-      { t: 'In the name of Birch', p: 'For the rest of the world, the spam comes from the server of Birch.', do: { l: { x: 1.1 }, out: { idle: '' } }, pop: ['red', 'Flow broken: on the blocklist', 'By the evening, nobody takes mail from this server any more, not even the genuine ones.', 0, 'What is right?'] },
+      { t: 'In the name of Birch', p: 'For the rest of the world, the spam comes from the server of Birch.', do: { l: { x: 1.1 }, out: { idle: '' } }, pop: ['red', 'Flow broken: on the blocklist', 'By the evening, nobody takes mail from this server any more, not even the genuine ones.', 'next', 'What is right?'] },
       { t: 'Only for its own people', p: 'For strangers, a server only takes letters to its own domain. For everything else, it asks for a password: 554 Relay access denied.', do: { l: { x: -3.2, idle: 'shake' }, out: { idle: 'glow' } } }
     ] }
   ] });
@@ -80,7 +80,7 @@
       { t: 'In the log of the server', p: 'Order received at 08:00:12. So the network needed 31 seconds?', do: { c1: { idle: '' }, c2: { idle: 'shake' } }, pop: ['red', 'Flow broken: logs without value', 'In truth, it was half a second. With clocks that differ, nobody can find out what happened first.', 0, 'So set them'] }
     ] },
     { tab: 'Two sources', set: { s1: { vis: 0 }, sat: { vis: 0 }, s2: { tag: 'one source: 08:00:00' }, liar: { vis: 1 }, c1: { vis: 0 } }, start: ['Two clocks, two times', 'The server asks both.'], steps: [
-      { t: 'Which one is right?', p: 'One says 8 o\'clock, the other 9:14. There is no way to know.', do: { c2: { idle: 'shake' }, liar: { idle: 'glow' } }, pop: ['red', 'Flow broken: no majority', 'Two sources are the worst number of all.', 0, 'And three?'] },
+      { t: 'Which one is right?', p: 'One says 8 o\'clock, the other 9:14. There is no way to know.', do: { c2: { idle: 'shake' }, liar: { idle: 'glow' } }, pop: ['red', 'Flow broken: no majority', 'Two sources are the worst number of all.', 'next', 'And three?'] },
       { t: 'A third source', p: 'Two agree. The false one is outvoted and marked with an x.', do: { third: { vis: 1, hop: 1 }, liar: { idle: '', tint: 'red', tone: 'red', tag: 'outvoted: 09:14:00' }, c2: { idle: 'glow', tag: 'server: 08:00:00' } } }
     ] }
   ] });

@@ -79,7 +79,7 @@
     { tab: 'One after the other', start: ['One clerk', 'He serves one customer until the end, then the next one.'], steps: [
       { t: 'Three customers come', p: 'All three connections stand. The system lines them up.', do: { a: { vis: 1, x: -1.6, z: 0.1 }, b: { vis: 1, x: -2, z: 1.4 }, c: { vis: 1, x: -2.4, z: 2.7 } } },
       { t: 'Anna is served', p: 'The clerk waits for her question.', do: { a: { x: 2.6, z: 1.7 }, k1: { idle: 'glow' } } },
-      { t: 'Anna says nothing', p: 'She is looking for her purse. The clerk stands in recv and waits.', do: { a: { tag: 'one moment', tone: 'red', idle: 'shake' }, k1: { idle: '', tag: 'waits in recv', tone: 'red' }, b: { tag: 'Ben waits' }, c: { tag: 'Lena waits' } }, pop: ['red', 'Flow broken: everybody waits', 'One silent customer blocks the whole server. Ben and Lena get no answer until their time is up.', 0, 'And then?'] },
+      { t: 'Anna says nothing', p: 'She is looking for her purse. The clerk stands in recv and waits.', do: { a: { tag: 'one moment', tone: 'red', idle: 'shake' }, k1: { idle: '', tag: 'waits in recv', tone: 'red' }, b: { tag: 'Ben waits' }, c: { tag: 'Lena waits' } }, pop: ['red', 'Flow broken: everybody waits', 'One silent customer blocks the whole server. Ben and Lena get no answer until their time is up.', 'next', 'And then?'] },
       { t: 'Ben and Lena leave', p: 'Their programs report a TimeoutError, although the server is running.', do: { a: { idle: '' }, b: { x: -4.2, z: 2.2, tag: 'TimeoutError', tone: 'red' }, c: { x: -3.4, z: 3.4, tag: 'TimeoutError', tone: 'red' } } }
     ] },
     { tab: 'A clerk for each', set: { k2: { vis: 1 }, k3: { vis: 1 } }, start: ['Threads', 'Whoever comes in gets a clerk of their own.'], steps: [

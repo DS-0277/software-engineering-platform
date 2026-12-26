@@ -31,13 +31,13 @@
   ] });
 
   /* ---------------------------------------------------------------- rooms and cables */
-  KT3D.lab('rooms-3d', { set: 'layout', view: V, actors: Object.assign({
+  KT3D.lab('linux-rooms-3d', { set: 'layout', view: V, actors: Object.assign({
     red: R.at('t_cottage', -3.9, 1.5, 'red', 'room red, 10.7.0.2', ['A network namespace', 'Own cards, own addresses, own routes, own firewall.'], { s: 0.95 }), blue: R.at('t_cottage', 3.9, 1.5, 'lake', 'room blue, 10.7.0.3', ['Another namespace', 'It can\'t see anything of the red one.'], { s: 0.95 }),
     third: R.at('t_cottage', 0, 3.0, 'moss', 'room web, 10.7.0.4', ['A third room', 'It gets a cable to the bridge as well.'], { s: 0.7, vis: 0 }), sw: R.at('t_yard', 0, 0.9, 'mustard', 'br0', ['A bridge', 'A switch made of software, in the main room.'], { vis: 0, s: 0.9 }), out: R.at('t_gate', 0, -1.1, 'teal', 'eth0, to the world', ['The real card', 'The only one in this computer that a real cable is plugged into.'], { vis: 0, s: 0.8 }),
     p: R.at('t_crate', -2.9, 1.9, 'persimmon', 'ping', ['A packet', 'It only knows what its own room knows.'], { vis: 0, s: 0.8 }), q: R.at('t_crate', 2.9, 1.9, 'plum', 'also port 80', null, { vis: 0, s: 0.8 })
   }, R.line({ k1: [-3.3, 1.9], k2: [3.3, 1.9], k3: [0, 1.4], k4: [0, 2.8], k5: [0, 0.6], k6: [0, -0.9] }, [['k1', 'k2', 'persimmon'], ['k1', 'k3', 'mustard'], ['k3', 'k2', 'mustard'], ['k3', 'k4', 'mustard'], ['k5', 'k6', 'teal']])), scenes: [
     { tab: 'One cable', set: { track_k1_k2: { vis: 0 }, track_k1_k3: { vis: 0 }, track_k3_k2: { vis: 0 }, track_k3_k4: { vis: 0 }, track_k5_k6: { vis: 0 } }, start: ['Two empty rooms', 'ip netns add red, ip netns add blue. Each has only the card lo.'], steps: [
-      { t: 'No cable, no answer', p: 'Red wants to reach blue. But there is no way out of the room.', do: { p: { vis: 1, idle: 'shake' } }, pop: ['red', 'Flow broken: Network is unreachable', 'They are in the same computer, and still they are strangers.', 0, 'Lay a cable'] },
+      { t: 'No cable, no answer', p: 'Red wants to reach blue. But there is no way out of the room.', do: { p: { vis: 1, idle: 'shake' } }, pop: ['red', 'Flow broken: Network is unreachable', 'They are in the same computer, and still they are strangers.', 'next', 'Lay a cable'] },
       { t: 'A veth pair', p: 'One cable, two ends. One is put into each room.', do: { p: { idle: '' }, track_k1_k2: { vis: 1 } } },
       { t: 'Address and up', p: 'Both ends need an address and must be switched on.', do: { red: { idle: 'glow' }, blue: { idle: 'glow' } } },
       { t: 'It works', p: 'What goes in on the left comes out on the right.', do: { red: { idle: '' }, blue: { idle: '' }, p: { x: 2.8, hop: 1 } } }
@@ -50,7 +50,7 @@
     ] },
     { tab: 'Out into the world', set: { sw: { vis: 1 }, out: { vis: 1 }, blue: { vis: 0 }, track_k1_k2: { vis: 0 }, track_k3_k2: { vis: 0 }, track_k3_k4: { vis: 0 } }, start: ['Red wants to go outside', 'It has a default route to br0. The computer passes packets on.'], steps: [
       { t: 'Up to the real card', p: 'The packet carries the sender 10.7.0.2, an address that only exists inside this computer.', do: { p: { vis: 1, x: 0.2, z: 0.4, tag: 'from 10.7.0.2' } } },
-      { t: 'It gets out', p: 'It even arrives. But the answer is addressed to 10.7.0.2, and nobody out there knows where that is.', do: { p: { x: 0.2, z: -0.6, idle: 'shake', tone: 'red' } }, pop: ['red', 'Flow broken: no way back', 'The packet got there. Its sender address is worth nothing outside.', 0, 'What is missing?'] },
+      { t: 'It gets out', p: 'It even arrives. But the answer is addressed to 10.7.0.2, and nobody out there knows where that is.', do: { p: { x: 0.2, z: -0.6, idle: 'shake', tone: 'red' } }, pop: ['red', 'Flow broken: no way back', 'The packet got there. Its sender address is worth nothing outside.', 'next', 'What is missing?'] },
       { t: 'Masquerade', p: 'nftables writes the address of the computer over it, and remembers the connection.', do: { out: { idle: 'glow' }, p: { idle: '', tag: 'from 192.168.10.5', tone: 'moss' } } },
       { t: 'And back', p: 'The answer comes to the computer, is translated back, and lands in the room.', do: { out: { idle: '' }, p: { x: -2.9, z: 1.9, tag: 'to 10.7.0.2', hop: 1 } } }
     ] },
@@ -112,10 +112,10 @@
     { tab: 'Somebody calls out', set: { p: { tag: 'who has 10.0.0.2?', x: -4.1 }, w: { vis: 0 } }, start: ['An ARP question', 'In an office, it would go to everybody.'], steps: [
       { t: 'Who has 10.0.0.2?', p: 'The machine calls out to its whole network.', do: { p: { vis: 1, idle: 'bob' }, a1: { idle: 'glow' } } },
       { t: 'It doesn\'t leave the server', p: 'The software switch answers itself, from the directory. Not a single packet goes into the hall.', do: { p: { idle: '', tag: 'I know: go ahead', tone: 'moss' }, dir: { idle: 'glow' } } },
-      { t: 'Other calls are for nothing', p: 'A program looks for its partners by broadcast. There is no answer for that in the directory.', do: { dir: { idle: '' }, p: { tag: 'is anybody there?', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: nobody hears you', 'A cloud network carries no broadcast. Give the program a list of names instead.', 0, 'Good to know'] }
+      { t: 'Other calls are for nothing', p: 'A program looks for its partners by broadcast. There is no answer for that in the directory.', do: { dir: { idle: '' }, p: { tag: 'is anybody there?', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: nobody hears you', 'A cloud network carries no broadcast. Give the program a list of names instead.', 'close', 'Good to know'] }
     ] },
     { tab: 'An address moved by hand', set: { p: { tag: 'to 10.0.0.99' }, a2: { tag: 'A: 10.0.0.2 and .99' } }, start: ['Tom has added 10.0.0.99', 'By hand, on the machine itself. In the office, that would work.'], steps: [
-      { t: 'A look into the directory', p: 'Network A, 10.0.0.99: unknown.', do: { p: { vis: 1 }, dir: { idle: 'shake' } }, pop: ['red', 'Flow broken: unknown address', 'The directory only knows what was set up at the provider.', 0, 'So, over there'] },
+      { t: 'A look into the directory', p: 'Network A, 10.0.0.99: unknown.', do: { p: { vis: 1 }, dir: { idle: 'shake' } }, pop: ['red', 'Flow broken: unknown address', 'The directory only knows what was set up at the provider.', 'next', 'So, over there'] },
       { t: 'Set up at the provider', p: 'The address is assigned to the machine on the website, or by a command. Then the directory knows it.', do: { dir: { idle: 'glow' }, n: { vis: 1, x: 0, z: 0.3, tag: '.99 is on server 2', tone: 'plum' } } },
       { t: 'Now it arrives', p: 'This is also how a spare machine takes over an address in the cloud: with a call to the provider, not with ARP.', do: { dir: { idle: '' }, w: { vis: 1, x: 2.7 }, p: { x: 4.1, z: 1.6, hop: 1 }, a2: { idle: 'glow' } } }
     ] }
@@ -143,13 +143,13 @@
       { t: 'And so on', p: 'At mast 3 the same happens again, all the way to the terminus.', do: { core: { idle: '' }, ph: { x: 3.1 }, p: { x: 3.6 }, track_k2_k0: { vis: 0 }, track_k3_k0: { vis: 1 } } }
     ] },
     { tab: 'A gap', set: { m2: { tint: 'dark', tone: 'dark', tag: 'mast 2, no power' }, track_k2_k0: { vis: 0 }, track_k3_k0: { vis: 0 }, track_kh_k0: { vis: 0 } }, start: ['Mast 2 has failed', 'The train doesn\'t know that.'], steps: [
-      { t: 'Out of the cell', p: 'Mast 1 gets weaker and weaker, and there is nobody to hand over to.', do: { ph: { x: -0.2, idle: 'shake' }, m1: { idle: 'shake' } }, pop: ['red', 'Flow broken: no signal', 'The call breaks off after a few seconds.', 0, 'Travel on'] },
+      { t: 'Out of the cell', p: 'Mast 1 gets weaker and weaker, and there is nobody to hand over to.', do: { ph: { x: -0.2, idle: 'shake' }, m1: { idle: 'shake' } }, pop: ['red', 'Flow broken: no signal', 'The call breaks off after a few seconds.', 'next', 'Travel on'] },
       { t: 'Another mast, a new start', p: 'The phone looks for a mast. The core still has its address in store, so many apps carry on after a moment.', do: { ph: { x: 3.1, idle: '' }, m1: { idle: '' }, track_k1_k0: { vis: 0 }, track_k3_k0: { vis: 1 }, m3: { idle: 'glow' }, p: { vis: 1, x: 3.6 } } }
     ] },
     { tab: 'Abroad', set: { home: { vis: 1 }, core: { tag: 'network in Lisbon' }, web: { tag: 'museum in Lisbon' }, m1: { vis: 0 }, m2: { vis: 0 }, m3: { tag: 'mast in Lisbon' }, ph: { x: 2.6 }, track_k2_k0: { vis: 0 }, track_k1_k0: { vis: 0 } }, start: ['Dan is in Lisbon', 'His SIM belongs to an operator at home.'], steps: [
       { t: 'Who are you?', p: 'The foreign network can\'t check the SIM itself. It asks at home, and the home network vouches for Dan.', do: { home: { idle: 'glow' }, m3: { idle: 'glow' } } },
       { t: 'Then the packets go home', p: 'The tunnel leads to the UPF of the home operator, thousands of kilometres away.', do: { m3: { idle: '' }, p: { vis: 1, x: -3.9, z: -0.6, tag: 'to the museum' } } },
-      { t: 'And all the way back', p: 'The museum is two streets away. The packet has crossed Europe twice.', do: { home: { idle: '' }, p: { x: 1.8, z: -0.6, idle: 'shake' } }, pop: ['red', 'Slow: the long way home', '160 ms instead of 20. Nothing is broken, it is only far.', 0, 'Can that be changed?'] },
+      { t: 'And all the way back', p: 'The museum is two streets away. The packet has crossed Europe twice.', do: { home: { idle: '' }, p: { x: 1.8, z: -0.6, idle: 'shake' } }, pop: ['red', 'Slow: the long way home', '160 ms instead of 20. Nothing is broken, it is only far.', 'next', 'Can that be changed?'] },
       { t: 'Local breakout', p: 'If both operators agree, the network in Lisbon lets the packets straight out. A local eSIM does the same.', do: { track_kh_k0: { vis: 0 }, p: { x: 0.2, z: -0.6, idle: '', tone: 'moss' }, core: { idle: 'glow' } } }
     ] }
   ] });
@@ -170,12 +170,12 @@
       { t: 'Up', p: 'Almost 36,000 kilometres. 120 milliseconds have gone by.', do: { p: { vis: 1, x: 1.6, z: -1.0, y: 3.6 }, geo: { idle: 'glow' } } },
       { t: 'And down', p: 'Another 120. Only now does the question reach the ground station.', do: { p: { x: 3.9, z: 1.6, y: 1.1 }, geo: { idle: '' }, gs: { idle: 'glow' } } },
       { t: 'The answer has to go the same way', p: 'Up, down: 480 milliseconds in all, and that is only the way.', do: { gs: { idle: '' }, p: { x: 1.6, z: -1.0, y: 3.6, tag: 'answer', tone: 'moss' } } },
-      { t: 'More than half a second', p: 'Watching a film is fine. In a conversation, you keep interrupting each other.', do: { p: { x: -3.9, z: 1.8, y: 0.9 } }, pop: ['red', '600 ms for each question', 'A page that asks twenty times in a row takes twelve seconds.', 0, 'Is there a quicker way?'] }
+      { t: 'More than half a second', p: 'Watching a film is fine. In a conversation, you keep interrupting each other.', do: { p: { x: -3.9, z: 1.8, y: 0.9 } }, pop: ['red', '600 ms for each question', 'A page that asks twenty times in a row takes twelve seconds.', 1, 'Is there a quicker way?'] }
     ] },
     { tab: 'Very low', set: { geo: { vis: 0 } }, start: ['A low satellite', 'Sixty-five times closer.'], steps: [
       { t: 'Up and down', p: '550 kilometres are done in 2 milliseconds.', do: { p: { vis: 1, x: -2.5, z: 0.4, y: 2.2 }, l1: { idle: 'glow' } } },
       { t: 'There', p: 'Together with the way on the ground, an answer takes 25 to 60 milliseconds. As with good mobile internet.', do: { l1: { idle: '' }, p: { x: 3.9, z: 1.6, y: 1.1 } } },
-      { t: 'But it doesn\'t stay', p: 'After a few minutes, it is gone over the horizon.', do: { l1: { x: -5.2, y: 1.7, idle: 'shake' }, p: { vis: 0 } }, pop: ['red', 'Flow broken: the satellite has set', 'If there were only this one, you would now have to wait for an hour and a half.', 0, 'So you need more'] },
+      { t: 'But it doesn\'t stay', p: 'After a few minutes, it is gone over the horizon.', do: { l1: { x: -5.2, y: 1.7, idle: 'shake' }, p: { vis: 0 } }, pop: ['red', 'Flow broken: the satellite has set', 'If there were only this one, you would now have to wait for an hour and a half.', 'next', 'So you need more'] },
       { t: 'The next one', p: 'That\'s why there are thousands. The antenna turns its beam to the next one, without a motor, in a moment.', do: { l2: { vis: 1, x: -1.2, idle: 'glow' }, p: { vis: 1, x: -1.1, z: 0.4, y: 2.2 } } }
     ] },
     { tab: 'From sky to sky', set: { geo: { vis: 0 }, l2: { vis: 1 } }, start: ['In the middle of the ocean', 'Satellite 1 sees the boat, but no ground station.'], steps: [
@@ -185,7 +185,7 @@
     ] },
     { tab: 'Thunderstorm', set: { l1: { vis: 0 } }, start: ['A black cloud over the harbour', 'Water swallows radio waves.'], steps: [
       { t: 'Weaker and weaker', p: 'The line first chooses a slower and more robust way of sending.', do: { p: { vis: 1, x: -1.2, z: 0.2, y: 2.4, idle: 'shake' }, geo: { idle: 'shake' } } },
-      { t: 'Gone', p: 'If the rain is too heavy, the line breaks off. After a quarter of an hour it is usually back.', do: { p: { vis: 0 }, geo: { idle: '', tint: 'dark', tone: 'dark' } }, pop: ['red', 'Flow broken: rain fade', 'Important sites therefore have a second way, for example mobile data.', 0, 'I see'] }
+      { t: 'Gone', p: 'If the rain is too heavy, the line breaks off. After a quarter of an hour it is usually back.', do: { p: { vis: 0 }, geo: { idle: '', tint: 'dark', tone: 'dark' } }, pop: ['red', 'Flow broken: rain fade', 'Important sites therefore have a second way, for example mobile data.', 'close', 'I see'] }
     ] }
   ] });
 

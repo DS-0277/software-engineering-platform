@@ -4,6 +4,7 @@
 (function () {
   var all = [];
   function ask(chapter, q, options, answer, explain) { all.push({ q: q, options: options, answer: answer, explain: explain, chapter: chapter }); }
+  ask(1, 'A download of 100 megabytes runs over a line with 100 Mbit/s. How long does it take at least?', ['1 second', '8 seconds', '80 seconds', '100 seconds'], 1, 'A byte has 8 bits, so 100 megabytes are 800 megabits.');
   ask(1, 'How many cables are needed to connect 8 computers directly with each other, each with each?', ['8', '16', '28', '64'], 2, '8 × 7 / 2 = 28. With a switch, 8 are enough.');
   ask(1, 'In which order are the headers in a frame that carries a web request, from the outside in?', ['IP, Ethernet, HTTP, TCP', 'Ethernet, IP, TCP, HTTP', 'HTTP, TCP, IP, Ethernet', 'TCP, IP, Ethernet, HTTP'], 1, 'The link layer is on the outside, the application inside.');
   ask(1, 'A connection has 1 Gbit/s, 2% loss and 200 ms round-trip time. What will a single large download probably reach?', ['Almost 1 Gbit/s', 'Exactly 980 Mbit/s', 'Only a few Mbit/s or less', '2 Gbit/s, because it is compressed'], 2, 'Loss together with a long way slows TCP far below the bandwidth.');
@@ -103,10 +104,6 @@
   ask(25, 'An mtr report: hop 2 has 60% loss, hops 3 to 7 have 0%. Where is the fault?', ['At hop 2', 'Between hop 2 and hop 3', 'At your own computer', 'Nowhere: hop 2 just rarely answers mtr'], 3, 'Loss that isn\'t there at the end isn\'t loss.');
   ask(25, 'One transfer runs at 4 Mbit/s, without repetitions. Eight at the same time reach 32 Mbit/s together. What holds back the single one?', ['A bad cable', 'The window, together with the round trip', 'A full line', 'The DNS server'], 1, 'The line has room for eight times as much. The single connection waits for acknowledgements.');
   ask(25, 'A capture on the server shows: question at 0.000, ACK at 0.000, answer at 6.200. Who has to go on looking?', ['The provider of the line', 'The person in front of the browser', 'The team that looks after the program on the server', 'Whoever looks after the switches'], 2, 'Between question and answer, nothing was on the wire.');
-  ask(26, 'In a plan for a small office, guests get a VLAN of their own. Which second thing is needed so that they don\'t reach the printer?', ['A second switch', 'A rule on the router that forbids the way from the guests\' network to the office', 'A longer DHCP lease', 'A different DNS server'], 1, 'Without a rule, the router simply forwards packets between the two networks.');
-  ask(26, 'A backup tunnel over the internet has OSPF cost 100, the way over the fibre costs 2. When is the tunnel used?', ['For every hundredth packet', 'Only for IPv6', 'Only if the way over the fibre is gone', 'During office hours'], 2, 'OSPF always takes the cheapest way that is still there.');
-  ask(26, 'Your company is connected to two providers with BGP. What do you announce to them?', ['Only your own networks', 'Everything you have learned from both', 'The default route', 'The private networks of the office'], 0, 'Otherwise you become the way through between two large networks.');
-  ask(26, 'A tool that compares the network with a plan finds a difference. What should it do first?', ['Switch the port off', 'Overwrite the plan', 'Report it, and show what it would change', 'Restart the switch'], 2, 'A person decides whether the plan or the device is wrong.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

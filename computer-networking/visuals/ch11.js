@@ -18,7 +18,7 @@
       { t: 'The shortest ways', p: 'R1 puts itself in the middle and looks for the cheapest way to each network. To the workshop, it goes over R2.', do: { map: { idle: '' }, r1: { idle: 'glow' }, track_p1_p2: { tint: 'moss' }, track_p2_p4: { tint: 'moss' }, track_p4_p5: { tint: 'moss' } } }
     ] },
     { tab: 'A line breaks', set: { map: { vis: 1 }, track_p1_p2: { tint: 'moss' }, track_p2_p4: { tint: 'moss' }, track_p4_p5: { tint: 'moss' } }, start: ['Everything works', 'R1 reaches the workshop over R2.'], steps: [
-      { t: 'The line between R2 and R4 breaks', p: 'Both ends notice it at once.', do: { track_p2_p4: { vis: 0 }, r2: { idle: 'shake' }, r4: { idle: 'shake' } }, pop: ['red', 'Flow broken: R2 to R4', 'For a moment, packets to the workshop get lost at R2.', 0, 'What happens now?'] },
+      { t: 'The line between R2 and R4 breaks', p: 'Both ends notice it at once.', do: { track_p2_p4: { vis: 0 }, r2: { idle: 'shake' }, r4: { idle: 'shake' } }, pop: ['red', 'Flow broken: R2 to R4', 'For a moment, packets to the workshop get lost at R2.', 'next', 'What happens now?'] },
       { t: 'New notes', p: 'R2 and R4 write new notes: this line is gone. They flood them to everybody.', do: { r2: { idle: '' }, r4: { idle: '' }, n1: { vis: 1, tag: 'new note of R2', tone: 'mustard' }, n4: { vis: 1, tag: 'new note of R4', tone: 'lake' } } },
       { t: 'Work it out again', p: 'Each router changes its map and looks for the ways again. After less than a second, everything runs over R3.', do: { n1: { vis: 0 }, n4: { vis: 0 }, map: { idle: 'glow', tag: 'the new map' }, track_p1_p2: { tint: null }, track_p1_p3: { tint: 'moss' }, track_p3_p4: { tint: 'moss' } } }
     ] }

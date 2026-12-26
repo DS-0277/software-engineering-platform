@@ -36,11 +36,11 @@
       { t: 'There', p: 'The IP addresses in the letter are the same as at the start.', do: Object.assign({ box: { idle: '' }, srv: { idle: 'glow' } }, R.go('w', { x: 3.1, z: 2 })) }
     ] },
     { tab: 'No gateway', start: ['The gateway is missing', 'Anna has only an address and a mask.'], steps: [
-      { t: 'Compare', p: 'The server is far. So: to the gateway. But which one?', do: { anna: { idle: 'shake', tag: 'gateway: none', tone: 'red' }, card: { vis: 1, tag: 'far: to ... ?', tone: 'red' } }, pop: ['red', 'Flow broken: network is unreachable', 'The packet never leaves the laptop. Ben can still be reached, because he is near.', 0, 'Enter 192.168.10.1'] }
+      { t: 'Compare', p: 'The server is far. So: to the gateway. But which one?', do: { anna: { idle: 'shake', tag: 'gateway: none', tone: 'red' }, card: { vis: 1, tag: 'far: to ... ?', tone: 'red' } }, pop: ['red', 'Flow broken: network is unreachable', 'The packet never leaves the laptop. Ben can still be reached, because he is near.', 1, 'Enter 192.168.10.1'] }
     ] },
     { tab: 'Wrong mask', start: ['A mask that is too short', 'Anna has 255.0.0.0 with the address 10.0.5.10. The server has 10.0.0.80.'], set: { anna: { tag: 'Anna, 10.0.5.10/8' }, box: { tag: 'router, 10.0.5.1' } }, steps: [
       { t: 'Compare', p: 'With /8, only the first number counts: 10 and 10. Anna thinks the server is near.', do: { card: { vis: 1, tag: 'near? really?', tone: 'mustard' } } },
-      { t: 'She calls into her own network', p: '"Who has 10.0.0.80?" The question reaches everybody here, but it doesn\'t pass the router.', do: { yard: { idle: 'glow' }, ben: { idle: 'shake' }, box: { idle: 'shake' } }, pop: ['red', 'Flow broken: nobody answers', 'She doesn\'t even try the gateway. With the right mask /24, the server would be far, and the packet would go to the router.', 0, 'Correct the mask'] }
+      { t: 'She calls into her own network', p: '"Who has 10.0.0.80?" The question reaches everybody here, but it doesn\'t pass the router.', do: { yard: { idle: 'glow' }, ben: { idle: 'shake' }, box: { idle: 'shake' } }, pop: ['red', 'Flow broken: nobody answers', 'She doesn\'t even try the gateway. With the right mask /24, the server would be far, and the packet would go to the router.', 1, 'Correct the mask'] }
     ] }
   ] });
 

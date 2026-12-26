@@ -162,7 +162,7 @@
     { tab: 'Everybody thinks', start: ['Four switches, four brains', 'Each works out by itself which way is good.'], steps: [
       { t: 'They tell each other', p: 'Who are my neighbours? What does a line cost? OSPF and spanning tree work like this.', do: { m1: { idle: 'glow' }, m2: { idle: 'glow' }, m3: { idle: 'glow' }, m4: { idle: 'glow' } } },
       { t: 'The packet takes the upper way', p: 'Everybody agrees that this one is the shortest.', do: { m1: { idle: '' }, m2: { idle: '' }, m3: { idle: '' }, m4: { idle: '' }, p: { vis: 1, x: 0, z: -0.2 } } },
-      { t: 'A special wish', p: 'Backups should take the lower way. For that, somebody has to log in on four switches, and get it right four times.', do: { p: { x: 3.0, z: 0.8, hop: 1 }, m3: { idle: 'shake' } }, pop: ['red', 'Flow broken: three of four', 'On switch 3 there was a slip. The backups run in a circle.', 0, 'Isn\'t there another way?'] }
+      { t: 'A special wish', p: 'Backups should take the lower way. For that, somebody has to log in on four switches, and get it right four times.', do: { p: { x: 3.0, z: 0.8, hop: 1 }, m3: { idle: 'shake' } }, pop: ['red', 'Flow broken: three of four', 'On switch 3 there was a slip. The backups run in a circle.', 1, 'Isn\'t there another way?'] }
     ] },
     { tab: 'One tower', set: { m1: { vis: 0 }, m2: { vis: 0 }, m3: { vis: 0 }, m4: { vis: 0 }, tower: { vis: 1 } }, start: ['The brains are in the tower', 'The switches only carry. All of them report to the controller.'], steps: [
       { t: 'It sees everything', p: 'All the lines, all the counters, on a single map.', do: { tower: { idle: 'glow' } } },
@@ -173,7 +173,7 @@
     { tab: 'The tower fails', set: { m1: { vis: 0 }, m2: { vis: 0 }, m3: { vis: 0 }, m4: { vis: 0 }, tower: { vis: 1 }, n1: { vis: 1, x: -3.4, z: 1.4 }, n4: { vis: 1, x: 3.4, z: 1.4 } }, start: ['Everything runs', 'The rules are in the switches.'], steps: [
       { t: 'The controller is gone', p: 'Power cut in the server room.', do: { tower: { tint: 'dark', idle: 'shake', tag: 'no answer' } } },
       { t: 'What is known, still runs', p: 'The rules are in the switches. This packet notices nothing.', do: { tower: { idle: '' }, p: { vis: 1, x: 3.0, z: 0.8, hop: 1 } } },
-      { t: 'What is new, gets stuck', p: 'A new kind of packet. No rule, and nobody to ask.', do: { q: { vis: 1, x: -3.4, z: -0.4, idle: 'shake' } }, pop: ['red', 'Flow broken: nobody to ask', 'In pure OpenFlow, the switch throws it away or keeps on asking.', 0, 'What helps?'] },
+      { t: 'What is new, gets stuck', p: 'A new kind of packet. No rule, and nobody to ask.', do: { q: { vis: 1, x: -3.4, z: -0.4, idle: 'shake' } }, pop: ['red', 'Flow broken: nobody to ask', 'In pure OpenFlow, the switch throws it away or keeps on asking.', 'next', 'What helps?'] },
       { t: 'Never just one', p: 'Three controllers share the work. And most products leave the switches enough brains of their own to get by.', do: { tower: { tint: 'mustard', tag: 'controller 2 takes over', idle: 'glow' }, q: { idle: '', x: 3.0, z: 0.0 } } }
     ] }
   ] });

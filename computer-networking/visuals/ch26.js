@@ -28,7 +28,7 @@
     ] },
     { tab: '2. Three sites', set: { work: { vis: 1 }, port: { vis: 1 }, w: { vis: 1 } }, start: ['Three sites', 'With lines of their own between them.'], steps: [
       { t: 'OSPF finds the way', p: 'From the office through the workshop to the harbour.', do: { w: { x: 2.6 } } },
-      { t: 'The fibre breaks', p: 'An excavator, Tuesday, 10 o\'clock.', do: { w: { x: -0.6, idle: 'shake', tone: 'red' }, track_p2_p3: { tint: 'red' } }, pop: ['red', 'Flow broken: no way', 'The harbour is cut off.', 0, 'Take the tunnel'] },
+      { t: 'The fibre breaks', p: 'An excavator, Tuesday, 10 o\'clock.', do: { w: { x: -0.6, idle: 'shake', tone: 'red' }, track_p2_p3: { tint: 'red' } }, pop: ['red', 'Flow broken: no way', 'The harbour is cut off.', 'next', 'Take the tunnel'] },
       { t: 'The tunnel takes over', p: 'Encrypted, over the internet, without anybody doing anything.', do: { track_p2_p3: { tint: 'teal' }, w: { x: 2.6, idle: '', tone: 'teal', tag: 'in the tunnel' } } }
     ] },
     { tab: '3. The shop', set: { shop: { vis: 1 }, w: { vis: 1, tag: 'customer' } }, start: ['The shop goes online', 'A name, a certificate, two of everything.'], steps: [
@@ -36,7 +36,7 @@
       { t: 'One server fails', p: 'The front door sends the visitors to the other one. Nobody notices.', do: { shop: { idle: '', tint: 'mustard', tag: 'shop, 1 of 2 runs' } } }
     ] },
     { tab: '4. Lock it down', set: { gate: { vis: 1 }, shop: { vis: 1, tag: 'accounts' }, box: { vis: 1 } }, start: ['Who may go where?', 'And who is that behind the cupboard?'], steps: [
-      { t: 'The box tries it', p: 'It has found a free network socket.', do: { w: { vis: 1, x: -0.7, tint: 'grey', tag: 'from the box' }, box: { idle: 'shake' } }, pop: ['red', 'Flow broken, on purpose', 'The rule says: not from here. This time that is good news.', 0, 'Find the box'] },
+      { t: 'The box tries it', p: 'It has found a free network socket.', do: { w: { vis: 1, x: -0.7, tint: 'grey', tag: 'from the box' }, box: { idle: 'shake' } }, pop: ['red', 'Flow broken, on purpose', 'The rule says: not from here. This time that is good news.', 'next', 'Find the box'] },
       { t: 'Found and switched off', p: 'MAC address, switch, port. Then shutdown, and new passwords.', do: { w: { vis: 0 }, box: { idle: '', tint: 'red', tag: 'quarantine' } } }
     ] },
     { tab: '5. Your tool', set: { work: { vis: 1 }, port: { vis: 1 }, book: { vis: 1 }, w: { vis: 1, tint: 'mustard', tag: 'nettool.py' } }, start: ['Everything stands', 'And you want to know every morning whether it still does.'], steps: [
@@ -47,7 +47,7 @@
   ] });
 
   /* ---------------------------------------------------------------- the plan of the office */
-  KTINFO.sheet('office-plan', { title: 'Birch & Co., the new office', sub: 'The plan on the wall. Site number 20.', c: 'persimmon', blocks: [
+  KTINFO.sheet('new-office-plan', { title: 'Birch & Co., the new office', sub: 'The plan on the wall. Site number 20.', c: 'persimmon', blocks: [
     { title: 'Networks', head: ['VLAN', 'Network', 'Gateway'], table: [['10 OFFICE', '`10.20.10.0/24`', '`10.20.10.1`'], ['50 GUESTS', '`10.20.50.0/24`', '`10.20.50.1`']] },
     { note: 'In both networks, DHCP gives out the addresses from .100 on.' },
     { title: 'Ports of sw1', head: ['Port', 'Device', 'Kind', 'VLAN'], table: [['g0/1', 'Anna', 'access', '10'], ['g0/2', 'Ben', 'access', '10'], ['g0/3', 'Printer', 'access', '10'], ['g0/4', 'Access point', 'trunk', 'all'], ['g0/5 to g0/7', 'reserve', '', ''], ['g0/8', 'r1, port g0/0', 'trunk', 'all']] },

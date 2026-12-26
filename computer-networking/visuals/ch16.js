@@ -31,7 +31,7 @@
     ] },
     { tab: 'A server is missing', set: { track_b_n: { vis: 0 }, ask: { vis: 1 } }, start: ['Birch\'s only name server fails', 'The website itself runs without any problem.'], steps: [
       { t: 'Root and .example answer', p: 'Down to there, everything works.', do: { ask: { x: -1.2, z: 2.6 }, ex: { idle: 'glow' } } },
-      { t: 'Then nothing', p: 'Nobody answers at 203.0.113.53.', do: { ex: { idle: '' }, birch: { idle: 'shake', tag: 'no answer', tone: 'red', tint: 'dark' }, ask: { x: 1.4, z: 2.6, tone: 'red' }, www: { tag: 'www, runs fine' } }, pop: ['red', 'Flow broken: no name server', 'The website runs, but nobody can find it any more. That is why every zone needs at least two name servers, in different places.', 0, 'I see'] }
+      { t: 'Then nothing', p: 'Nobody answers at 203.0.113.53.', do: { ex: { idle: '' }, birch: { idle: 'shake', tag: 'no answer', tone: 'red', tint: 'dark' }, ask: { x: 1.4, z: 2.6, tone: 'red' }, www: { tag: 'www, runs fine' } }, pop: ['red', 'Flow broken: no name server', 'The website runs, but nobody can find it any more. That is why every zone needs at least two name servers, in different places.', 'close', 'I see'] }
     ] }
   ] });
 
@@ -103,16 +103,16 @@
     ] },
     { tab: 'A false answer', set: { k2: { vis: 1 }, k3: { vis: 1 }, thief: { vis: 1 } }, start: ['Somebody sends a false address', 'The keys of all levels are already checked.'], steps: [
       { t: 'It looks real', p: 'The address is wrong. But the thief doesn\'t have the private key, so the signature can\'t fit.', do: { ans: { vis: 1, tag: 'www = 192.0.2.66', tint: 'red', tone: 'red' }, thief: { idle: 'glow' } } },
-      { t: 'Not passed on', p: 'The resolver throws the answer away.', do: { ans: { idle: 'shake' }, thief: { idle: '' } }, pop: ['red', 'Flow broken: SERVFAIL', 'Anna gets an error and not a false page. That is exactly how it should be.', 0, 'Good'] }
+      { t: 'Not passed on', p: 'The resolver throws the answer away.', do: { ans: { idle: 'shake' }, thief: { idle: '' } }, pop: ['red', 'Flow broken: SERVFAIL', 'Anna gets an error and not a false page. That is exactly how it should be.', 'close', 'Good'] }
     ] },
     { tab: 'Wrong fingerprint', set: { k2: { vis: 1 }, k3: { vis: 1 }, ans: { vis: 1 } }, start: ['Birch moves to a new provider', 'It makes a new key. Nobody thinks of the zone above.'], steps: [
       { t: 'A new key', p: 'The new provider signs everything afresh.', do: { birch: { tint: 'mustard', idle: 'bob' }, ans: { tint: 'mustard' } } },
-      { t: 'The old fingerprint', p: 'In .example, the DS record of the old key still stands.', do: { birch: { idle: '' }, k3: { tag: 'DS of the old key', tone: 'red', tint: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: SERVFAIL', 'The address is right, but the chain has a gap. For everybody who checks, the domain has disappeared.', 0, 'How do I do it right?'] },
+      { t: 'The old fingerprint', p: 'In .example, the DS record of the old key still stands.', do: { birch: { idle: '' }, k3: { tag: 'DS of the old key', tone: 'red', tint: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: SERVFAIL', 'The address is right, but the chain has a gap. For everybody who checks, the domain has disappeared.', 'next', 'How do I do it right?'] },
       { t: 'The right order', p: 'Before the move, remove the DS and wait for its TTL. The zone then counts as unsigned and stays reachable. Afterwards, enter a new DS.', do: { k3: { tag: 'new DS', tone: 'mustard', tint: 'mustard', idle: '' } } }
     ] },
     { tab: 'Too late', set: { k2: { vis: 1 }, k3: { vis: 1 }, ans: { vis: 1, tag: 'valid until 9 Jan' } }, start: ['Every signature has a date', 'The server renews them by itself, usually days before.'], steps: [
       { t: 'The renewal stops', p: 'A full disk, a wrong right on a file: nobody notices anything, for the old signatures still count.', do: { birch: { idle: 'shake' } } },
-      { t: '10 January', p: 'Now they have run out.', do: { birch: { idle: '' }, ans: { tone: 'red', tint: 'red', idle: 'shake', tag: 'expired' } }, pop: ['red', 'Flow broken: signature expired', 'From one minute to the next, the domain is gone for everybody who checks. So have the remaining time watched.', 0, 'I see'] }
+      { t: '10 January', p: 'Now they have run out.', do: { birch: { idle: '' }, ans: { tone: 'red', tint: 'red', idle: 'shake', tag: 'expired' } }, pop: ['red', 'Flow broken: signature expired', 'From one minute to the next, the domain is gone for everybody who checks. So have the remaining time watched.', 'close', 'I see'] }
     ] }
   ] });
 

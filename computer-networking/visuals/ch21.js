@@ -12,7 +12,7 @@
   }, R.line({ a: [-4.2, 1.2], b: [-2.6, 1.2], i: [0, 1.2], c: [2.6, 1.2], d: [4.2, 1.2] }, [['a', 'b', 'teal'], ['b', 'i', 'grey'], ['i', 'c', 'grey'], ['c', 'd', 'persimmon']])), scenes: [
     { tab: 'Without a tunnel', start: ['Anna writes to Lena', 'Both have private addresses.'], steps: [
       { t: 'Off it goes', p: 'The packet carries the address 10.2.0.10. The router doesn\'t know this network, so it hands it to the provider.', do: { pkt: { vis: 1, x: -2.6 }, r1: { idle: 'glow' } } },
-      { t: 'At the provider', p: 'Thousands of companies use addresses that begin with 10. Which one is meant?', do: { r1: { idle: '' }, pkt: { x: 0, idle: 'shake' }, isp: { idle: 'shake' } }, pop: ['red', 'Flow broken: no way to 10.2.0.10', 'Private addresses are not carried on the internet. The packet ends here.', 0, 'And now?'] }
+      { t: 'At the provider', p: 'Thousands of companies use addresses that begin with 10. Which one is meant?', do: { r1: { idle: '' }, pkt: { x: 0, idle: 'shake' }, isp: { idle: 'shake' } }, pop: ['red', 'Flow broken: no way to 10.2.0.10', 'Private addresses are not carried on the internet. The packet ends here.', 1, 'And now?'] }
     ] },
     { tab: 'In a tunnel', start: ['The same packet', 'This time, r1 has a tunnel to r2.'], steps: [
       { t: 'A route into the tunnel', p: 'r1 knows: 10.2.0.0/24 is behind Tunnel0.', do: { pkt: { vis: 1, x: -3.6 }, r1: { idle: 'glow' } } },
@@ -23,12 +23,12 @@
     ] },
     { tab: 'Packed, not locked', start: ['Who can read along?', 'A GRE wagon is open at the top.'], steps: [
       { t: 'Halfway', p: 'The wagon passes the provider.', do: { car: { vis: 1, x: 0 }, pkt: { vis: 1, x: 0, y: 0.75 } } },
-      { t: 'A curious look', p: 'Anybody on the way can look inside: addresses, ports, contents.', do: { isp: { idle: 'shake' }, pkt: { tag: 'stock: 12 oak chairs' } }, pop: ['red', 'Flow broken: no secret', 'GRE carries, but it doesn\'t protect. Somebody could also change the load.', 0, 'What helps?'] },
+      { t: 'A curious look', p: 'Anybody on the way can look inside: addresses, ports, contents.', do: { isp: { idle: 'shake' }, pkt: { tag: 'stock: 12 oak chairs' } }, pop: ['red', 'Flow broken: no secret', 'GRE carries, but it doesn\'t protect. Somebody could also change the load.', 'next', 'What helps?'] },
       { t: 'Now with a lock', p: 'With IPsec or WireGuard, the load is encrypted before it is packed. The provider sees noise.', do: { isp: { idle: '' }, pkt: { vis: 0 }, lock: { vis: 1, x: 0, z: 1.9, y: 0.8 }, car: { tint: 'dark', tone: 'dark' } } },
       { t: 'What is still visible', p: 'That r1 and r2 are talking, how much and when. The outer address is needed for the way.', do: { r1: { idle: 'glow' }, r2: { idle: 'glow' } } }
     ] },
     { tab: 'Too big', set: { pkt: { x: -4.2, tag: '1500 bytes', s: 1.7, vis: 1 } }, start: ['A full packet', '1500 bytes: as much as the cable can carry.'], steps: [
-      { t: 'And the wagon on top', p: '24 more bytes for GRE. That makes 1524, and the bridge only lets 1500 through.', do: { pkt: { x: -2.6, y: 0.75 }, car: { vis: 1, idle: 'shake' } }, pop: ['red', 'Flow broken: too big', 'Small packets get through, large ones don\'t. That is the most common tunnel puzzle.', 0, 'What helps?'] },
+      { t: 'And the wagon on top', p: '24 more bytes for GRE. That makes 1524, and the bridge only lets 1500 through.', do: { pkt: { x: -2.6, y: 0.75 }, car: { vis: 1, idle: 'shake' } }, pop: ['red', 'Flow broken: too big', 'Small packets get through, large ones don\'t. That is the most common tunnel puzzle.', 'next', 'What helps?'] },
       { t: 'The router speaks up', p: 'r1 answers: "too big, at most 1476". Anna\'s laptop sends smaller packets from then on.', do: { car: { idle: '' }, r1: { idle: 'glow' }, pkt: { s: 1.2, tag: '1476 bytes' } } },
       { t: 'It fits', p: 'With ip tcp adjust-mss, one can even tell the size to both sides in advance.', do: { r1: { idle: '' }, car: { x: 2.6 }, pkt: { x: 2.6 } } }
     ] }

@@ -45,7 +45,7 @@
     ] },
     { tab: 'A false router', set: { evil: { vis: 1 } }, start: ['Everybody may shout', 'The laptop believes every router advertisement that it hears.'], steps: [
       { t: 'I am a router too', p: 'A computer in the same network announces another prefix and itself as the way out.', do: { evil: { idle: 'shake', tag: 'I am the router!', tone: 'red' }, ra: { vis: 1, x: 1.4, z: 3, tint: 'red', tag: '2001:db8:666::/64', tone: 'red' } } },
-      { t: 'And the laptop believes it', p: 'Now its packets go to the wrong machine.', do: { ra: { x: -1.6, z: 2.8 }, lena: { tag: 'way out: ?', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: false router', 'Either nothing works any more, or somebody reads along. Good switches have a remedy: RA guard lets advertisements in only at the port of the real router.', 0, 'Switch on RA guard'] },
+      { t: 'And the laptop believes it', p: 'Now its packets go to the wrong machine.', do: { ra: { x: -1.6, z: 2.8 }, lena: { tag: 'way out: ?', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: false router', 'Either nothing works any more, or somebody reads along. Good switches have a remedy: RA guard lets advertisements in only at the port of the real router.', 'next', 'Switch on RA guard'] },
       { t: 'RA guard', p: 'The switch throws the false advertisement away before anybody hears it.', do: { yard: { idle: 'glow', tag: 'switch with RA guard', tone: 'moss' }, ra: { vis: 0 }, evil: { idle: '', tag: 'nobody listens', tone: 'dark' }, lena: { tag: '2001:db8:10:0:65d0:...', tone: 'moss', idle: '' } } }
     ] }
   ] });
@@ -76,7 +76,7 @@
       { t: 'To the old server', p: 'This name has only an A record. No problem, she takes IPv4.', do: R.go('w', { x: 2.5, z: 0.7 }, { W: { tint: 'plum' }, P: { tag: 'IPv4', tone: 'plum' } }) }
     ] },
     { tab: 'Only IPv6', start: ['Cleo has only IPv6', 'She wants to reach the old server.'], steps: [
-      { t: 'It doesn\'t fit', p: 'The server has an address with 32 bits. In an IPv6 packet, there is no place for it.', do: Object.assign({ p6: { idle: 'shake' } }, R.go('w', { x: -1.7, z: 2.2 }, { W: { vis: 1, tint: 'teal' }, P: { vis: 1, tag: 'to 203.0.113.80?', tone: 'red' }, L: { vis: 1 } })), pop: ['red', 'Flow broken: the wrong gauge', 'IPv6 wagons can\'t run on IPv4 rails. Somebody has to move the load.', 0, 'Build a transfer station'] }
+      { t: 'It doesn\'t fit', p: 'The server has an address with 32 bits. In an IPv6 packet, there is no place for it.', do: Object.assign({ p6: { idle: 'shake' } }, R.go('w', { x: -1.7, z: 2.2 }, { W: { vis: 1, tint: 'teal' }, P: { vis: 1, tag: 'to 203.0.113.80?', tone: 'red' }, L: { vis: 1 } })), pop: ['red', 'Flow broken: the wrong gauge', 'IPv6 wagons can\'t run on IPv4 rails. Somebody has to move the load.', 2, 'Build a transfer station'] }
     ] },
     { tab: 'With NAT64', set: { turn: { vis: 1 } }, start: ['DNS64 and NAT64', 'Two helpers make it work without the phone noticing.'], steps: [
       { t: 'DNS64 dresses the address up', p: 'The name server answers with 64:ff9b::cb00:7150. The old address is hidden in the last 32 bits.', do: Object.assign({ p6: { idle: 'glow' } }, R.go('w', { x: -2.2, z: 2.6 }, { W: { vis: 1, tint: 'teal' }, P: { vis: 1, tag: 'to 64:ff9b::cb00:7150', tone: 'teal' }, L: { vis: 1 } })) },

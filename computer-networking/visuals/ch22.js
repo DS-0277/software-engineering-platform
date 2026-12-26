@@ -38,7 +38,7 @@
       { t: 'The next connection', p: 'Other ports, another number: this one takes spine 2. So both ways work at the same time.', do: { l4: { idle: '' }, b: { vis: 1, x: 2.2, z: 0 }, s2: { idle: 'glow' } } }
     ] },
     { tab: 'A spine fails', start: ['Spine 1 loses power', 'Half of all ways lead over it.'], steps: [
-      { t: 'Dark', p: 'Everything that was on its way over spine 1 is lost.', do: { a: { vis: 1, x: -2.2, z: 0, idle: 'shake' }, s1: { tint: 'dark', tone: 'dark', idle: 'shake' } }, pop: ['red', 'Flow broken: spine 1 is gone', 'The leaves notice it at once, because their cable to it goes dark.', 0, 'And now?'] },
+      { t: 'Dark', p: 'Everything that was on its way over spine 1 is lost.', do: { a: { vis: 1, x: -2.2, z: 0, idle: 'shake' }, s1: { tint: 'dark', tone: 'dark', idle: 'shake' } }, pop: ['red', 'Flow broken: spine 1 is gone', 'The leaves notice it at once, because their cable to it goes dark.', 'next', 'And now?'] },
       { t: 'One way less', p: 'Each leaf strikes the way over spine 1 from its table. TCP sends again what was lost.', do: { s1: { idle: '' }, a: { x: 2.2, idle: '' }, s2: { idle: 'glow' } } },
       { t: 'It carries on', p: 'Half of the capacity is gone, but no rack is cut off. With four spines, it would only be a quarter.', do: { a: { x: 3.9, z: 2.1, hop: 1 }, s2: { idle: '' } } }
     ] },
@@ -49,7 +49,7 @@
     ] },
     { tab: 'Elephants', set: { a: { tag: 'backup, 2 TB', s: 0.95 }, b: { tag: 'copy, 3 TB', s: 0.95 } }, start: ['Two very large connections', 'Each one takes a single way.'], steps: [
       { t: 'Bad luck', p: 'By chance, the numbers of both lead over spine 1.', do: { a: { vis: 1, x: -2.75, z: 0.1 }, b: { vis: 1, x: -1.6, z: 0.1 } } },
-      { t: 'One full, one empty', p: 'Spine 1 is jammed, and spine 2 has nothing to do.', do: { s1: { idle: 'shake' }, a: { idle: 'shake' }, b: { idle: 'shake' } }, pop: ['red', 'Flow broken: two elephants, one bridge', 'Dealing out by connection works well with thousands of small ones, and badly with a few huge ones.', 0, 'What helps?'] },
+      { t: 'One full, one empty', p: 'Spine 1 is jammed, and spine 2 has nothing to do.', do: { s1: { idle: 'shake' }, a: { idle: 'shake' }, b: { idle: 'shake' } }, pop: ['red', 'Flow broken: two elephants, one bridge', 'Dealing out by connection works well with thousands of small ones, and badly with a few huge ones.', 'next', 'What helps?'] },
       { t: 'Split it up', p: 'A program can use many parallel connections. Or the network deals out single packets, and the receiver sorts them.', do: { s1: { idle: '' }, a: { idle: '' }, b: { idle: '', x: 2.2 } } }
     ] }
   ] });
@@ -95,7 +95,7 @@
     { tab: 'Without rules', set: { v: { z: 1.4, x: -4.9 } }, start: ['First come, first served', 'The backup has filled the only queue.'], steps: [
       { t: 'At the end of the queue', p: 'The voice packet arrives and has to stand behind sixty large ones.', do: { v: { idle: 'shake' } } },
       { t: 'It creeps', p: 'Each large packet takes 6 milliseconds. Sixty of them: more than a third of a second.', do: { b1: { x: 1.4 }, b2: { x: -1.6 }, b3: { x: -2.9 }, v: { x: -4 } } },
-      { t: 'Too late', p: 'When it arrives, the conversation has long since moved on.', do: { v: { tone: 'dark' } }, pop: ['red', 'Flow broken: too late to play', 'Dan only hears scraps. Other voice packets were dropped, because the queue was full.', 0, 'What helps?'] }
+      { t: 'Too late', p: 'When it arrives, the conversation has long since moved on.', do: { v: { tone: 'dark' } }, pop: ['red', 'Flow broken: too late to play', 'Dan only hears scraps. Other voice packets were dropped, because the queue was full.', 1, 'What helps?'] }
     ] },
     { tab: 'The fast lane', set: { pol: { vis: 1 } }, start: ['Two queues', 'Voice has a track of its own up to the junction.'], steps: [
       { t: 'Marked', p: 'The phone has written EF into the header. The router doesn\'t have to guess.', do: { v: { idle: 'glow' }, pol: { idle: 'glow' } } },
@@ -105,12 +105,12 @@
     ] },
     { tab: 'The limit', set: { pol: { vis: 1 }, v: { tag: 'far too much EF' } }, start: ['A bad idea', 'Somebody has marked the backup as voice as well.'], steps: [
       { t: 'Everybody is important', p: 'If everything goes first, nothing goes first.', do: { b1: { z: 2.4, x: -1.3, tint: 'rose' }, b2: { z: 2.4, x: -2.6, tint: 'rose' }, v: { idle: 'shake' } } },
-      { t: 'The limit', p: 'The fast lane is only allowed 20 percent. What goes beyond that is dropped when the line is full.', do: { b2: { idle: 'shake', tone: 'dark' } }, pop: ['red', 'Flow broken: the fast lane is full', 'Now the real voice packets lose as well.', 0, 'What helps?'] },
+      { t: 'The limit', p: 'The fast lane is only allowed 20 percent. What goes beyond that is dropped when the line is full.', do: { b2: { idle: 'shake', tone: 'dark' } }, pop: ['red', 'Flow broken: the fast lane is full', 'Now the real voice packets lose as well.', 'next', 'What helps?'] },
       { t: 'The trust boundary', p: 'Only phones may write EF. For everybody else, the first switch sets the mark back to 0.', do: { b1: { z: 1.4, x: -1.6, tint: 'lake' }, b2: { z: 1.4, x: -2.9, tint: 'lake', idle: '', tone: '' }, v: { idle: '', x: -0.9, tag: 'voice, EF' } } }
     ] },
     { tab: 'The narrow bridge', set: { pol: { vis: 1 }, nar: { vis: 1 } }, start: ['The jam is somewhere else', 'The cable to the provider is fast. The narrow place is behind it.'], steps: [
       { t: 'No queue here', p: 'The router gets rid of everything at once, at 1000 Mbit/s. There is nothing to sort.', do: { b1: { x: 1.2 }, b2: { x: 0.2 }, v: { x: -0.4, z: 1.4 } } },
-      { t: 'But there', p: 'In front of the provider\'s narrow line, everything stands in one queue, unsorted.', do: { nar: { idle: 'shake' }, v: { idle: 'shake' } }, pop: ['red', 'Flow broken: the queue is in the wrong place', 'The most beautiful policy does nothing where nobody is waiting.', 0, 'What helps?'] },
+      { t: 'But there', p: 'In front of the provider\'s narrow line, everything stands in one queue, unsorted.', do: { nar: { idle: 'shake' }, v: { idle: 'shake' } }, pop: ['red', 'Flow broken: the queue is in the wrong place', 'The most beautiful policy does nothing where nobody is waiting.', 'next', 'What helps?'] },
       { t: 'Shape it yourself', p: 'The office router sends only 1.8 Mbit/s. Then the queue forms here, and the policy works.', do: { nar: { idle: '' }, b2: { x: -1.6 }, b1: { x: 3 }, r1: { idle: 'glow' }, v: { idle: '', x: 1.3 }, pol: { tag: 'SHAPE 1.8 Mbit/s' } } }
     ] }
   ] });
@@ -138,13 +138,13 @@
     ] },
     { tab: 'One slow cable', start: ['GPU 4 has a dirty plug', 'Its cable only manages a quarter of the speed.'], steps: [
       { t: 'All send', p: 'Five are there quickly. The fourth creeps.', do: Object.assign(all(near, 3), { p3: { vis: 1, x: 0.8, z: 2.1, idle: 'shake' } }) },
-      { t: 'Five wait', p: 'Expensive machines stand still, because one plug is dirty.', do: { g3: { idle: 'shake' }, clock: { tag: 'step 1: 400 ms', idle: 'shake' } }, pop: ['red', 'Flow broken: everybody waits for one', 'The whole training now runs four times slower. The average of all cables looks almost normal.', 0, 'How do you find it?'] },
+      { t: 'Five wait', p: 'Expensive machines stand still, because one plug is dirty.', do: { g3: { idle: 'shake' }, clock: { tag: 'step 1: 400 ms', idle: 'shake' } }, pop: ['red', 'Flow broken: everybody waits for one', 'The whole training now runs four times slower. The average of all cables looks almost normal.', 'next', 'How do you find it?'] },
       { t: 'Look at the slowest', p: 'Measure the time for each port, not the average. Take the machine out, clean the plug, and it goes on.', do: { g3: { idle: '', tone: 'dark' }, p3: { vis: 0 }, clock: { tag: 'step 2: 100 ms', idle: '' } } }
     ] },
     { tab: 'A full switch', start: ['Everybody sends to one', 'Five results for the same receiver.'], steps: [
       { t: 'The queue grows', p: 'More arrives than can go out through one port.', do: Object.assign(all(near, 4), { sw: { idle: 'shake' } }) },
       { t: 'The gentle brake', p: 'The switch marks packets with ECN. The senders see it and slow down a little.', do: { p0: { tint: 'mustard' }, p1: { tint: 'mustard' }, p2: { tint: 'mustard' }, p3: { tint: 'mustard' } } },
-      { t: 'The emergency brake', p: 'If that isn\'t enough, the switch calls "stop!". That is PFC.', do: { pfc: { vis: 1 }, other: { vis: 1, idle: 'shake' } }, pop: ['red', 'Flow broken: the jam spreads', 'Behind the barrier, others are also standing who only wanted to pass by, storage for example.', 0, 'What helps?'] },
+      { t: 'The emergency brake', p: 'If that isn\'t enough, the switch calls "stop!". That is PFC.', do: { pfc: { vis: 1 }, other: { vis: 1, idle: 'shake' } }, pop: ['red', 'Flow broken: the jam spreads', 'Behind the barrier, others are also standing who only wanted to pass by, storage for example.', 'next', 'What helps?'] },
       { t: 'Brake earlier', p: 'Set ECN so that it works early. Then PFC is almost never needed.', do: { pfc: { vis: 0 }, other: { idle: '', x: 1.2, z: 1.1 }, sw: { idle: '' } } }
     ] },
     { tab: 'Two ways out', start: ['Design instead of braking', 'The best jam is the one that never happens.'], steps: [

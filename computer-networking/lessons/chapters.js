@@ -157,5 +157,11 @@ window.CHAPTERS = [
     title: 'Capstone projects',
     summary: 'Five complete jobs from the plan to the handover. No new material: here, everything you have learned comes together.',
     lessons: ['capstone-office', 'capstone-sites', 'capstone-shop', 'capstone-lockdown', 'capstone-tool']
+  },
+  {
+    id: 'network-interviews',
+    title: 'Interview prep and final exam',
+    summary: 'Show what you can do: answer clearly, search aloud, design on a whiteboard. And at the end, 100 questions.',
+    lessons: ['network-concept-questions', 'network-troubleshooting-interviews', 'network-design-interviews', 'network-certifications', 'network-review']
   }
 ];

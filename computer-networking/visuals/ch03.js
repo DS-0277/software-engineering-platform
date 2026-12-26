@@ -40,7 +40,7 @@
       { tab: 'Multimode', start: ['A wide core', 'There is room for light at many angles.'], steps: [
         { t: 'One flash, many paths', p: 'Some of the light goes straight. Some goes in a zigzag from border to border.', do: { a: { vis: 1, x: -2.6, y: 1.5 }, b: { vis: 1, x: -2.4 }, c: { vis: 1, x: -2.6, y: 0.8 } } },
         { t: 'The zigzag is longer', p: 'After 100 metres, the straight light is a little ahead.', do: { a: { x: 0, y: 0.8 }, b: { x: 0.8 }, c: { x: 0.3, y: 1.5 } } },
-        { t: 'The flash is stretched', p: 'After about 400 metres at 10 Gbit/s, one flash runs into the next, and the receiver can\'t tell them apart.', do: { a: { x: 2.3, y: 1.5 }, b: { x: 3.7 }, c: { x: 2.9, y: 0.8 }, out: { tag: 'blurred', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: too far for multimode', 'Multimode is made for one building. For longer ways, take a thinner core.', 0, 'Try single-mode'] }
+        { t: 'The flash is stretched', p: 'After about 400 metres at 10 Gbit/s, one flash runs into the next, and the receiver can\'t tell them apart.', do: { a: { x: 2.3, y: 1.5 }, b: { x: 3.7 }, c: { x: 2.9, y: 0.8 }, out: { tag: 'blurred', tone: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: too far for multimode', 'Multimode is made for one building. For longer ways, take a thinner core.', 1, 'Try single-mode'] }
       ] },
       { tab: 'Single-mode', set: { wide: { vis: 0 }, thin: { vis: 1 } }, start: ['A very thin core', 'So thin that only one path fits.'], steps: [
         { t: 'Only straight ahead', p: 'All light of a flash travels the same way.', do: { b: { vis: 1, x: -1.5, y: 1.05 } } },
@@ -48,7 +48,7 @@
       ] },
       { tab: 'Dirt and bends', set: { wide: { vis: 0 }, thin: { vis: 1 }, b: { vis: 1, y: 1.05 } }, start: ['Two ways to lose light', 'The glass is perfect. The people who install it are not.'], steps: [
         { t: 'A tight bend', p: 'In a bend with a radius of less than about 3 cm, the light hits the border too steeply and part of it leaves the glass.', do: { b: { x: -0.4, s: 0.7 }, a: { vis: 1, x: -0.2, y: 2.1, s: 0.6, tag: 'lost', tone: 'red' } } },
-        { t: 'A dirty connector', p: 'A grain of dust sits exactly on the 9 micrometres that matter.', do: { b: { x: 3.4, s: 0.3 }, c: { vis: 1, x: 3.6, y: 1.05, tint: 'walnut', s: 0.9, tag: 'dust', tone: 'red' }, out: { tag: 'almost dark', tone: 'red' } }, pop: ['red', 'Flow broken: too little light', 'The lamp may still be on, but frames arrive damaged. Clean both ends with a fibre cleaner, then measure again.', 0, 'Clean it'] }
+        { t: 'A dirty connector', p: 'A grain of dust sits exactly on the 9 micrometres that matter.', do: { b: { x: 3.4, s: 0.3 }, c: { vis: 1, x: 3.6, y: 1.05, tint: 'walnut', s: 0.9, tag: 'dust', tone: 'red' }, out: { tag: 'almost dark', tone: 'red' } }, pop: ['red', 'Flow broken: too little light', 'The lamp may still be on, but frames arrive damaged. Clean both ends with a fibre cleaner, then measure again.', 1, 'Clean it'] }
       ] }
     ]
   });

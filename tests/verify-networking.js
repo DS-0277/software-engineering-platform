@@ -106,11 +106,12 @@ async function verifyNetworking(only) {
       left.forEach((i) => fail(`dials ${name}: goal ${i + 1} cannot be reached: ${d.goals[i][0]}`));
     } catch (e) { fail(`dials ${name}: ${e.message}`); }
   }
+  const names = {}; fs.readdirSync(path.join(root, 'computer-networking/visuals')).filter((f) => /^ch\d+\.js$/.test(f)).forEach((f) => (fs.readFileSync(path.join(root, 'computer-networking/visuals', f), 'utf8').match(/(?:KT3D|KTINFO|KTLAB|HARBOUR)\.(?:lab|sheet|custom|steps|dials|pick|deck|room|gaps|preview|sort|trace|predict|clinic|code)\('[^']+'/g) || []).forEach((x) => { const n = x.split("'")[1]; if (names[n]) fail(`two visuals are called ${n}: in ${names[n]} and ${f}`); names[n] = f; }));
   for (const [name, lab] of Object.entries(W.KT3D.labs)) {
     try { lab.scenes.forEach((s) => W.KT3D.statesOf(lab, s)); } catch (e) { fail(`3D lab ${name}: ${e.message}`); }
     if (!['layout', 'signalroom', 'depotyard'].includes(lab.set) && !fs.existsSync(path.join(root, 'kotlin/visuals/sets', lab.set + '.js'))) fail(`3D lab ${name}: no room ${lab.set}`);
     for (const [k, a] of Object.entries(lab.actors)) { if (!/^(bot|glass|link|road|line|beam|rails)$/.test(a[0]) && !props[a[0]]) fail(`3D lab ${name}: no part ${a[0]}`); for (const e of ['a', 'b']) if (a[1][e] && !lab.actors[a[1][e]]) fail(`3D lab ${name}: ${k} is tied to nothing`); }
-    lab.scenes.forEach((s) => { Object.keys(s.set || {}).forEach((k) => { if (!lab.actors[k]) fail(`3D lab ${name}, ${s.tab}: sets an unknown actor ${k}`); }); s.steps.forEach((st, i) => { const lines = (s.code || '').split('\n').length; (st.line || []).forEach((x) => { if (x > lines) fail(`3D lab ${name}, ${s.tab}, step ${i + 1}: line ${x} does not exist`); }); if (st.pop && st.pop[3] !== undefined && !lab.scenes[st.pop[3]]) fail(`3D lab ${name}: a popup leads nowhere`); }); });
+    lab.scenes.forEach((s) => { Object.keys(s.set || {}).forEach((k) => { if (!lab.actors[k]) fail(`3D lab ${name}, ${s.tab}: sets an unknown actor ${k}`); }); s.steps.forEach((st, i) => { const lines = (s.code || '').split('\n').length; (st.line || []).forEach((x) => { if (x > lines) fail(`3D lab ${name}, ${s.tab}, step ${i + 1}: line ${x} does not exist`); }); if (st.pop && !(st.pop[3] === 'close' || (st.pop[3] === 'next' ? i < s.steps.length - 1 : lab.scenes[st.pop[3]] && lab.scenes[st.pop[3]] !== s))) fail(`3D lab ${name}: a popup leads nowhere`); }); });
   }
   Object.keys(W.VIS.widgets).forEach((k) => { if (!W.VIS.list.some((v) => v.name === k)) fail(`visual ${k} is never used`); });
   if (W.FINAL_QUIZ) quiz('final exam', W.FINAL_QUIZ.questions);

@@ -119,18 +119,18 @@
     { tab: 'The server thinks', start: ['Anna opens the order list', 'It takes 4.3 seconds. "The network!"'], steps: [
       { t: 'The question travels', p: '6 milliseconds to the server.', do: { q: { vis: 1, x: 2.7 }, clk: { tag: 'clock: 6 ms' } } },
       { t: 'The receipt comes back at once', p: 'ACK. The network has done its work, there and back, in 12 milliseconds.', do: { q: { vis: 0 }, a: { vis: 1, x: -2.9 }, clk: { tag: 'clock: 12 ms' } } },
-      { t: 'Silence', p: 'Nothing is on the rails. The program is searching in its database.', do: { srv: { idle: 'shake' }, clk: { tag: 'clock: 4,300 ms', tone: 'red' } }, pop: ['red', 'Flow broken: nobody answers', 'The rails are empty. So it can\'t be the rails.', 0, 'And then?'] },
+      { t: 'Silence', p: 'Nothing is on the rails. The program is searching in its database.', do: { srv: { idle: 'shake' }, clk: { tag: 'clock: 4,300 ms', tone: 'red' } }, pop: ['red', 'Flow broken: nobody answers', 'The rails are empty. So it can\'t be the rails.', 'next', 'And then?'] },
       { t: 'The answer', p: '6 milliseconds back. Of 4.3 seconds, the network needed 0.012.', do: { srv: { idle: '' }, r: { vis: 1, x: -2.0 }, a: { vis: 0 }, clk: { tag: 'clock: 4,306 ms' } } }
     ] },
     { tab: 'The question is lost', start: ['The same page, the same waiting', 'But this time the capture looks different.'], steps: [
       { t: 'The question travels', p: 'It gets as far as the router.', do: { q: { vis: 1, x: 0 }, clk: { tag: 'clock: 3 ms' } } },
-      { t: 'It never arrives', p: 'No receipt.', do: { q: { idle: 'shake', tone: 'red', tag: 'lost' }, sig: { tint: 'red' } }, pop: ['red', 'Flow broken: no receipt', 'Without an ACK, TCP waits and then sends it again.', 0, 'Once more'] },
+      { t: 'It never arrives', p: 'No receipt.', do: { q: { idle: 'shake', tone: 'red', tag: 'lost' }, sig: { tint: 'red' } }, pop: ['red', 'Flow broken: no receipt', 'Without an ACK, TCP waits and then sends it again.', 'next', 'Once more'] },
       { t: 'A repetition', p: 'After 200 ms, then after 400, then 800. In the capture: [TCP Retransmission].', do: { q: { x: -2.6, idle: '', tone: 'mustard', tag: 'question, 4th time' }, clk: { tag: 'clock: 3,000 ms' }, sig: { tint: 'mustard' } } },
       { t: 'Now with a receipt', p: 'This time the waiting really was the fault of the network.', do: { q: { x: 2.7 }, a: { vis: 1, x: -2.9 }, clk: { tag: 'clock: 3,012 ms' } } }
     ] },
     { tab: 'Somebody hangs up', set: { q: { tag: 'long download', x: 0, vis: 1 } }, start: ['A long report', 'It breaks off after 60 seconds. Always.'], steps: [
       { t: 'The connection stands', p: 'Packets go to and fro, everything is quick.', do: { q: { x: 1.4 }, clk: { tag: 'clock: 12 ms' } } },
-      { t: 'After exactly 60 seconds', p: 'A FIN comes. In the capture you see from whom: from the server\'s address.', do: { a: { vis: 1, x: -2.9, tag: 'FIN: goodbye', tone: 'red' }, q: { vis: 0 }, clk: { tag: 'clock: 60,000 ms', tone: 'red' } }, pop: ['red', 'Flow broken: hung up', 'Round numbers don\'t come from cables. They come from settings.', 0, 'So, where?'] },
+      { t: 'After exactly 60 seconds', p: 'A FIN comes. In the capture you see from whom: from the server\'s address.', do: { a: { vis: 1, x: -2.9, tag: 'FIN: goodbye', tone: 'red' }, q: { vis: 0 }, clk: { tag: 'clock: 60,000 ms', tone: 'red' } }, pop: ['red', 'Flow broken: hung up', 'Round numbers don\'t come from cables. They come from settings.', 'next', 'So, where?'] },
       { t: 'Ask the one who sent it', p: 'A proxy waits 60 seconds at most. Raise its limit, or make the report quicker.', do: { srv: { idle: 'glow' }, a: { vis: 0 } } }
     ] }
   ] });
