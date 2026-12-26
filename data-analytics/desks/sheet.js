@@ -2,7 +2,7 @@
  * sheet.js: the spreadsheet of the Data Analytics course as a set of actions (sheetview.js draws it).
  *
  *   spec.sheet is a text:   # Orders                          a new sheet
- *                           Shop | Sales                      rows, cells between |
+ *                           Shop | Sales                      rows, cells between |, an empty line is an empty row
  *                           !table Orders A1:B9   !format B $#,##0   !width A 140   !name Rate B1   !input B2:B4   !note B2 text   !cell D5 =SUM(B2:B9)   !freeze 1   !data rows (spec.data.rows gives them)
  *   spec.tools: ['sort', 'filter', 'table', 'pivot', 'clean', 'whatif', 'rows', 'format', 'sheets', 'chart']   what the bar offers besides typing
  *   lines for solutions:    B2: =SUM(A1:A9)      Costs!B2: 14      fill B2 to B3:B20      copy A1:B3 to D1      values D2:D9      clear A1:B2
@@ -17,9 +17,9 @@
   var name = function (R) { return R.all ? colName(R.c1) + ':' + colName(R.c2) : a1(R.r1, R.c1) + (R.r1 === R.r2 && R.c1 === R.c2 ? '' : ':' + a1(R.r2, R.c2)); };
 
   function parse(text, data) {
-    var L = [], cur = null, names = {}; String(text).split('\n').forEach(function (l) {
-      if (!l.trim()) return; if (l[0] === '#' && l[1] === ' ') { cur = { name: l.slice(2).trim(), rows: [], tables: [], formats: {}, widths: {}, cells: {}, notes: {}, inputs: [] }; L.push(cur); return; } if (!cur) { cur = { name: 'Sheet1', rows: [], tables: [], formats: {}, widths: {}, cells: {}, notes: {}, inputs: [] }; L.push(cur); }
-      var m = /^!(\w+)\s*(.*)$/.exec(l); if (!m) { if (/^\s*-{3,}$/.test(l)) { cur.rows.push([]); return; } cur.rows.push(l.split(' | ').map(function (c) { c = c.trim(); return c === '' || c === '.' ? null : c; })); return; } var w = m[2].split(/\s+/), rest = m[2].slice(w[0].length).trim();
+    var L = [], cur = null, names = {}, gap = 0; String(text).split('\n').forEach(function (l) {
+      if (!l.trim()) { gap++; return; } if (l[0] === '#' && l[1] === ' ') { gap = 0; cur = { name: l.slice(2).trim(), rows: [], tables: [], formats: {}, widths: {}, cells: {}, notes: {}, inputs: [] }; L.push(cur); return; } if (!cur) { cur = { name: 'Sheet1', rows: [], tables: [], formats: {}, widths: {}, cells: {}, notes: {}, inputs: [] }; L.push(cur); }
+      var m = /^!(\w+)\s*(.*)$/.exec(l); if (!m) { if (/^\s*-{3,}$/.test(l)) { cur.rows.push([]); return; } while (gap && cur.rows.length) { cur.rows.push([]); gap--; } gap = 0; cur.rows.push(l.split(/ \|(?= |$)/).map(function (c) { c = c.trim(); return c === '' || c === '.' ? null : c; })); return; } var w = m[2].split(/\s+/), rest = m[2].slice(w[0].length).trim();
       switch (m[1]) { case 'table': cur.tables.push({ name: w[0], range: w[1] || 'all' }); break; case 'format': w[0].split(',').forEach(function (k) { cur.formats[k] = rest; }); break; case 'width': w[0].split(',').forEach(function (k) { cur.widths[k] = +w[1]; }); break; case 'name': names[w[0]] = w[1].indexOf('!') < 0 ? "'" + cur.name + "'!" + w[1] : w[1]; break; case 'input': cur.inputs.push(w[0]); break; case 'note': cur.notes[w[0]] = rest; break; case 'cell': cur.cells[w[0]] = rest; break; case 'freeze': cur.freeze = +w[0]; break; case 'data': var R = (data || {})[w[0]]; if (typeof R === 'function') R = R(); if (!R) throw Error('no data ' + w[0]); if (R.length && !Array.isArray(R[0])) { var K = Object.keys(R[0]); R = [K].concat(R.map(function (o) { return K.map(function (k) { return o[k]; }); })); } R.forEach(function (r) { cur.rows.push(r); }); break; default: throw Error('sheet text: ' + l); }
     }); L.forEach(function (s) { s.tables.forEach(function (t) { if (t.range === 'all') t.range = 'A1:' + a1(s.rows.length - 1, s.rows[0].length - 1); }); }); return { sheets: L, names: names };
   }

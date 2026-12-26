@@ -1,0 +1,17 @@
+/*
+ * The course's table of contents. Each chapter lists its lessons by id, in order.
+ */
+window.CHAPTERS = [
+  {
+    id: 'analyst',
+    title: 'What an analyst does',
+    summary: 'The way from a question to a decision, four kinds of question, the people around the data, and the company this course follows.',
+    lessons: ['question-to-decision', 'four-questions', 'people-around-data', 'meet-fern-and-field', 'first-analysis']
+  },
+  {
+    id: 'questions',
+    title: 'Asking the right question',
+    summary: 'Turning a vague wish into a question that data can answer, finding the decision behind it, breaking it into parts, and writing it all on one page.',
+    lessons: ['vague-to-answerable', 'decision-behind', 'question-tree', 'one-page-brief']
+  }
+];

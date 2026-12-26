@@ -269,7 +269,7 @@
     version: function () { return version; },
     startingText: ENGINES[engine].starting,
     toolbarExtras: toolbarExtras,
-    sidebarExtra: sidebarExtra,
+    sidebarExtra: window.SQL_FORCE ? null : sidebarExtra,
     schemaPanel: schemaPanel
   };
 })();

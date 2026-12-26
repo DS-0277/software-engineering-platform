@@ -244,6 +244,11 @@
     nginx: /(#[^\n]*)|('[^'\n]*'|"[^"\n]*")|(^[ \t]*[a-z_]+(?=[ ;{])|(?<=[{;] )[a-z_]+(?= ))|(\$\w+)/gm,
     ini: /(^[ \t]*[#;][^\n]*)|("[^"\n]*")|(^[ \t]*[\w.-]+(?==)|^\[[^\]]+\])|(\u0000)/gm,
     promql: /(#[^\n]*)|("[^"\n]*")|(\b(?:sum|rate|irate|increase|avg|max|min|count|histogram_quantile|by|without|topk|absent|offset|and|or|unless|on|ignoring|group_left|predict_linear|avg_over_time|max_over_time|bool)\b)|(\[[^\]]+\]|\b\d+(?:\.\d+)?\b)/gm,
+    // the Data Analytics course: spreadsheet formulas, DAX, Power Query's M and Tableau calculations
+    formula: /(\u0000)|("(?:[^"\n]|"")*")|(\b[A-Z][A-Z0-9.]*(?=\())|(\b\d+(?:\.\d+)?%?(?![\w:]))/gm,
+    dax: /((?:\/\/|--)[^\n]*)|("(?:[^"\n]|"")*")|(\b[A-Z][A-Z0-9.]+(?=\s*\()|\b(?:VAR|RETURN|DEFINE|MEASURE|EVALUATE|IN|ASC|DESC)\b)|(\[[^\]\n]+\]|\b\d+(?:\.\d+)?\b)/gm,
+    m: /(\/\/[^\n]*)|("(?:[^"\n]|"")*")|(\b(?:let|in|each|if|then|else|try|otherwise|type|nullable|and|or|not|as|is|meta|error|null|true|false)\b)|(\b[A-Z]\w*\.[A-Z][\w.]*|#(?:date|datetime|duration|table)\b|\[[^\]\n]+\]|\b\d+(?:\.\d+)?\b)/gm,
+    tableau: /(\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|(\b[A-Z][A-Z0-9_]+(?=\s*\()|\b(?:IF|THEN|ELSEIF|ELSE|END|CASE|WHEN|FIXED|INCLUDE|EXCLUDE|AND|OR|NOT|IN|NULL|TRUE|FALSE)\b)|(\[[^\]\n]+\]|\b\d+(?:\.\d+)?\b)/gm,
     console: /(^#[^\n]*)|(\u0000)|(^\$ [^\n]*)|(\u0001)/gm
   };
   function highlightOps(src, lang) {
@@ -258,7 +263,7 @@
   var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
   function highlightAny(src, lang) {
     lang = lang || DEFAULT_LANG;
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : lang === 'swift' ? highlightSwift(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : /^(dockerfile|hcl|json|nginx|ini|promql|console)$/.test(lang) ? highlightOps(src, lang) : highlight(src, lang === 'ts');
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : lang === 'swift' ? highlightSwift(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : /^(dockerfile|hcl|json|nginx|ini|promql|console|formula|dax|m|tableau)$/.test(lang) ? highlightOps(src, lang) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;
