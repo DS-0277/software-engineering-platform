@@ -20,7 +20,7 @@
   /* questions about what the learner sees become goals too */
   D.asks = function (spec) { if (spec.ask && !spec.asked) { spec.asked = true; spec.goals = (spec.goals || []).concat(spec.ask.map(function (a, i) { return { t: a.q, ask: i, keep: true, f: function (s) { return !!((s.answers || {})[i] || s.free); } }; })); if (!spec.solution) spec.solution = ''; } return spec; };
   D.build = function (spec) { D.asks(spec); var K = D.kinds[spec.kind]; if (!K) throw Error('no tool ' + spec.kind); var s = K.build(spec); s.answers = {}; s.free = false; if (spec.play) D.play(s, spec.play); return s; };
-  D.play = function (s, text, each) { String(text || '').split('\n').forEach(function (l) { if (!l.trim() || /^\s*#/.test(l)) return; try { s.do(l); } catch (e) { e.message = 'line "' + l.trim() + '": ' + e.message; throw e; } if (each) each(l); }); return s; };
+  D.play = function (s, text, each) { if (s.play) return s.play(text || ''); String(text || '').split('\n').forEach(function (l) { if (!l.trim() || /^\s*#/.test(l)) return; try { s.do(l); } catch (e) { e.message = 'line "' + l.trim() + '": ' + e.message; throw e; } if (each) each(l); }); return s; };
   D.judge = function (s, spec, got) { var h = D.kinds[spec.kind].helpers(s); (spec.goals || []).forEach(function (g, i) { if (got[i] && !g.keep) return; var ok = false; try { ok = !!g.f(s, h); g.err = null; } catch (e) { g.err = e; } got[i] = ok; }); return got; };
 
   D.mount = function (host, spec, ui) {
