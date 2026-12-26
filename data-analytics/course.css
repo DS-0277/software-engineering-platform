@@ -20,3 +20,5 @@
 .bn-chips { display: flex; flex-wrap: wrap; gap: 7px; } .bn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .wt-pick { margin: 0 0 14px; }
 @container (max-width: 420px) { .bn-card b { font-size: 19px; } .bn-talk > div { max-width: 94%; } }
+/* the Copy button gets a line of its own, so that it never covers code */
+.static-code pre { padding-top: 48px; }

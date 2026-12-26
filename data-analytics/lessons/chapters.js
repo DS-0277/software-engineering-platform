@@ -13,5 +13,11 @@ window.CHAPTERS = [
     title: 'Asking the right question',
     summary: 'Turning a vague wish into a question that data can answer, finding the decision behind it, breaking it into parts, and writing it all on one page.',
     lessons: ['vague-to-answerable', 'decision-behind', 'question-tree', 'one-page-brief']
+  },
+  {
+    id: 'data',
+    title: 'Data and where it comes from',
+    summary: 'What one row stands for, which kinds of columns there are, how data is collected, what goes wrong in files, who is missing, and what a tidy table looks like.',
+    lessons: ['grain', 'kinds-of-data', 'collecting-data', 'files', 'who-is-missing', 'tidy-tables']
   }
 ];

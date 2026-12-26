@@ -10,6 +10,10 @@
   ask(2, 'Which question can be answered with data as it stands?', ['"Are our customers happy?"', '"How is Online doing?"', '"Did more than 5% of the online orders from April to June 2026 come back, compared with 4% a year earlier?"', '"What about the returns?"'], 2, 'Measure, group, time and comparison are all named.');
   ask(2, 'Somebody asks for a weekly table with 40 columns. What do you ask first?', ['"Which colours would you like?"', '"What will you decide with it?"', '"Why don\'t you do it yourself?"', '"Can I have more time?"'], 1, 'The decision shows what is really needed, and it is usually much less.');
   ask(2, 'Sales = orders × average amount of an order. Orders are up by 10% and sales are flat. What happened to the average amount?', ['It rose by 10%', 'It stayed the same', 'It fell by about 9%', 'It can\'t be said'], 2, '1 / 1.10 = 0.91, so about 9% less.');
+  ask(3, '"One row is one product in one order." What does this sentence describe?', ['The size of the table', 'The grain', 'The key', 'The format'], 1, 'What one row stands for decides what you may count, add up and join.');
+  ask(3, 'Which column is an identifier, although it consists of digits?', ['Quantity', 'Unit price', 'Order number', 'Days until delivery'], 2, 'You can look it up and count different ones, but its sum or average has no meaning.');
+  ask(3, 'A survey among people who have been customers for years shows 95% happy customers. What is the main problem?', ['95% is not enough', 'The question is too short', 'Unhappy customers have already left and couldn\'t be asked', 'Long-time customers don\'t like surveys'], 2, 'Survivorship bias: only those who are left are in the data.');
+  ask(3, 'How do you make the table "shop, Jan, Feb, Mar" tidy?', ['Add a row with totals', 'Merge the cells of the months', 'One row per shop and month, with the columns shop, month and sales', 'Make one table per month'], 2, 'This step is called unpivot.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

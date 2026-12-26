@@ -15,4 +15,11 @@
   v('decision-behind', 'How to ask without sounding rude', 'manager-talk', 'A talk with the manager', 'Two conversations. Choose what you say and see what the other person makes of it.');
   v('question-tree', 'Too big for one bite', 'question-tree-3d', 'The question tree', 'Let the numbers cut off branches until one is left, then see what a tree with a gap does.');
   v('one-page-brief', 'Before you start, write it down', 'write-the-brief', 'Write the brief', 'Choose one card for each part. Watch what a colleague would misunderstand.');
+  // Chapter 3
+  v('grain', 'Finish this sentence', 'grain-3d', 'Seedlings in trays', 'The same three orders, once as orders and once as order lines. Count the pots in each view.');
+  v('kinds-of-data', 'Not every number is a number', 'label-the-columns', 'Label the columns', 'Twelve columns of Fern & Field. What kind is each one?');
+  v('collecting-data', 'Somebody or something wrote it down', 'four-doors-3d', 'Four doors into the greenhouse', 'Each door lets another kind of data in, and each has a gap.');
+  v('files', 'A CSV file is only text', 'repair-the-import', 'Repair the import', 'A file from a supplier in Austria. Set the import until every column makes sense.');
+  v('who-is-missing', 'The rows that aren\'t there', 'missing-customers', 'Find the missing customers', 'Decide who is asked about the plant box, and watch what the average rating does.');
+  v('tidy-tables', 'Three rules', 'wide-and-long', 'Wide and long', 'The same nine numbers in two shapes. See which questions become easy.');
 })();
