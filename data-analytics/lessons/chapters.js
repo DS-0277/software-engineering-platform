@@ -25,5 +25,11 @@ window.CHAPTERS = [
     title: 'Spreadsheet foundations',
     summary: 'Cells, formulas and references, sorting and filtering, sums with conditions, decisions, text and dates, and the errors that nobody sees.',
     lessons: ['cells-and-tables', 'formulas-references', 'sort-and-filter', 'sums-with-conditions', 'decisions', 'text-and-dates', 'numbers-and-errors', 'sheet-tickets']
+  },
+  {
+    id: 'sheet-analysis',
+    title: 'Spreadsheets for analysis',
+    summary: 'Lookups, formulas that spill, PivotTables, newer functions such as GROUPBY and LET, what-if questions, and workbooks that others can trust.',
+    lessons: ['lookups', 'spill', 'pivot-tables', 'pivot-depth', 'newer-formulas', 'what-if', 'trusted-workbooks', 'analysis-tickets']
   }
 ];

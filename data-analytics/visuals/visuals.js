@@ -33,4 +33,13 @@
   v('text-and-dates', 'A date is a number', 'day-counter', 'Count the days', 'Choose two dates and compare calendar days with working days.');
   v('numbers-and-errors', 'Don\'t sweep it under the carpet', 'error-clinic', 'The error clinic', 'Eight broken cells. What does each one need?');
   v('sheet-tickets', 'How to search', 'five-suspects', 'Five suspects', 'Click every cell in the report that you would check first.');
+  // Chapter 5
+  v('lookups', 'Two lists, one question', 'seed-drawers-3d', 'The seed drawers', 'A lookup walks along the drawers. See what it does with a missing name, and with the same name twice.');
+  v('spill', 'Several conditions, and the #', 'living-list', 'A list that updates itself', 'Build a list of late parcels that needs no button.');
+  v('pivot-tables', 'Turn the table until the answer shows', 'turning-table-3d', 'The turning table', 'The same twelve sales, sorted into trays in three ways.');
+  v('pivot-depth', 'Dates and calculated fields', 'monthly-review', 'The monthly review', 'One PivotTable answers three questions of Rosa. Change it step by step.');
+  v('newer-formulas', 'LAMBDA: your own function', 'pivot-in-one-formula', 'A pivot in one formula', 'The same report as in the last lesson, without a single click on PivotTable.');
+  v('what-if', 'A model instead of a number', 'price-the-box', 'Price the plant box', 'Turn the inputs of the model and find out what matters most.');
+  v('trusted-workbooks', 'Checks that work by themselves', 'review-the-model', 'Review a colleague\'s model', 'Click on everything you would ask about before you trust the result.');
+  v('analysis-tickets', 'Before you begin', 'what-broke-it', 'What broke it?', 'Match each symptom with its cause before you open the tickets.');
 })();
