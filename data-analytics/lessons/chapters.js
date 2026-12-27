@@ -103,5 +103,11 @@ window.CHAPTERS = [
     title: 'Why did the number move?',
     summary: 'Is it real, taking a change apart, price and volume and mix, ruling things out, and five cases.',
     lessons: ['is-it-real', 'take-apart', 'price-volume-mix', 'rule-out', 'case-set']
+  },
+  {
+    id: 'bi-model',
+    title: 'Data models for reports',
+    summary: 'What a BI tool does, stars, relationships, date tables, harder shapes, where the data lives, and five broken models.',
+    lessons: ['bi-tools', 'star-model', 'relationships', 'date-table', 'harder-shapes', 'storage-modes', 'fix-models']
   }
 ];

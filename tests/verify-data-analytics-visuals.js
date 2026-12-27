@@ -16,7 +16,7 @@ const WIDTHS = [1280, 1000, 820, 600, 390, 330];
 function measure() {
   const out = new Set(), texts = [];
   if (document.documentElement.scrollWidth > innerWidth + 1) out.add('the page is wider than the screen: ' + document.documentElement.scrollWidth);
-  const hidden = (e) => { for (; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.opacity === '0' || s.display === 'none') return true; } return false; };
+  const hidden = (e) => { for (; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.opacity === '0' || s.display === 'none') return true; const d = e.parentElement; if (d && d.tagName === 'DETAILS' && !d.open && e.tagName !== 'SUMMARY') return true; } return false; };
   const walker = document.createTreeWalker(document.querySelector('.main') || document.body, NodeFilter.SHOW_TEXT);
   let n;
   while ((n = walker.nextNode())) {

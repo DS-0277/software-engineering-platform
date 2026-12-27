@@ -153,4 +153,12 @@
   v('price-volume-mix', 'The calculation per product', 'build-the-bridge', 'Build the bridge', 'Five pots, two springs, three reasons.');
   v('rule-out', 'Not the first story', 'evidence-board', 'The evidence board', 'Station Road, spring 2026. Which explanation does each finding speak for?');
   v('case-set', 'Five cases on your desk', 'case-overview', 'What the five callers say', 'Choose the best first question for each case.');
+  // Chapter 18
+  v('bi-tools', 'From file to conversation', 'glasshouse-3d', 'The glasshouse', 'Five stations from the crate to the visitor, and what happens if one is skipped.');
+  v('star-model', 'Two kinds of tables', 'build-the-star', 'Build the star', 'Four tables lie next to each other. The chart shows nonsense. Connect them.');
+  v('relationships', 'Water flows downhill', 'channels-3d', 'Water down the channels', 'Open the tap at Shops. Which tables get wet?');
+  v('date-table', 'A list of all days', 'proper-calendar', 'A proper calendar', 'Build it, connect it, and put the months into order.');
+  v('harder-shapes', 'Two dates', 'orders-and-deliveries', 'Orders and deliveries', 'The second relationship is dashed, until a measure asks for it.');
+  v('storage-modes', 'Three ways', 'three-ways', 'Three ways to the data', 'What is copied, how old it is, and when to choose what.');
+  v('fix-models', 'Five tickets', 'ticket-signs', 'Read the signs', 'What do you suspect when a table looks like this?');
 })();

@@ -67,6 +67,10 @@
   ask(17, 'Total +8%, one shop −35%. What does this teach?', ['The total is wrong', 'Always split, even if the total looks good', 'The shop should be closed', 'Averages are forbidden'], 1, 'Good and bad parts hide each other.');
   ask(17, 'Pieces 200 to 220, price $5 to $6. How large is the price part?', ['$100', '$220', '$320', '$200'], 1, '$1 × 220 pieces. The volume part is 20 × $5 = $100.');
   ask(17, 'Which finding speaks most strongly for the roadworks as the cause?', ['Sales fell', 'Sales came back right after the end of the roadworks', 'Milo says so', 'All shops grew'], 1, 'Beginning and end fit, and no other explanation does.');
+  ask(18, 'In a star model, where do the numbers that are added up stand?', ['In the fact table', 'In the dimensions', 'In the date table', 'In the report'], 0, 'The dimensions describe, the facts count.');
+  ask(18, 'You select a shop, and all products still show the same sales. Which direction is missing or broken?', ['Report to page', 'From the dimension Shops into the fact table Sales', 'From Sales to Products', 'From Products to Date'], 1, 'Filters flow from the one side to the many side.');
+  ask(18, 'Which statement about date tables is right?', ['They contain only the days with data', 'They contain each day once, for whole years', 'Each fact table needs its own one', 'They replace the fact table'], 1, 'One calendar for all facts.');
+  ask(18, 'Import or DirectQuery for a weekly report on 50,000 rows?', ['Import', 'DirectQuery', 'It makes no difference', 'Neither works'], 0, 'Small, fast, and refreshed once a week is enough.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
