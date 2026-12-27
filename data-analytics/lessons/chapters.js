@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'SQL for analysis',
     summary: 'Questions to a database you did not design: joins that don\'t double, calendars, comparisons over time, running totals, shares and ranks, bands, and queries that others can check.',
     lessons: ['know-the-database', 'totals-that-double', 'calendars-gaps', 'this-and-last', 'running-totals', 'shares-ranks', 'bands-buckets', 'checkable-queries', 'sql-tickets']
+  },
+  {
+    id: 'describing',
+    title: 'Describing data',
+    summary: 'Typical values, spread, shapes, percentiles, rates and weights, growth, and groups that hide the truth.',
+    lessons: ['typical-value', 'spread', 'shapes', 'percentiles-boxes', 'rates-weights', 'growth', 'groups-hide']
   }
 ];

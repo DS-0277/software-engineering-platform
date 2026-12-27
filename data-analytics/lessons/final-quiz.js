@@ -33,6 +33,10 @@
   ask(8, 'You need a row for every day, also without sales. What do you use?', ['<code>GROUP BY</code> with <code>ORDER BY</code>', '<code>INNER JOIN</code> with the orders', 'A calendar on the left and a <code>LEFT JOIN</code>', '<code>DISTINCT</code> on the date'], 2, 'A day without an order has no rows of its own.');
   ask(8, 'What does <code>LAG(sales, 12) OVER (PARTITION BY shop ORDER BY month)</code> give?', ['The sum of the last 12 months', 'The average of the last 12 months', 'The sales of the same shop 12 rows earlier', 'The 12th best month'], 2, 'With one row for each month, this is the same month last year.');
   ask(8, 'How do you get the top 3 products of each shop?', ['<code>ORDER BY sales DESC LIMIT 3</code>', '<code>RANK()</code> with <code>PARTITION BY shop</code>, and filter in an outer query', '<code>GROUP BY shop HAVING COUNT(*) = 3</code>', '<code>MAX(sales)</code> per shop'], 1, '<code>LIMIT</code> works for the whole result only.');
+  ask(9, 'Orders have a mean of $27 and a median of $23. Which sentence is right?', ['Half of the customers spend more than $27', 'A few large orders pull the mean up', 'The calculation is wrong', 'The spread is 4'], 1, 'Half of the orders are below $23.');
+  ask(9, '"95% of the parcels arrive within 6 days." Which number is this?', ['The average', 'The standard deviation', 'The 95th percentile', 'The longest time'], 2, 'It makes a promise that can be kept.');
+  ask(9, 'The share of Online goes from 20% to 30%. Which is right?', ['10% more', '10 percentage points or 50% more', '30% more', '1.5% more'], 1, 'Best is "from 20% to 30%".');
+  ask(9, 'Shop A is better than B with both kinds of products, but worse in total. Why?', ['That is impossible', 'The data is wrong', 'A sells more of the kind with the lower rate', 'B is larger'], 2, 'Simpson\'s paradox: the totals compare different mixtures.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

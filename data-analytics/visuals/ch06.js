@@ -15,7 +15,7 @@
     set: 'greenhouse', view: { dist: 12.6, pitch: 0.42, y: 1.1, z: 0 },
     actors: G.mix(G.each(ids, function (k, i) { return ['t_hedge', { x: XX[i], z: -0.8, sx: 1.3, sz: 1.1, sy: Math.max(0.02, HH[i] * 0.42), tint: 'moss', vis: HH[i] ? 1 : 0, tag: HH[i] ? HH[i] + ' sold' : '', tone: 'moss', info: [NM[i], HH[i] ? HH[i] + ' plants sold on this shelf.' : 'The cell is empty.'] }]; }), {
       e2: ['t_ring', { x: 0, z: -0.8, tint: 'red', tag: 'empty', tone: 'red', s: 0.75 }], e4: ['t_ring', { x: 4, z: -0.8, tint: 'red', tag: 'empty', tone: 'red', s: 0.75 }],
-      avg: ['t_line', { x: 0, y: 2.1, z: -0.15, sx: 10, sy: 1.3, sz: 1.3, tint: 'persimmon', tag: '', vis: 0 }], lab: ['t_mark', { x: 0, z: 2, tint: 'cream', tag: 'average: ?', s: 1.3 }]
+      avg: ['t_line', { x: -5, y: 2.1, z: -0.15, sx: 10, sy: 1.3, sz: 1.3, tint: 'persimmon', tag: '', vis: 0 }], lab: ['t_mark', { x: 0, z: 2, tint: 'cream', tag: 'average: ?', s: 1.3 }]
     }),
     scenes: [
       { tab: 'Leave the gaps', start: ['Five shelves, two gaps', 'Somebody counted how many plants were sold per shelf. Two cells are empty.'], steps: [
@@ -63,7 +63,7 @@
   KT3D.lab('giant-sunflower-3d', {
     set: 'greenhouse', view: { dist: 13.6, pitch: 0.38, y: 1.6, z: 0 },
     actors: G.mix(G.each(pid, function (k, i) { return ['t_bloom', { x: -4.6 + i * 1.3, z: -0.8, sx: i === 6 ? 1.25 : 1, sz: i === 6 ? 1.25 : 1, sy: P[i] * 0.66, tint: 'mustard', tag: i === 6 ? '' : '', info: ['Plant ' + (i + 1), P[i].toFixed(1) + ' m high according to the list.'] }]; }), {
-      fence: ['t_line', { x: -0.1, y: 1.65, z: -0.1, sx: 11, sy: 1.4, sz: 1.4, tint: 'teal', tag: '', vis: 0 }], lens: ['t_lens', { x: 1.6, z: 1.9, tint: 'lake', s: 1.1, vis: 0, tag: 'look closer' }], note: ['t_mark', { x: -3.6, z: 2, tint: 'cream', tag: 'average: 2.1 m', s: 1.3 }], man: ['ben', { x: 4.6, z: 1.6, s: 0.95, vis: 0, tag: 'the gardener' }]
+      fence: ['t_line', { x: -5.6, y: 1.65, z: -0.1, sx: 11, sy: 1.4, sz: 1.4, tint: 'teal', tag: '', vis: 0 }], lens: ['t_lens', { x: 1.6, z: 1.9, tint: 'lake', s: 1.1, vis: 0, tag: 'look closer' }], note: ['t_mark', { x: -3.6, z: 2, tint: 'cream', tag: 'average: 2.1 m', s: 1.3 }], man: ['ben', { x: 4.6, z: 1.6, s: 0.95, vis: 0, tag: 'the gardener' }]
     }),
     scenes: [
       { tab: 'Find it', start: ['Eight sunflowers', 'Somebody wrote down their height. The average is 2.1 m, but seven of the eight are smaller than that.'], steps: [

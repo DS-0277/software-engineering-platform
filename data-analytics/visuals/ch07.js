@@ -6,7 +6,7 @@
   KT3D.lab('watering-line-3d', {
     set: 'pottingshed', view: { dist: 13.4, pitch: 0.5, y: 0.7, z: 0.2 },
     actors: G.mix(G.each(W, function (n, i) { return ['t_dot', { x: X0 + (i % 2) * 0.42, z: -0.55 + Math.floor(i / 2) * 0.55, tint: DIRT[i] || 'lake', s: 1.1, info: ['A row of the file', i === 3 ? 'A test order that doesn\'t belong here.' : DIRT[i] ? 'The shop is written wrong.' : 'A good row.'] }]; }), {
-      pipe: ['t_line', { x: 0, y: 0.12, z: 0, sx: 10.4, sy: 3, sz: 3, tint: 'oak' }],
+      pipe: ['t_line', { x: -5.2, y: 0.12, z: 0, sx: 10.4, sy: 3, sz: 3, tint: 'oak' }],
       src: G.at('t_tank', -4.6, -2.1, 'lake', 'file: June', ['Source', 'The file as the till wrote it. The query only reads it.'], { s: 0.85 }),
       s1: G.at('t_gate', -1.9, 0, 'persimmon', 'no tests', ['Step 1', 'Lets everything through except test orders.'], { s: 0.95, ry: 1.57 }),
       s2: G.at('t_sieve', 0.8, 0, 'teal', 'right names', ['Step 2', 'Corrects the names of the shops.'], { s: 0.95 }),

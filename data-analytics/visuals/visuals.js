@@ -78,4 +78,12 @@
   v('bands-buckets', 'From a number to a group', 'basket-sizes', 'Basket sizes', 'Move the limits of the bands and see how the message changes with them.');
   v('checkable-queries', 'A query is a text for people', 'review-the-pull', 'Review the pull', 'A colleague wants to send this query to Tess. It runs. Find what you would say about it.');
   v('sql-tickets', 'No error, wrong answer', 'wrong-number-cards', 'What went wrong?', 'Six short queries. Choose the reason before you look at the data.');
+  // Chapter 9
+  v('typical-value', 'Three answers to one question', 'balance-beam-3d', 'The balance beam', 'Eight orders sit on a beam. The mean is the point where the beam is level. The median counts heads.');
+  v('spread', 'The same average, two different shops', 'stretch-the-data', 'Stretch the data', 'Twenty days with the same average. Pull them apart and watch what the measures of spread do.');
+  v('shapes', 'Look before you calculate', 'growing-histogram-3d', 'The growing histogram', 'Forty orders arrive one after the other, and each goes to its place.');
+  v('percentiles-boxes', 'The box plot', 'delivery-boxes', 'Read the boxes', 'Sales per day in the four shops. What do the boxes say?');
+  v('rates-weights', 'The average of averages', 'wrong-average', 'The wrong average', 'Three shops with their share of visitors who buy. Change the number of visitors and compare the two averages.');
+  v('growth', 'Index numbers: the same start for everybody', 'same-start-line', 'Two shops, one start line', 'Switch between dollars, index and a log scale.');
+  v('groups-hide', 'Better in every part, worse in total', 'two-greenhouses-3d', 'Two greenhouses', 'The same seeds, once in total and once sorted by kind. Who gardens better?');
 })();
