@@ -163,5 +163,11 @@ window.CHAPTERS = [
     title: 'R basics for Python people',
     summary: 'A short visit to the other language of statistics: read it, write a little, and know when it helps.',
     lessons: ['r-first-steps', 'r-tables', 'r-statistics', 'r-reading']
+  },
+  {
+    id: 'working-ds',
+    title: 'The working data scientist',
+    summary: 'From the first conversation to the handover: questions, tidy projects, tests, doubt, AI colleagues and hard choices.',
+    lessons: ['request-to-project', 'rerun', 'data-tests', 'handover', 'explaining-doubt', 'ai-colleague', 'hard-choices']
   }
 ];

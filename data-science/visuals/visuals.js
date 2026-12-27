@@ -174,4 +174,10 @@
   v('human-labels', 'A good instruction', 'do-you-agree', 'Do you agree?', 'Label eight reviews. Then compare with two colleagues.');
   // Chapter 27
 
+  // Chapter 28
+  v('request-to-project', 'Nobody brings you a finished question', 'first-meeting', 'The first meeting', 'Rosa wants AI. Find out what Rosa needs.');
+  v('handover', '"Works on my laptop" isn\'t a delivery', 'garden-wall-3d', 'Over the garden wall', 'What happens to a model that is thrown over, and to one that is handed over.');
+  v('explaining-doubt', 'What doesn\'t fit into the interval', 'rewrite-summary', 'Rewrite the summary', 'Five sentences from real reports. Choose the better version.');
+  v('ai-colleague', 'The code runs. And the method?', 'wrong-method', 'Spot the wrong method', 'An assistant has analysed the data. Find every line that is wrong.');
+  v('hard-choices', 'Harm without bad intentions', 'five-hard-choices', 'Five hard choices', 'No calculation helps here. What do you do?');
 })();

@@ -17,3 +17,4 @@
 .ds-cell .static-code pre { padding: 14px 18px; }
 .ds-bar [hidden], .nb [hidden] { display: none; } .nb-html { width: fit-content; max-width: 100%; box-sizing: border-box; } .ds-cell .nb-img { max-width: min(100%, 660px); }
 .bn-c > span b { white-space: nowrap; }
+.bn-t td:only-child { white-space: normal; }
