@@ -47,6 +47,9 @@
   ask(12, 'Each of 30 beds was divided, one half with feed A, the other with B. Which test?', ['Chi-square', 'Welch\'s t-test', 'The paired t-test', 'ANOVA'], 2, 'Compare within each bed.');
   ask(12, 'You test 50 products and want a list with few false hits for the next round. Which method suits best?', ['p < 0.05 for each', 'Benjamini-Hochberg (FDR)', 'No tests', 'Only the smallest p'], 1, 'It limits the share of false hits among those found.');
   ask(12, 'Halving the effect you want to find means …', ['half as many plants', 'twice as many plants', 'four times as many plants', 'the same number'], 2, 'n grows with 1 / effect².');
+  ask(13, 'Which sentence belongs to the Bayesian way?', ['"p < 0.05"', '"With a probability of 92%, B is better than A"', '"95% of all such intervals contain the truth"', '"The null hypothesis is rejected"'], 1, 'It speaks of the probability of the truth, given the data and the prior.');
+  ask(13, 'Prior Beta(4, 16), data 6 successes in 20 tries. Posterior mean?', ['20%', '30%', '25%', '50%'], 2, '(4 + 6) / (20 + 20).');
+  ask(13, 'You rank 200 products by their return rate. What do you do about those with 5 sales?', ['Leave them at the top', 'Pull them towards the common average', 'Give them 0%', 'Double their numbers'], 1, 'Shrinkage, strongest for the small ones.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

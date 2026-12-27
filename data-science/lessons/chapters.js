@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Hypothesis tests',
     summary: 'Is it more than chance? Tests you understand from the inside, and the ways in which they fool people.',
     lessons: ['shuffling', 'p-value', 'two-errors', 'comparing-averages', 'shares-counts', 'many-groups', 'assumptions-fail', 'many-tests', 'big-enough', 'tests-fix-it']
+  },
+  {
+    id: 'bayesian',
+    title: 'Bayesian thinking',
+    summary: 'Start with what you believe, let the data change it, and answer the questions people really ask.',
+    lessons: ['belief', 'beta-prior', 'reading-posterior', 'choosing-priors', 'borrowing', 'sampling-posterior']
   }
 ];

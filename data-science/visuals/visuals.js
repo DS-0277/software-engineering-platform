@@ -85,4 +85,11 @@
   v('assumptions-fail', 'Which assumption is the important one?', 'break-the-test', 'Break the test', 'There is no effect at all. Which violated assumption makes the test cry wolf?');
   v('many-tests', 'Jelly beans', 'lucky-colour', 'Find a lucky colour', 'Ten properties of a shop day, none of them has any influence. Search until you find something.');
   v('big-enough', 'Significant isn\'t important', 'significant-useless', 'Significant but useless', 'Change the effect and the number of visitors. When do p and usefulness disagree?');
+  // Chapter 13
+  v('belief', 'The other way of asking', 'scale-learns-3d', 'The scale that learns', 'Five possible truths, each with a weight. Every seed shifts the weights.');
+  v('beta-prior', 'Updating means adding', 'drag-prior', 'Drag the prior', 'Choose what you believe and how firmly. Then let customers come.');
+  v('reading-posterior', 'Costs decide', 'ask-directly', 'Ask it directly', 'Ask the posterior your own question. Change the data, the limit and the prior.');
+  v('choosing-priors', '"But that is subjective!"', 'three-experts', 'Three experts', 'A sceptic, an enthusiast and a know-nothing see the same data. When do they agree?');
+  v('borrowing', 'The best and the worst are always small', 'lucky-pot-3d', 'The lucky pot, solved', 'Raw shares, and shares pulled towards the common middle.');
+  v('sampling-posterior', 'The wandering gardener', 'wandering-gardener', 'The wandering gardener', 'Change the length of the steps. Too short and too long are both bad.');
 })();
