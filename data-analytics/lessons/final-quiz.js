@@ -21,6 +21,10 @@
   ask(5, 'A PivotTable has shops in columns and shows "% of column total" for sales by category. What adds up to 100%?', ['Each row', 'Each column, so each shop', 'The whole table', 'Nothing'], 1, 'The column is the whole here.');
   ask(5, 'What is the best place for an assumption such as "3% commission"?', ['In each formula', 'In your head', 'In an input cell with a name, unit and source', 'In the file name'], 2, 'Then it can be seen, checked and changed.');
   ask(5, 'What belongs on a sheet called "Checks"?', ['A list of the colleagues', 'Formulas that compare totals, count duplicates and look for errors, each with OK or "look here"', 'A copy of the data', 'The older versions'], 1, 'A failed check is visible before somebody uses the number.');
+  ask(6, 'What belongs to profiling a column?', ['Correcting the typing errors', 'Number of rows, blanks, smallest and largest value, different values', 'Building a chart for the report', 'Deleting the outliers'], 1, 'First look, then decide.');
+  ask(6, 'In a table of daily sales, a cell is empty because the shop was closed. What do you do for "average sales per opening day"?', ['Write 0', 'Leave it empty, so that the day doesn\'t count', 'Take the average of the neighbours', 'Delete the month'], 1, 'Nobody expected sales on this day.');
+  ask(6, 'Your cleaned total is exactly $48.00 below the books. What do you look for?', ['Swapped digits', 'A single missing row with this amount', 'A wrong tax rate', 'Rounding'], 1, 'A difference that equals one single value is usually one lost row.');
+  ask(6, 'Which order is right for messy town names?', ['Mapping table, capital letters, spaces', 'Spaces, capital letters, then a mapping table for the rest', 'Delete all rare ones', 'Sort, then number them'], 1, 'Every step makes the list for the mapping shorter.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

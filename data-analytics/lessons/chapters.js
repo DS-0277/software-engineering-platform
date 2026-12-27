@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Spreadsheets for analysis',
     summary: 'Lookups, formulas that spill, PivotTables, newer functions such as GROUPBY and LET, what-if questions, and workbooks that others can trust.',
     lessons: ['lookups', 'spill', 'pivot-tables', 'pivot-depth', 'newer-formulas', 'what-if', 'trusted-workbooks', 'analysis-tickets']
+  },
+  {
+    id: 'cleaning',
+    title: 'Cleaning data',
+    summary: 'Looking before you clean, missing values, duplicates, messy text, disguised numbers and dates, outliers, matching without a key, and proving that everything still adds up.',
+    lessons: ['look-first', 'missing-values', 'duplicates', 'messy-text', 'disguised-values', 'outliers', 'matching', 'reconcile', 'cleaning-tickets']
   }
 ];

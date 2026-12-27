@@ -42,4 +42,14 @@
   v('what-if', 'A model instead of a number', 'price-the-box', 'Price the plant box', 'Turn the inputs of the model and find out what matters most.');
   v('trusted-workbooks', 'Checks that work by themselves', 'review-the-model', 'Review a colleague\'s model', 'Click on everything you would ask about before you trust the result.');
   v('analysis-tickets', 'Before you begin', 'what-broke-it', 'What broke it?', 'Match each symptom with its cause before you open the tickets.');
+  // Chapter 6
+  v('look-first', 'First know what you have', 'column-profiler', 'The column profiler', 'A delivery list with 400 rows. Look at each column and decide what is suspicious.');
+  v('missing-values', 'Empty has many meanings', 'empty-pots-3d', 'The empty pots', 'Five shelves, two empty. What happens to the average, depending on what you do with the gaps?');
+  v('duplicates', 'Exact copies and near copies', 'which-row-stays', 'Which row stays?', 'Choose the key and the rule, and see which rows survive.');
+  v('messy-text', 'The mapping table', 'city-map', 'One town, many spellings', 'Switch on one step after the other and count how many different towns are left.');
+  v('disguised-values', 'Which date is 03/04/2026?', 'which-date', 'Which date is it?', 'Five columns of dates from five files. Decide how each one has to be read.');
+  v('outliers', 'One value far from the others', 'giant-sunflower-3d', 'The giant sunflower', 'One plant is far taller than the others. Is it a mistake, something else, or news?');
+  v('matching', 'A key made of several parts', 'match-customers', 'Match two customer lists', 'Move the limit for "similar enough", and watch both kinds of mistakes.');
+  v('reconcile', 'What if it doesn\'t fit?', 'bridge-builder', 'Build the bridge', 'Explain the difference between the raw file and the books, step by step.');
+  v('cleaning-tickets', 'Five files, five kinds of damage', 'damage-report', 'Read the damage report', 'Seven symptoms from a profile. What is behind each one?');
 })();
