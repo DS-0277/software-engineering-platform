@@ -80,6 +80,10 @@
   ask(21, 'What reduces the variance of single trees in a random forest?', ['Pruning', 'Averaging many trees that were made different on purpose', 'Scaling', 'A learning rate'], 1, 'Different rows and columns for each tree.');
   ask(21, 'With boosting, the training error falls and the validation error rises. What do you do?', ['Continue, it will fall again', 'Go back to the number of trees with the smallest validation error', 'Increase the learning rate', 'Use the training error'], 1, 'Early stopping.');
   ask(21, 'Two models are equally good within the scatter of the folds. What decides?', ['The third decimal place', 'The more modern one', 'Clarity, speed, stability and upkeep', 'The larger one'], 2, 'Take the simpler one.');
+  ask(22, 'A model reports 200 parcels, 30 of them are really damaged. 40 are damaged in total. What is the recall?', ['15%', '20%', '75%', '85%'], 2, '30 of 40.');
+  ask(22, 'Two models have the same AUC. Can one of them be clearly better for "the 50 most urgent cases"?', ['No, the AUC decides', 'Yes, the AUC averages over all thresholds, and only the top counts here', 'Only with balanced classes', 'Only if both are calibrated'], 1, 'Compare precision at 50.');
+  ask(22, 'A calibrated model, an action for $3, a benefit of $60 per hit. From which chance do you act?', ['3%', '5%', '20%', '50%'], 1, '3 / 60.');
+  ask(22, 'What is the usual result of balancing rare classes?', ['Higher AUC and better percentages', 'About the same order, but percentages that are far too high', 'No false alarms any more', 'A calibrated model'], 1, 'Better: leave them as they are, and choose the threshold by costs.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

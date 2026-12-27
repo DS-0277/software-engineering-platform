@@ -127,5 +127,11 @@ window.CHAPTERS = [
     title: 'Models for tables',
     summary: 'Lines with a leash, neighbours, trees and forests: how they work, and how to compare them fairly.',
     lessons: ['ridge-lasso', 'neighbours', 'trees', 'forests', 'boosting', 'tuning', 'contest', 'models-fix-it']
+  },
+  {
+    id: 'yes-no-models',
+    title: 'Judging yes-or-no models',
+    summary: 'Four outcomes, two curves, honest percentages and a threshold that comes from costs.',
+    lessons: ['four-outcomes', 'precision-recall', 'roc-curves', 'calibration', 'cost-threshold', 'rare-events']
   }
 ];

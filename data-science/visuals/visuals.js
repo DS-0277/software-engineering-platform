@@ -150,4 +150,8 @@
   v('trees', 'Yes-or-no questions', 'grow-a-tree-3d', 'Grow a decision tree', 'Twelve plants go down a path. At each fork there is a question.');
   v('forests', 'The wisdom of many trees', 'through-the-forest-3d', 'Walk through the forest', 'Five trees, five opinions, one mean.');
   v('boosting', 'One after the other instead of side by side', 'add-one-tree', 'Add one more tree', 'A curve, a mean, and small trees. How many are good, and when is it too much?');
+  // Chapter 22
+  v('four-outcomes', 'Two ways to be right, two ways to be wrong', 'four-baskets-3d', 'Four baskets', 'Twenty seedlings, one camera. Which plant goes into which basket?');
+  v('precision-recall', 'The threshold connects them', 'move-the-threshold', 'Move the threshold', 'Two hills of scores and one line between them.');
+  v('roc-curves', 'All thresholds at once', 'draw-the-curve', 'Draw the curve', 'Each threshold is a point. What changes when the event becomes rare?');
 })();
