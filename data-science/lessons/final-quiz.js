@@ -29,6 +29,10 @@
   ask(7, 'The hours of sun were measured badly. What happens to the slope of yield on sun?', ['It comes out too flat', 'It comes out too steep', 'It stays right', 'It becomes negative'], 0, 'Noise in the cause weakens every relation.');
   ask(7, 'Which measure is hardly moved by one value of 40 kg among 100 tomatoes?', ['The mean', 'The standard deviation', 'The median', 'The maximum'], 2, 'It is robust.');
   ask(7, 'You fill gaps with the mean of the column. What gets smaller?', ['The mean', 'The spread', 'The number of rows', 'The largest value'], 1, 'And with it relations and p-values get wrong as well.');
+  ask(8, 'What does <code>fig, ax = plt.subplots()</code> give you?', ['Two charts', 'The sheet and one picture on it', 'Two axes, x and y', 'A table'], 1, 'From then on you draw with <code>ax</code>.');
+  ask(8, 'Which picture can\'t show that a distribution has two humps?', ['Histogram', 'Strip plot', 'Box plot', 'ECDF'], 2, 'It only shows quarters and the median.');
+  ask(8, 'The line on a point is labelled "95% CI". What gets shorter with more data?', ['This line', 'The standard deviation of the single values', 'Both', 'Nothing'], 0, 'The average is known better, the single values stay as different as before.');
+  ask(8, 'Which chart needs a scale that starts at zero?', ['Scatter plot', 'Line', 'Bars', 'ECDF'], 2, 'Their length is the message.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

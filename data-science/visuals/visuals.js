@@ -46,4 +46,12 @@
   v('filling-gaps', 'Four ways to deal with a gap', 'compare-fills', 'Compare the fills', 'Choose how to fill, and see what happens to the mean, the spread and the relation.');
   v('extreme-values', 'Four ways to live with real extremes', 'forty-kilo', 'The 40 kg tomato', 'Change the way of treating the wild values and see what happens to the line.');
   v('measurement-error', 'Noise makes a relation look weaker', 'noise-slope', 'Turn up the noise', 'Add errors to the hours of sun and to the harvest, and watch the line.');
+  // Chapter 8
+  v('figures-axes', 'A frame and a picture', 'picture-frame-3d', 'The picture frame', 'Hang the parts of a chart into the frame, one after the other.');
+  v('everyday-charts', 'Time on the x axis', 'six-charts', 'Six charts', 'Choose a kind of chart and see how well it answers the question.');
+  v('seeing-distributions', 'The mean hides the shape', 'five-pictures', 'Same data, five pictures', 'Choose a shape and compare what each kind of chart shows, and what it hides.');
+  v('many-small-charts', 'Shared scales, or not?', 'panel-per-bed', 'One panel per bed', 'Humidity against temperature. Change which column gets the panels and which the colour.');
+  v('showing-doubt', 'The same little line, three meanings', 'bar-meaning', 'What does the bar mean?', 'Change the number of plants and the kind of line. One of the three never gets shorter.');
+  v('exploring', 'Too good to be true', 'first-hour', 'The first hour', 'Look at each column against the target. Change the name of the column.');
+  v('report-charts', 'Size and export', 'draft-final', 'From draft to final', 'Switch the five steps on and off, one after the other.');
 })();

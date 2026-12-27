@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'Preparing data for analysis',
     summary: 'Checks that hold, gaps that bend a result, fills you can defend, extreme values, and what noisy measurement does to an answer.',
     lessons: ['table-rules', 'why-missing', 'filling-gaps', 'extreme-values', 'measurement-error', 'preparing-fix-it']
+  },
+  {
+    id: 'charts-python',
+    title: 'Charts in Python',
+    summary: 'Matplotlib and seaborn from the first line to a chart in a report, and how to show what you don\'t know.',
+    lessons: ['figures-axes', 'everyday-charts', 'seeing-distributions', 'many-small-charts', 'showing-doubt', 'exploring', 'report-charts']
   }
 ];
