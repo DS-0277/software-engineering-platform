@@ -115,5 +115,11 @@ window.CHAPTERS = [
     title: 'DAX, the language of Power BI',
     summary: 'Measures, filter context, CALCULATE, row by row, time, shares and stock, cleaner code, visual calculations, and five lying measures.',
     lessons: ['columns-measures', 'filter-context', 'calculate', 'row-by-row', 'time-intelligence', 'shares-and-stock', 'cleaner-dax', 'visual-calculations', 'fix-dax']
+  },
+  {
+    id: 'dashboards',
+    title: 'Dashboards',
+    summary: 'Readers, layout, number cards, filters, interaction, phones, speed, testing with people, and three pages to repair.',
+    lessons: ['who-looks', 'layout', 'number-cards', 'filters-drill', 'interaction', 'phones-access', 'fast-dashboards', 'test-with-people', 'fix-dashboards']
   }
 ];

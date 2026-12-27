@@ -171,4 +171,14 @@
   v('cleaner-dax', 'Variables', 'tidy-the-measure', 'Tidy the measure', 'It is right, but nobody can read it.');
   v('visual-calculations', 'A calculation that lives in the chart', 'running-total', 'A running total in a chart', 'Add calculations to the table behind the chart.');
   v('fix-dax', 'They all run', 'five-liars', 'Which measure is it?', 'Five numbers that can\'t be right. Find the cause.');
+  // Chapter 20
+  v('who-looks', 'Three kinds of looking', 'three-readers', 'Three readers', 'Rosa, Omar and Tess ask for "a dashboard". What do they really need?');
+  v('layout', 'Four rules for order', 'arrange-the-page', 'Arrange the page', 'All the parts are there, but thrown in. Bring order into them.');
+  v('number-cards', 'Which direction is good?', 'cards-that-speak', 'Cards that speak', 'From a bare number to a statement.');
+  v('filters-drill', 'Slicers', 'summary-to-detail', 'From summary to detail', 'Category, product, and a page of its own for each shop.');
+  v('interaction', 'Bookmarks', 'connect-the-page', 'Connect the page', 'Selections, tooltips and a way back.');
+  v('phones-access', 'For everyone', 'shop-floor-phone', 'The shop-floor phone', 'Milo reads it standing up, with one hand.');
+  v('fast-dashboards', 'First measure, then repair', 'performance-check', 'Performance check', 'Find the brake and release it.');
+  v('test-with-people', 'You are the worst tester', 'watch-someone', 'Watch someone use it', 'Milo looks for a number. You sit beside. What do you do?');
+  v('fix-dashboards', 'Three patients', 'page-doctor', 'The page doctor', 'What would you change first?');
 })();

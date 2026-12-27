@@ -75,6 +75,10 @@
   ask(19, 'What does <code>CALCULATE([Total sales], REMOVEFILTERS(Shops))</code> show in the row "Online" for the year 2025?', ['Online 2025', 'All shops 2025', 'All shops, all years', 'Blank'], 1, 'Only the filters on Shops go away.');
   ask(19, 'Which formula gives the average sales per day?', ['<code>AVERAGE(Sales[sales])</code>', '<code>AVERAGEX(VALUES(Date[Date]), [Total sales])</code>', '<code>SUM(Sales[sales]) / 365</code>', '<code>DIVIDE([Total sales], [Orders])</code>'], 1, 'For each day the sales, then the average. The first one is the average of the receipt lines.');
   ask(19, '<code>VAR x = [Total sales] RETURN CALCULATE(x, Date[Year] = 2025)</code> shows for 2026 ...', ['the sales of 2025', 'the sales of 2026', 'an error', '0'], 1, 'A variable is a finished value.');
+  ask(20, 'Which sentence decides about the layout of a dashboard?', ['Who looks at it when, to decide what?', 'How many charts fit on the page?', 'Which colours does the logo have?', 'What can the tool do?'], 0, 'Everything else follows from it.');
+  ask(20, 'A number on a card needs above all ...', ['a frame', 'a comparison', 'three decimals', 'an animation'], 1, 'Better or worse than what?');
+  ask(20, 'A page is slow. What do you do first?', ['Buy more memory', 'Measure how long each visual takes', 'Remove the slicers', 'Switch to DirectQuery'], 1, 'Then begin with the slowest one.');
+  ask(20, 'Which information must never stand only in a tooltip?', ['The exact value of a bar', 'That the numbers don\'t contain returns', 'A small extra chart', 'The name of the month'], 1, 'On a touch screen, nobody would see it.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
