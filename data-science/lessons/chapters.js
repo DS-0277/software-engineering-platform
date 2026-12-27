@@ -151,5 +151,11 @@ window.CHAPTERS = [
     title: 'Forecasting',
     summary: 'Echoes, seasons, weather and stock: looking ahead, and saying how sure you are.',
     lessons: ['echo', 'smoothing', 'arima', 'outside', 'features-forecast', 'rolling-tests', 'ranges-stock', 'forecast-fix-it']
+  },
+  {
+    id: 'text-data',
+    title: 'Text as data',
+    summary: 'Reviews become columns: counting words, sorting, finding themes, and labels from people and from machines.',
+    lessons: ['words-to-columns', 'sorting-reviews', 'topic-models', 'human-labels', 'model-labels']
   }
 ];

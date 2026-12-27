@@ -169,4 +169,7 @@
   v('echo', 'Two worlds without a pattern', 'real-or-walk', 'Real pattern or walk?', 'Six curves. Which ones could you forecast?');
   v('smoothing', 'Three layers', 'three-layers-3d', 'Three layers, moving', 'Level, trend and season, stacked like boxes.');
   v('rolling-tests', 'Not one test, but many', 'walk-forward', 'Walk forward', 'Move today through the year, and see which tests are honest.');
+  // Chapter 26
+  v('words-to-columns', 'A model can\'t read', 'words-into-pots-3d', 'Words into pots', 'Each word gets its pot. Then the rare ones get more weight.');
+  v('human-labels', 'A good instruction', 'do-you-agree', 'Do you agree?', 'Label eight reviews. Then compare with two colleagues.');
 })();

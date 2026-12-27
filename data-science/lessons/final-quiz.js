@@ -94,6 +94,9 @@
   ask(25, 'How do you test a forecasting method honestly?', ['With randomly chosen days', 'With several starting points, each time trained only on the past', 'On the training period', 'With the best month'], 1, 'A rolling test at the distance that is really used.');
   ask(25, 'You forecast with the weather. What do you need for the forecast?', ['The weather of last year', 'The weather forecast for the target day, and a test with such forecasts', 'The real weather of the target day', 'Nothing more'], 1, 'The real one is only known afterwards.');
   ask(25, 'One too few costs $15, one too many $5. How much do you order?', ['The mean of the demand', 'The 25% quantile', 'The 75% quantile of the demand', 'The largest demand so far'], 2, '15 / (15 + 5).');
+  ask(26, 'You use <code>stop_words="english"</code> for sorting reviews into praise and complaint. What is the danger?', ['The table gets too large', '"not" disappears, and "not good" becomes "good"', 'The texts get longer', 'Names disappear'], 1, 'Keep "not", or use word pairs.');
+  ask(26, 'Two people label 300 texts, kappa = 0.45. What should happen next?', ['Train the model immediately', 'Discuss the differences, improve the instruction, and label again', 'Take the labels of the faster person', 'Label 3,000 texts'], 1, 'Far below 0.8, the question isn\'t clear yet.');
+  ask(26, 'A language model labels 50,000 texts. How do you get a trustworthy share?', ['Average all labels, since 50,000 is a lot', 'Let people label a random sample, and correct the share by the mean difference', 'Ask the model how sure it is', 'Label with two prompts and take the larger share'], 1, 'Size doesn\'t help against a systematic error.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
