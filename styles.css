@@ -525,6 +525,7 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 .logo.cnw { background: linear-gradient(135deg, #a4482c 0 50%, #3f6f8f 50% 100%); color: #fdf1df; font-size: 16px; }
 .logo.dan { background: linear-gradient(135deg, #4d6b2c 0 50%, #c2582a 50% 100%); color: #fdf1df; font-size: 16px; }
 .logo.dsc { background: linear-gradient(135deg, #146b66 0 50%, #b98312 50% 100%); color: #fdf1df; font-size: 16px; }
+.logo.pmg { background: linear-gradient(135deg, #b04a1c 0 50%, #2f6791 50% 100%); color: #fdf1df; font-size: 16px; }
 .logo.sql { background: linear-gradient(135deg, #0e7490, #155e75); color: #fff; font-size: 15px; letter-spacing: .5px; }
 .result-grid { margin: 6px 0 12px; overflow-x: auto; }
 .result-grid table { border-collapse: collapse; font-family: var(--mono); font-size: 14px; min-width: 40%; }

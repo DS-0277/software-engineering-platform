@@ -110,7 +110,13 @@ window.LIBRARY_SECTIONS = [
   { id: 'sdlc', title: 'Software Development Life Cycle (SDLC)', short: 'SDLC', blurb: 'How software goes from idea to release and beyond.', courses: [] },
   { id: 'quantum', title: 'Quantum Computing', blurb: 'Qubits, gates and quantum algorithms.', courses: [] },
   { id: 'security', title: 'Cybersecurity', blurb: 'Protect systems, data and people.', courses: [] },
-  { id: 'pm', title: 'Project Management', blurb: 'Plan work, lead teams and deliver on time.', courses: [] },
+  { id: 'pm', title: 'Project Management', blurb: 'Plan work, lead teams and deliver on time.', courses: [
+      {
+        id: 'project-management', title: 'Project Management', badge: 'PM', color: 0x8a4f7d,
+        blurb: 'From an idea to a result that people use: goals, stakeholders, scope, estimates, schedules, budgets, risks, quality and suppliers, then Scrum, Kanban and forecasting in depth, leading people, software projects, tools, ethics and portfolios. Practise in the page with a planner that finds the critical path, a sprint board, a spreadsheet, document desks and project simulations, and walk through the 3D building site of a garden café. All 28 chapters ready, with seven fix-it sets, five capstones, an interview room and a 100-question final exam.',
+        href: '../project-management/index.html', ready: true
+      }
+    ] },
   { id: 'design', title: 'UX/UI Design', blurb: 'Design products that are useful, usable and beautiful.', courses: [] },
   {
     id: 'architecture', title: 'System Design and Software Architecture', short: 'System Design', blurb: 'Structure large systems that scale and last.',
