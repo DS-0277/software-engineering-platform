@@ -470,6 +470,7 @@
   }
 
   function renderExample(ex) {
+    if (ex.kind && window.EXAMPLE_KINDS && window.EXAMPLE_KINDS[ex.kind]) return window.EXAMPLE_KINDS[ex.kind](ex);
     if (ex.js && window.runJs) return renderTwoLanguages(ex);
     var wrap = h('div', { class: 'example' });
     if (ex.preview) return renderPreviewExample(ex, wrap);

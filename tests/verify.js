@@ -209,6 +209,11 @@ async function checkTask(task, label) {
     console.log('\n---- Data Analytics course ----');
     failures += await require('./verify-data-analytics').verifyDataAnalytics();
   }
+  // the Data Science course: every notebook solved and every example run with the page's own Python and R (what passed once is in datascience-verified.json)
+  if (fs.existsSync(path.join(root, 'data-science', 'lessons'))) {
+    console.log('\n---- Data Science course ----');
+    failures += await require('./verify-data-science').verifyDataScience();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {

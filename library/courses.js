@@ -71,6 +71,11 @@ window.LIBRARY_SECTIONS = [
         id: 'data-analytics', title: 'Data Analytics', badge: 'DA', color: 0xc0702f,
         blurb: 'From a vague question to a decision: spreadsheets, cleaning data, Power Query, SQL for analysis, statistics in plain words, charts, metrics, forecasts, Power BI style and Tableau style in depth, reports, privacy and working with AI. Practise in the page with a working spreadsheet, query editor, SQL desk and two BI desks, on the data of a small plant company, and walk through its 3D greenhouse. All 29 chapters ready, with 13 fix-it sets, five capstones, an interview room and a 100-question final exam.',
         href: '../data-analytics/index.html', ready: true
+      },
+      {
+        id: 'data-science', title: 'Data Science', badge: 'DS', color: 0x2f7a6b,
+        blurb: 'From a hunch to a decision you can defend: Python with pandas, probability, estimates and tests, experiments, regression, causes without an experiment, prediction models, clusters, forecasts, text, and a first look at R. Practise in the page with working Python and R notebooks on the data of a plant company and its trial garden, with 3D scenes and labs. All 30 chapters ready, with five capstones, an interview room and a 100-question final exam.',
+        href: '../data-science/index.html', ready: true
       }
     ] },
   { id: 'data-eng', title: 'Data Engineering', blurb: 'Pipelines, warehouses and the plumbing that moves data.', courses: [
