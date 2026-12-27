@@ -4,9 +4,11 @@
  *   CASES.bikes()     one row per ride: ride, date, weekday, hour, station, rider, minutes, temp
  *   CASES.library()   one row per loan: loan, date, month, branch, genre, reader, days
  *   CASES.cafe()      one row per receipt: receipt, date, month, hour, drink, cup, amount
+ *   CASES.events()    one row per event of the website in one week; CASES.warning()   one row per subscriber, with signs that somebody is about to leave
+ *   CASES.sql('events', CASES.events())   the same rows as SQL that creates the table (for spec.setup of the SQL desk)
  *   What is hidden:   bikes: members ride to work at 8 and 17, guests at weekends in the sun; Old Bridge has rides of 0 or 1 minute (a dock that gives the bike back at once).
  *                     library: children borrow twice as much in July and August; the branch Hillside keeps every loan at exactly 21 days since April (nobody books returns any more); 'travel' is borrowed before the holidays.
- *                     cafe: own cups jump from 1 March 2026, when they became 40 cents cheaper; in the hour from 14 to 15 nothing at all is sold in May (the till was switched off); the average falls because of the cups, not because fewer drinks are bought.
+ *                     cafe: own cups jump from 1 March 2026, when they became 40 cents cheaper; in the hour from 14 to 15 nothing at all is sold in May (the till was switched off); the average falls in March because of the cups, not because fewer drinks are bought.
  */
 (function (root) {
   'use strict';
@@ -50,6 +52,25 @@
     }
     return L;
   });
-  root.CASES = { bikes: bikes, library: library, cafe: cafe };
+  // one row per event of the website of Fern & Field, 8 to 14 June 2026: event_id, visitor, at, event, page, device. A visit ends after 30 minutes of silence; on phones, many give up at the address form.
+  var events = once('events', function () {
+    var r = F.rng(615), L = [], WE = [9, 9, 10, 10, 11, 14, 14], PG = ['Monstera', 'Lavender', 'Glazed pot', 'Snake plant', 'Geranium', 'Plant food', 'Clay pot, large', 'Tomato plant'];
+    for (var v = 1; v <= 420; v++) {
+      var phone = r() < 0.62, visits = r() < 0.27 ? 2 : r() < 0.1 ? 3 : 1, basket = false;
+      for (var i = 0; i < visits; i++) {
+        var d = [0, 1, 2, 3, 4, 5, 6].map(function (x) { return x; })[pickAt(r, WE)], t = Date.parse('2026-06-08T00:00:00Z') + d * 864e5 + (7 + Math.floor(r() * 15)) * 36e5 + Math.floor(r() * 3600) * 1e3, add = function (e, p, gap) { t += Math.round(gap * 60) * 1e3; L.push({ v: 'v' + (1000 + v), t: t, e: e, p: p, d: phone ? 'phone' : 'computer' }); };
+        add('view', 'home', 0); if (r() < 0.24 && !basket) continue; var n = 1 + Math.floor(r() * 4), pr; for (var k = 0; k < n; k++) { pr = pick(r, PG, [6, 5, 4, 4, 3, 3, 2, 2]); add('view', pr, 0.4 + r() * 4); } if (r() < 0.12) { t += (40 + r() * 200) * 6e4; add('view', 'home', 0); add('view', pr, 0.5 + r() * 3); }
+        if (r() < (basket ? 0.8 : 0.34)) { basket = true; add('basket', pr, 0.3 + r() * 2); if (r() < 0.62) { add('checkout', 'address', 0.5 + r() * 2); if (r() < (phone ? 0.38 : 0.74)) { add('purchase', 'thanks', 1 + r() * 4); basket = false; break; } } }
+      }
+    }
+    L.sort(function (a, b) { return a.t - b.t || (a.v < b.v ? -1 : 1); }); return L.map(function (x, i) { return { event_id: i + 1, visitor: x.v, at: new Date(x.t).toISOString().slice(0, 19).replace('T', ' '), event: x.e, page: x.p, device: x.d }; });
+  });
+  function pickAt(r, W) { return pick(r, W.map(function (_, i) { return i; }), W); }
+  // 240 subscribers on 1 June 2026: days since the last visit to their account, boxes put on hold in the last half year, months as a subscriber, and whether they left in June
+  var warning = once('warning', function () {
+    var r = F.rng(4040), L = []; for (var i = 0; i < 240; i++) { var bad = r() < 0.14, days = Math.max(0, Math.round(bad ? 38 + bell(r) * 18 : 15 + bell(r) * 14)), hold = pick(r, [0, 1, 2, 3], bad ? [4, 4, 3, 2] : [14, 5, 1, 0.3]); L.push({ subscriber: 'S' + (201 + i), days_silent: days, on_hold: hold, months: 1 + Math.floor(r() * 24), left: bad ? 'yes' : 'no' }); } return L;
+  });
+  function sql(name, rows) { var c = Object.keys(rows[0]), q = function (v) { return typeof v === 'number' ? v : "'" + String(v).replace(/'/g, "''") + "'"; }, o = ['CREATE TABLE ' + name + ' (' + c.map(function (k) { return k + (typeof rows[0][k] === 'number' ? ' INTEGER' : ' TEXT'); }).join(', ') + ');']; for (var i = 0; i < rows.length; i += 400) o.push('INSERT INTO ' + name + ' VALUES ' + rows.slice(i, i + 400).map(function (r) { return '(' + c.map(function (k) { return q(r[k]); }).join(',') + ')'; }).join(',') + ';'); return o.join('\n'); }
+  root.CASES = { bikes: bikes, library: library, cafe: cafe, events: events, warning: warning, sql: sql };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.CASES;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -129,4 +129,15 @@
   v('operations-metrics', 'Money on the shelf', 'too-much-too-little', 'Too much, too little', 'Set the order point for geraniums, and watch what a year costs.');
   v('targets', 'A good target', 'watered-target-3d', 'The watered-down target', 'A gauge measures the water. Somebody finds a way to fill it without watering a single plant.');
   v('metric-dictionary', 'Three numbers for one word', 'settle-argument', 'Settle the argument', 'Each time, two people have different numbers. Find out why.');
+  // Chapter 15
+  v('events-sessions', 'One row per action', 'event-tape', 'From tape to visits', 'The same twelve clicks. Move the limit, and watch how many visits come out.');
+  v('events-sessions', 'What is a visit?', 'build-visits', 'Build the visits', 'A week of events on the website, 8 to 14 June 2026, in the table `events`.');
+  v('funnels', 'The way to the till', 'garden-path-3d', 'The garden path', 'Follow twenty visitors to the till. Somewhere there is a gate that sticks.');
+  v('cohorts', 'Those who started together', 'read-triangle', 'How to read the triangle', 'Three directions, three different questions.');
+  v('cohorts', 'Three directions', 'retention-triangle', 'The retention triangle', 'Customers of Fern & Field by the quarter of their first purchase.');
+  v('segments', 'Not everyone gets the same letter', 'sort-the-customers', 'Sort the customers', 'Set the limits, and see how many end up in each group. The dots are real customers.');
+  v('baskets', 'Three numbers for a pair', 'lift-lab', 'Coffee and cake', 'Set the numbers. When does a pair only look like one?');
+  v('baskets', 'The great misunderstanding', 'pots-with-plants', 'Pots with plants', 'Does it hold at Fern & Field?');
+  v('about-to-leave', 'Seeing it earlier', 'warning-light', 'The warning light', '240 subscribers. From how many silent days should the light go on?');
+  v('customer-worth', 'The question behind it', 'ltv-dials', 'Worth it?', 'Turn the dials of a customer, and see when the advertising has paid for itself.');
 })();

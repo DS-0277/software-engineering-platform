@@ -55,6 +55,10 @@
   ask(14, 'Sales = orders × average order. Orders +20%, average order −10%. And sales?', ['+10%', '+8%', '+30%', '−2%'], 1, '1.2 × 0.9 = 1.08.');
   ask(14, '300 subscribers at the start of the month, 24 leave, 40 join. The churn?', ['8%', '7%', '13%', '16%'], 0, '24 / 300. The new ones don\'t count.');
   ask(14, '"Bonus for the shortest calls." What is this an example of?', ['A good incentive', 'Goodhart\'s law: people will reach the number, but not the purpose', 'A leading metric', 'A guardrail'], 1, 'Hanging up is the shortest call.');
+  ask(15, 'What is a session?', ['A person', 'A series of events of one visitor without a pause of more than 30 minutes, by an agreed rule', 'A day on the website', 'A purchase'], 1, 'Change the rule, and the number changes.');
+  ask(15, 'How do you see in a cohort table whether newer customers are more loyal?', ['Along the row', 'Down one column: the same age, different groups', 'In the total', 'On the diagonal'], 1, 'The row shows how one group fades.');
+  ask(15, 'A in 40% of the baskets, B in 25%, both in 20%. The lift?', ['0.5', '1', '2', '8'], 2, '20% / (40% × 25%).');
+  ask(15, 'The rule has a recall of 90% and a precision of 20%. What does this mean?', ['It finds nearly everyone, but four of five alarms are false', 'It is right in 90% of the cases', 'It finds one in five', 'It is useless in any case'], 0, 'Whether that is acceptable depends on what an alarm costs.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

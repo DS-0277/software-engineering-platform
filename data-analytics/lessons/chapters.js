@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'Business metrics',
     summary: 'Good metrics, money basics, metric trees, sales, marketing, customers, operations, targets, and a dictionary that ends arguments.',
     lessons: ['good-metrics', 'money-basics', 'metric-trees', 'sales-metrics', 'marketing-metrics', 'customer-metrics', 'operations-metrics', 'targets', 'metric-dictionary']
+  },
+  {
+    id: 'customers',
+    title: 'Customers and products',
+    summary: 'From clicks to visits, funnels, cohorts, segments, baskets, warning signs, and what a customer is worth.',
+    lessons: ['events-sessions', 'funnels', 'cohorts', 'segments', 'baskets', 'about-to-leave', 'customer-worth']
   }
 ];
