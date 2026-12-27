@@ -109,5 +109,11 @@ window.CHAPTERS = [
     title: 'Causes without an experiment',
     summary: 'What you can still say about cause and effect if nobody drew lots, and how to attack your own result.',
     lessons: ['road-not-taken', 'diagrams', 'what-to-adjust', 'matching', 'before-after', 'just-above', 'push-from-outside', 'synthetic-control', 'hidden-cause', 'causes-fix-it']
+  },
+  {
+    id: 'predicting',
+    title: 'Predicting',
+    summary: 'What a prediction is good for, and how to find out honestly how good it is.',
+    lessons: ['frame-it', 'unseen', 'baseline', 'fit-balance', 'cross-validation', 'leakage', 'pipelines']
   }
 ];

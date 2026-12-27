@@ -135,4 +135,10 @@
   v('matching', 'Find a twin', 'finding-twins-3d', 'Finding twins', 'Card holders at the front, all the others at the back. Who fits whom?');
   v('just-above', 'A line that somebody has drawn', 'free-delivery-line-3d', 'The free-delivery line', 'Customers in a row by their points. Look closely at the line.');
   v('synthetic-control', 'One shop, no twin', 'mix-the-shops', 'Mix the other shops', 'Turn the three weights until the mixture follows the black line before the café.');
+  // Chapter 19
+  v('frame-it', 'No prediction without an action', 'frame-the-problem', 'Frame the problem', 'Six requests from the shops. Pick the question that a model can answer and somebody can use.');
+  v('unseen', 'Learning by heart isn\'t knowing', 'locked-shed-3d', 'The locked shed', 'Some of the plants go into the shed at the beginning. Why does it stay locked?');
+  v('fit-balance', 'Two ways to be wrong', 'wiggle-dial', 'Turn the wiggle dial', 'Twenty-five plants and a curve. How flexible should it be?');
+  v('cross-validation', 'One split is a matter of luck', 'turning-beds-3d', 'The turning beds', 'Five beds. One rests, four are worked. Then it turns.');
+  v('leakage', 'Too good to be true', 'find-the-leak', 'Find the leak', 'Eight tables and splits. Is it clean, or does it leak, and where?');
 })();

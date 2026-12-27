@@ -69,6 +69,10 @@
   ask(18, 'You want the effect of a net on the harvest. The net keeps snails away. Do you adjust for the number of snails?', ['Yes, to be on the safe side', 'No, this is exactly how the net works', 'Only with few data', 'Only if the correlation is strong'], 1, 'Snails are a mediator.');
   ask(18, 'Card shops +3%, comparison shops −2% in the same weeks. What do you need so that 5 points are the effect?', ['Shops of the same size', 'The two would have developed in parallel without the card', 'A p-value under 0.05', 'A year of data'], 1, 'You can look at the time before as a check.');
   ask(18, 'From 500 points delivery is free. Whom do you compare to find the effect?', ['Customers with 100 and 900 points', 'Customers with just under and just over 500 points', 'All with free delivery against all without', 'The same customers in different years'], 1, 'Regression discontinuity.');
+  ask(19, 'You compare 40 models on the test set and report the best score. What is wrong?', ['40 is too few', 'The best one was partly lucky, the score is too optimistic', 'The test set was too large', 'Nothing'], 1, 'Compare in cross-validation, then test once.');
+  ask(19, 'What do you compare a forecast of daily orders with first?', ['With 0', 'With "the same weekday last week"', 'With the best model in the literature', 'With the training error'], 1, 'The simple guess is the benchmark.');
+  ask(19, 'A column has an AUC of 0.99 on its own. What is the most likely explanation?', ['You found a wonderful column', 'It is filled in after the event that you want to predict', 'The model is too simple', 'There are too many rows'], 1, 'Leakage.');
+  ask(19, 'Ten rows per customer, and the model will be used for new customers. How do you cross-validate?', ['With all rows of a customer in the same fold', 'With rows divided by lot', 'Not at all', 'With one fold'], 0, 'GroupKFold.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
