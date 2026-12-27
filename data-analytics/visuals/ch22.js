@@ -44,7 +44,7 @@
       ['Last year', c('CALCULATE( [Total sales], SAMEPERIODLASTYEAR( Date[Date]))'), c('LOOKUP( SUM([sales]), -1)') + ' along the years'],
       ['Running total of the year', c('TOTALYTD( [Total sales], Date[Date])'), c('RUNNING_SUM( SUM([sales]))') + ' for each year'],
       ['Place', c('RANKX( ALL(Shops[shop]), [Total sales])'), c('RANK(SUM([sales]))')]] },
-    { title: 'How they think', c: 'lake', pair: [['DAX: which rows do I see?', ['Every cell has a filter context.', 'CALCULATE changes it.', 'A measure works in every chart.', 'Needs a clean model with a date table.']], ['Tableau: on which level?', ['Every mark has a level of detail.', 'FIXED, INCLUDE and EXCLUDE change it.', 'Table calculations depend on the view.', 'Needs a look at Compute using.']]] }
+    { title: 'How they think', c: 'lake', pair: [{ title: 'DAX: which rows do I see?', text: 'Every cell has a filter context. CALCULATE changes it. A measure works in every chart, and it needs a clean model with a date table.', c: 'teal' }, { title: 'Tableau: on which level?', text: 'Every mark has a level of detail. FIXED, INCLUDE and EXCLUDE change it. Table calculations depend on the view, so always check Compute using.', c: 'plum' }] }
   ] });
 
   BENCH.judge('which-calculation', { word: 'Question', end: 'First decide the kind, then type. In that order, most mistakes never happen.', items: [

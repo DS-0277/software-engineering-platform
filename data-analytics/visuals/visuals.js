@@ -201,4 +201,15 @@
   v('parameters', 'Three classics', 'reader-dial', 'A dial for the reader', 'Three parameters, three effects.');
   v('tableau-and-dax', 'Two languages, one idea', 'two-languages', 'Two languages', 'Ten questions, in DAX and in Tableau.');
   v('fix-calcs', 'Five tickets', 'which-calculation', 'Which kind of calculation?', 'Six questions. Decide before you type.');
+  // Chapter 23
+  v('tableau-dashboard', 'Size and phone', 'lay-out-the-page', 'Lay out the page', 'Three sheets are ready. Make a page out of them.');
+  v('tableau-actions', 'Without actions, nothing happens', 'click-to-explore', 'Click to explore', 'Give the page three reactions.');
+  v('detail-on-demand', 'Detail on demand', 'on-demand', 'Detail on demand', 'A chart in the tooltip, and a table that comes when called.');
+  v('publish-access', 'Projects and permissions', 'who-can-see', 'Who can see it?', 'Six situations from one week. Who sees what?');
+  v('tableau-prep', 'Cleaning as a flow', 'build-the-flow', 'Build the flow', 'Switch the steps on and off, and see what arrives at the end.');
+  v('fast-workbooks', 'Where does the time go?', 'slow-sheet', 'Find the slow sheet', 'A performance recording. Turn the right screws until the page opens in under 3 seconds.');
+  v('one-report-two-tools', 'The same page again', 'monday-again', 'The same page again', 'Rosa\'s Monday page, this time from sheets.');
+  v('other-tools', 'Four more names from job ads', 'four-more-tools', 'Four more tools', 'What each is good at, and how it thinks.');
+  v('choosing-a-tool', 'Lock-in', 'choose-for-three', 'Choose for three companies', 'Three talks. Ask, before you recommend.');
+  v('fix-tableau-dashboards', 'Three tickets', 'tableau-page-doctor', 'Four letters from readers', 'What is behind each complaint?');
 })();

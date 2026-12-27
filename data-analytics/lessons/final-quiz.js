@@ -87,6 +87,10 @@
   ask(22, 'Which of these runs before normal dimension filters in Tableau?', ['Table calculations', 'FIXED', 'Measure filters', 'INCLUDE'], 1, 'Together with top N and sets, right after the context filters.');
   ask(22, 'A share is calculated "across". What is 100%?', ['The column', 'The row', 'The whole table', 'The cell'], 1, 'Always say what 100% is.');
   ask(22, '"For each customer, the first order date" is in Tableau ...', ['<code>MIN([date])</code>', '<code>RUNNING_SUM([date])</code>', '<code>{ FIXED [customer_id] : MIN([date]) }</code>', '<code>LOOKUP([date], -1)</code>'], 2, 'A level of detail of its own, independent of the view.');
+  ask(23, 'How does a click in one sheet filter another one on a Tableau dashboard?', ['Always by itself', 'Through a filter action', 'Through a tooltip', 'Through an extract'], 1, 'In Power BI it happens by itself, in Tableau you set it up.');
+  ask(23, 'A Tableau user filter should make sure that managers only see their own shop. Where does it belong?', ['In the data source', 'On the first sheet', 'In the title', 'In a tooltip'], 0, 'Otherwise people who may edit can remove it.');
+  ask(23, 'Drawing takes 11 seconds, the query 0.5. What is the most likely cure?', ['An extract', 'Fewer marks', 'A faster database', 'More filters'], 1, 'It isn\'t the question that is slow, but the drawing.');
+  ask(23, 'What can you take with you when changing from one BI tool to another?', ['The DAX measures', 'The dashboards', 'The clean tables, the SQL and the written definitions', 'The workbooks'], 2, 'So put as much as possible there.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

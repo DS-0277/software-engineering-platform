@@ -133,5 +133,11 @@ window.CHAPTERS = [
     title: 'Tableau: calculations',
     summary: 'Calculated fields, the order of filters, table calculations, FIXED, INCLUDE and EXCLUDE, parameters, and a comparison with DAX.',
     lessons: ['calculated-fields', 'filter-order', 'table-calcs', 'compute-using', 'lod-fixed', 'lod-include', 'parameters', 'tableau-and-dax', 'fix-calcs']
+  },
+  {
+    id: 'tableau-dashboards',
+    title: 'Tableau: dashboards and sharing',
+    summary: 'Layout, actions, tooltips, access, Tableau Prep, speed, other tools, and how to choose one.',
+    lessons: ['tableau-dashboard', 'tableau-actions', 'detail-on-demand', 'publish-access', 'tableau-prep', 'fast-workbooks', 'one-report-two-tools', 'other-tools', 'choosing-a-tool', 'fix-tableau-dashboards']
   }
 ];
