@@ -163,5 +163,11 @@ window.CHAPTERS = [
     title: 'The working analyst',
     summary: 'Too many requests, notes for your future self, a portfolio that shows how you think, and what comes after this course.',
     lessons: ['too-many-requests', 'notes-for-later', 'portfolio', 'where-next']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone projects',
+    summary: 'Five complete jobs, from the first message to the recommendation.',
+    lessons: ['messy-handover', 'spring-question', 'company-dashboard', 'leaving-subscribers', 'board-meeting']
   }
 ];

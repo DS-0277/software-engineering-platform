@@ -238,4 +238,10 @@
   v('notes-for-later', 'Order that lasts', 'tidy-the-project', 'Tidy the project', 'Twelve files lie on the desktop. Where does each one belong?');
   v('portfolio', 'Where to find public data', 'one-good-project', 'One good project', 'What belongs on the page, and in which order.');
   v('where-next', 'What you can do now', 'open-door-3d', 'The open door', 'Four signs that you need another tool, and what lies behind the door.');
+  // Chapter 28
+  v('messy-handover', 'Look first, then clean', 'three-tills-3d', 'Three tills, one table', 'What happens if you simply pour the three files together, and what each one needs first.');
+  v('spring-question', 'From the remark to the plan', 'next-question', 'What do you ask next?', 'After each result, choose the next question. A good choice makes the rest shorter.');
+  v('company-dashboard', 'The plan on one sheet', 'dashboard-plan', 'The plan on one sheet', 'Definitions, model, page and rights, before the first click.');
+  v('leaving-subscribers', 'A fair measure', 'leaking-tank-3d', 'Where does the tank leak?', 'Follow the subscribers from the door to the sixth month. And watch what a lower price does.');
+  v('board-meeting', 'The question behind the forecast', 'board-room', 'In the meeting room', 'Mr. Hale and Rosa ask. Choose your answers.');
 })();
