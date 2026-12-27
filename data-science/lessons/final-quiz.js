@@ -40,6 +40,9 @@
   ask(10, 'You count 25 calls per hour on average. Which scatter from hour to hour is completely ordinary, even at a constant rate?', ['±1', '±5', '±25', 'None'], 1, '√25 = 5.');
   ask(10, 'Many influences are multiplied instead of added. Which distribution do you get?', ['Normal', 'Log-normal', 'Binomial', 'Uniform'], 1, 'The logarithm turns multiplying into adding, and then the bell comes back.');
   ask(10, 'A Q-Q plot against the normal distribution is curved like a bowl. What do you try first?', ['Delete the largest values', 'The logarithm of the data', 'A smaller sample', 'A pie chart'], 1, 'A bowl points to a tail on the right.');
+  ask(11, 'Your sample is four times as large. The standard error is …', ['a quarter', 'half', 'the same', 'double'], 1, 'It shrinks with √n.');
+  ask(11, 'You want an interval for the ratio of two sums, and know no formula. What do you do?', ['Leave out the interval', 'Bootstrap whole rows', 'Use the sd of the ratio column', 'Take ±5%'], 1, 'It works for almost any number that you can calculate from a sample.');
+  ask(11, 'Which of these can more data of the same kind <b>not</b> repair?', ['A wide interval', 'A bias through the selection', 'A large standard error', 'A flat likelihood'], 1, 'It makes the wrong value more precise.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

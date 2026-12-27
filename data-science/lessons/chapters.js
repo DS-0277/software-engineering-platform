@@ -61,5 +61,11 @@ window.CHAPTERS = [
     title: 'Distributions',
     summary: 'The handful of shapes that chance keeps producing, where each one comes from, and how to tell which one you have.',
     lessons: ['binomial', 'poisson', 'normal', 'waiting', 'does-it-fit', 'clt']
+  },
+  {
+    id: 'estimating',
+    title: 'Estimating from a sample',
+    summary: 'From a handful of plants to a statement about all of them, with an honest measure of how far off you may be.',
+    lessons: ['estimate-spread', 'bootstrap', 'confidence-intervals', 'likelihood', 'bias-variance', 'sample-design']
   }
 ];

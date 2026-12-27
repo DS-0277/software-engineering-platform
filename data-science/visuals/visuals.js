@@ -68,4 +68,11 @@
   v('waiting', 'Multiplied influences', 'move-average', 'Move the average', 'Drag a few customers to the far right. Watch the mean run off and the median stay.');
   v('does-it-fit', 'Put the data beside the model', 'five-suspects', 'Five suspects', 'Which dataset hides behind each picture? Look at the plot first, then at the histogram.');
   v('clt', 'The most useful theorem of statistics', 'average-anything', 'Average anything', 'Choose an ugly distribution and a sample size, and look at the averages of 2,000 samples.');
+  // Chapter 11
+  v('estimate-spread', 'You only see one sample', 'hundred-gardeners-3d', 'A hundred gardeners sampling', 'Each gardener measures different plants. Look at where their averages land.');
+  v('bootstrap', 'What if there is no formula?', 'draw-again', 'Draw it again', 'Twelve plants. Draw them again and again, and see the medians pile up.');
+  v('confidence-intervals', 'What the 95% are about', 'count-misses', 'Count the misses', '100 samples, 100 intervals. The ones that miss the truth are marked. Change the size and the kind of data.');
+  v('likelihood', 'Which world fits my data?', 'climb-hill', 'Climb the hill', 'Move the parameter and watch how well it explains the data.');
+  v('bias-variance', 'Two ways to miss', 'four-targets-3d', 'Four targets', 'Four ways of estimating the same value. Which one would you like to have?');
+  v('sample-design', 'Weights put it right', 'weigh-survey', 'Weigh the survey', 'What if we were wrong about the shares of the age groups? Move them, and see how the result moves.');
 })();
