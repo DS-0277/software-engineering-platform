@@ -97,5 +97,11 @@ window.CHAPTERS = [
     title: 'Linear regression',
     summary: 'One line, one plane, many questions: what goes with what, by how much, and how sure we are.',
     lessons: ['least-squares', 'several-causes', 'categories', 'curves', 'interactions', 'how-sure', 'checking-fit', 'two-uses', 'regression-fix-it']
+  },
+  {
+    id: 'other-outcomes',
+    title: 'Regression for other outcomes',
+    summary: 'Yes or no, counts, groups inside groups, time until something happens, and the slowest tenth.',
+    lessons: ['yes-or-no', 'odds', 'counts', 'groups-in-groups', 'time-until', 'comparing-survival', 'beyond-average']
   }
 ];

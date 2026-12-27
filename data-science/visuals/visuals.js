@@ -121,4 +121,11 @@
   v('how-sure', 'Reading the table', 'read-table', 'Read the table', 'The table that statsmodels prints. Which numbers do you really need?');
   v('checking-fit', 'The residuals talk', 'residual-detective', 'Residual detective', 'Six models, six pictures of residuals. What is wrong?');
   v('two-uses', 'Same code, different question', 'which-question', 'Which question is it?', 'Eight requests. Explain or predict, and what follows from it?');
+  // Chapter 17
+  v('yes-or-no', 'When a line leaves the building', 'bending-path-3d', 'The bending path', 'Seeds on two floors: sprouted or not. Watch what happens to the line.');
+  v('odds', 'The most common mistake', 'say-in-people', 'Say it in people', 'One and the same odds ratio, with different starting points. How many of 100 people is that?');
+  v('groups-in-groups', '384 plants, but how many experiments?', 'trays-in-trays-3d', 'Trays within trays', 'Where does the scatter come from? Look at the plants, then the beds, then the gardens.');
+  v('time-until', 'The question with unfinished answers', 'still-here', 'Who is still here?', 'Fourteen subscribers. Move today\'s date and compare three ways of calculating.');
+  v('beyond-average', 'The average helps nobody who is waiting', 'choose-quantile', 'Choose the quantile', 'Move the line up and down through the cloud. Which promise do you want to make?');
+  v('beyond-average', 'When is it worth it?', 'which-outcome', 'Which regression is it?', 'Nine questions. Which model fits the outcome?');
 })();

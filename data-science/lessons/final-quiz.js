@@ -61,6 +61,10 @@
   ask(16, '<code>hours ~ km + rain</code> gives a coefficient of 1.6 for rain. How do you read it?', ['It rains 1.6 hours', 'Among deliveries of the same distance, those in the rain took 1.6 hours longer on average', 'Rain costs 1.6% more time', 'Every delivery in the rain takes 1.6 hours'], 1, 'Compare cases that are alike in the other columns.');
   ask(16, '<code>log(orders) ~ offer</code> gives 0.30 for offer. How many more orders on offer days?', ['0.30 more', '30 more', 'About 35% more', '3% more'], 2, 'e^0.30 = 1.35');
   ask(16, 'The residuals over the prediction form a bowl. What do you do?', ['Use robust standard errors', 'Add a square or a logarithm', 'Delete the outermost points', 'Nothing'], 1, 'The relation is curved.');
+  ask(17, 'A logistic regression gives an odds ratio of 2 for a column, and the starting chance is 50%. What is the new chance?', ['100%', '75%', '67%', '52%'], 2, 'Odds 1 become odds 2: two out of three.');
+  ask(17, 'Six gardens get a new method, six don\'t. 400 plants are measured. Why isn\'t a t-test with 400 plants right?', ['400 is too few', 'Plants of the same garden belong together, there are only about 12 independent cases', 'Plants aren\'t normally distributed', 'A t-test only works with two plants'], 1, 'Use garden means or a mixed model.');
+  ask(17, 'How do you deal with subscribers who are still here?', ['Leave them out', 'Pretend that they left today', 'Count them as "at risk" for as long as they are observed', 'Give them the mean'], 2, 'This is what the Kaplan-Meier curve and Cox regression do.');
+  ask(17, 'Milo wants to promise a time that they keep in 90% of cases. What do you use?', ['The mean plus 10%', 'Poisson regression', 'Quantile regression for 0.9', 'Logistic regression'], 2, 'With distance and rain as columns, the promise fits each trip.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
