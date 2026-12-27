@@ -145,5 +145,11 @@ window.CHAPTERS = [
     title: 'Groups and patterns',
     summary: 'Finding structure without a target: clusters, fewer dimensions, maps and odd ones out.',
     lessons: ['similar', 'kmeans', 'other-clusters', 'real-groups', 'pca', 'maps', 'odd-one-out']
+  },
+  {
+    id: 'forecasting',
+    title: 'Forecasting',
+    summary: 'Echoes, seasons, weather and stock: looking ahead, and saying how sure you are.',
+    lessons: ['echo', 'smoothing', 'arima', 'outside', 'features-forecast', 'rolling-tests', 'ranges-stock', 'forecast-fix-it']
   }
 ];

@@ -90,6 +90,10 @@
   ask(24, 'K-means with k = 4 gives you four neat groups. What has been proved?', ['There are four types', 'Nothing yet: it does this with pure noise as well', 'That k = 4 is right', 'That the columns are important'], 1, 'Check stability and compare with shuffled columns.');
   ask(24, 'Before PCA and k-means, you usually ...', ['take the logarithm of the target', 'scale the columns', 'remove half of the rows', 'look for the best model'], 1, 'Otherwise the units decide.');
   ask(24, 'What may you read from a t-SNE map?', ['The size of the groups', 'The distance between the groups', 'Which points are close neighbours', 'The number of types, for certain'], 2, 'Everything else is easily distorted.');
+  ask(25, 'The differences of a series are white noise. What is the best forecast for tomorrow?', ['The mean of all values', 'Today\'s value', 'Zero', 'The trend of the last week'], 1, 'A random walk.');
+  ask(25, 'How do you test a forecasting method honestly?', ['With randomly chosen days', 'With several starting points, each time trained only on the past', 'On the training period', 'With the best month'], 1, 'A rolling test at the distance that is really used.');
+  ask(25, 'You forecast with the weather. What do you need for the forecast?', ['The weather of last year', 'The weather forecast for the target day, and a test with such forecasts', 'The real weather of the target day', 'Nothing more'], 1, 'The real one is only known afterwards.');
+  ask(25, 'One too few costs $15, one too many $5. How much do you order?', ['The mean of the demand', 'The 25% quantile', 'The 75% quantile of the demand', 'The largest demand so far'], 2, '15 / (15 + 5).');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

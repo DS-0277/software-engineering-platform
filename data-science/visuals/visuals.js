@@ -165,4 +165,8 @@
   v('other-clusters', 'Three ideas of a group', 'three-shapes', 'Three shapes, three methods', 'Which method sees what your eyes see?');
   v('pca', 'A good shadow', 'shadow-3d', 'The shadow on the wall', 'Turn the cloud of plants. When does the shadow show the most?');
   v('maps', 'Neighbours should stay neighbours', 'misleading-map', 'The misleading map', 'On the left the truth, on the right the map. What does it get right?');
+  // Chapter 25
+  v('echo', 'Two worlds without a pattern', 'real-or-walk', 'Real pattern or walk?', 'Six curves. Which ones could you forecast?');
+  v('smoothing', 'Three layers', 'three-layers-3d', 'Three layers, moving', 'Level, trend and season, stacked like boxes.');
+  v('rolling-tests', 'Not one test, but many', 'walk-forward', 'Walk forward', 'Move today through the year, and see which tests are honest.');
 })();
