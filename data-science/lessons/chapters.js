@@ -31,5 +31,17 @@ window.CHAPTERS = [
     title: 'pandas: combining and reshaping',
     summary: 'Joining tables without losing or doubling rows, wide and long, dates, moving windows, text, and code that others can read.',
     lessons: ['merging', 'stacking-nearest', 'wide-long', 'dates-times', 'windows', 'text-columns', 'readable-pandas', 'reshape-fix-it']
+  },
+  {
+    id: 'bigger-data',
+    title: 'Bigger data',
+    summary: 'When a notebook gets slow: measure, load less, let the database work, and know when to change the tool.',
+    lessons: ['where-time-goes', 'load-less', 'sql-and-pandas', 'polars-duckdb']
+  },
+  {
+    id: 'preparing-data',
+    title: 'Preparing data for analysis',
+    summary: 'Checks that hold, gaps that bend a result, fills you can defend, extreme values, and what noisy measurement does to an answer.',
+    lessons: ['table-rules', 'why-missing', 'filling-gaps', 'extreme-values', 'measurement-error', 'preparing-fix-it']
   }
 ];

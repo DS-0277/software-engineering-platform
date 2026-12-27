@@ -4,7 +4,7 @@
   var G = GREENHOUSE;
   function item(k, i, x, z, tint, label, n) { return ['t_block', { x: x, z: z, y: 0.05, s: 0.85, tint: tint, tag: label + (n == null ? '' : ' ' + n) }]; }
   KT3D.lab('shelves-3d', {
-    set: 'pottingshed', view: { dist: 13.6, pitch: 0.5, y: 0.5, z: 0.4 },
+    set: 'pottingshed', view: { dist: 12.2, pitch: 0.58, y: 0.3, z: 0.4 },
     actors: { m: G.at('t_mark', -5.2, -1.6, 'lake', 'Monday', ['Monday', 'A Series: one value for each label.'], { s: 0.9 }), t: G.at('t_mark', -5.2, 0.6, 'persimmon', 'Tuesday', ['Tuesday', 'Another Series, in another order.'], { s: 0.9 }), r: G.at('t_mark', -5.2, 2.7, 'moss', 'sum', null, { s: 0.9, vis: 0 }),
       m0: item('', 0, -3.0, -1.6, 'lake', 'fern', 5), m1: item('', 1, -0.6, -1.6, 'lake', 'rose', 2), m2: item('', 2, 1.8, -1.6, 'lake', 'basil', 7),
       t0: item('', 0, -3.0, 0.6, 'persimmon', 'basil', 1), t1: item('', 1, -0.6, 0.6, 'persimmon', 'fern', 4), t2: item('', 2, 1.8, 0.6, 'persimmon', 'cactus', 3) },

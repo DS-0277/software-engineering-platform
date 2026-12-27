@@ -18,7 +18,7 @@ function walk(d) {
 const lessons = walk(path.join(dir, 'lessons')).filter((f) => !/chapters\.js$|final-quiz\.js$/.test(f));
 const tail = ['lessons/chapters.js', 'lessons/final-quiz.js'].filter((f) => fs.existsSync(path.join(dir, f)));
 // the visual toolkits belong to other courses (index.html names them); the rooms in sets/ load when a lab needs them
-const TOOLS = [];
+const TOOLS = ['visuals/plot.js'];
 const visuals = walk(path.join(dir, 'visuals')).filter((f) => !f.startsWith('visuals/sets/'));
 const order = TOOLS.concat(visuals.filter((f) => !TOOLS.includes(f) && f !== 'visuals/visuals.js'), ['visuals/visuals.js'])
   .filter((f) => fs.existsSync(path.join(dir, f)));

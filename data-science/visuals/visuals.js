@@ -37,4 +37,13 @@
   v('windows', 'Looking back a few rows', 'slide-window', 'Slide the window', 'Move the window along the days and see how each value comes about.');
   v('text-columns', 'Dictionaries and categories', 'latin-names', 'Plant names in Latin', 'Change the pattern and see what it takes out of each name.');
   v('readable-pandas', 'A test with three rows', 'rewrite-mess', 'Rewrite the mess', 'Twelve lines from an old notebook. Below them the same thing as a chain. Change one step in the chain.');
+  // Chapter 6
+  v('where-time-goes', 'Measure before you repair', 'slow-line', 'Find the slow line', 'Five notebooks with their times. Click the line that is worth repairing.');
+  v('load-less', 'Sacks and drawers', 'drawers-3d', 'Drawers instead of sacks', 'Ask for one column, from the sack and from the chest.');
+  v('polars-duckdb', 'One question, three languages', 'three-tools', 'One task, three tools', 'The same question side by side, and what each tool is good at.');
+  // Chapter 7
+  v('why-missing', 'The empty pot tells you something', 'empty-pots-3d', 'The empty pots, again', 'The same bed with gaps for three different reasons. Watch the average.');
+  v('filling-gaps', 'Four ways to deal with a gap', 'compare-fills', 'Compare the fills', 'Choose how to fill, and see what happens to the mean, the spread and the relation.');
+  v('extreme-values', 'Four ways to live with real extremes', 'forty-kilo', 'The 40 kg tomato', 'Change the way of treating the wild values and see what happens to the line.');
+  v('measurement-error', 'Noise makes a relation look weaker', 'noise-slope', 'Turn up the noise', 'Add errors to the hours of sun and to the harvest, and watch the line.');
 })();

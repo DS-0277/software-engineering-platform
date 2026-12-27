@@ -4,19 +4,19 @@
   var G = GREENHOUSE;
   // two shelves: orders on the left, customers on the right, matched by the colour of the key
   var L = [['#1', 'A', 'persimmon'], ['#2', 'B', 'lake'], ['#3', 'A', 'persimmon'], ['#4', '?', 'grey']], R = [['A', 'Oakford', 'persimmon'], ['B', 'Westbury', 'lake'], ['C', 'Elmhurst', 'moss']];
-  function z(i) { return -2.3 + i * 1.35; }
+  function z(i) { return -1.9 + i * 1.7; }
   var acts = { hl: G.at('t_mark', -5.4, -2.4, 'dark', 'orders', ['The left table', 'Four orders. Two are from customer A, one has no customer number.'], { s: 0.9 }), hr: G.at('t_mark', 5.5, -2.4, 'dark', 'customers', ['The right table', 'Three customers. C has never ordered.'], { s: 0.9 }) };
-  L.forEach(function (o, i) { acts['l' + i] = ['t_block', { x: -3.6, z: z(i), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.8, tint: o[2], tag: o[0] + (o[1] === '?' ? ' no number' : ' by ' + o[1]) }]; });
-  R.forEach(function (o, i) { acts['r' + i] = ['t_block', { x: 3.6, z: z(i), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.8, tint: o[2], tag: o[0] + ' ' + o[1] }]; });
-  acts.rx = ['t_block', { x: 3.6, z: z(2), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.8, tint: 'persimmon', vis: 0, tag: 'A Oakford, again' }];
-  acts.c2 = ['t_block', { x: 3.6, z: z(0), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.8, tint: 'persimmon', vis: 0 }];
-  acts.d0 = ['t_block', { x: -3.6, z: z(0), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.8, tint: 'persimmon', vis: 0 }]; acts.d1 = ['t_block', { x: -3.6, z: z(2), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.8, tint: 'persimmon', vis: 0 }];
+  L.forEach(function (o, i) { acts['l' + i] = ['t_block', { x: -3.6, z: z(i), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.5, tint: o[2], tag: o[0] + (o[1] === '?' ? ' no number' : ' by ' + o[1]) }]; });
+  R.forEach(function (o, i) { acts['r' + i] = ['t_block', { x: 3.6, z: z(i), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.5, tint: o[2], tag: o[0] + ' ' + o[1] }]; });
+  acts.rx = ['t_block', { x: 3.6, z: z(2), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.5, tint: 'persimmon', vis: 0, tag: 'A Oakford, again' }];
+  acts.c2 = ['t_block', { x: 3.6, z: z(0), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.5, tint: 'persimmon', vis: 0 }];
+  acts.d0 = ['t_block', { x: -3.6, z: z(0), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.5, tint: 'persimmon', vis: 0 }]; acts.d1 = ['t_block', { x: -3.6, z: z(2), y: 0.05, sx: 1.0, sz: 0.8, sy: 0.5, tint: 'persimmon', vis: 0 }];
   KT3D.lab('two-shelves-3d', {
-    set: 'pottingshed', view: { dist: 14, pitch: 0.62, y: 0.3, z: 0.3 }, actors: acts,
+    set: 'pottingshed', view: { dist: 12.6, pitch: 0.82, y: 0, z: 0.7 }, actors: acts,
     scenes: [
       { tab: 'inner and left', start: ['Orders and customers', 'The colour is the key: persimmon is customer A, blue is B, green is C. The grey order has no number.'], steps: [
         { t: 'Find the partner', p: 'Every order looks for the customer with the same key. Customer A is found twice, and that is all right: two orders, one customer.', do: { r0: { x: -2.3, z: z(0), hop: 0.7 }, c2: { vis: 1, x: -2.3, z: z(2) }, r1: { x: -2.3, z: z(1), hop: 0.7 }, r2: { x: 4.6, z: z(2) } } },
-        { t: 'inner: only pairs', p: 'Order #4 has no partner and falls out. Four orders have become three.', do: { l3: { x: -5.2, z: 3.0, tag: '#4 is gone', tone: 'red', idle: 'shake' }, r2: { tag: 'C is gone, too' } } },
+        { t: 'inner: only pairs', p: 'Order #4 has no partner and falls out. Four orders have become three.', do: { l3: { x: -4.6, z: 3.9, tag: '#4 is gone', tone: 'red', idle: 'shake' }, r2: { tag: 'C is gone, too' } } },
         { t: 'left: all orders stay', p: 'With <code>how="left"</code>, order #4 stays, with a gap for the town. All four are there again.', do: { l3: { x: -3.6, z: z(3), tag: '#4 town: NaN', tone: '', idle: '' }, r2: { tag: 'C never ordered' } } }
       ] },
       { tab: 'A doubled key', set: { rx: { vis: 1 }, r2: { z: z(3) } }, start: ['Customer A was entered twice', 'Perhaps they moved, or somebody typed them in again. It happens in every company.'], steps: [

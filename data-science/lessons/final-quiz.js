@@ -22,6 +22,13 @@
   ask(5, 'You need the last known price before each sale. Which tool?', ['<code>concat</code>', '<code>merge</code> with <code>how="outer"</code>', '<code>merge_asof</code>', '<code>melt</code>'], 2, 'It takes the last row before the given time.');
   ask(5, 'Which shape does <code>groupby</code> like best?', ['Long: one row per observation', 'Wide: one column per month', 'It makes no difference', 'Square'], 0, 'The months should be values in a column, not names of columns.');
   ask(5, 'Which window leaves out the weekly rhythm of daily figures?', ['5 days', '7 days', '10 days', '30 days'], 1, 'Each window contains every weekday equally often. 14 and 28 work as well.');
+  ask(6, 'What helps most often when a pandas notebook is slow?', ['A new computer', 'Replacing the one slow line, usually a loop or an <code>apply</code>, by whole-column maths', 'Fewer comments', 'More cells'], 1, 'Measure first, then you know which line it is.');
+  ask(6, 'You read a file in portions. Which result can you <b>not</b> put together from the portions so easily?', ['The sum', 'The maximum', 'The median', 'The number of rows'], 2, 'For the median, you need all values at once, or an estimate.');
+  ask(6, 'What should the database do before pandas takes over?', ['Draw the charts', 'Filter, join and add up, so that few rows travel', 'Round the numbers', 'Nothing'], 1, 'Bring the question to the data, not the data to the question.');
+  ask(7, 'What does MNAR mean?', ['The gaps are pure chance', 'The gaps depend on a known column', 'The gaps depend on the missing value itself', 'There are no gaps'], 2, 'The most difficult kind, because the data alone doesn\'t show it.');
+  ask(7, 'The hours of sun were measured badly. What happens to the slope of yield on sun?', ['It comes out too flat', 'It comes out too steep', 'It stays right', 'It becomes negative'], 0, 'Noise in the cause weakens every relation.');
+  ask(7, 'Which measure is hardly moved by one value of 40 kg among 100 tomatoes?', ['The mean', 'The standard deviation', 'The median', 'The maximum'], 2, 'It is robust.');
+  ask(7, 'You fill gaps with the mean of the column. What gets smaller?', ['The mean', 'The spread', 'The number of rows', 'The largest value'], 1, 'And with it relations and p-values get wrong as well.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
