@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'Probability',
     summary: 'Chance as something you can simulate, combine and update, before you trust any test or model.',
     lessons: ['long-run', 'combining', 'given-that', 'bayes', 'random-variables', 'hard-questions']
+  },
+  {
+    id: 'distributions',
+    title: 'Distributions',
+    summary: 'The handful of shapes that chance keeps producing, where each one comes from, and how to tell which one you have.',
+    lessons: ['binomial', 'poisson', 'normal', 'waiting', 'does-it-fit', 'clt']
   }
 ];

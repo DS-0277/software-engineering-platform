@@ -36,6 +36,10 @@
   ask(9, 'P(late) = 0.1 and P(broken) = 0.05. Both happen together in 3% of cases. What does this mean?', ['They are independent', 'They occur together far more often than by chance, so there is probably a shared cause', 'One of the numbers is wrong', 'They exclude each other'], 1, 'If they were independent, it would be 0.5%.');
   ask(9, 'A test finds 95% of cases and gives a false alarm in 5%. One in 1,000 has the disease. A positive result means a probability of about …', ['95%', '50%', '2%', '5%'], 2, 'About 1 real case against about 50 false alarms.');
   ask(9, 'The sd of one value is 8. What is the sd of the average of 64 independent values?', ['8', '64', '1', '0.125'], 2, '8 divided by √64.');
+  ask(10, 'Which distribution describes "how many of 40 customers buy", if each decides for themselves?', ['Poisson', 'Binomial', 'Exponential', 'Normal'], 1, 'A fixed number of tries, yes or no, independent, the same p.');
+  ask(10, 'You count 25 calls per hour on average. Which scatter from hour to hour is completely ordinary, even at a constant rate?', ['±1', '±5', '±25', 'None'], 1, '√25 = 5.');
+  ask(10, 'Many influences are multiplied instead of added. Which distribution do you get?', ['Normal', 'Log-normal', 'Binomial', 'Uniform'], 1, 'The logarithm turns multiplying into adding, and then the bell comes back.');
+  ask(10, 'A Q-Q plot against the normal distribution is curved like a bowl. What do you try first?', ['Delete the largest values', 'The logarithm of the data', 'A smaller sample', 'A pie chart'], 1, 'A bowl points to a tail on the right.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

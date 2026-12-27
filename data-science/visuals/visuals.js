@@ -61,4 +61,11 @@
   v('bayes', 'The test is positive. Is the plant ill?', 'disease-test', 'The plant disease test', '1,000 ferns, one dot each. Change how common the disease is and how good the test is.');
   v('random-variables', 'A number that chance decides', 'fair-dip', 'Is the lucky dip fair?', 'Change the prizes, the chances and the price, and see what 5,000 players take home.');
   v('hard-questions', 'When no formula is in sight', 'overbooked', 'The overbooked workshop', 'Change the costs and the share of those who don\'t come. Where does the best number move?');
+  // Chapter 10
+  v('binomial', 'One seed, one hundred seeds', 'trays-hundred-3d', 'Trays of a hundred', 'Every tray has the same seeds. Stack the trays by how many plants came up.');
+  v('poisson', 'How many come in an hour?', 'orders-per-hour', 'Orders per hour', 'Set the rate. Then let customers come in groups, and see what happens to the spread.');
+  v('normal', 'Why it is everywhere', 'falling-balls-3d', 'The falling balls', 'Let balls fall through the pegs and see the shape that builds up at the bottom.');
+  v('waiting', 'Multiplied influences', 'move-average', 'Move the average', 'Drag a few customers to the far right. Watch the mean run off and the median stay.');
+  v('does-it-fit', 'Put the data beside the model', 'five-suspects', 'Five suspects', 'Which dataset hides behind each picture? Look at the plot first, then at the histogram.');
+  v('clt', 'The most useful theorem of statistics', 'average-anything', 'Average anything', 'Choose an ugly distribution and a sample size, and look at the averages of 2,000 samples.');
 })();
