@@ -91,5 +91,17 @@ window.CHAPTERS = [
     title: 'Customers and products',
     summary: 'From clicks to visits, funnels, cohorts, segments, baskets, warning signs, and what a customer is worth.',
     lessons: ['events-sessions', 'funnels', 'cohorts', 'segments', 'baskets', 'about-to-leave', 'customer-worth']
+  },
+  {
+    id: 'forecasts',
+    title: 'Time and simple forecasts',
+    summary: 'Trend, season and noise, fair comparisons, alarm limits, simple forecasts, and how wrong they will be.',
+    lessons: ['trend-season', 'fair-comparisons', 'real-change', 'simple-forecasts', 'forecast-errors']
+  },
+  {
+    id: 'why-moved',
+    title: 'Why did the number move?',
+    summary: 'Is it real, taking a change apart, price and volume and mix, ruling things out, and five cases.',
+    lessons: ['is-it-real', 'take-apart', 'price-volume-mix', 'rule-out', 'case-set']
   }
 ];

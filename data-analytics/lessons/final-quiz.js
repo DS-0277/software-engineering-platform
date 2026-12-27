@@ -59,6 +59,14 @@
   ask(15, 'How do you see in a cohort table whether newer customers are more loyal?', ['Along the row', 'Down one column: the same age, different groups', 'In the total', 'On the diagonal'], 1, 'The row shows how one group fades.');
   ask(15, 'A in 40% of the baskets, B in 25%, both in 20%. The lift?', ['0.5', '1', '2', '8'], 2, '20% / (40% × 25%).');
   ask(15, 'The rule has a recall of 90% and a precision of 20%. What does this mean?', ['It finds nearly everyone, but four of five alarms are false', 'It is right in 90% of the cases', 'It finds one in five', 'It is useless in any case'], 0, 'Whether that is acceptable depends on what an alarm costs.');
+  ask(16, 'January sales: 11,723, seasonal factor 0.68. May: 23,635, factor 1.42. Which month was better compared with the usual?', ['January: about 17,200 against 16,600', 'May, by far', 'Both equal', 'That can\'t be compared'], 0, 'Divide by the factor.');
+  ask(16, 'Which period do you go back to for comparing a single day with last year?', ['365 days', '364 days, so that the weekday is the same', '30 days', '12 months'], 1, '52 weeks.');
+  ask(16, 'A narrow alarm band of ± 1 standard deviation leads to ...', ['more certainty', 'many false alarms, until nobody listens any more', 'fewer alarms', 'better numbers'], 1, 'About a third of ordinary values would ring.');
+  ask(16, 'Which method must every complicated forecast beat first?', ['A coin', 'The same month of last year (plus growth)', 'The straight line', 'The feeling of the boss'], 1, 'Surprisingly often, it doesn\'t.');
+  ask(17, 'Yesterday\'s sales are exactly double. The first suspicion?', ['A great day', 'The file was loaded twice', 'A new competitor', 'The weekend'], 1, 'Exact zeros and exact doubles come from machines.');
+  ask(17, 'Total +8%, one shop −35%. What does this teach?', ['The total is wrong', 'Always split, even if the total looks good', 'The shop should be closed', 'Averages are forbidden'], 1, 'Good and bad parts hide each other.');
+  ask(17, 'Pieces 200 to 220, price $5 to $6. How large is the price part?', ['$100', '$220', '$320', '$200'], 1, '$1 × 220 pieces. The volume part is 20 × $5 = $100.');
+  ask(17, 'Which finding speaks most strongly for the roadworks as the cause?', ['Sales fell', 'Sales came back right after the end of the roadworks', 'Milo says so', 'All shops grew'], 1, 'Beginning and end fit, and no other explanation does.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

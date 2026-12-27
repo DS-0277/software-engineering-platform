@@ -140,4 +140,17 @@
   v('baskets', 'The great misunderstanding', 'pots-with-plants', 'Pots with plants', 'Does it hold at Fern & Field?');
   v('about-to-leave', 'Seeing it earlier', 'warning-light', 'The warning light', '240 subscribers. From how many silent days should the light go on?');
   v('customer-worth', 'The question behind it', 'ltv-dials', 'Worth it?', 'Turn the dials of a customer, and see when the advertising has paid for itself.');
+  // Chapter 16
+  v('trend-season', 'Three layers in one line', 'soil-layers-3d', 'Three layers of soil', 'Twelve months, lifted apart into trend, season and noise.');
+  v('fair-comparisons', 'Not every month is alike', 'really-better', 'Is April really better?', 'Take out one thing after the other and see what remains of the growth.');
+  v('real-change', 'The daily question', 'ring-the-bell', 'Ring the bell', 'Station Road, week by week, compared with last year. When should somebody have noticed the roadworks?');
+  v('simple-forecasts', 'Everyone forecasts', 'four-methods', 'Four methods, one future', 'Which one would you have trusted on 31 December 2025?');
+  v('forecast-errors', 'Pretending', 'hide-six-months', 'Hide the last six months', 'Choose a method, then uncover what really happened.');
+  // Chapter 17
+  v('is-it-real', 'The morning call', 'vanished-tuesday', 'The vanished Tuesday', 'Five alarms in five minutes. Business or data?');
+  v('take-apart', 'Where is it?', 'follow-branch-3d', 'Follow the branch', 'Spring 2026 at Fern & Field: from the total down to the place where it happened.');
+  v('price-volume-mix', 'Three reasons at once', 'price-volume', 'Two squares', 'Price is the height, pieces are the width, sales are the area. Pull at both.');
+  v('price-volume-mix', 'The calculation per product', 'build-the-bridge', 'Build the bridge', 'Five pots, two springs, three reasons.');
+  v('rule-out', 'Not the first story', 'evidence-board', 'The evidence board', 'Station Road, spring 2026. Which explanation does each finding speak for?');
+  v('case-set', 'Five cases on your desk', 'case-overview', 'What the five callers say', 'Choose the best first question for each case.');
 })();

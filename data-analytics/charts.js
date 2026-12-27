@@ -37,7 +37,8 @@
   // a time axis counts in days: dates written as '2026-06-30' become day numbers first
   function dated(c) {
     if (c.xt !== 'time' || !(c.data || []).some(function (r) { return typeof r[c.x] === 'string'; })) return c;
-    return Object.assign({}, c, { data: c.data.map(function (r) { var o = Object.assign({}, r), m = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(r[c.x]); if (m) o[c.x] = SH.serial(+m[1], +m[2], +(m[3] || 1)); return o; }) });
+    var day = function (x) { var m = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(x); return m ? SH.serial(+m[1], +m[2], +(m[3] || 1)) : x; }, all = function (L, k) { return L && L.map(function (r) { var o = Object.assign({}, r); o[k] = day(r[k]); return o; }); };
+    return Object.assign({}, c, { data: all(c.data, c.x), notes: all(c.notes, 'x') });
   }
   function draw(host, spec) {
     var box = h('div', { class: 'ch' }), c = dated(spec), tip = h('div', { class: 'ch-tip', hidden: '' }), last = 0; host.appendChild(box);
