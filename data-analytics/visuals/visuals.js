@@ -190,4 +190,15 @@
   v('sort-sets-bins', 'Sets are more than filters', 'best-ten', 'The best ten plants', 'A set that updates itself.');
   v('two-measures', 'The danger of a dual axis', 'sales-target', 'Sales against target', 'Bars for what is, a line for what should be.');
   v('fix-views', 'Five tickets', 'pill-detective', 'Pill detective', 'Read the shelves, before you see the picture.');
+  // Chapter 22
+  v('calculated-fields', '"Cannot mix aggregate and non-aggregate"', 'profit-done-right', 'Profit, done right', 'One difference, one ratio, one condition.');
+  v('filter-order', 'A row of gates', 'gate-row-3d', 'The row of gates', 'Every row of data walks through the gates. Look at where "top N" stands.');
+  v('filter-order', 'The classic trap', 'top-in-context', 'The missing products', 'Ten were ordered, two arrive.');
+  v('table-calcs', 'The quick way', 'on-the-view', 'Calculate on the view', 'Three questions, three table calculations.');
+  v('compute-using', 'Two words', 'across-or-down', 'Across or down?', 'One formula, four truths.');
+  v('lod-fixed', 'A question on two levels', 'new-or-returning', 'New or returning?', 'Give each customer their first day.');
+  v('lod-include', 'Why `AVG(sales)` isn\'t enough', 'one-step-finer', 'One step finer', 'From the line to the day to the average.');
+  v('parameters', 'Three classics', 'reader-dial', 'A dial for the reader', 'Three parameters, three effects.');
+  v('tableau-and-dax', 'Two languages, one idea', 'two-languages', 'Two languages', 'Ten questions, in DAX and in Tableau.');
+  v('fix-calcs', 'Five tickets', 'which-calculation', 'Which kind of calculation?', 'Six questions. Decide before you type.');
 })();

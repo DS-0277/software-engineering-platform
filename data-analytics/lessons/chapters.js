@@ -127,5 +127,11 @@ window.CHAPTERS = [
     title: 'Tableau: building views',
     summary: 'Blue and green, relationships, the Marks card, dates, sets, two measures, and maps.',
     lessons: ['think-in-tableau', 'connect-relate', 'first-views', 'marks-card', 'tableau-dates', 'sort-sets-bins', 'two-measures', 'fix-views']
+  },
+  {
+    id: 'tableau-calcs',
+    title: 'Tableau: calculations',
+    summary: 'Calculated fields, the order of filters, table calculations, FIXED, INCLUDE and EXCLUDE, parameters, and a comparison with DAX.',
+    lessons: ['calculated-fields', 'filter-order', 'table-calcs', 'compute-using', 'lod-fixed', 'lod-include', 'parameters', 'tableau-and-dax', 'fix-calcs']
   }
 ];

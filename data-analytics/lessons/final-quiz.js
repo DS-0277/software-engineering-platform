@@ -83,6 +83,10 @@
   ask(21, '<code>MONTH(date)</code> as a blue date part shows for May ...', ['only May of this year', 'all Mays of all years together', 'the days of May', 'nothing'], 1, 'For a time line, use the point in time.');
   ask(21, 'You drop <code>product</code> on Colour in a bar chart by shop. What happens?', ['Only the colour changes', 'Each bar is split into one piece per product', 'The sums get larger', 'The shops disappear'], 1, 'A dimension on the Marks card adds detail.');
   ask(21, 'Sales lines and monthly targets are combined with a join, and the target is far too large. What is better?', ['An average instead of a sum, always', 'A relationship by shop and month', 'A union', 'A larger computer'], 1, 'The relationship keeps the level of detail of each table.');
+  ask(22, '"Cannot mix aggregate and non-aggregate" appears for ...', ['<code>SUM([sales]) - SUM([cost])</code>', '<code>SUM([sales]) - [cost]</code>', '<code>[sales] - [cost]</code>', '<code>COUNTD([shop])</code>'], 1, 'One number per mark and a value per row can\'t be calculated with each other.');
+  ask(22, 'Which of these runs before normal dimension filters in Tableau?', ['Table calculations', 'FIXED', 'Measure filters', 'INCLUDE'], 1, 'Together with top N and sets, right after the context filters.');
+  ask(22, 'A share is calculated "across". What is 100%?', ['The column', 'The row', 'The whole table', 'The cell'], 1, 'Always say what 100% is.');
+  ask(22, '"For each customer, the first order date" is in Tableau ...', ['<code>MIN([date])</code>', '<code>RUNNING_SUM([date])</code>', '<code>{ FIXED [customer_id] : MIN([date]) }</code>', '<code>LOOKUP([date], -1)</code>'], 2, 'A level of detail of its own, independent of the view.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
