@@ -91,5 +91,11 @@ window.CHAPTERS = [
     title: 'Running A/B tests',
     summary: 'From the coin toss on the website to the decision, with everything that goes wrong in between.',
     lessons: ['how-it-runs', 'checks', 'ship-it', 'peeking', 'ratios', 'cuped', 'segments', 'spillover', 'novelty', 'bandits', 'ab-fix-it']
+  },
+  {
+    id: 'linear-regression',
+    title: 'Linear regression',
+    summary: 'One line, one plane, many questions: what goes with what, by how much, and how sure we are.',
+    lessons: ['least-squares', 'several-causes', 'categories', 'curves', 'interactions', 'how-sure', 'checking-fit', 'two-uses', 'regression-fix-it']
   }
 ];

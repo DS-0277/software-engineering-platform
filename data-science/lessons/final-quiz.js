@@ -58,6 +58,9 @@
   ask(15, 'You look at p every day for 20 days and stop at the first p < 0.05. How many false alarms do you get, roughly?', ['5%', '1%', '25%', '100%'], 2, 'Each look is another chance to be fooled.');
   ask(15, 'CUPED uses the spend from before the test. The correlation is 0.7. By how much does the number of visitors needed fall?', ['By about 7%', 'By about 30%', 'By about 50%', 'By about 70%'], 2, '1 − 0.7² = 0.51 is left.');
   ask(15, 'Four headlines for a campaign that lasts two days. What fits best?', ['An A/B test over eight weeks', 'A bandit such as Thompson sampling', 'Difference in differences', 'A holdout for half a year'], 1, 'Afterwards nobody needs exact knowledge about the losers any more.');
+  ask(16, '<code>hours ~ km + rain</code> gives a coefficient of 1.6 for rain. How do you read it?', ['It rains 1.6 hours', 'Among deliveries of the same distance, those in the rain took 1.6 hours longer on average', 'Rain costs 1.6% more time', 'Every delivery in the rain takes 1.6 hours'], 1, 'Compare cases that are alike in the other columns.');
+  ask(16, '<code>log(orders) ~ offer</code> gives 0.30 for offer. How many more orders on offer days?', ['0.30 more', '30 more', 'About 35% more', '3% more'], 2, 'e^0.30 = 1.35');
+  ask(16, 'The residuals over the prediction form a bowl. What do you do?', ['Use robust standard errors', 'Add a square or a logarithm', 'Delete the outermost points', 'Nothing'], 1, 'The relation is curved.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

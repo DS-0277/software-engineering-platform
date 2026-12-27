@@ -112,4 +112,13 @@
   v('spillover', 'When the neighbour gets wet too', 'downhill-3d', 'Water runs downhill', 'Two beds on a slope. What you pour on the upper one arrives at the lower one.');
   v('novelty', 'The first week lies', 'week-one', 'Week one, week eight', 'Four changes. How does the effect develop, and what would you have decided when?');
   v('bandits', 'Learn and earn at the same time', 'five-cans', 'Five watering cans', 'Five ads, one of them is the best. Three strategies hand out the visitors.');
+  // Chapter 16
+  v('least-squares', 'A line through a cloud', 'springs-3d', 'Springs on the line', 'Each plant pulls at the line with a spring. Where does it come to rest?');
+  v('several-causes', 'The wrong sign', 'tilting-plane-3d', 'The tilting plane', 'With two causes, the line becomes a plane. Look at it from the side, and then along one edge.');
+  v('categories', 'Is the variety important at all?', 'shops-as-numbers', 'Shops as numbers', 'See which columns the model really gets. Change the base and the formula.');
+  v('curves', '"Linear" doesn\'t mean straight', 'bend-line', 'Bend the line', 'Four clouds of points. Which transformation makes the residuals harmless?');
+  v('interactions', 'Feed only works in the sun', 'feed-in-sun', 'Feed works only in sun', 'The same plants, seen by a model without and with an interaction.');
+  v('how-sure', 'Reading the table', 'read-table', 'Read the table', 'The table that statsmodels prints. Which numbers do you really need?');
+  v('checking-fit', 'The residuals talk', 'residual-detective', 'Residual detective', 'Six models, six pictures of residuals. What is wrong?');
+  v('two-uses', 'Same code, different question', 'which-question', 'Which question is it?', 'Eight requests. Explain or predict, and what follows from it?');
 })();
