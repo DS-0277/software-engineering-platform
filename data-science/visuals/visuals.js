@@ -154,4 +154,9 @@
   v('four-outcomes', 'Two ways to be right, two ways to be wrong', 'four-baskets-3d', 'Four baskets', 'Twenty seedlings, one camera. Which plant goes into which basket?');
   v('precision-recall', 'The threshold connects them', 'move-the-threshold', 'Move the threshold', 'Two hills of scores and one line between them.');
   v('roc-curves', 'All thresholds at once', 'draw-the-curve', 'Draw the curve', 'Each threshold is a point. What changes when the event becomes rare?');
+  // Chapter 23
+  v('where-it-fails', 'One number hides everything', 'sort-the-mistakes', 'Sort the mistakes', '900 deliveries and a model that is right on average. Who gets the bad predictions?');
+  v('response', 'Why does **this** customer get 34%?', 'share-the-harvest-3d', 'Sharing the harvest', 'Sun, feed and water bring 6 kg more, together. Who gets how much of the credit?');
+  v('not-cause', 'A thermometer doesn\'t make a fever', 'pull-the-lever', 'Pull the lever', 'The model promises something for each lever. What really happens?');
+  v('fairness', 'The same model, different mistakes', 'all-three', 'You can\'t have all three', 'Two groups, two thresholds, three ideas of fairness.');
 })();

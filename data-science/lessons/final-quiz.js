@@ -84,6 +84,9 @@
   ask(22, 'Two models have the same AUC. Can one of them be clearly better for "the 50 most urgent cases"?', ['No, the AUC decides', 'Yes, the AUC averages over all thresholds, and only the top counts here', 'Only with balanced classes', 'Only if both are calibrated'], 1, 'Compare precision at 50.');
   ask(22, 'A calibrated model, an action for $3, a benefit of $60 per hit. From which chance do you act?', ['3%', '5%', '20%', '50%'], 1, '3 / 60.');
   ask(22, 'What is the usual result of balancing rare classes?', ['Higher AUC and better percentages', 'About the same order, but percentages that are far too high', 'No false alarms any more', 'A calibrated model'], 1, 'Better: leave them as they are, and choose the threshold by costs.');
+  ask(23, 'In one group, the mean error is −2 days (truth minus prediction). What does the model do there?', ['It is 2 days too low', 'On average, it predicts 2 days too much', 'It is accurate to 2 days', 'It varies by 2 days'], 1, 'The truth lies below the prediction.');
+  ask(23, 'Which statement about permutation importance is right?', ['It shows causes', 'It shows how much a model relies on a column for its predictions', 'It must be measured on the training data', 'It is reliable for twins'], 1, 'Nothing about causes.');
+  ask(23, 'A model for approvals has learned from old decisions. What does it reproduce?', ['The best possible decision', 'The old decisions, including their injustices', 'Only the good decisions', 'Pure chance'], 1, 'The label is the problem.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

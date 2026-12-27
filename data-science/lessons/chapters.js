@@ -133,5 +133,11 @@ window.CHAPTERS = [
     title: 'Judging yes-or-no models',
     summary: 'Four outcomes, two curves, honest percentages and a threshold that comes from costs.',
     lessons: ['four-outcomes', 'precision-recall', 'roc-curves', 'calibration', 'cost-threshold', 'rare-events']
+  },
+  {
+    id: 'trust',
+    title: 'Understanding and trusting a model',
+    summary: 'Where a model fails, what it relies on, whom it treats unfairly, and how it grows old.',
+    lessons: ['where-it-fails', 'importance', 'response', 'not-cause', 'fairness', 'drift']
   }
 ];
