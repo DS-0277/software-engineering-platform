@@ -128,4 +128,11 @@
   v('time-until', 'The question with unfinished answers', 'still-here', 'Who is still here?', 'Fourteen subscribers. Move today\'s date and compare three ways of calculating.');
   v('beyond-average', 'The average helps nobody who is waiting', 'choose-quantile', 'Choose the quantile', 'Move the line up and down through the cloud. Which promise do you want to make?');
   v('beyond-average', 'When is it worth it?', 'which-outcome', 'Which regression is it?', 'Nine questions. Which model fits the outcome?');
+  // Chapter 18
+  v('road-not-taken', 'One plant, two gardens', 'two-worlds-3d', 'Two gardens, one plant', 'Here we can visit both worlds for once.');
+  v('diagrams', 'Arrows instead of arguments', 'draw-the-arrows', 'Draw the arrows', 'Four short stories, three boxes each. Which arrows belong there?');
+  v('what-to-adjust', 'Open and closed paths', 'open-and-close', 'Open and close the paths', 'Four diagrams. Choose what goes into the model, and watch the estimate.');
+  v('matching', 'Find a twin', 'finding-twins-3d', 'Finding twins', 'Card holders at the front, all the others at the back. Who fits whom?');
+  v('just-above', 'A line that somebody has drawn', 'free-delivery-line-3d', 'The free-delivery line', 'Customers in a row by their points. Look closely at the line.');
+  v('synthetic-control', 'One shop, no twin', 'mix-the-shops', 'Mix the other shops', 'Turn the three weights until the mixture follows the black line before the café.');
 })();

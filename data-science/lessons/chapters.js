@@ -103,5 +103,11 @@ window.CHAPTERS = [
     title: 'Regression for other outcomes',
     summary: 'Yes or no, counts, groups inside groups, time until something happens, and the slowest tenth.',
     lessons: ['yes-or-no', 'odds', 'counts', 'groups-in-groups', 'time-until', 'comparing-survival', 'beyond-average']
+  },
+  {
+    id: 'causes',
+    title: 'Causes without an experiment',
+    summary: 'What you can still say about cause and effect if nobody drew lots, and how to attack your own result.',
+    lessons: ['road-not-taken', 'diagrams', 'what-to-adjust', 'matching', 'before-after', 'just-above', 'push-from-outside', 'synthetic-control', 'hidden-cause', 'causes-fix-it']
   }
 ];

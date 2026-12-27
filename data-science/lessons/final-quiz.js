@@ -65,6 +65,10 @@
   ask(17, 'Six gardens get a new method, six don\'t. 400 plants are measured. Why isn\'t a t-test with 400 plants right?', ['400 is too few', 'Plants of the same garden belong together, there are only about 12 independent cases', 'Plants aren\'t normally distributed', 'A t-test only works with two plants'], 1, 'Use garden means or a mixed model.');
   ask(17, 'How do you deal with subscribers who are still here?', ['Leave them out', 'Pretend that they left today', 'Count them as "at risk" for as long as they are observed', 'Give them the mean'], 2, 'This is what the Kaplan-Meier curve and Cox regression do.');
   ask(17, 'Milo wants to promise a time that they keep in 90% of cases. What do you use?', ['The mean plus 10%', 'Poisson regression', 'Quantile regression for 0.9', 'Logistic regression'], 2, 'With distance and rain as columns, the promise fits each trip.');
+  ask(18, 'What does a simple comparison of treated and untreated measure without a draw?', ['The ATE', 'The ATT', 'The effect plus the difference that would have existed anyway', 'Nothing'], 2, 'The second part is the selection bias.');
+  ask(18, 'You want the effect of a net on the harvest. The net keeps snails away. Do you adjust for the number of snails?', ['Yes, to be on the safe side', 'No, this is exactly how the net works', 'Only with few data', 'Only if the correlation is strong'], 1, 'Snails are a mediator.');
+  ask(18, 'Card shops +3%, comparison shops −2% in the same weeks. What do you need so that 5 points are the effect?', ['Shops of the same size', 'The two would have developed in parallel without the card', 'A p-value under 0.05', 'A year of data'], 1, 'You can look at the time before as a check.');
+  ask(18, 'From 500 points delivery is free. Whom do you compare to find the effect?', ['Customers with 100 and 900 points', 'Customers with just under and just over 500 points', 'All with free delivery against all without', 'The same customers in different years'], 1, 'Regression discontinuity.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
