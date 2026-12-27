@@ -145,5 +145,11 @@ window.CHAPTERS = [
     title: 'Telling the story',
     summary: 'From a finding to a suggestion, titles that say something, charts with one message, short reports, talks, and bad news.',
     lessons: ['so-what', 'say-it-in-the-title', 'one-message', 'written-report', 'presenting', 'doubt-bad-news']
+  },
+  {
+    id: 'trust',
+    title: 'Trust, privacy and sharing',
+    summary: 'Publishing and refreshing a report, who may see which rows, one version of the numbers, personal data, fairness, and checking each other\'s work.',
+    lessons: ['publishing', 'row-security', 'one-version', 'personal-data', 'fairness', 'checking-work']
   }
 ];

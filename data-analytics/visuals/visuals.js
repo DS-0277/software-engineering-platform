@@ -219,4 +219,11 @@
   v('written-report', 'Shortening', 'shorten-the-report', 'Shorten the report', 'A page with 14 sentences. Click on everything that can go.');
   v('presenting', 'The structure', 'meeting-room', 'The meeting room', 'You present the half-year. Three conversations, each with a trap.');
   v('doubt-bad-news', 'Your own mistake', 'write-the-correction', 'Write the correction', 'Your number was wrong, and Rosa has already passed it on. Sentence by sentence.');
+  // Chapter 25
+  v('publishing', 'From your computer to everyone', 'shop-window-3d', 'The shop window', 'Workshop, window, nightly delivery. And what happens if the van doesn\'t come.');
+  v('row-security', 'One report, several pairs of eyes', 'three-managers', 'Three managers', 'One page, one role for each shop. Look at it through their eyes.');
+  v('one-version', 'Four meetings, four numbers', 'one-well-3d', 'One well, many taps', 'Everyone digs for themselves, or everyone draws from the same well.');
+  v('personal-data', 'Removing the name isn\'t enough', 'who-is-in-the-table', 'Who is in the table?', 'Twelve people without names. How coarse must it be until nobody can be recognised?');
+  v('fairness', '"Can\'t you calculate it a bit more nicely?"', 'five-hard-choices', 'Five hard choices', 'Somebody wants something from you. What do you do?');
+  v('checking-work', 'What the second person looks at', 'the-final-check', 'The final check', 'The page goes to Rosa in ten minutes. Seven things in it aren\'t right.');
 })();

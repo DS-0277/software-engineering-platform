@@ -48,6 +48,7 @@ async function verifyDataAnalytics(only) {
       s = D.build(spec); s.free = true; const got = spec.goals.map(() => false);
       if (spec.kind === 'sql') { await query(s, spec, spec.solution); if (s.out && s.out.error) fail(`${id}: the solution stops: ${s.out.error.message || s.out.error}`); } else D.play(s, spec.solution, () => D.judge(s, spec, got));
       D.judge(s, spec, got);
+      if (spec.kind === 'bi') s.pages.forEach((p) => p.visuals.forEach((v) => { if (v.type !== 'text') try { s.query(v); } catch (e) { fail(`${id}: the chart ${v.id} on ${p.name} shows an error: ${e.message}`); } }));
       if (show === id) console.log(spec.kind === 'sql' ? JSON.stringify(s.table || s.out, null, 1).slice(0, 4000) : spec.kind === 'chart' ? s.c : s);
       got.forEach((g, i) => { if (!g) fail(`${id}: the solution misses goal ${i + 1}: ${word(spec.goals[i].t)}${spec.goals[i].err ? ' (' + spec.goals[i].err.message + ')' : ''}${s.why && s.why[i] ? ' (' + s.why[i] + ')' : ''}${s.broken ? ' (' + s.broken + ')' : ''}`); });
     } catch (e) { return fail(`${id}: ${(e.stack || String(e)).split('\n').slice(0, 4).join(' ')}`); }
