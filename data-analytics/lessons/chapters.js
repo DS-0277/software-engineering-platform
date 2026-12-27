@@ -139,5 +139,11 @@ window.CHAPTERS = [
     title: 'Tableau: dashboards and sharing',
     summary: 'Layout, actions, tooltips, access, Tableau Prep, speed, other tools, and how to choose one.',
     lessons: ['tableau-dashboard', 'tableau-actions', 'detail-on-demand', 'publish-access', 'tableau-prep', 'fast-workbooks', 'one-report-two-tools', 'other-tools', 'choosing-a-tool', 'fix-tableau-dashboards']
+  },
+  {
+    id: 'story',
+    title: 'Telling the story',
+    summary: 'From a finding to a suggestion, titles that say something, charts with one message, short reports, talks, and bad news.',
+    lessons: ['so-what', 'say-it-in-the-title', 'one-message', 'written-report', 'presenting', 'doubt-bad-news']
   }
 ];

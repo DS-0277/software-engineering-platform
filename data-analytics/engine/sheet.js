@@ -113,7 +113,7 @@
   };
   Book.prototype.put = function (S, r, c, x) {
     while (S.g.length <= r) S.g.push([]); var row = S.g[r], old = row[c], cell = null, key = r + ',' + c; delete S.fs[key];
-    if (typeof x === 'string' && x[0] === '=' && x.length > 1) { cell = { f: x, v: null, fmt: old && old.fmt }; S.fs[key] = cell; cell.r = r; cell.c = c; } else { var t = typed(x); if (t.v !== null || (old && old.fmt)) cell = { v: t.v, fmt: t.fmt || (old && old.fmt), quote: t.quote }; }
+    if (typeof x === 'string' && x[0] === '=' && x.length > 1) { cell = { f: x, v: null, fmt: old && old.fmt }; S.fs[key] = cell; cell.r = r; cell.c = c; } else { var t = typed(x); if (t.v !== null || (old && old.fmt)) { var own = S.F[a1(r, c)] || (r > 0 && S.F[colName(c)]); if (own && t.fmt && /[dmy]/.test(own) === /[dmy]/.test(t.fmt)) t.fmt = null; /* the column's format wins over the one that was guessed from the typing */ cell = { v: t.v, fmt: t.fmt || (old && old.fmt), quote: t.quote }; } }
     row[c] = cell; if (c + 1 > S.w) S.w = c + 1; this.ver++;
   };
   Book.prototype.at = function (a, sheet) { var m = /^(?:'?([^'!]+)'?!)?\$?([A-Z]{1,3})\$?(\d+)$/i.exec(a); if (!m) throw Error('address ' + a); var S = this.sheets[(m[1] || sheet || this.order[0]).toLowerCase()]; if (!S) throw Error('no sheet ' + a); return { S: S, r: +m[3] - 1, c: colNo(m[2]) }; };

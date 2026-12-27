@@ -83,6 +83,7 @@ Ola Berg | 4 | 96 | 2026-06-28
 !format D d mmm yyyy
 !format I1 d mmm yyyy
 !format C $#,##0
+!width D 110
 !width F 120
 !width H 120
 !width I 120

@@ -212,4 +212,11 @@
   v('other-tools', 'Four more names from job ads', 'four-more-tools', 'Four more tools', 'What each is good at, and how it thinks.');
   v('choosing-a-tool', 'Lock-in', 'choose-for-three', 'Choose for three companies', 'Three talks. Ask, before you recommend.');
   v('fix-tableau-dashboards', 'Three tickets', 'tableau-page-doctor', 'Four letters from readers', 'What is behind each complaint?');
+  // Chapter 24
+  v('so-what', 'The step that is missing', 'climb-the-ladder', 'Climb the ladder', 'Seven sentences from reports. On which step does each one stand?');
+  v('say-it-in-the-title', 'Titles that hide the point', 'rewrite-the-title', 'Rewrite ten titles', 'A chart, a tired title. Which new title is right, and says something?');
+  v('one-message', 'Every line costs attention', 'strip-it-down', 'Strip it down', 'One chart, six switches. Bring it to the point without lying.');
+  v('written-report', 'Shortening', 'shorten-the-report', 'Shorten the report', 'A page with 14 sentences. Click on everything that can go.');
+  v('presenting', 'The structure', 'meeting-room', 'The meeting room', 'You present the half-year. Three conversations, each with a trap.');
+  v('doubt-bad-news', 'Your own mistake', 'write-the-correction', 'Write the correction', 'Your number was wrong, and Rosa has already passed it on. Sentence by sentence.');
 })();

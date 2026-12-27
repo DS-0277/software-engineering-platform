@@ -91,6 +91,9 @@
   ask(23, 'A Tableau user filter should make sure that managers only see their own shop. Where does it belong?', ['In the data source', 'On the first sheet', 'In the title', 'In a tooltip'], 0, 'Otherwise people who may edit can remove it.');
   ask(23, 'Drawing takes 11 seconds, the query 0.5. What is the most likely cure?', ['An extract', 'Fewer marks', 'A faster database', 'More filters'], 1, 'It isn\'t the question that is slow, but the drawing.');
   ask(23, 'What can you take with you when changing from one BI tool to another?', ['The DAX measures', 'The dashboards', 'The clean tables, the SQL and the written definitions', 'The workbooks'], 2, 'So put as much as possible there.');
+  ask(24, '"Online sales grew by 58%." Which sentence is the suggestion that belongs to it?', ['Online now brings 30% of sales', 'That is more than last year', 'Let\'s rent a second packing place by February, please decide by 15 November', 'Online is important'], 2, 'What, when, and one can say yes or no to it.');
+  ask(24, 'Which chart title states the point?', ['Sales by month and shop, 2025 to 2026', 'Station Road missed the spring, and was back in June', 'Overview of shops', 'Development of sales'], 1, 'A sentence with a verb that one can check in the picture.');
+  ask(24, 'You notice that a number you sent yesterday is wrong. What does the correction contain?', ['Only the new number', 'A long explanation of the technology', 'The wrong and the right number, what changes, the cause in one sentence, and how you prevent it', 'Nothing, you change it silently'], 2, 'Everyone who got the wrong number gets the right one.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
