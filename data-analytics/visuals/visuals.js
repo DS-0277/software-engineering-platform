@@ -107,4 +107,16 @@
   v('many-columns', 'Pairs of columns', 'bikes-heatmap', 'The explorer: many columns', 'Weekday against hour: when is the bike rental busy?');
   v('follow-surprise', 'The footprints', 'footprints-3d', 'The footprints', 'A strange number in the café. Follow the tracks to the end.');
   v('case-files', 'How a case works', 'case-board', 'Three findings, three headlines', 'Which sentence can be sent like this?');
+  // Chapter 13
+  v('reading-eyes', 'A chart is a code', 'which-bigger', 'Which is bigger?', 'The same two numbers, shown in five ways. Estimate first, then look at the answer.');
+  v('which-chart', 'First the sentence', 'chart-chooser', 'The chart chooser', 'From the question to the picture.');
+  v('comparing', 'The bar', 'compare-things', 'The chart maker: bars', 'This chart breaks every rule of the lesson. Repair it.');
+  v('over-time', 'The line', 'lines-over-time', 'The chart maker: lines', 'From a saw to a season to a trend: change the step.');
+  v('spread-charts', 'Show all, not only the middle', 'spread-makers', 'The chart maker: spread', 'One table of orders, four ways to see its spread.');
+  v('parts-steps', 'Parts of a whole', 'waterfall-3d', 'The waterfall', 'From last year\'s sales to this year\'s: each step is a block that floats at the height of the last one.');
+  v('maps', 'Does the place matter?', 'population-map', 'The map that shows population', 'Totals, or per 1,000 inhabitants: the same towns, two different stories.');
+  v('tables', 'When a table is right', 'calm-the-table', 'Calm the table', 'The same table, three steps later.');
+  v('colour', 'Three jobs of colour', 'colour-checker', 'The colour checker', 'Choose two colours and see what other eyes see, and whether text on them can be read.');
+  v('misleading', 'Lying without a wrong number', 'catch-the-trick', 'Catch the trick', 'Six charts with right numbers. What is wrong with each?');
+  v('fix-charts', 'Five tickets', 'chart-review', 'Read before you rebuild', 'What is the main problem with each chart?');
 })();

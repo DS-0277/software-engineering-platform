@@ -47,6 +47,10 @@
   ask(12, 'What do you do first with an unfamiliar file?', ['Build a dashboard', 'Find out what one row is, and where the data comes from', 'Remove outliers', 'Calculate averages of all columns'], 1, 'Without the grain, every count is a guess.');
   ask(12, 'In a histogram of loan periods there is a spike at exactly 21 days, in one branch only. The best guess?', ['People there read at the same speed', 'The system fills in a default value, because returns aren\'t recorded', 'A mistake in the chart', 'A trend'], 1, 'The recording, not the world.');
   ask(12, 'You found a pattern after comparing 40 things. What is it?', ['A result', 'A guess that must be checked with other data', 'A mistake', 'Proof'], 1, 'Whoever looks often always finds something.');
+  ask(13, 'Which comparison is read most exactly?', ['Angles in a pie', 'The ends of bars that start at the same line', 'Areas of circles', 'Shades in a heatmap'], 1, 'Position and length win.');
+  ask(13, 'Bars from 95% to 100%: what is wrong?', ['Too few bars', 'The length no longer matches the value', 'Percent can\'t be shown as bars', 'Nothing'], 1, 'Take dots or a line, with a labelled scale.');
+  ask(13, 'A map of complaints per town looks like a map of the population. What do you do?', ['Choose another colour', 'Show complaints per 1,000 customers', 'Leave out the largest town', 'Print it larger'], 1, 'A rate, not a total.');
+  ask(13, 'One line matters, nine are for comparison. How do you draw it?', ['Ten colours', 'Nine grey, one in colour with its name at the end', 'Ten small pies', 'Two axes'], 1, 'Grey is the most important colour of an analyst.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

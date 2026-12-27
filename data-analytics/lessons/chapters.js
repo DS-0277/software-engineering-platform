@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Exploring a new dataset',
     summary: 'A plan for the first hour, one column at a time, several columns together, following a surprise, and three case files.',
     lessons: ['first-hour', 'one-column', 'many-columns', 'follow-surprise', 'case-files']
+  },
+  {
+    id: 'charts',
+    title: 'Charts that work',
+    summary: 'How eyes read a chart, choosing the right one, comparisons, time, spread, parts, maps, tables, colour, tricks, and five charts to rebuild.',
+    lessons: ['reading-eyes', 'which-chart', 'comparing', 'over-time', 'spread-charts', 'parts-steps', 'maps', 'tables', 'colour', 'misleading', 'fix-charts']
   }
 ];
