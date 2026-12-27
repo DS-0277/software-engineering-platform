@@ -41,6 +41,12 @@
   ask(10, 'What does a random sample protect against?', ['Against every mistake', 'Against asking mostly people of one kind without noticing', 'Against small numbers', 'Against bad questions'], 1, 'Everybody has the same chance of being asked.');
   ask(10, 'You want to halve the margin of error of a survey. What do you need?', ['Twice as many people', 'Four times as many people', 'Better questions', 'The same people once more'], 1, 'It shrinks with the square root of the number.');
   ask(10, 'A difference is "statistically significant". What is still open?', ['Whether the calculation is right', 'Whether it was a coincidence', 'Whether it is large enough to matter', 'Nothing'], 2, 'With enough data, even the tiniest difference becomes significant.');
+  ask(11, 'r = 0.85 between the number of pavement cafés and the sales of sun cream. What is likely?', ['Coffee makes the sun shine', 'A hidden cause: warm, sunny towns', 'Sun cream makes people thirsty', 'The calculation is wrong'], 1, 'Hold the weather still, and the connection disappears.');
+  ask(11, 'What does "difference in differences" compare?', ['Two averages', 'The change in the group with the measure and the change in a similar group without it', 'The first day with the last', 'Two test versions'], 1, 'What both have in common falls away.');
+  ask(11, 'A line was fitted to shops of 90 to 260 m². For which size may you use it?', ['For every size', 'For sizes in this range', 'Only for the ten shops', 'Up to 2,600 m²'], 1, 'Outside, there is no data that supports it.');
+  ask(12, 'What do you do first with an unfamiliar file?', ['Build a dashboard', 'Find out what one row is, and where the data comes from', 'Remove outliers', 'Calculate averages of all columns'], 1, 'Without the grain, every count is a guess.');
+  ask(12, 'In a histogram of loan periods there is a spike at exactly 21 days, in one branch only. The best guess?', ['People there read at the same speed', 'The system fills in a default value, because returns aren\'t recorded', 'A mistake in the chart', 'A trend'], 1, 'The recording, not the world.');
+  ask(12, 'You found a pattern after comparing 40 things. What is it?', ['A result', 'A guess that must be checked with other data', 'A mistake', 'Proof'], 1, 'Whoever looks often always finds something.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

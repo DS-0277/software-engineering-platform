@@ -61,5 +61,17 @@ window.CHAPTERS = [
     title: 'How sure are we?',
     summary: 'Noise, samples, margins of error, comparing two groups, small numbers and reading surveys.',
     lessons: ['noise', 'samples', 'margins', 'real-difference', 'small-numbers', 'surveys']
+  },
+  {
+    id: 'causes',
+    title: 'Relationships and causes',
+    summary: 'Scatter plots and correlation, a line through the points, hidden causes, before and after with a comparison, and reading an A/B test.',
+    lessons: ['correlation', 'trend-line', 'not-because', 'before-after', 'ab-test']
+  },
+  {
+    id: 'exploring',
+    title: 'Exploring a new dataset',
+    summary: 'A plan for the first hour, one column at a time, several columns together, following a surprise, and three case files.',
+    lessons: ['first-hour', 'one-column', 'many-columns', 'follow-surprise', 'case-files']
   }
 ];

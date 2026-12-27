@@ -94,4 +94,17 @@
   v('small-numbers', 'The best and the worst are always small', 'funnel-dots', 'Rates and sizes', 'Each dot is a product. All have the same true return rate of 5%. Where do the extreme ones lie?');
   v('small-numbers', 'The way back to the middle', 'lucky-pot-3d', 'The lucky pot', 'Ten equal pots, ten equal seeds. The tallest one gets a gold label. What does it do in the next round?');
   v('surveys', 'Four questions before the result', 'judge-the-survey', 'Judge the survey', 'Five surveys that somebody wants to make a decision with.');
+  // Chapter 11
+  v('correlation', 'Two numbers per point', 'guess-correlation', 'Guess the correlation', 'Look at the cloud first, then at the number.');
+  v('correlation', 'What r doesn\'t see', 'anscombe', 'Four times the same number', 'Change the data set. Watch the cards, then the picture.');
+  v('trend-line', 'The line in words', 'fit-by-hand', 'Fit it by hand', 'Move the line until the leftovers are as small as possible.');
+  v('not-because', 'Ice cream and sunburn', 'behind-both-3d', 'Sunshine behind both', 'Two things rise and fall together. Pull at one of them, and see whether the other follows.');
+  v('before-after', '"Since the new sign, we sell more"', 'new-sign', 'Did the new sign work?', 'One shop got a sign, the other didn\'t. Work out what is left for the sign.');
+  v('ab-test', 'The strongest of all comparisons', 'ship-or-not', 'Ship it or not?', 'Five test results land on your desk. Decide what happens next.');
+  // Chapter 12
+  v('first-hour', 'Neither diving in nor staring', 'first-hour', 'The first hour', 'Seven stations, in this order.');
+  v('one-column', 'Two kinds of columns, two pictures', 'bikes-one-column', 'The explorer: one column', 'Rides of the bike rental. Draw the shape of the ride times and find what is wrong at the left edge.');
+  v('many-columns', 'Pairs of columns', 'bikes-heatmap', 'The explorer: many columns', 'Weekday against hour: when is the bike rental busy?');
+  v('follow-surprise', 'The footprints', 'footprints-3d', 'The footprints', 'A strange number in the café. Follow the tracks to the end.');
+  v('case-files', 'How a case works', 'case-board', 'Three findings, three headlines', 'Which sentence can be sent like this?');
 })();
