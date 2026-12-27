@@ -192,4 +192,9 @@ def wide_sales(r):
 def box_test(r):           # truth: the new box adds $1.00 to a subscriber's spending in four weeks; the four weeks before explain about half of the differences
     n = 4200; taste = r.normal(0, 1, n); g = r.choice(['old', 'new'], n); b = _n.maximum(0, 44 + 14*taste + r.normal(0, 9, n)); a = _n.maximum(0, 46 + 14*taste + 1.0*(g == 'new') + r.normal(0, 9, n))
     return _p.DataFrame({'subscriber': _n.arange(1, n+1), 'group': g, 'spend_before': b.round(2), 'spend': a.round(2)})
+@_table(225)
+def card_spring(r):        # truth: +$3.20 a month from the card; keen customers take it more often, and so do people who have just moved, whose spending grows by $0.90 a month anyway
+    n = 2000; keen = r.normal(0, 1, n); moved = (r.random(n) < .25).astype(int); dist = r.gamma(2.2, 2.4, n); card = (r.random(n) < _sig(-1.1 + .8*keen + 1.5*moved)).astype(int); L = []
+    for m in range(1, 13): L.append(_p.DataFrame({'customer': _n.arange(1, n+1), 'moved': moved, 'distance_km': dist.round(1), 'card': card, 'month': m, 'spend': _n.maximum(0, 36 + 10*keen - .4*dist + 2*_n.sin(m*_n.pi/6) + .9*moved*(m-1) + 3.2*card*(m >= 7) + r.normal(0, 7, n)).round(2)}))
+    return _p.concat(L)
 `;

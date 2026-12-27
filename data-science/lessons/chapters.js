@@ -169,5 +169,11 @@ window.CHAPTERS = [
     title: 'The working data scientist',
     summary: 'From the first conversation to the handover: questions, tidy projects, tests, doubt, AI colleagues and hard choices.',
     lessons: ['request-to-project', 'rerun', 'data-tests', 'handover', 'explaining-doubt', 'ai-colleague', 'hard-choices']
+  },
+  {
+    id: 'ds-capstones',
+    title: 'Capstone projects',
+    summary: 'Five complete projects: from the request, through checks and analysis, to a decision that you sign.',
+    lessons: ['capstone-delivery', 'capstone-card', 'capstone-churn', 'capstone-orders', 'capstone-reviews']
   }
 ];

@@ -102,6 +102,8 @@
   ask(28, 'Ida asks: "Who will cancel?" and wants to send vouchers to them. What do you point out?', ['The model needs more trees', 'A forecast doesn\'t say on whom a voucher has an effect. A test is needed for that', 'Vouchers are forbidden', 'The list has to be sorted'], 1, 'Prediction isn\'t cause.');
   ask(28, 'What do you hand over to the engineers so that a model works in the shop?', ['The notebook with all pictures', 'The complete pipeline, a contract for the inputs, defaults, versions, and examples with expected outputs', 'Only the coefficients', 'The accuracy'], 1, 'Otherwise the preparation is rebuilt differently.');
   ask(28, 'An assistant\'s code runs and gives p = 0.0001. What do you check first?', ['Whether the variable names are pretty', 'What one row is, how the groups came about, and whether the method fits', 'Whether it can run faster', 'Whether the p-value has enough decimals'], 1, 'Clean code can answer the wrong question.');
+  ask(29, 'An A/B test shows more orders but less margin per visitor. Which one decides?', ['The one with the smaller p-value', 'The measure that was fixed as the goal before the test, usually the margin', 'The number of orders', 'The mean of both'], 1, 'Choose the goal before the result.');
+  ask(29, 'Card holders spend $15 more a month than others. What do you need before you say "the card brings $15"?', ['More card holders', 'A comparison that shows what they would have spent without the card', 'A smaller p-value', 'A pie chart'], 1, 'They may have been keener customers all along.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

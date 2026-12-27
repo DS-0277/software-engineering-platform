@@ -180,4 +180,10 @@
   v('explaining-doubt', 'What doesn\'t fit into the interval', 'rewrite-summary', 'Rewrite the summary', 'Five sentences from real reports. Choose the better version.');
   v('ai-colleague', 'The code runs. And the method?', 'wrong-method', 'Spot the wrong method', 'An assistant has analysed the data. Find every line that is wrong.');
   v('hard-choices', 'Harm without bad intentions', 'five-hard-choices', 'Five hard choices', 'No calculation helps here. What do you do?');
+  // Chapter 29
+  v('capstone-delivery', 'What a good solution shows', 'who-pays-delivery', 'Who pays for free delivery?', 'Of 1,000 visitors, 80 would order anyway. They get the gift, too.');
+  v('capstone-card', 'The assumption behind everything', 'credit-of-movers', 'Whose credit is it?', 'Change the hidden growth, and watch the calculation go wrong.');
+  v('capstone-churn', 'The value of a call', 'whom-to-call', 'How many calls?', '1,000 subscribers, sorted by risk. When does the next call stop being worth it?');
+  v('capstone-orders', 'What is one more piece worth?', 'one-more-piece', 'One more piece', 'Each bar is one piece: green ones earn money, red ones lose it.');
+  v('capstone-reviews', 'The envelope', 'read-ten-first', 'Read first', 'Five reviews. What is the target, exactly?');
 })();
