@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Cleaning data',
     summary: 'Looking before you clean, missing values, duplicates, messy text, disguised numbers and dates, outliers, matching without a key, and proving that everything still adds up.',
     lessons: ['look-first', 'missing-values', 'duplicates', 'messy-text', 'disguised-values', 'outliers', 'matching', 'reconcile', 'cleaning-tickets']
+  },
+  {
+    id: 'power-query',
+    title: 'Power Query',
+    summary: 'Cleaning that you record once and repeat with one click: types, pivot and unpivot, merge and append, the M language, a folder of monthly files, and queries that survive a changed file.',
+    lessons: ['repeatable-steps', 'load-and-type', 'pivot-unpivot', 'merge-append', 'm-language', 'folder-of-files', 'query-tickets']
   }
 ];

@@ -52,4 +52,17 @@
   v('matching', 'A key made of several parts', 'match-customers', 'Match two customer lists', 'Move the limit for "similar enough", and watch both kinds of mistakes.');
   v('reconcile', 'What if it doesn\'t fit?', 'bridge-builder', 'Build the bridge', 'Explain the difference between the raw file and the books, step by step.');
   v('cleaning-tickets', 'Five files, five kinds of damage', 'damage-report', 'Read the damage report', 'Seven symptoms from a profile. What is behind each one?');
+  // Chapter 7
+  v('repeatable-steps', 'The second month', 'watering-line-3d', 'The watering line', 'Water runs from the tank through a pipe to the bed. Along the pipe stand the stations that clean it. The water changes, the pipe stays.');
+  v('load-and-type', 'The first three steps are always the same', 'first-steps', 'Three steps to a clean table', 'A stock list from the supplier. Bring it into shape: headers, types, and the way Austria writes numbers.');
+  v('load-and-type', 'The way of writing: the locale', 'first-steps', '', '');
+  v('pivot-unpivot', 'Wide and long', 'unpivot-budget', 'Unpivot the budget', 'One row per shop with six months beside each other. Turn it into one row per shop and month.');
+  v('pivot-unpivot', 'And back: pivot', 'unpivot-budget', '', '');
+  v('merge-append', 'Beside each other or on top of each other', 'three-shops', 'Three shops, one table', 'Three files with the same columns, but one manager has his own words for them. Append them and see what happens.');
+  v('merge-append', 'Merge: which rows may stay?', 'three-shops', '', '');
+  v('m-language', 'Every click writes a line', 'read-the-m', 'Edit the code', 'The query has five lines. Change them so that the result fits the question.');
+  v('m-language', 'Functions and parameters', 'read-the-m', '', '');
+  v('folder-of-files', 'Point at the folder, not at the files', 'folder-january', 'January to June', 'Six files in one folder, one function for all. Then July arrives.');
+  v('folder-of-files', 'Checks that run along', 'folder-january', '', '');
+  v('query-tickets', 'How to read a failed refresh', 'refresh-detective', 'What does the message mean?', 'Six messages from real refreshes. Where do you look first?');
 })();

@@ -25,6 +25,10 @@
   ask(6, 'In a table of daily sales, a cell is empty because the shop was closed. What do you do for "average sales per opening day"?', ['Write 0', 'Leave it empty, so that the day doesn\'t count', 'Take the average of the neighbours', 'Delete the month'], 1, 'Nobody expected sales on this day.');
   ask(6, 'Your cleaned total is exactly $48.00 below the books. What do you look for?', ['Swapped digits', 'A single missing row with this amount', 'A wrong tax rate', 'Rounding'], 1, 'A difference that equals one single value is usually one lost row.');
   ask(6, 'Which order is right for messy town names?', ['Mapping table, capital letters, spaces', 'Spaces, capital letters, then a mapping table for the rest', 'Delete all rare ones', 'Sort, then number them'], 1, 'Every step makes the list for the mapping shorter.');
+  ask(7, 'What is the main advantage of recorded steps over cleaning by hand?', ['They need no source', 'The data gets smaller', 'The same work can be repeated and checked with one click', 'Mistakes are no longer possible'], 2, 'And a mistake in step 3 is corrected in step 3.');
+  ask(7, 'A budget table has one column per month. Which step makes it ready for calculating?', ['Pivot', 'Unpivot all columns except the shop', 'Append', 'Remove duplicates'], 1, 'And new months are included by themselves.');
+  ask(7, 'After a left outer merge you have more rows than before. Why?', ['The types don\'t fit', 'Some keys found no partner', 'A key occurs several times in the second table', 'Left outer adds empty rows'], 2, 'Repair the second table before the merge.');
+  ask(7, 'What does this line do: <code>Table.SelectRows(Typed, each [amount] &gt;= 50)</code>?', ['It adds a column', 'It sorts by the amount', 'It keeps the rows with an amount of at least 50', 'It changes 50 values'], 2, '<code>each</code> means: check this for every row.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
