@@ -54,6 +54,10 @@
   ask(14, 'The effect you want to find is a third as large as planned. How does n change?', ['× 3', '× 6', '× 9', 'It stays the same'], 2, 'n grows with 1 / effect².');
   ask(14, 'What do blocks do?', ['They make randomising unnecessary', 'They take a known difference out of the noise, by drawing lots within similar units', 'They double the sample', 'They hide the group from the customer'], 1, 'And the analysis has to know about them.');
   ask(14, 'In a 2 × 2 trial, water brings +2 in the shade and +8 in the sun. What is that?', ['A mistake in measurement', 'Two main effects without an interaction', 'An interaction of 6', 'A block effect'], 2, 'The effect of the water depends on the light: 8 − 2.');
+  ask(15, 'Planned was 50:50. There are 10,400 in the new group and 9,600 in the old one. What now?', ['Good, the new one is more popular', 'Stop and look for the cause: such a split isn\'t chance', 'Delete 800 from the new group', 'Calculate with weights'], 1, 'With 20,000 visitors, ±140 is normal, but not ±400.');
+  ask(15, 'You look at p every day for 20 days and stop at the first p < 0.05. How many false alarms do you get, roughly?', ['5%', '1%', '25%', '100%'], 2, 'Each look is another chance to be fooled.');
+  ask(15, 'CUPED uses the spend from before the test. The correlation is 0.7. By how much does the number of visitors needed fall?', ['By about 7%', 'By about 30%', 'By about 50%', 'By about 70%'], 2, '1 − 0.7² = 0.51 is left.');
+  ask(15, 'Four headlines for a campaign that lasts two days. What fits best?', ['An A/B test over eight weeks', 'A bandit such as Thompson sampling', 'Difference in differences', 'A holdout for half a year'], 1, 'Afterwards nobody needs exact knowledge about the losers any more.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

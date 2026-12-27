@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'Designing experiments',
     summary: 'Decide before the data arrives: who gets what, what you measure, how many you need and what you will do with the answer.',
     lessons: ['why-randomise', 'unit', 'metric', 'sample-size', 'blocks', 'factorial', 'plan', 'people']
+  },
+  {
+    id: 'ab-tests',
+    title: 'Running A/B tests',
+    summary: 'From the coin toss on the website to the decision, with everything that goes wrong in between.',
+    lessons: ['how-it-runs', 'checks', 'ship-it', 'peeking', 'ratios', 'cuped', 'segments', 'spillover', 'novelty', 'bandits', 'ab-fix-it']
   }
 ];

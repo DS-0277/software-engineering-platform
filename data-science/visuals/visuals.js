@@ -101,4 +101,15 @@
   v('factorial', 'And you see what goes together', 'water-and-light', 'Water and light', 'Turn the four numbers. When do the lines stop being parallel?');
   v('plan', 'Why write anything down?', 'write-plan', 'Write the plan', 'Fill in the plan for the free-delivery test, one decision at a time.');
   v('people', 'Plants don\'t mind', 'five-requests', 'Five requests', 'Five colleagues, five test ideas. Run it, change it or refuse it?');
+  // Chapter 15
+  v('how-it-runs', 'The journey of a visitor', 'fork-3d', 'The fork in the path', 'Bees fly to two flower beds. Follow them, then break the signpost.');
+  v('checks', 'Check first, then be happy', 'split-check', '50.7 to 49.3', 'When does a crooked split become suspicious? Change the numbers.');
+  v('ship-it', 'Five pictures, five decisions', 'ship-it', 'Ship it?', 'Change the numbers and watch the interval and the decision.');
+  v('peeking', '"It\'s already significant!"', 'stop-when', 'Stop when you like', 'A test without any effect. Look as often as you like, and see how many wrong winners you crown.');
+  v('ratios', 'Two metrics that cause trouble', 'spend-per-visitor', 'Spend per visitor', 'One big buyer lands in one of the groups. What does it do to the result?');
+  v('cuped', 'What you already know about them', 'shrink-interval', 'Shrink the interval', 'Turn the correlation between before and during. How many visitors do you save?');
+  v('segments', 'The question that always comes', 'slices', 'A trap in every slice', 'No effect anywhere. How many "winners" do you find among the slices?');
+  v('spillover', 'When the neighbour gets wet too', 'downhill-3d', 'Water runs downhill', 'Two beds on a slope. What you pour on the upper one arrives at the lower one.');
+  v('novelty', 'The first week lies', 'week-one', 'Week one, week eight', 'Four changes. How does the effect develop, and what would you have decided when?');
+  v('bandits', 'Learn and earn at the same time', 'five-cans', 'Five watering cans', 'Five ads, one of them is the best. Three strategies hand out the visitors.');
 })();
