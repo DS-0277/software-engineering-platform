@@ -7,7 +7,7 @@ window.LESSONS.push({
       heading: '"120" is not a forecast',
       html: `
 <p>"120 ferns next week" sounds precise. "Between 90 and 155 in 8 of 10 weeks" is a forecast with which you can work. Three ways to get a range:</p>
-<ol><li>From the model (<code>get_forecast(...).conf_int()</code>): quick, but usually <b>too narrow</b>, since it only knows the noise and not its own mistakes.</li><li>From the errors of the <b>rolling test:</b> take the 10% and the 90% quantile of the earlier errors at the same distance and add them to the forecast. Simple and honest.</li><li>By quantile regression (Lesson 17.5) or boosting with a quantile loss.</li></ol>
+<ol><li>From the model (<code>get_forecast(...).conf_int()</code>): quick, but usually <b>too narrow</b>, since it only knows the noise and not its own mistakes.</li><li>From the errors of the <b>rolling test:</b> take the 10% and the 90% quantile of the earlier errors at the same distance and add them to the forecast. Simple and honest.</li><li>By quantile regression (Lesson 17.7) or boosting with a quantile loss.</li></ol>
 <div class="ds-slot" data-i="0"></div>
 `,
       examples: [

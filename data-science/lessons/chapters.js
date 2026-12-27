@@ -157,5 +157,11 @@ window.CHAPTERS = [
     title: 'Text as data',
     summary: 'Reviews become columns: counting words, sorting, finding themes, and labels from people and from machines.',
     lessons: ['words-to-columns', 'sorting-reviews', 'topic-models', 'human-labels', 'model-labels']
+  },
+  {
+    id: 'r-basics',
+    title: 'R basics for Python people',
+    summary: 'A short visit to the other language of statistics: read it, write a little, and know when it helps.',
+    lessons: ['r-first-steps', 'r-tables', 'r-statistics', 'r-reading']
   }
 ];

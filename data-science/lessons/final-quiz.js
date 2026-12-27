@@ -97,6 +97,8 @@
   ask(26, 'You use <code>stop_words="english"</code> for sorting reviews into praise and complaint. What is the danger?', ['The table gets too large', '"not" disappears, and "not good" becomes "good"', 'The texts get longer', 'Names disappear'], 1, 'Keep "not", or use word pairs.');
   ask(26, 'Two people label 300 texts, kappa = 0.45. What should happen next?', ['Train the model immediately', 'Discuss the differences, improve the instruction, and label again', 'Take the labels of the faster person', 'Label 3,000 texts'], 1, 'Far below 0.8, the question isn\'t clear yet.');
   ask(26, 'A language model labels 50,000 texts. How do you get a trustworthy share?', ['Average all labels, since 50,000 is a lot', 'Let people label a random sample, and correct the share by the mean difference', 'Ask the model how sure it is', 'Label with two prompts and take the larger share'], 1, 'Size doesn\'t help against a systematic error.');
+  ask(27, 'What is different in R compared with Python?', ['<code>x[1]</code> is the second value', '<code>x[1]</code> is the first value, and <code>x[-1]</code> leaves the first one out', 'Vectors don\'t exist', 'Functions need no name'], 1, 'Counting from 1, and minus means "without".');
+  ask(27, 'What does the formula <code>yield ~ sun + variety</code> mean in <code>lm()</code>?', ['yield minus sun and variety', 'yield is explained by sun and variety', 'sun and variety are added up', 'yield is a function of time'], 1, 'On the left the target, on the right the predictors.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

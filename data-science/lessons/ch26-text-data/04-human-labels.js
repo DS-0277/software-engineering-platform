@@ -19,7 +19,7 @@ window.LESSONS.push({
     {
       heading: 'Measure the agreement',
       html: `
-<p>Let two people label the same 100 to 300 texts, without talking to each other. <b>Cohen's kappa</b> (Lesson 7.6) takes away what chance would achieve.</p>
+<p>Let two people label the same 100 to 300 texts, without talking to each other. <b>Cohen's kappa</b> (Lesson 7.5) takes away what chance would achieve.</p>
 <div class="ds-slot" data-i="0"></div>
 <p>C reads carelessly, or has understood the rule differently. Before you send C away: look at the texts on which C differs from A <b>and</b> B. Usually this shows a hole in the instruction.</p>
 `,

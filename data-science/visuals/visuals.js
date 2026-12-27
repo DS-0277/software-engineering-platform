@@ -172,4 +172,6 @@
   // Chapter 26
   v('words-to-columns', 'A model can\'t read', 'words-into-pots-3d', 'Words into pots', 'Each word gets its pot. Then the rare ones get more weight.');
   v('human-labels', 'A good instruction', 'do-you-agree', 'Do you agree?', 'Label eight reviews. Then compare with two colleagues.');
+  // Chapter 27
+
 })();
