@@ -175,5 +175,11 @@ window.CHAPTERS = [
     title: 'Capstone projects',
     summary: 'Five complete projects: from the request, through checks and analysis, to a decision that you sign.',
     lessons: ['capstone-delivery', 'capstone-card', 'capstone-churn', 'capstone-orders', 'capstone-reviews']
+  },
+  {
+    id: 'ds-interviews',
+    title: 'Interview prep and final exam',
+    summary: 'Clear short answers, tasks against the clock, experiment cases, take-home tasks, a portfolio, and 100 questions at the end.',
+    lessons: ['statistics-questions', 'timed-tasks', 'experiment-cases', 'modelling-takehome', 'portfolio', 'review-final']
   }
 ];

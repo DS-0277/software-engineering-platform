@@ -186,4 +186,10 @@
   v('capstone-churn', 'The value of a call', 'whom-to-call', 'How many calls?', '1,000 subscribers, sorted by risk. When does the next call stop being worth it?');
   v('capstone-orders', 'What is one more piece worth?', 'one-more-piece', 'One more piece', 'Each bar is one piece: green ones earn money, red ones lose it.');
   v('capstone-reviews', 'The envelope', 'read-ten-first', 'Read first', 'Five reviews. What is the target, exactly?');
+  // Chapter 30
+  v('statistics-questions', 'What they want to hear', 'ds-answer-deck', 'Twenty questions', 'Say your answer aloud, then compare.');
+  v('experiment-cases', 'The case interview', 'ds-interview-room', 'The interview room', 'Three cases. Choose what you say next.');
+  v('modelling-takehome', 'The take-home task', 'be-the-interviewer', 'You are the interviewer', 'Three candidates, the same task. Whom do you invite?');
+  v('portfolio', 'Three good ones are better than twenty', 'good-project', 'One good project', 'What a reader looks for, and in which order.');
+  v('review-final', 'The whole course in fifteen sentences', 'ds-gap-finder', 'The gap finder', 'Rate yourself honestly, and get a list with links.');
 })();

@@ -91,7 +91,7 @@ def _exec(room, code, i):
     try:
         _prep(code)
         if '_styled' in globals(): sys.modules['matplotlib'].rcdefaults(); _style()
-        code = re.sub(r'^(\s*)[%!].*$', r'\1pass', code, flags=re.M)
+        code = re.sub(r'^(\s*)[%!](?!\[).*$', r'\1pass', code, flags=re.M)
         tree = ast.parse(code, name); last = None
         if tree.body and isinstance(tree.body[-1], ast.Expr) and not code.rstrip().endswith(';'): last = ast.Expression(tree.body.pop().value)
         exec(compile(tree, name, 'exec'), ns)
