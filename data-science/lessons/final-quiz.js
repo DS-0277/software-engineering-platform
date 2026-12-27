@@ -50,6 +50,10 @@
   ask(13, 'Which sentence belongs to the Bayesian way?', ['"p < 0.05"', '"With a probability of 92%, B is better than A"', '"95% of all such intervals contain the truth"', '"The null hypothesis is rejected"'], 1, 'It speaks of the probability of the truth, given the data and the prior.');
   ask(13, 'Prior Beta(4, 16), data 6 successes in 20 tries. Posterior mean?', ['20%', '30%', '25%', '50%'], 2, '(4 + 6) / (20 + 20).');
   ask(13, 'You rank 200 products by their return rate. What do you do about those with 5 sales?', ['Leave them at the top', 'Pull them towards the common average', 'Give them 0%', 'Double their numbers'], 1, 'Shrinkage, strongest for the small ones.');
+  ask(14, 'You give feed A to three trays and feed B to three trays, with 40 plants each. How many independent units are there per feed?', ['120', '40', '3', '6'], 2, 'The feed was assigned to trays.');
+  ask(14, 'The effect you want to find is a third as large as planned. How does n change?', ['× 3', '× 6', '× 9', 'It stays the same'], 2, 'n grows with 1 / effect².');
+  ask(14, 'What do blocks do?', ['They make randomising unnecessary', 'They take a known difference out of the noise, by drawing lots within similar units', 'They double the sample', 'They hide the group from the customer'], 1, 'And the analysis has to know about them.');
+  ask(14, 'In a 2 × 2 trial, water brings +2 in the shade and +8 in the sun. What is that?', ['A mistake in measurement', 'Two main effects without an interaction', 'An interaction of 6', 'A block effect'], 2, 'The effect of the water depends on the light: 8 − 2.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

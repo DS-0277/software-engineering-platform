@@ -15,7 +15,7 @@
     var w = o.w || 620, h = o.h || 300, l = o.yl || o.yt !== 0 ? 52 : 14, r = 14, t = o.top || 14, b = o.xt === 0 && !o.xl ? 12 : o.xl ? 46 : 28, X = function (v) { return l + (v - o.x[0]) / (o.x[1] - o.x[0]) * (w - l - r); }, Y = function (v) { return h - b - (v - o.y[0]) / (o.y[1] - o.y[0]) * (h - t - b); }, s = '';
     var fmt = function (v) { return Math.abs(v) >= 1000 ? v.toLocaleString('en-US') : String(v); }, tx = o.xt === 0 ? [] : Array.isArray(o.xt) ? o.xt : ticks(o.x[0], o.x[1], o.xt || 7), ty = o.yt === 0 ? [] : Array.isArray(o.yt) ? o.yt : ticks(o.y[0], o.y[1], o.yt || 5), F = 'font-size="13" fill="#5b4a37"';
     ty.forEach(function (v) { s += '<line x1="' + l + '" x2="' + (w - r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e4d2ab"/><text x="' + (l - 7) + '" y="' + (Y(v) + 4) + '" text-anchor="end" ' + F + '>' + esc((o.fy || fmt)(v)) + '</text>'; });
-    tx.forEach(function (v) { s += '<text x="' + X(v) + '" y="' + (h - b + 18) + '" text-anchor="middle" ' + F + '>' + esc((o.fx || fmt)(v)) + '</text>'; });
+    tx.forEach(function (v) { var half = String((o.fx || fmt)(v)).length * 3.7 + 1; s += '<text x="' + Math.min(X(v), w - half) + '" y="' + (h - b + 18) + '" text-anchor="middle" ' + F + '>' + esc((o.fx || fmt)(v)) + '</text>'; });
     s += '<line x1="' + l + '" x2="' + (w - r) + '" y1="' + (h - b) + '" y2="' + (h - b) + '" stroke="#b79c6c"/>';
     if (o.xl) s += '<text x="' + ((l + w - r) / 2) + '" y="' + (h - 8) + '" text-anchor="middle" ' + F + '>' + esc(o.xl) + '</text>';
     if (o.yl) s += '<text transform="translate(13 ' + ((t + h - b) / 2) + ') rotate(-90)" text-anchor="middle" ' + F + '>' + esc(o.yl) + '</text>';

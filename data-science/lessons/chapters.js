@@ -79,5 +79,11 @@ window.CHAPTERS = [
     title: 'Bayesian thinking',
     summary: 'Start with what you believe, let the data change it, and answer the questions people really ask.',
     lessons: ['belief', 'beta-prior', 'reading-posterior', 'choosing-priors', 'borrowing', 'sampling-posterior']
+  },
+  {
+    id: 'designing',
+    title: 'Designing experiments',
+    summary: 'Decide before the data arrives: who gets what, what you measure, how many you need and what you will do with the answer.',
+    lessons: ['why-randomise', 'unit', 'metric', 'sample-size', 'blocks', 'factorial', 'plan', 'people']
   }
 ];

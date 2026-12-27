@@ -92,4 +92,13 @@
   v('choosing-priors', '"But that is subjective!"', 'three-experts', 'Three experts', 'A sceptic, an enthusiast and a know-nothing see the same data. When do they agree?');
   v('borrowing', 'The best and the worst are always small', 'lucky-pot-3d', 'The lucky pot, solved', 'Raw shares, and shares pulled towards the common middle.');
   v('sampling-posterior', 'The wandering gardener', 'wandering-gardener', 'The wandering gardener', 'Change the length of the steps. Too short and too long are both bad.');
+  // Chapter 14
+  v('why-randomise', 'The gardener who means well', 'which-bed-3d', 'Which bed gets which feed?', 'Twelve plants with a hidden weakness. Let Juno choose, then let the dice choose.');
+  v('unit', 'The unit', 'choose-unit', 'Choose the unit', 'Six trials. For what do you toss the coin?');
+  v('metric', 'One number decides', 'pick-three', 'Pick three', 'For each test: a main metric, a guardrail and what you had better leave out.');
+  v('sample-size', 'Four numbers, one equation', 'sample-dial', 'The sample size dial', 'Turn the effect, the starting rate and the traffic. How many weeks does it take?');
+  v('blocks', 'Chance is good, order is better', 'sunny-shady-3d', 'Sunny side, shady side', 'The same 16 plants, with lots over everything, and with lots within each block.');
+  v('factorial', 'And you see what goes together', 'water-and-light', 'Water and light', 'Turn the four numbers. When do the lines stop being parallel?');
+  v('plan', 'Why write anything down?', 'write-plan', 'Write the plan', 'Fill in the plan for the free-delivery test, one decision at a time.');
+  v('people', 'Plants don\'t mind', 'five-requests', 'Five requests', 'Five colleagues, five test ideas. Run it, change it or refuse it?');
 })();
