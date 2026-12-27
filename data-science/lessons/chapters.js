@@ -139,5 +139,11 @@ window.CHAPTERS = [
     title: 'Understanding and trusting a model',
     summary: 'Where a model fails, what it relies on, whom it treats unfairly, and how it grows old.',
     lessons: ['where-it-fails', 'importance', 'response', 'not-cause', 'fairness', 'drift']
+  },
+  {
+    id: 'patterns',
+    title: 'Groups and patterns',
+    summary: 'Finding structure without a target: clusters, fewer dimensions, maps and odd ones out.',
+    lessons: ['similar', 'kmeans', 'other-clusters', 'real-groups', 'pca', 'maps', 'odd-one-out']
   }
 ];

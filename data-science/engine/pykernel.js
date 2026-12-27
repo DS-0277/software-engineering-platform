@@ -5,7 +5,7 @@
 window.DS_KERNEL = String.raw`
 import sys, os, io, re, ast, json, types, base64, builtins, traceback, warnings, linecache
 HOME = '/home/garden'; os.makedirs(HOME + '/data', exist_ok=True); os.chdir(HOME); sys.path.insert(0, HOME)
-_ROOMS = {}; _LIMIT = 60000
+_ROOMS = {}; _LIMIT = 60000; warnings.filterwarnings('ignore', message='JsProxy.as_object_map')
 
 class _Out(io.TextIOBase):
     def __init__(self, room, kind): self.room, self.kind = room, kind

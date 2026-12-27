@@ -87,6 +87,9 @@
   ask(23, 'In one group, the mean error is −2 days (truth minus prediction). What does the model do there?', ['It is 2 days too low', 'On average, it predicts 2 days too much', 'It is accurate to 2 days', 'It varies by 2 days'], 1, 'The truth lies below the prediction.');
   ask(23, 'Which statement about permutation importance is right?', ['It shows causes', 'It shows how much a model relies on a column for its predictions', 'It must be measured on the training data', 'It is reliable for twins'], 1, 'Nothing about causes.');
   ask(23, 'A model for approvals has learned from old decisions. What does it reproduce?', ['The best possible decision', 'The old decisions, including their injustices', 'Only the good decisions', 'Pure chance'], 1, 'The label is the problem.');
+  ask(24, 'K-means with k = 4 gives you four neat groups. What has been proved?', ['There are four types', 'Nothing yet: it does this with pure noise as well', 'That k = 4 is right', 'That the columns are important'], 1, 'Check stability and compare with shuffled columns.');
+  ask(24, 'Before PCA and k-means, you usually ...', ['take the logarithm of the target', 'scale the columns', 'remove half of the rows', 'look for the best model'], 1, 'Otherwise the units decide.');
+  ask(24, 'What may you read from a t-SNE map?', ['The size of the groups', 'The distance between the groups', 'Which points are close neighbours', 'The number of types, for certain'], 2, 'Everything else is easily distorted.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

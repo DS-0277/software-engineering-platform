@@ -159,4 +159,10 @@
   v('response', 'Why does **this** customer get 34%?', 'share-the-harvest-3d', 'Sharing the harvest', 'Sun, feed and water bring 6 kg more, together. Who gets how much of the credit?');
   v('not-cause', 'A thermometer doesn\'t make a fever', 'pull-the-lever', 'Pull the lever', 'The model promises something for each lever. What really happens?');
   v('fairness', 'The same model, different mistakes', 'all-three', 'You can\'t have all three', 'Two groups, two thresholds, three ideas of fairness.');
+  // Chapter 24
+  v('similar', 'Similar means: a small distance', 'measure-two-customers', 'Measure two customers', 'Who is most like Mia? It depends on how you measure.');
+  v('kmeans', 'Two steps, again and again', 'garden-stakes-3d', 'Moving the garden stakes', 'Eighteen plants, three stakes. Where will they end up?');
+  v('other-clusters', 'Three ideas of a group', 'three-shapes', 'Three shapes, three methods', 'Which method sees what your eyes see?');
+  v('pca', 'A good shadow', 'shadow-3d', 'The shadow on the wall', 'Turn the cloud of plants. When does the shadow show the most?');
+  v('maps', 'Neighbours should stay neighbours', 'misleading-map', 'The misleading map', 'On the left the truth, on the right the map. What does it get right?');
 })();
