@@ -75,8 +75,8 @@ WHERE status = 'complete' AND order_date <= '2026-06-30';`
     kind: 'decision',
     prompts: [{ label: 'Sales', placeholder: 'Name, one sentence, exact definition, not included, source, owner', rows: 4 }, { label: 'Your metric', placeholder: 'Name, one sentence, exact definition, not included, source, owner', rows: 4 }],
     checklist: ['Sales: discounts, returns, cancelled orders and tax are cleared up', 'There is a date to which the sale belongs', 'Each entry has a person as its owner', 'Somebody could write the SQL from it'],
-    model: `<p><b>Sales.</b> *What customers have paid for complete orders.* Sum of <code>quantity × unit_price × (1 − discount)</code> over all lines of orders with status <code>complete</code>, by <code>order_date</code>. Not included: cancelled orders, tax, delivery fees. Returns are <b>not</b> subtracted, for this there is "net sales". Source: <code>orders</code>, <code>order_lines</code>. Owner: Tess.</p>
-<p><b>Days of cover.</b> *How long the stock lasts at the current pace.* Units in <code>stock</code> on the reference day, divided by the average pieces sold per day in the 91 days before. Not included: goods already ordered, but not yet delivered. If nothing was sold: empty, not 0. Source: <code>stock</code>, <code>order_lines</code>. Owner: Omar.</p>`,
+    model: `<p><b>Sales.</b> <i>What customers have paid for complete orders.</i> Sum of <code>quantity × unit_price × (1 − discount)</code> over all lines of orders with status <code>complete</code>, by <code>order_date</code>. Not included: cancelled orders, tax, delivery fees. Returns are <b>not</b> subtracted, for this there is "net sales". Source: <code>orders</code>, <code>order_lines</code>. Owner: Tess.</p>
+<p><b>Days of cover.</b> <i>How long the stock lasts at the current pace.</i> Units in <code>stock</code> on the reference day, divided by the average pieces sold per day in the 91 days before. Not included: goods already ordered, but not yet delivered. If nothing was sold: empty, not 0. Source: <code>stock</code>, <code>order_lines</code>. Owner: Omar.</p>`,
     hint: 'Go back to the lesson and use its words.'
   }
 });

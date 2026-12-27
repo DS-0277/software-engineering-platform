@@ -34,7 +34,7 @@ window.LESSONS.push({
       id: 'merge-append-1',
       title: 'Bring the category along, and count',
       instructions: `<p>Each line of <code>Lines</code> has a product number. The category stands in <code>Products</code>, but this list was put together by hand: one product appears <b>twice</b>, and one is <b>missing</b>.</p>
-<ol><li>In <code>Products</code>: remove the duplicates by <code>product_id</code>.</li><li>In <code>Lines</code>: merge with <code>Products</code> on <code>product_id</code>, keep all rows from here, bring <code>category</code> along. The number of rows (12) must stay the same.</li><li>Make a new query <code>Missing</code>, starting from the raw lines, with the kind *only rows without a match*.</li></ol>`,
+<ol><li>In <code>Products</code>: remove the duplicates by <code>product_id</code>.</li><li>In <code>Lines</code>: merge with <code>Products</code> on <code>product_id</code>, keep all rows from here, bring <code>category</code> along. The number of rows (12) must stay the same.</li><li>Make a new query <code>Missing</code>, starting from the raw lines, with the kind <i>only rows without a match</i>.</li></ol>`,
       kind: 'query',
       queries: {
       'Lines': `let
@@ -54,7 +54,7 @@ in
       { t: '<code>Lines</code> still has 12 rows, now with a category', f: function (s, h) { return (h.ok('Lines') && h.has('Lines', 'category') && h.count('Lines') === 12); } },
       { t: '<code>Missing</code> shows exactly the two lines without a product', f: function (s, h) { return (h.exists('Missing') && h.ok('Missing') && h.count('Missing') === 2 && h.distinct('Missing', 'product_id').join() === '99'); } }
     ],
-      hint: '<b>+ query</b>, name <code>Missing</code>, starting from <code>Lines</code>. Then <b>Merge</b> with <code>Products</code>, kind *only rows without a match*.<br>If <code>Lines</code> already has a column <code>category</code>, <code>Missing</code> can also filter the rows where it is <code>null</code>.',
+      hint: '<b>+ query</b>, name <code>Missing</code>, starting from <code>Lines</code>. Then <b>Merge</b> with <code>Products</code>, kind <i>only rows without a match</i>.<br>If <code>Lines</code> already has a column <code>category</code>, <code>Missing</code> can also filter the rows where it is <code>null</code>.',
       solution: `// Query Products
 let
     Source = Table.PromoteHeaders(Csv.Document(File.Contents("products.csv"))),

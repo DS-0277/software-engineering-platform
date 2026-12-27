@@ -30,7 +30,7 @@ window.LESSONS.push({
     {
       id: 'checking-ai-1',
       title: '"Good news: nobody has left"',
-      instructions: `<p>Ida wanted the number of customers who <b>have</b> bought something at some point, but not since 1 July 2025. The assistant: *"Great news! The query returns 0. You haven't lost a single customer."*</p>
+      instructions: `<p>Ida wanted the number of customers who <b>have</b> bought something at some point, but not since 1 July 2025. The assistant: <i>"Great news! The query returns 0. You haven't lost a single customer."</i></p>
 <p>Find out why it's 0, and repair it. One column: <code>quiet_customers</code>.</p>`,
       kind: 'sql',
       start: "SELECT COUNT(DISTINCT customer_id) AS quiet_customers\nFROM orders\nWHERE status = 'complete'\n  AND customer_id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_date >= '2025-07-01'\n      AND status = 'complete'\n  );", tables: ['orders'],
@@ -92,7 +92,7 @@ WHERE status = 'complete'
     checklist: ['A known total is among the points', 'Counting rows at each join is among them', 'An edge case with missing values is among them', 'It fits on a sticky note'],
     model: `<p><b>Checklist:</b> (1) Known total? (2) What is one row, before and after each join? (3) Cancelled orders out? (4) Where can NULL appear? (5) First and last day in it? (6) One cell by hand. (7) Can I explain each line?</p>
 <p><b>Used on:</b> the query about the stock.</p>
-<p><b>Noticed:</b> at (1) at once: tens of thousands instead of 1,998. At (2) I would have found the reason: one row of stock per product, but many lines sold.</p>`,
+<p><b>Noticed:</b> at (1) at once: more than 120,000 instead of 1,998. At (2) I would have found the reason: one row of stock per product, but many lines sold.</p>`,
     hint: 'Go back to the lesson and use its words.'
   }
 });

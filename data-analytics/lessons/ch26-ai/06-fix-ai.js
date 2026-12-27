@@ -16,7 +16,7 @@ window.LESSONS.push({
     {
       id: 'fix-ai-1',
       title: 'Ticket 1: "A record year for new customers"',
-      instructions: `<p>*"In the first half of 2026, you won <b>1,806 new customers</b>, more than in any year before!"*</p>
+      instructions: `<p><i>"In the first half of 2026, you won <b>1,806 new customers</b>, more than in any year before!"</i></p>
 <p><code>1,806</code> is the number of customers who were <b>active</b>. Repair the query so that it counts those whose <b>first</b> complete purchase was in 2026. Column: <code>new_customers</code>.</p>`,
       kind: 'sql',
       start: "SELECT COUNT(DISTINCT customer_id) AS new_customers\nFROM orders\nWHERE status = 'complete'\n  AND order_date >= '2026-01-01';", tables: ['orders', 'customers'],
@@ -45,7 +45,7 @@ WHERE first_order >= '2026-01-01';`
     {
       id: 'fix-ai-2',
       title: 'Ticket 2: "Your customers spend $14.36"',
-      instructions: `<p>*"The average order at Fern & Field is only <b>$14.36</b>. I recommend a minimum order of $20."*</p>
+      instructions: `<p><i>"The average order at Fern & Field is only <b>$14.36</b>. I recommend a minimum order of $20."</i></p>
 <p>The measure takes the average of the lines. Repair <code>Average order</code>: total sales divided by the number of different orders.</p>`,
       kind: 'bi',
       ready: true, measures: { 'Total sales': ['SUM(Sales[sales])', '$#,##0'], 'Average order': ['AVERAGE(Sales[sales])', '$#,##0.00'] }, pages: [{ name: 'Page 1', visuals: [{ id: 'k', type: 'card', x: 0, y: 0, w: 4, h: 3, values: ['Average order'] }, { id: 't', type: 'table', x: 4, y: 0, w: 8, h: 5, rows: ['Shops[shop]'], values: ['Total sales', 'Average order'] }] }],
@@ -60,7 +60,7 @@ WHERE first_order >= '2026-01-01';`
     {
       id: 'fix-ai-3',
       title: 'Ticket 3: "The margin is 59.4%"',
-      instructions: `<p>*"I calculated the average margin of your six categories. It is <b>59.4%</b>."*</p>
+      instructions: `<p><i>"I calculated the average margin of your six categories. It is <b>59.4%</b>."</i></p>
 <p>The assistant took the simple average of the six percentages. Calculate the margin of the whole company.</p>
 <ol><li><b>D2:D7</b>: the profit per category (sales times margin)</li><li><b>B9</b> and <b>D9</b>: the totals</li><li><b>C9</b>: the right margin, from the totals</li><li><b>C10</b>: by how many percentage points the assistant was off (its value in C8 minus C9)</li></ol>`,
       kind: 'sheet',
@@ -99,7 +99,7 @@ C10: =C8-C9`
     {
       id: 'fix-ai-4',
       title: 'Ticket 4: "Online has exploded"',
-      instructions: `<p>*"This chart shows how the new website made Online explode, while the shops are collapsing."*</p>
+      instructions: `<p><i>"This chart shows how the new website made Online explode, while the shops are collapsing."</i></p>
 <p>The numbers are right. Repair the picture and the sentence: the scale from zero, and a title that names Online without "explode" and without a cause.</p>`,
       kind: 'chart',
       data: function (FERN) { var m = {}; FERN.sales().forEach(function (s) { if (+s.date.slice(5, 7) <= 6) { var k = s.date.slice(0, 4) + '|' + (s.shop === 'Online' ? 'Online' : 'The three shops'); m[k] = (m[k] || 0) + s.sales; } }); return Object.keys(m).sort().map(function (k) { return { year: 'H1 ' + k.split('|')[0], where: k.split('|')[1], sales: Math.round(m[k]) }; }); }, chart: { type: 'column', x: 'year', y: 'sales', color: 'where', agg: 'sum', y0: 12000, title: 'The new website made Online explode while the shops collapse' }, cut: 12000, fields: { year: { t: 'cat', label: 'half-year' }, where: { t: 'cat', label: 'where' }, sales: { t: 'num', fmt: '$#,##0', label: 'sales' } }, show: ['type', 'zero', 'label', 'title'], types: ['column', 'line'],
@@ -116,7 +116,7 @@ title Online has more than doubled in two years, the shops hold their level`
     {
       id: 'fix-ai-5',
       title: 'Ticket 5: "Pots are unimportant"',
-      instructions: `<p>*"In 2026, Pots contribute only 4.0% of sales. I suggest removing them from the range."*</p>
+      instructions: `<p><i>"In 2026, Pots contribute only 4.0% of sales. I suggest removing them from the range."</i></p>
 <p>The view is filtered to 2026, but the calculated field <code>Share</code> divides by the total of <b>all</b> years. Repair it so that the shares of 2026 add up to 100%.</p>`,
       kind: 'tableau',
       calcs: { 'Share': 'SUM([sales]) / SUM({ FIXED : SUM([sales]) })' }, formats: { 'Share': '0.0%' }, sheets: [{ name: 'Share by category', rows: ['category'], cols: ['Share'], label: ['Share'], filters: [{ f: 'YEAR(date)', in: [2026] }] }],

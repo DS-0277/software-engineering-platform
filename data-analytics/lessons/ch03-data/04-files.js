@@ -31,7 +31,7 @@ Monstera;24,00;01.03.2026
 <p><b>Excel files</b> (.xlsx) know the kind of every cell and can hold several sheets. In return they bring surprises: titles above the table, merged cells, hidden rows, totals in the middle of the data, colours with a meaning.</p>
 <p><b>JSON</b> is what programs send each other. It can hold things inside of things: an order with a list of products.</p>
 <p>To turn it into a table you must decide on the grain again. One row per order loses the products. One row per line repeats the order number and the shop. Usually the second is right.</p>
-<div class="home-box"><b>In the real tool</b><p>In <b>Excel</b> and <b>Power BI</b>, the import window from Text/CSV has three settings on top: *File Origin* (the encoding, choose 65001: Unicode UTF-8), *Delimiter* and *Data Type Detection*. In <b>Google Sheets</b> you find separator and locale under File, Import and File, Settings.</p></div>
+<div class="home-box"><b>In the real tool</b><p>In <b>Excel</b> and <b>Power BI</b>, the import window from Text/CSV has three settings on top: <i>File Origin</i> (the encoding, choose 65001: Unicode UTF-8), <i>Delimiter</i> and <i>Data Type Detection</i>. In <b>Google Sheets</b> you find separator and locale under File, Import and File, Settings.</p></div>
 `,
       examples: [
         { caption: 'One order as JSON', noRun: true, lang: 'json', code: `{ "order_id": 10412, "shop": "Mill Lane",

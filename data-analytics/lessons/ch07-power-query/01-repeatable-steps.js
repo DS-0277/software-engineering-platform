@@ -7,7 +7,7 @@ window.LESSONS.push({
       heading: 'The second month',
       html: `
 <p>Cleaning the June file by hand took you two hours. In July you get a new file with the same mistakes, and everything starts again. In August too. And if somebody asks in October what exactly you did in June, nobody knows.</p>
-<p>A <b>query</b> solves this. You don't change the data. You write down a list of steps: *take this file, remove the first three rows, make this column a date, throw out the duplicates*. The program carries the steps out and shows the result. Next month you click <b>Refresh</b>, and the same steps run over the new file.</p>
+<p>A <b>query</b> solves this. You don't change the data. You write down a list of steps: <i>take this file, remove the first three rows, make this column a date, throw out the duplicates</i>. The program carries the steps out and shows the result. Next month you click <b>Refresh</b>, and the same steps run over the new file.</p>
 <div class="tbl"><table><tr><th></th><th>By hand</th><th>With a query</th></tr><tr><td>The original</td><td>is overwritten</td><td>is only read</td></tr><tr><td>Next month</td><td>two hours</td><td>one click</td></tr><tr><td>What was done?</td><td>in your memory</td><td>in the list of steps</td></tr><tr><td>A mistake in step 3</td><td>begin again</td><td>correct step 3</td></tr></table></div>
 `
     },

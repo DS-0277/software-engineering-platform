@@ -29,7 +29,7 @@ filter station in Old Bridge`
     ask: [
       { q: 'What changes when only the guests are shown?', options: [['The dark morning and evening hours of the weekdays disappear, and the weekend afternoon stands out', 'One picture, two groups mixed. Now they are separate.'], ['The guests ride at night', 'There the fields are empty.'], ['Nothing', 'Look at the morning.']], answer: 0 }
     ],
-    hint: 'In a heatmap, the field under *colour* makes the rows.',
+    hint: 'In a heatmap, the field under <i>colour</i> makes the rows.',
     solution: `type heat
 x hour
 color weekday

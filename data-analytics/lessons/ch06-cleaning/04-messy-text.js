@@ -14,7 +14,7 @@ window.LESSONS.push({
     {
       heading: 'The mapping table',
       html: `
-<p>A mapping table has two columns: *as written* and *as it should be*. You look up each value and take the second column. If it isn't in the table, you take the value itself.</p>
+<p>A mapping table has two columns: <i>as written</i> and <i>as it should be</i>. You look up each value and take the second column. If it isn't in the table, you take the value itself.</p>
 <div class="tbl"><table><tr><th>as written</th><th>correct</th></tr><tr><td>Saltmarch</td><td>Saltmarsh</td></tr><tr><td>Salt Marsh</td><td>Saltmarsh</td></tr><tr><td>Oakf.</td><td>Oakford</td></tr></table></div>
 <p><code>=XLOOKUP(clean, Map[written], Map[correct], clean)</code></p>
 <p>Why not "find and replace"? Because next month the same mistakes come back. The table stays, grows, and anybody can check it. Replacing by hand leaves no trace.</p>

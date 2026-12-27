@@ -69,7 +69,7 @@ in
       { t: 'No errors, and exactly one empty amount (R-5)', f: function (s, h) { return (h.ok('Invoices') && h.errors('Invoices') === 0 && h.rows('Invoices').filter((r) => r.amount === null).map((r) => r.invoice).join() === 'R-5'); } },
       { t: 'All six invoices are still there', f: function (s, h) { return (h.ok('Invoices') && h.count('Invoices') === 6); }, keep: true }
     ],
-      hint: 'Look at the locale of the type step: this file is written the American way. German reads 420.00 as 42,000.<br>Replace <code>$</code> with nothing, then set the type without a locale, then *Errors become null*.',
+      hint: 'Look at the locale of the type step: this file is written the American way. German reads 420.00 as 42,000.<br>Replace <code>$</code> with nothing, then set the type without a locale, then <i>Errors become null</i>.',
       solution: `// Query Invoices
 let
     Source = Table.PromoteHeaders(Csv.Document(File.Contents("invoices.csv"))),

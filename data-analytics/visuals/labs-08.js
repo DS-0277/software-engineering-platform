@@ -79,7 +79,7 @@ FROM per_product
 ORDER BY per_product.sales DESC;`, ordered: true }
     ],
     ask: [
-      { q: 'Is 20% of the products enough for 80% of the sales here?', options: [['No. The first 7 products bring only about a third, and it takes around 23 for 80%', 'The rule is an observation, not a law. This shop lives from its variety.'], ['That can\'t be seen', 'It stands in the third column.'], ['Yes, as everywhere', '20% would be 7 products. Look at row 7.']], answer: 0 }
+      { q: 'Is 20% of the products enough for 80% of the sales here?', options: [['No. The first 7 products bring only about a third, and it takes 24 for 80%', 'The rule is an observation, not a law. This shop lives from its variety.'], ['That can\'t be seen', 'It stands in the third column.'], ['Yes, as everywhere', '20% would be 7 products. Look at row 7.']], answer: 0 }
     ],
     hint: '<code>100.0 * SUM(sales) OVER (ORDER BY sales DESC) / SUM(sales) OVER ()</code>: the running total, divided by the grand total.',
     solution: `WITH per_product AS (

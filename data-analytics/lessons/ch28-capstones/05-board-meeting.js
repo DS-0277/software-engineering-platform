@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'The assignment',
       html: `
-<p>*"On 9 July, Mr. Hale from the bank is coming. I'd like to rent the empty hall next to the greenhouse for the online orders: $1,900 a month, from July, at first for six months. For this we need a forecast for the second half of the year, and an answer: does it pay off? You present, ten minutes. Rosa"*</p>
+<p><i>"On 9 July, Mr. Hale from the bank is coming. I'd like to rent the empty hall next to the greenhouse for the online orders: $1,900 a month, from July, at first for six months. For this we need a forecast for the second half of the year, and an answer: does it pay off? You present, ten minutes. Rosa"</i></p>
 <p>This is the largest of the five projects. The numbers are the smaller part of it. The larger part: to say honestly how uncertain they are, and still give a clear recommendation.</p>
 `
     },
@@ -201,7 +201,7 @@ title We expect about $102,000, between 90,000 and 114,000`
 <p><b>Forecast.</b> For July to December we expect sales of about $102,000 (2025: $90,300). It could be anything between 90,000 and 114,000: that is how far off the same method was in the last two half-years. We assume that the three shops grow by 3% and Online by 40%.</p>
 <p><b>The hall.</b> It costs $1,900 a month. In the middle version, Online brings $1,632 more sales per month, of which $955 remain as gross profit. That is half the rent. Even if Online grows by 60%, $468 are missing each month. It would only pay off from about 80% growth.</p>
 <p><b>What would change my mind.</b> If the present room can't handle more than today's orders. Omar is counting the parcels per day until the end of July. If we reach the limit, a small storage room for the months of March to June is the cheaper way.</p>
-<p><b>Hard questions.</b> *"Online grew by 90% last autumn. Why only 40% now?"* The growth has slowed down from half-year to half-year. If it stays at 58%, that still isn't enough for the hall. *"Why such a wide range?"* Because we have only two and a half years of data, and the method was off by 8 and 15%. A narrower range would look better and be wrong. *"What about Station Road?"* The street was closed from March to 22 May, which cost about $3,700. In June, the shop was back at last year's level.</p>`,
+<p><b>Hard questions.</b> <i>"Online grew by 90% last autumn. Why only 40% now?"</i> The growth has slowed down from half-year to half-year. If it stays at 58%, that still isn't enough for the hall. <i>"Why such a wide range?"</i> Because we have only two and a half years of data, and the method was off by 8 and 15%. A narrower range would look better and be wrong. <i>"What about Station Road?"</i> The street was closed from March to 22 May, which cost about $3,700. In June, the shop was back at last year's level.</p>`,
     hint: 'Go back to the lesson and use its words.'
   }
 });

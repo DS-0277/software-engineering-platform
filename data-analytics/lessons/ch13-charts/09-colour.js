@@ -23,7 +23,7 @@ window.LESSONS.push({
       heading: 'Those who can\'t see it at all',
       html: `
 <p>Screen readers read aloud what is written. Every chart needs an <b>alternative text</b>. Not "chart with sales", but what one sees:</p>
-<p>*"Line chart: sales per month, January 2024 to June 2026. Every year with a peak in May. The latest peak, $23,635, is the highest so far."*</p>
+<p><i>"Line chart: sales per month, January 2024 to June 2026. Every year with a peak in May. The latest peak, $23,635, is the highest so far."</i></p>
 <p>Kind of chart, what is shown, the message. And next to it, a table with the numbers.</p>
 `,
       tip: 'Take the colours from one tested palette and stop choosing. This saves time in every chart.'

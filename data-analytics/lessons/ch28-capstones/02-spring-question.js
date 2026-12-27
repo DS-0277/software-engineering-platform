@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'The assignment',
       html: `
-<p>*"Spring was good, wasn't it? The total was above last year. But Milo looks so tired. Can you have a look whether everything is all right? I'm meeting the three managers on Thursday. Rosa"*</p>
+<p><i>"Spring was good, wasn't it? The total was above last year. But Milo looks so tired. Can you have a look whether everything is all right? I'm meeting the three managers on Thursday. Rosa"</i></p>
 <p>There is no question mark at the right place in this message, and no clear question. That is normal. You decide what has to be found out so that Rosa can go into the meeting well prepared.</p>
 <p><b>Spring</b> at Fern & Field means March to May. Today is 30 June 2026.</p>
 `

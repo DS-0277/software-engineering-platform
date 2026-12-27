@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'The assignment',
       html: `
-<p>*"I want one page for all of us. I look at everything, each manager sees only their own shop. And please, one number for 'sales', not three. Rosa"*</p>
+<p><i>"I want one page for all of us. I look at everything, each manager sees only their own shop. And please, one number for 'sales', not three. Rosa"</i></p>
 <p>After a talk with Rosa and the managers, you have written down:</p>
 <div class="tbl"><table><tr><th>Who</th><th>When</th><th>Decides</th></tr><tr><td>Rosa</td><td>Monday, 9:00</td><td>Which shop she calls</td></tr><tr><td>Ana, Ben, Milo, Ida</td><td>Monday, 8:30</td><td>What they do this week to reach the target</td></tr></table></div>
 <p>You build it in Power BI style and make the core of it once more in Tableau style. Afterwards you can answer honestly in every interview that you know both.</p>

@@ -33,7 +33,7 @@ in
       html: `
 <p>A <b>parameter</b> is a value with a name that you can change without touching the code: the folder, the start of the period, the limit for "large". It stands on the left beside the queries.</p>
 <p>A <b>function</b> is a recipe with a gap. You write it once and call it for every value:</p>
-<div class="home-box"><b>In the real tool</b><p>In Power Query, the formula bar is switched on under *View*. The whole code of a query is found under *Advanced Editor*. Parameters are made under *Manage Parameters*.</p></div>
+<div class="home-box"><b>In the real tool</b><p>In Power Query, the formula bar is switched on under <i>View</i>. The whole code of a query is found under <i>Advanced Editor</i>. Parameters are made under <i>Manage Parameters</i>.</p></div>
 `,
       examples: [
         { caption: 'The query "Clean name"', noRun: true, lang: 'm', code: `(name as text) as text =>

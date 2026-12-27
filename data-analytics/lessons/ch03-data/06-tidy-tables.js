@@ -112,7 +112,7 @@ C10: =Report!D6`
     kind: 'decision',
     prompts: [{ label: '1. Which tables do you need, and what is one row in each?', placeholder: '...', rows: 4 }, { label: '2. Which columns does each table have?', placeholder: '...', rows: 4 }, { label: '3. What happens to the star and the remark?', placeholder: '...', rows: 4 }, { label: '4. What happens to the row "Total Fernhill"?', placeholder: '...', rows: 4 }, { label: '5. What does the dash in W4 mean: zero, or not known yet? How do you store it?', placeholder: '...', rows: 4 }],
     checklist: ['Suppliers and orders are in two tables', 'The weeks are values in a column, not names of columns', '"Late" became a column of its own, or a date of arrival', 'The total isn\'t stored', 'I asked what the dash means instead of guessing'],
-    model: `<p><b>1.</b> *orders*: one row is one product ordered for one week. *suppliers*: one row is one supplier. *products*: one row is one product, with the number of its supplier.</p>
+    model: `<p><b>1.</b> <i>orders</i>: one row is one product ordered for one week. <i>suppliers</i>: one row is one supplier. <i>products</i>: one row is one product, with the number of its supplier.</p>
 <p><b>2.</b> orders: <code>product</code>, <code>week</code> (better: the date of the Monday), <code>ordered</code>, <code>arrived_on</code>. suppliers: <code>supplier</code>, <code>phone</code>. products: <code>product</code>, <code>supplier</code>.</p>
 <p><b>3.</b> The star becomes a fact: <code>arrived_on</code> lies in week 3. "Late" can then be worked out, and so can "how late".</p>
 <p><b>4.</b> It disappears. A PivotTable makes it again whenever somebody needs it.</p>

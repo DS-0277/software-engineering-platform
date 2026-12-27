@@ -3,7 +3,7 @@
   'use strict';
   DESK.lab('find-the-ai-mistake', {
     kind: 'sql',
-    text: `<p>Omar asked an assistant: "Show me per category how many pieces we sold in June 2026, and how many we have in stock at the end of June." The answer: *"Here is your query! It connects the sales with the stock, and adds up both. Pots are your best-stocked category."*</p>
+    text: `<p>Omar asked an assistant: "Show me per category how many pieces we sold in June 2026, and how many we have in stock at the end of June." The answer: <i>"Here is your query! It connects the sales with the stock, and adds up both. With more than 90,000 pieces, garden plants are your best-stocked category."</i></p>
 <p>The count on 30 June was <b>1,998</b> pieces in total. Run the query, compare, and repair it. Columns: <code>category</code>, <code>sold</code>, <code>in_stock</code>, sorted by category.</p>`,
     start: "SELECT p.category,\n       SUM(l.quantity) AS sold,\n       SUM(st.units)   AS in_stock\nFROM products p\nJOIN order_lines l ON l.product_id = p.product_id\nJOIN orders o      ON o.order_id = l.order_id\nJOIN stock st      ON st.product_id = p.product_id\nWHERE o.status = 'complete'\n  AND o.order_date BETWEEN '2026-06-01' AND '2026-06-30'\n  AND st.stock_date = '2026-06-30'\nGROUP BY p.category\nORDER BY p.category;", tables: ['products', 'orders', 'order_lines', 'stock'],
     goals: [

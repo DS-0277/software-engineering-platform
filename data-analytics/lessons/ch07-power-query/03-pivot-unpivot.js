@@ -54,7 +54,7 @@ in
       ask: [
       { q: 'Why do you not load this wide table into the report as data?', options: [['It is too small', 'Size isn\'t the reason.'], ['A chart by quarter would need one column with the quarter, not four columns', 'Right. And next quarter a fifth column would appear.'], ['Reports can\'t show tables', 'They can.']], answer: 1 }
     ],
-      hint: '<b>Columns</b>, at the bottom: *Pivot: new columns from* <code>quarter</code>, *filled with* <code>sales</code>, sum.',
+      hint: '<b>Columns</b>, at the bottom: <i>Pivot: new columns from</i> <code>quarter</code>, <i>filled with</i> <code>sales</code>, sum.',
       solution: `// Query Sales
 let
     Source = Sql.Database("server", "fernfield"),
@@ -105,7 +105,7 @@ in
     { t: 'The budget is a number: 34,900 in total', f: function (s, h) { return (h.ok('Seeds') && h.has('Seeds', 'Budget') && h.near(h.sum('Seeds', 'Budget'), 34900)); } },
     { t: 'Every value is in its place: bulbs in the second half of 2025 are 4,300', f: function (s, h) { return (h.ok('Seeds') && h.has('Seeds', ['Category', 'Year', 'Half', 'Budget']) && h.rows('Seeds').some((r) => r.Category === 'Bulbs' && String(r.Year) === '2025' && r.Half === 'H2' && r.Budget === 4300)); } }
   ],
-    hint: 'After swapping, the first column holds the years with gaps: *Fill down*. Then *First row as headers*: the first column gets a strange name, because its cell was empty. Rename it to <code>Year</code>, and <code>Category</code> to <code>Half</code>.<br>Unpivot the others with the names <code>Category</code> and <code>Budget</code>.',
+    hint: 'After swapping, the first column holds the years with gaps: <i>Fill down</i>. Then <i>First row as headers</i>: the first column gets a strange name, because its cell was empty. Rename it to <code>Year</code>, and <code>Category</code> to <code>Half</code>.<br>Unpivot the others with the names <code>Category</code> and <code>Budget</code>.',
     solution: `// Query Seeds
 let
     Source = Csv.Document(File.Contents("seeds.csv")),

@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'The assignment',
       html: `
-<p>*"Hi! My predecessor kept the daily sales of the three shops in three files. The bank wants to see 2024 and 2025 as one table, by Friday. The totals must agree with my books. I'm not sure whether the files are complete. Thanks, Tess"*</p>
+<p><i>"Hi! My predecessor kept the daily sales of the three shops in three files. The bank wants to see 2024 and 2025 as one table, by Friday. The totals must agree with my books. I'm not sure whether the files are complete. Thanks, Tess"</i></p>
 <p>You get three files, and from Tess the totals of her books:</p>
 <div class="tbl"><table><tr><th>Shop</th><th>Books 2024 and 2025</th></tr><tr><td>Harbour Street</td><td>$118,210.98</td></tr><tr><td>Mill Lane</td><td>$90,675.18</td></tr><tr><td>Station Road</td><td>$62,786.83</td></tr></table></div>
 <p>This project uses Chapters 3, 6 and 7. There are fewer hints than before. That is on purpose: this is how it feels at work.</p>
@@ -240,7 +240,7 @@ in
     prompts: [{ label: 'The result in one sentence', placeholder: '...', rows: 4 }, { label: 'What was wrong in the files, shop by shop, and what you did', placeholder: '...', rows: 4 }, { label: 'What was added by hand, and where it comes from', placeholder: '...', rows: 4 }, { label: 'How she can check it herself', placeholder: '...', rows: 4 }, { label: 'What you suggest so that it doesn\'t happen again', placeholder: '...', rows: 4 }],
     checklist: ['The first sentence says that the table agrees with the books, and by how much', 'Each correction has a number of rows or an amount', 'The slip of 14 May is mentioned, with its source', 'Nothing was changed in the original files, and the letter says so', 'The suggestion can be carried out'],
     model: `<p><b>Result.</b> The table with the daily sales of all three shops for 2024 and 2025 is ready. It has 2,077 rows and a total of $271,672.99. This agrees with your books for each shop, to the cent.</p>
-<p><b>What was wrong.</b> *Harbour Street:* the file contained 24 rows with monthly totals. I left them out, otherwise the shop would have counted double. *Mill Lane:* the file uses commas for decimals and day.month.year. It was read in accordingly. *Station Road:* the amounts were in cents, and October 2024 was in the file twice. Its second copy was removed.</p>
+<p><b>What was wrong.</b> <i>Harbour Street:</i> the file contained 24 rows with monthly totals. I left them out, otherwise the shop would have counted double. <i>Mill Lane:</i> the file uses commas for decimals and day.month.year. It was read in accordingly. <i>Station Road:</i> the amounts were in cents, and October 2024 was in the file twice. Its second copy was removed.</p>
 <p><b>Added by hand.</b> 14 May 2025, Mill Lane, $79.68. The till was at the repair shop on that day. The amount comes from your paper slip. It stands in a file of its own, with this reason.</p>
 <p><b>To check.</b> The query <code>Check</code> shows days and total for each shop. Please compare them with your books. The three original files are unchanged in the folder <code>1_data</code>.</p>
 <p><b>Suggestion.</b> Let all three tills export the same format on the first of each month: year-month-day, dollars with a decimal point, no total rows. I can prepare a one-page instruction for the managers.</p>`,

@@ -17,7 +17,7 @@ window.LESSONS.push({
     {
       id: 'sheet-tickets-1',
       title: 'Ticket 1: The total that stopped growing',
-      instructions: `<p>*"Since Friday the total doesn't change any more, although I enter everything. Milo"*</p>
+      instructions: `<p><i>"Since Friday the total doesn't change any more, although I enter everything. Milo"</i></p>
 <p>Find the cause and repair the total in <code>B14</code>, so that it includes every day.</p>`,
       kind: 'sheet',
       sheet: `Date | Sales
@@ -48,7 +48,7 @@ Total | =SUM(B2:B6)
     {
       id: 'sheet-tickets-2',
       title: 'Ticket 2: The month with twice the sales',
-      instructions: `<p>*"June looks fantastic. Too fantastic. Tess"*</p>
+      instructions: `<p><i>"June looks fantastic. Too fantastic. Tess"</i></p>
 <p>The grand total in <code>C11</code> doesn't fit the books. They say $4,470.</p>`,
       kind: 'sheet',
       sheet: `Week | Shop | Sales
@@ -75,7 +75,7 @@ Grand total | | =SUM(C2:C10)
     {
       id: 'sheet-tickets-3',
       title: 'Ticket 3: Three products cost nothing',
-      instructions: `<p>*"The value of our stock can't be that low. Omar"*</p>
+      instructions: `<p><i>"The value of our stock can't be that low. Omar"</i></p>
 <p>The formulas are right. Look at the prices, and repair them so that every price is a number.</p>`,
       kind: 'sheet',
       sheet: `Product | Stock | Price | Value
@@ -101,7 +101,7 @@ C7: 48`
     {
       id: 'sheet-tickets-4',
       title: 'Ticket 4: The commission that melts away',
-      instructions: `<p>*"The first person gets the right bonus, the last one gets nothing. That can't be right, can it?"*</p>
+      instructions: `<p><i>"The first person gets the right bonus, the last one gets nothing. That can't be right, can it?"</i></p>
 <p>The bonus is 3% of the sales. The rate stands in <code>E1</code>.</p>`,
       kind: 'sheet',
       sheet: `Name | Sales | Bonus | Rate | 3%
@@ -123,7 +123,7 @@ fill C2 to C3:C6`
     {
       id: 'sheet-tickets-5',
       title: 'Ticket 5: The number that never changes',
-      instructions: `<p>*"I corrected the price of the hydrangea, but the sales stay the same."*</p>
+      instructions: `<p><i>"I corrected the price of the hydrangea, but the sales stay the same."</i></p>
 <p>Somewhere, somebody typed numbers over formulas. Find them (there are two) and restore the formulas. Then answer the question.</p>`,
       kind: 'sheet',
       sheet: `Product | Pieces | Price | Discount | Sales

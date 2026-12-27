@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'Finish this sentence',
       html: `
-<p>A table has rows and columns. Each column holds one kind of fact: a date, a shop, a price. Each row holds one *thing* that these facts are about. The first job with every new table is to finish this sentence:</p>
+<p>A table has rows and columns. Each column holds one kind of fact: a date, a shop, a price. Each row holds one <i>thing</i> that these facts are about. The first job with every new table is to finish this sentence:</p>
 <p><b>"One row is one ..."</b></p>
 <p>This is called the <b>grain</b> of the table. In the data of Fern & Field:</p>
 <div class="tbl"><table><tr><th>Table</th><th>One row is one ...</th><th>Rows</th></tr><tr><td>orders</td><td>order</td><td>16,699</td></tr><tr><td>order_lines</td><td>product in one order</td><td>31,479</td></tr><tr><td>stock</td><td>product on the last day of one month</td><td>1,110</td></tr><tr><td>targets</td><td>shop in one month</td><td>120</td></tr></table></div>

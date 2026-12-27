@@ -25,7 +25,7 @@ window.LESSONS.push({
       html: `
 <p>Some amounts are <b>counted</b> (pieces, visitors) and can only be whole numbers. Others are <b>measured</b> (weight, time, temperature) and can take any value in between. An average of 1.9 pieces per order is fine as an average. There is just no customer who bought 1.9 pots.</p>
 <p>And some amounts have no true zero. 20 °C is not "twice as warm" as 10 °C, because zero degrees doesn't mean "no temperature". With dollars and pieces, twice as much really is twice as much.</p>
-<div class="home-box"><b>In the real tool</b><p>In <b>Excel</b>, set the column to Text *before* you paste numbers with zeros at the front. If you open a CSV file with a double click, Excel guesses the kinds of all columns, and the zeros are gone. Use <b>Data, Get Data, From Text/CSV</b> instead. There you choose the kind of each column.</p></div>
+<div class="home-box"><b>In the real tool</b><p>In <b>Excel</b>, set the column to Text <i>before</i> you paste numbers with zeros at the front. If you open a CSV file with a double click, Excel guesses the kinds of all columns, and the zeros are gone. Use <b>Data, Get Data, From Text/CSV</b> instead. There you choose the kind of each column.</p></div>
 `,
       tip: 'Read a column as text if you will never calculate with it. That keeps zeros at the front of postcodes, phone numbers and article numbers.'
     }
@@ -89,7 +89,7 @@ D11: =(COUNTIF(D2:D9,"good")+COUNTIF(D2:D9,"great"))/COUNTA(D2:D9)`
     id: 'kinds-of-data-p',
     title: 'Describe a table',
     instructions: `<p>Rosa hands you a form that customers fill in at the till:</p>
-<p>*Name, postcode, year of birth, how did you hear of us, how satisfied are you (very, quite, not very, not at all), number of plants at home, date, number of the loyalty card.*</p>
+<p><i>Name, postcode, year of birth, how did you hear of us, how satisfied are you (very, quite, not very, not at all), number of plants at home, date, number of the loyalty card.</i></p>
 <p>Write down for each of the eight fields what kind it is and one thing you would and one thing you would not work out with it.</p>`,
     kind: 'decision',
     prompts: [{ label: 'Name and loyalty card number', placeholder: '...', rows: 4 }, { label: 'Postcode', placeholder: '...', rows: 4 }, { label: 'Year of birth and date', placeholder: '...', rows: 4 }, { label: 'How did you hear of us', placeholder: '...', rows: 4 }, { label: 'Satisfaction', placeholder: '...', rows: 4 }, { label: 'Number of plants at home', placeholder: '...', rows: 4 }],

@@ -17,7 +17,7 @@ window.LESSONS.push({
       html: `
 <p><b>Not found.</b> <code>#N/A</code> nearly always means that two texts look alike and aren't: a space at the end, <code>Hydrangea </code> instead of <code>Hydrangea</code>, or the number 105 looked up in a list of texts.</p>
 <p><b>Found twice.</b> A lookup takes the <b>first</b> match and says nothing about the second. If the product list contains the clay pot twice with different prices, you get the upper one, by chance. Before you look up, check that the search column has no duplicates: <code>=ROWS(list)-ROWS(UNIQUE(list))</code> must be 0.</p>
-<p><b>The nearest instead of the exact.</b> Old formulas sometimes end with <code>TRUE</code> or with nothing at all. Then they bring back *something close*, and it looks like a result.</p>
+<p><b>The nearest instead of the exact.</b> Old formulas sometimes end with <code>TRUE</code> or with nothing at all. Then they bring back <i>something close</i>, and it looks like a result.</p>
 `
     },
     {

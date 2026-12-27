@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'The assignment',
       html: `
-<p>*"505 people have ordered our plant box since 2024. Only 212 are still there! I think the large box is too expensive. Should we lower the price? Ida"*</p>
+<p><i>"505 people have ordered our plant box since 2024. Only 212 are still there! I think the large box is too expensive. Should we lower the price? Ida"</i></p>
 <p>Here somebody comes with a <b>solution</b>. Be friendly, and first look for the problem. Three questions are behind it:</p>
 <ol><li>Is it really so many? Compared with what, and after how much time?</li><li><b>Who</b> leaves: large or small box, which channel, new or old?</li><li><b>When</b> do they leave?</li></ol>
 `

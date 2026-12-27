@@ -27,7 +27,7 @@ window.LESSONS.push({
 <p>That is why there is the type <b>using locale</b>: "read this column as a date, written the British way". In M it is the last part of the step:</p>
 <p><code>Table.TransformColumnTypes(Headers, {{"Date", type date}}, "en-GB")</code></p>
 <p>Without it, the computer's own setting counts. Then the query works for you and gives your colleague in another country something else, without an error.</p>
-<div class="home-box"><b>In the real tool</b><p>In <b>Excel</b>: Data, Get Data, From File, From Text/CSV, then *Transform Data*. On a <b>Mac</b> the query editor is there too, with fewer sources. In <b>Power BI Desktop</b> (Windows): Home, Get data. The locale is found with a right click on the column: *Change Type*, *Using Locale*. The guessed types can be switched off under Options, *Data Load*.</p></div>
+<div class="home-box"><b>In the real tool</b><p>In <b>Excel</b>: Data, Get Data, From File, From Text/CSV, then <i>Transform Data</i>. On a <b>Mac</b> the query editor is there too, with fewer sources. In <b>Power BI Desktop</b> (Windows): Home, Get data. The locale is found with a right click on the column: <i>Change Type</i>, <i>Using Locale</i>. The guessed types can be switched off under Options, <i>Data Load</i>.</p></div>
 `,
       tip: 'Always set the locale yourself for dates and decimal numbers from files. It costs one click and saves the worst kind of mistake: the one that you can\'t see.'
     }
@@ -37,7 +37,7 @@ window.LESSONS.push({
       id: 'load-and-type-1',
       title: 'The online orders of June',
       instructions: `<p>The web shop exports with British dates. Load the file properly:</p>
-<ol><li>Headers, then types: <code>ordered</code> as a date, <b>written the British way</b>; <code>pieces</code> as a whole number; <code>amount</code> as a decimal number.</li><li><code>postcode</code> must stay text: the leading zeros are part of it.</li><li>Two cells in <code>amount</code> turn into an error. Look at them, and replace errors with <code>null</code> (<b>Transform</b>, tick <code>amount</code>, *Errors become null*).</li></ol>`,
+<ol><li>Headers, then types: <code>ordered</code> as a date, <b>written the British way</b>; <code>pieces</code> as a whole number; <code>amount</code> as a decimal number.</li><li><code>postcode</code> must stay text: the leading zeros are part of it.</li><li>Two cells in <code>amount</code> turn into an error. Look at them, and replace errors with <code>null</code> (<b>Transform</b>, tick <code>amount</code>, <i>Errors become null</i>).</li></ol>`,
       kind: 'query',
       queries: {
       'Online': `let
@@ -55,7 +55,7 @@ in
       ask: [
       { q: 'What would have happened to 03/06/2026 with the American way of writing?', options: [['An error', 'Only days over 12 give an error, because there is no month 13.'], ['It would have become 6 March, without any message', 'And 13/06 would be an error. Half wrong and half broken.'], ['It would have stayed a text', 'Not if the column gets the type date.']], answer: 1 }
     ],
-      hint: 'Set the type of <code>ordered</code> by itself, with *United Kingdom*. The numbers are written with a point, so set them without a locale.',
+      hint: 'Set the type of <code>ordered</code> by itself, with <i>United Kingdom</i>. The numbers are written with a point, so set them without a locale.',
       solution: `// Query Online
 let
     Source = Csv.Document(File.Contents("online-june.csv")),

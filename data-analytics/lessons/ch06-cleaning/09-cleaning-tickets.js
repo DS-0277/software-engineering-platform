@@ -17,7 +17,7 @@ window.LESSONS.push({
     {
       id: 'cleaning-tickets-1',
       title: 'Ticket 1: The town with two names',
-      instructions: `<p>*"The report says that Oakford bought for $117. It must be $205. Milo"*</p>
+      instructions: `<p><i>"The report says that Oakford bought for $117. It must be $205. Milo"</i></p>
 <p>Clean the town names in column B, so that the report on the right is right.</p>`,
       kind: 'sheet',
       sheet: `Order | Town | Amount | | Town | Sales
@@ -52,7 +52,7 @@ B11: Oakford`
     {
       id: 'cleaning-tickets-2',
       title: 'Ticket 2: Half of the amounts',
-      instructions: `<p>*"The total of the supplier's list should be $3,196.25. The sheet says something else. Tess"*</p>
+      instructions: `<p><i>"The total of the supplier's list should be $3,196.25. The sheet says something else. Tess"</i></p>
 <p>Some amounts are texts. Fill <code>C</code> with the amount as a real number for <b>all</b> rows, with one formula that works for both kinds.</p>`,
       kind: 'sheet',
       sheet: `Invoice | Amount | Number
@@ -82,7 +82,7 @@ C9: =SUM(C2:C8)`
     {
       id: 'cleaning-tickets-3',
       title: 'Ticket 3: Too many customers',
-      instructions: `<p>*"We counted 9 new customers this week. The list has 12 rows. Ida"*</p>
+      instructions: `<p><i>"We counted 9 new customers this week. The list has 12 rows. Ida"</i></p>
 <p>One customer may only appear once (key: <b>card</b>). If somebody appears twice, the row with the <b>later</b> date is right. Bring the list to 9 rows.</p>`,
       kind: 'sheet',
       sheet: `Card | Name | Town | Date
@@ -113,7 +113,7 @@ dedupe A1:D13 by A`
     {
       id: 'cleaning-tickets-4',
       title: 'Ticket 4: Kilograms and grams',
-      instructions: `<p>*"According to this, the average parcel weighs 760 kilograms. Omar"*</p>
+      instructions: `<p><i>"According to this, the average parcel weighs 760 kilograms. Omar"</i></p>
 <p>Since 24 June the scales write grams instead of kilograms.</p>
 <ol><li><code>D</code>: the weight in kg for every row, depending on the date.</li><li><code>D13</code>: the average.</li></ol>`,
       kind: 'sheet',
@@ -151,7 +151,7 @@ D13: =AVERAGE(D2:D12)`
     {
       id: 'cleaning-tickets-5',
       title: 'Ticket 5: Zero stars',
-      instructions: `<p>*"Our new watering can has 2.9 stars?! In the shop everybody loves it. Omar"*</p>
+      instructions: `<p><i>"Our new watering can has 2.9 stars?! In the shop everybody loves it. Omar"</i></p>
 <p>The website writes <b>0</b> if somebody writes a text but doesn't choose any stars.</p>
 <ol><li><code>D2</code>: the average as the website calculates it.</li><li><code>D3</code>: the average of the real ratings (1 to 5).</li><li><code>D4</code>: how many gave no rating.</li></ol>`,
       kind: 'sheet',

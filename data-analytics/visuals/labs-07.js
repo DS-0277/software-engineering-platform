@@ -16,7 +16,7 @@ in
       { t: '<code>Gewicht kg</code> is a number: 23.1 kg in total', f: function (s, h) { return (h.ok('Stock') && h.has('Stock', 'Gewicht kg') && h.near(h.sum('Stock', 'Gewicht kg'), 23.1)); } },
       { t: '<code>Gezählt am</code> is a date', f: function (s, h) { return (h.ok('Stock') && h.is('Stock', 'Gezählt am', 'date') && h.errors('Stock') === 0); } }
     ],
-    hint: '<b>Rows</b>, then *First row as headers*. Then click the small sign beside the name of a column. For the weight and the date, choose *Germany* as the way of writing: Austria writes the same way.',
+    hint: '<b>Rows</b>, then <i>First row as headers</i>. Then click the small sign beside the name of a column. For the weight and the date, choose <i>Germany</i> as the way of writing: Austria writes the same way.',
     solution: `// Query Stock
 let
     Source = Csv.Document(File.Contents("stock.csv"), [Delimiter = ";"]),
@@ -42,7 +42,7 @@ in
       { t: '<code>Budget</code> is a number: 108,400 in total', f: function (s, h) { return (h.ok('Budget') && h.has('Budget', 'Budget') && h.near(h.sum('Budget', 'Budget'), 108400)); } },
       { t: 'It also works after the refresh, when July is added: 28 rows', f: function (s, h) { return (h.ok('Budget') && h.has('Budget', 'Month') && h.next((h) => h.ok('Budget') && h.count('Budget') === 28)); } }
     ],
-    hint: 'Tick only <code>Shop</code>, then *Unpivot all but the ticked*. Set the type of <code>Budget</code> afterwards. Try <b>Refresh with next month\'s data</b>.',
+    hint: 'Tick only <code>Shop</code>, then <i>Unpivot all but the ticked</i>. Set the type of <code>Budget</code> afterwards. Try <b>Refresh with next month\'s data</b>.',
     solution: `// Query Budget
 let
     Source = Csv.Document(File.Contents("budget.csv")),
@@ -86,7 +86,7 @@ in
       { t: '<code>All</code> holds the rows of the three shops', f: function (s, h) { return (h.ok('All') && h.count('All') === h.count('Harbour') + h.count('Mill') + h.count('Station') && h.distinct('All', 'shop').length === 3); } },
       { t: 'And exactly five columns', f: function (s, h) { return (h.ok('All') && h.ok('Station') && h.distinct('All', 'shop').length === 3 && h.cols('All').length === 5 && h.errors('All') === 0); } }
     ],
-    hint: 'In <code>Station</code>, click the name of the column <code>day</code>, write <code>date</code>, *Rename*. The same for <code>Sales</code>.',
+    hint: 'In <code>Station</code>, click the name of the column <code>day</code>, write <code>date</code>, <i>Rename</i>. The same for <code>Sales</code>.',
     solution: `// Query Station
 let
     Source = Table.PromoteHeaders(Csv.Document(File.Contents("station.csv"))),

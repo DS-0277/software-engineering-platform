@@ -35,7 +35,7 @@ ORDER BY orders DESC;` }
       heading: 'What isn\'t in the data model',
       html: `
 <p>Nobody tells you that cancelled orders are still in the table, with all their lines. Or that a quantity can be returned later. Or that <code>discount</code> is a share (0.2), not dollars.</p>
-<p>You find such rules in two ways: by looking at rare values, and by asking the person who enters the data. Write them down as sentences: *"Sales = quantity × unit price × (1 − discount), only for orders with status 'complete'."* This sentence is the most valuable thing you take from the first day.</p>
+<p>You find such rules in two ways: by looking at rare values, and by asking the person who enters the data. Write them down as sentences: <i>"Sales = quantity × unit price × (1 − discount), only for orders with status 'complete'."</i> This sentence is the most valuable thing you take from the first day.</p>
 `
     }
   ],

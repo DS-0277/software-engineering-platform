@@ -15,7 +15,7 @@ window.LESSONS.push({
     {
       heading: 'What "95%" really means',
       html: `
-<p>The range is called a <b>confidence interval</b>, usually for 95%. In plain words: *this way of calculating catches the true value in 95 of 100 cases.* In 5 of 100 it misses, and you don't notice which ones these are.</p>
+<p>The range is called a <b>confidence interval</b>, usually for 95%. In plain words: <i>this way of calculating catches the true value in 95 of 100 cases.</i> In 5 of 100 it misses, and you don't notice which ones these are.</p>
 <p>Exact calculation for a share p: <code>1.96 × √(p × (1 − p) / n)</code>. For an average: <code>1.96 × standard deviation / √n</code>. In a sheet, <code>CONFIDENCE.T(0.05, standard deviation, n)</code> does it.</p>
 `
     },

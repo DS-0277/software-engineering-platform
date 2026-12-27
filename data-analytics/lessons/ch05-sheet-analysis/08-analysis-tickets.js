@@ -17,7 +17,7 @@ window.LESSONS.push({
     {
       id: 'analysis-tickets-1',
       title: 'Ticket 1: The invoice with the wrong price',
-      instructions: `<p>*"The Glazed pot is on the invoice with the price of the Geranium. How can that be? Tess"*</p>
+      instructions: `<p><i>"The Glazed pot is on the invoice with the price of the Geranium. How can that be? Tess"</i></p>
 <p>Repair the formulas in <code>C2:C6</code>. They must find exactly the product that stands in column A.</p>`,
       kind: 'sheet',
       sheet: `Product | Pieces | Price | Amount | | Product | Price
@@ -43,7 +43,7 @@ fill C2 to C3:C6`
     {
       id: 'analysis-tickets-2',
       title: 'Ticket 2: The list that got too short',
-      instructions: `<p>*"New products aren't found any more. Omar"*</p>
+      instructions: `<p><i>"New products aren't found any more. Omar"</i></p>
 <p>Two mistakes: the range of the lookup, and a duplicate in the list. The valid price of the "Clay pot, small" is <b>$4.20</b>, since the lower entry is the newer one.</p>`,
       kind: 'sheet',
       sheet: `Product | Price | | Number | Product | Price
@@ -70,7 +70,7 @@ fill B2 to B3:B5`
     {
       id: 'analysis-tickets-3',
       title: 'Ticket 3: Too many orders',
-      instructions: `<p>*"According to the PivotTable we had 365 orders in one week. We had about 190! Milo"*</p>
+      instructions: `<p><i>"According to the PivotTable we had 365 orders in one week. We had about 190! Milo"</i></p>
 <p>The PivotTable counts the wrong thing. Change it so that it shows the number of <b>orders</b> per shop.</p>`,
       kind: 'sheet',
       sheet: `# Data
@@ -89,7 +89,7 @@ fill B2 to B3:B5`
     {
       id: 'analysis-tickets-4',
       title: 'Ticket 4: The model that doesn\'t react',
-      instructions: `<p>*"I raise the postage from 6 to 8 dollars, and the profit stays the same. Ida"*</p>
+      instructions: `<p><i>"I raise the postage from 6 to 8 dollars, and the profit stays the same. Ida"</i></p>
 <p>Find the reason, repair it, and set the postage in <code>B4</code> to <b>8</b>.</p>`,
       kind: 'sheet',
       sheet: `Plant box | per month
@@ -117,7 +117,7 @@ B4: 8`
     {
       id: 'analysis-tickets-5',
       title: 'Ticket 5: Thousands and dollars',
-      instructions: `<p>*"According to this, the fourth shop would pay for itself within a day."*</p>
+      instructions: `<p><i>"According to this, the fourth shop would pay for itself within a day."</i></p>
 <p>One input has a unit that doesn't fit the others. Correct it, and write the unit of every input into column C.</p>`,
       kind: 'sheet',
       sheet: `Input | Value | Unit

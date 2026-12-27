@@ -21,7 +21,7 @@ window.LESSONS.push({
       heading: 'Sizes from the head',
       html: `
 <p>Sometimes there is an estimate: "How many potted plants are sold in a city of 200,000 people in a year?" Nobody knows. They want to see how you take it apart.</p>
-<p>*200,000 people, about 90,000 households. Say half of them buy plants, about four a year. That makes 180,000. Plus offices and restaurants, perhaps 10% more. So around 200,000.*</p>
+<p><i>200,000 people, about 90,000 households. Say half of them buy plants, about four a year. That makes 180,000. Plus offices and restaurants, perhaps 10% more. So around 200,000.</i></p>
 <p>Say each assumption aloud, calculate with round numbers, and at the end check: is one plant per person and year plausible? Yes.</p>
 `,
       tip: 'When you\'re given a new fact, say what it changes. "Ah, only on phones. Then it isn\'t the prices, since they are the same everywhere." This is the moment that interviewers wait for.'
@@ -93,7 +93,7 @@ window.LESSONS.push({
     model: `<p><b>Clarify.</b> Does "lend" include e-books and renewals? Which period, and which one is it compared with? Do all branches count, and were all of them open?</p>
 <p><b>Is it real?</b> I look at whether a branch was closed, whether opening hours changed, and whether loans are counted as before. One example: if books are now renewed automatically, each renewal may no longer count.</p>
 <p><b>Take it apart.</b> Loans = active readers × visits per reader × books per visit. And each of them by branch, age group and type of book.</p>
-<p><b>Two suspicions.</b> 1. *People switch to e-books.* Then e-book loans should have risen by about as many, mainly among adults. 2. *Shorter opening hours.* Then the fall should be concentrated in the branches and the hours concerned.</p>
+<p><b>Two suspicions.</b> 1. <i>People switch to e-books.</i> Then e-book loans should have risen by about as many, mainly among adults. 2. <i>Shorter opening hours.</i> Then the fall should be concentrated in the branches and the hours concerned.</p>
 <p><b>Assumed result.</b> Nearly the whole fall comes from children's books in two branches that have been closed on Saturdays since autumn. I'd recommend opening one of them on Saturdays again for three months and comparing it with the other. I'm fairly sure about the place, less sure about the reason: the reading club also ended there in autumn. So I'd ask the parents.</p>`,
     hint: 'Go back to the lesson and use its words.'
   }

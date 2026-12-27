@@ -7,7 +7,7 @@ window.LESSONS.push({
       heading: 'A row of gates',
       html: `
 <p>Tableau has six kinds of filters, and they run in a <b>fixed order</b>, no matter in which order you set them. Each one only sees what the ones before let through:</p>
-<ol><li><b>Extract filter</b>: what gets into the copy at all</li><li><b>Data source filter</b>: applies to all sheets</li><li><b>Context filter</b> (grey pill)</li><li>*Now sets, top N and <code>FIXED</code> are calculated*</li><li><b>Dimension filter</b> (blue): shop, category, year</li><li>*Now <code>INCLUDE</code> and <code>EXCLUDE</code> are calculated*</li><li><b>Measure filter</b> (green): <code>SUM(sales)</code> over 1,000</li><li>*Now table calculations are done*</li><li><b>Table calculation filter</b>: only hides, removes nothing</li></ol>
+<ol><li><b>Extract filter</b>: what gets into the copy at all</li><li><b>Data source filter</b>: applies to all sheets</li><li><b>Context filter</b> (grey pill)</li><li><i>Now sets, top N and <code>FIXED</code> are calculated</i></li><li><b>Dimension filter</b> (blue): shop, category, year</li><li><i>Now <code>INCLUDE</code> and <code>EXCLUDE</code> are calculated</i></li><li><b>Measure filter</b> (green): <code>SUM(sales)</code> over 1,000</li><li><i>Now table calculations are done</i></li><li><b>Table calculation filter</b>: only hides, removes nothing</li></ol>
 `
     },
     {
@@ -20,7 +20,7 @@ window.LESSONS.push({
     {
       heading: 'FIXED belongs to this, too',
       html: `
-<p>In the lesson after next, you get to know <code>{FIXED ...}</code>. It is calculated in step 4, too. So it ignores normal filters, but not context filters. Sometimes this is exactly what you want ("share of the whole company"), and sometimes it is a mistake.</p>
+<p>In Lesson 22.5, you get to know <code>{FIXED ...}</code>. It is calculated in step 4, too. So it ignores normal filters, but not context filters. Sometimes this is exactly what you want ("share of the whole company"), and sometimes it is a mistake.</p>
 `,
       tip: 'If a number doesn\'t react to a filter although it should, or reacts although it shouldn\'t, look at the list above. The answer is always there.'
     }

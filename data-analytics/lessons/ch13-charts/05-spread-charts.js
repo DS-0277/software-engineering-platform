@@ -25,7 +25,7 @@ window.LESSONS.push({
       id: 'spread-charts-1',
       title: 'When is the shop full?',
       instructions: `<p>Orders per weekday and month. Where are the dark fields?</p>
-<ol><li>A heatmap: <code>month</code> across, <code>weekday</code> upwards (the field under *Colour* makes the rows), counted.</li><li>Then only the shop <code>Station Road</code>.</li></ol>`,
+<ol><li>A heatmap: <code>month</code> across, <code>weekday</code> upwards (the field under <i>Colour</i> makes the rows), counted.</li><li>Then only the shop <code>Station Road</code>.</li></ol>`,
       kind: 'chart',
       data: function (FERN) { var W = ['7 Sun', '1 Mon', '2 Tue', '3 Wed', '4 Thu', '5 Fri', '6 Sat']; return FERN.orderList('2026-01-01', '2026-06-30').map(function (o) { return { shop: o.shop, weekday: W[new Date(o.date + 'T00:00:00Z').getUTCDay()], month: o.date.slice(0, 7), orders: 1 }; }).sort(function (a, b) { return a.weekday < b.weekday ? -1 : a.weekday > b.weekday ? 1 : 0; }); }, chart: { type: 'column', x: 'weekday', y: 'orders', agg: 'sum' }, fields: { shop: { t: 'cat', label: 'shop' }, weekday: { t: 'cat', label: 'weekday' }, month: { t: 'cat', label: 'month' }, orders: { t: 'num', label: 'orders' } }, show: ['type', 'x', 'y', 'color', 'filter'], filterBy: ['shop'], types: ['column', 'heat', 'line'],
       goals: [

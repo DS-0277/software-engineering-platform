@@ -20,7 +20,7 @@ window.LESSONS.push({
     {
       heading: 'Reading a filter context',
       html: `
-<p>Practise saying it aloud for each cell: "Here you see sales with *shop = Mill Lane* <b>and</b> *month = May 2026* <b>and</b> *category = Pots*". If you can say it, you can also say what the measure returns.</p>
+<p>Practise saying it aloud for each cell: "Here you see sales with <i>shop = Mill Lane</i> <b>and</b> <i>month = May 2026</i> <b>and</b> <i>category = Pots</i>". If you can say it, you can also say what the measure returns.</p>
 <p>Conditions on different columns are joined with <b>and</b>. Several values in one column with <b>or</b>: shop = Mill Lane <b>or</b> Online.</p>
 `,
       tip: 'If a number looks strange, first list the filters that reach the cell. Four out of five DAX questions are answered by this list.'
