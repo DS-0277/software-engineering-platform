@@ -147,8 +147,8 @@ visual { id: 'a', type: 'kpi', x: 0, y: 0, w: 4, h: 3, values: ['Total sales', '
 visual { id: 'b', type: 'kpi', x: 4, y: 0, w: 4, h: 3, values: ['Total sales', 'Last year'], title: 'Sales, against last year', alt: 'Sales in 2026 compared with the same months of 2025.' }
 visual { id: 'c', type: 'card', x: 8, y: 0, w: 4, h: 3, values: ['Margin'] }
 visual { id: 's', type: 'slicer', x: 0, y: 3, w: 12, h: 3, rows: ['Date[Month]'] }
-visual { id: 'l', type: 'line', x: 0, y: 6, w: 7, h: 6, rows: ['Date[Month]'], values: ['Total sales', 'Target sum'], title: 'How do the months run against the target?', alt: 'Sales and target by month for the first half of 2026.' }
-visual { id: 't', type: 'table', x: 7, y: 6, w: 5, h: 6, rows: ['Shops[shop]'], values: ['Total sales', 'Target sum', 'Reached'], title: 'Is the target reached?', alt: 'Sales, target and the share reached for each shop you may see.' }
+visual { id: 'l', type: 'line', x: 0, y: 6, w: 5, h: 6, rows: ['Date[Month]'], values: ['Total sales', 'Target sum'], title: 'How do the months run against the target?', alt: 'Sales and target by month for the first half of 2026.' }
+visual { id: 't', type: 'table', x: 5, y: 6, w: 7, h: 6, rows: ['Shops[shop]'], values: ['Total sales', 'Target sum', 'Reached'], title: 'Is the target reached?', alt: 'Sales, target and the share reached for each shop you may see.' }
 as Milo`
   }
 });

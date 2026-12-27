@@ -7,11 +7,12 @@
  *   BENCH.spot(name, { head, rows, wrong: { 'row,col': why }, text, end })                                   click every cell that is wrong
  *   BENCH.steps(name, { steps: [{ t, p, chart, table, html, cards }] })                                      a picture that is built up step by step
  *   BENCH.deck(name, { cards: [{ topic, q, points: [...], say }] })                                          interview questions with an answer to compare with
+ *   BENCH.gaps(name, { intro, items: [[chapter, 'I can ...', lesson id]] })                                   rate yourself, and get a list with links
  *   A chart, table, html or a list of items may be a function, so that the company's data is only worked out when the lab is opened.
  */
 (function () {
   'use strict';
-  var all = { dials: {}, judge: {}, talk: {}, spot: {}, steps: {}, deck: {} }, CC = { teal: '#146b66', persimmon: '#b04a1c', mustard: '#a87a10', lake: '#2f6791', rose: '#a34a61', moss: '#4d6b2b', plum: '#5c3559', red: '#a83422' };
+  var all = { dials: {}, judge: {}, talk: {}, spot: {}, steps: {}, deck: {}, gaps: {} }, CC = { teal: '#146b66', persimmon: '#b04a1c', mustard: '#a87a10', lake: '#2f6791', rose: '#a34a61', moss: '#4d6b2b', plum: '#5c3559', red: '#a83422' };
   function val(x) { return typeof x === 'function' ? x(window.FERN) : x; }
   function lab(kind, name, spec, build) { all[kind][name] = spec; window.reg(name, function (host) { host.classList.add('kl-host'); var box = el('div', { class: 'kl bn' }); host.appendChild(box); build(box); }); }
   function text(s) { return el('span', { html: String(s) }); }
@@ -100,5 +101,19 @@
       show();
     });
   }
-  window.BENCH = { all: all, dials: dials, judge: judge, talk: talk, spot: spot, steps: steps, deck: deck, val: val, table: table, cards: cards };
+  function gaps(name, spec) {
+    lab('gaps', name, spec, function (box) {
+      var v = spec.items.map(function () { return -1; }), out = el('div', { class: 'bn-say' }), rows = el('div', { class: 'bn-gaps' }); box.appendChild(el('p', { html: spec.intro }));
+      function show() {
+        var n = v.filter(function (x) { return x >= 0; }).length, L = spec.items.map(function (x, i) { return [v[i], x]; }).filter(function (x) { return x[0] === 0 || x[0] === 1; }).sort(function (a, b) { return a[0] - b[0] || a[1][0] - b[1][0]; });
+        out.innerHTML = !n ? 'Your list appears here.' : L.length ? '<b>Your list, the largest gaps first</b><ol>' + L.map(function (x) { return '<li><a href="#/lesson/' + x[1][2] + '">Chapter ' + x[1][0] + '</a>: ' + (x[0] ? 'once more without help' : 'again from the beginning') + '</li>'; }).join('') + '</ol>' : n < spec.items.length ? 'Nothing on the list so far.' : 'Nothing on the list. Off to the exam!';
+      }
+      spec.items.forEach(function (x, i) {
+        var b = el('div', { class: 'bn-gap-b', role: 'group', 'aria-label': x[1] }); ['not yet', 'with help', 'alone'].forEach(function (t, k) { b.appendChild(el('button', { type: 'button', text: t, 'aria-pressed': 'false', onclick: function () { v[i] = k; [].forEach.call(b.children, function (e, j) { e.setAttribute('aria-pressed', j === k ? 'true' : 'false'); }); show(); } })); });
+        rows.appendChild(el('div', { class: 'bn-gap' }, [el('span', { html: '<small>Chapter ' + x[0] + '</small>' + x[1] }), b]));
+      });
+      box.appendChild(rows); box.appendChild(out); show();
+    });
+  }
+  window.BENCH = { all: all, dials: dials, judge: judge, talk: talk, spot: spot, steps: steps, deck: deck, gaps: gaps, val: val, table: table, cards: cards };
 })();

@@ -244,4 +244,10 @@
   v('company-dashboard', 'The plan on one sheet', 'dashboard-plan', 'The plan on one sheet', 'Definitions, model, page and rights, before the first click.');
   v('leaving-subscribers', 'A fair measure', 'leaking-tank-3d', 'Where does the tank leak?', 'Follow the subscribers from the door to the sixth month. And watch what a lower price does.');
   v('board-meeting', 'The question behind the forecast', 'board-room', 'In the meeting room', 'Mr. Hale and Rosa ask. Choose your answers.');
+  // Chapter 29
+  v('concept-questions', 'Cards to practise with', 'answer-deck', 'Twenty questions', 'Say your answer aloud, then compare.');
+  v('against-the-clock', 'With the clock', 'warm-up-clock', 'Warm-up: the best of each category', 'Eight minutes. Say aloud what you do.');
+  v('case-interviews', 'The frame', 'interview-room', 'The interview room', 'Three cases. Choose what you say next.');
+  v('certifications', 'Three exams in comparison', 'chapter-to-exam-map', 'From chapter to exam', 'What each exam tests, with its weight, and where you\'ve learned it.');
+  v('review-exam', 'The whole course in fifteen sentences', 'gap-finder', 'The gap finder', 'Rate yourself honestly, and get a list with links.');
 })();

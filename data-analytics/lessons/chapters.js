@@ -169,5 +169,11 @@ window.CHAPTERS = [
     title: 'Capstone projects',
     summary: 'Five complete jobs, from the first message to the recommendation.',
     lessons: ['messy-handover', 'spring-question', 'company-dashboard', 'leaving-subscribers', 'board-meeting']
+  },
+  {
+    id: 'interviews',
+    title: 'Interview prep and final exam',
+    summary: 'Clear short answers, tasks against the clock, case interviews, certifications, and 100 questions at the end.',
+    lessons: ['concept-questions', 'against-the-clock', 'case-interviews', 'certifications', 'review-exam']
   }
 ];

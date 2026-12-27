@@ -102,6 +102,8 @@
   ask(26, 'What do you give an assistant if you need help with a formula for the customer list?', ['The complete list', 'The list without phone numbers', 'The names of the columns and a few invented rows', 'A photo of the screen'], 2, 'The structure is enough.');
   ask(27, 'Seven requests, all "urgent". What sorts them best?', ['The time of arrival', 'Who shouts loudest', 'What happens if it isn\'t done today, and which decision depends on it', 'The alphabet'], 2, 'And then how long it takes.');
   ask(27, 'Which sentence belongs in a README?', ['"This is my project"', '"Mondays are always 0, since Station Road is closed then"', '"final version 3"', '"Please don\'t change anything"'], 1, 'Traps save the next person hours.');
+  ask(29, '"Sales fell by 10%. What do you do?" What comes first?', ['A dashboard', 'A list of possible causes', 'Clarify what fell, compared with what, and whether the counting is the same', 'A discount'], 2, 'First whether, then where, then why.');
+  ask(29, 'You name a cause in a case interview. What makes it testable?', ['That it sounds plausible', 'That the interviewer nods', 'That it is the only one', 'You say what one would have to see in the data if it were true, and what if not'], 3, 'A suspicion that fits every result explains nothing.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

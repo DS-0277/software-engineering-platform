@@ -7,6 +7,7 @@
  *     view(host, state, spec, api) -> { show() }    draws the tool
  *   }
  *   spec: { kind, goals, ask: [{ q, options: [[text, why]], answer }], hint, solution: text (one step per line), text, done }
+ *   spec.minutes shows a clock that the learner may start. Nothing is lost when it runs out.
  *   DESK.lab(name, spec) puts a tool into a lesson, EXERCISE_KINDS[kind] into an exercise.
  */
 (function (root) {
@@ -23,11 +24,20 @@
   D.play = function (s, text, each) { if (s.play) return s.play(text || ''); String(text || '').split('\n').forEach(function (l) { if (!l.trim() || /^\s*#/.test(l)) return; try { s.do(l); } catch (e) { e.message = 'line "' + l.trim() + '": ' + e.message; throw e; } if (each) each(l); }); return s; };
   D.judge = function (s, spec, got) { var h = D.kinds[spec.kind].helpers(s); (spec.goals || []).forEach(function (g, i) { if (got[i] && !g.keep) return; var ok = false; try { ok = !!g.f(s, h); g.err = null; } catch (e) { g.err = e; } got[i] = ok; }); return got; };
 
+  function clock(min, box) {
+    var left = min * 60, t = 0, face = el('b', { text: min + ':00' }), note = el('span', { text: 'Start it when you begin to read.' }), btn = el('button', { type: 'button', class: 'btn small', text: 'Start the clock' });
+    function stop() { clearInterval(t); t = 0; }
+    function tick() { if (!box.isConnected) return stop(); left--; face.textContent = Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2); if (left <= 0) { stop(); btn.textContent = 'Once more'; note.textContent = 'Time is up. Go on in peace, and try it again in a few days.'; } }
+    btn.addEventListener('click', function () { if (t) { stop(); btn.textContent = 'Go on'; note.textContent = 'Paused.'; return; } if (left <= 0) { left = min * 60; } btn.textContent = 'Pause'; note.textContent = 'Say aloud what you are doing.'; face.textContent = Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2); t = setInterval(tick, 1000); });
+    return el('div', { class: 'dk-clock' }, [face, btn, note]);
+  }
+
   D.mount = function (host, spec, ui) {
     ui = ui || {}; D.asks(spec); var K = D.kinds[spec.kind], box = el('div', { class: 'dk dk-' + spec.kind }), goals = el('ul', { class: 'dk-goals' }), stage = el('div', { class: 'dk-stage' }), msg = el('div', { class: 'dk-msg', 'aria-live': 'polite', hidden: true }), foot = el('div', { class: 'dk-foot' }), state, got = [], api = { spec: spec }, won = false, sure = false, view, timer = 0; host.appendChild(box);
     function say(cls, html) { msg.className = 'dk-msg ' + cls; msg.innerHTML = html; msg.hidden = !html; }
     function question(i) { var a = spec.ask[i], why = el('div', { class: 'dk-why', hidden: true }), row = el('div', { class: 'dk-opts' }); a.options.forEach(function (o, k) { row.appendChild(el('button', { type: 'button', class: 'dk-opt', html: o[0], onclick: function () { var ok = k === a.answer; [].forEach.call(row.children, function (b, n) { b.classList.toggle('yes', ok && n === k); b.classList.toggle('no', !ok && n === k); }); why.hidden = false; why.className = 'dk-why ' + (ok ? 'good' : 'bad'); why.innerHTML = (ok ? '<b>Right.</b> ' : '<b>Not this one.</b> ') + o[1]; if (ok) { state.answers[i] = true; judge(); } } })); }); return el('div', {}, [row, why]); }
     if (spec.goals && spec.goals.length) { spec.goals.forEach(function (g) { goals.appendChild(el('li', {}, [el('i'), el('div', {}, [el('span', { html: g.t }), g.ask === undefined ? null : question(g.ask)])])); }); box.appendChild(goals); }
+    if (spec.minutes) box.insertBefore(clock(spec.minutes, box), box.firstChild);
     box.appendChild(stage); box.appendChild(msg); if ((spec.goals && spec.goals.length) || spec.hint) box.appendChild(foot);
     function judge() { timer = 0; D.judge(state, spec, got); got.forEach(function (g, i) { if (goals.children[i]) goals.children[i].className = g ? 'ok' : ''; }); if (got.length && got.every(Boolean) && !won) { won = true; if (ui.markDone && !state.free) ui.markDone(); say('good', '<b>' + (state.free ? 'This is one way to do it.' : 'All goals reached.') + '</b> ' + (spec.done || '')); if (ui.successLink && !state.free) { var l = ui.successLink(); if (l) msg.appendChild(l); } } }
     function reset() { state = api.state = D.build(spec); state.on = function () { if (!timer) timer = setTimeout(judge, 60); }; got = (spec.goals || []).map(function () { return false; }); won = false; goals.querySelectorAll('.dk-opt').forEach(function (b) { b.classList.remove('yes', 'no'); }); goals.querySelectorAll('.dk-why').forEach(function (w) { w.hidden = true; }); say('', ''); stage.replaceChildren(); view = api.view = K.view(stage, state, spec, api); judge(); }
