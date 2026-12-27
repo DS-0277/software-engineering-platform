@@ -7,5 +7,17 @@ window.CHAPTERS = [
     title: 'What a data scientist does',
     summary: 'Four kinds of work, the path from a question to a decision, and your first study in Python.',
     lessons: ['four-kinds', 'project-loop', 'no-model-needed', 'trial-garden', 'first-study']
+  },
+  {
+    id: 'notebook',
+    title: 'Working in a notebook',
+    summary: 'Cells and memory, the Python you need, long error messages, repeatable results, and a clean setup on your own computer.',
+    lessons: ['cells-memory', 'python-needed', 'long-errors', 'seeds-repeat', 'packages-versions']
+  },
+  {
+    id: 'numpy',
+    title: 'NumPy',
+    summary: 'Arrays, picking values, calculating without loops, axes, broadcasting, random numbers, and just enough linear algebra.',
+    lessons: ['arrays', 'picking-values', 'whole-array', 'along-axis', 'broadcasting', 'random-numbers', 'linear-algebra']
   }
 ];

@@ -11,7 +11,7 @@
       b2: G.at('t_scale', -1.6, -1.6, 'mustard', '2 test', ['Test', 'Is it real? Proof: chance alone would hardly do this.'], { s: 0.95 }),
       b3: G.at('t_gate', 1.5, -1.6, 'persimmon', '3 cause', ['Cause', 'What would a change do? Proof: an experiment.'], { s: 0.9 }),
       b4: G.at('t_easel', 4.6, -1.7, 'moss', '4 predict', ['Predict', 'What comes next? Proof: being right about new cases.'], { s: 0.72 }),
-      you: ['bot', { x: -5.2, z: 2.4, s: 0.75, ry: 0.5, tag: 'you', info: ['The data scientist', 'Carries the seedlings from bench to bench and asks a new question at each.'] }],
+      you: ['bot', { x: -4.3, z: 2.4, s: 0.75, ry: 0.5, tag: 'you', info: ['The data scientist', 'Carries the seedlings from bench to bench and asks a new question at each.'] }],
       seal: ['t_seal', { x: 0, z: 2.4, s: 0.9, tint: 'moss', vis: 0, tag: 'answer' }]
     }, plants(-4.6, 0.1, 1)),
     scenes: [
@@ -19,11 +19,11 @@
         { t: 'Describe', p: 'Measure and count: <b>the pink ones are taller on average.</b> That is a fact about these six plants, and nothing more.', do: { b1: { idle: 'glow', tag: 'pink is taller' }, you: { x: -3.6, z: 2.2 } } },
         { t: 'Test', p: 'Could luck alone make this gap? With six plants, quite possibly. With 48, hardly.', do: G.mix(move(-1.6, 0.1), { b1: { idle: '' }, b2: { idle: 'glow', tag: 'more than luck?' }, you: { x: -0.6, z: 2.2 } }) },
         { t: 'Find the cause', p: 'Were the plants put under the lamps <b>at random</b>? Then only the lamp can be behind it. If Juno chose the strong ones for the new lamp, you can\'t tell.', do: G.mix(move(1.5, 0.1), { b2: { idle: '' }, b3: { idle: 'glow', tag: 'chosen at random?' }, you: { x: 2.5, z: 2.2 } }) },
-        { t: 'Predict', p: 'How tall will <b>the next</b> plant be? The lamp is one sign of several. The proof comes with plants that nobody has measured yet.', do: G.mix(move(4.6, 0.1), { b3: { idle: '' }, b4: { idle: 'glow', tag: 'the next plant?' }, you: { x: 5.4, z: 2.3 }, seal: { vis: 1, x: 3.2, z: 2.2, tag: 'four questions, four proofs' } }) }
+        { t: 'Predict', p: 'How tall will <b>the next</b> plant be? The lamp is one sign of several. The proof comes with plants that nobody has measured yet.', do: G.mix(move(4.6, 0.1), { b3: { idle: '' }, b4: { idle: 'glow', tag: 'the next plant?' }, you: { x: 3.6, z: 2.3 }, seal: { vis: 1, x: 1.6, z: 2.4, tag: 'four questions, four proofs' } }) }
       ] },
       { tab: 'The wrong bench', start: ['A quick answer', 'Juno asks: "Does the new lamp make plants taller?" That is a question for bench 3.'], steps: [
-        { t: 'Straight to bench 4', p: 'You build a model that predicts the height. It is right almost every time, because pink plants are taller.', do: G.mix(move(4.6, 0.1), { b4: { idle: 'glow', tag: 'very accurate' }, you: { x: 5.4, z: 2.3 } }) },
-        { t: 'And answer question 3 with it', p: '"The model says so: the lamp works." Three more lamps are bought for $2,700.', do: { b4: { tag: 'so the lamp works?', tone: 'red' }, seal: { vis: 1, x: 3.2, z: 2.2, tint: 'red', tag: 'bought', tone: 'red' } } },
+        { t: 'Straight to bench 4', p: 'You build a model that predicts the height. It is right almost every time, because pink plants are taller.', do: G.mix(move(4.6, 0.1), { b4: { idle: 'glow', tag: 'very accurate' }, you: { x: 3.6, z: 2.3 } }) },
+        { t: 'And answer question 3 with it', p: '"The model says so: the lamp works." Three more lamps are bought for $2,700.', do: { b4: { tag: 'so the lamp works?', tone: 'red' }, seal: { vis: 1, x: 1.6, z: 2.4, tint: 'red', tag: 'bought', tone: 'red' } } },
         { t: 'What nobody asked', p: 'Juno had put the strongest seedlings under the new lamp, to be kind to them. They would have been taller under any lamp.', do: { b3: { idle: 'shake', tag: 'not at random!', tone: 'red' }, r0: { idle: 'shake' }, r1: { idle: 'shake' }, r2: { idle: 'shake' } }, pop: ['red', 'Flow broken: a prediction taken for a cause', 'The model was right about the heights, and it never knew why. Only the way the plants were assigned can show a cause.', 0, 'To the right bench'] }
       ] }
     ]
