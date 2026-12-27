@@ -2,8 +2,8 @@
 Data Science course run offline, straight from the folder (file://), where a page may not fetch .wasm or .whl files.
 
   https://github.com/pyodide/pyodide/releases  pyodide-314.0.8.tar.bz2, unpacked        npm pack webr@0.6.1, unpacked
-  pip download --no-deps seaborn==0.13.2
-  python tools/build-datascience.py <pyodide folder> <folder with the seaborn wheel> <webr package folder>
+  pip download --no-deps seaborn==0.13.2 openpyxl==3.1.5 et_xmlfile==2.0.0 tzdata
+  python tools/build-datascience.py <pyodide folder> <folder with these wheels> <webr package folder>
 
 Writes data-science/vendor/*.js. Each file adds entries to window.DS_PACK[group]: { name: [is it gzipped, base64] }.
 """
@@ -12,7 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 PY, SNS, R = sys.argv[1:4]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data-science', 'vendor')
 GROUPS = {'base': 'numpy-2 pandas-3 python_dateutil pytz six', 'mpl': 'matplotlib-3 contourpy cycler fonttools kiwisolver packaging pillow-1 pyparsing',
-          'scipy': 'scipy-1', 'stats': 'statsmodels patsy-1', 'sk': 'scikit_learn joblib-1 threadpoolctl', 'sns': 'seaborn'}
+          'scipy': 'scipy-1', 'stats': 'statsmodels patsy-1', 'sk': 'scikit_learn joblib-1 threadpoolctl', 'sns': 'seaborn', 'xl': 'openpyxl et_xmlfile', 'tz': 'tzdata'}
 SKIP = re.compile(r'/tests?/|/testing/tests|sample_data|\.pyi$|\.(pxd|pyx|h|c|cpp)$|sklearn/datasets/(data|images)/|statsmodels/datasets/.*\.csv|mpl-data/(images|sample|fonts/(afm|pdfcorefonts))|fonts/ttf/(STIX|cm)|web_backend/|/backends/.*(qt|gtk|tk|wx|macosx)|/tests\.py$')
 
 def slim(path):

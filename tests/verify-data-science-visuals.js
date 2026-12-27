@@ -77,7 +77,7 @@ function measure() {
         for (const h of await page.$$('.visual, .dk-wait')) { await h.scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(60); }
         await page.waitForTimeout(400);
         const empty = await page.evaluate(() => [...document.querySelectorAll('.visual')].filter((v) => !v.querySelector('.k3-wrap, .ki, .kl, .dk') || v.querySelector('.v-host > .empty')).length);
-        if (empty || (!part && !await page.$('.visual'))) { problems++; console.log(`  ✗ ${at}: a visual did not appear`); }
+        if (empty || (!part && !await page.$('.visual, .ds-ex, .ds-cell, .example') && !/fix-it$/.test(id))) { problems++; console.log(`  ✗ ${at}: a visual did not appear`); }
         for (const width of WIDTHS) {
           await page.setViewportSize({ width, height: 900 });
           await page.waitForTimeout(80);

@@ -19,5 +19,17 @@ window.CHAPTERS = [
     title: 'NumPy',
     summary: 'Arrays, picking values, calculating without loops, axes, broadcasting, random numbers, and just enough linear algebra.',
     lessons: ['arrays', 'picking-values', 'whole-array', 'along-axis', 'broadcasting', 'random-numbers', 'linear-algebra']
+  },
+  {
+    id: 'pandas-basics',
+    title: 'pandas foundations',
+    summary: 'Tables in Python: loading, selecting, calculating, grouping, and the gaps and types that quietly change an answer.',
+    lessons: ['dataframes', 'reading-files', 'selecting', 'changing-columns', 'sort-count-rank', 'groups', 'groups-in-depth', 'missing-types', 'pandas-fix-it']
+  },
+  {
+    id: 'pandas-reshaping',
+    title: 'pandas: combining and reshaping',
+    summary: 'Joining tables without losing or doubling rows, wide and long, dates, moving windows, text, and code that others can read.',
+    lessons: ['merging', 'stacking-nearest', 'wide-long', 'dates-times', 'windows', 'text-columns', 'readable-pandas', 'reshape-fix-it']
   }
 ];

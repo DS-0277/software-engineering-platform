@@ -74,7 +74,7 @@ async function verifyDataScience(only) {
     const l = byId[id]; listed.add(id);
     if (!l) { fail(`chapter ${c.title}: no lesson ${id}`); continue; }
     if (only && only.length && !only.includes(ci + 1)) continue;
-    if (!placed[id] && !l.sections.some((s) => (s.examples || []).some((e) => e.out))) fail(`${id}: nothing to look at`);
+    if (!/fix-it$/.test(l.id) && (!placed[id] && !l.sections.some((s) => (s.examples || []).some((e) => e.out)))) fail(`${id}: nothing to look at`);
     for (const v of placed[id] || []) {
       n.visuals++; seen.add(v.name);
       if (!l.sections.some((s) => s.heading.startsWith(v.after))) fail(`${id}: no section "${v.after}" for visual ${v.name}`);

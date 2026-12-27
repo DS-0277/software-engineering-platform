@@ -22,4 +22,19 @@
   v('broadcasting', 'The rule, from the right', 'shapes-fit', 'Will these shapes fit?', 'Choose two shapes. See how they line up, and what comes out.');
   v('random-numbers', 'Playing a question through', 'thousand-scoops', 'A thousand scoops', 'Change the size of the scoop and the share of red seeds. When do the bars get narrow?');
   v('linear-algebra', 'Arrows', 'arrows-3d', 'Arrows on the lawn', 'Add two arrows, measure one, and see what the dot product tells you.');
+  // Chapter 4
+  v('dataframes', 'A table made of labelled columns', 'shelves-3d', 'The labelled shelves', 'See how pandas matches two columns: not by their order, but by their labels.');
+  v('selecting', 'Conditions', 'which-rows', 'Which rows come back?', 'Choose a condition, tick the rows you expect, then check.');
+  v('changing-columns', 'if and else for a whole column', 'price-per-litre', 'Price per litre', 'Change the discount for large packs and watch which one becomes the best buy.');
+  v('groups', 'Sort onto tables, count each table, put it together', 'tables-3d', 'Sorting onto tables', 'Watch a table being split, summed up and put together again. Then see where the missing ones go.');
+  v('groups-in-depth', 'Your own function', 'own-group', 'Compared with its own group', 'Yields of six beds. Subtract the mean of each bed and see what remains.');
+  v('missing-types', 'A gap is not zero', 'adds-up', 'What does this add up to?', 'A column with a gap. Guess the result of each line before you run it in your head.');
+  // Chapter 5
+  v('merging', 'Side by side, by a key', 'two-shelves-3d', 'Two shelves become one', 'Join by a key, and see where rows get lost or doubled.');
+  v('stacking-nearest', 'When the times don\'t quite match', 'readings-waterings', 'Match readings to waterings', 'Bed A in one week. Each point is a watering with the last temperature before it. Change the tolerance.');
+  v('wide-long', 'The same numbers, two shapes', 'folding-table-3d', 'The folding table', 'Fold a wide table into a long one and back again.');
+  v('dates-times', 'resample: a groupby for time', 'hourly-weekly', 'Hourly to weekly', '2,160 hours of temperature. Change the rule and see how much detail is left.');
+  v('windows', 'Looking back a few rows', 'slide-window', 'Slide the window', 'Move the window along the days and see how each value comes about.');
+  v('text-columns', 'Dictionaries and categories', 'latin-names', 'Plant names in Latin', 'Change the pattern and see what it takes out of each name.');
+  v('readable-pandas', 'A test with three rows', 'rewrite-mess', 'Rewrite the mess', 'Twelve lines from an old notebook. Below them the same thing as a chain. Change one step in the chain.');
 })();

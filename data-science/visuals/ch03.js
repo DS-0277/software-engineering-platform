@@ -4,8 +4,8 @@
   var G = GREENHOUSE, V = [12, 15, 9, 10, 14, 8, 20, 22, 18, 11, 13, 10], K = 0.055, TI = ['teal', 'persimmon', 'lake', 'mustard'];
   function spot(i) { return { x: -1.5 + (i % 3) * 1.15, z: -1.9 + Math.floor(i / 3) * 1.0 }; }
   KT3D.lab('tray-3d', {
-    set: 'seedlab', view: { dist: 13.4, pitch: 0.62, y: 0.4, z: 0.2 },
-    actors: G.mix({ bag: G.at('t_basket', -4.6, 0.6, 'clay', 'a list', ['A list', 'A basket with loose things. Each one is wrapped on its own.'], { s: 1.0 }), tray: ['t_tray', { x: 0.2, z: -0.3, sx: 2.3, sz: 2.6, tint: 'oak', vis: 0, tag: '', tagY: 1.4 }], fx: G.at('t_can', 4.4, 0.4, 'lake', 'times 1.2', ['A calculation', 'It is told once, for all places.'], { s: 1.0, vis: 0 }) },
+    set: 'seedlab', view: { dist: 11.4, pitch: 0.62, y: 0.3, z: -0.2 },
+    actors: G.mix({ bag: G.at('t_basket', -4.6, 0.6, 'clay', 'a list', ['A list', 'A basket with loose things. Each one is wrapped on its own.'], { s: 1.0 }), tray: ['t_tray', { x: -0.35, z: -0.4, sx: 2.1, sz: 2.6, tint: 'oak', vis: 0, tag: '', tagY: 1.4 }], fx: G.at('t_can', 4.4, 0.4, 'lake', 'times 1.2', ['A calculation', 'It is told once, for all places.'], { s: 1.0, vis: 0 }) },
       G.grid('p', 3, 4, 0, 0, 0, 0, 't_pot', function (i) { return { x: -4.9 + (i % 4) * 0.22, z: 0.35 + Math.floor(i / 4) * 0.22, y: 0.3, s: 0.36, tint: TI[i % 4], info: ['The value ' + V[i], 'In a list it is a thing of its own, with a label that says "I am a number".'] }; })),
     scenes: [{ tab: 'From list to array', start: ['Twelve numbers in a basket', 'A Python list takes anything: numbers, texts, other lists. Before it calculates, Python has to look at each piece.'], steps: [
       { t: 'Into the tray', p: 'As an array, the numbers stand side by side in fixed places. All of them have the <b>same type</b>, so nobody has to look any more.', do: G.mix(G.set('p', 12, function (i) { return Object.assign(spot(i), { y: 0.1, s: 0.7, hop: 1.2, wait: i * 0.04, tint: 'teal' }); }), { tray: { vis: 1, tag: 'dtype: int64' }, bag: { tag: 'empty now' } }) },
@@ -17,7 +17,7 @@
     ] }]
   });
   KT3D.lab('fold-3d', {
-    set: 'trialgarden', view: { dist: 13.8, pitch: 0.62, y: 0.5, z: 0.2 },
+    set: 'trialgarden', view: { dist: 12, pitch: 0.62, y: 0.6, z: -0.2 },
     actors: G.mix({ base: ['t_tray', { x: -0.35, z: -0.4, sx: 2.4, sz: 2.7, tint: 'oak', tag: 'shape (4, 3)', tagY: 2.6 }], h0: G.at('t_mark', -2.9, 1.7, 'persimmon', 'axis 0: down the rows', null, { s: 0.8 }), h1: G.at('t_mark', 2.9, -2.6, 'lake', 'axis 1: along the columns', null, { s: 0.8 }) },
       G.each(G.names('b', 12), function (k, i) { var p = spot(i); return ['t_hedge', { x: p.x, z: p.z, y: 0.08, sx: 0.75, sz: 0.75, sy: V[i] * K, tint: TI[Math.floor(i / 3)], info: ['Bed ' + 'ABCD'[Math.floor(i / 3)] + ', ' + ['Monday', 'Tuesday', 'Wednesday'][i % 3], V[i] + ' litres']}]; })),
     scenes: [

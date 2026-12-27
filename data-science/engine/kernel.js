@@ -10,7 +10,7 @@
   'use strict';
   var BASE = typeof document === 'undefined' ? '' : ((document.currentScript && document.currentScript.src) || '').replace(/engine\/[^\/]*$/, ''), LIMIT = 60000;
   var NEEDS = { sklearn: ['scipy', 'sk'], statsmodels: ['scipy', 'mpl', 'stats'], scipy: ['scipy'], matplotlib: ['mpl'], seaborn: ['mpl', 'scipy', 'sns'] };
-  var TITLES = { core: 'Python', base: 'pandas', mpl: 'Matplotlib', scipy: 'SciPy', stats: 'statsmodels', sk: 'scikit-learn', sns: 'seaborn', r: 'R' };
+  var TITLES = { core: 'Python', base: 'pandas', mpl: 'Matplotlib', scipy: 'SciPy', stats: 'statsmodels', sk: 'scikit-learn', sns: 'seaborn', xl: 'openpyxl', tz: 'time zones', r: 'R' };
   var listeners = [], packs = {}, K = { py: make('py'), r: make('r') };
   function say(s) { listeners.forEach(function (f) { f(s); }); }
   function script(n) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = BASE + 'vendor/' + n + '.js'; s.onload = ok; s.onerror = function () { no(new Error('Could not load ' + TITLES[n] + '. Check that the folder data-science/vendor is complete.')); }; document.head.appendChild(s); }); }
@@ -54,7 +54,7 @@
       say('Starting Python\u2026'); return ask(k, { t: 'start', files: P[0] }).then(function () { say('Loading pandas\u2026'); return ask(k, { t: 'pack', files: P[1], kernel: window.DS_KERNEL, garden: window.DS_GARDEN }); });
     }).then(function () { say(''); }).catch(function (e) { k.ready = null; throw e; }));
   }
-  function want(code) { var L = []; Object.keys(NEEDS).forEach(function (n) { if (new RegExp('(^|\\n)\\s*(import|from)\\s[^\\n]*\\b' + n + '\\b').test(code)) NEEDS[n].forEach(function (p) { if (L.indexOf(p) < 0) L.push(p); }); }); if (/\.plot\b|\.hist\(|\.boxplot\(/.test(code) && L.indexOf('mpl') < 0) L.unshift('mpl'); return L; }
+  function want(code) { var L = []; Object.keys(NEEDS).forEach(function (n) { if (new RegExp('(^|\\n)\\s*(import|from)\\s[^\\n]*\\b' + n + '\\b').test(code)) NEEDS[n].forEach(function (p) { if (L.indexOf(p) < 0) L.push(p); }); }); if (/openpyxl|_excel\(|\.xlsx|ExcelFile/.test(code)) L.push('xl'); if (/tz_(localize|convert)|zoneinfo|\btz=/.test(code)) L.push('tz'); if (/\.plot\b|\.hist\(|\.boxplot\(/.test(code) && L.indexOf('mpl') < 0) L.unshift('mpl'); return L; }
   // the company's tables come from the Data Analytics course, as text files
   function company(k, code) {
     var F = {}, m, re = /data\/(\w+)\.csv/g, T; while ((m = re.exec(code))) { if (k.files[m[1]] || F[m[1]]) continue; T = T || (window.FERN && window.FERN.tables()); if (T && T[m[1]]) F[m[1]] = csv(T[m[1]]); } Object.keys(F).forEach(function (n) { k.files[n] = 1; }); return F;
