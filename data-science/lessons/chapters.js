@@ -67,5 +67,11 @@ window.CHAPTERS = [
     title: 'Estimating from a sample',
     summary: 'From a handful of plants to a statement about all of them, with an honest measure of how far off you may be.',
     lessons: ['estimate-spread', 'bootstrap', 'confidence-intervals', 'likelihood', 'bias-variance', 'sample-design']
+  },
+  {
+    id: 'hypothesis-tests',
+    title: 'Hypothesis tests',
+    summary: 'Is it more than chance? Tests you understand from the inside, and the ways in which they fool people.',
+    lessons: ['shuffling', 'p-value', 'two-errors', 'comparing-averages', 'shares-counts', 'many-groups', 'assumptions-fail', 'many-tests', 'big-enough', 'tests-fix-it']
   }
 ];

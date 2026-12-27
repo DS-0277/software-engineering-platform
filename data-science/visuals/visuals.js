@@ -75,4 +75,14 @@
   v('likelihood', 'Which world fits my data?', 'climb-hill', 'Climb the hill', 'Move the parameter and watch how well it explains the data.');
   v('bias-variance', 'Two ways to miss', 'four-targets-3d', 'Four targets', 'Four ways of estimating the same value. Which one would you like to have?');
   v('sample-design', 'Weights put it right', 'weigh-survey', 'Weigh the survey', 'What if we were wrong about the shares of the age groups? Move them, and see how the result moves.');
+  // Chapter 12
+  v('shuffling', 'The red-blue lamp', 'swapped-labels-3d', 'Swapped plant labels', 'Shuffle the labels and see how large the difference gets by chance.');
+  v('p-value', 'Five things it is not', 'p-true-false', 'True or false?', 'Eight sentences from real meetings. Which are right?');
+  v('two-errors', 'The smoke detector', 'move-line', 'Move the line', 'Two worlds: without and with an effect. Move the limit, the effect and the number of plants.');
+  v('comparing-averages', 'Pairs: take away what you know', 'two-feeds', 'Two feeds', 'The same numbers, analysed in two ways. Change `paired` and look at p.');
+  v('shares-counts', 'The difference with an interval', 'which-sprouts', 'Which seed sprouts?', 'Look at all three seeds. For which one does soaking help?');
+  v('many-groups', 'And where is the difference?', 'six-soils', 'Six soils', 'Compare all pairs with and without the correction, and count what is left.');
+  v('assumptions-fail', 'Which assumption is the important one?', 'break-the-test', 'Break the test', 'There is no effect at all. Which violated assumption makes the test cry wolf?');
+  v('many-tests', 'Jelly beans', 'lucky-colour', 'Find a lucky colour', 'Ten properties of a shop day, none of them has any influence. Search until you find something.');
+  v('big-enough', 'Significant isn\'t important', 'significant-useless', 'Significant but useless', 'Change the effect and the number of visitors. When do p and usefulness disagree?');
 })();

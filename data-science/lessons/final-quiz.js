@@ -43,6 +43,10 @@
   ask(11, 'Your sample is four times as large. The standard error is …', ['a quarter', 'half', 'the same', 'double'], 1, 'It shrinks with √n.');
   ask(11, 'You want an interval for the ratio of two sums, and know no formula. What do you do?', ['Leave out the interval', 'Bootstrap whole rows', 'Use the sd of the ratio column', 'Take ±5%'], 1, 'It works for almost any number that you can calculate from a sample.');
   ask(11, 'Which of these can more data of the same kind <b>not</b> repair?', ['A wide interval', 'A bias through the selection', 'A large standard error', 'A flat likelihood'], 1, 'It makes the wrong value more precise.');
+  ask(12, 'What is the p-value?', ['The probability that the null hypothesis is true', 'The probability of data at least this extreme, if the null hypothesis is true', 'The size of the effect', 'The share of correct results'], 1, 'It starts from the assumption that nothing is going on.');
+  ask(12, 'Each of 30 beds was divided, one half with feed A, the other with B. Which test?', ['Chi-square', 'Welch\'s t-test', 'The paired t-test', 'ANOVA'], 2, 'Compare within each bed.');
+  ask(12, 'You test 50 products and want a list with few false hits for the next round. Which method suits best?', ['p < 0.05 for each', 'Benjamini-Hochberg (FDR)', 'No tests', 'Only the smallest p'], 1, 'It limits the share of false hits among those found.');
+  ask(12, 'Halving the effect you want to find means …', ['half as many plants', 'twice as many plants', 'four times as many plants', 'the same number'], 2, 'n grows with 1 / effect².');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
