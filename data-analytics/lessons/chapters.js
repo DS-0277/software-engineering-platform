@@ -109,5 +109,11 @@ window.CHAPTERS = [
     title: 'Data models for reports',
     summary: 'What a BI tool does, stars, relationships, date tables, harder shapes, where the data lives, and five broken models.',
     lessons: ['bi-tools', 'star-model', 'relationships', 'date-table', 'harder-shapes', 'storage-modes', 'fix-models']
+  },
+  {
+    id: 'dax',
+    title: 'DAX, the language of Power BI',
+    summary: 'Measures, filter context, CALCULATE, row by row, time, shares and stock, cleaner code, visual calculations, and five lying measures.',
+    lessons: ['columns-measures', 'filter-context', 'calculate', 'row-by-row', 'time-intelligence', 'shares-and-stock', 'cleaner-dax', 'visual-calculations', 'fix-dax']
   }
 ];

@@ -71,6 +71,10 @@
   ask(18, 'You select a shop, and all products still show the same sales. Which direction is missing or broken?', ['Report to page', 'From the dimension Shops into the fact table Sales', 'From Sales to Products', 'From Products to Date'], 1, 'Filters flow from the one side to the many side.');
   ask(18, 'Which statement about date tables is right?', ['They contain only the days with data', 'They contain each day once, for whole years', 'Each fact table needs its own one', 'They replace the fact table'], 1, 'One calendar for all facts.');
   ask(18, 'Import or DirectQuery for a weekly report on 50,000 rows?', ['Import', 'DirectQuery', 'It makes no difference', 'Neither works'], 0, 'Small, fast, and refreshed once a week is enough.');
+  ask(19, 'Which one must be a measure and not a calculated column?', ['The weekday', 'The margin in percent, under any filter', 'The price class', 'The name of the month'], 1, 'Ratios are calculated from the totals of the visible rows.');
+  ask(19, 'What does <code>CALCULATE([Total sales], REMOVEFILTERS(Shops))</code> show in the row "Online" for the year 2025?', ['Online 2025', 'All shops 2025', 'All shops, all years', 'Blank'], 1, 'Only the filters on Shops go away.');
+  ask(19, 'Which formula gives the average sales per day?', ['<code>AVERAGE(Sales[sales])</code>', '<code>AVERAGEX(VALUES(Date[Date]), [Total sales])</code>', '<code>SUM(Sales[sales]) / 365</code>', '<code>DIVIDE([Total sales], [Orders])</code>'], 1, 'For each day the sales, then the average. The first one is the average of the receipt lines.');
+  ask(19, '<code>VAR x = [Total sales] RETURN CALCULATE(x, Date[Year] = 2025)</code> shows for 2026 ...', ['the sales of 2025', 'the sales of 2026', 'an error', '0'], 1, 'A variable is a finished value.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

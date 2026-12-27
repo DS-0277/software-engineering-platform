@@ -29,6 +29,8 @@ function measure() {
     let top = -1e9, bottom = 1e9, left = -1e9, right = 1e9;
     for (let b = e; b && b !== document.body; b = b.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(b).overflowY)) { const r = b.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
     for (let b = e; b && b !== document.body; b = b.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(b).overflowX)) { const r = b.getBoundingClientRect(); left = Math.max(left, r.left); right = Math.min(right, r.right); }
+    // the total of a long table stays at the bottom while the rows scroll under it
+    const foot = e.closest('tbody') && e.closest('table').querySelector('tfoot'); if (foot) bottom = Math.min(bottom, foot.getBoundingClientRect().top);
     for (const q of range.getClientRects()) if (q.width > 1 && q.top < bottom - 6 && q.bottom > top + 6) texts.push({ q, top: Math.max(q.top, top), bottom: Math.min(q.bottom, bottom), left: Math.max(q.left, left), right: Math.min(q.right, right), e, t: n.data.trim().slice(0, 30), pre: !!e.closest('pre') });
   }
   for (const x of texts) {

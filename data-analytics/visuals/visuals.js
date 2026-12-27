@@ -161,4 +161,14 @@
   v('harder-shapes', 'Two dates', 'orders-and-deliveries', 'Orders and deliveries', 'The second relationship is dashed, until a measure asks for it.');
   v('storage-modes', 'Three ways', 'three-ways', 'Three ways to the data', 'What is copied, how old it is, and when to choose what.');
   v('fix-models', 'Five tickets', 'ticket-signs', 'Read the signs', 'What do you suspect when a table looks like this?');
+  // Chapter 19
+  v('columns-measures', 'Which one when?', 'first-measures', 'First measures', 'Write five and watch them under every filter.');
+  v('filter-context', 'The most important idea in DAX', 'coloured-glass-3d', 'Panes of coloured glass', 'Each filter is a pane. You only see what gets through all of them.');
+  v('calculate', 'Adding, replacing, removing', 'change-the-glass', 'Change the glass', 'One table, four measures, and each treats the filter differently.');
+  v('row-by-row', 'First multiply, then add up', 'walking-counter-3d', 'The walking counter', 'Row by row through the bed. And what happens if you first add up and then multiply.');
+  v('time-intelligence', 'Moving the window', 'compare-the-seasons', 'Compare the seasons', 'Last year, growth, since January, last twelve months.');
+  v('shares-and-stock', 'Stock can\'t be added up', 'stock-on-the-shelf', 'Stock on the shelf', 'One number for each month, one for the year. But which?');
+  v('cleaner-dax', 'Variables', 'tidy-the-measure', 'Tidy the measure', 'It is right, but nobody can read it.');
+  v('visual-calculations', 'A calculation that lives in the chart', 'running-total', 'A running total in a chart', 'Add calculations to the table behind the chart.');
+  v('fix-dax', 'They all run', 'five-liars', 'Which measure is it?', 'Five numbers that can\'t be right. Find the cause.');
 })();
