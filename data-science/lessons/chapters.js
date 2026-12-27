@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'Charts in Python',
     summary: 'Matplotlib and seaborn from the first line to a chart in a report, and how to show what you don\'t know.',
     lessons: ['figures-axes', 'everyday-charts', 'seeing-distributions', 'many-small-charts', 'showing-doubt', 'exploring', 'report-charts']
+  },
+  {
+    id: 'probability',
+    title: 'Probability',
+    summary: 'Chance as something you can simulate, combine and update, before you trust any test or model.',
+    lessons: ['long-run', 'combining', 'given-that', 'bayes', 'random-variables', 'hard-questions']
   }
 ];

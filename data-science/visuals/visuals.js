@@ -54,4 +54,11 @@
   v('showing-doubt', 'The same little line, three meanings', 'bar-meaning', 'What does the bar mean?', 'Change the number of plants and the kind of line. One of the three never gets shorter.');
   v('exploring', 'Too good to be true', 'first-hour', 'The first hour', 'Look at each column against the target. Change the name of the column.');
   v('report-charts', 'Size and export', 'draft-final', 'From draft to final', 'Switch the five steps on and off, one after the other.');
+  // Chapter 9
+  v('long-run', 'What does "70% germinate" mean?', 'seed-drop-3d', 'The seed drop', 'Sow 10, 100 and 1,000 seeds, and watch the share settle down.');
+  v('combining', 'Not, and, or', 'overlapping-beds', 'Overlapping beds', 'Two events share a field of 100 squares. Move them and read off "and" and "or".');
+  v('given-that', 'A smaller group', 'path-gates-3d', 'Gates in the path', '100 visitors come through two gates. At each gate, the group you divide by gets smaller.');
+  v('bayes', 'The test is positive. Is the plant ill?', 'disease-test', 'The plant disease test', '1,000 ferns, one dot each. Change how common the disease is and how good the test is.');
+  v('random-variables', 'A number that chance decides', 'fair-dip', 'Is the lucky dip fair?', 'Change the prizes, the chances and the price, and see what 5,000 players take home.');
+  v('hard-questions', 'When no formula is in sight', 'overbooked', 'The overbooked workshop', 'Change the costs and the share of those who don\'t come. Where does the best number move?');
 })();

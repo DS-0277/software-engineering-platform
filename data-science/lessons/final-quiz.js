@@ -33,6 +33,9 @@
   ask(8, 'Which picture can\'t show that a distribution has two humps?', ['Histogram', 'Strip plot', 'Box plot', 'ECDF'], 2, 'It only shows quarters and the median.');
   ask(8, 'The line on a point is labelled "95% CI". What gets shorter with more data?', ['This line', 'The standard deviation of the single values', 'Both', 'Nothing'], 0, 'The average is known better, the single values stay as different as before.');
   ask(8, 'Which chart needs a scale that starts at zero?', ['Scatter plot', 'Line', 'Bars', 'ECDF'], 2, 'Their length is the message.');
+  ask(9, 'P(late) = 0.1 and P(broken) = 0.05. Both happen together in 3% of cases. What does this mean?', ['They are independent', 'They occur together far more often than by chance, so there is probably a shared cause', 'One of the numbers is wrong', 'They exclude each other'], 1, 'If they were independent, it would be 0.5%.');
+  ask(9, 'A test finds 95% of cases and gives a false alarm in 5%. One in 1,000 has the disease. A positive result means a probability of about …', ['95%', '50%', '2%', '5%'], 2, 'About 1 real case against about 50 false alarms.');
+  ask(9, 'The sd of one value is 8. What is the sd of the average of 64 independent values?', ['8', '64', '1', '0.125'], 2, '8 divided by √64.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
