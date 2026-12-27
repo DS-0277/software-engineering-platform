@@ -664,3 +664,6 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 .w-dialect-head { display: flex; justify-content: space-between; align-items: baseline; }
 .w-dialect-head span { color: #0e7490; font-size: 12px; font-weight: 700; }
 .w-dialect .w-sql { font-size: 13px; margin: 6px 0 0; }
+
+/* the result by chapter after a final exam */
+.chapter-report { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; } .chapter-report a { display: flex; justify-content: space-between; gap: 10px; padding: 9px 13px; border-radius: 10px; border-left: 6px solid #5d7d2c; background: #e6e6c8; color: #33281f; text-decoration: none; } .chapter-report a.some { border-color: #a8761a; background: #f1e0b4; } .chapter-report a.weak { border-color: #a83422; background: #ecc9ae; } .chapter-report span { min-width: 0; } .chapter-report b { white-space: nowrap; flex: none; }
