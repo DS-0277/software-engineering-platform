@@ -119,4 +119,14 @@
   v('colour', 'Three jobs of colour', 'colour-checker', 'The colour checker', 'Choose two colours and see what other eyes see, and whether text on them can be read.');
   v('misleading', 'Lying without a wrong number', 'catch-the-trick', 'Catch the trick', 'Six charts with right numbers. What is wrong with each?');
   v('fix-charts', 'Five tickets', 'chart-review', 'Read before you rebuild', 'What is the main problem with each chart?');
+  // Chapter 14
+  v('good-metrics', 'A number that leads to action', 'repair-metric', 'Repair the metric', 'Five metrics from real meetings. Choose the better version.');
+  v('money-basics', 'From the price tag to profit', 'sale-3d', 'Where a sale goes', 'Take $100 of price tags and look what is left at each step.');
+  v('metric-trees', 'Large numbers have branches', 'metric-tree-3d', 'The metric tree', 'Pull at one leaf and watch the trunk.');
+  v('sales-metrics', 'Size isn\'t quality', 'shop-scorecard', 'The shop scorecard', 'One table that makes four shops comparable.');
+  v('marketing-metrics', 'Who gets the credit?', 'move-credit', 'Move the credit', 'The same six customers, four rules. Which channel would you save on?');
+  v('customer-metrics', 'Coming, staying, going', 'three-churns', 'Three ways to count churn', 'The same month, three results between 10% and 13%. All are in use.');
+  v('operations-metrics', 'Money on the shelf', 'too-much-too-little', 'Too much, too little', 'Set the order point for geraniums, and watch what a year costs.');
+  v('targets', 'A good target', 'watered-target-3d', 'The watered-down target', 'A gauge measures the water. Somebody finds a way to fill it without watering a single plant.');
+  v('metric-dictionary', 'Three numbers for one word', 'settle-argument', 'Settle the argument', 'Each time, two people have different numbers. Find out why.');
 })();

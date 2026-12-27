@@ -79,5 +79,11 @@ window.CHAPTERS = [
     title: 'Charts that work',
     summary: 'How eyes read a chart, choosing the right one, comparisons, time, spread, parts, maps, tables, colour, tricks, and five charts to rebuild.',
     lessons: ['reading-eyes', 'which-chart', 'comparing', 'over-time', 'spread-charts', 'parts-steps', 'maps', 'tables', 'colour', 'misleading', 'fix-charts']
+  },
+  {
+    id: 'metrics',
+    title: 'Business metrics',
+    summary: 'Good metrics, money basics, metric trees, sales, marketing, customers, operations, targets, and a dictionary that ends arguments.',
+    lessons: ['good-metrics', 'money-basics', 'metric-trees', 'sales-metrics', 'marketing-metrics', 'customer-metrics', 'operations-metrics', 'targets', 'metric-dictionary']
   }
 ];

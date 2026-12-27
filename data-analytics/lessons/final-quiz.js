@@ -51,6 +51,10 @@
   ask(13, 'Bars from 95% to 100%: what is wrong?', ['Too few bars', 'The length no longer matches the value', 'Percent can\'t be shown as bars', 'Nothing'], 1, 'Take dots or a line, with a labelled scale.');
   ask(13, 'A map of complaints per town looks like a map of the population. What do you do?', ['Choose another colour', 'Show complaints per 1,000 customers', 'Leave out the largest town', 'Print it larger'], 1, 'A rate, not a total.');
   ask(13, 'One line matters, nine are for comparison. How do you draw it?', ['Ten colours', 'Nine grey, one in colour with its name at the end', 'Ten small pies', 'Two axes'], 1, 'Grey is the most important colour of an analyst.');
+  ask(14, 'Price $20, cost $12. How high is the gross margin?', ['40%', '67%', '60%', '8%'], 0, '8 / 20.');
+  ask(14, 'Sales = orders × average order. Orders +20%, average order −10%. And sales?', ['+10%', '+8%', '+30%', '−2%'], 1, '1.2 × 0.9 = 1.08.');
+  ask(14, '300 subscribers at the start of the month, 24 leave, 40 join. The churn?', ['8%', '7%', '13%', '16%'], 0, '24 / 300. The new ones don\'t count.');
+  ask(14, '"Bonus for the shortest calls." What is this an example of?', ['A good incentive', 'Goodhart\'s law: people will reach the number, but not the purpose', 'A leading metric', 'A guardrail'], 1, 'Hanging up is the shortest call.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
