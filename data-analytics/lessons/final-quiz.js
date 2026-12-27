@@ -97,6 +97,11 @@
   ask(25, 'Milo may only see Station Road. Where does this rule belong?', ['Into a slicer on the page', 'Into the title', 'Into a role in the model, and Milo gets only reading rights', 'Into a hidden page'], 2, 'The rows then never leave the server.');
   ask(25, 'A table contains no names, but year of birth, town and profession. What applies?', ['It is anonymous', 'People can often still be recognised from the combination', 'It may be published', 'Only the town is a problem'], 1, 'Make it coarser, or show only groups above a minimum size.');
   ask(25, 'You tried ten splits, and in one the campaign worked. What do you report?', ['Only this one', 'Nothing at all', 'That you looked at ten, that one stood out, and that it needs a new test', 'The average of the ten'], 2, 'With ten attempts, one hits easily by chance.');
+  ask(26, 'An assistant writes a query. Which information protects best against totals that double?', ['"Please be careful"', 'What one row stands for in each table', 'The number of columns', 'The name of the database'], 1, 'Without the grain, it can\'t see that a join multiplies rows.');
+  ask(26, 'How do you find out whether an AI query is right?', ['You ask whether it is sure', 'You read the explanation', 'You compare with a known total and test edge cases', 'You run it twice'], 2, 'Numbers check numbers.');
+  ask(26, 'What do you give an assistant if you need help with a formula for the customer list?', ['The complete list', 'The list without phone numbers', 'The names of the columns and a few invented rows', 'A photo of the screen'], 2, 'The structure is enough.');
+  ask(27, 'Seven requests, all "urgent". What sorts them best?', ['The time of arrival', 'Who shouts loudest', 'What happens if it isn\'t done today, and which decision depends on it', 'The alphabet'], 2, 'And then how long it takes.');
+  ask(27, 'Which sentence belongs in a README?', ['"This is my project"', '"Mondays are always 0, since Station Road is closed then"', '"final version 3"', '"Please don\'t change anything"'], 1, 'Traps save the next person hours.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

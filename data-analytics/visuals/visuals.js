@@ -226,4 +226,16 @@
   v('personal-data', 'Removing the name isn\'t enough', 'who-is-in-the-table', 'Who is in the table?', 'Twelve people without names. How coarse must it be until nobody can be recognised?');
   v('fairness', '"Can\'t you calculate it a bit more nicely?"', 'five-hard-choices', 'Five hard choices', 'Somebody wants something from you. What do you do?');
   v('checking-work', 'What the second person looks at', 'the-final-check', 'The final check', 'The page goes to Rosa in ten minutes. Seven things in it aren\'t right.');
+  // Chapter 26
+  v('ai-good-at', 'What it is good at, and what not', 'trust-or-check', 'Trust it or check it?', 'Eight answers from an assistant. How much checking does each one need?');
+  v('asking-well', 'What it can\'t know, it guesses', 'improve-the-prompt', 'Improve the prompt', 'Add one part after the other, and watch what the assistant no longer has to guess.');
+  v('checking-ai', 'It runs. So what?', 'find-the-ai-mistake', 'Find the AI\'s mistake', 'A tidy query, a friendly explanation, and a stock that doesn\'t exist.');
+  v('ai-in-tools', 'It answers from your model', 'name-it-for-ai', 'Name it so that AI understands', 'A model full of riddles. Turn it into one that can be asked.');
+  v('ai-private-data', 'What doesn\'t belong in the window', 'may-i-paste', 'May I paste this?', 'Eight texts, one window. In, out, or changed first?');
+  v('fix-ai', 'They sound so sure', 'five-ai-claims', 'Five claims', 'Before you repair: what is behind each sentence?');
+  // Chapter 27
+  v('too-many-requests', 'Two questions sort nearly everything', 'monday-inbox', 'Monday\'s inbox', 'Seven messages. What do you do with each one?');
+  v('notes-for-later', 'Order that lasts', 'tidy-the-project', 'Tidy the project', 'Twelve files lie on the desktop. Where does each one belong?');
+  v('portfolio', 'Where to find public data', 'one-good-project', 'One good project', 'What belongs on the page, and in which order.');
+  v('where-next', 'What you can do now', 'open-door-3d', 'The open door', 'Four signs that you need another tool, and what lies behind the door.');
 })();

@@ -151,5 +151,17 @@ window.CHAPTERS = [
     title: 'Trust, privacy and sharing',
     summary: 'Publishing and refreshing a report, who may see which rows, one version of the numbers, personal data, fairness, and checking each other\'s work.',
     lessons: ['publishing', 'row-security', 'one-version', 'personal-data', 'fairness', 'checking-work']
+  },
+  {
+    id: 'ai',
+    title: 'Working with AI',
+    summary: 'Where AI assistants help an analyst, how to ask well, how to check what they write, AI inside Excel, Power BI and Tableau, private data, and five confident mistakes.',
+    lessons: ['ai-good-at', 'asking-well', 'checking-ai', 'ai-in-tools', 'ai-private-data', 'fix-ai']
+  },
+  {
+    id: 'working',
+    title: 'The working analyst',
+    summary: 'Too many requests, notes for your future self, a portfolio that shows how you think, and what comes after this course.',
+    lessons: ['too-many-requests', 'notes-for-later', 'portfolio', 'where-next']
   }
 ];
