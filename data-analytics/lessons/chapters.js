@@ -121,5 +121,11 @@ window.CHAPTERS = [
     title: 'Dashboards',
     summary: 'Readers, layout, number cards, filters, interaction, phones, speed, testing with people, and three pages to repair.',
     lessons: ['who-looks', 'layout', 'number-cards', 'filters-drill', 'interaction', 'phones-access', 'fast-dashboards', 'test-with-people', 'fix-dashboards']
+  },
+  {
+    id: 'tableau-views',
+    title: 'Tableau: building views',
+    summary: 'Blue and green, relationships, the Marks card, dates, sets, two measures, and maps.',
+    lessons: ['think-in-tableau', 'connect-relate', 'first-views', 'marks-card', 'tableau-dates', 'sort-sets-bins', 'two-measures', 'fix-views']
   }
 ];

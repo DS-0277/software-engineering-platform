@@ -79,6 +79,10 @@
   ask(20, 'A number on a card needs above all ...', ['a frame', 'a comparison', 'three decimals', 'an animation'], 1, 'Better or worse than what?');
   ask(20, 'A page is slow. What do you do first?', ['Buy more memory', 'Measure how long each visual takes', 'Remove the slicers', 'Switch to DirectQuery'], 1, 'Then begin with the slowest one.');
   ask(20, 'Which information must never stand only in a tooltip?', ['The exact value of a bar', 'That the numbers don\'t contain returns', 'A small extra chart', 'The name of the month'], 1, 'On a touch screen, nobody would see it.');
+  ask(21, 'In Tableau, a green pill on Rows makes ...', ['headers', 'an axis', 'a filter', 'a tooltip'], 1, 'Green means continuous.');
+  ask(21, '<code>MONTH(date)</code> as a blue date part shows for May ...', ['only May of this year', 'all Mays of all years together', 'the days of May', 'nothing'], 1, 'For a time line, use the point in time.');
+  ask(21, 'You drop <code>product</code> on Colour in a bar chart by shop. What happens?', ['Only the colour changes', 'Each bar is split into one piece per product', 'The sums get larger', 'The shops disappear'], 1, 'A dimension on the Marks card adds detail.');
+  ask(21, 'Sales lines and monthly targets are combined with a join, and the target is far too large. What is better?', ['An average instead of a sum, always', 'A relationship by shop and month', 'A union', 'A larger computer'], 1, 'The relationship keeps the level of detail of each table.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

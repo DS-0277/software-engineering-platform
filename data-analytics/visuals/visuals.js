@@ -181,4 +181,13 @@
   v('fast-dashboards', 'First measure, then repair', 'performance-check', 'Performance check', 'Find the brake and release it.');
   v('test-with-people', 'You are the worst tester', 'watch-someone', 'Watch someone use it', 'Milo looks for a number. You sit beside. What do you do?');
   v('fix-dashboards', 'Three patients', 'page-doctor', 'The page doctor', 'What would you change first?');
+  // Chapter 21
+  v('think-in-tableau', 'Blue and green', 'blue-green-3d', 'Blue pots, green pots', 'The same fields, once as separate pots, once on a scale.');
+  v('connect-relate', 'Why not simply join?', 'relate-tables', 'Relate the tables', 'Sales on one side, monthly targets on the other.');
+  v('first-views', 'Totals', 'six-views', 'Six quick views', 'From an empty sheet to six answers.');
+  v('marks-card', 'Six places for a field', 'paint-table-3d', 'The paint table', 'One bar, and what happens to it when a field lands on Colour, Size, Label or Detail.');
+  v('tableau-dates', 'The same date, two meanings', 'two-months', 'Two kinds of month', '12 points or 30 points?');
+  v('sort-sets-bins', 'Sets are more than filters', 'best-ten', 'The best ten plants', 'A set that updates itself.');
+  v('two-measures', 'The danger of a dual axis', 'sales-target', 'Sales against target', 'Bars for what is, a line for what should be.');
+  v('fix-views', 'Five tickets', 'pill-detective', 'Pill detective', 'Read the shelves, before you see the picture.');
 })();
