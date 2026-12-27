@@ -141,4 +141,7 @@
   v('fit-balance', 'Two ways to be wrong', 'wiggle-dial', 'Turn the wiggle dial', 'Twenty-five plants and a curve. How flexible should it be?');
   v('cross-validation', 'One split is a matter of luck', 'turning-beds-3d', 'The turning beds', 'Five beds. One rests, four are worked. Then it turns.');
   v('leakage', 'Too good to be true', 'find-the-leak', 'Find the leak', 'Eight tables and splits. Is it clean, or does it leak, and where?');
+  // Chapter 20
+  v('numbers', 'What a model sees', 'feature-workbench', 'Before and after', 'Four relations and five transformations. Which column makes a straight line out of it?');
+  v('select-features', 'Why not simply all of them?', 'drop-one', 'Drop one', 'A model with six columns. Take them out one by one, and watch the error on new data.');
 })();

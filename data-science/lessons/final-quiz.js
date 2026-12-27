@@ -73,6 +73,9 @@
   ask(19, 'What do you compare a forecast of daily orders with first?', ['With 0', 'With "the same weekday last week"', 'With the best model in the literature', 'With the training error'], 1, 'The simple guess is the benchmark.');
   ask(19, 'A column has an AUC of 0.99 on its own. What is the most likely explanation?', ['You found a wonderful column', 'It is filled in after the event that you want to predict', 'The model is too simple', 'There are too many rows'], 1, 'Leakage.');
   ask(19, 'Ten rows per customer, and the model will be used for new customers. How do you cross-validate?', ['With all rows of a customer in the same fold', 'With rows divided by lot', 'Not at all', 'With one fold'], 0, 'GroupKFold.');
+  ask(20, 'What is the safe way to use a town with 5 different values in a linear model?', ['Number them from 1 to 5', 'One 0/1 column for each town', 'Leave it out', 'Use the length of the name'], 1, 'One-hot encoding.');
+  ask(20, 'For training data as of 1 March you need "orders in the last 30 days". Which orders count?', ['All from 1 February up to today', 'All in March', 'Those before 1 March, up to 30 days back', 'Those on 1 March'], 2, 'Only what was known that day.');
+  ask(20, 'A product code occurs once. Its naive target encoding is ...', ['exactly the outcome of this one row', 'the overall mean', 'zero', 'the median'], 0, 'That is why you shrink and use other rows.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

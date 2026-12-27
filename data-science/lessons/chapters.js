@@ -115,5 +115,11 @@ window.CHAPTERS = [
     title: 'Predicting',
     summary: 'What a prediction is good for, and how to find out honestly how good it is.',
     lessons: ['frame-it', 'unseen', 'baseline', 'fit-balance', 'cross-validation', 'leakage', 'pipelines']
+  },
+  {
+    id: 'features',
+    title: 'Features',
+    summary: 'Turning raw columns into something a model can learn from. This usually brings more than a cleverer model.',
+    lessons: ['numbers', 'categories-features', 'dates-history', 'select-features']
   }
 ];

@@ -407,4 +407,16 @@
 "learn-fit-balance":"cf9a261baf36196731905e0807982f0c",
 "learn-cross-validation":"3ed9d1e27220c6855d49a37d19831c18",
 "learn-leakage":"d411a4b8cb1c414d0adb6bc9c0dfdcac",
-"learn-pipelines":"82cb402d9c0b69b91cfaf39690d5939d"}
+"learn-pipelines":"82cb402d9c0b69b91cfaf39690d5939d",
+"numbers-1":"de8c752c2e31f6f2eaf74ea9d0e2380e",
+"categories-features-1":"f7f804e3dc554d7cd98047d6d108250e",
+"categories-features-p":"a5f7b20273deddbb996f3d25eee7ea1c",
+"dates-history-1":"34d8780e06419884aadad3f26a50f262",
+"dates-history-p":"cf8558c8bff81689de86d4f7a67ae9de",
+"select-features-1":"77b5a498186ff1c03024c39a8c6c98c0",
+"select-features-p":"ec0c422d52c6eef2bd5297cda33ede23",
+"learn-numbers":"f76cee5a5ab2932de5af86006a21edb8",
+"learn-categories-features":"9cec3c867d3a30fd6b642a7bf439f2ed",
+"learn-dates-history":"d0c91bf912292da477778ccfced73b2c",
+"learn-select-features":"06568d1cd73bf936ad212dd6a29c00a9",
+"numbers-p":"0f5035bd07b7b6f17b0bf29d5399c982"}
