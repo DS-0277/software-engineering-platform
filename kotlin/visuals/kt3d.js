@@ -18,7 +18,7 @@
  *
  * Actor state: x y z rx ry rz s sx sy sz tint tag tone vis, idle: bob|spin|shake|nod|glow, hop (arc height
  * of a move), wait (0..1, start later). Special actors: 'bot' (arm: [left, right], look, eye), 'glass' (a jar),
- * 'link' (a: actor, b: actor), 'road' and 'line' (a, b: a flat path or a thin line between two actors, no arrow), 'rails' (a, b: a railway line, wagons stand on it at y 0), 'beam'. A part t_x with a part x_kit brings it along untinted. Every step's state is the sum of the steps before it, so any step can
+ * 'link' (a: actor, b: actor), 'road' and 'line' (a, b: a flat path or a thin line between two actors, no arrow), 'rails' (a, b: a railway line, wagons stand on it at y 0), 'beam'. A part t_x with a part x_kit brings it along untinted. t_clear... lets light through. Every step's state is the sum of the steps before it, so any step can
  * be shown at any time.
  */
 (function () {
@@ -190,7 +190,7 @@
     }
     function mesh(name, opts) {
       var glow = /^(t_bulb|t_light|bot_eyes)$/.test(name);
-      var m = new THREE.Mesh(propGeo(name), glow ? new THREE.MeshBasicMaterial({ color: 0xffd98a }) : new THREE.MeshStandardMaterial(Object.assign({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide }, opts)));
+      var m = new THREE.Mesh(propGeo(name), glow ? new THREE.MeshBasicMaterial({ color: 0xffd98a }) : new THREE.MeshStandardMaterial(Object.assign({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide }, /^t_clear/.test(name) ? { transparent: true, opacity: 0.42, roughness: 0.15, depthWrite: false } : null, opts)));
       m.castShadow = !glow; m.receiveShadow = !glow;
       return m;
     }

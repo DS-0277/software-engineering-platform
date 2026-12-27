@@ -387,7 +387,7 @@ function __sqlCoreFactory() {
             if (r.columns.length) {
               var set = { columns: r.columns, rows: r.rows };
               resultSets.push(set);
-              logs.push({ type: 'table', columns: r.columns, rows: r.rows.slice(0, MAX_SHOWN), total: r.rows.length });
+              logs.push({ type: 'table', columns: r.columns, rows: r.rows.slice(0, payload.maxRows || MAX_SHOWN), total: r.rows.length });
             } else {
               logs.push({ type: 'log', text: describeChange(stmt, r) });
             }

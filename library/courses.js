@@ -66,7 +66,13 @@ window.LIBRARY_SECTIONS = [
     ]
   },
   { id: 'ml', title: 'Machine Learning Engineering', short: 'Machine Learning', blurb: 'Train, ship and monitor machine learning models.', courses: [] },
-  { id: 'data-science', title: 'Data Analytics & Data Science', short: 'Data Analytics & Science', blurb: 'Ask questions of data, find patterns and tell the story.', courses: [] },
+  { id: 'data-science', title: 'Data Analytics & Data Science', short: 'Data Analytics & Science', blurb: 'Ask questions of data, find patterns and tell the story.', courses: [
+      {
+        id: 'data-analytics', title: 'Data Analytics', badge: 'DA', color: 0xc0702f,
+        blurb: 'From a vague question to a decision: spreadsheets, cleaning data, Power Query, SQL for analysis, statistics in plain words, charts, metrics, forecasts, Power BI style and Tableau style in depth, reports, privacy and working with AI. Practise in the page with a working spreadsheet, query editor, SQL desk and two BI desks, on the data of a small plant company, and walk through its 3D greenhouse. All 29 chapters ready, with 13 fix-it sets, five capstones, an interview room and a 100-question final exam.',
+        href: '../data-analytics/index.html', ready: true
+      }
+    ] },
   { id: 'data-eng', title: 'Data Engineering', blurb: 'Pipelines, warehouses and the plumbing that moves data.', courses: [
     {
       id: 'data-engineering', title: 'Data Engineering', badge: 'DE', color: 0x2f6f8f,

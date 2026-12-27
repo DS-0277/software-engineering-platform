@@ -26,7 +26,8 @@
     postgres: { label: 'PostgreSQL', file: 'pglite.js', starting: 'Starting PostgreSQL… the first run takes a few seconds.' }
   };
   var engine = 'sqlite';
-  try { if (localStorage.getItem(ENGINE_KEY) === 'postgres') engine = 'postgres'; } catch (e) { /* no storage */ }
+  // a course can ask for one engine (window.SQL_FORCE); otherwise the learner's choice counts
+  try { if (!window.SQL_FORCE && localStorage.getItem(ENGINE_KEY) === 'postgres') engine = 'postgres'; } catch (e) { /* no storage */ }
   window.SQL_ENGINE = engine;
   document.documentElement.className += ' engine-' + engine;
 
@@ -146,7 +147,7 @@
 
   function runCode(code, tests, opts) {
     opts = opts || {};
-    var payload = { code: code, tests: tests || '', db: opts.db || 'bookshop', setup: opts.setup || '', timeLimit: TIME_LIMIT };
+    var payload = { code: code, tests: tests || '', db: opts.db || 'bookshop', setup: opts.setup || '', maxRows: opts.maxRows, timeLimit: TIME_LIMIT };
     return startWorker().then(function (w) {
       return new Promise(function (resolve) {
         var id = nextId++;
@@ -268,7 +269,7 @@
     version: function () { return version; },
     startingText: ENGINES[engine].starting,
     toolbarExtras: toolbarExtras,
-    sidebarExtra: sidebarExtra,
+    sidebarExtra: window.SQL_FORCE ? null : sidebarExtra,
     schemaPanel: schemaPanel
   };
 })();

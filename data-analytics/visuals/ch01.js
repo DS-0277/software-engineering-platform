@@ -1,0 +1,70 @@
+/* Chapter 1: what an analyst does. */
+(function () {
+  'use strict';
+  var G = GREENHOUSE;
+  var POTS = ['persimmon', 'teal', 'persimmon', 'mustard', 'teal', 'mustard'];
+  KT3D.lab('potting-bench-3d', {
+    set: 'pottingshed', view: { dist: 14.6, pitch: 0.5, y: 0.9, z: 0.6 },
+    actors: G.mix({
+      bot: ['bot', { x: -5.7, z: 2.6, s: 0.8, ry: 0.5, tag: 'you, the analyst', info: ['The analyst', 'Carries the question over the whole bench and brings the answer back.'] }],
+      ask: G.at('t_board', -4.9, -1.5, 'cream', '1 ask', ['The question', 'What will be decided with the answer? Everything else on the bench depends on it.'], { s: 0.95 }),
+      tank: G.at('t_tank', -2.5, -1.5, 'lake', '2 get the data', ['The data', 'Orders, line by line, as the shops wrote them down.'], { s: 0.95 }),
+      sieve: G.at('t_sieve', -0.3, -1.4, 'mustard', '3 clean', ['The sieve', 'Doubled rows, empty cells and misspelled names stay in it.']),
+      tray1: G.at('t_tray', 2.1, -1.9, 'persimmon', '4 calculate', ['A group', 'All rows of one shop.'], { s: 0.72 }), tray2: G.at('t_tray', 2.1, -0.9, 'teal', '', ['A group', 'All rows of another shop.'], { s: 0.72 }), tray3: G.at('t_tray', 2.1, 0.1, 'mustard', '', ['A group', 'All rows of the third shop.'], { s: 0.72 }),
+      easel: G.at('t_easel', 4.9, -1.5, 'oak', '5 show', ['The chart', 'One picture that carries the answer.'], { s: 0.8, vis: 1 }),
+      rosa: ['cleo', { x: 5.4, z: 2.3, s: 0.85, ry: -0.5, tag: 'Rosa', info: ['Rosa', 'Owns the company and has to decide.'] }],
+      seal: G.at('t_flag', 4.2, 2.1, 'moss', '6 decide', ['The decision', 'What will be done, and when somebody checks whether it worked.'], { s: 0.9, vis: 0 }),
+      note: ['t_letter', { x: -4.9, z: 0.3, tint: 'cream', tag: '', vis: 0, s: 0.9 }], bad: ['wilt', { x: -2.5, z: 1.1, s: 0.7, vis: 0, tag: 'counted twice', tone: 'red' }]
+    }, G.row('p', 6, -3.1, 1.1, 0.24, 't_pot', function (i) { return { s: 0.62, tint: POTS[i], vis: 0, x: -3.3 + (i % 3) * 0.55, z: 0.7 + Math.floor(i / 3) * 0.6, info: ['One row', 'One sale. The colour of the pot is the shop.'] }; })),
+    scenes: [
+      { tab: 'The whole path', start: ['A question arrives', 'Rosa asks: "Which shop should get the new greenhouse table?"'], steps: [
+        { t: 'Ask', p: 'You don\'t run to the data. You ask back: <b>What counts, sales or sales per square metre?</b> Now the question is clear.', do: { bot: { x: -4.2, z: 1.4 }, note: { vis: 1, z: 0.2, tag: 'per square metre', tone: 'teal' }, ask: { idle: 'glow' } } },
+        { t: 'Get the data', p: 'Six sales come out of the store. Each pot is one row, and its colour says which shop sold it.', do: G.mix(G.set('p', 6, { vis: 1 }), { bot: { x: -3.9, z: 2.6 }, ask: { idle: '' }, tank: { idle: 'glow' }, bad: { vis: 1, x: -1.9, z: 1.0 } }) },
+        { t: 'Clean', p: 'One row is in there twice. It stays in the sieve, and you write down that you removed it.', do: G.mix(G.set('p', 6, function (i) { return { x: -0.9 + (i % 3) * 0.55, z: 0.7 + Math.floor(i / 3) * 0.6, hop: 0.7 }; }), { bad: { x: -0.3, z: -1.4, y: 0.85, hop: 0.8, s: 0.5 }, tank: { idle: '' }, sieve: { idle: 'glow' }, bot: { x: -1.8, z: 2.6 } }) },
+        { t: 'Calculate', p: 'The rows go into one tray per shop. Now you can add up and divide by the space.', do: G.mix(G.set('p', 6, function (i) { return { x: 1.75 + (i % 2) * 0.6, z: { persimmon: -1.9, teal: -0.9, mustard: 0.1 }[POTS[i]], y: 0.08, hop: 0.9, s: 0.5 }; }), { p0: { x: 1.75, z: -1.9, y: 0.08, hop: 0.9, s: 0.5 }, p2: { x: 2.4, z: -1.9, y: 0.08, hop: 0.9, s: 0.5 }, p1: { x: 1.75, z: -0.9, y: 0.08, hop: 0.9, s: 0.5 }, p4: { x: 2.4, z: -0.9, y: 0.08, hop: 0.9, s: 0.5 }, p3: { x: 1.75, z: 0.1, y: 0.08, hop: 0.9, s: 0.5 }, p5: { x: 2.4, z: 0.1, y: 0.08, hop: 0.9, s: 0.5 }, sieve: { idle: '' }, bot: { x: 0.6, z: 2.6 } }) },
+        { t: 'Show', p: 'One chart, and one bar in another colour. Rosa sees the answer before reading a word.', do: { easel: { idle: 'glow' }, bot: { x: 3.1, z: 2.5 } } },
+        { t: 'Decide', p: '"Station Road gets the table. In September we look again whether it sells more." <b>Now the analysis is finished.</b>', do: { easel: { idle: '' }, seal: { vis: 1, hop: 0.5 }, rosa: { idle: 'nod' } } }
+      ] },
+      { tab: 'Skip the cleaning', start: ['Somebody is in a hurry', 'The same question, the same data. But "we don\'t have time to look through it".'], steps: [
+        { t: 'Get the data', p: 'The rows come out as before, the doubled one too.', do: G.mix(G.set('p', 6, { vis: 1 }), { bad: { vis: 1, x: -1.9, z: 1.0, tag: '' }, bot: { x: -3.9, z: 2.6 }, note: { vis: 1, z: 0.2, tag: 'per square metre', tone: 'teal' } }) },
+        { t: 'Straight into the trays', p: 'The sieve stays empty. The doubled row lands in the tray at the front.', do: { p0: { x: 1.75, z: -1.9, y: 0.08, hop: 1.2, s: 0.5 }, p2: { x: 2.4, z: -1.9, y: 0.08, hop: 1.2, s: 0.5 }, p1: { x: 1.75, z: -0.9, y: 0.08, hop: 1.2, s: 0.5 }, p4: { x: 2.4, z: -0.9, y: 0.08, hop: 1.2, s: 0.5 }, p3: { x: 1.6, z: 0.1, y: 0.08, hop: 1.2, s: 0.5 }, p5: { x: 2.1, z: 0.1, y: 0.08, hop: 1.2, s: 0.5 }, bad: { x: 2.65, z: 0.1, y: 0.08, s: 0.5, hop: 1.2 }, bot: { x: 0.6, z: 2.6 } } },
+        { t: 'The wrong shop wins', p: 'The third shop has one sale too many, so it looks best on the chart.', do: { easel: { idle: 'glow' }, tray3: { idle: 'shake', tag: 'too many', tone: 'red' }, bot: { x: 3.1, z: 2.5 }, seal: { vis: 1, tint: 'red', tag: 'wrong shop', tone: 'red' } }, pop: ['red', 'Flow broken: one row counted twice', 'Nobody sees the mistake on the chart. It is noticed when Tess compares it with the books, after the table has been delivered.', 0, 'Go back and clean'] }
+      ] },
+      { tab: 'Skip the question', start: ['No question back', 'You start right away and work for two days.'], steps: [
+        { t: 'Everything is done well', p: 'Clean data, correct sums, a lovely chart of the sales per shop.', do: G.mix(G.set('p', 6, function (i) { return { vis: 1, s: 0.5, y: 0.08 }; }), { p0: { vis: 1, x: 1.75, z: -1.9, y: 0.08, s: 0.5 }, p2: { vis: 1, x: 2.4, z: -1.9, y: 0.08, s: 0.5 }, p1: { vis: 1, x: 1.75, z: -0.9, y: 0.08, s: 0.5 }, p4: { vis: 1, x: 2.4, z: -0.9, y: 0.08, s: 0.5 }, p3: { vis: 1, x: 1.75, z: 0.1, y: 0.08, s: 0.5 }, p5: { vis: 1, x: 2.4, z: 0.1, y: 0.08, s: 0.5 }, bot: { x: 3.1, z: 2.5 }, easel: { idle: 'glow' } }) },
+        { t: '"That is not what I meant"', p: 'Rosa wanted to know who <b>makes better use of the space</b>. The largest shop always sells the most.', do: { easel: { idle: 'shake', tag: 'answers something else', tone: 'red' }, rosa: { idle: 'shake' }, ask: { tag: 'nobody asked', tone: 'red' } }, pop: ['red', 'Flow broken: the wrong question', 'Two minutes of asking would have saved two days of work.', 0, 'Start with the question'] }
+      ] }
+    ]
+  });
+  KTLAB.sort('sort-the-questions', { bins: ['What happened?', 'Why?', 'What next?', 'What to do?'], items: [
+    ['How many olive trees did we sell in May?', 'What happened?', 'Counting the past.'], ['Why do more parcels come back since October?', 'Why?', 'It looks for a cause.'], ['How many plant boxes will we send in August?', 'What next?', 'It is about the future, and nobody has to decide yet.'],
+    ['Which shop should get the new counter?', 'What to do?', 'It ends in a decision.'], ['What share of the orders is paid by card?', 'What happened?', 'A share is counting too.'], ['Will the potting soil last until September?', 'What next?', 'It needs a guess about the coming sales.'],
+    ['What made the newsletter in March so successful?', 'Why?', 'The success is known, the reason isn\'t.'], ['Is it worth raising the price of pots by a dollar?', 'What to do?', 'Raise it or leave it: that is an action.'], ['Which product comes back most often?', 'What happened?', 'A ranking of the past. The reason would be the next question.'],
+    ['What would sales look like if this summer is as wet as the last one?', 'What next?', 'A forecast with a condition.'], ['Do customers leave because of the price or because of the plants?', 'Why?', 'Two possible causes are compared.'], ['How many people do we need on Saturdays in August?', 'What to do?', 'The answer is a shift plan.']
+  ] });
+  KTINFO.sheet('four-jobs', { title: 'Four jobs around the data', sub: 'The borders move from company to company. The question each one answers stays.', c: 'moss', blocks: [
+    { n: 2, cards: [
+      { op: 'Data engineer', title: 'Does the data arrive, complete and on time?', text: '<b>Builds</b> pipelines from shops, websites and other systems into one place. <b>Uses</b> SQL, Python, cloud platforms. <b>Wakes up at night when</b> last night\'s orders are missing.', c: 'lake' },
+      { op: 'Analytics engineer', title: 'Does "sales" mean the same everywhere?', text: '<b>Builds</b> clean, tested and described tables. <b>Uses</b> SQL, dbt, Git. <b>Wakes up at night when</b> two reports show two different totals.', c: 'plum' },
+      { op: 'Data analyst', title: 'What happened, why, and what should we do?', text: '<b>Builds</b> analyses, dashboards, recommendations. <b>Uses</b> spreadsheets, SQL, Power BI or Tableau. <b>Wakes up at night when</b> a wrong number was in the board meeting.', c: 'persimmon' },
+      { op: 'Data scientist', title: 'What will probably happen, and to whom?', text: '<b>Builds</b> experiments and models that predict. <b>Uses</b> statistics, Python, machine learning. <b>Wakes up at night when</b> the world has changed and the model hasn\'t noticed.', c: 'teal' }
+    ] },
+    { title: 'Who brings what to one question', c: 'mustard', head: ['"Why do parcels come back?"', 'Contribution'], table: [['Data engineer', 'Connects the parcel company\'s data with the orders'], ['Analytics engineer', 'Defines what a return is, and tests that no order appears twice'], ['Data analyst', 'Finds that one plant and one supplier are behind it, and suggests what to do'], ['Data scientist', 'Estimates for each order how likely it is to come back']] },
+    { note: 'In a small company you are all four. Say which hat you are wearing, so that people know what they can expect.' }
+  ] });
+  BENCH.steps('data-tour', { steps: function (F) {
+    var T = F.tables(), t = function (n, k, cols) { return { head: cols, rows: T[n].slice(k[0], k[1]).map(function (r) { return cols.map(function (c) { return r[c] === null ? '' : r[c]; }); }) }; };
+    return [
+      { t: 'orders.', p: 'One row is <b>one order</b>: when, where, by whom. No word about what was bought.', cards: [['Rows', T.orders.length.toLocaleString('en-US')], ['From', '1 Jan 2024'], ['To', '30 Jun 2026']], table: t('orders', [0, 5], ['order_id', 'order_date', 'shop_id', 'customer_id', 'status']) },
+      { t: 'order_lines.', p: 'One row is <b>one product in one order</b>. The orders 10001 and 10002 are the same as before, and 10001 has two lines.', cards: [['Rows', T.order_lines.length.toLocaleString('en-US')], ['Lines per order', (T.order_lines.length / T.orders.length).toFixed(1)]], table: t('order_lines', [0, 6], ['line_id', 'order_id', 'product_id', 'quantity', 'unit_price', 'returned']) },
+      { t: 'products.', p: 'One row is <b>one product</b>, with what it costs us and what it is sold for.', cards: [['Rows', T.products.length], ['Groups', 6], ['Cheapest', '$2.20'], ['Most expensive', '$65.00']], table: t('products', [0, 6], ['product_id', 'product', 'category', 'supplier', 'price', 'cost']) },
+      { t: 'customers.', p: 'One row is <b>one customer</b>. The channel says how they first heard of the company. Some of them never told.', cards: [['Rows', T.customers.length.toLocaleString('en-US')]], table: t('customers', [0, 6], ['customer_id', 'name', 'town', 'joined', 'channel']) },
+      { t: 'subscriptions.', p: 'One row is <b>one plant box contract</b>. If <code>ended</code> is empty, the customer still gets the box.', cards: [['Rows', T.subscriptions.length], ['Still running', T.subscriptions.filter(function (r) { return !r.ended; }).length]], table: t('subscriptions', [0, 6], ['subscription_id', 'customer_id', 'plan', 'monthly_fee', 'started', 'ended']) },
+      { t: 'Everything together: Sales.', p: 'For many lessons the pieces have been joined to one wide table. One row is again <b>one product in one order</b>.', cards: [['Rows', F.sales().length.toLocaleString('en-US')], ['Columns', 14]], table: { head: ['order_id', 'date', 'shop', 'town', 'product', 'category', 'quantity', 'sales'], rows: F.sales().slice(0, 6).map(function (r) { return [r.order_id, r.date, r.shop, r.town || '', r.product, r.category, r.quantity, r.sales]; }) } }
+    ];
+  } });
+  BENCH.spot('first-look', { text: 'Click every cell that can\'t be right.', head: ['Date', 'Shop', 'Product', 'Pieces', 'Sales'], rows: [
+    ['2026-06-13', 'Mill Lane', 'Lavender', 4, 26], ['2026-06-13', 'Station Road', 'Olive tree', 1, 48], ['2025-06-13', 'Mill Lane', 'Hydrangea', 1, 16], ['2026-06-13', 'Mil Lane', 'Climbing rose', 1, 19], ['2026-06-14', 'Station Road', 'Geranium', -3, 11.4],
+    ['2026-06-14', '', 'Watering can', 1, 19.5], ['2026-06-14', 'Mill Lane', 'Tomato plant', 5, 16], ['2026-06-31', 'Station Road', 'Snake plant', 2, 36], ['2026-06-15', 'Mill Lane', 'Garden gloves', 1, 700], ['2026-06-15', 'Station Road', 'Plant stand', 1, 34], ['2026-06-15', 'Mill Lane', 'Laptop', 1, 7]
+  ], wrong: { '2,0': 'This sale is from <b>2025</b>. It would count for the wrong June.', '3,1': '"Mil Lane" is a typing error. A formula would not add it to Mill Lane.', '4,3': '<b>−3</b> pieces: either a return, or a slip of the finger.', '5,1': 'No shop. This row belongs to nobody, so the parts won\'t add up to the whole.', '7,0': 'June has 30 days. There is no 31 June.', '8,4': 'Gloves cost $7. Somebody forgot the decimal point.', '10,2': 'Fern & Field doesn\'t sell laptops. $7 fits the garden gloves.' }, fine: { '1,4': 'An olive tree really costs $48.', '9,4': 'A plant stand costs $34. Expensive, but right.' }, end: 'For each of them you now ask somebody, correct it, or leave it out, and you write down what you did.' });
+})();
