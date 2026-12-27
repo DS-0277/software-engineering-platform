@@ -37,6 +37,10 @@
   ask(9, '"95% of the parcels arrive within 6 days." Which number is this?', ['The average', 'The standard deviation', 'The 95th percentile', 'The longest time'], 2, 'It makes a promise that can be kept.');
   ask(9, 'The share of Online goes from 20% to 30%. Which is right?', ['10% more', '10 percentage points or 50% more', '30% more', '1.5% more'], 1, 'Best is "from 20% to 30%".');
   ask(9, 'Shop A is better than B with both kinds of products, but worse in total. Why?', ['That is impossible', 'The data is wrong', 'A sells more of the kind with the lower rate', 'B is larger'], 2, 'Simpson\'s paradox: the totals compare different mixtures.');
+  ask(10, 'The usual number of orders per week is 100. This week it is 88. What is the best first reaction?', ['Look for the reason at once', 'Compare it with the usual swing of about 10: this is normal', 'Start a discount', 'Report a 12% fall'], 1, 'Only from about 80 or 120 on would it be unusual.');
+  ask(10, 'What does a random sample protect against?', ['Against every mistake', 'Against asking mostly people of one kind without noticing', 'Against small numbers', 'Against bad questions'], 1, 'Everybody has the same chance of being asked.');
+  ask(10, 'You want to halve the margin of error of a survey. What do you need?', ['Twice as many people', 'Four times as many people', 'Better questions', 'The same people once more'], 1, 'It shrinks with the square root of the number.');
+  ask(10, 'A difference is "statistically significant". What is still open?', ['Whether the calculation is right', 'Whether it was a coincidence', 'Whether it is large enough to matter', 'Nothing'], 2, 'With enough data, even the tiniest difference becomes significant.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

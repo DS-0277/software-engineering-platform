@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'Describing data',
     summary: 'Typical values, spread, shapes, percentiles, rates and weights, growth, and groups that hide the truth.',
     lessons: ['typical-value', 'spread', 'shapes', 'percentiles-boxes', 'rates-weights', 'growth', 'groups-hide']
+  },
+  {
+    id: 'certainty',
+    title: 'How sure are we?',
+    summary: 'Noise, samples, margins of error, comparing two groups, small numbers and reading surveys.',
+    lessons: ['noise', 'samples', 'margins', 'real-difference', 'small-numbers', 'surveys']
   }
 ];

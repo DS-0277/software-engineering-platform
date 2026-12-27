@@ -86,4 +86,12 @@
   v('rates-weights', 'The average of averages', 'wrong-average', 'The wrong average', 'Three shops with their share of visitors who buy. Change the number of visitors and compare the two averages.');
   v('growth', 'Index numbers: the same start for everybody', 'same-start-line', 'Two shops, one start line', 'Switch between dollars, index and a log scale.');
   v('groups-hide', 'Better in every part, worse in total', 'two-greenhouses-3d', 'Two greenhouses', 'The same seeds, once in total and once sorted by kind. Who gardens better?');
+  // Chapter 10
+  v('noise', 'The same week, a hundred times', 'same-week', 'The same week, a hundred times', 'Nothing changes in this shop: the same people, the same chance to come in. Watch the number anyway.');
+  v('samples', 'One spoon is enough', 'scoop-3d', 'A scoop of seeds', 'In the crate lie 1,000 seeds, 30% of them red. Take a scoop, and compare what comes out.');
+  v('margins', 'A number with a range', 'hundred-scoops', 'A hundred scoops', 'Each line is a sample with its range. How many of the hundred catch the true value?');
+  v('real-difference', 'Two shelves', 'two-shelves', 'Two shelves', 'Shuffle the customers many times and see how large a gap chance makes by itself.');
+  v('small-numbers', 'The best and the worst are always small', 'funnel-dots', 'Rates and sizes', 'Each dot is a product. All have the same true return rate of 5%. Where do the extreme ones lie?');
+  v('small-numbers', 'The way back to the middle', 'lucky-pot-3d', 'The lucky pot', 'Ten equal pots, ten equal seeds. The tallest one gets a gold label. What does it do in the next round?');
+  v('surveys', 'Four questions before the result', 'judge-the-survey', 'Judge the survey', 'Five surveys that somebody wants to make a decision with.');
 })();
