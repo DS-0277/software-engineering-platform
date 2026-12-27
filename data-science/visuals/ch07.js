@@ -6,7 +6,7 @@
   function gone(list, tag) { var o = {}; list.forEach(function (i, k) { o['p' + i] = { tint: 'grey', wilt: 0, s: 0.45, tag: k === 0 ? tag : '?' }; }); return o; }
   KT3D.lab('empty-pots-3d', {
     set: 'trialgarden', view: { dist: 12.2, pitch: 0.66, y: 0.3, z: 0.1 },
-    actors: G.mix(G.grid('p', 3, 4, 0, 0, 0, 0, 't_bloom', function (i) { var p = pos(i); return { x: p.x, z: p.z, s: 0.5 + H[i] * 0.07, tint: ['persimmon', 'mustard', 'plum'][Math.floor(i / 4)], tag: H[i] + ' kg', info: ['Plant ' + (i + 1), 'Row ' + ['one: full sun', 'two: half shade', 'three: shade'][Math.floor(i / 4)] + ', harvest ' + H[i] + ' kg']}; }),
+    actors: G.mix(G.grid('p', 3, 4, 0, 0, 0, 0, 't_bloom', function (i) { var p = pos(i); return { x: p.x, z: p.z, s: 0.5 + H[i] * 0.07, tint: ['persimmon', 'mustard', 'plum'][Math.floor(i / 4)], tag: String(H[i]), info: ['Plant ' + (i + 1), 'Row ' + ['one: full sun', 'two: half shade', 'three: shade'][Math.floor(i / 4)] + ', harvest ' + H[i] + ' kg']}; }),
       { sun: G.at('t_mark', -5.4, -1.5, 'mustard', 'sun', null, { s: 0.8 }), half: G.at('t_mark', -5.4, 0.25, 'clay', 'half shade', null, { s: 0.8 }), sh: G.at('t_mark', -5.4, 2.0, 'plum', 'shade', null, { s: 0.8 }), b: ['t_board', { x: 5.2, z: -1.2, s: 0.95, tint: 'cream', tag: 'truth: 4.97 kg' }] }),
     scenes: [
       { tab: 'Pure chance', start: ['Twelve plants, all weighed', 'The true average harvest is 4.97 kg. Then some of the notes get lost.'], steps: [

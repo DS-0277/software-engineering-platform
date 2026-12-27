@@ -57,7 +57,8 @@ winners`],
       goals: [
       { t: 'Your own generator with the seed 7', py: `assert used("default_rng(7)"), "<code>rng = np.random.default_rng(7)</code>"
 assert not used("np.random.choice("), "Draw with <code>rng.choice</code>, not with <code>np.random.choice</code>."` },
-      { t: 'Three different winners', py: `assert len(winners) == 3 and len(set(winners)) == 3 and set(winners) <= set(names), "<code>replace=False</code> stops anybody from winning twice."` },
+      { t: 'Three different winners', py: `assert not used("np.random.choice("), "Draw with <code>rng.choice</code> first."
+assert len(winners) == 3 and len(set(winners)) == 3 and set(winners) <= set(names), "<code>replace=False</code> stops anybody from winning twice."` },
       { t: 'The second draw matches the first', py: `assert list(again) == list(winners) and src.count("default_rng(7)") >= 2, "Start a second generator with the same seed."` }
     ],
       hint: '<code>rng.choice(names, 3, replace=False)</code>',

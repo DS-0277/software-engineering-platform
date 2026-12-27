@@ -79,7 +79,8 @@ products = pd.read_csv("data/products.csv")`, ``],
 assert list(products["level"]) == list(np.select([m < .55, m < .62], ["low", "middle"], "high")), "<code>np.select</code> with two conditions and a default."` },
       { t: 'The new price', py: `T = pd.read_csv("data/products.csv"); m = (T.price - T.cost) / T.price
 assert near(products["new_price"], T.price.where(m >= .55, T.price * 1.04)), "Only for the level <code>low</code>: 4% more."` },
-      { t: 'The old price is untouched', py: `assert same(products["price"], pd.read_csv("data/products.csv")["price"]), "Write into a new column."` }
+      { t: 'The old price is untouched', py: `assert "new_price" in products, "First the new column."
+assert same(products["price"], pd.read_csv("data/products.csv")["price"]), "Write into a new column."` }
     ],
       hint: '<code>products["price"].where(products["level"] != "low", products["price"] * 1.04)</code>',
       solution: `# %%

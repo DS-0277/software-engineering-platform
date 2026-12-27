@@ -89,7 +89,10 @@ async function verifyDataScience(only) {
   }
   for (const j of jobs) await tool(j[0], j[1]);
   for (const [ci, c] of W.CHAPTERS.entries()) if (!only || !only.length || only.includes(ci + 1)) for (const id of c.lessons) if (byId[id]) await examples(byId[id]);
-  if (ds) { ds.close(); fs.writeFileSync(record, JSON.stringify(Object.assign({}, only && only.length ? known : {}, fresh), null, 0).replace(/,/g, ',\n') + '\n'); }
+  if (ds) {
+    ds.close(); if (only && only.length) try { known = JSON.parse(fs.readFileSync(record, 'utf8')); } catch (e) { /* no record yet */ }   // another run may have added chapters meanwhile
+    fs.writeFileSync(record, JSON.stringify(Object.assign({}, only && only.length ? known : {}, fresh), null, 0).replace(/,/g, ',\n') + '\n');
+  }
   W.LESSONS.forEach((l) => { if (!listed.has(l.id)) fail(l.id + ' is in no chapter'); });
   W.VIS.list.forEach((v) => { if (!byId[v.lesson]) fail(`visual ${v.name} belongs to no lesson`); });
   // the small labs: sliders reach their goals, every case has an answer, every wrong cell exists
