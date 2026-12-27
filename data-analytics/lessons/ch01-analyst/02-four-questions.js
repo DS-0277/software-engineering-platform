@@ -37,7 +37,7 @@ window.LESSONS.push({
       options: [
       { text: 'None. Shifts have nothing to do with data.', why: 'They do: more customers need more hands.' },
       { text: 'Descriptive. Send the table with the sales per weekday of last month.', why: 'That is what the words say. But last month was June, and August is the holiday month.' },
-      { text: 'Prescriptive. Milo wants to know how many people to put on each shift.', why: 'The table is only a step. The answer Milo can use is: "Two people from Monday to Thursday, three on Friday and Saturday."' },
+      { text: 'Prescriptive. Milo wants to know how many people to put on each shift.', why: 'The table is only a step. The answer Milo can use is: "Two people from Tuesday to Thursday, three on Friday and Saturday."' },
       { text: 'Diagnostic. Find out why some weekdays are weaker.', why: 'That would be interesting, but nothing in the message asks for a reason.' }
     ],
       answer: 2,

@@ -8,7 +8,7 @@ window.LESSONS.push({
       html: `
 <p>An empty cell isn't "nothing". It is a message, and you have to find out which one:</p>
 <div class="tbl"><table><tr><th>Reason</th><th>Example</th><th>Right way</th></tr><tr><td><b>Doesn't exist</b></td><td>shop customers have no delivery date</td><td>leave it empty</td></tr><tr><td><b>Not yet known</b></td><td>the parcel is still on the way</td><td>a group of its own</td></tr><tr><td><b>Not asked</b></td><td>no loyalty card at the till</td><td>say how many there are</td></tr><tr><td><b>Lost</b></td><td>the sensor had no battery</td><td>mark the gap, perhaps estimate</td></tr><tr><td><b>Really zero</b></td><td>nothing was sold on that day</td><td>write 0</td></tr></table></div>
-<p>The last line is the trap in both directions. An empty cell in the sales of a Sunday can mean "closed" (doesn't exist), "sold nothing" (zero) or "till broken" (lost). It gives three different averages.</p>
+<p>The last line is the trap in both directions. An empty cell in the sales of a Monday can mean "closed" (doesn't exist), "sold nothing" (zero) or "till broken" (lost). It gives three different averages.</p>
 `
     },
     {
@@ -25,24 +25,24 @@ window.LESSONS.push({
     {
       id: 'missing-values-1',
       title: 'Three averages',
-      instructions: `<p>The sales of two weeks at Station Road. On 21 and 28 June the shop was <b>closed</b> (Sunday). On 24 June the <b>till was broken</b>, and sales were written on paper that nobody can find.</p>
+      instructions: `<p>The sales of two weeks at Station Road. On 15 and 22 June the shop was <b>closed</b> (Monday). On 24 June the <b>till was broken</b>, and sales were written on paper that nobody can find.</p>
 <ol><li><code>C2:C15</code>: the reason for each empty cell: "closed", "till broken", otherwise "".</li><li><code>F2</code>: the average of the days with a number.</li><li><code>F3</code>: the average if somebody writes 0 into all gaps.</li><li><code>F4</code>: the number of days that are really <b>missing</b> (till broken).</li></ol>`,
       kind: 'sheet',
       sheet: `Date | Sales | Reason | | Question | Answer
-2026-06-15 | 96 | | | Average of the known days
+2026-06-15 | . | | | Average of the known days
 2026-06-16 | 118 | | | With 0 in every gap
 2026-06-17 | 87 | | | Days that are missing
 2026-06-18 | 104
 2026-06-19 | 131
 2026-06-20 | 212
-2026-06-21 | .
-2026-06-22 | 99
+2026-06-21 | 96
+2026-06-22 | .
 2026-06-23 | 92
 2026-06-24 | .
 2026-06-25 | 101
 2026-06-26 | 126
 2026-06-27 | 204
-2026-06-28 | .
+2026-06-28 | 99
 !format A ddd d mmm
 !format F2:F3 #,##0.00
 !width A 110
@@ -51,17 +51,17 @@ window.LESSONS.push({
 !input C2:C15
 !input F2:F4`,
       goals: [
-      { t: 'The three gaps have a reason', f: function (s, h) { return (h.v('C8') === 'closed' && h.v('C15') === 'closed' && h.v('C11') === 'till broken'); } },
+      { t: 'The three gaps have a reason', f: function (s, h) { return (h.v('C2') === 'closed' && h.v('C9') === 'closed' && h.v('C11') === 'till broken'); } },
       { t: 'The average of the known days', f: function (s, h) { return (h.is('F2', '=AVERAGE(B2:B15)')); } },
       { t: 'The average with 0 in the gaps', f: function (s, h) { return (h.is('F3', '=SUM(B2:B15)/14')); } },
       { t: 'The number of missing days', f: function (s, h) { return (h.is('F4', 1)); } }
     ],
       ask: [
-      { q: 'Which number do you give Milo for "sales per opening day"?', options: [['None, since the data has gaps', 'One missing day of twelve is no reason to say nothing.'], ['$124.55, with the note that one day is missing', 'The Sundays don\'t belong in it, since nobody expected sales.'], ['$97.86', 'It treats the Sundays and the broken till as days without a customer.']], answer: 1 }
+      { q: 'Which number do you give Milo for "sales per opening day"?', options: [['None, since the data has gaps', 'One missing day of twelve is no reason to say nothing.'], ['$124.55, with the note that one day is missing', 'The Mondays don\'t belong in it, since nobody expected sales.'], ['$97.86', 'It treats the Mondays and the broken till as days without a customer.']], answer: 1 }
     ],
       hint: '<code>=AVERAGE(B2:B15)</code> skips empty cells. For the second one, divide the sum by all 14 days.',
-      solution: `C8: closed
-C15: closed
+      solution: `C2: closed
+C9: closed
 C11: till broken
 F2: =AVERAGE(B2:B15)
 F3: =SUM(B2:B15)/14

@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'Power Query',
     summary: 'Cleaning that you record once and repeat with one click: types, pivot and unpivot, merge and append, the M language, a folder of monthly files, and queries that survive a changed file.',
     lessons: ['repeatable-steps', 'load-and-type', 'pivot-unpivot', 'merge-append', 'm-language', 'folder-of-files', 'query-tickets']
+  },
+  {
+    id: 'sql-analysis',
+    title: 'SQL for analysis',
+    summary: 'Questions to a database you did not design: joins that don\'t double, calendars, comparisons over time, running totals, shares and ranks, bands, and queries that others can check.',
+    lessons: ['know-the-database', 'totals-that-double', 'calendars-gaps', 'this-and-last', 'running-totals', 'shares-ranks', 'bands-buckets', 'checkable-queries', 'sql-tickets']
   }
 ];

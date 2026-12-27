@@ -44,7 +44,7 @@ window.LESSONS.push({
       { text: 'In which step of the payment do people give up?', bucket: 'Website', why: 'Every step is a page view.' },
       { text: 'Was it too hot for the orchids at the weekend?', bucket: 'Sensor', why: 'Nobody was there, but the sensor was.' },
       { text: 'Why did customers stop their plant box?', bucket: 'Survey', why: 'The data only shows that they stopped.' },
-      { text: 'Would people come on Sundays?', bucket: 'Survey', why: 'You can\'t see a wish in the sales, since the shop is closed.' }
+      { text: 'Would people come to Station Road on Mondays?', bucket: 'Survey', why: 'You can\'t see a wish in the sales, since the shop is closed.' }
     ]
     },
     {

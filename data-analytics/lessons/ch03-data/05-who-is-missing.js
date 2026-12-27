@@ -89,12 +89,12 @@ fill D2:F2 to D3:F6`
     title: 'Four claims with a hole',
     instructions: `<p>Write down for each claim who is missing, and how you would find out how large the hole is.</p>`,
     kind: 'decision',
-    prompts: [{ label: '"People who follow us on Instagram spend 40% more than the others."', placeholder: 'Who is missing or different?', rows: 4 }, { label: '"Our long-time customers never complain about the prices."', placeholder: '...', rows: 4 }, { label: '"On average parcels arrive after 3.1 days", calculated from all parcels with a delivery date', placeholder: '...', rows: 4 }, { label: '"Nobody has ever asked for a Sunday opening."', placeholder: '...', rows: 4 }],
+    prompts: [{ label: '"People who follow us on Instagram spend 40% more than the others."', placeholder: 'Who is missing or different?', rows: 4 }, { label: '"Our long-time customers never complain about the prices."', placeholder: '...', rows: 4 }, { label: '"On average parcels arrive after 3.1 days", calculated from all parcels with a delivery date', placeholder: '...', rows: 4 }, { label: '"Nobody at Station Road has ever asked for a Monday opening."', placeholder: '...', rows: 4 }],
     checklist: ['For each claim I named a group that had no chance of being in the data', 'For the parcels I thought of those that never arrived', 'For at least two claims I wrote how to count the missing ones', 'I didn\'t write that the claims are wrong, only what they can\'t show'],
     model: `<p><b>Instagram.</b> People follow a shop that they already like. The spending may come first and the following second. Compare the same people before and after they followed.</p>
 <p><b>Long-time customers.</b> Those who found it too expensive are no longer there. Look at the customers of 2024 who didn't come back, and ask 30 of them.</p>
 <p><b>Parcels.</b> A parcel without a delivery date is not in the average: lost, still on the way, or not scanned. Count the orders without a date and how old they are. If the oldest are three weeks old, the true average is higher.</p>
-<p><b>Sunday.</b> Where would somebody have asked, and who would have written it down? Put a sheet on the counter for two weeks, or look at how many people open the website on Sundays.</p>`,
+<p><b>Monday.</b> Where would somebody have asked, and who would have written it down? Put a sheet on the counter for two weeks, or look at how many people open the website on Mondays.</p>`,
     hint: 'Go back to the lesson and use its words.'
   }
 });

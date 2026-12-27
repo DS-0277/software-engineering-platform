@@ -65,4 +65,17 @@
   v('folder-of-files', 'Point at the folder, not at the files', 'folder-january', 'January to June', 'Six files in one folder, one function for all. Then July arrives.');
   v('folder-of-files', 'Checks that run along', 'folder-january', '', '');
   v('query-tickets', 'How to read a failed refresh', 'refresh-detective', 'What does the message mean?', 'Six messages from real refreshes. Where do you look first?');
+  // Chapter 8
+  v('know-the-database', 'The first hour with a new database', 'shop-map', 'Map the shop\'s data', 'Eight tables of Fern & Field. Find out what one row is in each, and how they hang together.');
+  v('totals-that-double', 'The most expensive mistake in SQL', 'doubled-tray-3d', 'The doubled tray', 'A tray with two orders meets a table with their lines. Watch what the join does to the shipping costs.');
+  v('calendars-gaps', 'What isn\'t there doesn\'t show up', 'fill-the-gaps', 'Fill the gaps', 'Station Road in the first two weeks of June. Two days are missing. Make them visible.');
+  v('calendars-gaps', 'Time zones', 'fill-the-gaps', '', '');
+  v('this-and-last', 'Compared with what?', 'lag-machine', 'One row looks back at another', 'How `LAG` brings the value of an earlier row into this row.');
+  v('running-totals', 'Two lines that calm things down', 'smooth-the-week', 'Smooth the week', 'Orders per day in May and June. Choose how many days the average covers.');
+  v('running-totals', 'Read it correctly', 'smooth-the-week', '', '');
+  v('shares-ranks', 'Share of the total', 'eighty-twenty', 'The 80/20 check', 'How many of the 37 products bring in 80% of the sales?');
+  v('shares-ranks', 'The median and the percentiles', 'eighty-twenty', '', '');
+  v('bands-buckets', 'From a number to a group', 'basket-sizes', 'Basket sizes', 'Move the limits of the bands and see how the message changes with them.');
+  v('checkable-queries', 'A query is a text for people', 'review-the-pull', 'Review the pull', 'A colleague wants to send this query to Tess. It runs. Find what you would say about it.');
+  v('sql-tickets', 'No error, wrong answer', 'wrong-number-cards', 'What went wrong?', 'Six short queries. Choose the reason before you look at the data.');
 })();
