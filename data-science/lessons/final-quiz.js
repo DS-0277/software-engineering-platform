@@ -76,6 +76,10 @@
   ask(20, 'What is the safe way to use a town with 5 different values in a linear model?', ['Number them from 1 to 5', 'One 0/1 column for each town', 'Leave it out', 'Use the length of the name'], 1, 'One-hot encoding.');
   ask(20, 'For training data as of 1 March you need "orders in the last 30 days". Which orders count?', ['All from 1 February up to today', 'All in March', 'Those before 1 March, up to 30 days back', 'Those on 1 March'], 2, 'Only what was known that day.');
   ask(20, 'A product code occurs once. Its naive target encoding is ...', ['exactly the outcome of this one row', 'the overall mean', 'zero', 'the median'], 0, 'That is why you shrink and use other rows.');
+  ask(21, 'You have 40 columns and suspect that 5 matter. Which model chooses them by itself?', ['Ridge', 'Lasso', 'kNN', 'The mean'], 1, 'It sets coefficients to zero.');
+  ask(21, 'What reduces the variance of single trees in a random forest?', ['Pruning', 'Averaging many trees that were made different on purpose', 'Scaling', 'A learning rate'], 1, 'Different rows and columns for each tree.');
+  ask(21, 'With boosting, the training error falls and the validation error rises. What do you do?', ['Continue, it will fall again', 'Go back to the number of trees with the smallest validation error', 'Increase the learning rate', 'Use the training error'], 1, 'Early stopping.');
+  ask(21, 'Two models are equally good within the scatter of the folds. What decides?', ['The third decimal place', 'The more modern one', 'Clarity, speed, stability and upkeep', 'The larger one'], 2, 'Take the simpler one.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

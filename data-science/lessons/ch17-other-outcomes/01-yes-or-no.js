@@ -33,7 +33,7 @@ print("counted:", s.groupby("late_deliveries")["left"].mean().round(3).tolist()[
     {
       heading: 'From a chance to a decision',
       html: `
-<p>Whether 29% is "a lot" is not decided by the model. It depends on what a mistake costs. A call for $2 to save a customer worth $60 pays off at a chance far below 50%. More about this in Chapter 20.</p>
+<p>Whether 29% is "a lot" is not decided by the model. It depends on what a mistake costs. A call for $2 to save a customer worth $60 pays off at a chance far below 50%. More about this in Chapter 22.</p>
 `,
       tip: 'If one column separates the zeros and ones <b>perfectly</b>, the slope runs off towards infinity, and statsmodels complains about "perfect separation". Often this column knows the answer, because it was only written down afterwards.'
     }

@@ -144,4 +144,10 @@
   // Chapter 20
   v('numbers', 'What a model sees', 'feature-workbench', 'Before and after', 'Four relations and five transformations. Which column makes a straight line out of it?');
   v('select-features', 'Why not simply all of them?', 'drop-one', 'Drop one', 'A model with six columns. Take them out one by one, and watch the error on new data.');
+  // Chapter 21
+  v('ridge-lasso', 'When a line runs wild', 'tighten-the-leash', 'Tighten the leash', 'Twelve columns, only three of them matter. Find the right length for both kinds of leash.');
+  v('neighbours', 'Ask those who are similar', 'closest-plants-3d', 'Ask the closest plants', 'A new plant between all the others. Whom does it ask?');
+  v('trees', 'Yes-or-no questions', 'grow-a-tree-3d', 'Grow a decision tree', 'Twelve plants go down a path. At each fork there is a question.');
+  v('forests', 'The wisdom of many trees', 'through-the-forest-3d', 'Walk through the forest', 'Five trees, five opinions, one mean.');
+  v('boosting', 'One after the other instead of side by side', 'add-one-tree', 'Add one more tree', 'A curve, a mean, and small trees. How many are good, and when is it too much?');
 })();

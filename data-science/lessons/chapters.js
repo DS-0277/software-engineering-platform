@@ -121,5 +121,11 @@ window.CHAPTERS = [
     title: 'Features',
     summary: 'Turning raw columns into something a model can learn from. This usually brings more than a cleverer model.',
     lessons: ['numbers', 'categories-features', 'dates-history', 'select-features']
+  },
+  {
+    id: 'table-models',
+    title: 'Models for tables',
+    summary: 'Lines with a leash, neighbours, trees and forests: how they work, and how to compare them fairly.',
+    lessons: ['ridge-lasso', 'neighbours', 'trees', 'forests', 'boosting', 'tuning', 'contest', 'models-fix-it']
   }
 ];
