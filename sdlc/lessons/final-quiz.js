@@ -85,6 +85,10 @@
   ask(23, '5 of 100 visitors get the new version first, and numbers decide whether it goes on. What\'s that called?', ['Blue-green', 'All at once', 'Canary release', 'Hotfix'], 2, 'Small group first, with a limit set beforehand.');
   ask(23, 'A faulty version of the phone app is out in the stores. What works fastest?', ['Taking it off all phones', 'Turning the faulty part off with a switch from the server, and halting the rollout', 'Asking all users to go back to the old version', 'Waiting'], 1, 'That\'s why the switch has to be in there beforehand.');
   ask(23, 'You want to rename a column without a pause. What\'s the first step?', ['Delete the old column', 'Switch everything off', 'Rename it and hope', 'Add the new one, and leave the old one'], 3, 'Add first, take away weeks later. In between, both versions can live with it.');
+  ask(24, 'All servers are green, but the bookings per hour have fallen to zero. What do you believe?', ['The servers', 'The bookings', 'The calendar', 'Nobody'], 1, 'What people manage to do counts, not how the machine feels.');
+  ask(24, '20 minutes after a release, booking fails. What\'s the first step?', ['Understand the code', 'Call the person who did it', 'Go back to the version before', 'Write a new test'], 2, 'Stop the damage first. The cause can wait until everybody can book again.');
+  ask(24, '14 of 50 messages ask the same thing. What\'s the best answer?', ['Help all 14, and change the product so that nobody has to ask any more', 'A better template for the answer', 'A longer page of instructions', 'An answering machine'], 0, 'The best message is the one that isn\'t needed.');
+  ask(24, 'What makes an experiment with two versions fair?', ['Stopping as soon as the new one is ahead', 'Showing it only to friends', 'Counting clicks', 'The number, the length and the counter-number are set beforehand'], 3, 'Otherwise you can prove nearly anything.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

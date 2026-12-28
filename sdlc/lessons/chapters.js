@@ -139,5 +139,11 @@ window.CHAPTERS = [
     title: 'Releasing',
     summary: 'From the merge to the customer: pipelines, app stores, installers, release notes, and a way back.',
     lessons: ['change-to-customer', 'the-pipeline', 'ways-to-release', 'versions-release-notes', 'app-stores', 'desktop-releases', 'release-tools', 'fix-releases']
+  },
+  {
+    id: 'running-supporting',
+    title: 'Running and supporting',
+    summary: 'It\'s live. Now the longest phase begins: watching, helping, learning.',
+    lessons: ['is-it-working', 'when-it-breaks', 'support-as-truth', 'learning-from-use', 'operations-tools']
   }
 ];

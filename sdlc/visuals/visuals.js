@@ -210,4 +210,10 @@
   v('desktop-releases', 'Three benches, three rules', 'three-packing-benches', 'Three packing benches', 'The same program, three parcels. Pack it, sign it, send it, and see what the customer sees.');
   v('release-tools', 'Three jobs, often three tools', 'release-tools-chooser', 'Stack chooser: release', 'One pipeline for the web page, phone app and desk program. Kofi has four hours a month for the clinic.');
   v('fix-releases', 'First ask: what would the customer notice?', 'release-checklist', 'Before you press the button', 'One page to look at before every release.');
+  // Chapter 24
+  v('is-it-working', 'Everything\'s green, and the telephone\'s ringing', 'control-room', 'The control room', 'Two walls for the same Tuesday morning. Which one helps you?');
+  v('when-it-breaks', 'First help, then understand', 'saturday-9-pm', 'Saturday, 9 pm', 'It\'s 29 May. Your phone rings. It\'s your turn to be on call.');
+  v('support-as-truth', 'Forty times the same question', 'fifty-messages', 'Fifty messages', 'The first two weeks after the start. Hana has grouped 50 messages. What do you do with them?');
+  v('learning-from-use', 'Out is not the same as better', 'did-it-help', 'Did it help?', 'Half of the visitors get the new button, half the old one. Choose what you measure and how long. When may you believe it?');
+  v('operations-tools', 'Four drawers', 'operations-tools-chooser', 'Stack chooser: operations', 'Which tool will Kofi open first when something\'s wrong? $97 of the $150 a month have been spent already.');
 })();
