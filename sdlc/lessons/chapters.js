@@ -175,5 +175,11 @@ window.CHAPTERS = [
     title: 'Different products, different life cycles',
     summary: 'Pacemakers, banks, plant pots, games, models and a project after work: the same six phases, very different weights.',
     lessons: ['safety-critical', 'banks-and-state', 'devices-embedded', 'games', 'data-ml-products', 'open-source-solo']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone projects',
+    summary: 'Five larger projects. The first with a story you know, the last with your own.',
+    lessons: ['capstone-plant-clinic', 'capstone-three-clients', 'capstone-inherited-system', 'capstone-slow-team', 'capstone-your-product']
   }
 ];

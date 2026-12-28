@@ -254,4 +254,10 @@
   v('games', 'The requirement that can\'t be tested', 'is-it-fun-yet', 'Is it fun yet?', 'A small game about a gardener. Three settings, five test players. Find out when their eyes light up.');
   v('data-ml-products', 'The plant recogniser', 'plant-recogniser', 'The plant recogniser', 'A model learns, is measured, goes live, and then summer comes.');
   v('open-source-solo', 'Wednesday, 21:30', 'keep-five-habits', 'Keep five habits', 'Twelve habits from this course, one hour a week. Which five do you keep?');
+  // Chapter 30
+  v('capstone-plant-clinic', 'The task', 'five-months', 'Five months, eight decisions', '$48,000, live on 3 May, and as few surprises as possible. There are several ways through, but only a few lead to a calm start.');
+  v('capstone-three-clients', 'The same sentence three times', 'same-sentence-three-worlds', 'One sentence, three worlds', 'What\'s hiding behind "book an appointment"?');
+  v('capstone-inherited-system', 'The call', 'greta-first-week', 'Your first week at Greta\'s', 'Ten things you could do. You have time for five before 1 April.');
+  v('capstone-slow-team', '"They\'re just slow"', 'redesign-the-workflow', 'Redesign the workflow', 'Four levers. Which ones really make it quicker, and which only make people tired?');
+  v('capstone-your-product', 'Now it\'s yours', 'seven-pages', 'Seven pages', 'The folder that you\'ll have at the end, and which chapter helps with which page.');
 })();
