@@ -16,7 +16,7 @@ window.LESSONS.push({
       heading: 'The door: a small interface',
       html: `
 <p>Other rooms may only use the door. What's behind it is nobody's business. For payments, the door could look like this:</p>
-<p>Bookings know <code>charge</code> and <code>refund</code>. They <b>don't</b> know which payment service is behind it. If it's changed one day, only one room is rebuilt. And for tests you can put an invented one behind the door that never takes real money (Lesson 20.3).</p>
+<p>Bookings know <code>charge</code> and <code>refund</code>. They <b>don't</b> know which payment service is behind it. If it's changed one day, only one room is rebuilt. And for tests you can put an invented one behind the door that never takes real money (Lesson 20.6).</p>
 `,
       examples: [
         { caption: 'A small door in front of a large room', noRun: true, lang: 'ts', code: `interface Payments {

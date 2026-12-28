@@ -27,7 +27,7 @@ window.LESSONS.push({
       heading: 'Staying safe',
       html: `
 <p>Security isn't a lock that you screw on at the end. In the design it means:</p>
-<ul><li><b>As few rights as possible:</b> the web page may read free times. It may not read all customers.</li><li><b>Several doors, one behind the other:</b> if one doesn't hold, the next one does.</li><li><b>Never trust what comes from outside,</b> also not from your own phone app. Anybody can send what they like.</li><li><b>Ask early: "What could somebody do with this?"</b> That's called <b>threat modelling</b>. In Lesson 21.1 you'll do it in detail.</li></ul>
+<ul><li><b>As few rights as possible:</b> the web page may read free times. It may not read all customers.</li><li><b>Several doors, one behind the other:</b> if one doesn't hold, the next one does.</li><li><b>Never trust what comes from outside,</b> also not from your own phone app. Anybody can send what they like.</li><li><b>Ask early: "What could somebody do with this?"</b> That's called <b>threat modelling</b>. In Lesson 26.2 you'll do it in detail.</li></ul>
 `,
       tip: 'Turn the wishes into sentences you can check: "With 10 times as many visitors, 95 of 100 pages load within 2 seconds." Otherwise "scalable" is only a nice word.'
     }

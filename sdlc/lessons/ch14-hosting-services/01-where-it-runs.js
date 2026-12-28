@@ -39,7 +39,7 @@ window.LESSONS.push({
       { text: 'Security updates for the operating system', bucket: 'The platform', why: 'That\'s what you pay for.' },
       { text: 'Who may see which photo', bucket: 'You', why: 'Nobody else knows your rules.' },
       { text: 'A second machine if the first one fails', bucket: 'The platform', why: 'Without anybody getting up.' },
-      { text: 'Updates for the packages that you use', bucket: 'You', why: 'Your packages, your job (Lesson 24.3).' },
+      { text: 'Updates for the packages that you use', bucket: 'You', why: 'Your packages, your job (Lesson 25.5).' },
       { text: 'The network and electricity', bucket: 'The platform', why: 'Of course.' }
     ]
     },

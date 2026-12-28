@@ -7,7 +7,7 @@ window.LESSONS.push({
       heading: 'Strangers on the line',
       html: `
 <p>The payment service, the email service, the storage for photos: other people's computers. They're usually there. Usually. Five rules for the conversation:</p>
-<ol><li><b>Always set a time limit.</b> Without one, your page hangs as long as the other side does.</li><li><b>Try again, but wisely:</b> three times, with growing pauses (1, 2, 4 seconds). Not 1,000 times a second.</li><li><b>Trying twice must not pay twice.</b> Send a number with it that stays the same for this one order (an <b>idempotency key</b>). The service recognises it: "I've already done that."</li><li><b>Check who's calling.</b> Webhooks have a signature. Without a check, anybody can tell you "paid!"</li><li><b>One door per service</b> (Lesson 14.6). All the rules above are in there, once.</li></ol>
+<ol><li><b>Always set a time limit.</b> Without one, your page hangs as long as the other side does.</li><li><b>Try again, but wisely:</b> three times, with growing pauses (1, 2, 4 seconds). Not 1,000 times a second.</li><li><b>Trying twice must not pay twice.</b> Send a number with it that stays the same for this one order (an <b>idempotency key</b>). The service recognises it: "I've already done that."</li><li><b>Check who's calling.</b> Webhooks have a signature. Without a check, anybody can tell you "paid!"</li><li><b>One door per service</b> (Lesson 14.5). All the rules above are in there, once.</li></ol>
 `
     },
     {

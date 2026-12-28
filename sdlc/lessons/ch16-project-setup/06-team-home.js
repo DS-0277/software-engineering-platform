@@ -17,7 +17,7 @@ window.LESSONS.push({
 <p>Whatever you choose, set this up on the first day:</p>
 <ul><li>[ ] The main branch is protected: only through a review and a green pipeline</li><li>[ ] Everybody has a second factor</li><li>[ ] It belongs to the <b>organisation</b>, not to Jonas's private account</li><li>[ ] Two people have the highest rights</li><li>[ ] The search for secrets is on</li><li>[ ] Templates for tickets and changes</li></ul>
 `,
-      tip: 'Remember who pays and who owns. For Plant Clinic, the repository belongs to Fern & Field, and Little Oak are guests with rights. That\'s in the contract (Lesson 7.7).'
+      tip: 'Remember who pays and who owns. For Plant Clinic, the repository belongs to Fern & Field, and Little Oak are guests with rights. That\'s in the contract (Lesson 7.6).'
     }
   ],
   exercises: [

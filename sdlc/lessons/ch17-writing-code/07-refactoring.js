@@ -16,7 +16,7 @@ window.LESSONS.push({
       heading: 'When to tidy',
       html: `
 <ul><li><b>When you're passing by:</b> leave the place a little tidier than you found it. In a commit of its own.</li><li><b>Before you build in something new:</b> first make the change easy, then make the easy change.</li><li><b>Not:</b> code that works and that nobody ever has to touch. Ugly and calm is all right.</li></ul>
-<p>Collected untidiness is called <b>technical debt</b>. As with money: a little is fine if you know about it and pay it back. More about it in Lesson 24.6.</p>
+<p>Collected untidiness is called <b>technical debt</b>. As with money: a little is fine if you know about it and pay it back. More about it in Lesson 25.4.</p>
 `,
       tip: 'Your editor can rename, move and extract functions by itself. It misses nothing. Learn these three shortcuts today.'
     }

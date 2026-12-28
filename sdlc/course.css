@@ -43,3 +43,5 @@
 .wv-pic { min-height: 74px; display: flex; align-items: flex-end; font-weight: 600; } .wv-pic.a { background: linear-gradient(160deg, #b7cfa0, #e6d9ae); } .wv-pic.b { background: linear-gradient(160deg, #e9c08f, #e3d29f); } .wv-free { font-weight: 600; } .wv-free.a { background: #cfe0c0; } .wv-free.b { background: #bfe0d2; } .wv-btn { background: #1f6f68; color: #fdf3dc; font-weight: 700; text-align: center; }
 .wv.on { outline: 3px solid #6b4a86; outline-offset: 1px; } .wv.bad { outline: 3px solid #b5432e; } .wv.ok { outline: 3px solid #2f7d5b; }
 .mk { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; } .mk svg { width: 100%; display: block; } .mk p { margin: 2px 0 12px; overflow-wrap: anywhere; } @media (max-width: 460px) { .mk { grid-template-columns: 1fr; } .mk svg { max-width: 150px; } }
+/* a long name on a small phone breaks instead of leaving its card */
+.dk-card { overflow-wrap: anywhere; }

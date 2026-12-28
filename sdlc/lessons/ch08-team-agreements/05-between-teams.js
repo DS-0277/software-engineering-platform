@@ -8,7 +8,7 @@ window.LESSONS.push({
       html: `
 <p>As soon as there are two teams, there's a fence between them. "We've thrown it over to you." "It never arrived like that."</p>
 <p>Three small agreements make a gate in the fence:</p>
-<ul><li>An <b>internal service level</b> (often called an OLA, operational level agreement): "Requests for test accounts are done within one working day."</li><li>An <b>API contract:</b> what the one side sends and the other side gets, written so that a machine can check it (Lesson 13.6).</li><li>A <b>handover agreement:</b> what has to be there before the other team takes over.</li></ul>
+<ul><li>An <b>internal service level</b> (often called an OLA, operational level agreement): "Requests for test accounts are done within one working day."</li><li>An <b>API contract:</b> what the one side sends and the other side gets, written so that a machine can check it (Lesson 10.4).</li><li>A <b>handover agreement:</b> what has to be there before the other team takes over.</li></ul>
 <p>They aren't contracts for a court. They're promises between people who eat in the same kitchen.</p>
 `
     },

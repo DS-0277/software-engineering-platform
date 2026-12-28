@@ -13,7 +13,7 @@ window.LESSONS.push({
     {
       heading: 'What it\'s good for',
       html: `
-<ul><li><b>Finding gaps:</b> "Here are my requirements. Which questions would a tester ask? Which cases are missing?" It's very good at that, because the usual gaps are the same everywhere</li><li><b>Changing sides:</b> "You're Mrs. Yilmaz, 67, with an old phone. What don't you understand on this page?" For ideas. It doesn't replace the real Mrs. Yilmaz</li><li><b>Drafts:</b> three versions of a sentence, a sketch of a page, a first table for the database</li><li><b>Speaking against you:</b> "Give me the three strongest arguments against my choice"</li></ul>
+<ul><li><b>Finding gaps:</b> "Here are my requirements. Which questions would a tester ask? Which cases are missing?" It's very good at that, because the usual gaps are the same everywhere</li><li><b>Changing sides:</b> "You're Mrs. Yilmaz, 64, with an old phone. What don't you understand on this page?" For ideas. It doesn't replace the real Mrs. Yilmaz</li><li><b>Drafts:</b> three versions of a sentence, a sketch of a page, a first table for the database</li><li><b>Speaking against you:</b> "Give me the three strongest arguments against my choice"</li></ul>
 `
     },
     {

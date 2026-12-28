@@ -15,7 +15,7 @@ window.LESSONS.push({
       heading: 'Does adding machines help?',
       html: `
 <p><b>Scalability testing</b> asks: what happens if you give it more? With <b>one</b> machine it manages 100 requests a second. With two: 200? Usually less, 180. With eight: perhaps 260. Then something that all of them share holds them up: nearly always the database.</p>
-<ul><li><b>Larger</b> (scale up): one stronger machine. Simple, but there's an end to it.</li><li><b>More</b> (scale out): several next to each other. Needs a program that doesn't remember anything itself (Lesson 10.5).</li></ul>
+<ul><li><b>Larger</b> (scale up): one stronger machine. Simple, but there's an end to it.</li><li><b>More</b> (scale out): several next to each other. Needs a program that doesn't remember anything itself (Lesson 10.3).</li></ul>
 <p>So measure with 1, 2 and 4 machines. If the line bends early, more machines are money thrown away.</p>
 `,
       tip: 'Look at memory after 1 hour, 8 hours and 24 hours. One number says nothing. Three show a direction.'

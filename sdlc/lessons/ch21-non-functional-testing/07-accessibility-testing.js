@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'A tool finds a third',
       html: `
-<p>In Lesson 9.6 you built for everybody. Now you check it. The rules are called <b>WCAG 2.2</b>, level AA, and in the EU many digital offers have had to keep to such rules by law since June 2025.</p>
+<p>In Lesson 9.3 you built for everybody. Now you check it. The rules are called <b>WCAG 2.2</b>, level AA, and in the EU many digital offers have had to keep to such rules by law since June 2025.</p>
 <p>Tools (axe, Lighthouse, WAVE) find a good part of it in seconds: missing labels, too little contrast, images without a description. <b>The larger part they don't find.</b> They can see that there's a description, but not that it says "IMG_4471.jpg".</p>
 <p>So both: <b>the tool in the pipeline, and a person with a keyboard.</b></p>
 `

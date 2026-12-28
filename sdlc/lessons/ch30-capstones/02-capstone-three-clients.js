@@ -13,7 +13,7 @@ window.LESSONS.push({
     {
       heading: 'Before you begin',
       html: `
-<p>For each client, answer the five questions from Lesson 3.1 yourself first, and only then look at the tables. Whoever starts with the tables sees only what's in them.</p>
+<p>For each client, write down the musts yourself first (Lesson 3.2), and only then look at the tables. Whoever starts with the tables sees only what's in them.</p>
 `,
       tip: 'Write down your first feeling before you calculate. If the result is different, that\'s the most interesting moment: did you forget a need, or did you only have a favourite?'
     }

@@ -103,7 +103,7 @@ ask: Please don't start anything new in between for four weeks, and tell your co
   ],
   quiz: [
     { q: 'A change takes 38 days, 3 of them are work. Where do you begin?', options: ['With faster typing', 'With the waiting', 'With overtime'], answer: 1, explain: '35 of 38 days are waiting.' },
-    { q: 'What does a limit for open tickets do?', options: ['Fewer at once, so each one is finished sooner', 'Fewer tickets get finished', 'It makes people work faster'], answer: 0, explain: 'Little\'s law, Lesson 27.3.' },
+    { q: 'What does a limit for open tickets do?', options: ['Fewer at once, so each one is finished sooner', 'Fewer tickets get finished', 'It makes people work faster'], answer: 0, explain: 'Little\'s law, Lesson 27.1.' },
     { q: 'Why do you ask what an annoying meeting was once for?', options: ['Out of politeness', 'To gain time', 'Because there\'s a real concern behind it, which has to be met in some other way'], answer: 2, explain: 'Otherwise it comes back, under a new name.' }
   ],
   project:

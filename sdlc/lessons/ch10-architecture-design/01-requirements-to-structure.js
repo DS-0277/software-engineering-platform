@@ -21,7 +21,7 @@ window.LESSONS.push({
     {
       heading: 'The way from there',
       html: `
-<ol><li>Three to five drivers, in one sentence each</li><li>A first rough shape (Lesson 10.2)</li><li>For each driver: <b>how does the shape answer it?</b></li><li>The riskiest part first, as a small trial (Lesson 3.6)</li></ol>
+<ol><li>Three to five drivers, in one sentence each</li><li>A first rough shape (Lesson 10.2)</li><li>For each driver: <b>how does the shape answer it?</b></li><li>The riskiest part first, as a small trial (Lesson 3.9)</li></ol>
 `,
       tip: 'Write the drivers above every diagram. If somebody suggests a new part, point at them: "Which one of these needs it?"'
     }

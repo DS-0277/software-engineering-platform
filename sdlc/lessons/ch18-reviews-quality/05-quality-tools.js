@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'What they can do',
       html: `
-<ul><li><b>Static analysis</b> (SonarQube, CodeQL, Semgrep): reads code without running it, and looks for patterns of faults and holes. CodeQL follows the data: does something from outside get into a database query unchecked?</li><li><b>Coverage:</b> which lines are run by tests? Good for finding <b>forgotten places</b>. Bad as a goal: with 100%, tests can still check nothing.</li><li><b>Updates of packages</b> (Dependabot, Renovate): suggest every new version as a small change.</li><li><b>Review by an AI:</b> reads the change, asks questions, finds quite a lot. And also claims things that aren't true. A good first reader, but not the second pair of eyes. A person stays responsible (Lesson 28.3).</li></ul>
+<ul><li><b>Static analysis</b> (SonarQube, CodeQL, Semgrep): reads code without running it, and looks for patterns of faults and holes. CodeQL follows the data: does something from outside get into a database query unchecked?</li><li><b>Coverage:</b> which lines are run by tests? Good for finding <b>forgotten places</b>. Bad as a goal: with 100%, tests can still check nothing.</li><li><b>Updates of packages</b> (Dependabot, Renovate): suggest every new version as a small change.</li><li><b>Review by an AI:</b> reads the change, asks questions, finds quite a lot. And also claims things that aren't true. A good first reader, but not the second pair of eyes. A person stays responsible (Lesson 28.5).</li></ul>
 `
     },
     {
