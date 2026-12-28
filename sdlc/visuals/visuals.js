@@ -188,8 +188,17 @@
   v('penetration-fuzz', 'Somebody tries to get in', 'agreed-attack', 'The agreed attack', 'Rosa has ordered a penetration test. You\'re the contact person on Little Oak\'s side.');
   v('usability-testing', 'It works. But can they do it?', 'where-lost', 'Where did they get lost?', 'Mr. Okafor, 81, is testing the app. You\'re sitting beside him. Keep quiet at the right moment.');
   v('accessibility-testing', 'A tool finds a third', 'six-customers', 'Six customers', 'Six people try to book. For each of them, decide which check would have found the problem.');
-  v('compatibility-testing', 'Two hundred combinations', 'twelve-of-two-hundred', 'Choose twelve of two hundred', '16 devices, seven places. Cover as many customers as possible, and forget nobody important.');
+  v('compatibility-testing', 'Two hundred combinations', 'twelve-of-two-hundred', 'Choose seven of two hundred', '16 devices, seven places. Cover as many customers as possible, and forget nobody important.');
   v('reliability-testing', 'It will break. And then?', 'pull-the-plug-3d', 'Pull the plug', 'A server dies, the internet goes, the database is empty. Twice: once practised, once not.');
   v('beyond-features-tools', 'One tool for each worry', 'beyond-features', 'Stack chooser: beyond features', 'Before the plant fair: does Plant Clinic hold out with 300 visitors?');
   v('fix-plans', 'Which worry has no test?', 'worry-map', 'Worries and tests', 'Which kind of test answers which worry?');
+  // Chapter 22
+  v('contract-testing', 'The page is green, the phone app is green, together they\'re broken', 'plug-and-socket', 'The plug and the socket', 'One API, three programs that are plugged in. Change the socket and see who notices, and when.');
+  v('visual-regression-testing', 'The test is green, and the button is underneath the footer', 'what-moved', 'Spot what moved', 'On the left yesterday, on the right today. Click everything on the right that has changed, and decide: is it a fault, or is it harmless?');
+  v('mutation-testing', '100% covered, nothing checked', 'which-mutants-survive', 'Which mutants survive?', 'The rule is right, coverage is 100%, and still all five mutants survive. Write tests that catch them. You can\'t touch the rule.');
+  v('monkey-testing', 'The most patient tester of all', 'let-the-monkey-loose', 'Let the monkey loose', 'It taps on Plant Clinic at random. Choose how it\'s allowed to, and find both crashes.');
+  v('chaos-engineering', 'Better on Tuesday than on Saturday', 'switch-one-thing-off', 'Switch one thing off', 'Break one part of Plant Clinic, for a few customers or for all of them. What happens to the bookings?');
+  v('ai-assisted-testing', 'What it does well, and what it doesn\'t', 'keep-fix-delete', 'Keep, fix or delete?', 'An assistant has written ten tests for the refund rule: all the money back up to 24 hours before, nothing afterwards. All ten are green. Which ones are worth something?');
+  v('choose-special-tests', 'Begin with the worry, not with the tool', 'special-tests', 'Stack chooser: specialised testing', 'It\'s 20 April. There are eight days for testing left, and time for exactly one more kind. Look at what has slipped through.');
+  v('go-or-no-go', 'Tests don\'t decide', 'the-release-meeting', 'The release meeting', 'It\'s 29 April, and there are eleven open points and three days for repairs. What must be done before 3 May?');
 })();

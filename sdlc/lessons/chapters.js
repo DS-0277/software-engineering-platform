@@ -127,5 +127,11 @@ window.CHAPTERS = [
     title: 'Non-functional testing',
     summary: 'How well does it do it? Speed, load, long runs, security, use, accessibility, devices and reliability.',
     lessons: ['performance-testing', 'load-stress-spike', 'endurance-scalability', 'security-testing', 'penetration-fuzz', 'usability-testing', 'accessibility-testing', 'compatibility-testing', 'reliability-testing', 'beyond-features-tools', 'fix-plans']
+  },
+  {
+    id: 'special-testing',
+    title: 'Specialised and AI-assisted testing',
+    summary: 'Plugs and sockets, pictures, mutants, monkeys and pulled cables. And what AI can really do for your tests.',
+    lessons: ['contract-testing', 'visual-regression-testing', 'mutation-testing', 'monkey-testing', 'chaos-engineering', 'ai-assisted-testing', 'choose-special-tests', 'go-or-no-go']
   }
 ];

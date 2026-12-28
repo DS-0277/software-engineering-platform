@@ -77,6 +77,10 @@
   ask(21, 'Which test finds a memory leak most reliably?', ['Unit test', 'Endurance test over many hours', 'Usability test', 'Smoke test'], 1, 'What creeps needs time.');
   ask(21, 'Ada is signed in, changes a number in the address, and sees Karim\'s photo. What was missing?', ['A longer password', 'A faster server', 'A check on the server whether the photo belongs to her', 'A hidden button'], 2, 'Broken access control, place 1 of the OWASP Top 10 of 2025.');
   ask(21, 'The backup has said "successful" every night for two years. What do you know?', ['That everything is safe', 'That a file was written, and nothing more', 'That the data are correct', 'How long a restore takes'], 1, 'Only a restore on an empty machine proves it.');
+  ask(22, 'The API renames a field, all tests on both sides are green, and old phones break. What would have shown it?', ['A load test', 'A contract test', 'A spelling check', 'A usability test'], 1, 'It checks that both sides still agree.');
+  ask(22, 'Coverage is 100%, but a wrong refund wasn\'t noticed. Which method would have shown the gap?', ['Mutation testing', 'Monkey testing', 'Comparing pictures', 'A smoke test'], 0, 'It breaks the code on purpose and looks at whether a test notices.');
+  ask(22, 'An AI assistant has written 14 tests from the code. All are green. What do you do?', ['Merge them', 'Delete them all', 'Compare them with the agreed rule, and break the code once to see whether they notice', 'Ask for 14 more'], 2, 'Tests made from the code repeat its faults.');
+  ask(22, 'One day before the start, a fault is found that only affects vouchers. What\'s usually the best way?', ['Say nothing', 'Repair it at night and publish it untested', 'Postpone everything by a month', 'Switch vouchers off, start, and tell the client openly'], 3, 'Go with a condition: small damage, honest information.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
