@@ -62,6 +62,9 @@
   ask(17, 'Which change is refactoring?', ['A new rule for discounts', 'A repaired bug', 'A long function is divided into four, and the result stays the same', 'A new page'], 2, 'Other structure, same behaviour.');
   ask(17, 'A newly written test passes at once, although the function doesn\'t exist yet. What does that mean?', ['You were lucky', 'The function isn\'t needed', 'The test isn\'t testing what you think', 'All is well'], 2, 'A new test must be able to fail.');
   ask(17, 'The rule for free cancelling differs between app and web page. What\'s the real cause?', ['The app is older', 'The rule exists twice', 'The customers', 'The internet connection'], 1, 'Rules are built once and used by all doors.');
+  ask(18, 'What is the most useful size for a change in a review?', ['2,000 lines, so that it\'s worth it', 'Under about 200 lines, with one topic', 'It makes no difference', 'One file a week'], 1, 'After a few hundred lines, reviewers hardly find anything.');
+  ask(18, 'The pipeline takes 50 minutes. What happens after a while?', ['People become more patient', 'Changes are collected and get larger, or people go around it', 'Quality rises', 'Nothing'], 1, 'Fast checks first, slow ones in parallel, about ten minutes in total.');
+  ask(18, 'Which finding belongs in a review and can\'t be found by a tool?', ['Wrong indentation', 'An unused variable', 'A package with a known hole', 'The rule doesn\'t match what was agreed with the client'], 3, 'Machines know the code, people know the agreement.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

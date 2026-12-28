@@ -33,3 +33,4 @@
 .mw-r button { text-align: left; border: 1px solid #cdb893; border-left: 5px solid var(--c); border-radius: 9px; background: #fdf6e6; padding: 8px 10px; font: 600 13.5px inherit; font-family: inherit; color: #3a2a1e; cursor: pointer; }
 .mw-r button small { display: block; font-weight: 400; color: #a83422; margin-top: 2px; }
 .bn-t td { white-space: normal; min-width: 70px; }
+.bn-code { margin: 8px 0 12px; padding: 12px 14px; border-radius: 10px; background: #2f2620; color: #f0e4cc; font: 500 14px/1.55 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; } .bn-code code { background: none; color: inherit; padding: 0; font: inherit; white-space: pre; }

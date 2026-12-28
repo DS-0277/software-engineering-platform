@@ -149,4 +149,12 @@
   v('refactoring', 'The tidy-up that nobody notices', 'five-safe-steps', 'Five safe steps', 'Three functions that grew over time. The tests are green, and they should stay green after each step.');
   v('working-together', 'Nobody has to do it alone', 'stuck-since-tuesday', 'Stuck since Tuesday', 'It\'s your second week. The phone app uploads photos upside down, and you can\'t find out why.');
   v('coding-tools', 'The tools on the bench', 'coding-tools', 'Stack chooser: coding', 'Format and check the TypeScript code of Plant Clinic. For the web, phone, desk and API.');
+  // Chapter 18
+  v('why-review', 'Four eyes', 'which-comment-helps', 'Which comment helps?', 'Six places in Jonas\'s change. What would you write?');
+  v('asking-review', 'Make it easy for the other person', 'split-a-change', 'Split a huge change', '1,400 lines, five topics. In which pieces does it go to the review?');
+  v('giving-review', 'From top to bottom', 'review-this-change', 'Review this change', 'Jonas has built "customer cancels a visit". It\'s green. Would you let it through?');
+  v('automatic-checks', 'Gates that never get tired', 'add-a-gate', 'Add a gate', 'The pipeline of Little Oak has only two jobs. Send eight changes through, then add gates.');
+  v('quality-tools', 'What they can do', 'coverage-trap', 'The coverage trap', 'The boss wants 100%. Try four ways of getting there, and look at what they find.');
+  v('quality-tools', 'What they can do', 'quality-tools', 'Stack chooser: quality', 'Fern & Field have had a security check done. The findings: a query to the database built from pieces of text, and a link that anybody could change.');
+  v('fix-reviews', 'Five green changes', 'review-map', 'Where the faults hide', 'A map for reviewers: eight places where you should always look.');
 })();

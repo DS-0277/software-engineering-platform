@@ -103,5 +103,11 @@ window.CHAPTERS = [
     title: 'Writing the code as a team',
     summary: 'From ticket to change: readable code, errors, outside services, three platforms, tests, refactoring and asking for help.',
     lessons: ['ticket-to-change', 'readable-code', 'errors', 'outside-services-code', 'three-platforms', 'tests-while-coding', 'refactoring', 'working-together', 'coding-tools']
+  },
+  {
+    id: 'reviews-quality',
+    title: 'Reviews and code quality',
+    summary: 'What a review is for, how to ask for one and give one, what machines can check, and five changes that shouldn\'t be merged.',
+    lessons: ['why-review', 'asking-review', 'giving-review', 'automatic-checks', 'quality-tools', 'fix-reviews']
   }
 ];
