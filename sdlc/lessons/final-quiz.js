@@ -52,6 +52,9 @@
   ask(14, 'What do you never leave to a service for signing in?', ['Checking the passkey', 'Sending the code', 'Who may do what in your system', 'The form'], 2, 'Those are your own rules.');
   ask(14, 'What do you do when a webhook arrives twice?', ['Recognise the number, and do nothing the second time', 'Process both', 'Switch off webhooks', 'Complain to the supplier'], 0, 'Sending again is normal. It\'s safer than sending too little.');
   ask(14, 'Before you change to the successor of an AI model, you ...', ['trust the announcement', 'run your own collection of examples through it and compare', 'wait until the old one is switched off', 'delete the collection'], 1, '"Better on average" doesn\'t mean "better for ferns".');
+  ask(15, 'What\'s the first question when somebody recommends a stack to you?', ['"What does it cost?"', '"For whom, for what and for how long is it good?"', '"How new is it?"', '"Who else uses it?"'], 1, 'Five teams, five answers.');
+  ask(15, 'When is low-code a good choice?', ['For the product a company lives from', 'For small internal tools, and for finding out quickly whether somebody wants something', 'For programs that work with special devices', 'Never'], 1, 'Ask for the one special wish before you begin.');
+  ask(15, 'A colleague wants to rewrite an ugly module from the start. What comes first?', ['Choosing a new framework', 'Deleting the old one', 'Tests that hold on to what it can do today', 'A longer deadline'], 2, 'Then you can change it piece by piece without losing the odd cases.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

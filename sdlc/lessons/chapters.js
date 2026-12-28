@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'Choosing hosting and outside services',
     summary: 'Where the system lives, which work others do for you, and how you connect all of it without being at anybody\'s mercy.',
     lessons: ['where-it-runs', 'cloud-providers', 'sign-in', 'payments-messages-maps', 'planning-integrations', 'adding-ai', 'clinic-hosting']
+  },
+  {
+    id: 'whole-stacks',
+    title: 'Whole stacks side by side',
+    summary: 'All layers together: well-known combinations, fast ways with limits, five teams with five answers, and how to live with a stack, defend it and change it.',
+    lessons: ['known-combinations', 'low-code', 'five-teams', 'living-with-it', 'defending-your-choice', 'when-to-change']
   }
 ];

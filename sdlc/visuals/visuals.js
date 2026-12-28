@@ -124,4 +124,12 @@
   v('planning-integrations', 'Three rules that help against nearly everything', 'the-integration-map', 'The integration map', 'Who talks to whom, and in which way? Connect each partner with the way that fits, and each way with its safety net.');
   v('adding-ai', '"Can\'t the AI do that?"', 'name-that-plant', 'Name that plant', 'Choose a model and how sure it has to be before customers see its guess. Then look at 300 photos a week.');
   v('clinic-hosting', 'The whole picture', 'the-monthly-bill', 'The monthly bill', 'How long does the $150 last? Work it out for one, three and ten times as many customers.');
+  // Chapter 15
+  v('known-combinations', 'Dishes with a name', 'eight-stacks-3d', 'Eight stacks', 'The same four layers, eight times. Then a tower in which every layer comes from somewhere else.');
+  v('low-code', 'From finished parts', 'when-does-it-hurt', 'When does it hurt?', 'Three ways, one product, three years. Move through time and look at the effort for each new wish.');
+  v('five-teams', 'The same table, five winners', 'brief-startup', 'Team 1: the start-up', 'Two people, both write TypeScript, money for five months. They\'d like to know whether anybody wants their app for shared gardens.');
+  v('five-teams', 'The most important sentence', 'five-answers', 'Five answers on one page', 'What each team needed, and what followed from it.');
+  v('living-with-it', 'Three years at once', 'three-years-later', 'Three years later: Plant Clinic', 'Choose one thing for each layer, then live through twelve quarters.');
+  v('defending-your-choice', 'A good decision can stand questions', 'hard-questions', 'The hard questions', 'Dr. Brandt advises Fern & Field and has been invited by Rosa. He has 30 years of experience and five questions.');
+  v('when-to-change', '"Let\'s write it all again!"', 'rewrite-or-repair', 'Rewrite or repair?', 'Four parts of an old system. Choose what\'s done with it, and look at the next two years.');
 })();
