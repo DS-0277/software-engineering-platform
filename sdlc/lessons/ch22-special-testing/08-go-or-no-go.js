@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'Tests don\'t decide',
       html: `
-<p>On 29 April, everybody's at the table. The tests don't say "go". They say what's known. People decide, and it should be the person who carries the risk: here, that's Rosa.</p>
+<p>On 27 April, everybody's at the table. The tests don't say "go". They say what's known. People decide, and it should be the person who carries the risk: here, that's Rosa.</p>
 <p>What she needs fits on one page:</p>
 <ul><li><b>What was tested</b>, and what wasn't</li><li><b>What's still open</b>, and what it means for people, not for the code</li><li><b>What we recommend</b>, and why</li><li><b>How we get back</b> if it goes wrong</li><li><b>Who's there</b> on the day</li></ul>
 <p>There are more than two answers: <i>go</i>, <i>go, but without phone payment</i>, <i>go for 50 customers first</i>, <i>not yet, because of this one thing, until Wednesday</i>.</p>
@@ -29,7 +29,7 @@ window.LESSONS.push({
       instructions: `<p>Write the page that Rosa needs for deciding.</p>`,
       kind: 'doc',
       title: 'Plant Clinic, first version: may it go live?',
-facts: '<b>State of 29 April</b><ul><li>24 risk tests: 23 passed. The one that failed: on very old phones (Android 11), the photo takes 20 seconds.</li><li>No open fault of severity 1 or 2. Five small ones, known to Rosa.</li><li>Not tested: more than 500 visitors at the same time.</li><li>Restoring the backup: 48 minutes. The way back to the old page: 4 minutes, tried on 27 April.</li><li>Kofi and Priya are there on 3 May from 8:00 to 18:00.</li></ul>',
+facts: '<b>State of 30 April</b><ul><li>24 risk tests: 23 passed. The one that failed: on very old phones (Android 11), the photo takes 20 seconds.</li><li>No open fault of severity 1 or 2. Five small ones, known to Rosa.</li><li>Not tested: more than 500 visitors at the same time.</li><li>Restoring the backup: 48 minutes. The way back to the old page: 4 minutes, tried on 29 April.</li><li>Kofi and Priya are there on 3 May from 8:00 to 18:00.</li></ul>',
 parts: [
   { id: 'say', label: '1. Our recommendation', hint: 'One sentence. Go, no-go, or go with a condition?', rows: 2, need: [[['go', 'recommend', 'live'], 'A clear recommendation'], [['3 May', 'May 3'], 'The date']] },
   { id: 'did', label: '2. What we tested', rows: 2, need: [[['23', '24'], 'The number of risk tests']] },
@@ -41,7 +41,7 @@ check: ['Rosa can decide without asking a developer', 'The bad news is just as e
       solution: `say: We recommend: go on 3 May, with a note for people with very old phones.
 did: 23 of the 24 risk tests passed, no serious fault is open, and Rosa knows the five small ones.
 not: We haven't tested more than 500 visitors at the same time. On old phones with Android 11, a photo takes 20 seconds. It arrives, but people have to be patient.
-back: We can go back to the old page in 4 minutes. We tried that on 27 April. Restoring all data takes 48 minutes.
+back: We can go back to the old page in 4 minutes. We tried that on 29 April. Restoring all data takes 48 minutes.
 who: Kofi and Priya are there from 8:00 to 18:00. Rosa decides.`
     },
     {

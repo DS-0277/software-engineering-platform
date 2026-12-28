@@ -3,7 +3,7 @@
   'use strict';
   var S = STUDIO, at = S.at;
   /* 22.1 */
-  var P = { api: at('t_rack', 3.0, -0.4, 'teal', 'API', ['The API', 'Answers questions from three programs.'], { s: 1.15 }), sock: at('t_socket', 1.5, 0.2, 'mustard', 'price', ['The socket', 'The shape of the answer: which fields, which kinds.'], { s: 1.25 }) };
+  var P = { api: at('t_rack', 3.0, -0.4, 'teal', 'API', ['The API', 'Answers questions from three programs.'], { s: 1.15 }), sock: at('t_socket', 1.5, 0.2, 'mustard', 'price', ['The socket', 'The shape of the answer: which fields, which kinds.'], { s: 1.35, ry: 1.0 }) };
   [['phone', 't_phone', 'rose', -1.1, 'phone app'], ['web', 't_window', 'lake', 0.2, 'web page'], ['desk', 't_monitor', 'moss', 1.6, 'front desk']].forEach(function (d) {
     P[d[0]] = at(d[1], -3.5, d[3], d[2], d[4], ['The ' + d[4], 'Needs: id, time' + (d[0] === 'desk' ? ' and name.' : ' and price.')], { s: d[0] === 'phone' ? 0.95 : 0.8 });
     P['p' + d[0]] = at('t_plug', -1.5, d[3] + 0.15, d[2], '', ['The plug of the ' + d[4], 'Fits only a certain socket.'], { s: 1.0 });
@@ -26,7 +26,7 @@
 
   /* 22.2 */
   KTLAB.custom('what-moved', function (box) {
-    var el = BENCH.el, seen = {}, now = null, C = {
+    var seen = {}, now = null, C = {
       date: ['no', 'It changes every day. Give the test a fixed date, and it\'ll never bother you again.'],
       pic: ['no', 'The photo of the day is a different one each day. Cover it with a grey box.'],
       green: ['no', 'Theo wanted it like that, it\'s in the ticket. Approve it, and this becomes the new baseline.'],
@@ -95,6 +95,6 @@
 
   /* 22.8 */
   var W = [['refund', 'Refunds are sometimes paid out twice', 1, 'must'], ['old', 'Photo takes 20 seconds on very old phones', 3, 'know'], ['photo', 'Whoever guesses the address sees other people\'s photos', 0.5, 'must'], ['typo', '"Fern & Feild" at the top of the start page', 0.1, 'cheap'], ['grey', 'A grey is a shade too light on the page "About us"', 0.5, 'later'], ['back', 'Nobody has tried the way back yet', 0.5, 'must'], ['mail', 'The reminder arrives at 3 in the morning', 1, 'later'], ['sort', 'The list can\'t be sorted by plant', 2, 'later'], ['key', 'Booking doesn\'t work with the keyboard alone', 0.5, 'must'], ['load', 'Not tested with more than 500 visitors', 1.5, 'know'], ['desk', 'The desk program is called "test-build" in the menu', 0.1, 'cheap']], byId = function (i) { return W.filter(function (w) { return w[0] === i; })[0]; }, days = function (on) { return Math.round(on.reduce(function (a, i) { return a + byId(i)[2]; }, 0) * 10) / 10; }, musts = W.filter(function (w) { return w[3] === 'must'; }), has = function (on) { return musts.every(function (w) { return on.indexOf(w[0]) >= 0; }); };
-  S.choose('the-release-meeting', { text: 'Three working days are left. Choose what will be done before 3 May. Everything else goes on Rosa\'s list, with a date.', items: W.map(function (w) { return [w[0], w[1] + ' (' + w[2] + (w[2] === 1 ? ' day)' : ' days)')]; }), goals: [['Whatever harms people, their money or their data is closed', has], ['And it all fits into three days, with the two tiny ones that everybody will see', function (on) { return has(on) && days(on) <= 3 && on.indexOf('typo') >= 0; }]], solve: ['refund', 'photo', 'back', 'key', 'typo', 'desk'],
+  S.choose('the-release-meeting', { text: 'Three working days are left. Choose what will be done before 3 May. Everything else goes on Rosa\'s list, with a date.', items: W.map(function (w) { return [w[0], w[1] + ' (' + w[2] + (w[2] === 1 ? ' day)' : ' days)')]; }), goals: [['Whatever harms people, their money or their data is closed', has], ['And it all fits into three days, with the two tiny ones that everybody will see', function (on) { return has(on) && days(on) <= 3 && on.indexOf('typo') >= 0 && on.indexOf('desk') >= 0; }]], solve: ['refund', 'photo', 'back', 'key', 'typo', 'desk'],
     show: function (on) { var d = days(on), ok = has(on), left = W.filter(function (w) { return on.indexOf(w[0]) < 0; }); return { cards: [['Days needed', d + ' of 3', d > 3 ? 'persimmon' : 'teal'], ['Stays open', left.length + ' points', 'lake']], list: [['Money: no refund goes out twice', on.indexOf('refund') >= 0], ['Data: nobody sees other people\'s photos', on.indexOf('photo') >= 0], ['People: everybody can book, also without a mouse', on.indexOf('key') >= 0], ['Safety: the way back has been tried', on.indexOf('back') >= 0]], tone: ok && d <= 3 ? 'good' : d > 3 ? 'bad' : '', say: d > 3 ? 'That\'s more than three days. Which of these would hurt nobody if it came a week later?' : ok ? '<b>Go on 3 May, with ' + left.length + ' open points that Rosa knows about.</b> The old phones and the 500 visitors are in the page for Rosa, so that she isn\'t surprised.' : 'Ask of each point: who gets hurt, and how badly? Not: how annoying is it?' }; } });
 })();

@@ -200,5 +200,5 @@
   v('chaos-engineering', 'Better on Tuesday than on Saturday', 'switch-one-thing-off', 'Switch one thing off', 'Break one part of Plant Clinic, for a few customers or for all of them. What happens to the bookings?');
   v('ai-assisted-testing', 'What it does well, and what it doesn\'t', 'keep-fix-delete', 'Keep, fix or delete?', 'An assistant has written ten tests for the refund rule: all the money back up to 24 hours before, nothing afterwards. All ten are green. Which ones are worth something?');
   v('choose-special-tests', 'Begin with the worry, not with the tool', 'special-tests', 'Stack chooser: specialised testing', 'It\'s 20 April. There are eight days for testing left, and time for exactly one more kind. Look at what has slipped through.');
-  v('go-or-no-go', 'Tests don\'t decide', 'the-release-meeting', 'The release meeting', 'It\'s 29 April, and there are eleven open points and three days for repairs. What must be done before 3 May?');
+  v('go-or-no-go', 'Tests don\'t decide', 'the-release-meeting', 'The release meeting', 'It\'s 27 April, and there are eleven open points and three days for repairs. What must be done before 3 May?');
 })();
