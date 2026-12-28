@@ -107,7 +107,13 @@ window.LIBRARY_SECTIONS = [
       }
     ] },
   { id: 'math', title: 'Mathematics & Science', blurb: 'The maths and science behind computing.', courses: [] },
-  { id: 'sdlc', title: 'Software Development Life Cycle (SDLC)', short: 'SDLC', blurb: 'How software goes from idea to release and beyond.', courses: [] },
+  { id: 'sdlc', title: 'Software Development Life Cycle (SDLC)', short: 'SDLC', blurb: 'How software goes from idea to release and beyond.', courses: [
+      {
+        id: 'sdlc', title: 'Software Development Life Cycle', badge: 'SL', color: 0x146b66,
+        blurb: 'From a problem to software that lasts, and how to choose the technology for each phase: analysis, design, implementation, testing, deployment and maintenance. With MVP and scope, proposals, fees, NDAs and every other agreement, stacks for web, iOS, Android, desktop and backend, every kind of testing, security, AI, and life cycles from banks to games. Practise in the page with a stack chooser, "three years later", a trace map, a code editor and a pipeline, and follow a small studio that builds a plant clinic. All 31 chapters ready, with 221 lessons, eight fix-it sets, five capstones, an interview room and a 100-question final exam.',
+        href: '../sdlc/index.html', ready: true
+      }
+    ] },
   { id: 'quantum', title: 'Quantum Computing', blurb: 'Qubits, gates and quantum algorithms.', courses: [] },
   { id: 'security', title: 'Cybersecurity', blurb: 'Protect systems, data and people.', courses: [] },
   { id: 'pm', title: 'Project Management', blurb: 'Plan work, lead teams and deliver on time.', courses: [

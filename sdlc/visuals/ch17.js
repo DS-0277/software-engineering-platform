@@ -1,0 +1,20 @@
+/* Chapter 17: writing the code as a team. */
+(function () {
+  'use strict';
+  var S = STUDIO, at = S.at, D = [['web', -3.0, 'rose', 'web page', 'Mrs. Yilmaz books here.'], ['pho', 0, 'teal', 'phone', 'With a camera and a train that drives into a tunnel.'], ['desk', 3.0, 'mustard', 'front desk', 'Keyboard, printer, sometimes no internet.']];
+  var A = { rule: at('t_book', 0, 2.3, 'persimmon', 'the rule: 24 hours', ['A rule', 'Cancelling is free until 24 hours before.'], { s: 1.0 }), paul: ['ben', { x: 4.1, z: 1.6, s: 1.0, tag: 'Paul', tone: 'moss', info: ['Paul', 'At the front desk.'] }], ann: ['ann', { x: -4.1, z: 1.7, s: 1.0, tag: 'a customer', tone: 'rose', info: ['A customer', 'Wants to cancel.'] }] };
+  D.forEach(function (d) { A[d[0]] = ['house', { x: d[1], z: -0.9, s: 0.85, tint: d[2], tone: d[2], tag: d[3], info: [d[3], d[4]] }]; A['b' + d[0]] = at('t_book', d[1] - 0.4, 1.0, 'persimmon', '', ['A copy of the rule', 'Has to be kept up to date by itself.'], { vis: 0, s: 0.75 }); A['l' + d[0]] = ['line', { a: 'rule', b: d[0], tint: d[2], vis: 0 }]; });
+  A.box = at('crate', 1.7, 1.3, 'lake', '', ['Outbox', 'Entries wait here until the internet is back.'], { vis: 0, s: 0.75 }); A.let = at('t_letter', 2.5, 1.2, 'lake', '', ['An entry', 'Written without internet.'], { vis: 0, s: 0.8 });
+  var three = function (o) { return { bweb: o, bpho: o, bdesk: o }; }, lines = function (v) { return { lweb: { vis: v }, lpho: { vis: v }, ldesk: { vis: v } }; };
+  KT3D.lab('three-front-doors-3d', { set: 'town', view: { dist: 11, pitch: 0.38, y: 0.7, z: 0.6 }, actors: A, scenes: [
+    { tab: 'One store room', start: ['Three doors, one house', 'The rule lies in the middle. All three doors look there.'], set: lines(1), steps: [
+      { t: 'All ask the same rule', p: '"Is cancelling still free?" Three doors, one answer.', do: { rule: { hop: 0.3, idle: 'nod' }, web: { hop: 0.1 }, pho: { hop: 0.1 }, desk: { hop: 0.1 } } },
+      { t: 'Rosa changes the rule', p: '"Now until 12 hours before." One place, one test, one change.', do: { rule: { tag: 'the rule: 12 hours', tone: 'teal', tint: 'teal', hop: 0.4 } } },
+      { t: 'But each door is itself', p: 'The desk prints labels, the phone takes photos, the web page works on an old phone. That\'s not in the store room.', do: { web: { tag: 'large text' }, pho: { tag: 'camera' }, desk: { tag: 'printer, F-keys' }, paul: { idle: 'nod' } } },
+      { t: 'The internet is gone', p: 'Paul carries on working. His entries wait in the outbox.', do: { ldesk: { tint: 'red' }, box: { vis: 1, tag: 'outbox', tone: 'lake' }, let: { vis: 1, x: 1.7, y: 0.7, z: 1.3, hop: 0.4 } } },
+      { t: 'And back again', p: 'The outbox is emptied, one after the other. Nobody had to write anything twice.', do: { ldesk: { tint: 'mustard' }, let: { x: 0.2, y: 0, z: 1.6, hop: 0.8 }, box: { tag: 'empty' } } }] },
+    { tab: 'Three store rooms', start: ['Everybody has their own copy', 'It was faster like that at the start.'], set: Object.assign({ rule: { vis: 0, tag: '' } }, three({ vis: 1 })), steps: [
+      { t: 'Three copies of the rule', p: 'Web in TypeScript, phone copied in March, front desk written from memory.', do: { bweb: { tag: '24 hours', hop: 0.3 }, bpho: { tag: '24 hours', hop: 0.3 }, bdesk: { tag: 'one day', hop: 0.3 } } },
+      { t: 'Rosa changes the rule', p: 'The web page is updated at once. For the phone, there\'s a ticket. Nobody thinks of the desk.', do: { bweb: { tag: '12 hours', tint: 'teal', tone: 'teal' }, bpho: { idle: 'nod' } } },
+      { t: 'A customer cancels', p: '14 hours before. The web page says: free. Paul\'s program says: $25.', do: { ann: { x: 2.0, z: 2.0, hop: 0.2, idle: 'shake' }, paul: { idle: 'shake' }, desk: { tint: 'red', idle: 'shake', tag: '$25, please', tone: 'red' } }, pop: ['red', 'Flow broken: one rule, three answers', 'Nobody made a mistake in the calculation. The rule simply existed three times, and only one copy was changed. Rules, contract and texts are built once.', 0, 'Build one store room'] }] }] });
+})();
