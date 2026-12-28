@@ -55,5 +55,17 @@ window.CHAPTERS = [
     title: 'Interface design, for developers',
     summary: 'Enough design to work well with a designer, and to do without one when you have to: drawing at the right moment, the screens that everybody forgets, designing for everybody, and testing with five people.',
     lessons: ['sketch-wireframe-prototype', 'screens-and-structure', 'for-everyone', 'five-people', 'handover-and-tools']
+  },
+  {
+    id: 'architecture-design',
+    title: 'Architecture and detailed design',
+    summary: 'The big decisions about the shape of a system: which needs shape it, one application or many, contracts between the parts, data, walls between modules, and finding trouble while it\'s still a drawing.',
+    lessons: ['requirements-to-structure', 'one-or-many', 'grow-change-safe', 'api-first', 'designing-data', 'detailed-design', 'design-review', 'design-api-tools']
+  },
+  {
+    id: 'front-end-stack',
+    title: 'Choosing the user-facing stack',
+    summary: 'What people see and touch: whether you need a web page, a phone app, a desktop program or several, and with what you build them.',
+    lessons: ['web-phone-desktop', 'who-builds-the-page', 'web-frameworks', 'ios-android-shared', 'windows-mac-linux', 'styling-state-build', 'clinic-front-ends']
   }
 ];

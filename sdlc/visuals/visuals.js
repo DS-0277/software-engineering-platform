@@ -81,4 +81,23 @@
   v('for-everyone', 'Who are we talking about?', 'without-a-mouse', 'Use it without a mouse', 'Put your mouse aside. Use only the Tab key, Enter and Space, and try to book a visit. Then repair the page.');
   v('five-people', 'You can\'t see your own maze', 'watch-and-note', 'Watch and note', 'Mrs. Yilmaz from the shop tries out your drawing. You sit beside her. The hardest thing: keep quiet.');
   v('handover-and-tools', 'Begin with somebody else\'s box', 'choose-design-tool', 'Choose a design tool', 'Little Oak needs one tool for the next years. Rule out, weigh, choose.');
+  // Chapter 10
+  v('requirements-to-structure', 'What is architecture?', 'three-that-matter', 'The three that matter', 'Ten requirements for Plant Clinic. Click the three that change the structure of the whole system.');
+  v('one-or-many', 'A house or a village', 'house-or-village-3d', 'One house or a village', 'The same Plant Clinic, built twice. Look at what a single booking has to go through.');
+  v('grow-change-safe', 'Three wishes, one budget', 'three-dials', 'Turn three dials', 'You have 80 days of work. How much goes into growth, change and security? Then watch what the year brings.');
+  v('api-first', 'What a good contract says', 'agree-the-contract', 'Agree the contract', 'The app and the server have been built from memory. Write the contract that both keep to, and repair both sides.');
+  v('designing-data', 'Data outlive programs', 'model-a-visit', 'Model a visit', 'Fourteen pieces of information. Which table does each one belong to?');
+  v('detailed-design', 'Walls inside the house', 'move-the-wall', 'Move the wall', 'Nine pieces, three rooms. Click a piece to carry it into the next room, until few calls go through the walls.');
+  v('design-review', 'The cheapest mistakes', 'the-review', 'The review', 'Priya has designed how the front desk works without internet. You lead the review. Bring the worst mistake to light without hurting anybody.');
+  v('design-api-tools', 'The most important question: where does the drawing live?', 'choose-diagram-tool', 'A tool for the drawings that stay', 'Weigh five ways. The drawings should still be right in two years.');
+  // Chapter 11
+  v('web-phone-desktop', 'Not "what\'s modern?" but "where are they?"', 'where-are-they', 'Where are the customers?', 'Turn the dials for four products. Which surfaces pay off?');
+  v('who-builds-the-page', 'Somebody has to put the page together', 'page-kitchen-3d', 'Who builds the page?', 'The same page, put together in three places. Watch when Mrs. Yilmaz sees something.');
+  v('web-frameworks', 'Seven honest portraits', 'choose-web', 'Choose the web framework', 'Plant Clinic, for the web page. Rule out, weigh and give a reason.');
+  v('ios-android-shared', 'Two phones, one budget', 'same-screen-5-ways', 'The same screen, five ways', 'What does one person need for one new screen on both phones? Change the team and the wish.');
+  v('ios-android-shared', 'What decides', 'choose-mobile', 'Choose the way to the phone', 'The Plant Clinic app: photo, answer, booking, reminder. Two developers who know TypeScript.');
+  v('windows-mac-linux', 'The forgotten third', 'weigh-the-desktops', 'On Paul\'s old computer', '4 GB of memory, a printer, no internet at times. Put seven programs on it, one after the other.');
+  v('windows-mac-linux', 'The forgotten third', 'choose-desktop', 'Choose the front desk', 'Two are left from Lesson 3.4. Now decide, with weights that fit Paul\'s computer.');
+  v('styling-state-build', 'A framework doesn\'t come alone', 'in-the-box', 'What comes in the box?', 'Three frameworks, eight questions. Which answers are included, and which ones do you have to choose yourself?');
+  v('clinic-front-ends', 'Three surfaces, one way of thinking', 'decision-one', 'Decision one', 'Write the decision record for the front ends. In a year, somebody who wasn\'t there will read it.');
 })();
