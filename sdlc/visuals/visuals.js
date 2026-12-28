@@ -260,4 +260,10 @@
   v('capstone-inherited-system', 'The call', 'greta-first-week', 'Your first week at Greta\'s', 'Ten things you could do. You have time for five before 1 April.');
   v('capstone-slow-team', '"They\'re just slow"', 'redesign-the-workflow', 'Redesign the workflow', 'Four levers. Which ones really make it quicker, and which only make people tired?');
   v('capstone-your-product', 'Now it\'s yours', 'seven-pages', 'Seven pages', 'The folder that you\'ll have at the end, and which chapter helps with which page.');
+  // Chapter 31
+  v('concept-questions', 'Three sentences are enough', 'question-deck', 'Question deck', '30 questions that come up often. Say your answer aloud first, then turn the card over, and be honest.');
+  v('stack-interview', 'The question\'s a trap, and a present', 'interview-room', 'Interview room', 'Ms. Brandt and Mr. Silva are sitting opposite you. A company that rents out construction machines. You\'ve got ten minutes.');
+  v('how-my-team-works', 'What they really want to know', 'your-journey', 'Your journey', 'Tell about one change, from the wish to the customers. If you don\'t have a team yet: take your project from Chapter 30.');
+  v('portfolio', 'What gets looked at', 'one-good-repository', 'One good repository', 'What it contains, and what a reader learns from each part in ten seconds.');
+  v('review-and-final-exam', 'You\'ve come a long way', 'exam-warm-up', 'Warm up for the exam', 'Eight questions that go across several phases. Situations, like in real life.');
 })();

@@ -181,5 +181,11 @@ window.CHAPTERS = [
     title: 'Capstone projects',
     summary: 'Five larger projects. The first with a story you know, the last with your own.',
     lessons: ['capstone-plant-clinic', 'capstone-three-clients', 'capstone-inherited-system', 'capstone-slow-team', 'capstone-your-product']
+  },
+  {
+    id: 'interview-and-exam',
+    title: 'Interview prep and final exam',
+    summary: 'Explaining what you know: in an interview, on a page, and in 100 questions.',
+    lessons: ['concept-questions', 'stack-interview', 'how-my-team-works', 'portfolio', 'review-and-final-exam']
   }
 ];
