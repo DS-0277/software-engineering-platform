@@ -93,6 +93,9 @@
   ask(25, 'You have to change old code without tests. What comes first?', ['A new design', 'Deleting it', 'Tests that record what it does today', 'A meeting'], 2, 'A fence first, then the change.');
   ask(25, 'Which debt do you pay back first?', ['The ugliest one', 'The oldest one', 'The one that Jonas is most annoyed about', 'The one that costs time again and again, because everybody has to go through there'], 3, 'Interest counts, not looks.');
   ask(25, 'What\'s the advantage of moving part by part behind a door?', ['After every part, everything runs, and you could stop', 'It needs no tests', 'It\'s always quicker', 'The old system can be switched off on the first day'], 0, 'No big day on which everything has to work at once.');
+  ask(26, 'Which question belongs in the design phase?', ['How do we find out who did it?', 'What could somebody do with this that we don\'t want?', 'Which scanner is the cheapest?', 'How do we apologise?'], 1, 'The threat model: one hour, one page.');
+  ask(26, 'What\'s the best answer to "Shall we store the birthday too?"', ['Yes, you never know', 'Yes, but encrypted', 'What for? If there\'s no clear purpose, no', 'Only for customers over 60'], 2, 'What you don\'t have can\'t be lost.');
+  ask(26, 'A key was uploaded to a public repository by mistake. What do you do first?', ['Block it at the service', 'Delete the commit', 'Tell nobody', 'Make the repository private'], 0, 'Robots are quicker than you are. The history can be tidied up afterwards.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

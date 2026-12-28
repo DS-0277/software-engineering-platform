@@ -225,4 +225,11 @@
   v('moving-stacks', '"Let\'s just rewrite it"', 'one-wall-at-a-time', 'One wall at a time', 'Omar\'s order program from 2014 gets a new home. Two ways, both begin on the same day.');
   v('retiring', 'An end is part of it', 'last-plan', 'The last plan', 'Write the plan for switching off Omar\'s order program.');
   v('fix-migrations', 'What always gets left behind', 'moving-checklist', 'Moving day', 'What has to be in the van, and in what order?');
+  // Chapter 26
+  v('not-a-final-step', '"Security will have a look at it at the end"', 'lock-in-every-room', 'A lock in every room', 'Walk through the six phases. What\'s the one thing that helps most in each room?');
+  v('think-like-an-attacker', 'Four questions', 'four-questions', 'Four questions', 'Take Plant Clinic\'s photo upload. You\'re the attacker for ten minutes, and then the builder.');
+  v('privacy-by-design', 'The safest drawer is an empty one', 'empty-the-drawer', 'Empty the drawer', 'Eleven fields in the form. Keep only what\'s needed for a purpose that you can name.');
+  v('safe-code', 'Never trust what comes from outside', 'close-the-hole', 'Close the hole', 'Four holes in one small file. The tests for normal use are green. Close the holes without breaking the normal use.');
+  v('security-rules', 'A law, a standard, a list: not the same thing', 'who-must-follow', 'Who must follow what?', 'From a hobby project to a hospital: what applies to whom?');
+  v('security-tools', 'Four places to look', 'security-tools-chooser', 'Stack chooser: security', 'Rosa\'s insurance company wants to know by the end of the month how Plant Clinic is checked. Kofi has two hours a month left for it.');
 })();

@@ -151,5 +151,11 @@ window.CHAPTERS = [
     title: 'Maintaining and changing',
     summary: 'The longest phase: understanding old code, changing it safely, keeping it young, and one day saying goodbye.',
     lessons: ['longest-phase', 'reading-old-code', 'changing-safely', 'technical-debt', 'keeping-current', 'moving-stacks', 'retiring', 'fix-migrations']
+  },
+  {
+    id: 'security-privacy',
+    title: 'Security and privacy in every phase',
+    summary: 'Not a check at the end, but a small habit in every room of the workshop.',
+    lessons: ['not-a-final-step', 'think-like-an-attacker', 'privacy-by-design', 'safe-code', 'security-rules', 'security-tools']
   }
 ];
