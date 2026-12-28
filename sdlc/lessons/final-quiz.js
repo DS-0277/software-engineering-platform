@@ -96,6 +96,9 @@
   ask(26, 'Which question belongs in the design phase?', ['How do we find out who did it?', 'What could somebody do with this that we don\'t want?', 'Which scanner is the cheapest?', 'How do we apologise?'], 1, 'The threat model: one hour, one page.');
   ask(26, 'What\'s the best answer to "Shall we store the birthday too?"', ['Yes, you never know', 'Yes, but encrypted', 'What for? If there\'s no clear purpose, no', 'Only for customers over 60'], 2, 'What you don\'t have can\'t be lost.');
   ask(26, 'A key was uploaded to a public repository by mistake. What do you do first?', ['Block it at the service', 'Delete the commit', 'Tell nobody', 'Make the repository private'], 0, 'Robots are quicker than you are. The history can be tidied up afterwards.');
+  ask(27, 'A ticket was worked on for 3 days and was on its way for 32. Where do you begin?', ['With faster typing', 'With the longest queue', 'With longer working days', 'With a new framework'], 1, '29 days of waiting. Whoever types twice as fast wins one and a half.');
+  ask(27, 'Mira would like to pay a bonus for each finished ticket. What will probably happen?', ['The customers will get more', 'Nothing will change', 'Tickets will get smaller and more numerous, and nobody will help anybody', 'The code will get better'], 2, 'Whatever\'s counted grows, and not always what you meant.');
+  ask(27, 'What\'s the best question in a review after an incident?', ['Who was it?', 'Why didn\'t you pay attention?', 'Who pays for it?', 'What made it look safe at the time?'], 3, 'That\'s how you find the gap that\'ll be there again tomorrow otherwise.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

@@ -232,4 +232,11 @@
   v('safe-code', 'Never trust what comes from outside', 'close-the-hole', 'Close the hole', 'Four holes in one small file. The tests for normal use are green. Close the holes without breaking the normal use.');
   v('security-rules', 'A law, a standard, a list: not the same thing', 'who-must-follow', 'Who must follow what?', 'From a hobby project to a hospital: what applies to whom?');
   v('security-tools', 'Four places to look', 'security-tools-chooser', 'Stack chooser: security', 'Rosa\'s insurance company wants to know by the end of the month how Plant Clinic is checked. Kofi has two hours a month left for it.');
+  // Chapter 27
+  v('where-work-waits', 'Follow one ticket', 'find-the-queue', 'Find the queue', 'One ticket\'s way, 32 days long. You may improve two things. Which ones bring it to the customers soonest?');
+  v('fast-and-stable', 'Not a choice between two things', 'read-three-teams', 'Read three teams', 'Three teams, five numbers each. What\'s the matter, and what would you advise?');
+  v('measures-that-backfire', 'The snakes of Delhi', 'careful-what-you-count', 'Be careful what you count', 'Mira wants numbers for the team. You help her. Four quarters lie ahead of you.');
+  v('finding-causes', 'What\'s in it', 'review-meeting', 'The review meeting', 'Tuesday, 1 June, 10:00. You lead the conversation about Saturday evening. Jonas is staring at the table.');
+  v('fit-the-process', 'Every rule was once a good idea', 'too-much-too-little', 'Too much, too little', 'Four teams, four ways of working. Who needs more process, who needs less?');
+  v('standards-maturity', 'A dictionary for the life cycle', 'when-they-help', 'When do they help?', 'Which standard for whom, and what does it cost?');
 })();

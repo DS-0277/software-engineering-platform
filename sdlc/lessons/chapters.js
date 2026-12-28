@@ -157,5 +157,11 @@ window.CHAPTERS = [
     title: 'Security and privacy in every phase',
     summary: 'Not a check at the end, but a small habit in every room of the workshop.',
     lessons: ['not-a-final-step', 'think-like-an-attacker', 'privacy-by-design', 'safe-code', 'security-rules', 'security-tools']
+  },
+  {
+    id: 'improving-workflow',
+    title: 'Measuring and improving the workflow',
+    summary: 'Where work waits, which numbers help, which ones harm, and how a team gets a little better every month.',
+    lessons: ['where-work-waits', 'fast-and-stable', 'measures-that-backfire', 'finding-causes', 'fit-the-process', 'standards-maturity']
   }
 ];
