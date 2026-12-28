@@ -8,6 +8,7 @@
  *   STUDIO.talk(name, spec)         BENCH.talk, with the best answer taken from the points (2)
  *   STUDIO.bench(name, cases)       BENCH.judge from short rows: [question, [[text, why], ...], number of the right one, more]
  *   STUDIO.states(name, spec)       a small state machine to click through
+ *   STUDIO.choose(name, spec)       pick as few cards as possible: { items: [[id, label]], text, goals: [[text, function (ids) {}]], show: function (ids) -> { cards, say, tone, list: [[text, done]] }, solve: [ids] }
  */
 (function () {
   'use strict';
@@ -34,6 +35,20 @@
       if (spec.goals) box.appendChild(goals); box.appendChild(row); box.appendChild(btns); box.appendChild(say); box.appendChild(log); draw();
     });
   }
+  function choose(name, spec) {
+    window.KTLAB.custom(name, function (box) {
+      var on = [], goals = el('ol', { class: 'bn-goals' }, spec.goals.map(function (g) { return el('li', { html: g[0] }); })), row = el('div', { class: 'ch-row', role: 'group', 'aria-label': 'Choose' }), cards = el('div', { class: 'bn-cards' }), list = el('ul', { class: 'ch-list' }), say = el('div', { class: 'bn-say', 'aria-live': 'polite' });
+      function draw() {
+        var r = spec.show(on); [].forEach.call(row.children, function (b, i) { var y = on.indexOf(spec.items[i][0]) >= 0; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
+        cards.replaceChildren.apply(cards, r.cards.map(function (c) { return el('div', { class: 'bn-card', style: '--c:' + (COL[c[2]] || COL.teal) }, [el('small', { text: c[0] }), el('b', { text: c[1] })]); }));
+        list.replaceChildren.apply(list, r.list.map(function (x) { return el('li', { class: x[1] ? 'ok' : '', html: x[0] }); })); say.className = 'bn-say ' + (r.tone || ''); say.innerHTML = r.say; spec.goals.forEach(function (g, i) { if (g[1](on)) goals.children[i].className = 'done'; });
+      }
+      spec.items.forEach(function (x) { row.appendChild(el('button', { type: 'button', class: 'dk-opt', text: x[1], onclick: function () { var k = on.indexOf(x[0]); if (k >= 0) on.splice(k, 1); else on.push(x[0]); draw(); } })); });
+      box.appendChild(goals); if (spec.text) box.appendChild(el('p', { html: spec.text })); box.appendChild(row); box.appendChild(cards); box.appendChild(say); box.appendChild(list);
+      box.appendChild(el('button', { type: 'button', class: 'btn small', text: 'Start again', onclick: function () { on = []; draw(); } })); draw();
+    });
+    (window.STUDIO.CHOICES = window.STUDIO.CHOICES || {})[name] = spec;
+  }
   var COL = { teal: '#146b66', persimmon: '#b04a1c', mustard: '#8f6207', lake: '#2f6791', rose: '#a34a61', moss: '#4d6b2b', plum: '#5c3559', grey: '#6b6258', red: '#a83422' };
-  window.STUDIO = { states: states, COL: COL, talk: talk, bench: bench, at: at, row: row, set: set, mix: mix, names: names, doors: { analysis: -5.55, design: -3.25, implementation: -0.95, testing: 1.35, deployment: 3.65, maintenance: 5.95 }, X: [-5.55, -3.25, -0.95, 1.35, 3.65, 5.95], F: [-4.9, -2.9, -0.85, 1.2, 3.2, 5.15], C: ['lake', 'plum', 'persimmon', 'mustard', 'teal', 'moss'], view: { dist: 14, pitch: 0.36, y: 0.95, z: 0.5 } };
+  window.STUDIO = { states: states, choose: choose, COL: COL, talk: talk, bench: bench, at: at, row: row, set: set, mix: mix, names: names, doors: { analysis: -5.55, design: -3.25, implementation: -0.95, testing: 1.35, deployment: 3.65, maintenance: 5.95 }, X: [-5.55, -3.25, -0.95, 1.35, 3.65, 5.95], F: [-4.9, -2.9, -0.85, 1.2, 3.2, 5.15], C: ['lake', 'plum', 'persimmon', 'mustard', 'teal', 'moss'], view: { dist: 14, pitch: 0.36, y: 0.95, z: 0.5 } };
 })();

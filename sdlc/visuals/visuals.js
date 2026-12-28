@@ -157,4 +157,16 @@
   v('quality-tools', 'What they can do', 'coverage-trap', 'The coverage trap', 'The boss wants 100%. Try four ways of getting there, and look at what they find.');
   v('quality-tools', 'What they can do', 'quality-tools', 'Stack chooser: quality', 'Fern & Field have had a security check done. The findings: a query to the database built from pieces of text, and a link that anybody could change.');
   v('fix-reviews', 'Five green changes', 'review-map', 'Where the faults hide', 'A map for reviewers: eight places where you should always look.');
+  // Chapter 19
+  v('what-testing-proves', 'Two questions that sound alike', 'right-thing-or-thing-right', 'Right thing or thing right?', 'Ten checks at Plant Clinic. Which question does each of them answer?');
+  v('map-of-testing', 'Dozens of names, three halls', 'testing-hall-3d', 'The testing hall', 'Walk through the three halls, and then watch one test that belongs to several.');
+  v('black-white-box', 'What do you know about the inside?', 'open-the-box-3d', 'Open the box', 'The same machine, first closed, then open. Each way finds something that the other one misses.');
+  v('good-values', 'Seven values instead of a thousand', 'ten-values', 'Ten values, not a thousand', 'Six developers have written the same rule, each with one fault. Choose as few values as possible that find all six.');
+  v('rules-states-pairs', 'States: which way is allowed?', 'fewest-tests', 'Fewest tests that cover it', '24 combinations of device, language, sign-in and network. Choose as few as possible, so that every pair occurs at least once.');
+  v('static-testing', 'Testing before there\'s a program', 'faults-on-paper', 'Six faults on paper', 'Nothing\'s been built yet. Find the six lines that would cost money later.');
+  v('behaviour-tests', 'A sentence that\'s also a test', 'sentence-to-test', 'From sentence to screen test', 'A tiny Cucumber. Rosa has added a sentence that has no step behind it yet.');
+  v('exploring', 'Looking for what nobody expected', 'thirty-minutes', 'Thirty minutes to break it', 'Elif gives you a mission: "Explore booking, looking for lost or double visits." The clock is running.');
+  v('test-plan', 'One page is enough', 'test-by-risk', 'Where to begin', 'Eight areas of Plant Clinic, 40 hours for testing. Spend them where it hurts most.');
+  v('test-plan', 'One page is enough', 'one-page-plan', 'One page', 'Write the test plan for the first version of Plant Clinic.');
+  v('test-tools', 'A tool for each layer', 'web-tests', 'Stack chooser: testing the web page', 'Plant Clinic\'s page: six important ways, tested in all browsers, on every change.');
 })();

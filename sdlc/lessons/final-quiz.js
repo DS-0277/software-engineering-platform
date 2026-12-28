@@ -65,6 +65,10 @@
   ask(18, 'What is the most useful size for a change in a review?', ['2,000 lines, so that it\'s worth it', 'Under about 200 lines, with one topic', 'It makes no difference', 'One file a week'], 1, 'After a few hundred lines, reviewers hardly find anything.');
   ask(18, 'The pipeline takes 50 minutes. What happens after a while?', ['People become more patient', 'Changes are collected and get larger, or people go around it', 'Quality rises', 'Nothing'], 1, 'Fast checks first, slow ones in parallel, about ten minutes in total.');
   ask(18, 'Which finding belongs in a review and can\'t be found by a tool?', ['Wrong indentation', 'An unused variable', 'A package with a known hole', 'The rule doesn\'t match what was agreed with the client'], 3, 'Machines know the code, people know the agreement.');
+  ask(19, '"Are we building the right thing?" What\'s the name of that question?', ['Verification', 'Validation', 'Regression', 'Compilation'], 1, 'Verification asks whether it\'s built right.');
+  ask(19, 'A rule applies from 18 to 65 years. Which values are the best choice?', ['20, 30, 40, 50, 60', '18 and 65', '17, 18, 65, 66, one from the middle, and an empty one', 'All numbers from 0 to 120'], 2, 'Edges from both sides, one per group, and something invalid.');
+  ask(19, 'Which fault can a white-box test never find?', ['A forgotten branch', 'A requirement that nobody built', 'A wrong calculation', 'An endless loop'], 1, 'For something that\'s missing, there\'s no line that could be run.');
+  ask(19, 'When is a round of testing finished?', ['When no more bugs exist', 'When the testers are tired', 'When the agreed exit conditions are met and the open points are known', 'After exactly two weeks'], 2, 'Nobody can promise "no more bugs".');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

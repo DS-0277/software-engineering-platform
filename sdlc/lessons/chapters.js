@@ -109,5 +109,11 @@ window.CHAPTERS = [
     title: 'Reviews and code quality',
     summary: 'What a review is for, how to ask for one and give one, what machines can check, and five changes that shouldn\'t be merged.',
     lessons: ['why-review', 'asking-review', 'giving-review', 'automatic-checks', 'quality-tools', 'fix-reviews']
+  },
+  {
+    id: 'planning-tests',
+    title: 'Planning and designing tests',
+    summary: 'What testing can prove, all kinds of testing on one map, good test values, tests without running anything, and one page for the plan.',
+    lessons: ['what-testing-proves', 'map-of-testing', 'black-white-box', 'good-values', 'rules-states-pairs', 'static-testing', 'behaviour-tests', 'exploring', 'test-plan', 'test-tools']
   }
 ];

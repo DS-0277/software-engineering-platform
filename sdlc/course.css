@@ -34,3 +34,6 @@
 .mw-r button small { display: block; font-weight: 400; color: #a83422; margin-top: 2px; }
 .bn-t td { white-space: normal; min-width: 70px; }
 .bn-code { margin: 8px 0 12px; padding: 12px 14px; border-radius: 10px; background: #2f2620; color: #f0e4cc; font: 500 14px/1.55 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; } .bn-code code { background: none; color: inherit; padding: 0; font: inherit; white-space: pre; }
+.ch-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; } .ch-row .dk-opt { width: auto; margin: 0; } .ch-row .dk-opt.on { background: #146b66; color: #f6ecd8; border-color: #146b66; }
+.ch-list { list-style: none; margin: 10px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 6px; } .ch-list li { background: #f0c4b0; border-radius: 8px; padding: 6px 10px; font-size: 14px; } .ch-list li.ok { background: #d9e4c2; }
+.kl > .btn.small { justify-self: start; width: auto; }
