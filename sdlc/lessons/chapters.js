@@ -115,5 +115,11 @@ window.CHAPTERS = [
     title: 'Planning and designing tests',
     summary: 'What testing can prove, all kinds of testing on one map, good test values, tests without running anything, and one page for the plan.',
     lessons: ['what-testing-proves', 'map-of-testing', 'black-white-box', 'good-values', 'rules-states-pairs', 'static-testing', 'behaviour-tests', 'exploring', 'test-plan', 'test-tools']
+  },
+  {
+    id: 'functional-testing',
+    title: 'Functional testing',
+    summary: 'Does it do what it should? From the smallest function to the client\'s signature, and what to do with the bugs you find.',
+    lessons: ['unit-testing', 'integration-testing', 'end-to-end', 'smoke-sanity', 'regression-testing', 'test-data', 'defect-management', 'acceptance-testing', 'healthy-mix', 'fix-tests']
   }
 ];

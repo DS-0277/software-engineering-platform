@@ -169,4 +169,15 @@
   v('test-plan', 'One page is enough', 'test-by-risk', 'Where to begin', 'Eight areas of Plant Clinic, 40 hours for testing. Spend them where it hurts most.');
   v('test-plan', 'One page is enough', 'one-page-plan', 'One page', 'Write the test plan for the first version of Plant Clinic.');
   v('test-tools', 'A tool for each layer', 'web-tests', 'Stack chooser: testing the web page', 'Plant Clinic\'s page: six important ways, tested in all browsers, on every change.');
+  // Chapter 20
+  v('unit-testing', 'The smallest test', 'test-the-price-rule', 'Test the price rule', 'The function is right. Write tests that protect it: every fault that somebody could build in later should turn at least one red.');
+  v('integration-testing', 'Two good parts, one bad seam', 'missing-booking', 'The missing booking', 'All unit tests are green. Still, bookings disappear. Write a test across both parts.');
+  v('end-to-end', 'The whole thing, as in real life', 'one-booking-3d', 'One booking, all the way', 'Follow Karim\'s booking through seven stations. Then something breaks at the fifth.');
+  v('smoke-sanity', 'Two quick looks', 'two-minutes', 'Two minutes only', 'A new version is running. You have 120 seconds. Which checks do you choose?');
+  v('regression-testing', 'One step forward, one step back', 'choose-the-tests', 'Choose the tests', 'Everything after every change? That takes 71 minutes. Decide what runs before the merge, and what doesn\'t.');
+  v('test-data', 'With what do you test?', 'hide-the-customers', 'Hide the customers', 'A table with real data. Which columns have to change so that nobody can be recognised, and the tests still work?');
+  v('defect-management', 'Severity isn\'t priority', 'sort-the-bugs', 'Sort the bugs', 'Nine reports have come in. Give each one a priority, throw out what isn\'t one, and begin with the right ones.');
+  v('acceptance-testing', 'The clinic says yes, or no', 'clinic-tries-it', 'The clinic tries it', 'Two mornings with Paul, Lena and Rosa. You\'re leading the acceptance.');
+  v('healthy-mix', 'The pyramid', 'pyramid-3d', 'Rebuild the pyramid', 'A team has built it upside down. Turn it round, and see what happens to the time and the faults.');
+  v('fix-tests', 'Green, and still wrong', 'why-was-it-green', 'Why was it green?', 'Five ways in which a test looks away, and what helps.');
 })();

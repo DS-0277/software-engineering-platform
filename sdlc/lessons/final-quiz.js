@@ -69,6 +69,10 @@
   ask(19, 'A rule applies from 18 to 65 years. Which values are the best choice?', ['20, 30, 40, 50, 60', '18 and 65', '17, 18, 65, 66, one from the middle, and an empty one', 'All numbers from 0 to 120'], 2, 'Edges from both sides, one per group, and something invalid.');
   ask(19, 'Which fault can a white-box test never find?', ['A forgotten branch', 'A requirement that nobody built', 'A wrong calculation', 'An endless loop'], 1, 'For something that\'s missing, there\'s no line that could be run.');
   ask(19, 'When is a round of testing finished?', ['When no more bugs exist', 'When the testers are tired', 'When the agreed exit conditions are met and the open points are known', 'After exactly two weeks'], 2, 'Nobody can promise "no more bugs".');
+  ask(20, 'The parts are all green on their own, but the booking doesn\'t reach the database. Which kind of test was missing?', ['Unit tests', 'Integration tests', 'Load tests', 'Usability tests'], 1, 'Faults live in the seams.');
+  ask(20, 'A new version has been installed. What runs first?', ['The regression tests for three hours', 'The acceptance with the client', 'The smoke test', 'An exploratory session'], 2, 'If it isn\'t alive, everything else is a waste of time.');
+  ask(20, '"Fern & Feild" is on the start page, the fair is on Saturday. How do you classify it?', ['High severity, low priority', 'Low severity, high priority', 'High for both', 'Low for both'], 1, 'Technically harmless, but everybody will see it.');
+  ask(20, 'What tells you that an acceptance has been passed?', ['The client nodded', 'The developers are satisfied', 'The agreed cases were passed, and the open points are on a list with dates', 'The deadline has come'], 2, 'And the people who\'ll work with it did the testing.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
