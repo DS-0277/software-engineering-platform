@@ -145,5 +145,11 @@ window.CHAPTERS = [
     title: 'Running and supporting',
     summary: 'It\'s live. Now the longest phase begins: watching, helping, learning.',
     lessons: ['is-it-working', 'when-it-breaks', 'support-as-truth', 'learning-from-use', 'operations-tools']
+  },
+  {
+    id: 'maintaining-changing',
+    title: 'Maintaining and changing',
+    summary: 'The longest phase: understanding old code, changing it safely, keeping it young, and one day saying goodbye.',
+    lessons: ['longest-phase', 'reading-old-code', 'changing-safely', 'technical-debt', 'keeping-current', 'moving-stacks', 'retiring', 'fix-migrations']
   }
 ];

@@ -89,6 +89,10 @@
   ask(24, '20 minutes after a release, booking fails. What\'s the first step?', ['Understand the code', 'Call the person who did it', 'Go back to the version before', 'Write a new test'], 2, 'Stop the damage first. The cause can wait until everybody can book again.');
   ask(24, '14 of 50 messages ask the same thing. What\'s the best answer?', ['Help all 14, and change the product so that nobody has to ask any more', 'A better template for the answer', 'A longer page of instructions', 'An answering machine'], 0, 'The best message is the one that isn\'t needed.');
   ask(24, 'What makes an experiment with two versions fair?', ['Stopping as soon as the new one is ahead', 'Showing it only to friends', 'Counting clicks', 'The number, the length and the counter-number are set beforehand'], 3, 'Otherwise you can prove nearly anything.');
+  ask(25, 'Which kind of maintenance is it when the store demands a newer target API?', ['Correcting', 'Adapting', 'Improving', 'None'], 1, 'The world has changed, not the product.');
+  ask(25, 'You have to change old code without tests. What comes first?', ['A new design', 'Deleting it', 'Tests that record what it does today', 'A meeting'], 2, 'A fence first, then the change.');
+  ask(25, 'Which debt do you pay back first?', ['The ugliest one', 'The oldest one', 'The one that Jonas is most annoyed about', 'The one that costs time again and again, because everybody has to go through there'], 3, 'Interest counts, not looks.');
+  ask(25, 'What\'s the advantage of moving part by part behind a door?', ['After every part, everything runs, and you could stop', 'It needs no tests', 'It\'s always quicker', 'The old system can be switched off on the first day'], 0, 'No big day on which everything has to work at once.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

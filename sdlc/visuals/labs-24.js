@@ -66,9 +66,9 @@ set M-3 cause = text
 set M-9 cause = text
 set M-4 cause = person
 set M-8 cause = person
-move M-1 Change now
-move M-2 Change now
-move M-3 Change now`
+move M-1 to Change now
+move M-2 to Change now
+move M-3 to Change now`
   });
 
   DESK.lab('operations-tools-chooser', {

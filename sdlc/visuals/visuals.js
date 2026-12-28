@@ -216,4 +216,13 @@
   v('support-as-truth', 'Forty times the same question', 'fifty-messages', 'Fifty messages', 'The first two weeks after the start. Hana has grouped 50 messages. What do you do with them?');
   v('learning-from-use', 'Out is not the same as better', 'did-it-help', 'Did it help?', 'Half of the visitors get the new button, half the old one. Choose what you measure and how long. When may you believe it?');
   v('operations-tools', 'Four drawers', 'operations-tools-chooser', 'Stack chooser: operations', 'Which tool will Kofi open first when something\'s wrong? $97 of the $150 a month have been spent already.');
+  // Chapter 25
+  v('longest-phase', 'Sixteen weeks against ten years', 'ten-years', 'Ten years of Plant Clinic', 'Look through the years. What happens, and which kind of work is it?');
+  v('reading-old-code', 'Like a strange town', 'map-first', 'A map first', 'Omar\'s order program from 2014. Nobody who built it is still there. Read the five files and fill in `map.js`. You don\'t have to change anything else.');
+  v('changing-safely', 'The chicken and the egg', 'put-up-a-fence', 'Put up a fence', 'The postage from Omar\'s program. First write tests for what it does today. Then build in the wish.');
+  v('technical-debt', 'Debt isn\'t dirt', 'which-debt-grows', 'Which debt grows?', 'Ten entries in the debt list, ten days to spare. Which do you pay back?');
+  v('keeping-current', '240 parts that aren\'t yours', 'support-calendar', 'The support calendar', 'Go through the years and choose how often you update. What falls out of support, and how much work piles up?');
+  v('moving-stacks', '"Let\'s just rewrite it"', 'one-wall-at-a-time', 'One wall at a time', 'Omar\'s order program from 2014 gets a new home. Two ways, both begin on the same day.');
+  v('retiring', 'An end is part of it', 'last-plan', 'The last plan', 'Write the plan for switching off Omar\'s order program.');
+  v('fix-migrations', 'What always gets left behind', 'moving-checklist', 'Moving day', 'What has to be in the van, and in what order?');
 })();

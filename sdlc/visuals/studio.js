@@ -41,7 +41,7 @@
       function draw() {
         var r = spec.show(on); [].forEach.call(row.children, function (b, i) { var y = on.indexOf(spec.items[i][0]) >= 0; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
         cards.replaceChildren.apply(cards, r.cards.map(function (c) { return el('div', { class: 'bn-card', style: '--c:' + (COL[c[2]] || COL.teal) }, [el('small', { text: c[0] }), el('b', { text: c[1] })]); }));
-        list.replaceChildren.apply(list, r.list.map(function (x) { return el('li', { class: x[1] ? 'ok' : '', html: x[0] }); })); say.className = 'bn-say ' + (r.tone || ''); say.innerHTML = r.say; spec.goals.forEach(function (g, i) { if (g[1](on)) goals.children[i].className = 'done'; });
+        list.replaceChildren.apply(list, (r.list || []).map(function (x) { return el('li', { class: x[1] ? 'ok' : '', html: x[0] }); })); say.className = 'bn-say ' + (r.tone || ''); say.innerHTML = r.say; spec.goals.forEach(function (g, i) { if (g[1](on)) goals.children[i].className = 'done'; });
       }
       spec.items.forEach(function (x) { row.appendChild(el('button', { type: 'button', class: 'dk-opt', text: x[1], onclick: function () { var k = on.indexOf(x[0]); if (k >= 0) on.splice(k, 1); else on.push(x[0]); draw(); } })); });
       box.appendChild(goals); if (spec.text) box.appendChild(el('p', { html: spec.text })); box.appendChild(row); box.appendChild(cards); box.appendChild(say); box.appendChild(list);
