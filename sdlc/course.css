@@ -32,3 +32,4 @@
 .mw-r { border-radius: 12px; border: 2px solid var(--c); background: #f6ecd6; padding: 10px; display: grid; gap: 7px; align-content: start; } .mw-r > b { color: var(--c); }
 .mw-r button { text-align: left; border: 1px solid #cdb893; border-left: 5px solid var(--c); border-radius: 9px; background: #fdf6e6; padding: 8px 10px; font: 600 13.5px inherit; font-family: inherit; color: #3a2a1e; cursor: pointer; }
 .mw-r button small { display: block; font-weight: 400; color: #a83422; margin-top: 2px; }
+.bn-t td { white-space: normal; min-width: 70px; }

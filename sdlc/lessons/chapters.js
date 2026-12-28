@@ -91,5 +91,17 @@ window.CHAPTERS = [
     title: 'Whole stacks side by side',
     summary: 'All layers together: well-known combinations, fast ways with limits, five teams with five answers, and how to live with a stack, defend it and change it.',
     lessons: ['known-combinations', 'low-code', 'five-teams', 'living-with-it', 'defending-your-choice', 'when-to-change']
+  },
+  {
+    id: 'project-setup',
+    title: 'Setting up the project',
+    summary: 'The first thin path through all layers, one repository, the same setup for everybody, small branches, and rules for ready and done.',
+    lessons: ['first-slice', 'repository', 'same-setup', 'branches', 'ready-and-done', 'team-home']
+  },
+  {
+    id: 'writing-code',
+    title: 'Writing the code as a team',
+    summary: 'From ticket to change: readable code, errors, outside services, three platforms, tests, refactoring and asking for help.',
+    lessons: ['ticket-to-change', 'readable-code', 'errors', 'outside-services-code', 'three-platforms', 'tests-while-coding', 'refactoring', 'working-together', 'coding-tools']
   }
 ];

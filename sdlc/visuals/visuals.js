@@ -132,4 +132,21 @@
   v('living-with-it', 'Three years at once', 'three-years-later', 'Three years later: Plant Clinic', 'Choose one thing for each layer, then live through twelve quarters.');
   v('defending-your-choice', 'A good decision can stand questions', 'hard-questions', 'The hard questions', 'Dr. Brandt advises Fern & Field and has been invited by Rosa. He has 30 years of experience and five questions.');
   v('when-to-change', '"Let\'s write it all again!"', 'rewrite-or-repair', 'Rewrite or repair?', 'Four parts of an old system. Choose what\'s done with it, and look at the next two years.');
+  // Chapter 16
+  v('first-slice', 'Monday, 15 February', 'first-light-3d', 'The first light goes on', 'Two teams with the same wires. One connects early, the other in April.');
+  v('repository', 'Where the code lives', 'tidy-the-repository', 'Tidy the repository', 'Eleven files are lying around on the top level. Put each one where the next person will look for it.');
+  v('same-setup', '"It works on my machine"', 'works-on-my-machine', 'Works on my machine', 'Four switches, five computers. Make the project start everywhere.');
+  v('branches', 'Two ways to work side by side', 'long-and-short-branches-3d', 'Long and short branches', 'The same work, two ways of getting it to the main path.');
+  v('ready-and-done', 'Two gates', 'move-it-or-not', 'Move it or not?', 'Ten tickets. Move only what has really earned its place. Click a ticket to read it.');
+  v('team-home', 'More than a place for code', 'code-home', 'Stack chooser: code hosting', 'Little Oak is looking for a home. After that, a hospital.');
+  // Chapter 17
+  v('ticket-to-change', 'The first 20 minutes', 'one-ticket', 'One ticket, start to end', 'PC-36 is far too large. Cut it up, then bring the first piece to the end.');
+  v('readable-code', 'Read ten times, written once', 'clean-this-up', 'Clean this up', 'The function works. But could you say in ten seconds what it does?');
+  v('errors', 'The happy way is half of the work', 'the-empty-photo', 'The empty photo', '`checkPhoto` only knows the happy path. Teach it five kinds of trouble.');
+  v('outside-services-code', 'Strangers on the line', 'payment-twice', 'The payment that ran twice', 'A real fault from the third week: Karim paid $50 for one visit.');
+  v('three-platforms', 'Three doors, one house', 'three-front-doors-3d', 'Three front doors', 'A rule changes. Look at two houses: one with a shared store room, one with three.');
+  v('tests-while-coding', 'Red, green, tidy', 'red-green-tidy', 'Red, green, tidy', 'This time you write the tests too. The function: the text on Paul\'s plant label.');
+  v('refactoring', 'The tidy-up that nobody notices', 'five-safe-steps', 'Five safe steps', 'Three functions that grew over time. The tests are green, and they should stay green after each step.');
+  v('working-together', 'Nobody has to do it alone', 'stuck-since-tuesday', 'Stuck since Tuesday', 'It\'s your second week. The phone app uploads photos upside down, and you can\'t find out why.');
+  v('coding-tools', 'The tools on the bench', 'coding-tools', 'Stack chooser: coding', 'Format and check the TypeScript code of Plant Clinic. For the web, phone, desk and API.');
 })();

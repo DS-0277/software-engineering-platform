@@ -55,6 +55,13 @@
   ask(15, 'What\'s the first question when somebody recommends a stack to you?', ['"What does it cost?"', '"For whom, for what and for how long is it good?"', '"How new is it?"', '"Who else uses it?"'], 1, 'Five teams, five answers.');
   ask(15, 'When is low-code a good choice?', ['For the product a company lives from', 'For small internal tools, and for finding out quickly whether somebody wants something', 'For programs that work with special devices', 'Never'], 1, 'Ask for the one special wish before you begin.');
   ask(15, 'A colleague wants to rewrite an ugly module from the start. What comes first?', ['Choosing a new framework', 'Deleting the old one', 'Tests that hold on to what it can do today', 'A longer deadline'], 2, 'Then you can change it piece by piece without losing the odd cases.');
+  ask(16, 'What is built first in a new project?', ['The complete database', 'A thin path through all layers that runs on the real host', 'All designs', 'The sign-in with everything around it'], 1, 'Then you know early whether the parts fit.');
+  ask(16, 'A key for a payment service was pushed by mistake. What now?', ['Delete the line, done', 'Make the repository private', 'Wait and see whether somebody uses it', 'Make it invalid at once and get a new one'], 3, 'Git remembers old states. A key that was seen is used up.');
+  ask(16, 'A large piece of work takes three weeks. How does it reach the main branch?', ['In one change at the end', 'In small pieces that are invisible at first or behind a switch', 'By email', 'Only after the release'], 1, 'Each piece works and can be read by somebody.');
+  ask(17, 'What is the point of an idempotency key?', ['It protects against spying', 'The same request sent twice takes effect only once', 'It speeds things up', 'It replaces the password'], 1, 'Without it, a lost answer can mean paying twice.');
+  ask(17, 'Which change is refactoring?', ['A new rule for discounts', 'A repaired bug', 'A long function is divided into four, and the result stays the same', 'A new page'], 2, 'Other structure, same behaviour.');
+  ask(17, 'A newly written test passes at once, although the function doesn\'t exist yet. What does that mean?', ['You were lucky', 'The function isn\'t needed', 'The test isn\'t testing what you think', 'All is well'], 2, 'A new test must be able to fail.');
+  ask(17, 'The rule for free cancelling differs between app and web page. What\'s the real cause?', ['The app is older', 'The rule exists twice', 'The customers', 'The internet connection'], 1, 'Rules are built once and used by all doors.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
