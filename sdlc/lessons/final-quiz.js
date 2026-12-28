@@ -102,6 +102,8 @@
   ask(28, 'What\'s the best way of handing over a ticket to an agent?', ['One sentence, it\'ll work out the rest', 'One page with rules, edges, examples and limits, then first ask for the plan', 'The entire contract as a PDF', 'Full access to the live system'], 1, 'It fills gaps with what\'s usual, not with what was agreed.');
   ask(28, 'An agent has made 14 files, all tests are green, and you don\'t understand two functions. May you merge?', ['Yes, green is green', 'Yes, if it\'s Friday', 'No, only what you can explain', 'Yes, if a second agent agrees'], 2, 'Whoever merges is responsible.');
   ask(28, 'On average, what did DORA find in 2025 when teams used more AI?', ['Less of everything', 'No change', 'More stability, less throughput', 'More throughput, but less stability'], 3, 'That\'s why checking, small steps and tests become more important, not less.');
+  ask(29, 'What\'s different when software can hurt somebody?', ['It mustn\'t be changed any more', 'Every risk, requirement and test has to be connected and provable', 'It needs more colours', 'It has to be written in Java'], 1, 'Working isn\'t enough. You have to be able to show it.');
+  ask(29, 'Your model for recognising plants gets worse and worse, although nobody has changed anything. What\'s it called?', ['Rust', 'A memory leak', 'Drift', 'Crunch'], 2, 'The world has moved away from the training data.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

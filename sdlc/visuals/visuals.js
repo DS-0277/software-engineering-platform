@@ -247,4 +247,11 @@
   v('checking-ai-work', 'It looks right', 'six-hidden-faults', 'Six hidden faults', 'An agent has built "cancel". Its tests are green, the comments friendly. Find and repair six faults.');
   v('ai-team-rules', 'Without rules, everybody has their own', 'ai-policy', 'One page of rules', 'Write the AI rules for Little Oak. One page that people will really read.');
   v('ai-tools', 'Six kinds', 'ai-tools-chooser', 'Stack chooser: AI', 'Little Oak would like to hand over whole small tickets. Four people, $240 a month, and they\'re only just beginning with it.');
+  // Chapter 29
+  v('safety-critical', '"Works" isn\'t enough', 'show-the-evidence', 'Show the evidence', 'The inspector\'s coming tomorrow. Connect risks, requirements and tests, and find the gap that would stop the approval.');
+  v('banks-and-state', 'Not slow, but for a reason', 'who-must-sign', 'Who must sign?', 'Five changes at a bank. Who has to agree, and what does the machine prove by itself?');
+  v('devices-embedded', 'The smart plant pot', 'smart-plant-pot', 'The smart plant pot', 'From the idea to the shelf. Two clocks, one of plastic and one of code.');
+  v('games', 'The requirement that can\'t be tested', 'is-it-fun-yet', 'Is it fun yet?', 'A small game about a gardener. Three settings, five test players. Find out when their eyes light up.');
+  v('data-ml-products', 'The plant recogniser', 'plant-recogniser', 'The plant recogniser', 'A model learns, is measured, goes live, and then summer comes.');
+  v('open-source-solo', 'Wednesday, 21:30', 'keep-five-habits', 'Keep five habits', 'Twelve habits from this course, one hour a week. Which five do you keep?');
 })();

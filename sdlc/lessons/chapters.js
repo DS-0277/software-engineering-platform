@@ -169,5 +169,11 @@ window.CHAPTERS = [
     title: 'AI in every phase',
     summary: 'A quick, hard-working helper that never says "I don\'t know". Where it saves hours, where it costs days, and who\'s responsible in the end.',
     lessons: ['helps-and-hurts', 'analysis-with-ai', 'spec-first', 'coding-agents', 'checking-ai-work', 'ai-team-rules', 'ai-tools']
+  },
+  {
+    id: 'other-life-cycles',
+    title: 'Different products, different life cycles',
+    summary: 'Pacemakers, banks, plant pots, games, models and a project after work: the same six phases, very different weights.',
+    lessons: ['safety-critical', 'banks-and-state', 'devices-embedded', 'games', 'data-ml-products', 'open-source-solo']
   }
 ];
