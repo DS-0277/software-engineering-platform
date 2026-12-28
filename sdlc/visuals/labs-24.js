@@ -38,15 +38,15 @@ ends: [[function (m) { return m.trust >= 95 && m.down <= 15; }, 'good', '11 minu
   DESK.lab('fifty-messages', {
     kind: 'board',
     text: `<p>Click a card and set <code>cause</code>: <code>product</code> (we have to change something), <code>text</code> (the wording is misleading), <code>person</code> (needs personal help), or <code>other</code>. Then move the <b>three</b> that would save the most messages, and that aren't <code>other</code>, to <code>Change now</code>.</p>`,
-    cards: `M-1 | "Where can I see when my visit is?" | task | 1 | Inbox | | count=14; text=It's in the email. In the app, you have to tap on the plant first.
-M-2 | "I haven't got the email with the link" | task | 2 | Inbox | | count=9; text=In the spam folder. Our sender address is new and isn't confirmed yet.
-M-3 | "What does 'slot held' mean?" | task | 1 | Inbox | | count=8; text=It means: 15 minutes to pay. Nobody understands it.
+    cards: `M-1 | "Where can I see when my visit is?" | task | - | Inbox | | count=14; text=It's in the email. In the app, you have to tap on the plant first.
+M-2 | "I haven't got the email with the link" | task | - | Inbox | | count=9; text=In the spam folder. Our sender address is new and isn't confirmed yet.
+M-3 | "What does 'slot held' mean?" | task | - | Inbox | | count=8; text=It means: 15 minutes to pay. Nobody understands it.
 M-4 | "My fern died. Could I speak to Lena?" | task | - | Inbox | | count=1; text=A customer is sad.
 M-5 | "Do you also sell bicycles?" | task | - | Inbox | | count=2; text=No.
-M-6 | "The photo won't upload" | task | 3 | Inbox | | count=5; text=Always Android 11, always 20 seconds, then people give up.
-M-7 | "Please in dark colours" | task | 5 | Inbox | | count=2; text=A wish.
+M-6 | "The photo won't upload" | task | - | Inbox | | count=5; text=Always Android 11, always 20 seconds, then people give up.
+M-7 | "Please in dark colours" | task | - | Inbox | | count=2; text=A wish.
 M-8 | "I'd like to cancel, I'm in hospital" | task | - | Inbox | | count=1; text=It's 3 hours before the visit. According to the rule, no money back.
-M-9 | "Why does it cost $25?" | task | 1 | Inbox | | count=6; text=The page says "from $25". People ask: what's added?
+M-9 | "Why does it cost $25?" | task | - | Inbox | | count=6; text=The page says "from $25". People ask: what's added?
 M-10 | "Thank you, great!" | task | - | Inbox | | count=2; text=Pass it on to the team.`,
     columns: 'Inbox | Change now:3 | Later', can: ['move', 'edit', 'order', 'search'], fields: [['cause', '?']], extra: ['cause', 'count'],
     goals: [
@@ -59,13 +59,13 @@ M-10 | "Thank you, great!" | task | - | Inbox | | count=2; text=Pass it on to th
       { q: 'The three changes take two days. How many messages would they have saved in two weeks?', options: [['31 of 50', '14 + 9 + 8. That\'s more than a day of Hana\'s time, every two weeks.'], ['All 50', 'The sad ones and the nice ones will always come. That\'s good.'], ['3', 'Three cards, but more people.']], answer: 0 }
     ],
     hint: 'The number of messages is <code>count</code>. What\'s in the instructions but isn\'t found is up to the product.',
-    solution: `set M-1 cause product
-set M-2 cause product
-set M-6 cause product
-set M-3 cause text
-set M-9 cause text
-set M-4 cause person
-set M-8 cause person
+    solution: `set M-1 cause = product
+set M-2 cause = product
+set M-6 cause = product
+set M-3 cause = text
+set M-9 cause = text
+set M-4 cause = person
+set M-8 cause = person
 move M-1 Change now
 move M-2 Change now
 move M-3 Change now`
