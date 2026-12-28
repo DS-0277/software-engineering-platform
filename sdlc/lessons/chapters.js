@@ -121,5 +121,11 @@ window.CHAPTERS = [
     title: 'Functional testing',
     summary: 'Does it do what it should? From the smallest function to the client\'s signature, and what to do with the bugs you find.',
     lessons: ['unit-testing', 'integration-testing', 'end-to-end', 'smoke-sanity', 'regression-testing', 'test-data', 'defect-management', 'acceptance-testing', 'healthy-mix', 'fix-tests']
+  },
+  {
+    id: 'non-functional-testing',
+    title: 'Non-functional testing',
+    summary: 'How well does it do it? Speed, load, long runs, security, use, accessibility, devices and reliability.',
+    lessons: ['performance-testing', 'load-stress-spike', 'endurance-scalability', 'security-testing', 'penetration-fuzz', 'usability-testing', 'accessibility-testing', 'compatibility-testing', 'reliability-testing', 'beyond-features-tools', 'fix-plans']
   }
 ];

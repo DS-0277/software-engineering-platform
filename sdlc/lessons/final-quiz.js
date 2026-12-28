@@ -73,6 +73,10 @@
   ask(20, 'A new version has been installed. What runs first?', ['The regression tests for three hours', 'The acceptance with the client', 'The smoke test', 'An exploratory session'], 2, 'If it isn\'t alive, everything else is a waste of time.');
   ask(20, '"Fern & Feild" is on the start page, the fair is on Saturday. How do you classify it?', ['High severity, low priority', 'Low severity, high priority', 'High for both', 'Low for both'], 1, 'Technically harmless, but everybody will see it.');
   ask(20, 'What tells you that an acceptance has been passed?', ['The client nodded', 'The developers are satisfied', 'The agreed cases were passed, and the open points are on a list with dates', 'The deadline has come'], 2, 'And the people who\'ll work with it did the testing.');
+  ask(21, '"On average, the page takes 0.4 seconds." What\'s missing?', ['Nothing', 'The colour of the page', 'p95 or p99, the number of visitors, and the error rate', 'The name of the tester'], 2, 'The average hides the slow ones.');
+  ask(21, 'Which test finds a memory leak most reliably?', ['Unit test', 'Endurance test over many hours', 'Usability test', 'Smoke test'], 1, 'What creeps needs time.');
+  ask(21, 'Ada is signed in, changes a number in the address, and sees Karim\'s photo. What was missing?', ['A longer password', 'A faster server', 'A check on the server whether the photo belongs to her', 'A hidden button'], 2, 'Broken access control, place 1 of the OWASP Top 10 of 2025.');
+  ask(21, 'The backup has said "successful" every night for two years. What do you know?', ['That everything is safe', 'That a file was written, and nothing more', 'That the data are correct', 'How long a restore takes'], 1, 'Only a restore on an empty machine proves it.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

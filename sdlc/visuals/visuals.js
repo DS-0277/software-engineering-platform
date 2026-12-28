@@ -180,4 +180,16 @@
   v('acceptance-testing', 'The clinic says yes, or no', 'clinic-tries-it', 'The clinic tries it', 'Two mornings with Paul, Lena and Rosa. You\'re leading the acceptance.');
   v('healthy-mix', 'The pyramid', 'pyramid-3d', 'Rebuild the pyramid', 'A team has built it upside down. Turn it round, and see what happens to the time and the faults.');
   v('fix-tests', 'Green, and still wrong', 'why-was-it-green', 'Why was it green?', 'Five ways in which a test looks away, and what helps.');
+  // Chapter 21
+  v('performance-testing', 'The average lies', 'slowest-in-a-hundred', 'The slowest one in a hundred', 'Four switches, one hundred visitors. Look at the average, and then at the last one.');
+  v('load-stress-spike', 'Three questions about many people', 'monday-morning-3d', 'Monday morning', 'The same shop, three days. Watch the queue, and then what happens when it bends.');
+  v('endurance-scalability', 'Some faults have patience', 'slow-leak', 'The slow leak', 'Something is growing. Find out what, and how long it would have been until the crash.');
+  v('security-testing', 'Be the wrong person', 'wrong-customer', 'The wrong customer\'s booking', 'You\'re signed in as Ada. Send requests, and find out where the server doesn\'t pay attention.');
+  v('penetration-fuzz', 'Somebody tries to get in', 'agreed-attack', 'The agreed attack', 'Rosa has ordered a penetration test. You\'re the contact person on Little Oak\'s side.');
+  v('usability-testing', 'It works. But can they do it?', 'where-lost', 'Where did they get lost?', 'Mr. Okafor, 81, is testing the app. You\'re sitting beside him. Keep quiet at the right moment.');
+  v('accessibility-testing', 'A tool finds a third', 'six-customers', 'Six customers', 'Six people try to book. For each of them, decide which check would have found the problem.');
+  v('compatibility-testing', 'Two hundred combinations', 'twelve-of-two-hundred', 'Choose twelve of two hundred', '16 devices, seven places. Cover as many customers as possible, and forget nobody important.');
+  v('reliability-testing', 'It will break. And then?', 'pull-the-plug-3d', 'Pull the plug', 'A server dies, the internet goes, the database is empty. Twice: once practised, once not.');
+  v('beyond-features-tools', 'One tool for each worry', 'beyond-features', 'Stack chooser: beyond features', 'Before the plant fair: does Plant Clinic hold out with 300 visitors?');
+  v('fix-plans', 'Which worry has no test?', 'worry-map', 'Worries and tests', 'Which kind of test answers which worry?');
 })();
