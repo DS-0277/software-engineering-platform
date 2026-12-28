@@ -31,4 +31,40 @@
   v('lock-in', 'Doors that close', 'doors-that-close-3d', 'Doors that close', 'Go through one door after the other and look back. Which ones are still open?');
   v('honest-scoring', 'From a feeling to a table', 'change-one-weight', 'Change one weight', 'A web page for Plant Clinic. Look at how little it takes to change the winner.');
   v('try-then-write', 'The decision record', 'write-the-decision', 'The decision on one page', 'The spike is over. Write the record for the front desk program. All facts are in the notes.');
+  // Chapter 4
+  v('problem-worth-solving', '"We need an app"', 'ask-the-owners', 'Ask the plant owners', 'You have three talks. Find out what people really do when their plant is ill.');
+  v('learning-from-users', 'Three ways to learn', 'repair-the-questions', 'Repair the questions', 'Six questions that would give you useless answers. Choose the better one each time.');
+  v('can-we-should-we', 'Five gates', 'five-gates', 'Five gates', 'Four ideas knock on the door. Find the gate at which each of them stops.');
+  v('testing-cheaply', 'Buy knowledge, not software', 'two-weeks-small-budget', 'Two weeks, small budget', 'You have $1,500 and ten working days. Find out whether Plant Clinic will work.');
+  v('product-brief', 'One page that everybody can hold', 'one-page-brief', 'One page', 'Write the brief for Plant Clinic. The notes from discovery are on the left.');
+  v('discovery-tools', 'Three small jobs', 'prototype-tool', 'A tool for the first drawings', 'Theo wants to test drawn screens with five customers next week. What fits?');
+  // Chapter 5
+  v('kinds-of-requirements', 'Five kinds', 'sort-twenty', 'Sort twenty', 'Twenty sentences from the talks with Fern & Field. Which kind is each one?');
+  v('testable-requirements', 'Three rules', 'rewrite-six', 'Rewrite six', 'Each of these sentences has a problem. Write it so that Elif could test it.');
+  v('quality-requirements', 'Good, better, too expensive', 'put-a-number-on-it', 'Put a number on it', 'Move the sliders for uptime and speed and see what each step costs.');
+  v('rules-and-exceptions', 'The rules of the house', 'the-cancelled-visit', 'The cancelled visit', 'One simple rule, and seven situations in which it isn\'t so simple. What does the system do?');
+  v('mvp-and-scope', 'Small, but whole', 'draw-the-line', 'Draw the line', 'You have 40 points until 3 May. Pull what belongs in the first version above the line.');
+  v('checking-and-agreeing', 'Reading isn\'t checking', 'two-owners-disagree', 'Two owners disagree', 'Rosa and Lena want opposite things. You sit between them.');
+  v('changes-and-tracing', '"It\'s only a small change"', 'what-does-it-touch', 'What does this change touch?', 'Follow the threads from the need to the tests, and mark everything that has to be looked at.');
+  v('where-requirements-live', 'Four kinds of homes', 'a-home-for-requirements', 'A home for the clinic\'s requirements', 'Seven people at Little Oak, two at Fern & Field. Choose where the requirements live.');
+  v('fix-requirements', 'Five tickets from the inbox', 'how-requirements-fail', 'Six ways to fail', 'Keep this sheet beside you while you work on the tickets.');
+  // Chapter 6
+  v('use-cases-and-flows', 'One person, one goal', 'finish-the-flow', 'Finish the flow', 'The sunny path is there. At four places a branch is missing. What belongs there?');
+  v('process-diagrams', 'Who does what, in which order', 'draw-the-booking', 'Draw the booking', 'Three lanes. Tie every step to the one that follows it.');
+  v('things-and-links', 'What is there, in the clinic\'s world?', 'clinic-objects-3d', 'The clinic\'s objects', 'See the things and the lines between them. Then see what happens when two words mean the same thing.');
+  v('states', 'A thing with a life', 'break-the-booking', 'Break the booking', 'Click on events and try to bring the booking into a state that makes no sense.');
+  v('messages-over-time', 'Who says what to whom, and when', 'one-photos-journey-3d', 'One photo\'s journey', 'Follow a photo from the phone to Lena. Then the same with a bad connection.');
+  v('diagram-tools', 'Three kinds', 'diagram-tool', 'A tool for the clinic\'s diagrams', 'The five diagrams of this chapter are to be kept for years. What with?');
+  // Chapter 7
+  v('which-paper-when', 'Why paper at all?', 'paper-trail-3d', 'The paper trail', 'Follow Plant Clinic from the first call to the handover. Then see what happens when work begins with a handshake.');
+  v('the-nda', 'What it does', 'find-the-risky-line', 'Find the risky line', 'An NDA has arrived. Click every line that you wouldn\'t sign like this.');
+  v('the-proposal', 'What the client wants to know', 'write-the-proposal', 'Write the proposal', 'Two pages for Rosa. Your notes from discovery are on the left.');
+  v('the-fee-proposal', 'Two words that aren\'t the same', 'price-it-three-ways', 'Price Plant Clinic three ways', 'Choose a way of charging and let the project run well or badly. Who carries the risk?');
+  v('the-fee-proposal', 'Working out a price', 'the-price-sheet', 'The price sheet', 'Fill in the sums. One hour costs $75.');
+  v('master-and-sow', 'Two papers, two speeds', 'complete-the-statement', 'Complete the statement', 'Four gaps are left in the statement of work. Each of them would cost somebody a month.');
+  v('who-owns-the-work', 'Paid isn\'t the same as owned', 'who-owns-this-file', 'Who owns this file?', 'Eight files from Plant Clinic. For each one, who may do what with it?');
+  v('personal-data', 'A photo of a fern, and of a living room', 'follow-the-photo', 'Follow the customer\'s photo', 'Six stations. Who is responsible there, and which paper is needed?');
+  v('service-levels', 'After the launch, somebody has to be there', 'what-does-99-allow', 'What does 99.9% allow?', 'Choose a level and the hours. Work out what the promise really contains.');
+  v('change-accept-end', '"That was included, wasn\'t it?"', 'that-was-included', '"That was included, wasn\'t it?"', 'Four talks from April to July. Keep the trust, the money and the date.');
+  v('fix-client-papers', 'Five drafts on the table', 'gaps-in-papers', 'Where papers have holes', 'The most common gaps, and the question that finds each one.');
 })();

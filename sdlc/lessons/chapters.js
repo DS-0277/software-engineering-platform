@@ -19,5 +19,29 @@ window.CHAPTERS = [
     title: 'How to choose technology',
     summary: 'A calm way to a decision: needs first, then the team, the age, the full cost and the way out, and at the end one page that explains why.',
     lessons: ['what-a-stack-is', 'needs-before-names', 'the-team-counts', 'proven-or-new', 'build-buy-open', 'the-full-cost', 'lock-in', 'honest-scoring', 'try-then-write']
+  },
+  {
+    id: 'discovery',
+    title: 'Discovery and feasibility',
+    summary: 'Phase 1 begins: find the need behind the idea, learn from real people, check whether it can and should be done, and test it cheaply before you build it.',
+    lessons: ['problem-worth-solving', 'learning-from-users', 'can-we-should-we', 'testing-cheaply', 'product-brief', 'discovery-tools']
+  },
+  {
+    id: 'requirements',
+    title: 'Requirements',
+    summary: 'Turning what people need into sentences that a designer can draw, a developer can build and a tester can check. And deciding what the first version leaves out.',
+    lessons: ['kinds-of-requirements', 'testable-requirements', 'quality-requirements', 'rules-and-exceptions', 'mvp-and-scope', 'checking-and-agreeing', 'changes-and-tracing', 'where-requirements-live', 'fix-requirements']
+  },
+  {
+    id: 'modelling',
+    title: 'Modelling the solution',
+    summary: 'Five kinds of drawings that show what words hide: ways through the product, processes, things and their links, states, and messages over time.',
+    lessons: ['use-cases-and-flows', 'process-diagrams', 'things-and-links', 'states', 'messages-over-time', 'diagram-tools']
+  },
+  {
+    id: 'client-agreements',
+    title: 'Proposals and agreements with clients',
+    summary: 'The papers between a studio and its client, from the first call to the handover: what each one is for, what has to be in it, and where it gets expensive if something is missing.',
+    lessons: ['which-paper-when', 'the-nda', 'the-proposal', 'the-fee-proposal', 'master-and-sow', 'who-owns-the-work', 'personal-data', 'service-levels', 'change-accept-end', 'fix-client-papers']
   }
 ];

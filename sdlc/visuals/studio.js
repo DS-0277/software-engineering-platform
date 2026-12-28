@@ -7,6 +7,7 @@
  *   STUDIO.X, STUDIO.F, STUDIO.C, STUDIO.view   the same as a list, places in the front row (z 1.5 to 2.5), the colours of the doors, and a camera that shows all six
  *   STUDIO.talk(name, spec)         BENCH.talk, with the best answer taken from the points (2)
  *   STUDIO.bench(name, cases)       BENCH.judge from short rows: [question, [[text, why], ...], number of the right one, more]
+ *   STUDIO.states(name, spec)       a small state machine to click through
  */
 (function () {
   'use strict';
@@ -18,5 +19,21 @@
   function mix() { var o = {}; [].forEach.call(arguments, function (a) { Object.keys(a || {}).forEach(function (k) { var v = a[k]; o[k] = o[k] && v && typeof v === 'object' && !Array.isArray(v) && !Array.isArray(o[k]) ? Object.assign({}, o[k], v) : v; }); }); return o; }
   function talk(name, spec) { spec.cases.forEach(function (c) { c.turns.forEach(function (t) { t.best = t.options.findIndex(function (o) { return o[2] === 2; }); }); }); window.BENCH.talk(name, spec); }
   function bench(name, cases, end) { window.BENCH.judge(name, { items: cases.map(function (c) { return Object.assign({ q: c[0], options: c[1], answer: c[2] }, c[3]); }), end: end }); }
-  window.STUDIO = { talk: talk, bench: bench, at: at, row: row, set: set, mix: mix, names: names, doors: { analysis: -5.55, design: -3.25, implementation: -0.95, testing: 1.35, deployment: 3.65, maintenance: 5.95 }, X: [-5.55, -3.25, -0.95, 1.35, 3.65, 5.95], F: [-4.9, -2.9, -0.85, 1.2, 3.2, 5.15], C: ['lake', 'plum', 'persimmon', 'mustard', 'teal', 'moss'], view: { dist: 14, pitch: 0.36, y: 0.95, z: 0.5 } };
+  /* a small state machine to click through. s: { id: [label, colour, note] }, on: { id: { event: [next id, what happens] } }, events: [[id, label]], goals: [[text, function (history) {}]] (history: list of { at, ev, to }, to is null when it isn't allowed) */
+  function states(name, spec) {
+    window.KTLAB.custom(name, function (box) {
+      var at = spec.start, hist = [], goals = el('ol', { class: 'bn-goals' }, (spec.goals || []).map(function (g) { return el('li', { html: g[0] }); })), row = el('div', { class: 'st-row' }), say = el('div', { class: 'bn-say', 'aria-live': 'polite', html: spec.intro || 'Choose what happens.' }), btns = el('div', { class: 'st-ev' }), log = el('p', { class: 'st-log' });
+      function draw() {
+        row.replaceChildren.apply(row, Object.keys(spec.s).map(function (k) { var x = spec.s[k]; return el('div', { class: 'st-s' + (k === at ? ' on' : ''), style: '--c:' + (COL[x[1]] || COL.teal) }, [el('b', { text: x[0] }), el('small', { text: x[2] || '' })]); }));
+        log.textContent = 'The way so far: ' + [spec.s[spec.start][0]].concat(hist.filter(function (h) { return h.to; }).map(function (h) { return spec.s[h.to][0]; })).join(', then ');
+        (spec.goals || []).forEach(function (g, i) { if (g[1](hist, at)) goals.children[i].className = 'done'; });
+      }
+      function fire(e) { var r = (spec.on[at] || {})[e[0]]; hist.push({ at: at, ev: e[0], to: r ? r[0] : null }); say.className = 'bn-say ' + (r ? 'good' : 'bad'); say.innerHTML = r ? r[1] : '<b>Flow broken: that isn\'t possible here.</b> ' + ((spec.no || {})[at + ' ' + e[0]] || '"' + e[1] + '" makes no sense while it is "' + spec.s[at][0] + '". The system has to refuse it.'); if (r) at = r[0]; draw(); }
+      spec.events.forEach(function (e) { btns.appendChild(el('button', { type: 'button', class: 'dk-opt', text: e[1], onclick: function () { fire(e); } })); });
+      btns.appendChild(el('button', { type: 'button', class: 'btn small', text: 'Start again', onclick: function () { at = spec.start; hist = []; say.className = 'bn-say'; say.innerHTML = spec.intro || 'Choose what happens.'; draw(); } }));
+      if (spec.goals) box.appendChild(goals); box.appendChild(row); box.appendChild(btns); box.appendChild(say); box.appendChild(log); draw();
+    });
+  }
+  var COL = { teal: '#146b66', persimmon: '#b04a1c', mustard: '#8f6207', lake: '#2f6791', rose: '#a34a61', moss: '#4d6b2b', plum: '#5c3559', grey: '#6b6258', red: '#a83422' };
+  window.STUDIO = { states: states, COL: COL, talk: talk, bench: bench, at: at, row: row, set: set, mix: mix, names: names, doors: { analysis: -5.55, design: -3.25, implementation: -0.95, testing: 1.35, deployment: 3.65, maintenance: 5.95 }, X: [-5.55, -3.25, -0.95, 1.35, 3.65, 5.95], F: [-4.9, -2.9, -0.85, 1.2, 3.2, 5.15], C: ['lake', 'plum', 'persimmon', 'mustard', 'teal', 'moss'], view: { dist: 14, pitch: 0.36, y: 0.95, z: 0.5 } };
 })();
