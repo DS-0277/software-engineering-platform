@@ -219,6 +219,11 @@ async function checkTask(task, label) {
     console.log('\n---- Project Management course ----');
     failures += await require('./verify-project-management').verifyProjectManagement();
   }
+  // the Software Development Life Cycle course: every stack choice, trace map, pipeline, code bench, simulation and document solved
+  if (fs.existsSync(path.join(root, 'sdlc', 'lessons'))) {
+    console.log('\n---- Software Development Life Cycle course ----');
+    failures += await require('./verify-sdlc').verifySdlc();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {
