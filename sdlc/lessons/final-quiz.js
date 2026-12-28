@@ -28,6 +28,12 @@
   ask(7, 'A client wants to pay by time and materials but is afraid of the bill. What do you suggest?', ['A fixed price without knowing the scope', 'A cap, short rounds, and a look at the hours every week', 'No bill at all', 'Payment in ten years'], 1, 'With the cap, both share the risk.');
   ask(7, 'Which agreement is needed between Fern & Field and the studio that runs the system with customer data?', ['An NDA for ever', 'A change order', 'A data processing agreement', 'None, plants aren\'t personal'], 2, 'Names, phone numbers and photos of living rooms are personal data.');
   ask(7, 'In an SLA, what is "99.5% uptime a month" worth without further words?', ['Everything', 'Little: it must also say what counts as down, what doesn\'t, and what happens if it\'s missed', 'It\'s forbidden', 'Exactly $99.50'], 1, 'And your suppliers must be at least as good.');
+  ask(8, 'What does the A in RACI stand for?', ['"Asks everybody"', 'The one person who answers for the result and has the last word', '"Absent"', 'All who help'], 1, 'There\'s exactly one per row.');
+  ask(8, 'What belongs in a project charter?', ['All tickets', 'The source code', 'Goal, limits, what isn\'t included, and who may decide what', 'The salaries of the team'], 2, 'One page, and the sponsor says yes to it.');
+  ask(8, 'The team has different ideas of what "finished" means. What helps?', ['A short definition of done that the team has written itself', 'A stricter boss', 'A new tool', 'Longer meetings'], 0, 'Reviewed, tested, tried on a phone: the same list for everybody.');
+  ask(9, 'Which states of a screen are most often forgotten?', ['The start page', 'Empty, loading, error and too much', 'The dark theme', 'The one with six entries'], 1, 'What isn\'t drawn gets invented at 17:50.');
+  ask(9, 'What makes a page usable with the keyboard?', ['Real buttons, links and fields, and a visible frame around where you are', 'A large logo', 'Fewer colours', 'A special keyboard'], 0, 'The elements that the browser already has bring all of it along.');
+  ask(9, 'What do you do in a usability test when somebody asks "Does that cost anything?"', ['Answer quickly', 'End the test', 'Ask back: "What would you expect?"', 'Change the page during the test'], 2, 'Out there, nobody will be sitting beside them.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

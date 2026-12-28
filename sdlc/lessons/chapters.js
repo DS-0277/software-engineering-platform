@@ -43,5 +43,17 @@ window.CHAPTERS = [
     title: 'Proposals and agreements with clients',
     summary: 'The papers between a studio and its client, from the first call to the handover: what each one is for, what has to be in it, and where it gets expensive if something is missing.',
     lessons: ['which-paper-when', 'the-nda', 'the-proposal', 'the-fee-proposal', 'master-and-sow', 'who-owns-the-work', 'personal-data', 'service-levels', 'change-accept-end', 'fix-client-papers']
+  },
+  {
+    id: 'team-agreements',
+    title: 'Agreements inside the team',
+    summary: 'The papers and promises that a studio makes with itself: asking for money, saying who decides, working together, and what people sign when they begin.',
+    lessons: ['internal-proposal', 'project-charter', 'who-decides', 'working-agreement', 'between-teams', 'technical-proposals', 'papers-people-sign']
+  },
+  {
+    id: 'interface-design',
+    title: 'Interface design, for developers',
+    summary: 'Enough design to work well with a designer, and to do without one when you have to: drawing at the right moment, the screens that everybody forgets, designing for everybody, and testing with five people.',
+    lessons: ['sketch-wireframe-prototype', 'screens-and-structure', 'for-everyone', 'five-people', 'handover-and-tools']
   }
 ];

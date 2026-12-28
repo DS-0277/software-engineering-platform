@@ -67,4 +67,18 @@
   v('service-levels', 'After the launch, somebody has to be there', 'what-does-99-allow', 'What does 99.9% allow?', 'Choose a level and the hours. Work out what the promise really contains.');
   v('change-accept-end', '"That was included, wasn\'t it?"', 'that-was-included', '"That was included, wasn\'t it?"', 'Four talks from April to July. Keep the trust, the money and the date.');
   v('fix-client-papers', 'Five drafts on the table', 'gaps-in-papers', 'Where papers have holes', 'The most common gaps, and the question that finds each one.');
+  // Chapter 8
+  v('internal-proposal', 'One page is enough', 'win-the-budget', 'Win the budget', 'Kofi restores the test system by hand, again and again. Ask Noor for two weeks of time.');
+  v('project-charter', 'The sentence that everybody forgets', 'one-page-charter', 'One page for the clinic', 'Write the charter for Plant Clinic, as the studio\'s own paper.');
+  v('who-decides', 'Two typical diseases', 'fix-the-raci', 'Fix the empty and crowded rows', 'Click the cells until every row has exactly one A and at least one R, and not everybody is asked about everything.');
+  v('working-agreement', 'Rules that you make yourselves', 'the-first-week', 'The first week', 'You\'re new at Little Oak. There\'s no working agreement yet. Four situations, and you may suggest a rule in each.');
+  v('between-teams', 'Two teams, one fence', 'two-teams', 'Between two teams', 'The app team waits for the booking team. Six moments, and in each one an agreement helps or is missing.');
+  v('technical-proposals', 'Ask first, build second', 'ask-for-comments', 'Ask for comments', 'Where do the customers\' photos go? Write an RFC that Priya, Kofi and Elif can answer.');
+  v('papers-people-sign', 'Your own first day', 'who-signs-what', 'Who signs what?', 'Six papers, and what each one settles.');
+  // Chapter 9
+  v('sketch-wireframe-prototype', 'Four kinds of drawing', 'too-early-too-late', 'Too early, too late', 'Five questions from the team. Which drawing answers each one, without costing more than it has to?');
+  v('screens-and-structure', 'One screen is really five', 'missing-states', 'The missing states', 'Go through the states of Paul\'s list. In each one, choose what he should see.');
+  v('for-everyone', 'Who are we talking about?', 'without-a-mouse', 'Use it without a mouse', 'Put your mouse aside. Use only the Tab key, Enter and Space, and try to book a visit. Then repair the page.');
+  v('five-people', 'You can\'t see your own maze', 'watch-and-note', 'Watch and note', 'Mrs. Yilmaz from the shop tries out your drawing. You sit beside her. The hardest thing: keep quiet.');
+  v('handover-and-tools', 'Begin with somebody else\'s box', 'choose-design-tool', 'Choose a design tool', 'Little Oak needs one tool for the next years. Rule out, weigh, choose.');
 })();

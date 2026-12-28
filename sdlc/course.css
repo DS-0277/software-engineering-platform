@@ -18,3 +18,13 @@
 @container (max-width: 640px) { .pp-row { grid-template-columns: minmax(0, 1fr); } }
 .st-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; } .st-s { border: 2px solid var(--c); border-radius: 12px; padding: 8px 11px; background: #f3e7cf; color: #33281f; overflow-wrap: anywhere; } .st-s b, .st-s small { display: block; line-height: 1.35; } .st-s small { font-size: 13px; color: #5a4833; } .st-s.on { background: var(--c); color: #fbf1de; } .st-s.on small { color: #fbf1de; }
 .st-ev { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; } .st-log { font-size: 14px; color: #5a4833; margin: 8px 0 0; overflow-wrap: anywhere; }
+.rc-w { overflow-x: auto; }
+.rc { width: 100%; min-width: 440px; border-collapse: separate; border-spacing: 4px; font-size: 13.5px; }
+.rc th { text-align: center; font-weight: 600; } .rc th:first-child, .rc td:first-child { text-align: left; }
+.rc td:first-child small { display: block; } .rc small.bad { color: #a83422; } .rc small.ok { color: #4d6b2b; }
+.rc button { width: 100%; min-width: 46px; min-height: 38px; border-radius: 9px; border: 1px solid #cdb893; background: #f6ecd6; font: 600 13px inherit; cursor: pointer; color: #6b5a45; }
+.wm { max-width: 360px; margin: 0 auto; width: 100%; box-sizing: border-box; background: #fbf3e0; border: 2px solid #8a6a4a; border-radius: 14px; padding: 16px; display: grid; gap: 10px; color: #c2b08c; }
+.wm > b { color: #3a2a1e; font-size: 17px; } .wm p { margin: 0; font-size: 14px; } .wm.dark, .wm.dark p { color: #4a3728; } .wm label { font-size: 14px; font-weight: 600; color: #4a3728; }
+.wm input { font: inherit; padding: 9px 11px; border-radius: 9px; border: 1px solid #b89c70; background: #fffaf0; color: #3a2a1e; min-width: 0; width: 100%; box-sizing: border-box; } .wm input::placeholder { color: #d6c6a6; }
+.wm-r { display: flex; flex-wrap: wrap; gap: 8px; } .wm-b { font: 600 14px inherit; font-family: inherit; padding: 9px 14px; border-radius: 9px; border: 1px solid #b89c70; background: #f1e3c4; color: #4a3728; cursor: pointer; text-align: center; }
+.wm-b.on { background: #146b66; color: #fff7e8; } .wm-b.go { background: #b04a1c; color: #fff7e8; } .wm :focus { outline: none; } .wm.ring :focus { outline: 3px solid #2f6791; outline-offset: 3px; }
