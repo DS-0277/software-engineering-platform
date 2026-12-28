@@ -67,5 +67,23 @@ window.CHAPTERS = [
     title: 'Choosing the user-facing stack',
     summary: 'What people see and touch: whether you need a web page, a phone app, a desktop program or several, and with what you build them.',
     lessons: ['web-phone-desktop', 'who-builds-the-page', 'web-frameworks', 'ios-android-shared', 'windows-mac-linux', 'styling-state-build', 'clinic-front-ends']
+  },
+  {
+    id: 'back-end-stack',
+    title: 'Choosing the backend',
+    summary: 'What happens behind the counter: the work that a backend does, languages and frameworks compared fairly, how the parts talk to each other, and what speed really means.',
+    lessons: ['what-backends-do', 'languages-compared', 'back-end-frameworks', 'how-parts-talk', 'fast-enough', 'clinic-back-end']
+  },
+  {
+    id: 'data-stack',
+    title: 'Choosing data storage',
+    summary: 'Where the truth lives: the questions to ask first, relational databases, the other kinds and what they\'re good at, and which helpers you really need.',
+    lessons: ['questions-first', 'relational-by-default', 'other-kinds', 'cache-search-files', 'clinic-data', 'fix-storage']
+  },
+  {
+    id: 'hosting-services',
+    title: 'Choosing hosting and outside services',
+    summary: 'Where the system lives, which work others do for you, and how you connect all of it without being at anybody\'s mercy.',
+    lessons: ['where-it-runs', 'cloud-providers', 'sign-in', 'payments-messages-maps', 'planning-integrations', 'adding-ai', 'clinic-hosting']
   }
 ];

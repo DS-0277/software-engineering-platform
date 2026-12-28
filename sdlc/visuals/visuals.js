@@ -100,4 +100,28 @@
   v('windows-mac-linux', 'The forgotten third', 'choose-desktop', 'Choose the front desk', 'Two are left from Lesson 3.4. Now decide, with weights that fit Paul\'s computer.');
   v('styling-state-build', 'A framework doesn\'t come alone', 'in-the-box', 'What comes in the box?', 'Three frameworks, eight questions. Which answers are included, and which ones do you have to choose yourself?');
   v('clinic-front-ends', 'Three surfaces, one way of thinking', 'decision-one', 'Decision one', 'Write the decision record for the front ends. In a year, somebody who wasn\'t there will read it.');
+  // Chapter 12
+  v('what-backends-do', 'Behind the counter', 'behind-the-counter-3d', 'Behind the counter', 'One order, four kinds of work. Then see what happens when all of it is done while the customer waits.');
+  v('languages-compared', 'Nine good answers', 'nine-ways', 'The same task, nine ways', '"Is cancelling still free?" in nine languages. See what\'s alike, and where each one is at home.');
+  v('back-end-frameworks', 'Furnished flat or empty room?', 'choose-backend', 'Choose the backend', 'For Plant Clinic. Rule out, weigh, decide.');
+  v('how-parts-talk', 'Four ways to have a conversation', 'four-conversations', 'Four conversations', 'Six situations. Which way of talking fits?');
+  v('fast-enough', 'The race that nobody is running', 'misleading-chart', 'The misleading chart', 'The same five frameworks, measured in three ways. Look at how the difference melts away.');
+  v('fast-enough', 'Where the time really goes', 'find-the-slow-part', 'Find the slow part', 'The list of free times asks the database once for every single slot. Make it ask once for the whole day.');
+  v('clinic-back-end', 'What we\'ve put together', 'decision-two', 'Decision two', 'Write the record for the backend. The one for the front ends is your example.');
+  // Chapter 13
+  v('questions-first', 'The part that stays', 'ten-questions', 'Ten questions for the clinic', 'Answer the ten questions for Plant Clinic. At the end you\'ll see what follows from them.');
+  v('relational-by-default', 'Four faces of the same idea', 'choose-relational', 'Choose the clinic\'s database', 'One for the server. Rule out what doesn\'t fit, and set the weights by the ten answers.');
+  v('other-kinds', 'When a table isn\'t the right shelf', 'storeroom-3d', 'The storeroom', 'Six shelves for six kinds of things. Then put a booking on the wrong shelf.');
+  v('cache-search-files', 'Three helpers', 'add-what-you-need', 'Add only what you need', 'Four helpers, three sizes of the clinic. Which ones pay off, and what do they cost in care?');
+  v('clinic-data', 'And when both have changed something?', 'decision-three', 'Decision three', 'Write the record for the data. Don\'t forget the two hours without internet.');
+  v('fix-storage', 'Five calls for help', 'wrong-shelf-signs', 'Signs of the wrong storage', 'How you recognise it in daily work, and what\'s often enough to repair it.');
+  // Chapter 14
+  v('where-it-runs', 'Five places to live', 'five-places-3d', 'Five places to live', 'Walk along the street. In front of each house you can see what\'s left for Kofi to do.');
+  v('cloud-providers', 'What to look at', 'choose-host', 'Choose the hosting', 'For Plant Clinic: one application, one worker, PostgreSQL, photos. Kofi, alone, has four hours a month.');
+  v('sign-in', 'It looks like two fields and a button', 'forgotten-password', 'The forgotten password', 'You\'re building it yourself. Six situations from the first months.');
+  v('payments-messages-maps', 'Ten questions for every supplier', 'question-list', 'The question list', 'Three offers for card payments. Fill in what you\'ve found out, and recommend one.');
+  v('planning-integrations', 'Your system isn\'t alone', 'switchboard-3d', 'The switchboard', 'Five lines come together here. Then one line goes dead, and another one rings twice.');
+  v('planning-integrations', 'Three rules that help against nearly everything', 'the-integration-map', 'The integration map', 'Who talks to whom, and in which way? Connect each partner with the way that fits, and each way with its safety net.');
+  v('adding-ai', '"Can\'t the AI do that?"', 'name-that-plant', 'Name that plant', 'Choose a model and how sure it has to be before customers see its guess. Then look at 300 photos a week.');
+  v('clinic-hosting', 'The whole picture', 'the-monthly-bill', 'The monthly bill', 'How long does the $150 last? Work it out for one, three and ten times as many customers.');
 })();
