@@ -34,6 +34,33 @@
         tip: 'Save traces of answers people marked as bad. Twenty of them, sorted into the six stages, tell you exactly where to spend the next week.'
       },
       {
+        heading: 'Worked example: a trace that names the stage',
+        html: `
+          <p>If you know which article should have been used, code can walk the stages for you and name the first one that failed. Run it, then raise <code>keep</code> to 5 and see which verdicts change.</p>`,
+        examples: [
+          {
+            code: `const keep = 2;
+
+async function diagnose(question, expected) {
+  const candidates = AI.vectorSearch(AI.docs, question, 8).map((h) => h.id);
+  const inPrompt = candidates.slice(0, keep);
+  const system = inPrompt.map((id) => '[' + id + '] ' + AI.docs.find((d) => d.id === id).text).join('\\n');
+  const reply = await AI.chat({ system, messages: [{ role: 'user', content: question }] });
+  const verdict = !AI.docs.some((d) => d.id === expected) ? 'CONTENT: no such article'
+    : !candidates.includes(expected) ? 'RETRIEVAL: not among the candidates'
+    : !inPrompt.includes(expected) ? 'RANKING: found in place ' + (candidates.indexOf(expected) + 1) + ', but cut'
+    : !reply.text.includes('[' + expected + ']') ? 'GENERATION: in the prompt, not used'
+    : 'fine';
+  console.log(question + '\\n   wanted ' + expected + ', prompt had ' + inPrompt + '\\n   ' + verdict);
+}
+
+await diagnose('How do I wash a linen cover?', 'PRD-02');
+await diagnose('I was charged twice', 'PAY-02');
+await diagnose('Is gift wrapping available?', 'GFT-01');`
+          }
+        ]
+      },
+      {
         heading: 'A golden set: measure each half',
         html: `
           <p>Build a <b>golden set</b>: 50 to 200 real questions, each with the id of the passage that answers it and a short reference answer. Include questions the corpus cannot answer, follow-ups, and the awkward ones from your logs. Then measure each half separately:</p>

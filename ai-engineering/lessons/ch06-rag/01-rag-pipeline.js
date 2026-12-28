@@ -19,6 +19,26 @@
           <p>Chapter 5 built the search. This chapter builds everything around it.</p>`
       },
       {
+        heading: 'Memory, the web, or your own documents',
+        html: `
+          <p>An assistant can get its facts from three places. Suppose a legal aid office asks, "How much deposit may a landlord ask for?"</p>
+          <table class="tbl">
+            <tr><th></th><th>The model\'s memory</th><th>A web search</th><th>Your own documents (RAG)</th></tr>
+            <tr><td><b>Where the answer comes from</b></td><td>Patterns learned in training</td><td>Whatever pages rank well today</td><td>Files you chose and checked</td></tr>
+            <tr><td><b>Typical problem</b></td><td>Out of date, wrong country, or invented, with no source</td><td>Blogs, old pages and other countries mixed with the real law</td><td>Knows only what is in the library, so someone must keep it current</td></tr>
+            <tr><td><b>Can you check it?</b></td><td>No</td><td>Sometimes, page by page</td><td>Yes, down to the article</td></tr>
+            <tr><td><b>Good for</b></td><td>Writing, explaining, general knowledge</td><td>News and public facts</td><td>Law, policies, contracts, manuals, anything private</td></tr>
+          </table>
+          <p>With RAG, the model\'s job changes. It no longer has to <i>know</i> the law. It has to <b>read</b> the article you hand it, and explain what it means.</p>
+          <p>People often call this "local" retrieval. Three separate parts can each be local or hosted, so say which you mean:</p>
+          <ul>
+            <li><b>The documents</b>: files on your computer, or on a server you control.</li>
+            <li><b>The search</b>: the embedding model and the index.</li>
+            <li><b>The model</b> that writes the answer.</li>
+          </ul>
+          <p>If only the documents are local, the passages you retrieve are still sent to a hosted model with every question. For public laws that may be fine. For client files it may not be. Lessons 6.7 and 6.8 build a legal assistant in which all three can stay on your own computer.</p>`
+      },
+      {
         heading: 'Two halves: indexing and answering',
         html: `
           <table class="tbl">
@@ -89,10 +109,12 @@ for (const q of ['Can I return a mattress?', 'How do I wash a linen cover?', 'Do
       'A grounding prompt with no way out, so the model answers from the closest wrong passage.',
       'Not citing sources, so nobody can check an answer.',
       'Spending all effort on the model and none on ingestion, where most failures start.',
-      'Building RAG for a small, fixed document that would simply fit in the prompt.'
+      'Building RAG for a small, fixed document that would simply fit in the prompt.',
+      'Calling a system "local" when the passages are still sent to a hosted model.'
     ],
     recap: [
       'RAG retrieves relevant passages and puts them in the prompt, giving fresh, private, citable answers.',
+      'Facts can come from the model\'s memory, the web or your own documents. Only the last gives you a source you chose and can check.',
       'Indexing: load, clean, chunk, enrich, embed, store. Answering: prepare, retrieve, rerank, generate, check.',
       'The grounding prompt says: only these documents, cite ids, say when not found, treat documents as data.',
       'A confidence floor on retrieval lets the system decline instead of guessing.',

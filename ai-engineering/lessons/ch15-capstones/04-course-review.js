@@ -11,7 +11,7 @@
             <tr><th>Chapters</th><th>What you can now do</th></tr>
             <tr><td>1–3 Foundations, how LLMs work, APIs</td><td>Frame a feature, pick a model on quality, latency and cost, and call it with streaming, retries and adapters.</td></tr>
             <tr><td>4 Prompt and context</td><td>Write clear instructions, few-shot examples and structured output, and budget the context window.</td></tr>
-            <tr><td>5–6 Vectors and RAG</td><td>Embed, index and search; chunk, rerank, ground answers with citations, and diagnose retrieval failures.</td></tr>
+            <tr><td>5–6 Vectors and RAG</td><td>Embed, index and search; chunk, rerank, ground answers with citations, diagnose retrieval failures, and build a private legal assistant.</td></tr>
             <tr><td>7–8 Tools and agents</td><td>Design tool contracts, run the tool loop, handle side effects, use MCP, and bound agents with budgets and approval.</td></tr>
             <tr><td>9 Evaluation</td><td>Build golden sets, pick metrics, calibrate LLM judges, involve people, and run evals in CI.</td></tr>
             <tr><td>10 Safety</td><td>Defend against injection, add guardrails, protect personal data, reduce hallucinations and gate releases.</td></tr>

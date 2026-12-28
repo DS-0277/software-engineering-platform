@@ -48,6 +48,32 @@
           <p>Step through the scene to see a single search miss, and the decomposed version succeed.</p>`
       },
       {
+        heading: 'Worked example: one search or two',
+        html: `
+          <p>The same torn-cover question, in code. In a real system a small model writes the sub-questions. Here they are typed in, so you can see what the split changes.</p>`,
+        examples: [
+          {
+            code: `const show = (hits) => hits.map((h) => h.id + ' ' + AI.docs.find((d) => d.id === h.id).title);
+const needed = ['WAR-01', 'WAR-02'];
+const question = 'My sofa arrived with a torn cover 3 weeks ago. Can I still get it fixed for free?';
+
+const single = AI.vectorSearch(AI.docs, question, 2);
+console.log('One search:', show(single));
+console.log('   needed and found:', needed.filter((id) => single.some((h) => h.id === id)));
+
+const parts = ['What if something arrives damaged or broken?', 'How long is the guarantee on fabric faults?'];
+const found = new Set();
+for (const part of parts) {
+  const hits = AI.vectorSearch(AI.docs, part, 2);
+  console.log(part, show(hits));
+  hits.forEach((h) => found.add(h.id));
+}
+console.log('   needed and found:', needed.filter((id) => found.has(id)));`
+          }
+        ],
+        tip: 'Some documents tell you where the second search should go. A law that says "see Article 9" names its own next hop, and following it needs no model at all (Lesson 6.8).'
+      },
+      {
         heading: 'Graph RAG and agentic RAG',
         html: `
           <p><b>Graph RAG</b> extracts entities and relationships (customer → order → product → supplier) from documents into a knowledge graph, and retrieves by walking it. It helps with questions about connections ("which suppliers are affected by this recall?") and with summaries over a whole collection. It costs a lot of model calls at ingestion and is hard to keep up to date, so use it where relationships are the point.</p>
