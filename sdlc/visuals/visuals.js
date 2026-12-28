@@ -201,4 +201,13 @@
   v('ai-assisted-testing', 'What it does well, and what it doesn\'t', 'keep-fix-delete', 'Keep, fix or delete?', 'An assistant has written ten tests for the refund rule: all the money back up to 24 hours before, nothing afterwards. All ten are green. Which ones are worth something?');
   v('choose-special-tests', 'Begin with the worry, not with the tool', 'special-tests', 'Stack chooser: specialised testing', 'It\'s 20 April. There are eight days for testing left, and time for exactly one more kind. Look at what has slipped through.');
   v('go-or-no-go', 'Tests don\'t decide', 'the-release-meeting', 'The release meeting', 'It\'s 27 April, and there are eleven open points and three days for repairs. What must be done before 3 May?');
+  // Chapter 23
+  v('change-to-customer', 'Three words that get mixed up', 'loading-dock', 'The loading dock', 'A parcel travels from the workshop to the customer. Once it\'s packed only once, and once it\'s packed again at every stop.');
+  v('the-pipeline', 'Three words with a C', 'clinic-pipeline', 'Plant Clinic\'s pipeline', 'Build the way out for the web page. Each job finds something different, and one of them is dangerous to forget.');
+  v('ways-to-release', 'How do you change the wheel while driving?', 'three-ways-to-open', 'Three ways to open', 'The new Plant Clinic opens. All at once, blue-green, or as a canary. The same fault is hidden in all three.');
+  v('versions-release-notes', 'Two texts for two readers', 'release-notes', 'Release notes for 1.1', 'Write the release notes for Plant Clinic\'s customers. They\'re read on a phone, standing up.');
+  v('app-stores', 'What the stores want', 'rejected-on-friday', 'Rejected on Friday', 'It\'s Friday, 23 April. The app should be in both stores on 3 May. An email from Apple has just arrived.');
+  v('desktop-releases', 'Three benches, three rules', 'three-packing-benches', 'Three packing benches', 'The same program, three parcels. Pack it, sign it, send it, and see what the customer sees.');
+  v('release-tools', 'Three jobs, often three tools', 'release-tools-chooser', 'Stack chooser: release', 'One pipeline for the web page, phone app and desk program. Kofi has four hours a month for the clinic.');
+  v('fix-releases', 'First ask: what would the customer notice?', 'release-checklist', 'Before you press the button', 'One page to look at before every release.');
 })();

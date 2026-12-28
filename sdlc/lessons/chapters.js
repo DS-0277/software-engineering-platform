@@ -133,5 +133,11 @@ window.CHAPTERS = [
     title: 'Specialised and AI-assisted testing',
     summary: 'Plugs and sockets, pictures, mutants, monkeys and pulled cables. And what AI can really do for your tests.',
     lessons: ['contract-testing', 'visual-regression-testing', 'mutation-testing', 'monkey-testing', 'chaos-engineering', 'ai-assisted-testing', 'choose-special-tests', 'go-or-no-go']
+  },
+  {
+    id: 'releasing',
+    title: 'Releasing',
+    summary: 'From the merge to the customer: pipelines, app stores, installers, release notes, and a way back.',
+    lessons: ['change-to-customer', 'the-pipeline', 'ways-to-release', 'versions-release-notes', 'app-stores', 'desktop-releases', 'release-tools', 'fix-releases']
   }
 ];
