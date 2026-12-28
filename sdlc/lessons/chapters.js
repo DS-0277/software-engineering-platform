@@ -163,5 +163,11 @@ window.CHAPTERS = [
     title: 'Measuring and improving the workflow',
     summary: 'Where work waits, which numbers help, which ones harm, and how a team gets a little better every month.',
     lessons: ['where-work-waits', 'fast-and-stable', 'measures-that-backfire', 'finding-causes', 'fit-the-process', 'standards-maturity']
+  },
+  {
+    id: 'ai-in-phases',
+    title: 'AI in every phase',
+    summary: 'A quick, hard-working helper that never says "I don\'t know". Where it saves hours, where it costs days, and who\'s responsible in the end.',
+    lessons: ['helps-and-hurts', 'analysis-with-ai', 'spec-first', 'coding-agents', 'checking-ai-work', 'ai-team-rules', 'ai-tools']
   }
 ];

@@ -239,4 +239,12 @@
   v('finding-causes', 'What\'s in it', 'review-meeting', 'The review meeting', 'Tuesday, 1 June, 10:00. You lead the conversation about Saturday evening. Jonas is staring at the table.');
   v('fit-the-process', 'Every rule was once a good idea', 'too-much-too-little', 'Too much, too little', 'Four teams, four ways of working. Who needs more process, who needs less?');
   v('standards-maturity', 'A dictionary for the life cycle', 'when-they-help', 'When do they help?', 'Which standard for whom, and what does it cost?');
+  // Chapter 28
+  v('helps-and-hurts', 'An amplifier', 'map-by-phase', 'A map by phase', 'What does it do well in each phase, and what do you have to check?');
+  v('analysis-with-ai', 'A good sparring partner, a bad witness', 'find-what-it-made-up', 'Find what it made up', 'On the left what the helper wrote, on the right what was really said. Click everything that has no basis.');
+  v('spec-first', '"Make me a cancel button"', 'spec-for-agent', 'A spec an agent can use', 'Write the specification for cancelling a visit, so that a helper without any prior knowledge gets it right.');
+  v('coding-agents', 'From suggestions to agents', 'hand-over-ticket', 'Hand over a ticket', 'You\'re handing "Cancel a visit" to an agent. It\'s Tuesday, 9:00.');
+  v('checking-ai-work', 'It looks right', 'six-hidden-faults', 'Six hidden faults', 'An agent has built "cancel". Its tests are green, the comments friendly. Find and repair six faults.');
+  v('ai-team-rules', 'Without rules, everybody has their own', 'ai-policy', 'One page of rules', 'Write the AI rules for Little Oak. One page that people will really read.');
+  v('ai-tools', 'Six kinds', 'ai-tools-chooser', 'Stack chooser: AI', 'Little Oak would like to hand over whole small tickets. Four people, $240 a month, and they\'re only just beginning with it.');
 })();
