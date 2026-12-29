@@ -166,4 +166,11 @@
   v('every-state', 'The sunny day', 'state-switcher', 'One page, seven states', 'Switch through the states. In which ones does the page leave people alone?');
   v('everyone-can-use-it', 'Check it automatically', 'access-lab', 'Four ways of using it', 'Mouse, keyboard, screen reader, bright sun. Who gets as far as "Order"?');
   v('phone-apps', 'The loop gets longer', 'app-loop', 'Once round the loop', 'Follow one change, from the line to the picture on the phone. Where does the time go?');
+  // Chapter 22
+  v('data-model', 'Questions that an agent asks you', 'model-builder', 'Build the model', 'Choose what\'s saved. Then the market throws four situations at it.');
+  v('changing-live-data', 'In five calm steps', 'expand-contract', 'One column, two ways', 'Rename in one step or in five. Watch the orders while it\'s happening.');
+  v('api-contract', 'What a contract needs', 'contract-break', 'Does this change break something?', 'Six changes to a contract. Who has to adapt?');
+  v('outside-services', 'The four rules for return calls', 'webhook-storm', 'Friday, 17:58', 'The payment service calls. Switch on the four rules, one after the other.');
+  v('accounts-and-access', 'Two different questions', 'access-matrix', 'Who may do what?', 'Set the rules. The attacker on the right tries out everything.');
+  v('adding-an-ai-feature', 'The short map', 'ai-feature-map', 'From the click to the answer', 'Follow one request. Which stations does a finished feature have, and which does the first draft lack?');
 })();

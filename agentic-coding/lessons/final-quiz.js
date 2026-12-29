@@ -78,6 +78,10 @@
   ask(21, '"Make it modern and appealing." What will probably come out?', ['The average look that everybody has', 'A look that suits your market', 'Nothing', 'A page without colours'], 0, 'Style comes from decisions.');
   ask(21, 'Which states does an agent often forget, if nobody asks for them?', ['The one with three products', 'The one on the large screen', 'Empty, loading, error, and very long names', 'The one with photos'], 2, 'It builds the sunny day.');
   ask(21, 'The agent says about its page: "Looks good on all devices." What do you ask for?', ['Nothing, it\'s an expert', 'A more modern design', 'The source code', 'Pictures at 320, 390 and 1,200 pixels, and a list of what\'s cut off or overlaps'], 3, 'Something that can be checked.');
+  ask(22, 'Why should an order line save the price at the time of ordering?', ['To save space', 'So that a later price change doesn\'t change old orders', 'Because the database requires it', 'So that the total gets calculated faster'], 1, 'The classic question about a data model.');
+  ask(22, 'A column in a running app is to get a new name. What\'s the safe way?', ['Rename it and publish quickly', 'Delete the database and create it anew', 'Add the new one, write both, copy, read the new one, remove the old one later', 'Rename it on Friday at 17:55'], 2, 'There\'s a way back from every step.');
+  ask(22, 'The payment service reports "paid". What do you check before the order counts as paid?', ['The signature, whether it\'s come before, and whether the amount matches your order', 'Only whether the page looks nice', 'Whether the customer is friendly', 'Nothing, it\'s a well-known service'], 0, 'Forged, double, wrong amount.');
+  ask(22, 'Signed-in customers can see other people\'s orders by changing the number in the address. What\'s missing?', ['A stronger password', 'A longer number', 'The check whether this order belongs to this person', 'A second server'], 2, 'Being signed in isn\'t the same as being allowed.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
