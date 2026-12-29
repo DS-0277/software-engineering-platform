@@ -2,6 +2,7 @@
  * SCREENS: small helpers for the pictures of this course.
  *
  *   SCREENS.tool(name, { title, intro, date, cols: [[part, ...], [part, ...]] })      a drawn screen of a tool. part: [text on the screen, label, explanation, colour, 'lite']; a click explains it
+ *     plain: true leaves out the lines about the real program and its date (for a page or a card that belongs to nobody)
  *   SCREENS.same(name, { what, claude: [text, note], codex: [...], grok: [...] })     the same step in three tools, with a switch
  *   SCREENS.script(name, { text, lines: [[line, why or null, fine]], end })           click the lines of a transcript that should worry you
  *   SCREENS.path(name, { text, start: 'a', on: { a: ['Question?', [['Answer', 'b'], ['Other answer', ['Result', 'why', 'moss']]]] } })    a decision path, one question after the other
@@ -14,7 +15,7 @@
     window.KTLAB.custom(name, function (box) {
       var n = 0, all = [], say = el('div', { class: 'sc-say', 'aria-live': 'polite', html: spec.intro || 'Click a numbered part.' });
       var cols = spec.cols.map(function (C) { return el('div', { class: 'sc-col' }, C.map(function (p) { var k = ++n, c = COL[p[3]] || COL[ORD[(k - 1) % 8]], b = el('button', { type: 'button', class: 'sc-p' + (p[4] ? ' lite' : ''), style: '--c:' + c, 'aria-label': k + ': ' + p[1], onclick: function () { all.forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); say.style.setProperty('--c', c); say.innerHTML = '<b>' + k + '. ' + p[1] + '</b><p>' + p[2] + '</p>'; } }, [el('i', { text: k }), el('span', { text: p[0] })]); all.push(b); return b; })); });
-      box.appendChild(el('div', { class: 'sc' }, [el('div', { class: 'sc-win' }, [el('div', { class: 'sc-bar' }, [el('b', { text: spec.title }), el('span', { text: 'a drawing, not the real program' })]), el('div', { class: 'sc-body' + (cols.length > 1 ? ' two' : '') }, cols)]), say, el('p', { class: 'sc-date', text: 'Checked in ' + (spec.date || 'December 2026') + '. These tools change every month.' })]));
+      box.appendChild(el('div', { class: 'sc' }, [el('div', { class: 'sc-win' }, [el('div', { class: 'sc-bar' }, [el('b', { text: spec.title }), el('span', { text: spec.plain ? '' : 'a drawing, not the real program' })]), el('div', { class: 'sc-body' + (cols.length > 1 ? ' two' : '') }, cols)]), say, spec.plain ? null : el('p', { class: 'sc-date', text: 'Checked in ' + (spec.date || 'December 2026') + '. These tools change every month.' })].filter(Boolean)));
     });
   }
   function same(name, spec) {
