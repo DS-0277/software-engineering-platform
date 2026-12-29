@@ -57,5 +57,7 @@
     window.KTLAB.custom(name, function (box) { var pic = el('div'), say = el('div', { class: 'sf-r', 'aria-live': 'polite' }), s = seg(spec.tabs.map(function (t) { return t[0]; }), pick); function pick(i) { press(s, i); pic.innerHTML = F.gantt(spec.tabs[i][1], spec.unit); say.innerHTML = spec.tabs[i][2]; say.className = 'sf-r ' + (spec.tabs[i][3] || ''); } box.appendChild(el('div', { class: 'tw' }, [spec.text ? el('p', { html: spec.text }) : null, s, pic, say])); pick(0); });
   };
   F.fold = function (name, spec) { window.KTLAB.custom(name, function (box) { box.appendChild(el('div', { class: 'tw' }, [spec.text ? el('p', { html: spec.text }) : null].concat(spec.items.map(function (x, i) { return el('details', { class: 'fl-d', style: '--c:' + (COL[x[2]] || COL[ORD[i % 8]]) }, [el('summary', { html: x[0] }), el('div', { html: x[1] })]); })))); }); };
+  /* FLOW.tabs(name, { text, tabs: [[title, html, tone]] })   one picture or text at a time, with a row of buttons above */
+  F.tabs = function (name, spec) { window.KTLAB.custom(name, function (box) { var say = el('div', { class: 'sf-r', 'aria-live': 'polite' }), s = seg(spec.tabs.map(function (t) { return t[0]; }), pick); function pick(i) { press(s, i); say.innerHTML = spec.tabs[i][1]; say.className = 'sf-r ' + (spec.tabs[i][2] || ''); } box.appendChild(el('div', { class: 'tw' }, [spec.text ? el('p', { html: spec.text }) : null, s, say])); pick(0); }); };
   F.cards = cards;
 })();
