@@ -109,5 +109,11 @@ window.CHAPTERS = [
     title: 'Several agents at once',
     summary: 'What can run side by side, how each gets a place of its own, how the results come together, and why you\'ll be the narrow place.',
     lessons: ['side-by-side', 'worktrees', 'cloud-agents', 'bringing-it-together', 'teams-and-swarms', 'you-are-the-bottleneck']
+  },
+  {
+    id: 'long-runs',
+    title: 'Long runs and automation',
+    summary: 'Agents that work for hours, in scripts, in the pipeline and at night: with goals, notes and limits, so that the morning brings a good surprise.',
+    lessons: ['towards-a-goal', 'notes-for-long-work', 'limits-for-runs', 'agents-in-scripts', 'agents-in-the-pipeline', 'on-a-schedule', 'morning-review']
   }
 ];

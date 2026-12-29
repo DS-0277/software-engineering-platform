@@ -66,6 +66,10 @@
   ask(18, 'Why does each agent get a worktree of its own?', ['So that Git gets faster', 'So that half-finished work by the one doesn\'t spoil the tests of the other', 'So that the project gets backed up', 'So that the tokens get cheaper'], 1, 'One folder per agent, one common history.');
   ask(18, 'After merging two green branches, a test is red, although Git reported no conflict. What is that?', ['A mistake in Git', 'Impossible', 'A silent conflict: for example one renamed a function, the other used the old name', 'A sign that the test is outdated'], 2, 'That\'s why you test after every merge.');
   ask(18, 'You\'ve got four finished changes in the queue and feel like starting two more agents. What\'s wise?', ['Start them, they aren\'t costing you anything right now', 'Approve the four unread', 'Delete the four', 'First review the four. The limit is reached'], 3, 'More agents don\'t widen the narrow place.');
+  ask(19, 'Which goal suits a long run without you?', ['"Make the code tidier"', '"Improve everything that strikes you"', '"npm run check shows 0 warnings, the rules stay unchanged, or stop after 20 rounds"', '"Work until 6:00"'], 2, 'Measurable, fenced in, with an exit.');
+  ask(19, 'An agent is supposed to work at night without anybody there. Which setting fits?', ['Everything it needs is expressly allowed, everything else is refused', 'It asks before each step', 'Everything is allowed, so that it doesn\'t get stuck', 'It only reads, always'], 0, 'Nobody can answer at night.');
+  ask(19, 'In a script, the agent\'s answer is "API Error: overloaded". What should the script do?', ['Save it as the result', 'End everything', 'Recognise it as an error, put the piece on a list, and carry on', 'Ask again a thousand times'], 2, 'An error text isn\'t an answer.');
+  ask(19, 'The nightly report says "Goal reached!". What\'s your first step?', ['Merge', 'Check the proof: end state, check, changed files', 'Say thank you', 'Read it to the team'], 1, 'Proofs, not reports.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

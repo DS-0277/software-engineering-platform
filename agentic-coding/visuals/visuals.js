@@ -144,4 +144,12 @@
   v('bringing-it-together', 'The last mile', 'merge-order', 'Which one first?', 'Three branches, six orders. How many conflicts do you get?');
   v('teams-and-swarms', 'Four set-ups', 'four-set-ups', 'Which set-up for which work?', 'Choose the work and the set-up. Look at the time, the tokens, and what\'s left for you to do.');
   v('you-are-the-bottleneck', 'More agents, less finished', 'queue-lab', 'One to eight agents', 'How many changes per day are really finished, that is reviewed and merged?');
+  // Chapter 19
+  v('towards-a-goal', 'Four parts of a good goal', 'goal-or-steps', 'A goal or a wish?', 'Six goals. Which ones can be checked?');
+  v('notes-for-long-work', 'The rhythm', 'six-hours', 'A run of six hours', 'With and without notes. What happens when the shelf is emptied at noon?');
+  v('limits-for-runs', 'Nobody there to ask', 'night-limits', 'A night, with and without limits', 'Set the limits and look at the bill in the morning.');
+  v('agents-in-scripts', 'Three rules for scripts', 'script-loop', 'Thirty-four files', 'One long session, or thirty-four short ones?');
+  v('agents-in-the-pipeline', 'Two things that are different here', 'pipeline-view', 'The way through the pipeline', 'Place the agent at four points. Where does it help, and where does it become a danger?');
+  v('on-a-schedule', 'So that it doesn\'t become noise', 'plan-the-week', 'Plan a week', 'Choose the jobs. How much does each night cost, and how much do you have to read?');
+  v('morning-review', 'The hard decision', 'night-report', 'Three reports', 'What does the agent say, what does the proof say?');
 })();
