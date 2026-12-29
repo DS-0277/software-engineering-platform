@@ -1,7 +1,7 @@
 /* Chapter 3: the first session. */
 (function () {
   'use strict';
-  var at = STUDIO.at, V = { dist: 11, pitch: 0.34, y: 0.8, z: 0.4 };
+  var at = STUDIO.at, V = { dist: 12.8, pitch: 0.34, y: 1.5, z: 0.4 };
   var P = [['folder', 'A folder of its own'], ['clean', 'git status is clean'], ['secret', 'No secrets inside'], ['branch', 'On a branch, not the live site'], ['check', 'npm test already runs']], RISK = { folder: 'the agent looks through your whole home folder and "tidies up" your photos', clean: 'your half-finished work and its changes become one lump', secret: 'the real password of the mail server ends up in the conversation', branch: 'the shop that customers are using right now breaks', check: 'you\'ll look all evening for a mistake that was there before' };
   STUDIO.choose('light-the-list', { text: 'Prepare', items: P, show: function (on) { var miss = P.filter(function (p) { return on.indexOf(p[0]) < 0; }); return { cards: [['The lamp', miss.length === 0 ? 'green' : miss.length < 3 ? 'yellow' : 'red', miss.length === 0 ? 'moss' : miss.length < 3 ? 'mustard' : 'persimmon'], ['Prepared', on.length + ' of 5', 'teal']], list: P.map(function (p) { return [p[1], on.indexOf(p[0]) >= 0]; }), say: miss.length ? '<b>The worst case right now:</b> ' + RISK[miss[0][0]] + '.' : '<b>The worst case is boring now.</b> You delete the branch and start again. Go ahead.', tone: miss.length ? 'bad' : 'good' }; }, goals: [['The lamp is green', function (on) { return on.length === 5; }]], solve: ['folder', 'clean', 'secret', 'branch', 'check'] });
 

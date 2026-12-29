@@ -25,5 +25,17 @@ window.CHAPTERS = [
     title: 'Git as your safety net',
     summary: 'Agents are quick, and so are their mistakes. With Git, every mistake has a way back. Five habits that you\'ll use every day.',
     lessons: ['commit-before-asking', 'branch-per-task', 'checkpoints', 'small-commits', 'getting-it-back']
+  },
+  {
+    id: 'good-tasks',
+    title: 'Giving a good task',
+    summary: 'Most bad results begin with the wish. Say the result, point at an example, show the evidence, and choose the right model.',
+    lessons: ['result-not-steps', 'right-size', 'point-at-example', 'reporting-a-bug', 'pictures-logs-links', 'let-it-ask', 'model-and-effort']
+  },
+  {
+    id: 'context',
+    title: 'Context',
+    summary: 'What lies in front of the agent decides what it can do. Too little, and it guesses. Too much, and it loses the thread.',
+    lessons: ['what-it-sees', 'finding-code', 'full-shelf', 'one-session', 'current-docs', 'handover', 'readable-project']
   }
 ];

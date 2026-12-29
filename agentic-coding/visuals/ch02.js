@@ -1,7 +1,7 @@
 /* Chapter 2: the tools. */
 (function () {
   'use strict';
-  var at = STUDIO.at, V = { dist: 11, pitch: 0.34, y: 0.8, z: 0.4 };
+  var at = STUDIO.at, V = { dist: 12.8, pitch: 0.34, y: 1.5, z: 0.4 };
   var A = { term: at('t_monitor', -4.2, 0.0, 'moss', 'terminal', ['Terminal', 'A text window. Runs wherever your computer is.'], { s: 0.95 }), ed: at('t_window', -1.9, -0.2, 'lake', 'editor', ['Editor', 'Files, changes and agent side by side.'], { s: 0.9 }), lap: at('t_laptop', -3.0, 1.9, 'cream', 'your laptop', ['Your laptop', 'What you can reach, an agent here can reach as well.'], { s: 1.1 }), cloud: at('t_cloud', 1.6, 0.4, 'teal', 'cloud', ['Cloud', 'A rented computer with a fresh copy of the project.'], { s: 1.15, y: 1.2, idle: 'bob' }), host: at('t_rack', 4.2, 0.0, 'plum', 'code host', ['Code host', 'GitHub, for example: issues, branches, pull requests.'], { s: 0.9 }), ph: at('t_phone', 3.9, 2.4, 'rose', 'phone', ['Phone', 'For looking in and answering.'], { s: 0.8 }), key: at('t_key', -4.6, 2.2, 'mustard', 'keys', ['Your keys', 'They lie on your computer, and nowhere else.'], { s: 0.8 }), b1: ['bot', { x: -1.7, z: 1.4, s: 0.9, tag: 'agent', tone: 'teal' }], pr: at('t_letter', 2.4, 1.4, 'persimmon', '', ['Pull request', 'The result, ready to be read.'], { vis: 0 }), you: ['ann', { x: 0.4, z: 2.8, s: 1.05, tag: 'you', tone: 'rose' }] };
   KT3D.lab('places-3d', { set: 'joinery', view: V, actors: A, scenes: [
     { tab: 'On your computer', start: ['One worker, many places', 'Here, the agent works on your laptop.'], steps: [

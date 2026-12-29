@@ -35,4 +35,20 @@
   v('checkpoints', 'Two safety nets', 'what-comes-back', 'What comes back?', 'Eight things have happened. Pull one rope or the other and see what returns.');
   v('small-commits', 'One reason, one commit', 'split-the-lump', 'Split the lump', 'Twelve changed files, four reasons. Put every file in the right commit.');
   v('getting-it-back', 'What reflog knows', 'which-rope', 'Which rope?', 'Six accidents. Choose the rope that does the least damage.');
+  // Chapter 5
+  v('result-not-steps', 'The four parts of a brief', 'four-briefs', 'One wish, four briefs', 'Add one part after the other and watch what the agent builds.');
+  v('right-size', 'Cut along the use, not along the layers', 'slice-lab', 'Two ways to cut', 'The same order page in five pieces. When can you try something out for the first time, and when do you notice the mistake?');
+  v('point-at-example', 'A hundred rules in one file', 'like-this-file', 'With and without an example', 'The same task, twice. Compare what comes out.');
+  v('reporting-a-bug', 'The most important sentence', 'bug-report-parts', 'From complaint to report', 'Four sentences from Bea on the phone. Turn them into something that can be worked with.');
+  v('pictures-logs-links', 'Not more, but the right one', 'evidence-picker', 'Pick the evidence', 'Three problems, six pieces of evidence each. Take the few that lead to the cause.');
+  v('let-it-ask', 'How to answer', 'ten-questions', 'Questions worth their price', 'Eight questions that an agent asks about cancelling an order. Which would change what gets built?');
+  v('model-and-effort', 'Not always the biggest one', 'model-chart', 'Time, cost and quality', 'Choose a task, a model and the effort. Where do you pay for nothing?');
+  // Chapter 6
+  v('what-it-sees', 'One shelf, limited space', 'shelf-3d', 'The shelf fills up', 'Watch what lands on it during one small task. In the second scene, somebody pours a whole box over it.');
+  v('finding-code', 'Like you in a strange kitchen', 'find-the-closing', 'Searching for the closing time', 'Follow a search step by step. Which words lead there, and which lead astray?');
+  v('full-shelf', 'What typically gets lost', 'what-falls-off', 'What falls off?', 'Ninety minutes in one session. Compress it, and check what\'s still known.');
+  v('one-session', 'The urge to go on', 'two-sessions', 'Side by side', 'Four tasks: once in a single session, once in four. Compare tokens, mistakes and time.');
+  v('current-docs', 'The model has a birthday', 'knowledge-timeline', 'What does the model know?', 'Move the day on which its knowledge ends, and see what it thinks of five libraries.');
+  v('handover', 'What goes in', 'handover-parts', 'Good note, bad note', 'The same state, written down three ways. What does the next session do with each?');
+  v('readable-project', 'What helps people helps agents', 'tidy-or-not', 'The same task, two projects', '"Show the stall\'s phone number on the order." Once in a tidy project, once in one that has grown wild.');
 })();
