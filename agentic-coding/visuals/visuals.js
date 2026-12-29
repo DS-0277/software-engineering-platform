@@ -191,4 +191,12 @@
   v('privacy-and-licences', 'Whose code is it?', 'data-routes', 'May this go into the session?', 'Nine things on your desk. Which plan, and may it at all?');
   v('bringing-along', 'Being honest', 'spread-of-use', 'Who follows along?', 'Three ways of introducing it to a team of twelve, eight weeks each.');
   v('juniors', 'What teams can do', 'two-weeks', 'Two weeks of Cleo', 'The same tickets, two ways of working. What can Cleo do on Friday?');
+  // Chapter 25
+  v('where-tokens-go', 'Looking', 'bill-3d', 'Where does the money go?', 'One session, step by step. Watch what piles up on the desk.');
+  v('where-tokens-go', 'Looking', 'session-bill', 'The bill of a session', 'Set the length, the noise and the model, and see what costs what.');
+  v('spending-less', 'Where you shouldn\'t save', 'savings-dial', 'What saves how much?', 'Six levers on Bo\'s Tuesday. Try them one by one, then together.');
+  v('measuring-honestly', 'Measuring without a laboratory', 'felt-or-clocked', 'Felt and measured', 'Guess ten tasks, then look at the clock.');
+  v('comparing-tools', 'Your own test set: an hour\'s work', 'rank-or-own', 'Ranking or your own set?', 'Two tools, two tables. Which one do you take?');
+  v('comparing-tools', 'Your own test set: an hour\'s work', 'same-task-thrice', 'One attempt says little', 'Have each tool try the same task again and again, and see when the picture calms down.');
+  v('what-to-report', 'Three sentences for the management', 'pick-the-measure', 'Choose the measure', 'The management wants one number. What happens to the team with each one?');
 })();

@@ -91,6 +91,10 @@
   ask(24, 'Twice as many pull requests, the same number of reviewers. What helps first?', ['Leaving out the review', 'Asking everybody to read faster', 'Smaller pull requests, machines first, and starting less', 'More agents that write'], 2, 'The narrow place decides.');
   ask(24, 'Which rule about responsibility suits a team with agents?', ['"The agent is liable"', '"The reviewer finds everything"', '"Whoever has the licence is liable"', '"Only send what you\'ve read yourself and can explain"'], 3, 'The sender is responsible, whoever typed it.');
   ask(24, 'A junior wants to learn how to find faults. How do they use the agent for that?', ['Try it themselves first, then ask for hints and explanations', 'Have it repaired and go on', 'Not at all, never', 'Have it repaired three times and take the best one'], 0, 'In the study, those who asked "why" knew much more afterwards.');
+  ask(25, 'What usually makes a long agent session expensive?', ['Your long briefs', 'The full desk is read again with each step', 'The tests by themselves', 'The number of files in the repository'], 1, 'Length times fullness.');
+  ask(25, 'You want to spend less and get better results at the same time. What do you do first?', ['Write shorter briefs', 'Leave out the review', 'Start a new session for each task, and make loud tools quiet', 'Always take the smallest model'], 2, 'A clear desk is cheap and good.');
+  ask(25, 'You\'re comparing "with agent" and "without". What makes it fair?', ['Easy tasks with, hard ones without', 'Only count the first draft', 'Ask how it felt', 'Toss a coin, and count checking and later repairs as well'], 3, 'Feelings were off by nearly 40 points in an experiment.');
+  ask(25, 'Which pair of numbers suits a report?', ['Time until it\'s online, and how often something is taken back', 'Lines of code, and tokens', 'Pull requests, and commits', 'Licences, and prompts'], 0, 'Speed and quality hold each other in check.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

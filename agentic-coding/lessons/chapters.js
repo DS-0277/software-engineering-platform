@@ -145,5 +145,11 @@ window.CHAPTERS = [
     title: 'Working in a team',
     summary: 'The same set-up for everybody, pull requests that can be reviewed, clear rules on data, and people who keep learning.',
     lessons: ['shared-setup', 'agent-pull-requests', 'reviews-narrow', 'privacy-and-licences', 'bringing-along', 'juniors']
+  },
+  {
+    id: 'cost-and-results',
+    title: 'Cost and results',
+    summary: 'Where tokens and money go, how to spend less, and how to find out honestly whether it helps.',
+    lessons: ['where-tokens-go', 'spending-less', 'measuring-honestly', 'comparing-tools', 'what-to-report']
   }
 ];
