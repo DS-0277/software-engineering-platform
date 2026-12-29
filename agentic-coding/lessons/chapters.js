@@ -139,5 +139,11 @@ window.CHAPTERS = [
     title: 'Market Day, from idea to launch',
     summary: 'The whole way once, in one go: a page of ideas, a skeleton, rules, the first slice, the hard rules, sign-in, polish, launch and the first Saturday.',
     lessons: ['idea-on-one-page', 'stack-and-skeleton', 'ground-rules', 'first-slice', 'stock-and-closing', 'stallholders-sign-in', 'making-it-pleasant', 'ready-for-launch', 'first-saturday']
+  },
+  {
+    id: 'in-a-team',
+    title: 'Working in a team',
+    summary: 'The same set-up for everybody, pull requests that can be reviewed, clear rules on data, and people who keep learning.',
+    lessons: ['shared-setup', 'agent-pull-requests', 'reviews-narrow', 'privacy-and-licences', 'bringing-along', 'juniors']
   }
 ];

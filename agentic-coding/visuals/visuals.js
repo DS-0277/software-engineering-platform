@@ -183,4 +183,12 @@
   v('making-it-pleasant', 'How to brief that', 'before-after', 'Before and after', 'Four details from the walk across the market.');
   v('ready-for-launch', 'The three that get forgotten', 'launch-list', 'Launch or not?', 'Tick off what you\'ve really seen. Then Saturday comes.');
   v('first-saturday', 'Working with an agent when it\'s burning', 'saturday-3d', 'One morning at the market', 'Two ways of repairing it at 9:15.');
+  // Chapter 24
+  v('shared-setup', 'What belongs where', 'shared-tour', 'A tour of the shared folder', 'Click your way through what a new colleague gets with `git clone`.');
+  v('agent-pull-requests', 'Whose pull request is it?', 'pr-compare', 'Two descriptions', 'The same change, described twice. Which one would you review first?');
+  v('reviews-narrow', 'The rule of the narrow place', 'review-queue', 'The pile in front of the reviewers', 'Set how much is written and how much gets read. Watch the pile over four weeks.');
+  v('reviews-narrow', 'The rule of the narrow place', 'narrow-gate', 'At the gate', 'Four desks write, one pair of eyes reads. What happens on Friday?');
+  v('privacy-and-licences', 'Whose code is it?', 'data-routes', 'May this go into the session?', 'Nine things on your desk. Which plan, and may it at all?');
+  v('bringing-along', 'Being honest', 'spread-of-use', 'Who follows along?', 'Three ways of introducing it to a team of twelve, eight weeks each.');
+  v('juniors', 'What teams can do', 'two-weeks', 'Two weeks of Cleo', 'The same tickets, two ways of working. What can Cleo do on Friday?');
 })();
