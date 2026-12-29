@@ -260,9 +260,9 @@
     return out + esc(src.slice(last));
   }
 
-  var DEFAULT_LANG = (window.COURSE && window.COURSE.lang) || 'js';
+  function defaultLang() { return (window.COURSE && window.COURSE.lang) || 'js'; }   // a course in two languages changes it
   function highlightAny(src, lang) {
-    lang = lang || DEFAULT_LANG;
+    lang = lang || defaultLang();
     return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : lang === 'swift' ? highlightSwift(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : /^(dockerfile|hcl|json|nginx|ini|promql|console|formula|dax|m|tableau)$/.test(lang) ? highlightOps(src, lang) : highlight(src, lang === 'ts');
   }
 
@@ -274,7 +274,7 @@
     opts = opts || {};
     var minLines = opts.minLines || 3;
     var maxLines = opts.maxLines || 18;
-    var lang = opts.lang || DEFAULT_LANG;
+    var lang = opts.lang || defaultLang();
     var py = lang === 'python';
     var TAB = py || lang === 'kotlin' || lang === 'swift' || lang === 'nginx' ? '    ' : '  ';
 

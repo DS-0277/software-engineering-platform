@@ -3,6 +3,7 @@
  */
 (function () {
   'use strict';
+  function NAME(w) { return window.LANGUAGES ? window.LANGUAGES.word(w) : w; }   // a kit name as the chosen language writes it
   var C = { orange: 0xfb923c, teal: 0x2dd4bf, pink: 0xf472b6, amber: 0xfbbf24, blue: 0x60a5fa, green: 0x4ade80, violet: 0xa78bfa, red: 0xf87171, sky: 0x38bdf8, slate: 0x94a3b8 };
   function animator(host) {
     var run = 0;
@@ -281,7 +282,7 @@
           stats: { exp: ['≈ 240', 'bad'], clock: '14:00', sev: ['SEV2: money at risk', 'bad'] },
           html: '<p>An alert on guard trips pages the on-call engineer. Severity follows harm: customers were promised money.</p>' },
         { title: 'Contain first', tag: 'CONTAIN', show: ALL, state: { flags: 'work', bot: 'dim', evals: 'dim' },
-          badges: { flags: 'promptVersion: v13 → v12', bot: 'rolled back' }, flows: [{ path: ['team', 'flags'], rate: 1.4 }, { path: ['flags', 'bot'], rate: 1.4 }],
+          badges: { flags: NAME('promptVersion') + ': v13 → v12', bot: 'rolled back' }, flows: [{ path: ['team', 'flags'], rate: 1.4 }, { path: ['flags', 'bot'], rate: 1.4 }],
           stats: { exp: ['≈ 250, and no longer growing', 'warn'], clock: '14:10', sev: 'SEV2' },
           html: '<p>Before anyone investigates, the team flips the prompt back to v12 with a flag: no deploy, no meeting. Harm stops growing.</p>' },
         { title: 'Assess and communicate', tag: 'ASSESS', show: ALL, state: { traces: 'work', team: 'work', bot: 'check', evals: 'dim' },

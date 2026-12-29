@@ -234,6 +234,7 @@ async function checkTask(task, label) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {
       console.log(`\n---- ${c} course ----`);
       failures += await require('./verify-design').verifyDesignCourse(c);
+      if (c === 'ai-engineering') failures += await require('./verify-ai-python').verifyAiPython();
     }
   }
   // Cloud Computing 3D labs: name tags and red warnings must make sense on their own sliders

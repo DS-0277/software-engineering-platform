@@ -4,6 +4,7 @@
  */
 (function () {
   'use strict';
+  function NAME(w) { return window.LANGUAGES ? window.LANGUAGES.word(w) : w; }   // a kit name as the chosen language writes it
   var C = { orange: 0xfb923c, teal: 0x2dd4bf, pink: 0xf472b6, amber: 0xfbbf24, blue: 0x60a5fa, green: 0x4ade80, violet: 0xa78bfa, red: 0xf87171, sky: 0x38bdf8, slate: 0x94a3b8 };
   function btn(text, fn, primary) { return el('button', { type: 'button', class: 'btn small' + (primary ? ' primary' : ''), text: text, onclick: fn }); }
   function money(x) { return x >= 100 ? '$' + Math.round(x).toLocaleString('en-GB') : x >= 1 ? '$' + x.toFixed(2) : '$' + x.toFixed(4); }
@@ -367,10 +368,14 @@
           wq = { systemInstruction: { parts: [{ text: req.system }] }, contents: req.messages.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }), generationConfig: { maxOutputTokens: req.maxTokens } };
           wr = { candidates: [{ content: { parts: [{ text: text }] }, finishReason: cut ? 'MAX_TOKENS' : 'STOP' }], usageMetadata: { promptTokenCount: r.usage.input, candidatesTokenCount: r.usage.output } };
         }
-        mine.innerHTML = '<b>1. Your app\'s request</b>' + pre(req);
+        var own = { system: req.system, messages: req.messages }, reply = { text: text };
+        own[NAME('maxTokens')] = req.maxTokens;
+        reply[NAME('stopReason')] = cut ? 'max_tokens' : 'end';
+        reply.usage = r.usage;
+        mine.innerHTML = '<b>1. Your app\'s request</b>' + pre(own);
         wireReq.innerHTML = '<b>2. Adapter → provider</b>' + pre(wq);
         wireRes.innerHTML = '<b>3. Provider → adapter</b>' + pre(wr);
-        back.innerHTML = '<b>4. Your app\'s reply</b>' + pre({ text: text, stopReason: cut ? 'max_tokens' : 'end', usage: r.usage });
+        back.innerHTML = '<b>4. Your app\'s reply</b>' + pre(reply);
         note.innerHTML = 'Boxes 1 and 4 never change when you switch provider style; only the adapter (boxes 2 and 3) does. The field names here are simplified versions of real styles; check each provider\'s reference.';
       });
     }

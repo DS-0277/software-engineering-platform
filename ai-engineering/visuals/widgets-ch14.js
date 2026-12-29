@@ -3,6 +3,7 @@
  */
 (function () {
   'use strict';
+  function NAME(w) { return window.LANGUAGES ? window.LANGUAGES.word(w) : w; }   // a kit name as the chosen language writes it
 
   /* -------------------------------------------------- 14.1 flashcards */
   reg('concept-flashcards', function (host) {
@@ -50,7 +51,7 @@
       { t: 'Estimate', say: '100,000 model calls a day, about 6 a second at peak. 2,500 input and 200 output tokens per call: roughly £31,500 a month before optimisation. Input dominates.', show: ['user'] , est: true },
       { t: 'Core path', say: 'Chat client → gateway (auth, rate limits, logs) → orchestrator → model → output checks → streamed reply.', show: ['user', 'gw', 'orch', 'model'] },
       { t: 'Knowledge', say: 'Hybrid search over policies, FAQs and product pages, chunked by section, top 5 after reranking, cited in the answer.', show: ['user', 'gw', 'orch', 'model', 'rag'] },
-      { t: 'Actions', say: 'Tools getOrder, changeDelivery, startReturn, scoped to the signed-in customer by the system. Refunds over £100 wait in an approval queue for a person.', show: ['user', 'gw', 'orch', 'model', 'rag', 'tools', 'approve'] },
+      { t: 'Actions', say: 'Tools ' + NAME('getOrder') + ', ' + NAME('changeDelivery') + ', ' + NAME('startReturn') + ', scoped to the signed-in customer by the system. Refunds over £100 wait in an approval queue for a person.', show: ['user', 'gw', 'orch', 'model', 'rag', 'tools', 'approve'] },
       { t: 'Quality and safety', say: 'Golden set of 300 real conversations by intent; task success, faithfulness, handoff rate in CI. Input and output guards; handoff to a person on request.', show: ['user', 'gw', 'orch', 'model', 'rag', 'tools', 'approve', 'guard', 'evals', 'human'] },
       { t: 'Operate', say: 'Semantic cache for FAQs, a small model for routing and simple turns, traces per conversation, canary releases with automatic rollback. Next at 10×: regional deployments and per-tenant budgets.', show: ['user', 'gw', 'orch', 'model', 'rag', 'tools', 'approve', 'guard', 'evals', 'human', 'cache', 'small', 'trace'] }
     ];
@@ -117,8 +118,8 @@
         evidence: ['Deploy Thursday 14:00: model alias "latest" now points to a new model version', 'Failing outputs start with "Here is the JSON:" before the object', 'Prompt and schema unchanged', 'Output token limit unchanged, no truncation seen'],
         options: ['A new model version behind an unpinned alias adds prose before the JSON', 'The schema changed', 'Users write longer tickets', 'The output limit truncates replies'], answer: 0,
         why: 'Pin model versions, use structured output or a strict JSON mode, and parse defensively. Upgrade models through evals and a canary, not an alias.' },
-      { name: 'Agent loops', symptom: 'Some conversations take 40 seconds; traces show getOrder called 8 times in one turn.',
-        evidence: ['getOrder returns HTTP 500 for orders older than a year', 'Tool result sent to the model: "" (empty string)', 'No step budget configured', 'Model keeps retrying with the same id'],
+      { name: 'Agent loops', symptom: 'Some conversations take 40 seconds; traces show ' + NAME('getOrder') + ' called 8 times in one turn.',
+        evidence: [NAME('getOrder') + ' returns HTTP 500 for orders older than a year', 'Tool result sent to the model: "" (empty string)', 'No step budget configured', 'Model keeps retrying with the same id'],
         options: ['The model is too small', 'Tool errors are returned as empty strings and there is no step budget', 'The network is slow', 'The customer typed the id wrong'], answer: 1,
         why: 'Return readable errors ("order not found or archived; ask the customer for the receipt"), add a step budget, and stop repeated identical calls.' },
       { name: 'Cost spike', symptom: 'Cost per request rose 70% overnight with the same traffic.',

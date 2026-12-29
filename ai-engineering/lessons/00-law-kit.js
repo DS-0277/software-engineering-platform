@@ -176,6 +176,7 @@
     };
     var DIM = {}, names = Object.keys(LEX);
     names.forEach(function (c, i) { LEX[c].split(' ').forEach(function (w) { (DIM[w] = DIM[w] || []).push(i); }); });
+    AI.lawLexicon = names.map(function (c) { return LEX[c].split(' '); });   // shared with python/00-kit.js
     function hash(w) { var h = 2166136261; for (var i = 0; i < w.length; i++) { h ^= w.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
     AI.embedLaw = function (text) {
       var v = []; for (var i = 0; i < names.length + 4; i++) v.push(0);
