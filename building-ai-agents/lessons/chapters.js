@@ -97,5 +97,11 @@ window.CHAPTERS = [
     title: 'Testing agents',
     summary: 'From the first twenty tasks to a check before every release.',
     lessons: ['plain-parts', 'tasks-trials-graders', 'first-twenty', 'judge-the-result', 'once-or-always', 'pretend-customer', 'model-as-judge', 'clean-world', 'before-release']
+  },
+  {
+    id: 'faults',
+    title: 'Finding and fixing faults',
+    summary: 'From a red number to its cause, and to a test that keeps watch.',
+    lessons: ['read-failures', 'sort-causes', 'one-change', 'replay', 'new-model', 'complaint-to-test']
   }
 ];

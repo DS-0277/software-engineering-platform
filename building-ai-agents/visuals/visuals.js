@@ -127,4 +127,11 @@
   v('model-as-judge', 'When code can\'t decide', 'judge-the-judge', 'Judge the judge', 'Twenty answers, judged by people and by a model. Improve its instructions until you can rely on it.');
   v('clean-world', 'The test that only fails on Tuesdays', 'before-after-world', 'One world for all, or one each', 'Three tasks, in two orders.');
   v('before-release', 'Everything, always?', 'release-gate', 'The gate before a release', 'Rosa\'s new rule is ready. What do you let run, and what blocks?');
+  // Chapter 17
+  v('read-failures', '71%, and now?', 'six-failures', 'Six failed runs', 'All six count as "failed". Mark the first step that went wrong, and name what kind of fault it is.');
+  v('sort-causes', 'Five drawers', 'five-drawers', 'Into which drawer?', 'Eight failed runs, each in one sentence.');
+  v('one-change', 'Three improvements, and it\'s worse', 'change-table', 'Which change helped?', 'Three switches. Find the best combination, but only believe what you\'ve measured.');
+  v('replay', '"I can\'t reproduce it"', 'replay-run', 'The double booking, played again', 'Look at yesterday\'s run, then at the replay with the repaired harness.');
+  v('new-model', 'Every few months', 'model-switch', 'The new one is here', 'Compare old and new, with and without the old crutches.');
+  v('complaint-to-test', 'Never twice for the same reason', 'complaint-loop', 'One round', 'From Lin\'s complaint to a guard that never sleeps.');
 })();
