@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'A plug for tools',
       html: `
-<p>So far, Pip's tools are functions in Pip's own program. That's fine, until Rosa wants to ask the calendar from her own assistant on her phone. Then you'd have to build everything a second time.</p>
+<p>So far, Pip's tools are functions in Pip's own program. That's fine, until Rosa wants to ask the calendar from an assistant on the phone. Then you'd have to build everything a second time.</p>
 <p><b>MCP</b> (Model Context Protocol) is the plug for this. A <b>server</b> offers tools. Any <b>client</b>, meaning any program with a model inside, can plug in: Claude, ChatGPT, an editor, your own harness. Both sides only have to speak the same protocol.</p>
 `
     },

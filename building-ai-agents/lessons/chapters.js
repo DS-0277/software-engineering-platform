@@ -175,5 +175,11 @@ window.CHAPTERS = [
     title: 'Capstone projects',
     summary: 'Five projects that bring everything together: Pip complete, a rescue, a defence, a team, and an agent of your own.',
     lessons: ['pip-complete', 'rescue-an-agent', 'hold-the-door', 'small-team', 'your-own-agent']
+  },
+  {
+    id: 'interview',
+    title: 'Interview and final exam',
+    summary: 'Questions about agents, a design at the whiteboard, a portfolio with honest numbers, and 100 questions to finish with.',
+    lessons: ['agent-questions', 'agent-on-a-whiteboard', 'showing-an-agent', 'agents-final-exam']
   }
 ];

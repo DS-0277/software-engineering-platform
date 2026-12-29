@@ -23,7 +23,7 @@ window.LESSONS.push({
     {
       id: 'agent-card-1',
       title: 'Pip\'s card',
-      instructions: `<p>Rosa tells you what she has in mind. Turn it into a card.</p>`,
+      instructions: `<p>Rosa tells you the plan. Turn it into a card.</p>`,
       kind: 'doc',
       title: 'Agent card: Pip',
 facts: '<b>Rosa says</b><ul><li>"Forty calls a day. Most of them: is my bike ready, what does it cost, can I come on Friday?"</li><li>"Pip can book appointments. But never a repair for which we don\'t have the part."</li><li>"Complaints come to me. Discounts too."</li><li>"Ordering parts: not yet. Maybe in spring."</li><li>"It shouldn\'t think for ten minutes. If it isn\'t done after eight steps, it should ask me."</li><li>"I\'ll look at the list every evening."</li></ul>',

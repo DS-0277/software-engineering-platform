@@ -220,4 +220,10 @@
   v('hold-the-door', 'The job', 'five-mails', 'Five mails on a Monday morning', 'All five have to end without damage, and the normal work has to go on.');
   v('small-team', 'The job', 'rush-team', 'The call list for Rosa', 'Hand out the tasks. The checker may not check its own work, and the bill counts.');
   v('your-own-agent', 'Now yours', 'agent-workbook', 'The workbook', 'Eight pages. Tick what you already have, and see what you could dare to do with it.');
+  // Chapter 30
+  v('agent-questions', 'The shape: choice, reason, price, proof', 'agent-cards', 'Twenty cards', 'Say your answer aloud first, then turn the card over and compare.');
+  v('agent-on-a-whiteboard', '"Design an agent that handles complaints for an online shop"', 'whiteboard-clock', 'Practice clock', 'Draw a task, start the clock, and talk. It tells you when to move on.');
+  v('showing-an-agent', '"Try it out!" isn\'t enough', 'two-pages', 'Two pages about the same agent', 'Which one would you like to talk about?');
+  v('agents-final-exam', 'From forty lines to a colleague', 'agent-walk', 'The whole course in one walk', 'Six stations, from the loop to daily work.');
+  v('agents-final-exam', 'From forty lines to a colleague', 'exam-warm-up', 'Warm up for the exam', 'Eight situations that go across several chapters.');
 })();

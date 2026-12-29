@@ -23,7 +23,7 @@ def save(run_id, state, messages, waits_for=None):
 def load(run_id):
     return json.loads(TABLE[run_id])
 
-messages = [{"role": "user", "content": "Tell me when my chain is here. I am Amara Osei."}]
+messages = [{"role": "user", "content": "Tell me when my chain is here. I am Amara Obi."}]
 save(4471, "running", messages)
 messages.append({"role": "assistant", "content": "I will write to you on Thursday."})
 save(4471, "waiting", messages, "delivery CH-11")

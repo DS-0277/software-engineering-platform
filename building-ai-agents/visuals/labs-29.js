@@ -69,8 +69,8 @@ run`
 who: [['lead', 'Lead'], ['h1', 'Helper 1'], ['h2', 'Helper 2'], ['c', 'Checker']], brief: 4, pass: 1,
 jobs: [
   { id: 'jobs', t: 'Look up the three open repairs', min: 6, tok: 12 },
-  { id: 'parts', t: 'Which parts are missing?', min: 5, tok: 9 },
-  { id: 'price', t: 'What will each one cost?', min: 4, tok: 8, need: ['jobs'] },
+  { id: 'parts', t: 'Look up the missing parts', min: 5, tok: 9 },
+  { id: 'price', t: 'Work out what each one costs', min: 4, tok: 8, need: ['jobs'] },
   { id: 'list', t: 'Write the call list', min: 4, tok: 10, need: ['jobs', 'parts', 'price'], on: 'call list' },
   { id: 'check', t: 'Check the list against the workshop', min: 4, tok: 8, need: ['list'], not: 'list' }],
     goals: [

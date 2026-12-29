@@ -13,7 +13,7 @@ window.LESSONS.push({
     {
       heading: 'What belongs in the note',
       html: `
-<ul><li><b>What for</b>: "delivery CH-11", "Rosa's yes to proposal 12"</li><li><b>Until when at most</b>: "If nothing's here by Friday at 12:00, ask the supplier." Without an end, a run waits forever, and nobody notices</li><li><b>What then</b>: enough so that a fresh model understands it. "Write to Amara Osei (C-3) that the chain is here, and offer an appointment"</li></ul>
+<ul><li><b>What for</b>: "delivery CH-11", "Rosa's yes to proposal 12"</li><li><b>Until when at most</b>: "If nothing's here by Friday at 12:00, ask the supplier." Without an end, a run waits forever, and nobody notices</li><li><b>What then</b>: enough so that a fresh model understands it. "Write to Amara Obi (C-3) that the chain is here, and offer an appointment"</li></ul>
 `,
       examples: [
         { caption: 'Wait until Thursday', code: `from spoke import Shop
