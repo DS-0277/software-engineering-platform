@@ -84,7 +84,7 @@ test("After two repairs, a person", lambda: assert_equal(rec(["b", "b", "b", "a"
   ],
   quiz: [
     { q: 'Why does "are you sure?" hardly help?', options: ['The same model looks at the same thing with the same knowledge', 'It\'s impolite', 'Models are always sure'], answer: 0, explain: 'A check has to bring in something new.' },
-    { q: 'What\'s the strongest check for a booking?', options: ['A second model reads the answer', 'The customer says thank you', 'A look into the calendar: one booking, right time, part in stock'], answer: 2, explain: 'The state doesn\'t lie.' },
+    { q: 'What\'s the strongest check for a booking?', options: ['A second, larger model reads the answer and says how confident it is that it\'s right', 'The customer says thank you', 'A look into the calendar: one booking, right time, part in stock'], answer: 2, explain: 'The state doesn\'t lie.' },
     { q: 'A model is supposed to check a text. What helps it?', options: ['The whole conversation, so that it understands everything', 'A fresh start, precise questions, and the task of naming the place', 'The question "is this good?"'], answer: 1, explain: 'With the conversation, it\'d believe the excuses, too.' }
   ],
   project:

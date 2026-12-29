@@ -105,8 +105,8 @@ test("Empty", lambda: assert_raises(ValueError, lambda: make_entry("C-1", "  ", 
     }
   ],
   quiz: [
-    { q: 'What belongs in an entry besides the fact?', options: ['About whom, where from, and when', 'The whole conversation', 'The name of the model'], answer: 0, explain: 'Without that, nobody can decide later which of two entries is right.' },
-    { q: 'Why one fact per entry?', options: ['To save room', 'So that it can be found, replaced and deleted on its own', 'Models can\'t read long sentences'], answer: 1, explain: '"Rides an electric bike and is away in May" would have to be deleted in June, halfway.' },
+    { q: 'What belongs in an entry besides the fact?', options: ['About whom, where from, and when', 'The whole conversation it comes from, so that nothing is taken out of context', 'The name of the model'], answer: 0, explain: 'Without that, nobody can decide later which of two entries is right.' },
+    { q: 'Why one fact per entry?', options: ['To save room, because short entries take up less space in the database', 'So that it can be found, replaced and deleted on its own', 'Models can\'t read long sentences'], answer: 1, explain: '"Rides an electric bike and is away in May" would have to be deleted in June, halfway.' },
     { q: '"I don\'t want calls." What\'s wrong with saving it like that?', options: ['It\'s too short', 'Nothing', 'Later, nobody knows who "I" is, nor since when it\'s true'], answer: 2, explain: 'An entry has to be understandable on its own.' }
   ],
   project:

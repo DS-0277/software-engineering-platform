@@ -63,8 +63,8 @@ test("Nothing depends on it", lambda: assert_equal(affected(K, "bill"), []))
   ],
   quiz: [
     { q: 'A step fails. What does a good agent do with the rest of the plan?', options: ['Go on as if nothing had happened', 'Throw everything away', 'Change only what depends on it'], answer: 2, explain: 'And tell people if time, money or a promise is affected.' },
-    { q: 'When does somebody have to be asked?', options: ['When it\'s about money, a deadline or something that was promised', 'With every surprise', 'Never'], answer: 0, explain: 'A repeated lookup doesn\'t need anybody\'s yes.' },
-    { q: 'Why does the harness check the condition right before the step?', options: ['That\'s cheaper', 'Since the plan was made, the world may have changed', 'Because the model can\'t do it'], answer: 1, explain: 'The stock on Monday isn\'t the stock on Thursday.' }
+    { q: 'When does somebody have to be asked?', options: ['When it\'s about money, a deadline or something that was promised', 'With every surprise, however small, since the person knows the job better', 'Never'], answer: 0, explain: 'A repeated lookup doesn\'t need anybody\'s yes.' },
+    { q: 'Why does the harness check the condition right before the step?', options: ['That\'s cheaper', 'Since the plan was made, the world may have changed', 'Because the model isn\'t able to check conditions while it\'s making a plan'], answer: 1, explain: 'The stock on Monday isn\'t the stock on Thursday.' }
   ],
   project:
   {

@@ -62,9 +62,9 @@ print("within budget:", offer["quantity"] * offer["price"] <= rosa["budget"], "|
     }
   ],
   quiz: [
-    { q: 'What does <code>INPUT_REQUIRED</code> mean?', options: ['The task has failed', 'The other agent has a question and is waiting for your answer', 'Your keyboard is missing'], answer: 1, explain: 'The task goes on as soon as you answer, with the same number.' },
-    { q: 'You\'ve sent an order and get no answer. What next?', options: ['Order again', 'Ask about the state of the task', 'Order from somebody else'], answer: 1, explain: 'Perhaps it arrived, and only the reply got lost.' },
-    { q: 'Why should an offer come as data with fields?', options: ['So that your code can check the price and the quantity', 'It looks more modern', 'Because prose is forbidden'], answer: 0, explain: 'Prose is for people, fields are for decisions.' }
+    { q: 'What does <code>INPUT_REQUIRED</code> mean?', options: ['The task has failed because something was missing, and has to be sent again', 'The other agent has a question and is waiting for your answer', 'Your keyboard is missing'], answer: 1, explain: 'The task goes on as soon as you answer, with the same number.' },
+    { q: 'You\'ve sent an order and get no answer. What next?', options: ['Order again with the same text, because the first message was probably lost', 'Ask about the state of the task', 'Order from somebody else'], answer: 1, explain: 'Perhaps it arrived, and only the reply got lost.' },
+    { q: 'Why should an offer come as data with fields?', options: ['So that your code can check the price and the quantity', 'It looks more modern and is easier to print out than a letter', 'Because prose is forbidden'], answer: 0, explain: 'Prose is for people, fields are for decisions.' }
   ],
   project:
   {

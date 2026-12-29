@@ -98,8 +98,8 @@ test("Shortened", lambda: assert_equal(fits(["a", "b"], ["a"]), "old version"))
   ],
   quiz: [
     { q: 'What does a durable engine do after a crash?', options: ['It runs the function again and reads the results of finished steps instead of doing them again', 'It repeats everything', 'It writes a letter to the owner'], answer: 0, explain: 'That\'s why everything has to go the same way between the steps.' },
-    { q: 'Why does asking the model belong into a step?', options: ['It\'s expensive', 'The second time, the answer might be different, and the path with it', 'Models are slow'], answer: 1, explain: 'Written down once, it stays the same.' },
-    { q: 'When don\'t you need an engine?', options: ['Never', 'When you use Python', 'When runs last seconds, or a few of them can be looked after in your own table'], answer: 2, explain: 'Every tool also wants to be looked after.' }
+    { q: 'Why does asking the model belong into a step?', options: ['It\'s expensive', 'The second time, the answer might be different, and the path with it', 'Models are slow, and every slow line has to be in a step of its own'], answer: 1, explain: 'Written down once, it stays the same.' },
+    { q: 'When don\'t you need an engine?', options: ['Never', 'When you use Python, because the language already remembers where it stopped', 'When runs last seconds, or a few of them can be looked after in your own table'], answer: 2, explain: 'Every tool also wants to be looked after.' }
   ],
   project:
   {

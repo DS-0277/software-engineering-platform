@@ -83,9 +83,9 @@ test("Worked: back to the start", reset)
     }
   ],
   quiz: [
-    { q: 'Who notices more reliably that an agent\'s going round in circles?', options: ['The harness, by counting', 'The model', 'The website'], answer: 0, explain: 'And then it tells the model.' },
-    { q: 'The button does nothing, twice. What next?', options: ['Click a third time', 'Close the browser', 'Look at the page again: is there a message somewhere?'], answer: 2, explain: 'Mostly something\'s missing further up.' },
-    { q: 'The page wants a code from the phone. What does the agent do?', options: ['Try 000000', 'Ask a person, at once', 'Go back'], answer: 1, explain: 'Here, not even the first attempt is sensible.' }
+    { q: 'Who notices more reliably that an agent\'s going round in circles?', options: ['The harness, by counting', 'The model, because it remembers best what it\'s already tried', 'The website'], answer: 0, explain: 'And then it tells the model.' },
+    { q: 'The button does nothing, twice. What next?', options: ['Click a third time, but wait a little longer before doing it this time', 'Close the browser', 'Look at the page again: is there a message somewhere?'], answer: 2, explain: 'Mostly something\'s missing further up.' },
+    { q: 'The page wants a code from the phone. What does the agent do?', options: ['Try 000000', 'Ask a person, at once', 'Go back to the first page and hope that it doesn\'t ask the next time'], answer: 1, explain: 'Here, not even the first attempt is sensible.' }
   ],
   project:
   {

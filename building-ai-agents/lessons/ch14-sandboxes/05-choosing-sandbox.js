@@ -62,9 +62,9 @@ test("A wrong program isn't tried again", lambda: assert_raises(ValueError, lamb
     }
   ],
   quiz: [
-    { q: 'What do you compare first with a rented room?', options: ['The logo', 'Which wall separates it from the others, and whether the network can be closed', 'The number of customers'], answer: 1, explain: 'After that: what survives, how long, what it costs.' },
+    { q: 'What do you compare first with a rented room?', options: ['The logo', 'Which wall separates it from the others, and whether the network can be closed', 'The number of customers, because the largest provider is also the safest one'], answer: 1, explain: 'After that: what survives, how long, what it costs.' },
     { q: 'An agent thinks for 8 seconds and computes for one. Which bill suits it?', options: ['One that only counts computing time', 'One for the whole time', 'A monthly fee, always'], answer: 0, explain: 'Most of the time, the room is waiting.' },
-    { q: 'Why hide the sandbox behind a function of your own?', options: ['For secrecy', 'Because it\'s shorter', 'Services disappear and prices change. Then only one place has to be changed'], answer: 2, explain: 'One door, several rooms behind it.' }
+    { q: 'Why hide the sandbox behind a function of your own?', options: ['For secrecy, so that nobody can see which provider you\'ve decided on', 'Because it\'s shorter', 'Services disappear and prices change. Then only one place has to be changed'], answer: 2, explain: 'One door, several rooms behind it.' }
   ],
   project:
   {

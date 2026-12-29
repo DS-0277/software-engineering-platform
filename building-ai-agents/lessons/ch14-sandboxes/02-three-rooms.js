@@ -81,8 +81,8 @@ test("Everything open", lambda: assert_equal(holes({"network": "all", "mounts": 
   ],
   quiz: [
     { q: 'Why isn\'t a list of forbidden words enough?', options: ['It\'s too short, 100 words would do', 'The same can be written in a thousand other ways', 'Programs don\'t contain words'], answer: 1, explain: 'Walls instead of lists.' },
-    { q: 'What\'s the difference between a container and a virtual machine?', options: ['The container shares the kernel with your computer, the virtual machine has its own', 'The container is older', 'There isn\'t one'], answer: 0, explain: 'That\'s why a gap in the kernel is enough to get out of a container.' },
-    { q: 'Strangers can upload files that the agent processes with code. Which room?', options: ['None, files are harmless', 'The same one as your web page', 'A small virtual machine for each customer'], answer: 2, explain: 'Whoever has an effect on the code counts as its author.' }
+    { q: 'What\'s the difference between a container and a virtual machine?', options: ['The container shares the kernel with your computer, the virtual machine has its own', 'The container is older and will be replaced by virtual machines before long', 'There isn\'t one'], answer: 0, explain: 'That\'s why a gap in the kernel is enough to get out of a container.' },
+    { q: 'Strangers can upload files that the agent processes with code. Which room?', options: ['None, files are harmless', 'The same one as your web page, because the files have to go there in the end', 'A small virtual machine for each customer'], answer: 2, explain: 'Whoever has an effect on the code counts as its author.' }
   ],
   project:
   {

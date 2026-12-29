@@ -78,8 +78,8 @@ test("The lazy one", lambda: assert_equal(agreement(["good"] * 9 + ["bad"], ["go
     }
   ],
   quiz: [
-    { q: 'Which question suits a model as judge?', options: ['"How good is it from 1 to 10?"', '"Does the answer promise something that isn\'t in the guide? yes or no"', '"Do you like it?"'], answer: 1, explain: 'One thing, with a clear border.' },
-    { q: 'A judge agrees with people in 90% of cases. Is that good?', options: ['Not necessarily: if 90% are good, "always good" manages that too', 'Yes, very', 'No, never'], answer: 0, explain: 'Look separately at the bad ones and at the false alarms.' },
+    { q: 'Which question suits a model as judge?', options: ['"How good is this answer altogether, on a scale from 1 to 10, with reasons?"', '"Does the answer promise something that isn\'t in the guide? yes or no"', '"Do you like it?"'], answer: 1, explain: 'One thing, with a clear border.' },
+    { q: 'A judge agrees with people in 90% of cases. Is that good?', options: ['Not necessarily: if 90% are good, "always good" manages that too', 'Yes, very good: people agree with each other less often than that', 'No, never'], answer: 0, explain: 'Look separately at the bad ones and at the false alarms.' },
     { q: 'Why swap the order when comparing two texts?', options: ['So that it\'s fair to the reader', 'To save tokens', 'Judges tend to prefer the first one'], answer: 2, explain: 'Only a verdict that stays the same counts.' }
   ],
   project:

@@ -67,9 +67,9 @@ for mistake in (None, "mixed", "old", "pushy"):
     }
   ],
   quiz: [
-    { q: 'Which mistake with a memory has to be zero, not just rare?', options: ['It isn\'t used', 'A stranger\'s fact in the conversation', 'It\'s a little out of date'], answer: 1, explain: 'That\'s a leak, not an annoyance.' },
-    { q: 'What does a test for memory consist of?', options: ['At least two conversations: one says it, the other needs it', 'One long question', 'A look at the database'], answer: 0, explain: 'What counts is what arrives in the second conversation.' },
-    { q: 'How do you find out whether your tests are any good?', options: ['By their number', 'They\'re always good', 'You build in a mistake and see whether one of them fails'], answer: 2, explain: 'A test that never fails tells you nothing.' }
+    { q: 'Which mistake with a memory has to be zero, not just rare?', options: ['It isn\'t used', 'A stranger\'s fact in the conversation', 'It\'s a little out of date, for example a phone number from last month'], answer: 1, explain: 'That\'s a leak, not an annoyance.' },
+    { q: 'What does a test for memory consist of?', options: ['At least two conversations: one says it, the other needs it', 'One long question that contains everything the agent is supposed to know', 'A look at the database'], answer: 0, explain: 'What counts is what arrives in the second conversation.' },
+    { q: 'How do you find out whether your tests are any good?', options: ['By their number: from about a hundred tests on, you can rely on them', 'They\'re always good', 'You build in a mistake and see whether one of them fails'], answer: 2, explain: 'A test that never fails tells you nothing.' }
   ],
   project:
   {

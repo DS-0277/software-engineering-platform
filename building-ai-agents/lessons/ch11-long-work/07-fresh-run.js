@@ -81,9 +81,9 @@ test("Finished", lambda: assert_equal(check_note(N(P, [], ""), P), []))
     }
   ],
   quiz: [
-    { q: 'When\'s a fresh run better than going on?', options: ['Never, the old one knows more', 'When the context is getting full and there\'s a good note', 'Every five minutes'], answer: 1, explain: 'The empty context works more precisely, if it knows how things stand.' },
+    { q: 'When\'s a fresh run better than going on?', options: ['Never, because the old one has seen everything itself and so always knows more', 'When the context is getting full and there\'s a good note', 'Every five minutes'], answer: 1, explain: 'The empty context works more precisely, if it knows how things stand.' },
     { q: 'What prevents a fresh run from calling the job finished too early?', options: ['A list of all parts with "open" and "done, and checked"', 'A strict tone', 'A bigger model'], answer: 0, explain: 'Then "finished" is visible, not felt.' },
-    { q: 'What do you do with the note after ten runs?', options: ['Always add to it', 'Delete it', 'Overwrite it: how things stand now'], answer: 2, explain: 'The next one doesn\'t want to read a diary.' }
+    { q: 'What do you do with the note after ten runs?', options: ['Always add to it, so that later you can read what happened in which run', 'Delete it', 'Overwrite it: how things stand now'], answer: 2, explain: 'The next one doesn\'t want to read a diary.' }
   ],
   project:
   {

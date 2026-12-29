@@ -59,8 +59,8 @@ test("A reply without wishes", lambda: assert_equal(from_nord({"say": "Bye"}), (
     }
   ],
   quiz: [
-    { q: 'What does an adapter do?', options: ['It makes all models equally good', 'It translates your messages for a provider, and the reply back', 'It stores the conversation'], answer: 1, explain: 'It levels out the form, not the behaviour.' },
-    { q: 'What takes longest when you change the model?', options: ['Checking whether the agent still behaves as it should', 'Writing the adapter', 'Entering the new key'], answer: 0, explain: 'That\'s why tests are worth more than any layer in between.' },
+    { q: 'What does an adapter do?', options: ['It makes sure that all the models give equally good answers to the same question', 'It translates your messages for a provider, and the reply back', 'It stores the conversation'], answer: 1, explain: 'It levels out the form, not the behaviour.' },
+    { q: 'What takes longest when you change the model?', options: ['Checking whether the agent still behaves as it should', 'Writing the adapter', 'Signing the contract with the new provider and entering the new key everywhere'], answer: 0, explain: 'That\'s why tests are worth more than any layer in between.' },
     { q: 'Your agent uses the provider\'s own web search. What does that mean for changing?', options: ['Nothing at all', 'You can never change again', 'That part has to be replaced or rebuilt'], answer: 2, explain: 'Write such parts down, so that they don\'t surprise you.' }
   ],
   project:

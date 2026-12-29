@@ -105,9 +105,9 @@ test("A typing mistake gets help", names)
     }
   ],
   quiz: [
-    { q: 'What\'s good about files next to the context?', options: ['They keep the context small and survive a summary or a crash', 'Models can only read files', 'They\'re faster than tools'], answer: 0, explain: 'And you can look over the agent\'s shoulder.' },
-    { q: 'A result has 400 lines. What does the harness do?', options: ['Give the model everything', 'Throw it away', 'Put it into a file, and give the model the beginning and the name'], answer: 2, explain: 'With a search, it finds what it needs.' },
-    { q: 'Why check the paths?', options: ['Because of the nice names', 'So that nothing outside the folder can be read or overwritten', 'Because of capital letters'], answer: 1, explain: '<code>../</code> leads out of the folder.' }
+    { q: 'What\'s good about files next to the context?', options: ['They keep the context small and survive a summary or a crash', 'Models can only read files, so everything else has to be turned into one first', 'They\'re faster than tools'], answer: 0, explain: 'And you can look over the agent\'s shoulder.' },
+    { q: 'A result has 400 lines. What does the harness do?', options: ['Give the model all 400 lines, since it can\'t know beforehand what will be important', 'Throw it away', 'Put it into a file, and give the model the beginning and the name'], answer: 2, explain: 'With a search, it finds what it needs.' },
+    { q: 'Why check the paths?', options: ['Because file names with special characters lead to mistakes on some computers', 'So that nothing outside the folder can be read or overwritten', 'Because of capital letters'], answer: 1, explain: '<code>../</code> leads out of the folder.' }
   ],
   project:
   {

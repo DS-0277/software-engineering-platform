@@ -72,8 +72,8 @@ test("Built for nothing", lambda: assert_equal(payback(1, 5, 0), 0))
   ],
   quiz: [
     { q: 'Which cost is forgotten most often?', options: ['The tokens', 'Looking after it, every month, as long as it runs', 'The computer'], answer: 1, explain: 'Reading runs, new tests, new models.' },
-    { q: 'Everybody saves six minutes a day. Why doesn\'t the company notice?', options: ['The minutes evaporate if nobody does anything else with them', 'Six minutes is too much', 'Because of the tax'], answer: 0, explain: 'Decide beforehand what the time is for.' },
-    { q: 'After three months, the agent isn\'t worth it. What then?', options: ['Carry on, it was expensive after all', 'Hide it', 'Switch it off, keep the tests, write down what you\'ve learned'], answer: 2, explain: 'What\'s been spent is no reason to go on spending.' }
+    { q: 'Everybody saves six minutes a day. Why doesn\'t the company notice?', options: ['The minutes evaporate if nobody does anything else with them', 'Six minutes is too much to notice in a day and too little to notice in a month', 'Because of the tax'], answer: 0, explain: 'Decide beforehand what the time is for.' },
+    { q: 'After three months, the agent isn\'t worth it. What then?', options: ['Carry on, because it was expensive to build and will surely pay off some day', 'Hide it', 'Switch it off, keep the tests, write down what you\'ve learned'], answer: 2, explain: 'What\'s been spent is no reason to go on spending.' }
   ],
   project:
   {

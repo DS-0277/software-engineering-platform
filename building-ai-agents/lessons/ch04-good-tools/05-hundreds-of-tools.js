@@ -83,9 +83,9 @@ test("Three at most", lambda: assert_equal(len(find("invoice book free", K, {}))
     }
   ],
   quiz: [
-    { q: 'What\'s the problem with 180 tools in one request?', options: ['The provider forbids it', 'Their descriptions fill the context, and choosing gets worse', 'They can\'t be sorted'], answer: 1, explain: 'Both cost: one money, the other quality.' },
+    { q: 'What\'s the problem with 180 tools in one request?', options: ['The provider forbids it, since requests with more than a hundred tools are refused', 'Their descriptions fill the context, and choosing gets worse', 'They can\'t be sorted'], answer: 1, explain: 'Both cost: one money, the other quality.' },
     { q: 'With a tool search, how does the model know that a search is worth it?', options: ['From a sentence in the rules that names the topics in the catalogue', 'It tries at every step', 'It doesn\'t have to know'], answer: 0, explain: 'What it doesn\'t suspect, it doesn\'t look for.' },
-    { q: 'What stays on the desk permanently?', options: ['Nothing', 'All of them, but shorter', 'The few that almost every job needs, and the search'], answer: 2, explain: 'Whoever has to look for the hammer every time is slow.' }
+    { q: 'What stays on the desk permanently?', options: ['Nothing', 'All of them, but with shorter descriptions, so that nothing has to be searched for', 'The few that almost every job needs, and the search'], answer: 2, explain: 'Whoever has to look for the hammer every time is slow.' }
   ],
   project:
   {

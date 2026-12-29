@@ -57,7 +57,7 @@ for name in ["receipts.csv", "2026/december.csv", "../../rules.txt", "/etc/passw
   ],
   quiz: [
     { q: 'What goes into the room?', options: ['A copy of what this job needs', 'The whole folder, to be on the safe side', 'The originals'], answer: 0, explain: 'What isn\'t in there can\'t be lost or leaked.' },
-    { q: 'A file is called <code>../../rules.txt</code>. What does it want?', options: ['To be sorted', 'To get out of its folder and overwrite something else', 'Nothing, that\'s a normal name'], answer: 1, explain: 'Check names before you unpack.' },
+    { q: 'A file is called <code>../../rules.txt</code>. What does it want?', options: ['To be sorted further up in the list, because full stops come before letters', 'To get out of its folder and overwrite something else', 'Nothing, that\'s a normal name'], answer: 1, explain: 'Check names before you unpack.' },
     { q: 'The agent has made a table. What happens before it goes to the customer?', options: ['Nothing', 'The model says it\'s right', 'A program checks: name, size, columns, formulas'], answer: 2, explain: 'What comes out of the room is a proposal.' }
   ],
   project:

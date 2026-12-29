@@ -77,8 +77,8 @@ test("Everything at once", lambda: assert_equal(ready([C("a", True, 1), C("b", F
   ],
   quiz: [
     { q: 'The average is 85%. Is that good?', options: ['Yes', 'Not until you\'ve looked at the weakest group', 'No, it has to be 100%'], answer: 1, explain: '97% and 60% also give a nice average.' },
-    { q: 'Why look at the slowest tenth of the waiting times?', options: ['One call in ten feels like that, and it\'s hidden in the average', 'It\'s easier to work out', 'Because of the bill'], answer: 0, explain: 'Nobody remembers the nine quick ones.' },
-    { q: 'Where does a phone agent best begin?', options: ['At the busiest time', 'With the complaints', 'Outside opening hours, when nobody has answered so far'], answer: 2, explain: 'There\'s only something to gain.' }
+    { q: 'Why look at the slowest tenth of the waiting times?', options: ['One call in ten feels like that, and it\'s hidden in the average', 'It\'s easier to work out than an average that covers all of the calls', 'Because of the bill'], answer: 0, explain: 'Nobody remembers the nine quick ones.' },
+    { q: 'Where does a phone agent best begin?', options: ['At the busiest time, because that\'s when it takes the most work off people', 'With the complaints', 'Outside opening hours, when nobody has answered so far'], answer: 2, explain: 'There\'s only something to gain.' }
   ],
   project:
   {

@@ -64,7 +64,7 @@ print("bookings after: ", len(shop.bookings), "| messages:", len(shop.messages))
   quiz: [
     { q: 'What\'s often better than an approval?', options: ['No check at all', 'Doing it so that it can be undone', 'Two approvals'], answer: 1, explain: 'It costs no attention as long as nothing goes wrong.' },
     { q: 'In which order do you go back?', options: ['From back to front', 'From front to back', 'It doesn\'t matter'], answer: 0, explain: 'The last step rests on the earlier ones.' },
-    { q: 'Which step comes last if possible?', options: ['The cheapest one', 'The longest one', 'The one that can\'t be undone'], answer: 2, explain: 'If something fails before it, everything can still be taken back.' }
+    { q: 'Which step comes last if possible?', options: ['The cheapest one', 'The longest one, so that the others are already finished while it\'s running', 'The one that can\'t be undone'], answer: 2, explain: 'If something fails before it, everything can still be taken back.' }
   ],
   project:
   {

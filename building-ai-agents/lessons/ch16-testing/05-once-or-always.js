@@ -69,8 +69,8 @@ test("Three times in a row", lambda: assert_equal((every_time(0.75, 3), every_ti
   ],
   quiz: [
     { q: 'An agent succeeds in 75% of cases. What\'s the chance of three in a row?', options: ['75%', 'About 42%', '25%'], answer: 1, explain: '0.75 × 0.75 × 0.75.' },
-    { q: 'When is "at least once out of k" the right number?', options: ['When a check or a person picks the good one from several attempts', 'With customers on the phone', 'Always'], answer: 0, explain: 'A customer doesn\'t get to pick.' },
-    { q: 'Version A 80%, version B 84%, 25 trials each. What do you know?', options: ['B is better', 'A is better', 'Nothing: with 25 trials, the margin is about 20 points'], answer: 2, explain: 'More trials, or believe nothing.' }
+    { q: 'When is "at least once out of k" the right number?', options: ['When a check or a person picks the good one from several attempts', 'With customers on the phone, because they can simply ask a second time', 'Always'], answer: 0, explain: 'A customer doesn\'t get to pick.' },
+    { q: 'Version A 80%, version B 84%, 25 trials each. What do you know?', options: ['B is better, because 84 is more than 80, and both had the same number of trials', 'A is better', 'Nothing: with 25 trials, the margin is about 20 points'], answer: 2, explain: 'More trials, or believe nothing.' }
   ],
   project:
   {

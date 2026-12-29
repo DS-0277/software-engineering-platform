@@ -85,8 +85,8 @@ test("Long lines", lambda: assert_equal(len(search({"a": "x" * 500}, "x")[0]), 6
     }
   ],
   quiz: [
-    { q: 'Why is programming such a good field for agents?', options: ['Tests tell at once whether it\'s right', 'Programs are short', 'There are no mistakes there'], answer: 0, explain: 'Feedback in the loop is worth more than a bigger model.' },
-    { q: 'Why does <code>read_file</code> show line numbers?', options: ['For beauty', 'So that the agent and people can talk about exact places', 'To save tokens'], answer: 1, explain: '"Line 5" can be found by anybody.' },
+    { q: 'Why is programming such a good field for agents?', options: ['Tests tell at once whether it\'s right', 'Programs are short, so a whole one always fits easily into the context', 'There are no mistakes there'], answer: 0, explain: 'Feedback in the loop is worth more than a bigger model.' },
+    { q: 'Why does <code>read_file</code> show line numbers?', options: ['So that it looks the way it does in a real editor, which models are used to', 'So that the agent and people can talk about exact places', 'To save tokens'], answer: 1, explain: '"Line 5" can be found by anybody.' },
     { q: 'A search has 340 hits. What does the tool give back?', options: ['All of them', 'None', 'The first ones, and the hint to search more precisely'], answer: 2, explain: 'The size of results, Lesson 4.3.' }
   ],
   project:

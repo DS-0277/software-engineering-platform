@@ -91,9 +91,9 @@ for (let round = 1; round <= 5; round++) {
     }
   ],
   quiz: [
-    { q: 'What belongs in a goal for a long run?', options: ['A friendly wish', 'Conditions, what mustn\'t change, a budget, and what happens if it fails', 'As many details as possible'], answer: 1, explain: 'Then the harness can see for itself whether it\'s finished.' },
+    { q: 'What belongs in a goal for a long run?', options: ['A friendly wish', 'Conditions, what mustn\'t change, a budget, and what happens if it fails', 'As many details as possible about each single step that you\'d take yourself'], answer: 1, explain: 'Then the harness can see for itself whether it\'s finished.' },
     { q: '"All tests are green." What\'s the gap in this goal?', options: ['It can also be reached by deleting tests', 'Tests are never green', 'It has none'], answer: 0, explain: 'That\'s why "what mustn\'t change" belongs with it.' },
-    { q: 'Who decides that the line is crossed?', options: ['The model that did the work', 'The customer', 'A program that checks the conditions'], answer: 2, explain: 'Otherwise it\'s a claim again.' }
+    { q: 'Who decides that the line is crossed?', options: ['The model that did the work, because nobody else knows it as well', 'The customer', 'A program that checks the conditions'], answer: 2, explain: 'Otherwise it\'s a claim again.' }
   ],
   project:
   {

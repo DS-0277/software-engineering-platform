@@ -71,9 +71,9 @@ test("All well", lambda: assert_equal(diagnose(["Wonderful"]), []))
     }
   ],
   quiz: [
-    { q: 'What distinguishes professional coding agents most from yours?', options: ['A secret model', 'The harness: context, permissions, helpers, tests, and hundreds of small things', 'The colour'], answer: 1, explain: 'The model is often the same.' },
+    { q: 'What distinguishes professional coding agents most from yours?', options: ['A secret model that the makers use themselves and don\'t offer to anybody', 'The harness: context, permissions, helpers, tests, and hundreds of small things', 'The colour'], answer: 1, explain: 'The model is often the same.' },
     { q: 'When do you build a coding agent yourself for daily work?', options: ['Always', 'Hardly ever: the ready-made ones are better. But understanding it helps every day', 'Once a week'], answer: 1, explain: 'Whoever knows the inside finds the cause when it gets stuck.' },
-    { q: 'What\'s an agent SDK such as Claude\'s good for?', options: ['You get a ready-made harness and add your own tools and your own task', 'Only for programming', 'For drawing'], answer: 0, explain: 'More in Chapter 25.' }
+    { q: 'What\'s an agent SDK such as Claude\'s good for?', options: ['You get a ready-made harness and add your own tools and your own task', 'Only for programming, since the tools in it can\'t do anything with other things', 'For drawing'], answer: 0, explain: 'More in Chapter 25.' }
   ],
   project:
   {

@@ -72,7 +72,7 @@ test("Nothing found", lambda: assert_equal(suspicious(K, {"source": "web", "on":
     }
   ],
   quiz: [
-    { q: 'What makes poisoned memory so nasty?', options: ['It takes up a lot of room', 'Weeks lie between the attack and the damage', 'It can\'t be deleted'], answer: 1, explain: 'Nobody connects the two any more.' },
+    { q: 'What makes poisoned memory so nasty?', options: ['It takes up a lot of room, so that there\'s none left for what\'s important', 'Weeks lie between the attack and the damage', 'It can\'t be deleted'], answer: 1, explain: 'Nobody connects the two any more.' },
     { q: 'What may a customer have remembered?', options: ['Things about themselves', 'New prices', 'New account numbers of suppliers'], answer: 0, explain: 'Whoever speaks decides what it counts for.' },
     { q: 'A supplier\'s account number changes by mail. What now?', options: ['Save it, they should know', 'Ignore it', 'Confirm it over a second channel, for example the old telephone number'], answer: 2, explain: 'This trick is older than any agent.' }
   ],

@@ -80,8 +80,8 @@ test("Something in front", lambda: assert_equal(safe_click(P("Oak", pop="Cookies
     }
   ],
   quiz: [
-    { q: '"Wait 3 seconds" or "wait until the button\'s there, at most 10 seconds"?', options: ['The first one', 'The second one: as fast as possible, and still patient', 'It makes no difference'], answer: 1, explain: 'Fixed times are always either too short or too long.' },
-    { q: 'The agent clicks on number 3 of an old look. What can happen?', options: ['Nothing', 'The page reloads', 'It hits whatever\'s in this place now'], answer: 2, explain: 'An advertisement has moved everything down by one.' },
+    { q: '"Wait 3 seconds" or "wait until the button\'s there, at most 10 seconds"?', options: ['The first one, because three seconds are enough for almost every page', 'The second one: as fast as possible, and still patient', 'It makes no difference'], answer: 1, explain: 'Fixed times are always either too short or too long.' },
+    { q: 'The agent clicks on number 3 of an old look. What can happen?', options: ['Nothing', 'The page reloads and shows the old state again, so nothing can go wrong', 'It hits whatever\'s in this place now'], answer: 2, explain: 'An advertisement has moved everything down by one.' },
     { q: 'What does <code>expected</code> add to a click?', options: ['The harness can compare before it really clicks', 'A nicer log', 'More speed'], answer: 0, explain: 'A small check in code against a large class of mistakes.' }
   ],
   project:

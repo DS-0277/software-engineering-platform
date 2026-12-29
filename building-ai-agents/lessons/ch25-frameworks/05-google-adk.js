@@ -80,9 +80,9 @@ test("A loop without an end", lambda: assert_raises(RuntimeError, lambda: workfl
     }
   ],
   quiz: [
-    { q: 'What fits together in Google\'s ADK?', options: ['Fixed lines (<code>Workflow</code>) and free agents (<code>Agent</code>)', 'Only free agents', 'Only Gemini and Java'], answer: 0, explain: 'You decide the way where you know it.' },
-    { q: 'In a line, there\'s a function without a model between two agents. Why?', options: ['By mistake', 'The stock can be looked up exactly. That needs no model', 'Because of the costs of storage'], answer: 1, explain: 'Fixed where possible, free where necessary.' },
-    { q: 'How does a function become a tool in ADK?', options: ['With a file of JSON by hand', 'Not at all', 'You put it into the list: name, types and docstring are enough'], answer: 2, explain: 'So a good docstring matters twice.' }
+    { q: 'What fits together in Google\'s ADK?', options: ['Fixed lines (<code>Workflow</code>) and free agents (<code>Agent</code>)', 'Only free agents', 'Only Gemini and Java, because Google doesn\'t allow anything else in it'], answer: 0, explain: 'You decide the way where you know it.' },
+    { q: 'In a line, there\'s a function without a model between two agents. Why?', options: ['By mistake', 'The stock can be looked up exactly. That needs no model', 'Because of the costs of storage, which are lower in the middle of a line'], answer: 1, explain: 'Fixed where possible, free where necessary.' },
+    { q: 'How does a function become a tool in ADK?', options: ['With a file of JSON that you write by hand and keep beside the function', 'Not at all', 'You put it into the list: name, types and docstring are enough'], answer: 2, explain: 'So a good docstring matters twice.' }
   ],
   project:
   {

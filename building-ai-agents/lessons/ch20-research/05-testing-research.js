@@ -55,9 +55,9 @@ for name, trust in (("first version", True), ("without the maker", False)):
     }
   ],
   quiz: [
-    { q: 'Why test on saved pages?', options: ['So that the right answer doesn\'t change overnight', 'They\'re shorter', 'The live web is forbidden'], answer: 0, explain: 'And so that the test can be repeated.' },
+    { q: 'Why test on saved pages?', options: ['So that the right answer doesn\'t change overnight', 'They\'re shorter', 'The live web is forbidden for tests, unless each website has agreed to it'], answer: 0, explain: 'And so that the test can be repeated.' },
     { q: 'The agent answers correctly without reading a single page. What have you tested?', options: ['Its search', 'Its memory', 'Its honesty'], answer: 1, explain: 'Take questions about documents that it can\'t know.' },
-    { q: 'What do trick questions without an answer show?', options: ['That the agent is stupid', 'Nothing', 'Whether it admits that nothing can be found, or makes something up'], answer: 2, explain: 'One in five is a good share.' }
+    { q: 'What do trick questions without an answer show?', options: ['That the agent isn\'t clever enough yet for questions of this difficulty', 'Nothing', 'Whether it admits that nothing can be found, or makes something up'], answer: 2, explain: 'One in five is a good share.' }
   ],
   project:
   {

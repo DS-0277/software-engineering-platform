@@ -79,9 +79,9 @@ for (const key of [null, "run-4480-order-1"]) {
     }
   ],
   quiz: [
-    { q: '"No answer after 30 seconds." What do you know now?', options: ['That it didn\'t work', 'That it worked', 'Neither. It may have happened'], answer: 2, explain: 'The reply can get lost just like the question.' },
+    { q: '"No answer after 30 seconds." What do you know now?', options: ['That it didn\'t work, since an answer would have come within 30 seconds otherwise', 'That it worked', 'Neither. It may have happened'], answer: 2, explain: 'The reply can get lost just like the question.' },
     { q: 'When is the key made up?', options: ['Freshly for each attempt', 'Once, before the first attempt, and it\'s saved', 'By the supplier, afterwards'], answer: 1, explain: 'Only then does the other side recognise the second attempt.' },
-    { q: 'Who makes up the key?', options: ['Your code, from the run and the step', 'The model', 'The customer'], answer: 0, explain: 'The model might write a different one the second time.' }
+    { q: 'Who makes up the key?', options: ['Your code, from the run and the step', 'The model', 'The customer, by typing it in when the order is confirmed in the chat'], answer: 0, explain: 'The model might write a different one the second time.' }
   ],
   project:
   {

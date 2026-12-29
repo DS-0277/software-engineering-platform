@@ -88,7 +88,7 @@ test("Different things", lambda: assert_equal(clashes(["Always ask.", "Never gue
     }
   ],
   quiz: [
-    { q: 'What\'s the problem with sixty exact rules?', options: ['They\'re too cheap', 'They contradict each other, hide the important ones, and still don\'t cover the next case', 'Models can\'t count to sixty'], answer: 1, explain: 'Principles with reasons also carry in new cases.' },
+    { q: 'What\'s the problem with sixty exact rules?', options: ['They\'re too cheap', 'They contradict each other, hide the important ones, and still don\'t cover the next case', 'Models can only keep about fifty sentences in mind and forget the ones at the start'], answer: 1, explain: 'Principles with reasons also carry in new cases.' },
     { q: '"At most 8 steps." Where does that belong?', options: ['In the code of the loop', 'In capital letters in the rules', 'In the description of the tools'], answer: 0, explain: 'What has to hold every time is enforced by code.' },
     { q: 'A new model is out. What do you do with your old rules?', options: ['Leave them, they were good', 'Double them', 'Test which ones are still needed, and take the others out'], answer: 2, explain: 'Some were crutches for weaknesses that no longer exist.' }
   ],

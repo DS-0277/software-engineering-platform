@@ -111,7 +111,7 @@ test("Empty", lambda: assert_equal(FairQueue(1).take(), None))
     }
   ],
   quiz: [
-    { q: 'The provider lets 30 requests through a minute, and 10 workers already manage that. What do 50 bring?', options: ['Five times as much', 'Nothing but more refusals', 'Lower costs'], answer: 1, explain: 'The limit is somewhere else.' },
+    { q: 'The provider lets 30 requests through a minute, and 10 workers already manage that. What do 50 bring?', options: ['Five times as much, because five times as many are working at the same time', 'Nothing but more refusals', 'Lower costs'], answer: 1, explain: 'The limit is somewhere else.' },
     { q: 'One customer sends 400 jobs, another one. What\'s fair?', options: ['The 400 first, they were earlier', 'Whoever pays more', 'Taking turns among customers'], answer: 2, explain: 'The one is second in line, and the 400 still get done.' },
     { q: 'What do you do with work that has time until tomorrow?', options: ['Do it at night, often at a reduced price', 'Do it first', 'Throw it away'], answer: 0, explain: 'It frees the limit for people who are waiting.' }
   ],

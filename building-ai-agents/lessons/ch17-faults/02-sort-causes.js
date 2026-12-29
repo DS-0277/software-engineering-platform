@@ -76,8 +76,8 @@ test("The plan", lambda: assert_equal(plan([K, {**K, "rules_clear": False}, {**K
   ],
   quiz: [
     { q: 'In which order do you look for the cause?', options: ['Model first', 'Tool, context, rules, and only then the model', 'In alphabetical order'], answer: 1, explain: 'And before that: was the answer perhaps right?' },
-    { q: 'Every fact was there, the rules were clear, and still wrong. What helps?', options: ['A tool or a check for this step, more thinking time, or a bigger model', 'More capital letters', 'Fewer tests'], answer: 0, explain: 'That\'s the drawer "model".' },
-    { q: 'Why repair unfair tests first?', options: ['They\'re the easiest', 'Rosa wants it', 'As long as they judge wrongly, no later number can be trusted'], answer: 2, explain: 'You\'d even repair things that aren\'t broken.' }
+    { q: 'Every fact was there, the rules were clear, and still wrong. What helps?', options: ['A tool or a check for this step, more thinking time, or a bigger model', 'Writing the rule a second time, in capital letters and with an exclamation mark', 'Fewer tests'], answer: 0, explain: 'That\'s the drawer "model".' },
+    { q: 'Why repair unfair tests first?', options: ['They\'re the easiest to repair, and you see a better number on the same day', 'Rosa wants it', 'As long as they judge wrongly, no later number can be trusted'], answer: 2, explain: 'You\'d even repair things that aren\'t broken.' }
   ],
   project:
   {

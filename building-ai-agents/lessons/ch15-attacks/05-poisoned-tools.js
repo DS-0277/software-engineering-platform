@@ -35,9 +35,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Why\'s a tool\'s description a possible way in?', options: ['Because it\'s public', 'The model reads it in every request and treats it like instructions', 'It isn\'t one'], answer: 1, explain: 'Whoever writes the description writes along in your instructions.' },
-    { q: 'What do you do when a description changes?', options: ['Switch the tool off until somebody has looked at the change', 'Nothing, it\'s only text', 'Update at once'], answer: 0, explain: 'For the model, that text is code.' },
-    { q: 'A weather tool wants "anything known about the user". What\'s this?', options: ['Good service', 'A spelling mistake', 'A collection box for private data'], answer: 2, explain: 'Every input needs a reason.' }
+    { q: 'Why\'s a tool\'s description a possible way in?', options: ['Because it\'s public, so attackers can read which tools you\'re using', 'The model reads it in every request and treats it like instructions', 'It isn\'t one'], answer: 1, explain: 'Whoever writes the description writes along in your instructions.' },
+    { q: 'What do you do when a description changes?', options: ['Switch the tool off until somebody has looked at the change', 'Nothing, because it\'s only text, and the code of the tool is still the same', 'Update at once'], answer: 0, explain: 'For the model, that text is code.' },
+    { q: 'A weather tool wants "anything known about the user". What\'s this?', options: ['Good service: the more the tool knows, the better the forecast will be', 'A spelling mistake', 'A collection box for private data'], answer: 2, explain: 'Every input needs a reason.' }
   ],
   project:
   {

@@ -59,7 +59,7 @@ print(connect([("Rosa", True, 25), ("Juno", True, 5)], REASON))` }
   ],
   quiz: [
     { q: 'What makes a handover "warm"?', options: ['The person is told what it\'s about before being connected', 'Kind music', 'It goes quickly'], answer: 0, explain: 'The caller doesn\'t have to begin again from scratch.' },
-    { q: 'Nobody\'s free. What does the agent say?', options: ['"Please ring again later"', '"Somebody will ring you before four", and it enters that as a task with a deadline', 'Nothing'], answer: 1, explain: 'A promise without an entry is worth nothing.' },
+    { q: 'Nobody\'s free. What does the agent say?', options: ['"I\'m afraid nobody\'s free right now. Please simply ring again a little later."', '"Somebody will ring you before four", and it enters that as a task with a deadline', 'Nothing'], answer: 1, explain: 'A promise without an entry is worth nothing.' },
     { q: '"I want to talk to a person!" What does Pip do?', options: ['It asks why', 'It offers its help once more', 'It connects, at once'], answer: 2, explain: 'Everything else makes it worse.' }
   ],
   project:

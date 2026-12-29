@@ -84,8 +84,8 @@ test("Long texts", lambda: assert_equal(outline([E("button", "x" * 41), E("butto
   ],
   quiz: [
     { q: 'What\'s the accessibility tree?', options: ['The structure of a page, made for screen readers, that agents can use as well', 'A plant', 'The list of all the pictures'], answer: 0, explain: 'Pages that are well built for people with disabilities are easier for agents, too.' },
-    { q: 'A button is only a painted box with a script. What does an agent notice that only gets the structure?', options: ['Everything', 'At best a text, but no button', 'An error message'], answer: 1, explain: 'Then the picture helps.' },
-    { q: 'When is a picture on its own the best choice?', options: ['Always', 'For long forms', 'For programs and pages that have no usable structure'], answer: 2, explain: 'It costs more, and clicking exact points is harder.' }
+    { q: 'A button is only a painted box with a script. What does an agent notice that only gets the structure?', options: ['Everything', 'At best a text, but no button', 'An error message that tells it to look at the page with a different browser'], answer: 1, explain: 'Then the picture helps.' },
+    { q: 'When is a picture on its own the best choice?', options: ['Always', 'For long forms, because in a picture you can see all the fields at the same time', 'For programs and pages that have no usable structure'], answer: 2, explain: 'It costs more, and clicking exact points is harder.' }
   ],
   project:
   {

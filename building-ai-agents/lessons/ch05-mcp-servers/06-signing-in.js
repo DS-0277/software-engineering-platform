@@ -100,9 +100,9 @@ test("A forgotten tool is closed", lambda: assert_equal(allowed(B(), "delete_all
     }
   ],
   quiz: [
-    { q: 'What does a server check with every call?', options: ['The password', 'Whether the badge is valid, whether it\'s for this server, and what it allows', 'Whether the model is good'], answer: 1, explain: 'Passwords never reach the server at all.' },
+    { q: 'What does a server check with every call?', options: ['The user\'s password, which the client has to send along again each time', 'Whether the badge is valid, whether it\'s for this server, and what it allows', 'Whether the model is good'], answer: 1, explain: 'Passwords never reach the server at all.' },
     { q: 'What\'s the difference between 401 and 403?', options: ['401: I don\'t know you. 403: I know you, but you may not do this', 'None', '401 is worse'], answer: 0, explain: 'The first is solved by signing in, the second only by more rights.' },
-    { q: 'Your server needs another service. May it pass on the caller\'s badge?', options: ['Yes, that saves work', 'Only at night', 'No, it gets a badge of its own for that'], answer: 2, explain: 'Otherwise a badge for one thing opens everything.' }
+    { q: 'Your server needs another service. May it pass on the caller\'s badge?', options: ['Yes, that saves work, and the other service can see straight away who\'s asking', 'Only at night', 'No, it gets a badge of its own for that'], answer: 2, explain: 'Otherwise a badge for one thing opens everything.' }
   ],
   project:
   {

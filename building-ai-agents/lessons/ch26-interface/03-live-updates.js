@@ -101,9 +101,9 @@ test("A gap that stays", lambda: assert_equal(feed(2, 3), ([False, False], [], 0
     }
   ],
   quiz: [
-    { q: 'The connection breaks off in the middle of a run. What should happen?', options: ['The run goes on, and the page catches up on what\'s missing later', 'The run stops at once', 'Everything begins again'], answer: 0, explain: 'The page is a window, not the engine.' },
+    { q: 'The connection breaks off in the middle of a run. What should happen?', options: ['The run goes on, and the page catches up on what\'s missing later', 'The run stops at once', 'Everything begins again from the start as soon as the connection is back'], answer: 0, explain: 'The page is a window, not the engine.' },
     { q: 'How does the page know what it\'s missed?', options: ['It guesses', 'Every event has a number, and it asks from the last one it\'s seen', 'It asks the model'], answer: 1, explain: 'No gaps, no doubles.' },
-    { q: '"Yes" on the phone, "no" on the laptop. What counts?', options: ['The laptop, it\'s bigger', 'Both', 'The first answer. The other device shows that it\'s been answered'], answer: 2, explain: 'Otherwise something\'s booked and cancelled at the same time.' }
+    { q: '"Yes" on the phone, "no" on the laptop. What counts?', options: ['The laptop\'s, because people read more carefully on a bigger screen', 'Both', 'The first answer. The other device shows that it\'s been answered'], answer: 2, explain: 'Otherwise something\'s booked and cancelled at the same time.' }
   ],
   project:
   {

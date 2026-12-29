@@ -94,9 +94,9 @@ test("Unknown errors give nothing away", secret)
     }
   ],
   quiz: [
-    { q: 'What makes an error good for a model?', options: ['A number that you can look up', 'A short one', 'What was wrong, what came in, and what to do now'], answer: 2, explain: 'It has only this line for deciding the next step.' },
+    { q: 'What makes an error good for a model?', options: ['A number that you can look up in the documentation, for example "Error 4711"', 'A short one', 'What was wrong, what came in, and what to do now'], answer: 2, explain: 'It has only this line for deciding the next step.' },
     { q: '<code>null</code> comes back from a search. What\'s the problem?', options: ['The model can\'t tell "nothing found" from "broken"', 'null takes up too much space', 'Nothing'], answer: 0, explain: '"No customer called Zoe" and "the list isn\'t available" lead to different answers.' },
-    { q: 'Where do the technical details of an error belong?', options: ['In the reply to the model', 'In your own record, with a number that both can name', 'Nowhere'], answer: 1, explain: 'Texts for the model can end up with the customer.' }
+    { q: 'Where do the technical details of an error belong?', options: ['In the reply to the model, complete with the line number, so that it can repair the code', 'In your own record, with a number that both can name', 'Nowhere'], answer: 1, explain: 'Texts for the model can end up with the customer.' }
   ],
   project:
   {

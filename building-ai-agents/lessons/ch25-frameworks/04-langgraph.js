@@ -116,8 +116,8 @@ test("No such step", lambda: assert_raises(KeyError, lambda: base().fork("a", "n
     }
   ],
   quiz: [
-    { q: 'What\'s the main reason for many to choose LangGraph?', options: ['It\'s short', 'The state is saved after every step, so runs can wait for days and go on', 'It comes with its own model'], answer: 1, explain: 'And because you can see the way as a drawing.' },
-    { q: 'What happens in a box when it goes on after <code>interrupt</code>?', options: ['The box starts again from its beginning', 'It goes on exactly in this line', 'The whole graph starts again'], answer: 0, explain: 'So nothing before it that mustn\'t happen twice.' },
+    { q: 'What\'s the main reason for many to choose LangGraph?', options: ['It\'s short', 'The state is saved after every step, so runs can wait for days and go on', 'It comes with its own model that\'s been trained to plan in graphs'], answer: 1, explain: 'And because you can see the way as a drawing.' },
+    { q: 'What happens in a box when it goes on after <code>interrupt</code>?', options: ['The box starts again from its beginning', 'It goes on in exactly the line after <code>interrupt</code>, as if nothing had happened', 'The whole graph starts again'], answer: 0, explain: 'So nothing before it that mustn\'t happen twice.' },
     { q: 'There\'s no language model in the example. Is that allowed?', options: ['No', 'Yes: a box can be any function. A model goes in only where one is needed', 'Only for tests'], answer: 1, explain: 'Much of a good agent is ordinary code.' }
   ],
   project:

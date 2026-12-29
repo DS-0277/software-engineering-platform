@@ -74,9 +74,9 @@ test("No list", lambda: assert_equal(finish("ok", []), ("done", "ok")))
     }
   ],
   quiz: [
-    { q: 'Why does a to-do list help in a long run?', options: ['With each update, the open points are at the end of the context again', 'The tool does the work', 'It makes the context smaller'], answer: 0, explain: 'The first message lies far back after twenty steps.' },
+    { q: 'Why does a to-do list help in a long run?', options: ['With each update, the open points are at the end of the context again', 'The tool does a part of the work itself while the model thinks about the next point', 'It makes the context smaller'], answer: 0, explain: 'The first message lies far back after twenty steps.' },
     { q: 'How many steps are "working on it"?', options: ['All that have been started', 'One', 'Three'], answer: 1, explain: 'Otherwise nothing ever gets finished.' },
-    { q: 'The model says "Done!", and the list has an open item. What does the harness do?', options: ['Believe the model', 'End the run with an error', 'Give the open item back: do it, or say why not'], answer: 2, explain: 'The list is a small check that costs nothing.' }
+    { q: 'The model says "Done!", and the list has an open item. What does the harness do?', options: ['Believe the model', 'End the run with an error, so that somebody starts it again from the beginning', 'Give the open item back: do it, or say why not'], answer: 2, explain: 'The list is a small check that costs nothing.' }
   ],
   project:
   {

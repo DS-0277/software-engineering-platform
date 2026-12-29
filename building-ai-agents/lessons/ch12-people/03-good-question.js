@@ -83,9 +83,9 @@ test("Recommends something that isn't there", lambda: assert_equal(check_questio
     }
   ],
   quiz: [
-    { q: 'What\'s missing in "There\'s a problem. What should I do?"', options: ['Politeness', 'Everything that makes it quick to answer: facts, choices, a recommendation, a deadline', 'Nothing'], answer: 1, explain: 'It hands the whole job back.' },
+    { q: 'What\'s missing in "There\'s a problem. What should I do?"', options: ['Politeness: a greeting, a please and a thank you to the person who\'s helping', 'Everything that makes it quick to answer: facts, choices, a recommendation, a deadline', 'Nothing'], answer: 1, explain: 'It hands the whole job back.' },
     { q: 'Why say what happens without an answer?', options: ['The work can go on, and the person knows what silence means', 'To put on pressure', 'It\'s customary'], answer: 0, explain: 'Silence is the most common answer.' },
-    { q: 'Why always allow free text as well?', options: ['For chatting', 'Because buttons are ugly', 'The best answer is sometimes none of the choices'], answer: 2, explain: '"Yes, but only five."' }
+    { q: 'Why always allow free text as well?', options: ['For chatting', 'Because buttons look different on every phone and are easily pressed by mistake', 'The best answer is sometimes none of the choices'], answer: 2, explain: '"Yes, but only five."' }
   ],
   project:
   {

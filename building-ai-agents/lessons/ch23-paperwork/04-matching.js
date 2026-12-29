@@ -80,9 +80,9 @@ test("No order", lambda: assert_equal(W(order="O-7"), ("agent", "no order")))
     }
   ],
   quiz: [
-    { q: 'Order, delivery note and invoice agree. Who checks this?', options: ['A few lines of code', 'The biggest model', 'Rosa, every time'], answer: 0, explain: 'What\'s clear needs no model.' },
-    { q: 'What does the agent do with an odd case?', options: ['It pays, so that it\'s done', 'It looks into it and makes a suggestion with reasons', 'It deletes it'], answer: 1, explain: 'The decision about money stays with Rosa.' },
-    { q: '"Tube 28in" is clarified. What next?', options: ['Forget it', 'Write to the supplier every month', 'The name goes into the list, so that code recognises it from now on'], answer: 2, explain: 'That way there are fewer odd cases every month.' }
+    { q: 'Order, delivery note and invoice agree. Who checks this?', options: ['A few lines of code', 'The biggest model, because with money, you mustn\'t save in the wrong place', 'Rosa, every time'], answer: 0, explain: 'What\'s clear needs no model.' },
+    { q: 'What does the agent do with an odd case?', options: ['It pays, so that it\'s done, and mentions it in the next Monday report', 'It looks into it and makes a suggestion with reasons', 'It deletes it'], answer: 1, explain: 'The decision about money stays with Rosa.' },
+    { q: '"Tube 28in" is clarified. What next?', options: ['Forget it', 'Write to the supplier every month and ask what was meant this time', 'The name goes into the list, so that code recognises it from now on'], answer: 2, explain: 'That way there are fewer odd cases every month.' }
   ],
   project:
   {

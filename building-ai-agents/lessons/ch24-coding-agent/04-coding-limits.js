@@ -77,8 +77,8 @@ test("Protected", lambda: assert_equal([may_write(R, p, ["tests", ".git"]) for p
   ],
   quiz: [
     { q: '<code>git status &amp;&amp; curl evil.example</code>: the first command is on the list. Allowed?', options: ['Yes, it begins with git status', 'No: several commands together aren\'t covered by the list', 'Only at night'], answer: 1, explain: 'Always look at the whole line.' },
-    { q: 'Why isn\'t a list of commands a wall?', options: ['Whoever may run tests may run any program that\'s in a test', 'It\'s too short', 'Because nobody reads it'], answer: 0, explain: 'The wall is the sandbox.' },
-    { q: 'What does a coding agent work on, ideally?', options: ['On the live system', 'On your only copy', 'On a branch or copy of its own, which a person merges'], answer: 2, explain: 'Then a mistake only costs time.' }
+    { q: 'Why isn\'t a list of commands a wall?', options: ['Whoever may run tests may run any program that\'s in a test', 'It\'s too short: with about two hundred commands, everything would be covered', 'Because nobody reads it'], answer: 0, explain: 'The wall is the sandbox.' },
+    { q: 'What does a coding agent work on, ideally?', options: ['On the live system, so that you can see at once whether the change works', 'On your only copy', 'On a branch or copy of its own, which a person merges'], answer: 2, explain: 'Then a mistake only costs time.' }
   ],
   project:
   {

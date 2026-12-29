@@ -81,7 +81,7 @@ test("Stuck: nothing after it", lambda: assert_equal(perform([ok, ("never", flak
     }
   ],
   quiz: [
-    { q: 'Which step do hasty agents leave out?', options: ['Clicking', 'The look afterwards', 'Typing'], answer: 1, explain: 'Did what I expected happen?' },
+    { q: 'Which step do hasty agents leave out?', options: ['Clicking on the button, because they think that filling in is enough', 'The look afterwards', 'Typing'], answer: 1, explain: 'Did what I expected happen?' },
     { q: 'You type "2" into the quantity field. What next?', options: ['Straight on to "Order now"', 'Type it again to be on the safe side', 'Look whether it says 2 now'], answer: 2, explain: 'Perhaps it says 12.' },
     { q: 'After "Order now", nothing changes. What does the agent do?', options: ['Look for an order number or a message before it clicks again', 'Click again quickly', 'Report "Ordered!"'], answer: 0, explain: 'This click can\'t be repeated without harm.' }
   ],

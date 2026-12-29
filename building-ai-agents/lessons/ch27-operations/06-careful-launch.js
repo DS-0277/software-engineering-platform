@@ -74,7 +74,7 @@ test("Serious: at once, even with few customers", lambda: assert_equal(N(50, 1, 
   ],
   quiz: [
     { q: 'What\'s a shadow launch?', options: ['The agent answers real questions, but nobody sees the answers', 'A launch at night', 'A launch without tests'], answer: 0, explain: 'You compare with what people really answered.' },
-    { q: 'Why do you calculate the side from the customer number instead of throwing dice?', options: ['It\'s quicker', 'So that the same customer always gets the same version', 'For data protection'], answer: 1, explain: 'And so that the first 5% remain in the 25%.' },
+    { q: 'Why do you calculate the side from the customer number instead of throwing dice?', options: ['It\'s quicker', 'So that the same customer always gets the same version', 'For data protection, because then nobody\'s name goes into the calculation'], answer: 1, explain: 'And so that the first 5% remain in the 25%.' },
     { q: 'After an hour with eight customers, everything\'s quiet. Up to 100%?', options: ['Yes', 'Only on Fridays', 'No: with eight customers, you couldn\'t even have seen most mistakes'], answer: 2, explain: 'Wait long enough to be able to see something.' }
   ],
   project:

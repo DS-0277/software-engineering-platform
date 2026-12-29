@@ -77,9 +77,9 @@ test("Only this run", lambda: assert_equal(agreed([E("b", 1, "said"), E("a", 1, 
     }
   ],
   quiz: [
-    { q: 'A customer relies on a wrong statement by your agent. Who answers for it?', options: ['The model provider', 'As a rule, whoever uses the agent: it speaks for your company', 'Nobody, it was an AI'], answer: 1, explain: 'That\'s how a tribunal in Canada saw it in 2024.' },
-    { q: 'Where do prices in an answer come from?', options: ['From the model\'s memory', 'From an estimate', 'From a tool that looks them up in the list'], answer: 2, explain: 'Then the statement is backed.' },
-    { q: 'What helps both sides when there\'s a dispute?', options: ['A record of what was really said and what was looked up', 'A longer disclaimer', 'Deleting the conversation'], answer: 0, explain: 'And agreements in writing, with a number.' }
+    { q: 'A customer relies on a wrong statement by your agent. Who answers for it?', options: ['The model provider', 'As a rule, whoever uses the agent: it speaks for your company', 'Nobody, because it was an AI, and everybody knows that they make mistakes'], answer: 1, explain: 'That\'s how a tribunal in Canada saw it in 2024.' },
+    { q: 'Where do prices in an answer come from?', options: ['From the model\'s memory, if it\'s seen them often enough in conversations', 'From an estimate', 'From a tool that looks them up in the list'], answer: 2, explain: 'Then the statement is backed.' },
+    { q: 'What helps both sides when there\'s a dispute?', options: ['A record of what was really said and what was looked up', 'A longer disclaimer at the end of each message, in as small a font as possible', 'Deleting the conversation'], answer: 0, explain: 'And agreements in writing, with a number.' }
   ],
   project:
   {

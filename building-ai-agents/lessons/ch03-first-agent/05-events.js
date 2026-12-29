@@ -106,9 +106,9 @@ test("The limit in friendly words", lambda: assert_equal(for_customer({"type": "
     }
   ],
   quiz: [
-    { q: 'What\'s the advantage of events over a finished result?', options: ['The run gets faster', 'Screen, record and alarm can each listen while it\'s running', 'The model gets better'], answer: 1, explain: 'The loop doesn\'t have to know who\'s listening.' },
+    { q: 'What\'s the advantage of events over a finished result?', options: ['The run gets faster', 'Screen, record and alarm can each listen while it\'s running', 'The model gets better, because it can see its own events while it\'s working'], answer: 1, explain: 'The loop doesn\'t have to know who\'s listening.' },
     { q: 'What does a customer <i>not</i> need to see?', options: ['The raw result of <code>find_customer</code>', 'That the calendar is being looked at', 'The answer'], answer: 0, explain: 'It may contain data about other people.' },
-    { q: 'The connection breaks for five seconds. How does the screen catch up?', options: ['It starts the run again', 'It can\'t', 'It says which event it has seen last, and gets the ones after it'], answer: 2, explain: 'That\'s why events have numbers.' }
+    { q: 'The connection breaks for five seconds. How does the screen catch up?', options: ['It starts the whole run again from the beginning and hides what\'s shown twice', 'It can\'t', 'It says which event it has seen last, and gets the ones after it'], answer: 2, explain: 'That\'s why events have numbers.' }
   ],
   project:
   {

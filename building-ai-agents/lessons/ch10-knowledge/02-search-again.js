@@ -90,7 +90,7 @@ test("Nothing found", lambda: assert_true(make().ask("zzz").startswith("Nothing 
     }
   ],
   quiz: [
-    { q: 'What helps the model most after an empty search?', options: ['A list of what there is, and a tip for the next attempt', '"Error 404"', 'An empty list'], answer: 0, explain: 'A signpost instead of a dead end.' },
+    { q: 'What helps the model most after an empty search?', options: ['A list of what there is, and a tip for the next attempt', '"Error 404"', 'An empty list, because then the model sees at once that there\'s nothing there'], answer: 0, explain: 'A signpost instead of a dead end.' },
     { q: 'Two questions in one sentence. What does a good search do?', options: ['It searches for the whole sentence', 'It answers one of them', 'It searches twice, once for each'], answer: 2, explain: 'One mixed search often finds half of both.' },
     { q: 'Why do you limit the number of searches?', options: ['Searching is forbidden', 'After three poor attempts, the seventh rarely brings anything new', 'Because the guide gets worn out'], answer: 1, explain: 'Then "it isn\'t in the guide" is the right answer.' }
   ],

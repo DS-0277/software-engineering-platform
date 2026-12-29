@@ -71,7 +71,7 @@ test("Only a picture or a link", lambda: assert_equal(portable(X, ["flow", "talk
   ],
   quiz: [
     { q: 'With "their loop, their sandbox", what remains with you?', options: ['Describing the agent: rules, tools, tests, permissions', 'Nothing', 'The loop'], answer: 0, explain: 'The machine is theirs. The responsibility is yours.' },
-    { q: 'What do you ask before you begin with a visual builder?', options: ['Which colours there are', 'How you get out again: export of rules, tools and tests', 'Who invented it'], answer: 1, explain: 'Services close. OpenAI\'s Agent Builder lasted about 13 months.' },
+    { q: 'What do you ask before you begin with a visual builder?', options: ['How many boxes you can draw before the free version comes to an end', 'How you get out again: export of rules, tools and tests', 'Who invented it'], answer: 1, explain: 'Services close. OpenAI\'s Agent Builder lasted about 13 months.' },
     { q: 'An agent waits for two days for a delivery. What do you look at in the price list?', options: ['The number of agents', 'The colour of the button', 'Whether waiting counts as running time'], answer: 2, explain: 'With some it\'s free, with others it isn\'t.' }
   ],
   project:

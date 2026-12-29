@@ -84,7 +84,7 @@ test("Not allowed at all is a limit too", lambda: assert_equal(go(("a", 1), limi
   quiz: [
     { q: 'Which question helps when granting rights?', options: ['What might it need one day?', 'If somebody misuses the agent, what can they do with it?', 'What do others have?'], answer: 1, explain: 'Assume it has already gone wrong.' },
     { q: 'A right hasn\'t been used for four weeks. What do you do?', options: ['Take it away', 'Leave it, it doesn\'t bother anybody', 'Give two more'], answer: 0, explain: 'In the wrong hands, it bothers a lot.' },
-    { q: 'Why passes for 15 minutes?', options: ['To annoy the agent', 'Because they\'re cheaper', 'So that a stolen one is worth nothing soon'], answer: 2, explain: 'Short-lived beats well hidden.' }
+    { q: 'Why passes for 15 minutes?', options: ['To annoy the agent', 'Because they\'re cheaper than passes that are valid for a whole month', 'So that a stolen one is worth nothing soon'], answer: 2, explain: 'Short-lived beats well hidden.' }
   ],
   project:
   {

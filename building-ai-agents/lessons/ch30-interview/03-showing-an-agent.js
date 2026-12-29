@@ -48,8 +48,8 @@ for pair in ((9, 10), (45, 50), (180, 200)):
     }
   ],
   quiz: [
-    { q: 'What makes a number believable?', options: ['That it\'s high', 'Two digits after the decimal point', 'How many tasks, how many trials, when, and what fails'], answer: 2, explain: 'With that, somebody could repeat it.' },
-    { q: 'Why show a run that went wrong?', options: ['It shows that you look, and what you\'ve learned from it', 'To make people feel sorry', 'Because all runs have to be shown'], answer: 0, explain: 'Whoever shows only successes hasn\'t looked, or doesn\'t say.' },
+    { q: 'What makes a number believable?', options: ['That it\'s high', 'Two digits after the decimal point, because they show how exactly you measured', 'How many tasks, how many trials, when, and what fails'], answer: 2, explain: 'With that, somebody could repeat it.' },
+    { q: 'Why show a run that went wrong?', options: ['It shows that you look, and what you\'ve learned from it', 'To make people feel sorry', 'Because all of the runs have to be shown, the good ones as well as the bad ones'], answer: 0, explain: 'Whoever shows only successes hasn\'t looked, or doesn\'t say.' },
     { q: '9 of 10 trials worked. What may you say?', options: ['"90% reliable"', '"9 of 10", and that the true share could be anywhere between about 60% and 98%', '"Works practically always"'], answer: 1, explain: 'With ten trials, you know very little.' }
   ],
   project:

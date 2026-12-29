@@ -74,9 +74,9 @@ test("Always check numbers", lambda: assert_equal([needs_check(k, c) for k, c in
     }
   ],
   quiz: [
-    { q: 'Where is speech recognition weakest?', options: ['With long sentences', 'With names, numbers and addresses', 'With questions'], answer: 1, explain: 'There, the rest of the sentence doesn\'t help with guessing.' },
-    { q: '"Friday the fifteenth" or "the fiftieth"? What does Pip do?', options: ['It repeats: "The fifteenth, one five?"', 'It takes the more likely one', 'It books both'], answer: 0, explain: 'A short question back is cheaper than a wrong booking.' },
-    { q: 'The name was misunderstood twice. What next?', options: ['A third time, louder', 'Hang up', 'Another way: keypad, message, or a person'], answer: 2, explain: 'After two attempts, changing the way helps more than repeating.' }
+    { q: 'Where is speech recognition weakest?', options: ['With long sentences that have several commas and a verb at the very end', 'With names, numbers and addresses', 'With questions'], answer: 1, explain: 'There, the rest of the sentence doesn\'t help with guessing.' },
+    { q: '"Friday the fifteenth" or "the fiftieth"? What does Pip do?', options: ['It repeats: "The fifteenth, one five?"', 'It takes the more likely one, because the fifteenth comes up more often', 'It books both'], answer: 0, explain: 'A short question back is cheaper than a wrong booking.' },
+    { q: 'The name was misunderstood twice. What next?', options: ['A third time, louder and slower, until the caller finally says it clearly', 'Hang up', 'Another way: keypad, message, or a person'], answer: 2, explain: 'After two attempts, changing the way helps more than repeating.' }
   ],
   project:
   {

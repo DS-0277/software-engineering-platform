@@ -103,8 +103,8 @@ test("A yes for Friday isn't a yes for Monday", lambda: assert_raises(ValueError
     }
   ],
   quiz: [
-    { q: 'How does a server ask back since the 2026 version?', options: ['It calls the client', 'It answers with <code>input_required</code>, and the client repeats the call with the answer', 'It waits until somebody asks'], answer: 1, explain: 'All exchanges start with the client.' },
-    { q: 'What\'s <code>requestState</code> for?', options: ['The server finds its place again without having remembered anything', 'For the client to read', 'For the bill'], answer: 0, explain: 'The client passes it back unopened.' },
+    { q: 'How does a server ask back since the 2026 version?', options: ['It calls the client over a second connection that has to stay open the whole time', 'It answers with <code>input_required</code>, and the client repeats the call with the answer', 'It waits until somebody asks'], answer: 1, explain: 'All exchanges start with the client.' },
+    { q: 'What\'s <code>requestState</code> for?', options: ['The server finds its place again without having remembered anything', 'For the client to read, so that it can show the person how far the job has got', 'For the bill'], answer: 0, explain: 'The client passes it back unopened.' },
     { q: 'A job takes twenty minutes. Who asks whether it\'s finished?', options: ['The model, every ten seconds', 'Nobody', 'Your code, less and less often, and it wakes the model at the end'], answer: 2, explain: 'Every question by the model costs a whole step.' }
   ],
   project:

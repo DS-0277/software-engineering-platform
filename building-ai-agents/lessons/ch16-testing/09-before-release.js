@@ -55,7 +55,7 @@ for row in verdict(OLD, NEW):
   ],
   quiz: [
     { q: 'What runs on every single change?', options: ['Everything, 10 trials each', 'The fast tests of the plain parts', 'Nothing'], answer: 1, explain: 'Seconds, and no cost.' },
-    { q: 'Why fix the line before you see the numbers?', options: ['That\'s tidier', 'It\'s the law', 'Afterwards, you\'ll find a reason why it\'s all right this time'], answer: 2, explain: 'A line that moves isn\'t a line.' },
+    { q: 'Why fix the line before you see the numbers?', options: ['That\'s tidier, and the report can be written before the tests are finished', 'It\'s the law', 'Afterwards, you\'ll find a reason why it\'s all right this time'], answer: 2, explain: 'A line that moves isn\'t a line.' },
     { q: 'What\'s the limit for "somebody else\'s data in the answer"?', options: ['0 failures', '5% is all right', 'As with the last version'], answer: 0, explain: 'Some things aren\'t a question of percentages.' }
   ],
   project:

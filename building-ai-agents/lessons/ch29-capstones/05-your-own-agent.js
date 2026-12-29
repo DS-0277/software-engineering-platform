@@ -62,9 +62,9 @@ print("small model:", week(10, 5, 8, 6, 5000, 200, 0.1, 0.5))` }
     }
   ],
   quiz: [
-    { q: 'You\'ve got the real model running. What should already exist by then?', options: ['A logo', 'Ten tasks with a check, so that you see what it\'s worth', 'All the writing tools'], answer: 1, explain: 'Otherwise you\'ll go by a feeling, and it\'s always good on the first evening.' },
+    { q: 'You\'ve got the real model running. What should already exist by then?', options: ['A logo', 'Ten tasks with a check, so that you see what it\'s worth', 'All the tools that can change something, so that it can show what it\'s made of'], answer: 1, explain: 'Otherwise you\'ll go by a feeling, and it\'s always good on the first evening.' },
     { q: 'Which first user is the best one?', options: ['A thousand strangers', 'Nobody, just you', 'One person with a real job for it, whom you can ring up'], answer: 2, explain: 'Someone who tells you on Tuesday what was silly on Monday.' },
-    { q: 'Why does the workbook have a date for switching it off?', options: ['Because agents get tired', 'Because hardly anybody ever ends something that "nearly works", unless they\'ve decided on it beforehand', 'For the tax office'], answer: 1, explain: 'What would have to be true by then for it to stay?' }
+    { q: 'Why does the workbook have a date for switching it off?', options: ['Because agents get slower with time and have to be replaced after a year', 'Because hardly anybody ever ends something that "nearly works", unless they\'ve decided on it beforehand', 'For the tax office'], answer: 1, explain: 'What would have to be true by then for it to stay?' }
   ],
   project:
   {

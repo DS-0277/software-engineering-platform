@@ -111,9 +111,9 @@ test("An unknown number", lambda: assert_equal(Approvals().may_run({}, 7, 0), Fa
     }
   ],
   quiz: [
-    { q: 'Why does the code write the first line of the screen?', options: ['The model can\'t format', 'It shows the real call. The model could describe it differently from what it does', 'To save tokens'], answer: 1, explain: 'What you read must be what happens.' },
+    { q: 'Why does the code write the first line of the screen?', options: ['The model can\'t format text for screens and often forgets the line breaks', 'It shows the real call. The model could describe it differently from what it does', 'To save tokens'], answer: 1, explain: 'What you read must be what happens.' },
     { q: 'Rosa has said yes to 10 chains. The agent now wants to order 12. What applies?', options: ['The yes counts, it\'s nearly the same', 'Round it', 'The yes no longer applies, ask again'], answer: 2, explain: 'A yes is for exactly one action.' },
-    { q: 'In the third week, nobody reads the requests any more. What helps most?', options: ['Ask less often, and make unusual things visible', 'Bigger letters', 'Ask twice'], answer: 0, explain: 'Attention is limited. Spend it on what matters.' }
+    { q: 'In the third week, nobody reads the requests any more. What helps most?', options: ['Ask less often, and make unusual things visible', 'Bigger letters and a red frame around each request, so that it catches the eye', 'Ask twice'], answer: 0, explain: 'Attention is limited. Spend it on what matters.' }
   ],
   project:
   {

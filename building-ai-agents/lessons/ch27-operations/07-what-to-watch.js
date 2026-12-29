@@ -74,9 +74,9 @@ test("Something new", lambda: assert_equal(alarms({"voice": 3}, U, RU)["report"]
     }
   ],
   quiz: [
-    { q: 'Fewer cases than ever are handed to people. Good news?', options: ['Always', 'Look at it: perhaps Pip no longer notices when it\'s stuck', 'Never'], answer: 1, explain: 'Too little is as strange as too much.' },
-    { q: 'The alarm goes off every night because of trifles. What happens?', options: ['Somebody switches it off, and then it\'s silent when it matters', 'Everybody stays alert', 'The trifles stop'], answer: 0, explain: 'Only wake people for what can\'t wait.' },
-    { q: 'What does no number replace?', options: ['A bigger screen', 'A second dashboard', 'Reading real runs, a few every day'], answer: 2, explain: 'Fifteen minutes a day.' }
+    { q: 'Fewer cases than ever are handed to people. Good news?', options: ['Always, because fewer handovers mean that the agent has learned something', 'Look at it: perhaps Pip no longer notices when it\'s stuck', 'Never'], answer: 1, explain: 'Too little is as strange as too much.' },
+    { q: 'The alarm goes off every night because of trifles. What happens?', options: ['Somebody switches it off, and then it\'s silent when it matters', 'Everybody stays alert, because they get practice at reacting quickly', 'The trifles stop'], answer: 0, explain: 'Only wake people for what can\'t wait.' },
+    { q: 'What does no number replace?', options: ['A bigger screen', 'A second dashboard that shows whether the numbers on the first are right', 'Reading real runs, a few every day'], answer: 2, explain: 'Fifteen minutes a day.' }
   ],
   project:
   {

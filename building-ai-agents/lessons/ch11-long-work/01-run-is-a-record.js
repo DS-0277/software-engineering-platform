@@ -95,7 +95,7 @@ test("A refused change leaves nothing behind", same)
     }
   ],
   quiz: [
-    { q: 'What\'s a run, best thought of?', options: ['A program that must never end', 'An entry in a database that a program picks up and works on', 'A long text'], answer: 1, explain: 'Then it doesn\'t matter if the program ends in between.' },
+    { q: 'What\'s a run, best thought of?', options: ['A program that must never end, because otherwise everything that it knows would be lost', 'An entry in a database that a program picks up and works on', 'A long text'], answer: 1, explain: 'Then it doesn\'t matter if the program ends in between.' },
     { q: 'A run is done. The customer wants something else. What do you do?', options: ['Start a new run', 'Set the old one back to running', 'Delete the old one'], answer: 0, explain: 'Otherwise the history no longer means anything.' },
     { q: 'What do you gain when all runs are in one table?', options: ['They get faster', 'Nothing', 'You can ask: which are waiting, which are stuck, which have failed?'], answer: 2, explain: 'That\'s the beginning of the view from Chapter 17.' }
   ],

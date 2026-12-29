@@ -85,8 +85,8 @@ test("One tool that is everything", lambda: assert_equal(danger([{"name": "mailb
     }
   ],
   quiz: [
-    { q: 'Which three things mustn\'t come together in one agent?', options: ['Speed, cost, quality', 'Private data, foreign text, a way out', 'Text, pictures, sound'], answer: 1, explain: 'Take one away, and no data get out.' },
-    { q: 'Why does the design with two models help?', options: ['Two are smarter than one', 'It\'s cheaper', 'The one that acts never sees the foreign text, only a filled-in form'], answer: 2, explain: 'And the one that reads can\'t do anything.' },
+    { q: 'Which three things mustn\'t come together in one agent?', options: ['Speed, cost, quality', 'Private data, foreign text, a way out', 'Text, pictures and sound, because nobody can check all of them together'], answer: 1, explain: 'Take one away, and no data get out.' },
+    { q: 'Why does the design with two models help?', options: ['Two are smarter than one, and the second one notices the trick more often', 'It\'s cheaper', 'The one that acts never sees the foreign text, only a filled-in form'], answer: 2, explain: 'And the one that reads can\'t do anything.' },
     { q: 'What must not be in the form?', options: ['A field for free text that\'s passed on', 'A date', 'A number'], answer: 0, explain: 'Otherwise the order travels along in it.' }
   ],
   project:

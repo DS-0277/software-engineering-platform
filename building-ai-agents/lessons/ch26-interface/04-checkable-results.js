@@ -63,9 +63,9 @@ test("Nothing changed is news too", lambda: assert_equal(report([], [], []), ["N
     }
   ],
   quiz: [
-    { q: 'What comes first in a final report?', options: ['Thanks', 'Everything that went well', 'What\'s open or uncertain, and what\'s been changed'], answer: 2, explain: 'People stop reading early.' },
-    { q: 'One of 40 prices was changed wrongly. Which display reveals it?', options: ['The new list', 'Only the differences, before and after', 'A sentence: "Prices updated"'], answer: 1, explain: 'Then the 53 is the only line.' },
-    { q: 'A statement has no source. What do you do with it?', options: ['Mark it as not proven, near the top', 'Leave it among the others', 'Invent one'], answer: 0, explain: 'Otherwise it borrows trust from the others.' }
+    { q: 'What comes first in a final report?', options: ['Thanks', 'Everything that went well, so that the reader begins with a good feeling', 'What\'s open or uncertain, and what\'s been changed'], answer: 2, explain: 'People stop reading early.' },
+    { q: 'One of 40 prices was changed wrongly. Which display reveals it?', options: ['The complete new list, sorted by name, with all of its 40 prices', 'Only the differences, before and after', 'A sentence: "Prices updated"'], answer: 1, explain: 'Then the 53 is the only line.' },
+    { q: 'A statement has no source. What do you do with it?', options: ['Mark it as not proven, near the top', 'Leave it among the others, because the rest of the page is right after all', 'Invent one'], answer: 0, explain: 'Otherwise it borrows trust from the others.' }
   ],
   project:
   {

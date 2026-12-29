@@ -112,8 +112,8 @@ test("An unknown method too", lambda: assert_equal(handle(Q("hello", method="cof
     }
   ],
   quiz: [
-    { q: 'What goes back and forth between client and server?', options: ['JSON messages with a method and an id', 'Python code', 'Pictures of the screen'], answer: 0, explain: 'That\'s why client and server can be written in different languages.' },
-    { q: '"Friday" isn\'t a valid date. How does the server report it?', options: ['With a crash', 'As a normal result with <code>isError</code>, so that the model can correct itself', 'As an "unknown method"'], answer: 1, explain: 'Protocol errors are for people who write clients.' },
+    { q: 'What goes back and forth between client and server?', options: ['JSON messages with a method and an id', 'Python code that the server runs and whose result it sends back as a file', 'Pictures of the screen'], answer: 0, explain: 'That\'s why client and server can be written in different languages.' },
+    { q: '"Friday" isn\'t a valid date. How does the server report it?', options: ['With a crash', 'As a normal result with <code>isError</code>, so that the model can correct itself', 'As an "unknown method", so that the client asks for the list of tools again'], answer: 1, explain: 'Protocol errors are for people who write clients.' },
     { q: 'Your stdio server dies as soon as you add a <code>print("here")</code>. Why?', options: ['print is too slow', 'Python doesn\'t allow it', 'The text lands between the JSON messages'], answer: 2, explain: 'Debugging output belongs on stderr.' }
   ],
   project:

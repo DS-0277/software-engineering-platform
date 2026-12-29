@@ -71,8 +71,8 @@ test("The fixed shape", lambda: assert_equal(check({"tool_name": "Edit", "tool_i
     }
   ],
   quiz: [
-    { q: 'What\'s the special strength of the Claude Agent SDK?', options: ['Work with files and commands: the harness of Claude Code as a library', 'It works with every model', 'It runs in the browser'], answer: 0, explain: 'You add your tools and your task.' },
-    { q: '<code>allowed_tools</code> contains only <code>part_stock</code>. Can Pip use anything else?', options: ['No, nothing', 'Perhaps: this list only says what runs without asking. What\'s there is decided by <code>tools</code>', 'Only at night'], answer: 1, explain: 'One of the most frequent misunderstandings.' },
+    { q: 'What\'s the special strength of the Claude Agent SDK?', options: ['Work with files and commands: the harness of Claude Code as a library', 'It works with every model by every provider without any further settings', 'It runs in the browser'], answer: 0, explain: 'You add your tools and your task.' },
+    { q: '<code>allowed_tools</code> contains only <code>part_stock</code>. Can Pip use anything else?', options: ['No, nothing: whatever isn\'t in this list doesn\'t exist for the agent', 'Perhaps: this list only says what runs without asking. What\'s there is decided by <code>tools</code>', 'Only at night'], answer: 1, explain: 'One of the most frequent misunderstandings.' },
     { q: 'How do your own tools get into it?', options: ['By e-mail', 'They have to be written in TypeScript', 'As a small MCP server inside your program'], answer: 2, explain: 'That\'s why the names are so long.' }
   ],
   project:

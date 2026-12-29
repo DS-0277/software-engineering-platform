@@ -38,9 +38,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: '"Would you use an agent for that?" Which first reaction is the best one?', options: ['"Yes, of course"', '"What does it look like today, and are the steps always the same?"', '"No, that\'s too risky"'], answer: 1, explain: 'First understand the work, then choose the means.' },
-    { q: 'What does every choice in a good answer have?', options: ['A price that\'s named', 'A well-known brand', 'A diagram'], answer: 0, explain: 'Whoever only names advantages hasn\'t built it yet.' },
-    { q: 'Your best number comes from this course\'s workshop. How do you use it?', options: ['As a number from a customer project', 'Not at all, it isn\'t real', 'With the addition "in a simulated workshop with a practice model"'], answer: 2, explain: 'It shows that you can measure. That\'s what it\'s about.' }
+    { q: '"Would you use an agent for that?" Which first reaction is the best one?', options: ['"Yes, of course: an agent can do all of that, and it\'d be ready by Friday."', '"What does it look like today, and are the steps always the same?"', '"No, that\'s too risky"'], answer: 1, explain: 'First understand the work, then choose the means.' },
+    { q: 'What does every choice in a good answer have?', options: ['A price that\'s named', 'A well-known brand, so that the other person knows what you\'re talking about', 'A diagram'], answer: 0, explain: 'Whoever only names advantages hasn\'t built it yet.' },
+    { q: 'Your best number comes from this course\'s workshop. How do you use it?', options: ['As a number from a customer project, because the difference doesn\'t matter much', 'Not at all, it isn\'t real', 'With the addition "in a simulated workshop with a practice model"'], answer: 2, explain: 'It shows that you can measure. That\'s what it\'s about.' }
   ],
   project:
   {

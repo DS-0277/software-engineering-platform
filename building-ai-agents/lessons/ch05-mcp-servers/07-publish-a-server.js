@@ -78,8 +78,8 @@ test("A tool is gone", lambda: assert_equal(breaking({"a": T([])}, {}), ["a: gon
   ],
   quiz: [
     { q: 'Which change to a tool is safe for others?', options: ['Renaming an input', 'Adding an input that isn\'t required', 'Giving an old name a new meaning'], answer: 1, explain: 'Whoever doesn\'t know the new input can go on as before.' },
-    { q: 'Why are other people\'s tool descriptions a risk?', options: ['The model reads them like instructions, and an update can change them', 'They cost tokens', 'They\'re often in English'], answer: 0, explain: 'So pin the version, and read what an update changes.' },
-    { q: 'Where should most of the tests of a server be?', options: ['In the Inspector', 'With the customers', 'In the functions underneath, without a server'], answer: 2, explain: 'They\'re fast there, and the server on top is thin.' }
+    { q: 'Why are other people\'s tool descriptions a risk?', options: ['The model reads them like instructions, and an update can change them', 'They cost tokens', 'They\'re often in poor English, so the model understands them only in part'], answer: 0, explain: 'So pin the version, and read what an update changes.' },
+    { q: 'Where should most of the tests of a server be?', options: ['In the Inspector, by clicking on every tool once after each change you make', 'With the customers', 'In the functions underneath, without a server'], answer: 2, explain: 'They\'re fast there, and the server on top is thin.' }
   ],
   project:
   {

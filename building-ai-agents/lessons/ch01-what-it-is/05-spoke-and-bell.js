@@ -91,8 +91,8 @@ test("Amara waits for a part", lambda: assert_equal(answer(Shop(), "Amara"), "No
     }
   ],
   quiz: [
-    { q: 'What is the practice model?', options: ['A small real AI', 'A script that behaves the way models typically do', 'A connection to a real provider'], answer: 1, explain: 'It teaches the method. Its scores say nothing about real models.' },
-    { q: 'What does <code>seed</code> do in <code>Model(seed=1)</code>?', options: ['It fixes the dice, so that a run can be repeated exactly', 'It makes the model cleverer', 'It sets the number of steps'], answer: 0, explain: 'With other seeds you get other runs, and that\'s how we\'ll measure.' },
+    { q: 'What is the practice model?', options: ['A small real AI that was trained on the conversations of a bicycle workshop', 'A script that behaves the way models typically do', 'A connection to a real provider'], answer: 1, explain: 'It teaches the method. Its scores say nothing about real models.' },
+    { q: 'What does <code>seed</code> do in <code>Model(seed=1)</code>?', options: ['It fixes the dice, so that a run can be repeated exactly', 'It makes the model a little cleverer, because it starts from a better place', 'It sets the number of steps'], answer: 0, explain: 'With other seeds you get other runs, and that\'s how we\'ll measure.' },
     { q: 'A customer wants a new chain on Tuesday. What should Pip notice?', options: ['That Tuesday is a holiday', 'Nothing, there are free times', 'That there are no chains until Thursday'], answer: 2, explain: 'The calendar alone doesn\'t tell you. This case will come back often.' }
   ],
   project:

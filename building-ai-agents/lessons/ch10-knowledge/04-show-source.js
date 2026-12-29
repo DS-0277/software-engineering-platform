@@ -52,8 +52,8 @@ for a in answer:
     }
   ],
   quiz: [
-    { q: 'What\'s a source for each claim good for?', options: ['Each sentence can be checked on its own', 'The answer gets longer', 'It looks learned'], answer: 0, explain: 'One source at the end doesn\'t say what it covers.' },
-    { q: 'What can a program check, and what not?', options: ['It can check everything', 'That a quote is there, word for word. Not whether it fits the claim', 'Nothing'], answer: 1, explain: 'That\'s why a judge or a person is needed for the second part.' },
+    { q: 'What\'s a source for each claim good for?', options: ['Each sentence can be checked on its own', 'The answer gets longer', 'It looks learned, and customers trust texts that have footnotes in them'], answer: 0, explain: 'One source at the end doesn\'t say what it covers.' },
+    { q: 'What can a program check, and what not?', options: ['It can check everything, as long as the source is stored in the same place', 'That a quote is there, word for word. Not whether it fits the claim', 'Nothing'], answer: 1, explain: 'That\'s why a judge or a person is needed for the second part.' },
     { q: 'The passage says "We do not repair motors", the answer "We repair motors". What\'s to be learned from that?', options: ['The search was bad', 'Quotes are useless', 'The right passage alone doesn\'t guarantee the right answer'], answer: 2, explain: 'Found, and still misread.' }
   ],
   project:

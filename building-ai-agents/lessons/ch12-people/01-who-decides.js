@@ -77,8 +77,8 @@ test("A big one", lambda: assert_equal(decide(A(True, False, 5000)), "never"))
     }
   ],
   quiz: [
-    { q: 'An action isn\'t on any list. What applies?', options: ['It\'s forbidden until somebody has decided', 'It\'s allowed', 'The model decides'], answer: 0, explain: 'Otherwise each new tool brings a surprise.' },
-    { q: 'What makes an action risky above all?', options: ['It has a long name', 'It can\'t be taken back, or affects many people', 'It takes long'], answer: 1, explain: 'Reversible and small: just do it, and say so.' },
+    { q: 'An action isn\'t on any list. What applies?', options: ['It\'s forbidden until somebody has decided', 'It\'s allowed', 'The model decides from case to case, since it knows the situation the best'], answer: 0, explain: 'Otherwise each new tool brings a surprise.' },
+    { q: 'What makes an action risky above all?', options: ['It has a long name', 'It can\'t be taken back, or affects many people', 'It takes long, so that a lot can happen in the meantime that nobody planned'], answer: 1, explain: 'Reversible and small: just do it, and say so.' },
     { q: 'Why don\'t you simply always ask first?', options: ['People like being asked', 'That would be the best', 'Forty questions a day, and at some point somebody clicks "yes" without reading'], answer: 2, explain: 'The next lesson is about that.' }
   ],
   project:

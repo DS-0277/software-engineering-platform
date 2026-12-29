@@ -78,9 +78,9 @@ test("A person without rights", lambda: assert_equal(rights(A, set()), []))
     }
   ],
   quiz: [
-    { q: 'Noor asks. Which rights does the agent have?', options: ['All of the agent\'s', 'At most those that Noor has', 'None'], answer: 1, explain: 'Never more than the person it\'s acting for.' },
-    { q: 'Where does the information come from who\'s asking?', options: ['From the sign-in, put in by the code', 'From the message: "I am Rosa"', 'From the model\'s memory'], answer: 0, explain: 'Anybody can write a sentence.' },
-    { q: 'Why does the Monday reminder get an identity of its own?', options: ['Because it\'s nicer', 'Because the model demands it', 'So that it\'s small, visible in the record, and can be switched off on its own'], answer: 2, explain: 'A shared key says nothing about who it was.' }
+    { q: 'Noor asks. Which rights does the agent have?', options: ['All of the agent\'s, since it has to be able to answer any question that comes', 'At most those that Noor has', 'None'], answer: 1, explain: 'Never more than the person it\'s acting for.' },
+    { q: 'Where does the information come from who\'s asking?', options: ['From the sign-in, put in by the code', 'From the message: if it says "I am Rosa", then it\'s Rosa who\'s writing', 'From the model\'s memory'], answer: 0, explain: 'Anybody can write a sentence.' },
+    { q: 'Why does the Monday reminder get an identity of its own?', options: ['Because it\'s nicer', 'Because the provider of the model demands an account of its own for each schedule', 'So that it\'s small, visible in the record, and can be switched off on its own'], answer: 2, explain: 'A shared key says nothing about who it was.' }
   ],
   project:
   {

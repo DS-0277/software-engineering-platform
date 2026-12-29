@@ -74,9 +74,9 @@ test("Round at the end", lambda: assert_equal(run_suite(["a", "b", "c"], lambda 
     }
   ],
   quiz: [
-    { q: 'What\'s the difference between a task and a trial?', options: ['The task is the case, the trial is one attempt at it', 'There isn\'t one', 'The trial comes first'], answer: 0, explain: 'Several trials, because the model varies.' },
-    { q: 'What\'s the outcome?', options: ['What the agent says at the end', 'The number of tokens', 'The state of the world afterwards'], answer: 2, explain: '"I\'ve booked it" is a sentence. A booking is an outcome.' },
-    { q: 'A task succeeds every time. Where does it belong?', options: ['In the bin', 'In the collection "can it still do this?"', 'In the collection of difficult ones'], answer: 1, explain: 'There it keeps watch.' }
+    { q: 'What\'s the difference between a task and a trial?', options: ['The task is the case, the trial is one attempt at it', 'There isn\'t one', 'The trial comes first and is free, the task comes later and is counted'], answer: 0, explain: 'Several trials, because the model varies.' },
+    { q: 'What\'s the outcome?', options: ['What the agent says at the end, as long as it\'s clear and complete', 'The number of tokens', 'The state of the world afterwards'], answer: 2, explain: '"I\'ve booked it" is a sentence. A booking is an outcome.' },
+    { q: 'A task succeeds every time. Where does it belong?', options: ['In the bin', 'In the collection "can it still do this?"', 'In the collection of difficult ones, so that the average gets better'], answer: 1, explain: 'There it keeps watch.' }
   ],
   project:
   {

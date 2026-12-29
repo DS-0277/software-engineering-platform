@@ -76,8 +76,8 @@ Harness(Model(seed=1), lambda: "You are Pip.", shop, [max_cost(0.001)]).run("Do 
     }
   ],
   quiz: [
-    { q: 'What is a harness?', options: ['A special model', 'Everything around the model: loop, tools, rules, context, limits, record', 'A test program'], answer: 1, explain: 'Models come and go. The harness is what you own.' },
-    { q: 'How do you notice that a harness is tidy?', options: ['It has many files', 'It uses a framework', 'One part can be exchanged without touching the others'], answer: 2, explain: 'That also makes it testable: for a test, you put a script in the place of the model.' },
+    { q: 'What is a harness?', options: ['A special model that has been trained to run tools for other models', 'Everything around the model: loop, tools, rules, context, limits, record', 'A test program'], answer: 1, explain: 'Models come and go. The harness is what you own.' },
+    { q: 'How do you notice that a harness is tidy?', options: ['It has many files', 'It uses a well-known framework, and all of its files have the names from the manual', 'One part can be exchanged without touching the others'], answer: 2, explain: 'That also makes it testable: for a test, you put a script in the place of the model.' },
     { q: 'Why are the limits checked in code and not only written into the rules?', options: ['A model follows rules most of the time, code every time', 'It\'s shorter', 'Models can\'t read numbers'], answer: 0, explain: 'Rules guide. Code guarantees.' }
   ],
   project:

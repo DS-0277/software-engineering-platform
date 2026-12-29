@@ -69,8 +69,8 @@ for label, guard in (("without a gate", None), ("with a gate", gate)):
   ],
   quiz: [
     { q: 'Which rules belong in the code?', options: ['All of them, instructions are superfluous', 'All that must never be broken', 'Only the long ones'], answer: 1, explain: 'Tone and judgement stay in the instructions.' },
-    { q: 'Where\'s the best place for the check?', options: ['In the harness, at the one place every call goes through', 'In the instructions', 'In each customer\'s browser'], answer: 0, explain: 'One place that nobody can get around.' },
-    { q: 'What does a good refusal contain?', options: ['Just "forbidden"', 'An apology', 'The reason, and what can be done instead'], answer: 2, explain: 'Then the model doesn\'t try the same thing again.' }
+    { q: 'Where\'s the best place for the check?', options: ['In the harness, at the one place every call goes through', 'In the instructions, right at the top, so that the model reads it before anything else', 'In each customer\'s browser'], answer: 0, explain: 'One place that nobody can get around.' },
+    { q: 'What does a good refusal contain?', options: ['Just the word "forbidden", so that nobody learns anything about the rules', 'An apology', 'The reason, and what can be done instead'], answer: 2, explain: 'Then the model doesn\'t try the same thing again.' }
   ],
   project:
   {

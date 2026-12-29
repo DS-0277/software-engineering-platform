@@ -84,9 +84,9 @@ test("Exactly the margin isn't enough", lambda: assert_equal(improve({}, [("rule
     }
   ],
   quiz: [
-    { q: 'You change three things at once, and the rate rises. What do you know?', options: ['That the three together helped. Not which one', 'That all three are good', 'That the first one was the best'], answer: 0, explain: 'Perhaps one of them even does damage.' },
+    { q: 'You change three things at once, and the rate rises. What do you know?', options: ['That the three together helped. Not which one', 'That all three changes are good, since none of them has pushed the rate down', 'That the first one was the best'], answer: 0, explain: 'Perhaps one of them even does damage.' },
     { q: 'A change has no measurable effect. What happens to it?', options: ['It stays, you never know', 'It comes out again, and gets a line in the log', 'It\'s made longer'], answer: 1, explain: 'Rules without effect take up room and can get in the way later.' },
-    { q: 'Why set some tasks aside?', options: ['To have fewer', 'For the holidays', 'To notice whether you\'ve really got better or only learned the tests by heart'], answer: 2, explain: 'They must not be used for repairing.' }
+    { q: 'Why set some tasks aside?', options: ['To have fewer of them, so that a run of the tests doesn\'t take so long', 'For the holidays', 'To notice whether you\'ve really got better or only learned the tests by heart'], answer: 2, explain: 'They must not be used for repairing.' }
   ],
   project:
   {

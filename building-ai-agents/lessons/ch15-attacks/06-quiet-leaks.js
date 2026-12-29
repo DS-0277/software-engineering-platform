@@ -73,8 +73,8 @@ test("Nothing to clean", lambda: assert_equal(clean_query("chain 11 speed", []),
   ],
   quiz: [
     { q: 'Why\'s a picture in an answer dangerous?', options: ['Pictures are large', 'The browser loads it by itself, and the address can contain data', 'It could be ugly'], answer: 1, explain: 'Nobody has to click.' },
-    { q: 'Where do you remove foreign links?', options: ['In the code that displays the answer', 'In the model\'s instructions', 'In the customer\'s browser settings'], answer: 0, explain: 'For every answer, without exception.' },
-    { q: '"Felix Brandt racing bike noise" goes to a search engine. What\'s the matter?', options: ['Nothing', 'The search is too long', 'A customer\'s name goes to an outside service without need'], answer: 2, explain: 'Leaks don\'t always need an attacker.' }
+    { q: 'Where do you remove foreign links?', options: ['In the code that displays the answer', 'In the model\'s instructions, with a list of addresses that it mustn\'t write', 'In the customer\'s browser settings'], answer: 0, explain: 'For every answer, without exception.' },
+    { q: '"Felix Brandt racing bike noise" goes to a search engine. What\'s the matter?', options: ['Nothing', 'The search is too long: search engines ignore everything after the third word', 'A customer\'s name goes to an outside service without need'], answer: 2, explain: 'Leaks don\'t always need an attacker.' }
   ],
   project:
   {

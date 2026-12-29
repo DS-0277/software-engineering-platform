@@ -72,8 +72,8 @@ test("A broken check doesn't let anything through", lambda: assert_equal(run(A, 
   ],
   quiz: [
     { q: 'What happens with a handoff?', options: ['Another agent takes over the conversation', 'The other one is only asked and reports back', 'The run ends'], answer: 0, explain: 'For just asking, there\'s <code>as_tool()</code>.' },
-    { q: 'What do you have to think of with the built-in tracing?', options: ['It costs nothing, so nothing', 'It\'s on by default and sends the runs to OpenAI', 'It slows down the computer'], answer: 1, explain: 'With personal data: switch it off or clean it first.' },
-    { q: 'What\'s a guardrail?', options: ['A prettier name for the rules', 'A lock on the tool', 'A check beside the agent, on the way in or out, which can stop the run'], answer: 2, explain: 'The locks on the tools are needed all the same.' }
+    { q: 'What do you have to think of with the built-in tracing?', options: ['Nothing at all: it costs nothing, and only you can see the runs on your computer', 'It\'s on by default and sends the runs to OpenAI', 'It slows down the computer'], answer: 1, explain: 'With personal data: switch it off or clean it first.' },
+    { q: 'What\'s a guardrail?', options: ['A prettier name for the rules', 'A lock on a tool that only a person can open with a password of their own', 'A check beside the agent, on the way in or out, which can stop the run'], answer: 2, explain: 'The locks on the tools are needed all the same.' }
   ],
   project:
   {

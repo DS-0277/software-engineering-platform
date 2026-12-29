@@ -93,7 +93,7 @@ test("Without a check: not yet", lambda: assert_equal(machine(j(False, True, Fal
   quiz: [
     { q: 'Which one should you try first?', options: ['The simplest one that can do the job', 'The agent, because it can do the most', 'The workflow, as a compromise'], answer: 0, explain: 'Freedom costs money, time and test work. Buy only as much as you need.' },
     { q: 'The steps are always the same, but one of them is "understand what the customer wants". What fits?', options: ['Plain code', 'A workflow with a model in that one step', 'An agent'], answer: 1, explain: 'The model does what code can\'t, and the code keeps the rest in order.' },
-    { q: 'Which sign speaks against building an agent now?', options: ['The steps depend on what is found', 'Customers write in their own words', 'Nobody can tell whether a result is right'], answer: 2, explain: 'Without a check, you\'ll never know whether it works, and neither will it.' }
+    { q: 'Which sign speaks against building an agent now?', options: ['The steps depend on what is found', 'Customers write in their own words, with typing errors, and often ask two things at once', 'Nobody can tell whether a result is right'], answer: 2, explain: 'Without a check, you\'ll never know whether it works, and neither will it.' }
   ],
   project:
   {

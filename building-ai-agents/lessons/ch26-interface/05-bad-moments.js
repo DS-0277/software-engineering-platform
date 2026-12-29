@@ -84,8 +84,8 @@ test("Slow and working", lambda: assert_equal([R(True, None, None, s=21), R(None
   ],
   quiz: [
     { q: 'The appointment is booked, the mail failed. What does the page show?', options: ['"Error"', '"Your appointment is booked. The confirmation will follow later."', 'Nothing'], answer: 1, explain: 'Otherwise Noor books twice.' },
-    { q: 'What belongs in every message about a failure?', options: ['Whether something was changed, and what you can do now', 'The error number', 'An apology of three lines'], answer: 0, explain: 'State, loss, next step.' },
-    { q: 'The model provider is down. What does good design offer?', options: ['A pretty error page', 'An endless wheel', 'A way that works without a model: a form, a calendar, a phone number'], answer: 2, explain: 'Think of it before Monday.' }
+    { q: 'What belongs in every message about a failure?', options: ['Whether something was changed, and what you can do now', 'The error number', 'An apology of three lines, so that the customer sees that you mean it'], answer: 0, explain: 'State, loss, next step.' },
+    { q: 'The model provider is down. What does good design offer?', options: ['A pretty error page with a drawing of a bicycle that has a flat tyre', 'An endless wheel', 'A way that works without a model: a form, a calendar, a phone number'], answer: 2, explain: 'Think of it before Monday.' }
   ],
   project:
   {

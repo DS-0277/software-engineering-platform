@@ -67,9 +67,9 @@ test("Nothing", lambda: assert_equal(pieces(["", " "]), []))
     }
   ],
   quiz: [
-    { q: 'What does the chain consist of?', options: ['Speech to text, agent, text to speech', 'Three agents', 'Three telephones'], answer: 0, explain: 'In the middle is the agent you already know.' },
-    { q: 'Why does a workshop often begin with the chain?', options: ['It\'s always faster', 'Every step can be read, checked and exchanged', 'It sounds better'], answer: 1, explain: 'Rules, gate and trail work as before.' },
-    { q: 'How does a chain get faster?', options: ['By speaking faster', 'By leaving out the rules', 'By overlapping: speaking the first sentence while the rest\'s still being made'], answer: 2, explain: 'Nobody has to wait for the whole answer.' }
+    { q: 'What does the chain consist of?', options: ['Speech to text, agent, text to speech', 'Three agents that listen, think and speak, and ring each other up in between', 'Three telephones'], answer: 0, explain: 'In the middle is the agent you already know.' },
+    { q: 'Why does a workshop often begin with the chain?', options: ['It\'s always faster, because each of the three steps has only a small job', 'Every step can be read, checked and exchanged', 'It sounds better'], answer: 1, explain: 'Rules, gate and trail work as before.' },
+    { q: 'How does a chain get faster?', options: ['By speaking faster', 'By leaving out the rules, because the model has to read them again in each turn', 'By overlapping: speaking the first sentence while the rest\'s still being made'], answer: 2, explain: 'Nobody has to wait for the whole answer.' }
   ],
   project:
   {

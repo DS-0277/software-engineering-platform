@@ -80,8 +80,8 @@ test("Annoyed", lambda: assert_equal((slip([U("Flat again!")], "C-4")["tone"], s
   ],
   quiz: [
     { q: 'The customer writes: "I want to talk to a person." What happens?', options: ['Pip tries once more to help', 'Pip asks for the reason', 'The code hands over at once'], answer: 2, explain: 'This rule doesn\'t belong to the model alone.' },
-    { q: 'What\'s the most important thing on the slip besides the wish?', options: ['What\'s already been promised', 'The complete conversation', 'The name of the model'], answer: 0, explain: 'Otherwise Rosa promises something different.' },
-    { q: 'Why does the agent fall silent after that?', options: ['It\'s offended', 'Two answers at once confuse the customer', 'It saves money'], answer: 1, explain: 'From now on, one person speaks.' }
+    { q: 'What\'s the most important thing on the slip besides the wish?', options: ['What\'s already been promised', 'The complete conversation, so that the person can read everything from the start', 'The name of the model'], answer: 0, explain: 'Otherwise Rosa promises something different.' },
+    { q: 'Why does the agent fall silent after that?', options: ['It\'s offended', 'Two answers at once confuse the customer', 'It saves money, because every further answer would be charged for as well'], answer: 1, explain: 'From now on, one person speaks.' }
   ],
   project:
   {

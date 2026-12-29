@@ -79,8 +79,8 @@ test("What's removed is given back", lambda: assert_equal(len(sweep([E(), E(unti
   ],
   quiz: [
     { q: '"Please forget my address." Where do you have to look?', options: ['Only in the memory', 'In the memory, index, summaries, records, backups, and at the provider', 'Nowhere, the model forgets by itself'], answer: 1, explain: 'Make the list before somebody asks.' },
-    { q: 'Why delete records after a fixed time?', options: ['Then most of it disappears by itself, and nobody has to search', 'Because they get too heavy', 'So that nobody finds mistakes'], answer: 0, explain: '90 days is enough for most faults.' },
-    { q: 'What\'s good about showing people what\'s stored?', options: ['It looks modern', 'It saves tokens', 'It creates trust, and wrong facts get corrected'], answer: 2, explain: 'The person knows best.' }
+    { q: 'Why delete records after a fixed time?', options: ['Then most of it disappears by itself, and nobody has to search', 'Because the database gets too slow if records from several years are in it', 'So that nobody finds mistakes'], answer: 0, explain: '90 days is enough for most faults.' },
+    { q: 'What\'s good about showing people what\'s stored?', options: ['It looks modern, and most of the other firms have a page like that by now', 'It saves tokens', 'It creates trust, and wrong facts get corrected'], answer: 2, explain: 'The person knows best.' }
   ],
   project:
   {

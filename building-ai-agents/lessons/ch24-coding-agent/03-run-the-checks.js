@@ -112,9 +112,9 @@ test("The limit", limit)
     }
   ],
   quiz: [
-    { q: 'What makes a coding agent out of a loop with file tools?', options: ['A tool that runs the tests and says what\'s failed', 'A dark background', 'A model of its own'], answer: 0, explain: 'Feedback after every change.' },
-    { q: '"0 tests found." What\'s that?', options: ['Green', 'Not a result: something isn\'t right with the run', 'Red'], answer: 1, explain: 'No failures, but no proof either.' },
-    { q: 'How do you prevent an agent from adapting the tests?', options: ['By asking kindly', 'That never happens', 'The tests are read-only, and the harness runs them itself at the end'], answer: 2, explain: 'The rule in the text helps. The lock decides.' }
+    { q: 'What makes a coding agent out of a loop with file tools?', options: ['A tool that runs the tests and says what\'s failed', 'A dark background', 'A model of its own that has only ever been trained on programs'], answer: 0, explain: 'Feedback after every change.' },
+    { q: '"0 tests found." What\'s that?', options: ['Green, because not a single test has failed, and that\'s what counts', 'Not a result: something isn\'t right with the run', 'Red'], answer: 1, explain: 'No failures, but no proof either.' },
+    { q: 'How do you prevent an agent from adapting the tests?', options: ['By asking it kindly, and explaining to it why tests are important', 'That never happens', 'The tests are read-only, and the harness runs them itself at the end'], answer: 2, explain: 'The rule in the text helps. The lock decides.' }
   ],
   project:
   {

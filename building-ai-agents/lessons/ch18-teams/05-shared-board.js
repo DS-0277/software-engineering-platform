@@ -59,9 +59,9 @@ print("well: ", take("pads", "helper 1"), take("pads", "helper 2"), "| owner:", 
     }
   ],
   quiz: [
-    { q: 'Two helpers want the same card. How do you prevent both from getting it?', options: ['They should agree with each other', 'Looking and taking are one single step', 'One waits for a second first'], answer: 1, explain: 'Otherwise there\'s always a gap between looking and taking.' },
-    { q: 'Why does an owner only have a card for a limited time?', options: ['So that they hurry up', 'To save cards', 'So that the card becomes free again if its owner crashes'], answer: 2, explain: 'Whoever\'s still working extends it.' },
-    { q: 'Two tasks change the price list. What\'s best?', options: ['The same agent does them one after the other', 'Both at the same time, that\'s faster', 'Neither of them'], answer: 0, explain: 'Or split the list so that nobody touches the other\'s part.' }
+    { q: 'Two helpers want the same card. How do you prevent both from getting it?', options: ['They should agree with each other', 'Looking and taking are one single step', 'One of them waits for a second before looking, so that the other\'s quicker'], answer: 1, explain: 'Otherwise there\'s always a gap between looking and taking.' },
+    { q: 'Why does an owner only have a card for a limited time?', options: ['So that they hurry up and don\'t get lost in things that aren\'t important', 'To save cards', 'So that the card becomes free again if its owner crashes'], answer: 2, explain: 'Whoever\'s still working extends it.' },
+    { q: 'Two tasks change the price list. What\'s best?', options: ['The same agent does them one after the other', 'Both at the same time by two agents, since that takes only half as long', 'Neither of them'], answer: 0, explain: 'Or split the list so that nobody touches the other\'s part.' }
   ],
   project:
   {

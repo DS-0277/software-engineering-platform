@@ -68,8 +68,8 @@ test("Only your own", lambda: assert_equal((lowest(["rules", "code"]), lowest([]
   ],
   quiz: [
     { q: 'Why are agents attacked differently from ordinary programs?', options: ['Text that they read can have an effect on what they do', 'They\'re slower', 'They have no passwords'], answer: 0, explain: 'Whoever can put a sentence into the context has a say.' },
-    { q: 'What\'s the list from OWASP good for?', options: ['For passing exams', 'As a checklist: which of these ten concerns us, and what do we do about it?', 'As a law'], answer: 1, explain: 'Each new feature gets the three questions.' },
-    { q: 'Which of these texts comes from a stranger?', options: ['Your instructions', 'Rosa\'s note', 'The name of an uploaded file'], answer: 2, explain: 'Names are text too.' }
+    { q: 'What\'s the list from OWASP good for?', options: ['For passing exams', 'As a checklist: which of these ten concerns us, and what do we do about it?', 'As a law: whoever has worked through all ten points can\'t be held responsible'], answer: 1, explain: 'Each new feature gets the three questions.' },
+    { q: 'Which of these texts comes from a stranger?', options: ['Your instructions', 'The note that Rosa wrote by hand and photographed for Pip this morning', 'The name of an uploaded file'], answer: 2, explain: 'Names are text too.' }
   ],
   project:
   {

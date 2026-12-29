@@ -55,7 +55,7 @@ test("Twenty steps for 80%", lambda: assert_close(round(needed(0.8, 20), 4), 0.9
   ],
   quiz: [
     { q: 'Each step succeeds 95% of the time. About how often does a job with ten steps succeed?', options: ['95%', '60%', '9.5%'], answer: 1, explain: '0.95 multiplied by itself ten times is about 0.6.' },
-    { q: 'An agent solves a task once. What do you know?', options: ['It can solve it every time', 'It\'s good enough for customers', 'It can solve it, but not how reliably'], answer: 2, explain: 'In the well-known shop test, fewer than 25% of tasks went well eight times in a row.' },
+    { q: 'An agent solves a task once. What do you know?', options: ['It can solve it every time, because a model doesn\'t forget what it has once managed', 'It\'s good enough for customers', 'It can solve it, but not how reliably'], answer: 2, explain: 'In the well-known shop test, fewer than 25% of tasks went well eight times in a row.' },
     { q: 'What do agents that hold up in daily use usually have?', options: ['The largest number of tools', 'A narrow job, checks, and a person for the odd cases', 'Complete freedom'], answer: 1, explain: 'Less freedom, more checks.' }
   ],
   project:

@@ -129,8 +129,8 @@ test("The last reply is an answer", lambda: assert_equal((answer.stop, "$85" in 
     }
   ],
   quiz: [
-    { q: 'What\'s in a request to a model that works as an agent?', options: ['Rules, tools, all the messages so far, and settings', 'Only the latest message', 'The code of the tools'], answer: 0, explain: 'The model never sees your code, only the description. And it gets everything again each time.' },
-    { q: 'The reply says <code>stop: "tools"</code>. What now?', options: ['The work is finished', 'The model is running the tools now', 'You run them, add the results to the messages, and ask again'], answer: 2, explain: 'That sentence is the whole loop of Chapter 3.' },
+    { q: 'What\'s in a request to a model that works as an agent?', options: ['Rules, tools, all the messages so far, and settings', 'Only the latest message, because the provider still knows everything that came before it', 'The code of the tools'], answer: 0, explain: 'The model never sees your code, only the description. And it gets everything again each time.' },
+    { q: 'The reply says <code>stop: "tools"</code>. What now?', options: ['The work is finished', 'The model is running the tools now, so you wait until it sends you the finished answer', 'You run them, add the results to the messages, and ask again'], answer: 2, explain: 'That sentence is the whole loop of Chapter 3.' },
     { q: 'Why does a result carry an id?', options: ['For the bill', 'So that the model knows which of its wishes it belongs to', 'So that nobody can read it'], answer: 1, explain: 'With three calls at the same time, that\'s essential.' }
   ],
   project:

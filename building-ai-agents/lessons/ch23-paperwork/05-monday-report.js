@@ -74,7 +74,7 @@ test("Something new has no past", lambda: assert_equal(monday({"e-bikes": 4, "no
     }
   ],
   quiz: [
-    { q: 'What belongs at the top of a regular report?', options: ['All the tables', 'What\'s different from expected, and what has to be done', 'A greeting'], answer: 1, explain: 'Everything else in one sentence.' },
+    { q: 'What belongs at the top of a regular report?', options: ['All of the tables with every single number, so that nobody has to ask', 'What\'s different from expected, and what has to be done', 'A greeting'], answer: 1, explain: 'Everything else in one sentence.' },
     { q: 'Who decides whether a number is unusual?', options: ['Code, by comparing with the last weeks', 'The model, by feeling', 'Chance'], answer: 0, explain: 'Then it\'s the same every week.' },
     { q: 'There\'s nothing to report. What does the agent do?', options: ['Send nothing', 'Find something interesting', 'Send "All as usual"'], answer: 2, explain: 'If nothing comes at all, nobody knows whether it\'s still running.' }
   ],

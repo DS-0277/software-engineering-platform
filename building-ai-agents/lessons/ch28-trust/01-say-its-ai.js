@@ -67,8 +67,8 @@ test("Every call is new", lambda: assert_equal([notice(H((0, "phone", True)), "p
     }
   ],
   quiz: [
-    { q: 'Is "I\'m Pip, your assistant" enough?', options: ['Yes, that\'s clear', 'No: "assistant" could be a person. "AI assistant" says it', 'Only on the phone'], answer: 1, explain: 'That\'s how the Commission\'s guidelines see it, too.' },
-    { q: 'Where does the notice belong?', options: ['In the terms of use', 'On the page "About us"', 'Where the conversation is, at the first contact'], answer: 2, explain: 'Nobody reads small print.' },
+    { q: 'Is "I\'m Pip, your assistant" enough?', options: ['Yes, that\'s clear, because people don\'t usually call themselves an assistant', 'No: "assistant" could be a person. "AI assistant" says it', 'Only on the phone'], answer: 1, explain: 'That\'s how the Commission\'s guidelines see it, too.' },
+    { q: 'Where does the notice belong?', options: ['In the terms of use, where lawyers look for it and it can be read at any time', 'On the page "About us"', 'Where the conversation is, at the first contact'], answer: 2, explain: 'Nobody reads small print.' },
     { q: 'Pip rings a supplier. What does it say first?', options: ['That it\'s an AI, and for whom it\'s calling', 'Nothing, so as not to confuse anybody', '"This is Rosa"'], answer: 0, explain: 'What it is, and on whose behalf.' }
   ],
   project:

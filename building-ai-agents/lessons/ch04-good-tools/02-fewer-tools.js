@@ -76,8 +76,8 @@ test("Empty descriptions don't crash", lambda: assert_equal(overlap([T("a", ""),
   ],
   quiz: [
     { q: 'What does a tool cost that\'s never used?', options: ['Nothing', 'Tokens in every request, and it makes choosing harder', 'Only something when it\'s called'], answer: 1, explain: 'The descriptions always go along.' },
-    { q: 'Why shouldn\'t one tool both read and change things?', options: ['It gets too long', 'Models don\'t understand that', 'You can\'t give a permission for reading alone any more'], answer: 2, explain: 'Chapter 13 depends on this being separate.' },
-    { q: 'Which sign says "merge"?', options: ['The second is always called right after the first', 'Both have short names', 'Both are quick'], answer: 0, explain: 'Then the step in between is only cost and an extra chance for mistakes.' }
+    { q: 'Why shouldn\'t one tool both read and change things?', options: ['It gets too long, and functions with more than twenty lines are hard to test', 'Models don\'t understand that', 'You can\'t give a permission for reading alone any more'], answer: 2, explain: 'Chapter 13 depends on this being separate.' },
+    { q: 'Which sign says "merge"?', options: ['The second is always called right after the first', 'Both have short names and stand next to each other in the list of tools', 'Both are quick'], answer: 0, explain: 'Then the step in between is only cost and an extra chance for mistakes.' }
   ],
   project:
   {
