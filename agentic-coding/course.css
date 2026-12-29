@@ -39,3 +39,12 @@
 /* a small Market Day */
 .md { background: #f6ebd3; border: 2px solid #8a6a4a; border-radius: 14px; overflow: hidden; color: #33281f; } .md-h { display: flex; flex-wrap: wrap; gap: 3px 14px; align-items: baseline; background: #4d6b2b; color: #fbf1de; padding: 10px 15px; } .md-h b { font-size: 18px; } .md-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px; padding: 12px; } .md-s { background: #efe0c2; border-radius: 11px; padding: 9px 12px; min-width: 0; } .md-s h4 { margin: 0 0 6px; } .md-p { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; align-items: center; margin-bottom: 8px; } .md-p small { grid-row: 2; font-size: 13.5px; color: #5a4833; } .md-p .btn { grid-row: 1 / 3; grid-column: 2; } .md-b { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; background: #e2d2ae; padding: 10px 15px; } .md-b span { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; } .md-o { margin: 0; padding: 9px 15px; font-size: 14.5px; overflow-wrap: anywhere; }
 .md-line { display: block; margin: 0 0 8px; }
+
+/* decision path */
+.dp { display: grid; gap: .5rem; }
+.dp-t { display: flex; flex-wrap: wrap; gap: .2rem .8rem; justify-content: space-between; margin: 0; padding: .45rem .8rem; border-radius: 10px; background: rgba(120, 85, 50, .1); font-size: .9rem; }
+.dp-t span { flex: 1 1 12rem; }
+.dp-q { padding: .9rem 1rem; border-radius: 12px; background: #f6ead5; border-left: 6px solid #17807a; display: grid; gap: .6rem; }
+.dp-r { padding: .9rem 1rem; border-radius: 12px; background: #f1e2c8; border-left: 6px solid var(--c); }
+.dp-r p { margin: .3rem 0 0; }
+.dp-again { justify-self: start; padding: .45rem .9rem; border-radius: 9px; border: 1px solid #b9925f; background: #f6ead5; color: #3a2a1c; font: inherit; cursor: pointer; }

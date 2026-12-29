@@ -4,6 +4,7 @@
  *   SCREENS.tool(name, { title, intro, date, cols: [[part, ...], [part, ...]] })      a drawn screen of a tool. part: [text on the screen, label, explanation, colour, 'lite']; a click explains it
  *   SCREENS.same(name, { what, claude: [text, note], codex: [...], grok: [...] })     the same step in three tools, with a switch
  *   SCREENS.script(name, { text, lines: [[line, why or null, fine]], end })           click the lines of a transcript that should worry you
+ *   SCREENS.path(name, { text, start: 'a', on: { a: ['Question?', [['Answer', 'b'], ['Other answer', ['Result', 'why', 'moss']]]] } })    a decision path, one question after the other
  *   SCREENS.cards(name, { text, items: [[label, html, colour]] })                     one card after the other, chosen with buttons
  */
 (function () {
@@ -23,6 +24,19 @@
       box.appendChild(el('div', { class: 'tw' }, [el('p', { html: '<b>' + spec.what + '</b>' }), seg, pre, note, el('p', { class: 'sc-date', text: 'Checked in December 2026.' })])); pick(0);
     });
   }
+  function path(name, spec) {
+    window.KTLAB.custom(name, function (box) {
+      var out = el('div', { class: 'dp', 'aria-live': 'polite' }), ends = {}, all = 0; Object.keys(spec.on).forEach(function (k) { spec.on[k][1].forEach(function (a) { if (typeof a[1] !== 'string') all++; }); });
+      if (spec.text) box.appendChild(el('p', { html: spec.text })); box.appendChild(out);
+      function step(id, trail) {
+        var q = spec.on[id], kids = trail.map(function (t) { return el('p', { class: 'dp-t' }, [el('span', { html: t[0] }), el('b', { html: t[1] })]); });
+        kids.push(el('div', { class: 'dp-q' }, [el('b', { html: q[0] }), el('div', { class: 'bn-opts' }, q[1].map(function (a) { return el('button', { type: 'button', html: a[0], onclick: function () { var T = trail.concat([[q[0], a[0]]]); if (typeof a[1] === 'string') step(a[1], T); else done(a[1], T); } }); }))])); out.replaceChildren.apply(out, kids);
+      }
+      function done(r, trail) { ends[r[0] + r[1]] = 1; out.replaceChildren.apply(out, trail.map(function (t) { return el('p', { class: 'dp-t' }, [el('span', { html: t[0] }), el('b', { html: t[1] })]); }).concat([el('div', { class: 'dp-r', style: '--c:' + (COL[r[2]] || COL.teal) }, [el('b', { html: r[0] }), el('p', { html: r[1] })]), el('p', { class: 'sc-date', text: 'Ends seen: ' + Object.keys(ends).length + ' of ' + all }), el('button', { type: 'button', class: 'dp-again', text: 'Start again', onclick: function () { step(spec.start, []); } })])); }
+      step(spec.start, []);
+    });
+  }
+  S.path = path;
   function script(name, spec) {
     window.KTLAB.custom(name, function (box) {
       var bad = spec.lines.filter(function (l) { return l[1]; }).length, got = 0, seen = {}, say = el('div', { class: 'df-say', 'aria-live': 'polite', html: '<small>Found: 0 of ' + bad + '.</small><p>' + (spec.text || 'Click every line that should worry you.') + '</p>' });

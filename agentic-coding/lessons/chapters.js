@@ -37,5 +37,17 @@ window.CHAPTERS = [
     title: 'Context',
     summary: 'What lies in front of the agent decides what it can do. Too little, and it guesses. Too much, and it loses the thread.',
     lessons: ['what-it-sees', 'finding-code', 'full-shelf', 'one-session', 'current-docs', 'handover', 'readable-project']
+  },
+  {
+    id: 'project-instructions',
+    title: 'Project instructions',
+    summary: 'One file that every session reads first. What belongs in it, why short beats long, and how it learns from mistakes.',
+    lessons: ['agents-and-claude-md', 'what-belongs', 'short-beats-long', 'folder-rules', 'agent-memory', 'rules-that-learn']
+  },
+  {
+    id: 'plans-and-specs',
+    title: 'Plans and specifications',
+    summary: 'Think first, then build. When a plan pays, how to read it critically, and how one page of examples becomes tests.',
+    lessons: ['plan-or-do', 'reading-a-plan', 'one-page-spec', 'examples-to-tests', 'spec-to-tasks', 'spec-tools', 'wrong-spec']
   }
 ];

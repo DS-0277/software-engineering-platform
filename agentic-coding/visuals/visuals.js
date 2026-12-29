@@ -51,4 +51,21 @@
   v('current-docs', 'The model has a birthday', 'knowledge-timeline', 'What does the model know?', 'Move the day on which its knowledge ends, and see what it thinks of five libraries.');
   v('handover', 'What goes in', 'handover-parts', 'Good note, bad note', 'The same state, written down three ways. What does the next session do with each?');
   v('readable-project', 'What helps people helps agents', 'tidy-or-not', 'The same task, two projects', '"Show the stall\'s phone number on the order." Once in a tidy project, once in one that has grown wild.');
+  // Chapter 7
+  v('agents-and-claude-md', 'A note on the door', 'who-reads-what', 'Who reads what?', 'Put files into the project and see which tool reads which one.');
+  v('what-belongs', 'One question for every line', 'in-or-out', 'In or out?', 'Ten lines from real files. Would the agent get it wrong without them?');
+  v('short-beats-long', 'Why long files harm', 'rules-and-weight', 'How many rules are followed?', 'Let the file grow and watch the important one.');
+  v('folder-rules', 'Not everything concerns everybody', 'rule-tree', 'Which rules apply here?', 'Click on a file in the project and see which rules are on the shelf.');
+  v('agent-memory', 'What can go wrong', 'memory-check', 'Look into the notebook', 'Eight notes that the tool has made by itself. Which ones have to go?');
+  v('rules-that-learn', 'The second time counts', 'ladder-of-fixes', 'How high up the ladder?', 'Seven repeated mistakes. Choose the lowest rung that will hold.');
+  // Chapter 8
+  v('plan-or-do', 'The one-sentence rule', 'plan-or-not', 'Plan, or go?', 'Four questions lead to one of five answers. Try it with your next task.');
+  v('plan-or-do', 'Plan modes', 'plan-mode-tools', 'The same step in three tools', 'How to have a plan made without a file being changed.');
+  v('reading-a-plan', 'Plans sound good', 'plan-faults', 'Five faults in one plan', '"Every stall gets its own closing time." Click the lines that wouldn\'t get past you.');
+  v('one-page-spec', 'Longer than a brief, shorter than a book', 'spec-page', 'A spec to click through', 'The page for pre-ordering. Every part has a purpose.');
+  v('examples-to-tests', 'Two birds with one stone', 'example-to-test', 'From sentence to test', 'Six sentences from the spec. Which ones can become a test, and which aren\'t exact enough yet?');
+  v('spec-to-tasks', 'One page isn\'t one task', 'dependency-map', 'What can begin when?', 'Seven tasks for pre-ordering. Finish them one by one, and see which ones become possible.');
+  v('spec-tools', 'Three sizes', 'spec-tool-dials', 'How much procedure?', 'Choose a task and a procedure, and see what comes back for your time.');
+  v('wrong-spec', 'First the page, then the tests, then the code', 'two-truths', 'Past the page', 'Three quick changes. Watch the page and the app drift apart, and what the next session does with it.');
+  v('wrong-spec', 'First the page, then the tests, then the code', 'mara-calls', 'Mara calls', 'Five calls in one week. Keep the app, the page and the date together.');
 })();
