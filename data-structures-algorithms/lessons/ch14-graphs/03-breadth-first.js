@@ -209,7 +209,10 @@ def _(): assert_equal(ladder("cat", "cat", ["cat"]), ["cat"])
 def _():
     from itertools import product
     from time import perf_counter
-    W = ["".join(p) for p in product("abcdefghij", repeat=4)]; s = perf_counter(); p = ladder("aaaa", "jjjj", W); assert_equal(len(p), 5); assert_true(perf_counter() - s < 3, "Too slow. Do not compare every word with every word.")
+    W = ["".join(p) for p in product("abcdefghij", repeat=4)]; s = perf_counter(); p = ladder("aaaa", "jjjj", W); took = perf_counter() - s; assert_equal(len(p), 5)
+    # how fast is this computer? A million look-ups, so that a slow one gets more time
+    S = set(W); s = perf_counter(); n = sum(1 for i in range(1000000) if W[i % 10000][:2] + "zz" in S); look = perf_counter() - s
+    assert_true(took < max(3, 12 * look), "Too slow. Do not compare every word with every word.")
 `
   }
 });

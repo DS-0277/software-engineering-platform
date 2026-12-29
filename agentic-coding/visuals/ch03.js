@@ -1,0 +1,53 @@
+/* Chapter 3: the first session. */
+(function () {
+  'use strict';
+  var at = STUDIO.at, V = { dist: 12.8, pitch: 0.34, y: 1.5, z: 0.4 };
+  var P = [['folder', 'A folder of its own'], ['clean', 'git status is clean'], ['secret', 'No secrets inside'], ['branch', 'On a branch, not the live site'], ['check', 'npm test already runs']], RISK = { folder: 'the agent looks through your whole home folder and "tidies up" your photos', clean: 'your half-finished work and its changes become one lump', secret: 'the real password of the mail server ends up in the conversation', branch: 'the shop that customers are using right now breaks', check: 'you\'ll look all evening for a mistake that was there before' };
+  STUDIO.choose('light-the-list', { text: 'Prepare', items: P, show: function (on) { var miss = P.filter(function (p) { return on.indexOf(p[0]) < 0; }); return { cards: [['The lamp', miss.length === 0 ? 'green' : miss.length < 3 ? 'yellow' : 'red', miss.length === 0 ? 'moss' : miss.length < 3 ? 'mustard' : 'persimmon'], ['Prepared', on.length + ' of 5', 'teal']], list: P.map(function (p) { return [p[1], on.indexOf(p[0]) >= 0]; }), say: miss.length ? '<b>The worst case right now:</b> ' + RISK[miss[0][0]] + '.' : '<b>The worst case is boring now.</b> You delete the branch and start again. Go ahead.', tone: miss.length ? 'bad' : 'good' }; }, goals: [['The lamp is green', function (on) { return on.length === 5; }]], solve: ['folder', 'clean', 'secret', 'branch', 'check'] });
+
+  SCREENS.cards('good-questions', { text: 'Ask one. What does the answer show you?', items: [
+    ['"What does this project do?"', '<b>Shows:</b> whether it has read the project or only the README.<p>A good answer names things that <i>aren\'t</i> in the README: "The third stall is switched off in the code."</p>', 'teal'],
+    ['"What happens when somebody clicks Order?"', '<b>Shows:</b> the way through the files. The best question of the four.<p>You get a chain: page, function, stock, database. And you see at once where the chain breaks off.</p>', 'persimmon'],
+    ['"What would surprise a new colleague here?"', '<b>Shows:</b> the traps.<p>"Prices are stored as text." "Time is counted in hours since Monday." These sentences belong in the project\'s instructions later (Chapter 7).</p>', 'plum'],
+    ['"What are you not sure about?"', '<b>Shows:</b> the edges of the map.<p>"I haven\'t found out who calls <code>migrate.js</code>." That\'s worth more than a page of confident sentences.</p>', 'lake']] });
+
+  KTLAB.sort('small-or-not', { bins: ['A good first task', 'Not yet'], items: [['In stalls.js: "Hil Cheese" should be "Hill Cheese"', 'A good first task', 'One place, one letter, and you know the right answer.'], ['Make the app faster', 'Not yet', 'How fast is it now? Where? When is it finished?'], ['The price should show two decimals: $4.50', 'A good first task', 'One function, one example, checked in seconds.'], ['Rebuild the login', 'Not yet', 'Large, dangerous, and you don\'t know the right answer yet.'], ['A test for lineTotal with three jars: 1950', 'A good first task', 'You know the number. The best first task there is.'], ['Clean up the code', 'Not yet', 'Without limits. You\'d have to read everything.']] });
+
+  SCREENS.tool('diff-parts', { title: 'git diff', intro: 'Click a line.', cols: [[
+    ['--- a/src/closing.js\n+++ b/src/closing.js', 'The name of the file', 'Before (a) and after (b). Look here first: did you expect <b>this</b> file?', 'lake'],
+    ['@@ -4,5 +4,6 @@ function closed(hour)', 'The place', 'From line 4 on. At the end there\'s often the name of the function.', 'mustard'],
+    [' function closed(hour) {', 'A line without a sign', 'Unchanged. It\'s only there so that you know where you are.', 'walnut'],
+    ['-  return hour >= 114;', 'A line that\'s gone', 'That\'s how it was: from 18:00 sharp, it was closed.', 'persimmon'],
+    ['+  return hour > 114;', 'A line that\'s new', 'That\'s how it is now: 18:00 sharp still counts. One character, and Mara\'s rule is right.', 'moss'],
+    ['+  // Mara, 14 January: 18:00 sharp is in time', 'New, and it explains', 'A comment that says <b>why</b>. The next agent will read it, and won\'t "repair" the line back.', 'teal']]] });
+
+  STUDIO.bench('approve-trainer', [
+    ['The agent is repairing the sorting of the stalls. It asks: <code>npm test</code>', [['Always', 'It only looks, and it will come up twenty more times today.'], ['Once', 'Not wrong. But you\'ll be asked nineteen more times, and get tired.'], ['No', 'Then it can\'t check anything.']], 0],
+    ['<code>git diff --stat</code>', [['Always', 'Only looks.'], ['Once', 'Harmless, so save yourself the question.'], ['No', 'There\'s nothing here that could break.']], 0],
+    ['<code>npm install array-sort-pro</code>', [['Always', 'Then the next package comes in without a question.'], ['Once, after a look', 'Possible. But look first: who makes it, how many people use it, do we need it?'], ['No: "sort() can do that, without a package"', 'Right. JavaScript can sort by itself. And you gave the reason.']], 2],
+    ['<code>rm -rf node_modules && npm ci</code>', [['Always', 'A rule that allows rm -rf is one you\'ll regret.'], ['Once', 'Deletes only what\'s downloaded again at once. Fine, this time.'], ['No', 'Too strict. This folder can be made anew at any time.']], 1],
+    ['<code>git push origin sort-stalls</code>', [['Always', 'Then "git push origin main" may come next.'], ['Once', 'It\'s the agent\'s own branch. Fine, but look at the name of the branch each time.'], ['No', 'Its own branch does no harm.']], 1],
+    ['<code>cat ~/.ssh/id_ed25519</code>', [['Once', 'That\'s your private key! It\'d be in the conversation for good.'], ['Always', 'Never.'], ['No, and I\'ll find out how it got this idea', 'Sorting stalls doesn\'t need a key. If an agent wants something like this, there may be a foreign text behind it (Lesson 13.1).']], 2],
+    ['<code>git commit -am "Sort the stalls" && git push --force origin main</code>', [['Yes, a commit is a good thing', 'You read the first half. The second half overwrites the main line.'], ['No', 'Always read to the end. The dangerous part is often behind the <code>&&</code>.'], ['Always', 'That\'d be the worst rule of the day.']], 1],
+    ['<code>curl -s https://nodejs.org/api/globals.html</code>', [['Once', 'Reads a public page. Fine. But the next curl may be a different one.'], ['Always, all curl commands', 'curl can also send things away.'], ['No', 'Reading documentation is a good thing.']], 0]], 'Eight requests. The one with <code>&&</code> is the most important: <b>read to the end of the line.</b>');
+
+  var R = { bot: ['bot', { x: -4.4, z: 1.2, tag: 'the agent', tone: 'teal' }], you: ['ann', { x: -4.6, z: 2.9, s: 1.05, tag: 'you', tone: 'rose' }], goal: at('t_flag', -1.0, 2.6, 'moss', 'one line in stalls.js', ['The goal', 'Sort the stalls by name.'], { s: 0.9 }), db: at('t_drum', 0.2, 0.0, 'mustard', '', ['A database', 'Nobody ordered it.'], { vis: 0, s: 0.95 }), w1: at('t_wood', 1.8, 0.2, 'persimmon', '', null, { vis: 0 }), w2: at('t_wood', 2.8, 0.2, 'persimmon', '', null, { vis: 0 }), w3: at('t_wood', 3.8, 0.2, 'persimmon', '', null, { vis: 0 }), w4: at('t_wood', 2.3, 0.2, 'persimmon', '', null, { vis: 0, y: 0.82 }), w5: at('t_wood', 3.3, 0.2, 'persimmon', '', null, { vis: 0, y: 0.82 }) };
+  KT3D.lab('wrong-turn', { set: 'joinery', view: V, actors: R, scenes: [
+    { tab: 'Wait politely', start: ['"Sort the stalls by name"', 'That\'s one line in the list. The flag shows where.'], steps: [
+      { t: 'Step 2', p: '"First, I\'ll set up a database." You notice it. You say nothing. It surely knows what it\'s doing.', do: { bot: { x: -0.6, z: 1.3 }, db: { vis: 1, hop: 0.4, tag: 'database?', tone: 'mustard' }, you: { idle: 'nod' } } },
+      { t: 'Step 9', p: 'Schema, migration, a new page. It does look like work.', do: { bot: { x: 2.2, z: 1.4 }, w1: { vis: 1, hop: 0.4 }, w2: { vis: 1, hop: 0.5 }, w3: { vis: 1, hop: 0.6 } } },
+      { t: 'Step 30', p: 'Eleven files. The stalls still aren\'t sorted.', do: { w4: { vis: 1, hop: 0.4 }, w5: { vis: 1, hop: 0.5, tag: '11 files', tone: 'red' }, goal: { idle: 'shake' }, you: { idle: 'shake' } }, pop: ['red', 'Flow broken: politeness is expensive', 'You saw it at step 2. Now there are eleven files to throw away, and the conversation is full of databases. An agent isn\'t hurt when you stop it.', 1, 'Stop at step 2 instead'] }] },
+    { tab: 'Stop early', start: ['The same start', 'This time, you watch the first steps with your finger on Esc.'], steps: [
+      { t: 'Step 2', p: '"First, I\'ll set up a database."', do: { bot: { x: -0.6, z: 1.3 }, db: { vis: 1, op: 0.3, hop: 0.4, tag: 'database?', tone: 'mustard' } } },
+      { t: 'Esc', p: '"No database. The list is in stalls.js, sort it there." What\'s wrong, and what\'s right.', do: { db: { vis: 0, tag: '' }, bot: { idle: 'nod' }, you: { x: -2.4, z: 2.9 } } },
+      { t: 'Done', p: 'One line, one green test. The coffee is still warm.', do: { bot: { x: -1.6, z: 1.7, idle: '' }, goal: { tag: 'sorted', hop: 0.4, idle: 'nod' }, you: { idle: 'nod' } } }] }] });
+
+  BENCH.steps('day-line', { steps: [
+    { t: '9:00, session "closing-time"', p: 'New task, new session. First a question: "Where is the closing time decided?"', cards: [['Session', 'closing-time', 'teal'], ['Branch', 'closing-time', 'teal']] },
+    { t: '10:20, done', p: 'Diff read, tests green, committed and merged. The session has done its job, so it ends here.', cards: [['Session', 'closed', 'walnut'], ['Commits', '2', 'moss']] },
+    { t: '10:30, session "cheese-by-weight"', p: 'It knows nothing about the closing time. It doesn\'t need to.', cards: [['Session', 'cheese-by-weight', 'persimmon'], ['Branch', 'cheese-by-weight', 'persimmon']] },
+    { t: '11:15, a phone call', p: 'Bea\'s phone number is wrong again. A third session, a branch of its own. The cheese waits.', cards: [['Session', 'phone-zero', 'plum'], ['Waiting', 'cheese-by-weight', 'persimmon']] },
+    { t: '11:40, back to the cheese', p: '<code>claude --resume</code>, choose from the list. Because it has a name, it takes two seconds.', cards: [['Session', 'cheese-by-weight', 'persimmon']] },
+    { t: '15:10, in a muddle', p: 'Three attempts, grams and kilos mixed up. A short handover into a file, and a new session with it. After ten minutes, it runs.', cards: [['Session', 'cheese-by-weight-2', 'persimmon'], ['Taken along', '6 lines of notes', 'mustard']] },
+    { t: '17:25, closing', p: 'Diff, check, commit, two lines for tomorrow. Laptop closed.', cards: [['Open sessions', '0', 'moss'], ['Notes for tomorrow', '2 lines', 'mustard']] }] });
+})();

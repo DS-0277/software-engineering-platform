@@ -9,6 +9,7 @@
   <trialgarden|seedlab|weather>                    the trial garden of Data Science, from tools/data-science-3d/rooms.py
   <cafesite|projectroom>                           the building site of Project Management, from tools/project-management-3d/rooms.py
   <phases|testhall>                                the workshop of the SDLC course, from tools/sdlc-3d/rooms.py
+  <joinery>                                        the carpenter's workshop of Agentic Coding, from tools/agentic-coding-3d/rooms.py
   <square|depot|townmap>                           Parcel Town, for Data Structures & Algorithms, from tools/dsa-3d/rooms.py
 
 Needs: pip install bpy numpy opencv-python-headless pillow. OUT (env) is a scratch folder.
@@ -247,10 +248,10 @@ def town():
             me = bpy.data.meshes.new('b'); me.from_pydata([(-.16, 0, 0), (.16, 0, 0), (0, 0, -.34)], [], [(0, 1, 2)]); place(link(bpy.data.objects.new('b', me), mat(COL[i % 7], .8)), (x, y, z), (0, 0, 0))
 
 # the other courses' rooms are in tools/dart-3d/rooms.py, tools/swift-3d/rooms.py, tools/dsa-3d/rooms.py, tools/devops-3d/rooms.py, tools/networking-3d/rooms.py and tools/data-analytics-3d/rooms.py
-COURSE = 'kotlin' if SET in globals() else 'dart' if SET in ('station', 'yard', 'hall') else 'data-structures-algorithms' if SET in ('square', 'depot', 'townmap') else 'devops' if SET in ('dock', 'bay', 'watchroom') else 'computer-networking' if SET in ('layout', 'signalroom', 'depotyard') else 'data-analytics' if SET in ('greenhouse', 'pottingshed', 'plantshop') else 'data-science' if SET in ('trialgarden', 'seedlab', 'weather') else 'project-management' if SET in ('cafesite', 'projectroom') else 'sdlc' if SET in ('phases', 'testhall') else 'swift'
+COURSE = 'kotlin' if SET in globals() else 'agentic-coding' if SET == 'joinery' else 'dart' if SET in ('station', 'yard', 'hall') else 'data-structures-algorithms' if SET in ('square', 'depot', 'townmap') else 'devops' if SET in ('dock', 'bay', 'watchroom') else 'computer-networking' if SET in ('layout', 'signalroom', 'depotyard') else 'data-analytics' if SET in ('greenhouse', 'pottingshed', 'plantshop') else 'data-science' if SET in ('trialgarden', 'seedlab', 'weather') else 'project-management' if SET in ('cafesite', 'projectroom') else 'sdlc' if SET in ('phases', 'testhall') else 'swift'
 if COURSE != 'kotlin': exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', {'data-structures-algorithms': 'dsa', 'computer-networking': 'networking'}.get(COURSE, COURSE)+'-3d', 'rooms.py')).read())
 globals()[SET]()
-world(0xf3dfc0, .62 if SET in ('workshop', 'post', 'study', 'hall', 'boathouse', 'depot', 'watchroom', 'layout', 'signalroom', 'pottingshed', 'seedlab', 'projectroom') else .8)
+world(0xf3dfc0, .62 if SET in ('workshop', 'post', 'study', 'hall', 'boathouse', 'depot', 'watchroom', 'layout', 'signalroom', 'pottingshed', 'seedlab', 'projectroom', 'joinery') else .8)
 light('SUN', (-9, -6, 9), (0, 1, 0), 3.2, (1, .86, .66), .05); light('AREA', (5, -9, 7), (0, 0, 1), 260, (1, .9, .78), 5)
 if MODE == 'look':
     cam((1.2, -13.2, 8.0), (0, .55, 1.75), 38); render(f'{OUT}/look-{SET}.png', 900, 560, 20); sys.exit()

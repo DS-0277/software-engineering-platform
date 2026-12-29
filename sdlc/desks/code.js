@@ -45,5 +45,6 @@
     box.appendChild(el('div', { class: 'cd-bar' }, [D.btn('▶ Run', function () { clearTimeout(timer); s.run(draw); }, { class: 'btn small cd-run' }), el('small', { text: 'Runs by itself when you stop typing.' })])); box.appendChild(out); s.run(draw);
     return { show: function () { Object.keys(eds).forEach(function (k) { eds[k].setValue ? eds[k].setValue(s.files[k]) : (eds[k].value = s.files[k]); }); draw(); } };
   }
+  D.codeRun = codeRun;
   D.kind('code', { build: function (spec) { return new State(spec); }, helpers: function (s) { return { tests: s.res ? s.res.T : [], logs: s.res ? s.res.logs : [], src: function (n) { return s.files[n]; } }; }, view: view });
 })(typeof window !== 'undefined' ? window : globalThis);

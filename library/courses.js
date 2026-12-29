@@ -62,6 +62,11 @@ window.LIBRARY_SECTIONS = [
         id: 'ai-engineering', title: 'AI Engineering', badge: 'AI', color: 0xc8611f,
         blurb: 'Build real products on large language models: how they work, prompting, retrieval, tools, agents, evaluation and shipping, with 3D scenes, live widgets and a built-in toy model (no API key needed). All 15 chapters, with three capstones and a final exam.',
         href: '../ai-engineering/index.html', ready: true
+      },
+      {
+        id: 'agentic-coding', title: 'Agentic Coding', badge: 'AC', color: 0x8a4a78,
+        blurb: 'Build software with AI agents, and stay the one in charge: good tasks, context, project instructions, plans, checks, reviews, safety, connections, skills, hooks, subagents, long runs, old code, teams and cost. Examples in Claude Code, with a switch for Codex and Grok Build. Practise in the page with a simulated agent, real tests, a Git yard and a review desk (no account or API key needed), and build a pre-order app for a farmers\' market from idea to launch. All 28 chapters ready, with 174 lessons, five capstones, an interview room and a 100-question final exam.',
+        href: '../agentic-coding/index.html', ready: true
       }
     ]
   },
