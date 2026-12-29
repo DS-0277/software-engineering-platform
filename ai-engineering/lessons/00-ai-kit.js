@@ -293,6 +293,10 @@
     var WORDDIM = {};
     CONCEPTS.forEach(function (c, i) { LEX[c].forEach(function (w) { (WORDDIM[w] = WORDDIM[w] || []).push(i); }); });
     function hash(w) { var h = 2166136261; for (var i = 0; i < w.length; i++) { h ^= w.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    // the word lists, shared with the Python version of this kit (python/00-kit.js)
+    AI.lexicon = CONCEPTS.map(function (c) { return LEX[c]; });
+    AI.stopWords = Object.keys(STOP);
+    AI.searchStopWords = Object.keys(SSTOP);
     AI.dims = CONCEPTS.concat(['word-a', 'word-b', 'word-c', 'word-d']);
     AI.embedText = function (text) {
       var v = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];

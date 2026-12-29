@@ -27,6 +27,7 @@ Scope: [COURSE]-specific only
 - Any interview-prep chapter asks [COURSE]-specific questions only.
 
 Running code
+- For a course that is not about one language: Python is the default, above all for AI, data science and machine learning. JavaScript or TypeScript is the second choice, offered with a switch where it helps (languages.js, as in ai-engineering/).
 - Code must run offline in the browser (from file:// and from GitHub Pages), with a real engine or compiler for [COURSE] where possible, plus a time limit and clear error messages.
 
 Quality

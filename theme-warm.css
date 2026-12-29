@@ -254,8 +254,11 @@ body.theme-warm {
 :where(body.theme-warm) .w-chain-step.on { background: var(--accent-soft); }
 :where(body.theme-warm) .w-dialect.mine, :where(body.theme-warm) .w-layer.on, :where(body.theme-warm) .w-chain-step.on { border-color: var(--accent); }
 
-/* the Python | JavaScript switch above an example (Data Structures & Algorithms) */
+/* the Python | JavaScript switch: above an example (Data Structures & Algorithms), or for a whole course (languages.js) */
 .two-langs { margin: 14px 0; } .two-langs > .example { margin-top: 8px; } .two-langs [hidden] { display: none; }
 .lang-switch { display: inline-flex; gap: 4px; background: #d9c39a; border-radius: 10px; padding: 4px; }
 .lang-switch button { border: 0; border-radius: 7px; background: transparent; color: #4a3a2a; font: 600 14.5px/1.3 inherit; font-family: inherit; padding: 6px 14px; cursor: pointer; }
 .lang-switch button[aria-pressed=true] { background: var(--accent-dark); color: #fdf1df; }
+.ex > .lang-switch, .example > .lang-switch, .card > .lang-switch { margin: 10px 0 8px; } .example > .lang-switch + .try-label { margin-top: 4px; }
+.side-lang { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 8px 12px; font-size: 14.5px; color: var(--muted); }
+.side-lang .lang-switch button { padding: 4px 10px; font-size: 13.5px; }

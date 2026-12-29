@@ -4,6 +4,7 @@
  */
 (function () {
   'use strict';
+  function NAME(w) { return window.LANGUAGES ? window.LANGUAGES.word(w) : w; }   // a kit name as the chosen language writes it
   var DIMC = ['#e07a3f', '#2a9d8f', '#3a9bd9', '#d9a52b', '#8b6bbf', '#9c6b3c', '#6fa35a', '#d9608a', '#b9a58a', '#b9a58a', '#b9a58a', '#b9a58a'];
   function hex(n) { return '#' + ('00000' + n.toString(16)).slice(-6); }
   function animator(host) {
@@ -179,7 +180,7 @@
       var ok = truth === cur;
       if (!ok) mark(meshes[0][truth], 0x1f6f66);
       SD.stats(stats, [['Distance checks', dists + ' of ' + N, 'ok'], ['Hops', String(hops)], ['Found the true nearest', ok ? 'yes' : 'no, a close one', ok ? 'ok' : 'warn']]);
-      note.innerHTML = (ok ? '<b>Found the true nearest point</b>' : '<b>Found a near point, not the nearest</b> (the true one glows teal). A larger search list, efSearch, would usually catch it.') +
+      note.innerHTML = (ok ? '<b>Found the true nearest point</b>' : '<b>Found a near point, not the nearest</b> (the true one glows teal). A larger search list, ' + NAME('efSearch') + ', would usually catch it.') +
         ' It needed <b>' + dists + '</b> distance checks; flat search needs all <b>' + N + '</b>. With millions of points the gap is thousands of times.';
     }
     ctl.appendChild(el('button', { type: 'button', class: 'btn small primary', text: '▶ Search', onclick: run }));

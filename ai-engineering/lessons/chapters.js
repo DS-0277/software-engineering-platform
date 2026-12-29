@@ -89,7 +89,7 @@ window.CHAPTERS = [
   {
     id: 'capstones',
     title: 'Capstones and Final Exam',
-    summary: 'Three end-to-end builds that bring the course together: a policy assistant with retrieval, citations and abstention; a support agent whose refunds pass a policy gate and human approval; and a real local Node.js service with streaming, limits, logs and a rollback drill. Then a review of the whole course and the final exam.',
+    summary: 'Three end-to-end builds that bring the course together: a policy assistant with retrieval, citations and abstention; a support agent whose refunds pass a policy gate and human approval; and a real local web service with streaming, limits, logs and a rollback drill. Then a review of the whole course and the final exam.',
     lessons: ['policy-capstone', 'support-agent-capstone', 'shipping-capstone', 'course-review']
   }
 ];
