@@ -70,7 +70,7 @@ test("Never inside", lambda: assert_equal((allowed("localhost", ["localhost"]), 
     }
   ],
   quiz: [
-    { q: 'Why is an open network dangerous in a room without keys?', options: ['It isn\'t', 'The code can send away the data it\'s working on', 'It gets slower'], answer: 1, explain: 'And fetch new programs.' },
+    { q: 'Why is an open network dangerous in a room without keys?', options: ['It isn\'t', 'The code can send away the data it\'s working on', 'The room gets slower, because other programs use the same line as well'], answer: 1, explain: 'And fetch new programs.' },
     { q: '"The address contains pypi.org." Is that a good check?', options: ['Yes', 'Only on weekdays', 'No: <code>pypi.org.evil.example</code> contains it too'], answer: 2, explain: 'Take it apart and compare the name exactly.' },
     { q: 'Where does the gatekeeper sit?', options: ['Outside the room', 'In the program that\'s being checked', 'In the instructions'], answer: 0, explain: 'Otherwise the code could remove it.' }
   ],

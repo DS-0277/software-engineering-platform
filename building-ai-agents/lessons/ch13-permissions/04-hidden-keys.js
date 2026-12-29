@@ -96,8 +96,8 @@ test("Empty values", lambda: assert_equal(redact("abc", {"EMPTY": ""}), "abc"))
   ],
   quiz: [
     { q: 'Why doesn\'t the model get to see the key?', options: ['It would forget it', 'Whatever is in the context can end up in an answer, a record or a summary', 'It can\'t read keys'], answer: 1, explain: 'And at the provider, too.' },
-    { q: 'Why is the key tied to one address?', options: ['So that it isn\'t sent to a stranger, even if the agent is talked into it', 'Because it\'s faster', 'Because addresses are secret'], answer: 0, explain: 'The go-between checks, not the model.' },
-    { q: 'A key was visible in a record. What\'s the first thing to do?', options: ['Delete the record, done', 'Hope nobody\'s seen it', 'Declare the key invalid and make a new one'], answer: 2, explain: 'Deleting doesn\'t help if somebody\'s already copied it.' }
+    { q: 'Why is the key tied to one address?', options: ['So that it isn\'t sent to a stranger, even if the agent is talked into it', 'Because it\'s faster if the go-between doesn\'t have to look up the address', 'Because addresses are secret'], answer: 0, explain: 'The go-between checks, not the model.' },
+    { q: 'A key was visible in a record. What\'s the first thing to do?', options: ['Delete the record, and with that, the matter is done, because it\'s gone now', 'Hope nobody\'s seen it', 'Declare the key invalid and make a new one'], answer: 2, explain: 'Deleting doesn\'t help if somebody\'s already copied it.' }
   ],
   project:
   {

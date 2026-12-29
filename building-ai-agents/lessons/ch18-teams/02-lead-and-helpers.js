@@ -84,9 +84,9 @@ test("No double work", once)
     }
   ],
   quiz: [
-    { q: 'What is a helper, technically?', options: ['A tool that starts a second agent loop inside', 'A second computer', 'A person'], answer: 0, explain: 'In goes a task, out comes a report.' },
-    { q: 'What\'s the greatest gain from helpers that read a lot?', options: ['They\'re friendlier', 'What they read doesn\'t fill the lead\'s context', 'They\'re free'], answer: 1, explain: 'Only the report lands on its desk.' },
-    { q: 'What should several agents not do at the same time?', options: ['Search', 'Read', 'Write on the same text'], answer: 2, explain: 'Reading in parallel, writing alone.' }
+    { q: 'What is a helper, technically?', options: ['A tool that starts a second agent loop inside', 'A second computer on which another program is waiting for its orders', 'A person'], answer: 0, explain: 'In goes a task, out comes a report.' },
+    { q: 'What\'s the greatest gain from helpers that read a lot?', options: ['They write more friendly reports than a lead that\'s under pressure', 'What they read doesn\'t fill the lead\'s context', 'They\'re free'], answer: 1, explain: 'Only the report lands on its desk.' },
+    { q: 'What should several agents not do at the same time?', options: ['Search the web, because the same page would be loaded several times', 'Read', 'Write on the same text'], answer: 2, explain: 'Reading in parallel, writing alone.' }
   ],
   project:
   {

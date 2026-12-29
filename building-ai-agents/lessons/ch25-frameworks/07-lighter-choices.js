@@ -77,9 +77,9 @@ test("Not endlessly", never)
     }
   ],
   quiz: [
-    { q: 'What\'s special about Pydantic AI?', options: ['You describe a class, and get a checked object of this class', 'It only works in the browser', 'It has its own model'], answer: 0, explain: 'If it doesn\'t fit, the model gets the error and tries again.' },
+    { q: 'What\'s special about Pydantic AI?', options: ['You describe a class, and get a checked object of this class', 'It only works in the browser and draws a form for each class that you describe', 'It has its own model'], answer: 0, explain: 'If it doesn\'t fit, the model gets the error and tries again.' },
     { q: 'You\'re building a web app in TypeScript with a chat that streams. What\'s obvious?', options: ['Semantic Kernel', 'The AI SDK', 'AutoGen'], answer: 1, explain: 'Streaming to the page is its home ground.' },
-    { q: 'What do you do if the answer doesn\'t have the right shape?', options: ['Use it anyway', 'Start from scratch in silence', 'Tell the model exactly what doesn\'t fit, and let it try again, a limited number of times'], answer: 2, explain: 'The same as with tool errors.' }
+    { q: 'What do you do if the answer doesn\'t have the right shape?', options: ['Use it anyway and fill the missing fields with something that\'s probably right', 'Start from scratch in silence', 'Tell the model exactly what doesn\'t fit, and let it try again, a limited number of times'], answer: 2, explain: 'The same as with tool errors.' }
   ],
   project:
   {

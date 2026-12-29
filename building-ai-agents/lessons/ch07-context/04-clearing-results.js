@@ -70,8 +70,8 @@ test("Fewer than keep", lambda: assert_equal(C(clear_old(run(("a", "1")), keep=5
   ],
   quiz: [
     { q: 'Which old result may go without a worry?', options: ['The calendar from 20 minutes ago', 'Rosa\'s answer', 'What the customer said about the price'], answer: 0, explain: 'It can be fetched again, and by now it\'s outdated anyway.' },
-    { q: 'Why do error messages often stay?', options: ['They\'re short', 'They say what doesn\'t work, so that it isn\'t tried again', 'Because they\'re red'], answer: 1, explain: 'An error is also a finding.' },
-    { q: 'Why does the call remain visible when its result is cleared?', options: ['For the bill', 'It can\'t be deleted', 'So that the model knows what it has already done, and how to get it again'], answer: 2, explain: 'Otherwise it would start from the beginning.' }
+    { q: 'Why do error messages often stay?', options: ['They\'re short, so it isn\'t worth the trouble of removing them from the context', 'They say what doesn\'t work, so that it isn\'t tried again', 'Because they\'re red'], answer: 1, explain: 'An error is also a finding.' },
+    { q: 'Why does the call remain visible when its result is cleared?', options: ['For the bill', 'It can\'t be deleted, because the provider keeps every call that was made once and for all', 'So that the model knows what it has already done, and how to get it again'], answer: 2, explain: 'Otherwise it would start from the beginning.' }
   ],
   project:
   {

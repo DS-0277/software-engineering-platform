@@ -83,9 +83,9 @@ test("Two suppliers don't share anything", lambda: assert_equal((tries([], 1), t
     }
   ],
   quiz: [
-    { q: 'Task 2 only fails after task 1. What\'s the cause?', options: ['Task 2 is too difficult', 'Both share a world, and task 1 has left something behind', 'Chance'], answer: 1, explain: 'A fresh world for each trial.' },
-    { q: 'Why fix today\'s date?', options: ['So that the tests are faster', 'Because of the holidays', '"On Friday" would otherwise mean a different day each time'], answer: 2, explain: 'And one day, Friday is a holiday.' },
-    { q: 'What\'s a pretend supplier better at than the real one?', options: ['It fails exactly when you want it to', 'It\'s friendlier', 'It delivers faster'], answer: 0, explain: 'And nobody sends you ten chains.' }
+    { q: 'Task 2 only fails after task 1. What\'s the cause?', options: ['Task 2 is too difficult for the model and should be split into two parts', 'Both share a world, and task 1 has left something behind', 'Chance'], answer: 1, explain: 'A fresh world for each trial.' },
+    { q: 'Why fix today\'s date?', options: ['So that the tests are faster', 'Because of the holidays, on which the workshop and its suppliers are closed', '"On Friday" would otherwise mean a different day each time'], answer: 2, explain: 'And one day, Friday is a holiday.' },
+    { q: 'What\'s a pretend supplier better at than the real one?', options: ['It fails exactly when you want it to', 'It\'s friendlier', 'It delivers faster, so the test doesn\'t have to wait three days for the parcel'], answer: 0, explain: 'And nobody sends you ten chains.' }
   ],
   project:
   {

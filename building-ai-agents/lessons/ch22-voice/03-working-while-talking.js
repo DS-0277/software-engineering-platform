@@ -77,7 +77,7 @@ test("Seven become three", lambda: assert_equal(offer(["09:00", "09:30", "10:00"
     }
   ],
   quiz: [
-    { q: 'A tool takes four seconds. What does the agent do on the phone?', options: ['Nothing, it\'s working', 'It says that it\'s looking, and works at the same time', 'It plays music'], answer: 1, explain: 'Silence sounds like "hung up".' },
+    { q: 'A tool takes four seconds. What does the agent do on the phone?', options: ['Nothing, it\'s working', 'It says that it\'s looking, and works at the same time', 'It plays music until the result is there, just as in any other hotline'], answer: 1, explain: 'Silence sounds like "hung up".' },
     { q: 'What may be done in advance, on suspicion?', options: ['Reading: calendar, customer\'s job', 'Booking', 'Paying'], answer: 0, explain: 'Whatever changes something waits for a clear yes.' },
     { q: 'There are twelve free times. What does Pip say?', options: ['All twelve', '"Many"', 'Three good suggestions'], answer: 2, explain: 'Nobody can remember twelve times by ear.' }
   ],

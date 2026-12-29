@@ -103,8 +103,8 @@ test("An unknown id is named in the error", lambda: assert_true("zz" in cart({},
     }
   ],
   quiz: [
-    { q: 'What does every request bring along since the 2026 version?', options: ['Version, abilities and identity of the client', 'Only a session number', 'The whole conversation'], answer: 0, explain: 'So any copy of the server can answer.' },
-    { q: 'Where does a half-finished order live in a server without sessions?', options: ['In the memory of the connection', 'In a database, under a number that\'s passed openly', 'Nowhere'], answer: 1, explain: 'The model passes the number along with the next call.' },
+    { q: 'What does every request bring along since the 2026 version?', options: ['Version, abilities and identity of the client', 'Only a session number', 'The whole conversation so far, so that the server can read what it\'s about'], answer: 0, explain: 'So any copy of the server can answer.' },
+    { q: 'Where does a half-finished order live in a server without sessions?', options: ['In the memory of the connection, which stays open until the order is finished', 'In a database, under a number that\'s passed openly', 'Nowhere'], answer: 1, explain: 'The model passes the number along with the next call.' },
     { q: 'Is an open number protection enough?', options: ['Yes, if it\'s long', 'Yes, nobody sees it', 'No, every call has to check whether this person may use it'], answer: 2, explain: 'A number is a name, not a key.' }
   ],
   project:

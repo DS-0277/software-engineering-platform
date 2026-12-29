@@ -98,8 +98,8 @@ test("After three times, a person", pingpong)
     }
   ],
   quiz: [
-    { q: 'What distinguishes passing on from asking a helper?', options: ['After passing on, the other agent speaks with the customer', 'Nothing', 'Passing on is cheaper'], answer: 0, explain: 'With a helper, the lead stays in charge.' },
-    { q: 'Why limit the number of handovers?', options: ['To save slips', 'Two agents could otherwise pass a customer back and forth for ever', 'It\'s a rule of the internet'], answer: 1, explain: 'After the third time: a person.' },
+    { q: 'What distinguishes passing on from asking a helper?', options: ['After passing on, the other agent speaks with the customer', 'Nothing', 'Passing on is cheaper, because the other agent doesn\'t need the conversation'], answer: 0, explain: 'With a helper, the lead stays in charge.' },
+    { q: 'Why limit the number of handovers?', options: ['To save slips, because each handover has to be written down and filed', 'Two agents could otherwise pass a customer back and forth for ever', 'It\'s a rule of the internet'], answer: 1, explain: 'After the third time: a person.' },
     { q: 'Where does the new agent learn who\'s signed in?', options: ['From the slip', 'It asks', 'From the harness'], answer: 2, explain: 'Text can be wrong, or forged.' }
   ],
   project:

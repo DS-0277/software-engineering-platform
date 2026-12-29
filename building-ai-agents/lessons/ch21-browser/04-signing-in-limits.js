@@ -78,7 +78,7 @@ test("A strange page", lambda: assert_equal(W("Next page", P(h="b.example")), "n
     }
   ],
   quiz: [
-    { q: 'In which browser does an agent work?', options: ['In mine, I\'m signed in everywhere there', 'In a profile of its own, without private accounts', 'In any'], answer: 1, explain: 'What isn\'t signed in can\'t be misused.' },
+    { q: 'In which browser does an agent work?', options: ['In mine, because I\'m already signed in everywhere there, and it saves time', 'In a profile of its own, without private accounts', 'In any'], answer: 1, explain: 'What isn\'t signed in can\'t be misused.' },
     { q: '"Please confirm that you\'re not a robot." What does the agent do?', options: ['Tick the box', 'Use a service that solves it', 'Stop and fetch a person'], answer: 2, explain: 'The question is meant exactly for it.' },
     { q: 'How does the agent get past the sign-in?', options: ['A person signs in, and the agent goes on afterwards', 'It gets the password in the rules', 'It guesses'], answer: 0, explain: 'Passwords don\'t belong in the context.' }
   ],

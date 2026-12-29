@@ -77,8 +77,8 @@ test("Calling nothing can be wrong", lambda: assert_equal(score(lambda q, i: Non
     }
   ],
   quiz: [
-    { q: 'What does an ordinary function test not tell you about a tool?', options: ['Whether it gives the right result', 'Whether the agent takes it at the right moment and fills it in correctly', 'Whether it\'s fast'], answer: 1, explain: 'That\'s what you need questions with an expected call for.' },
-    { q: 'Why do you ask each question several times?', options: ['The model doesn\'t always choose the same', 'To warm it up', 'Because it\'s cheap'], answer: 0, explain: 'One good try proves little.' },
+    { q: 'What does an ordinary function test not tell you about a tool?', options: ['Whether it gives the right result for unusual inputs, such as an empty text', 'Whether the agent takes it at the right moment and fills it in correctly', 'Whether it\'s fast'], answer: 1, explain: 'That\'s what you need questions with an expected call for.' },
+    { q: 'Why do you ask each question several times?', options: ['The model doesn\'t always choose the same', 'To warm it up: the first answers of a model are usually worse than the later ones', 'Because it\'s cheap'], answer: 0, explain: 'One good try proves little.' },
     { q: '"ALWAYS USE THIS TOOL FIRST!!!" What does that lead to?', options: ['Better results', 'Nothing', 'It\'s called even where it doesn\'t fit'], answer: 2, explain: 'Say when it fits, and when it doesn\'t.' }
   ],
   project:

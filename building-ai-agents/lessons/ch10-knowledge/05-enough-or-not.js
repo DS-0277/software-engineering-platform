@@ -82,8 +82,8 @@ test("Not there", lambda: assert_equal(next_step({"b": False, "a": False}, 3), (
   ],
   quiz: [
     { q: 'After the first search, the answer is there, with a source. What now?', options: ['Search twice more, just to be safe', 'Answer', 'Ask a person'], answer: 1, explain: 'More passages rarely make it better, and always make it more expensive.' },
-    { q: 'One half of the question is covered, the other isn\'t. What\'s a good answer?', options: ['The first half, and a clear word that the second couldn\'t be found', 'Only the first half, without a word about the rest', 'The first half, and a guess'], answer: 0, explain: 'Leaving it out silently is a kind of dishonesty too.' },
-    { q: 'What are the unanswered questions good for?', options: ['For nothing', 'They show that the model is too small', 'They show which pages are missing in your guide'], answer: 2, explain: '14 times "gift vouchers" is a clear request.' }
+    { q: 'One half of the question is covered, the other isn\'t. What\'s a good answer?', options: ['The first half, and a clear word that the second couldn\'t be found', 'Only the first half, without a word about the rest, so that nobody\'s disappointed', 'The first half, and a guess'], answer: 0, explain: 'Leaving it out silently is a kind of dishonesty too.' },
+    { q: 'What are the unanswered questions good for?', options: ['For nothing', 'They show that the model is too small for the questions that customers ask', 'They show which pages are missing in your guide'], answer: 2, explain: '14 times "gift vouchers" is a clear request.' }
   ],
   project:
   {

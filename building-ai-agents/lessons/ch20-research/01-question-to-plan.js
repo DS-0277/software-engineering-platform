@@ -89,8 +89,8 @@ test("The same for giving up", lambda: assert_raises(KeyError, lambda: Research(
     }
   ],
   quiz: [
-    { q: 'Why take the question apart first?', options: ['The question itself can\'t be searched for, its parts can', 'So that the report gets longer', 'For the search engine\'s sake'], answer: 0, explain: 'And every part gets its own answer with a source.' },
-    { q: 'When is the research over?', options: ['When the budget\'s used up', 'After ten pages', 'When every sub-question has an answer with a source, or an honest "not found"'], answer: 2, explain: 'Written down before it begins.' },
+    { q: 'Why take the question apart first?', options: ['The question itself can\'t be searched for, its parts can', 'So that the report gets longer and shows how thoroughly the work was done', 'For the search engine\'s sake'], answer: 0, explain: 'And every part gets its own answer with a source.' },
+    { q: 'When is the research over?', options: ['When the budget\'s used up, because you should always use all of it', 'After ten pages', 'When every sub-question has an answer with a source, or an honest "not found"'], answer: 2, explain: 'Written down before it begins.' },
     { q: 'What did the small sum achieve?', options: ['Nothing', 'It showed which result would tip the decision', 'It replaced the research'], answer: 1, explain: 'Not "three times?" but "one and a half times?"' }
   ],
   project:

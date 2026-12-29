@@ -64,9 +64,9 @@ test("Tomorrow it's over", lambda: assert_equal(worth(N(lasts=1)), (False, "too 
     }
   ],
   quiz: [
-    { q: 'What\'s a memory, technically?', options: ['A special part of the model', 'Something stored on purpose, which the code puts back into the context later', 'A longer context'], answer: 1, explain: 'The model itself doesn\'t change through it.' },
+    { q: 'What\'s a memory, technically?', options: ['A special part of the model that grows a little with every conversation', 'Something stored on purpose, which the code puts back into the context later', 'A longer context'], answer: 1, explain: 'The model itself doesn\'t change through it.' },
     { q: '"The repair costs $85." Does this belong in the memory?', options: ['Yes, it\'s important', 'No, it\'s in the job, and it\'s always up to date there', 'Only if it\'s a round number'], answer: 1, explain: 'Twice stored means that one of them is wrong one day.' },
-    { q: 'What does "seems to be stingy" have to do in the memory?', options: ['It helps with offers', 'It\'s an event', 'Nothing. It\'s a guess about a person'], answer: 2, explain: 'Would you want to read that about yourself?' }
+    { q: 'What does "seems to be stingy" have to do in the memory?', options: ['It helps with offers: then Pip knows straight away which prices to begin with', 'It\'s an event', 'Nothing. It\'s a guess about a person'], answer: 2, explain: 'Would you want to read that about yourself?' }
   ],
   project:
   {

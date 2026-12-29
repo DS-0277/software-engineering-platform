@@ -84,9 +84,9 @@ test("Nothing", lambda: assert_equal(timeline({}), (0, [])))
     }
   ],
   quiz: [
-    { q: 'Four calls run at the same time: 0.6, 0.8, 1.2 and 3 seconds. How long does it take?', options: ['5.6 seconds', 'About 3 seconds', '1.4 seconds'], answer: 1, explain: 'As long as the slowest.' },
-    { q: 'Which improvement is worth nothing here?', options: ['Making the quickest of the four quicker still', 'Making the slowest one quicker', 'Asking for less afterwards'], answer: 0, explain: 'Only the critical path determines the duration.' },
-    { q: 'What do people feel most strongly?', options: ['The total duration to the tenth of a second', 'The number of tokens', 'How long it takes until something happens for the first time'], answer: 2, explain: 'That\'s why streaming is worth it.' }
+    { q: 'Four calls run at the same time: 0.6, 0.8, 1.2 and 3 seconds. How long does it take?', options: ['5.6 seconds, because each one of them has to be finished before the next', 'About 3 seconds', '1.4 seconds'], answer: 1, explain: 'As long as the slowest.' },
+    { q: 'Which improvement is worth nothing here?', options: ['Making the quickest of the four quicker still', 'Making the slowest one quicker', 'Asking for less afterwards, so that the answer is written more quickly'], answer: 0, explain: 'Only the critical path determines the duration.' },
+    { q: 'What do people feel most strongly?', options: ['The total duration from the beginning to the end, to the tenth of a second', 'The number of tokens', 'How long it takes until something happens for the first time'], answer: 2, explain: 'That\'s why streaming is worth it.' }
   ],
   project:
   {

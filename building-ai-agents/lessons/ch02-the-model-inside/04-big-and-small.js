@@ -85,8 +85,8 @@ test("The sorter may fail", lambda: assert_equal(route("hm", broken), ("big", "s
     }
   ],
   quiz: [
-    { q: 'What usually decides the bill of an agent?', options: ['The output', 'The input, because everything is sent again at each step', 'The number of tools'], answer: 1, explain: 'Chapter 7 is about keeping it small.' },
-    { q: '"Small first, big if needed." What do you need for that?', options: ['Two accounts', 'Two agents that talk to each other', 'A check that says whether the small one\'s result is good'], answer: 2, explain: 'Without a check, you\'d keep the small one\'s mistakes.' },
+    { q: 'What usually decides the bill of an agent?', options: ['The output, because long answers take the model more time than short questions', 'The input, because everything is sent again at each step', 'The number of tools'], answer: 1, explain: 'Chapter 7 is about keeping it small.' },
+    { q: '"Small first, big if needed." What do you need for that?', options: ['Two accounts', 'Two agents that talk to each other and agree on which of them should do the job', 'A check that says whether the small one\'s result is good'], answer: 2, explain: 'Without a check, you\'d keep the small one\'s mistakes.' },
     { q: 'When is a good time to begin mixing models?', options: ['When your tests are green with one good model', 'On the first day', 'Never'], answer: 0, explain: 'Then you know what you may lose, and notice when you do.' }
   ],
   project:

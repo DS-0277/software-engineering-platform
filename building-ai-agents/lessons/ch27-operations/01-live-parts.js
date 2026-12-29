@@ -70,9 +70,9 @@ test("Everything's fine", lambda: assert_equal(len(still_works(N2, set())), 7))
     }
   ],
   quiz: [
-    { q: 'Why doesn\'t the front door do the work itself?', options: ['So that it answers at once, and a restart or rush doesn\'t lose anything', 'It isn\'t allowed to', 'Because of the costs'], answer: 0, explain: 'It gives a run number, the worker does the rest.' },
-    { q: 'What does a worker remember between two steps?', options: ['Everything', 'Nothing: it\'s all in the store', 'The last customer'], answer: 1, explain: 'Then any other one can carry on.' },
-    { q: 'The model provider is down. What should still work?', options: ['Nothing, of course', 'The chat', 'Whatever needs no model: form, calendar, looking up a job'], answer: 2, explain: 'Think about it while everything\'s still running.' }
+    { q: 'Why doesn\'t the front door do the work itself?', options: ['So that it answers at once, and a restart or rush doesn\'t lose anything', 'It isn\'t allowed to', 'Because of the costs: a front door that computes is more expensive than a worker'], answer: 0, explain: 'It gives a run number, the worker does the rest.' },
+    { q: 'What does a worker remember between two steps?', options: ['Everything that has happened since it was started, until it\'s switched off', 'Nothing: it\'s all in the store', 'The last customer'], answer: 1, explain: 'Then any other one can carry on.' },
+    { q: 'The model provider is down. What should still work?', options: ['Nothing, of course', 'The chat, because the model has already learned the most frequent answers', 'Whatever needs no model: form, calendar, looking up a job'], answer: 2, explain: 'Think about it while everything\'s still running.' }
   ],
   project:
   {

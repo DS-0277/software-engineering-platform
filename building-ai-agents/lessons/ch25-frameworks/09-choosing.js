@@ -65,9 +65,9 @@ test("Nobody left", lambda: assert_equal(choose(O2, {"lang": "java"}, {"x": 1}),
     }
   ],
   quiz: [
-    { q: 'What says more than any comparison table?', options: ['A small trial with your own test tasks', 'The number of stars on GitHub', 'The name of the company'], answer: 0, explain: 'One day each, the same task.' },
-    { q: 'A passes 17, B 18 out of 20. What do you decide by?', options: ['B, it\'s better', 'By other things: this difference is chance', 'Neither, both are bad'], answer: 1, explain: 'Days, lines and sight differ more.' },
-    { q: 'What do you keep outside the framework, so that you can change?', options: ['Only the logo', 'Everything that\'s difficult', 'Tools as plain functions, rules as text, test tasks, one thin layer'], answer: 2, explain: 'Then a change takes days, not months.' }
+    { q: 'What says more than any comparison table?', options: ['A small trial with your own test tasks', 'The number of stars on GitHub, because thousands of people can\'t be wrong', 'The name of the company'], answer: 0, explain: 'One day each, the same task.' },
+    { q: 'A passes 17, B 18 out of 20. What do you decide by?', options: ['B, because it\'s better: one task more is one task more, whichever way you look at it', 'By other things: this difference is chance', 'Neither, both are bad'], answer: 1, explain: 'Days, lines and sight differ more.' },
+    { q: 'What do you keep outside the framework, so that you can change?', options: ['Only the logo', 'Everything that\'s difficult, because frameworks can only do the simple things', 'Tools as plain functions, rules as text, test tasks, one thin layer'], answer: 2, explain: 'Then a change takes days, not months.' }
   ],
   project:
   {

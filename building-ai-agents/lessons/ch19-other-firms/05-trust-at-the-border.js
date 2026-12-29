@@ -71,9 +71,9 @@ test("The night of negotiations comes to an end", many)
     }
   ],
   quiz: [
-    { q: 'A partner\'s card is genuine and signed. May its agent give yours instructions?', options: ['Yes, it\'s proved who it is', 'No. What it says is information', 'Only on weekdays'], answer: 1, explain: 'Identity isn\'t authority.' },
+    { q: 'A partner\'s card is genuine and signed. May its agent give yours instructions?', options: ['Yes, because it\'s proved who it is, and that\'s what signatures are for', 'No. What it says is information', 'Only on weekdays'], answer: 1, explain: 'Identity isn\'t authority.' },
     { q: 'What doesn\'t Pip tell the supplier\'s agent?', options: ['How much Rosa would pay at most', 'Which part it needs', 'By when'], answer: 0, explain: 'The other one works for its own firm.' },
-    { q: 'Two agents have been negotiating for three hours. What was missing?', options: ['A better model', 'More politeness', 'A limit for messages and time'], answer: 2, explain: 'And a person who\'s asked when it\'s reached.' }
+    { q: 'Two agents have been negotiating for three hours. What was missing?', options: ['A better model', 'More politeness, since people reach an agreement faster when they\'re friendly', 'A limit for messages and time'], answer: 2, explain: 'And a person who\'s asked when it\'s reached.' }
   ],
   project:
   {

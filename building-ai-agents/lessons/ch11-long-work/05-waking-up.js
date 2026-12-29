@@ -82,9 +82,9 @@ test("Two people don't mix", lambda: assert_equal(bundle([V(1, "a", "x", 0), V(2
     }
   ],
   quiz: [
-    { q: 'A parcel is scanned, and the signal arrives twice. What prevents two messages to Amara?', options: ['Luck', 'Every event has a number, and one that\'s been seen is thrown away', 'A better model'], answer: 1, explain: '"At least once" also means: sometimes twice.' },
-    { q: 'Why only one run at a time per customer?', options: ['Two at once could book or write twice', 'Customers don\'t like it', 'It\'s cheaper'], answer: 0, explain: 'Different customers may run side by side.' },
-    { q: 'The report is due at 18:00, the computer was off until 20:00. What\'s right?', options: ['Always catch up', 'Always skip', 'It depends on the job, but it has to be decided beforehand'], answer: 2, explain: 'A daily report is still useful at 20:00, a rain warning isn\'t.' }
+    { q: 'A parcel is scanned, and the signal arrives twice. What prevents two messages to Amara?', options: ['Luck', 'Every event has a number, and one that\'s been seen is thrown away', 'A better model, which notices that it has just written the same message before'], answer: 1, explain: '"At least once" also means: sometimes twice.' },
+    { q: 'Why only one run at a time per customer?', options: ['Two at once could book or write twice', 'Customers don\'t like it when two answers arrive shortly after one another', 'It\'s cheaper'], answer: 0, explain: 'Different customers may run side by side.' },
+    { q: 'The report is due at 18:00, the computer was off until 20:00. What\'s right?', options: ['Always catch up on everything that was missed, in the order in which it was planned', 'Always skip', 'It depends on the job, but it has to be decided beforehand'], answer: 2, explain: 'A daily report is still useful at 20:00, a rain warning isn\'t.' }
   ],
   project:
   {

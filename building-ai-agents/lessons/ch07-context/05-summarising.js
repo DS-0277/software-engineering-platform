@@ -70,7 +70,7 @@ test("Each only once", lambda: assert_equal(missing("$5 and $5", ""), ["$5"]))
     }
   ],
   quiz: [
-    { q: 'What gets lost first in a free summary?', options: ['Exact values and limits', 'The general topic', 'The names of the tools'], answer: 0, explain: '"Price-conscious" instead of "at most $60".' },
+    { q: 'What gets lost first in a free summary?', options: ['Exact values and limits', 'The general topic of the conversation, because nobody says it out loud', 'The names of the tools'], answer: 0, explain: '"Price-conscious" instead of "at most $60".' },
     { q: 'How do you test a summary?', options: ['You ask whether it\'s good', 'You ask questions about the conversation that it has to answer by itself', 'You count its words'], answer: 1, explain: 'A nice text can still be useless.' },
     { q: 'What happens to the original after summarising?', options: ['It\'s deleted', 'The provider keeps it', 'You keep it, and a tool can look things up in it'], answer: 2, explain: 'The summary is only for the model.' }
   ],

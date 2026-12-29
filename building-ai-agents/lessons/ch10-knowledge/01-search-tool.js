@@ -91,8 +91,8 @@ test("Nothing there", lambda: assert_equal(search_habits([]), {"missed": 0, "was
   ],
   quiz: [
     { q: 'What\'s the difference when search is a tool?', options: ['It finds more', 'The model decides whether, what and how often it searches', 'It costs nothing'], answer: 1, explain: 'More freedom, more requests.' },
-    { q: 'When is the classic way better?', options: ['Many short questions that stand alone', 'Never', 'For long research'], answer: 0, explain: 'One search, one answer, predictable costs.' },
-    { q: '"Workshops usually give 12 months." Which mistake is this?', options: ['Searched too often', 'The search is broken', 'Answered without searching, because the model thought it knew'], answer: 2, explain: 'The description should name exactly this case.' }
+    { q: 'When is the classic way better?', options: ['Many short questions that stand alone', 'Never', 'For long research with many questions, where each answer leads to the next one'], answer: 0, explain: 'One search, one answer, predictable costs.' },
+    { q: '"Workshops usually give 12 months." Which mistake is this?', options: ['It searched too often and in the end took the average of all the results', 'The search is broken', 'Answered without searching, because the model thought it knew'], answer: 2, explain: 'The description should name exactly this case.' }
   ],
   project:
   {

@@ -96,8 +96,8 @@ test("Nothing passes", lambda: assert_equal(choose(["x", "x"], lambda r: False),
     }
   ],
   quiz: [
-    { q: 'What does a majority remove?', options: ['All mistakes', 'Accidental ones. Not those that all of them make for the same reason', 'The costs'], answer: 1, explain: 'Unanimous can still be wrong.' },
-    { q: 'What\'s the best way to choose from several tries?', options: ['A check that a program can carry out', 'The nicest text', 'Always the first one'], answer: 0, explain: 'If there\'s none: majority for facts, a judge for texts.' },
+    { q: 'What does a majority remove?', options: ['All mistakes, as long as you take an odd number of tries and count correctly', 'Accidental ones. Not those that all of them make for the same reason', 'The costs'], answer: 1, explain: 'Unanimous can still be wrong.' },
+    { q: 'What\'s the best way to choose from several tries?', options: ['A check that a program can carry out', 'The text that reads the best, because care shows in the way something\'s written', 'Always the first one'], answer: 0, explain: 'If there\'s none: majority for facts, a judge for texts.' },
     { q: 'Five tries, one booking. How?', options: ['Hope for the best', 'Cancel four afterwards', 'Each try only makes a proposal, and one is carried out'], answer: 2, explain: 'What has an effect happens exactly once.' }
   ],
   project:

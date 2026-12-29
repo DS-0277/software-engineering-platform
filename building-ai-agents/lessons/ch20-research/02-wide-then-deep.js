@@ -83,9 +83,9 @@ test("They only quote each other", lambda: assert_equal(origins(L, "a"), []))
     }
   ],
   quiz: [
-    { q: 'How do you begin searching?', options: ['With one long, precise query', 'With several short ones, and only look over the results', 'With the first result'], answer: 1, explain: 'First wide, then deep.' },
+    { q: 'How do you begin searching?', options: ['With one long and precise query that contains everything you want to know', 'With several short ones, and only look over the results', 'With the first result'], answer: 1, explain: 'First wide, then deep.' },
     { q: 'Two pages say "three times as long". One of them quotes the other. How many sources are those?', options: ['One', 'Two', 'Three'], answer: 0, explain: 'Go to where the trail ends.' },
-    { q: 'Why isn\'t a page simply left in the context after reading?', options: ['Because of copyright', 'It would be impolite', 'Three lines of notes with the source are enough, and there\'s room for the next page'], answer: 2, explain: 'Lesson 7.4, clearing results.' }
+    { q: 'Why isn\'t a page simply left in the context after reading?', options: ['Because of copyright: pages may be read, but may not be kept', 'It would be impolite', 'Three lines of notes with the source are enough, and there\'s room for the next page'], answer: 2, explain: 'Lesson 7.4, clearing results.' }
   ],
   project:
   {

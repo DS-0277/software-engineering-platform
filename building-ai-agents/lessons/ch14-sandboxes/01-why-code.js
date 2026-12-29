@@ -89,9 +89,9 @@ test("The data stay as they were", clean)
     }
   ],
   quiz: [
-    { q: 'Why does a program help with 400 receipts?', options: ['It\'s more beautiful', 'It calculates correctly, and only the result gets into the context', 'Models like programs'], answer: 1, explain: 'Reading costs tokens, and adding up in your head goes wrong.' },
-    { q: 'When isn\'t <code>run_code</code> the right tool?', options: ['When calculating', 'With files', 'When a fixed, checked tool already does exactly that'], answer: 2, explain: '<code>book_repair</code> knows the rules, a program written a second ago doesn\'t.' },
-    { q: 'What\'s the problem with <code>exec</code> in your own program?', options: ['The code may do everything that your program may do', 'It\'s slow', 'It can\'t print anything'], answer: 0, explain: 'It\'s a tool without walls.' }
+    { q: 'Why does a program help with 400 receipts?', options: ['It\'s more beautiful', 'It calculates correctly, and only the result gets into the context', 'Models like programs better than tables, so they take more trouble with them'], answer: 1, explain: 'Reading costs tokens, and adding up in your head goes wrong.' },
+    { q: 'When isn\'t <code>run_code</code> the right tool?', options: ['When calculating', 'When there are files in the job, because programs mustn\'t touch any files', 'When a fixed, checked tool already does exactly that'], answer: 2, explain: '<code>book_repair</code> knows the rules, a program written a second ago doesn\'t.' },
+    { q: 'What\'s the problem with <code>exec</code> in your own program?', options: ['The code may do everything that your program may do', 'It\'s slow', 'It can\'t print anything, so nobody gets to see the result of the calculation'], answer: 0, explain: 'It\'s a tool without walls.' }
   ],
   project:
   {

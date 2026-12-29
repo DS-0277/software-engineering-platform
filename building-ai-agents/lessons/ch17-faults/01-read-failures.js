@@ -66,8 +66,8 @@ test("Nothing wrong", lambda: assert_equal(first_wrong(S, []), None))
   ],
   quiz: [
     { q: 'The success rate falls to 71%. What do you do first?', options: ['Get a bigger model', 'Read ten failed runs', 'Rewrite all the rules'], answer: 1, explain: 'Otherwise you\'re treating something you haven\'t seen.' },
-    { q: 'Which step in a run do you look for?', options: ['The first wrong one', 'The last one', 'The longest one'], answer: 0, explain: 'What follows is usually only a consequence.' },
-    { q: '"How could it be so stupid?" What helps against that?', options: ['Another model', 'Capital letters in the rules', 'Reading only what was in its context up to that line'], answer: 2, explain: 'Often the information was missing or contradictory.' }
+    { q: 'Which step in a run do you look for?', options: ['The first wrong one', 'The last one', 'The longest one, because that\'s where the model had the most trouble'], answer: 0, explain: 'What follows is usually only a consequence.' },
+    { q: '"How could it be so stupid?" What helps against that?', options: ['Another model', 'Writing the rule that it broke in capital letters at the top of the instructions', 'Reading only what was in its context up to that line'], answer: 2, explain: 'Often the information was missing or contradictory.' }
   ],
   project:
   {

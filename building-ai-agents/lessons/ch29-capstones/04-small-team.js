@@ -52,9 +52,9 @@ for name in ("Noor Haddad", "Felix Brandt", "Amara Obi"):
     }
   ],
   quiz: [
-    { q: 'Why does the failed job get the reason along with it?', options: ['Without the reason, the helper tries the same thing again and probably makes the same mistake', 'So that it feels sorry', 'Because the budget demands it'], answer: 0, explain: 'A second attempt without new information is a coin toss.' },
-    { q: 'Why does the lead stop before the budget is used up, and not after?', options: ['Because of rounding', 'The next run could go beyond it, and money that\'s been spent can\'t be fetched back', 'Because half a run is cheaper'], answer: 1, explain: 'It reckons with the most expensive run so far. That\'s cautious, and it\'s meant to be.' },
-    { q: 'What should Rosa see at the end if two of five jobs are still open?', options: ['Only the three that are finished', '"Error"', 'The three finished ones, and the two open ones with the reason'], answer: 2, explain: 'A list that conceals gaps is more dangerous than one that shows them.' }
+    { q: 'Why does the failed job get the reason along with it?', options: ['Without the reason, the helper tries the same thing again and probably makes the same mistake', 'So that it feels sorry', 'Because the budget demands that each attempt costs more than the one before'], answer: 0, explain: 'A second attempt without new information is a coin toss.' },
+    { q: 'Why does the lead stop before the budget is used up, and not after?', options: ['Because of rounding', 'The next run could go beyond it, and money that\'s been spent can\'t be fetched back', 'Because half a run is cheaper than a whole one, and mostly just as good'], answer: 1, explain: 'It reckons with the most expensive run so far. That\'s cautious, and it\'s meant to be.' },
+    { q: 'What should Rosa see at the end if two of five jobs are still open?', options: ['Only the three that are finished, so that the list doesn\'t look incomplete', '"Error"', 'The three finished ones, and the two open ones with the reason'], answer: 2, explain: 'A list that conceals gaps is more dangerous than one that shows them.' }
   ],
   project:
   {

@@ -89,9 +89,9 @@ test("Nothing fits", lambda: assert_equal(recall(D, "C-1", ["saddle"], "2027-01-
     }
   ],
   quiz: [
-    { q: 'Which filter always comes first?', options: ['About whom it is, set by the code', 'The meaning', 'The length'], answer: 0, explain: 'Otherwise a stranger\'s memory gets into the conversation.' },
-    { q: 'When don\'t you need a search by meaning?', options: ['Never', 'When one person only has a few entries: then give all of them to the model', 'When the texts are long'], answer: 1, explain: 'The simplest thing that works.' },
-    { q: 'Why shouldn\'t the model choose the customer\'s id for the search?', options: ['It can\'t write ids', 'That would be slow', 'Because somebody could talk it into using a different one'], answer: 2, explain: 'The code knows who\'s signed in.' }
+    { q: 'Which filter always comes first?', options: ['About whom it is, set by the code', 'The meaning, because the best matches should be at the top of the list', 'The length'], answer: 0, explain: 'Otherwise a stranger\'s memory gets into the conversation.' },
+    { q: 'When don\'t you need a search by meaning?', options: ['Never', 'When one person only has a few entries: then give all of them to the model', 'When the texts are long, because then ordinary words are enough to find them'], answer: 1, explain: 'The simplest thing that works.' },
+    { q: 'Why shouldn\'t the model choose the customer\'s id for the search?', options: ['It can\'t write ids reliably, because it mixes up long rows of digits', 'That would be slow', 'Because somebody could talk it into using a different one'], answer: 2, explain: 'The code knows who\'s signed in.' }
   ],
   project:
   {

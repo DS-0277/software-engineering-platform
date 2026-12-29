@@ -68,7 +68,7 @@ test("Copied doesn't count", lambda: assert_equal((summary([C(9000, 0), C(5000)]
     }
   ],
   quiz: [
-    { q: 'Lab: 5,100 km. Forum: 2,900 km. What goes into the report?', options: ['4,000 km', 'Only the lab', 'Both, with the reason for the difference: dry road, and winter with salt'], answer: 2, explain: 'Often the contradiction is the most interesting part.' },
+    { q: 'Lab: 5,100 km. Forum: 2,900 km. What goes into the report?', options: ['4,000 km', 'Only the lab\'s number, because it was measured under the best conditions', 'Both, with the reason for the difference: dry road, and winter with salt'], answer: 2, explain: 'Often the contradiction is the most interesting part.' },
     { q: 'A maker says its product lasts three times as long. How do you treat that?', options: ['As a claim, until somebody without an interest has measured it', 'As a lie', 'As a proof'], answer: 0, explain: 'Interest doesn\'t make it wrong, but it isn\'t a proof either.' },
     { q: 'When does an old source still count?', options: ['Never', 'When what it says doesn\'t age', 'Always'], answer: 1, explain: 'The rules of physics don\'t, prices and products do.' }
   ],

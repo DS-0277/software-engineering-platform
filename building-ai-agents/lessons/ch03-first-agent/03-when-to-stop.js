@@ -70,8 +70,8 @@ test("The loop is named first", lambda: assert_equal(why_stop(12, 1, 500, [a, a,
     }
   ],
   quiz: [
-    { q: 'Which run is the most dangerous one?', options: ['One that stops at the limit', 'One that asks a person', 'One that fails and says it\'s finished'], answer: 2, explain: 'Nobody looks for a mistake where "done" is written.' },
-    { q: 'Why isn\'t a limit on steps enough?', options: ['Three huge steps can cost more than twenty small ones', 'Steps can\'t be counted', 'Models don\'t have steps'], answer: 0, explain: 'Each limit catches a different kind of trouble.' },
+    { q: 'Which run is the most dangerous one?', options: ['One that stops at the limit', 'One that asks a person at every second step and so needs a whole morning', 'One that fails and says it\'s finished'], answer: 2, explain: 'Nobody looks for a mistake where "done" is written.' },
+    { q: 'Why isn\'t a limit on steps enough?', options: ['Three huge steps can cost more than twenty small ones', 'Steps can\'t be counted reliably, since the model decides on its own what a step is', 'Models don\'t have steps'], answer: 0, explain: 'Each limit catches a different kind of trouble.' },
     { q: 'Pip writes "You\'re booked". How do you know that it\'s true?', options: ['By asking it again', 'By looking into the calendar', 'By the friendly tone'], answer: 1, explain: 'Look at the state, not at the text.' }
   ],
   project:

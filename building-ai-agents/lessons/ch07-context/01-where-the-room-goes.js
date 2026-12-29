@@ -79,9 +79,9 @@ test("It fits", lambda: assert_equal(budget({"a": 10, "b": 30}, 100, 0.25), {"us
     }
   ],
   quiz: [
-    { q: 'Why save room even if the context is far from full?', options: ['Because the provider demands it', 'Every step costs money and time for everything, and important lines get lost in the crowd', 'So that the answers get longer'], answer: 1, explain: 'Attention gets worse long before the shelf is full.' },
+    { q: 'Why save room even if the context is far from full?', options: ['Because the provider demands that a part of the context stays empty at all times for its own use', 'Every step costs money and time for everything, and important lines get lost in the crowd', 'So that the answers get longer'], answer: 1, explain: 'Attention gets worse long before the shelf is full.' },
     { q: 'What takes up the most room in most real agents?', options: ['The results of tools', 'The rules', 'The questions of the users'], answer: 0, explain: 'Measure it before you save anywhere.' },
-    { q: 'Something isn\'t in the context. What does the model know about it?', options: ['It remembers it from last time', 'It looks it up by itself', 'Nothing, except what it learned in training'], answer: 2, explain: 'There\'s no second place.' }
+    { q: 'Something isn\'t in the context. What does the model know about it?', options: ['It remembers it from last time', 'It looks it up by itself before it answers, as long as the question is clear enough', 'Nothing, except what it learned in training'], answer: 2, explain: 'There\'s no second place.' }
   ],
   project:
   {

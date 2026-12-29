@@ -73,8 +73,8 @@ test("A dot is a dot", lambda: assert_equal(match("workshop://a.b", "workshop://
     }
   ],
   quiz: [
-    { q: 'Who decides that a resource is read?', options: ['The model', 'The program or the person', 'The server'], answer: 1, explain: 'With tools, it\'s the model. That\'s the main difference.' },
-    { q: 'A tool brings a small screen. What must it still give back?', options: ['A text that\'s useful without the screen', 'Nothing', '"[screen shown]"'], answer: 0, explain: 'The model reads the text, and many clients show no screens.' },
+    { q: 'Who decides that a resource is read?', options: ['The model, as soon as it thinks that it could be useful for the answer', 'The program or the person', 'The server'], answer: 1, explain: 'With tools, it\'s the model. That\'s the main difference.' },
+    { q: 'A tool brings a small screen. What must it still give back?', options: ['A text that\'s useful without the screen', 'Nothing', 'Only "[screen shown]", because the person can see everything else anyway'], answer: 0, explain: 'The model reads the text, and many clients show no screens.' },
     { q: 'What\'s a prompt in MCP?', options: ['The rules of the agent', 'An error message', 'A prepared request that a person chooses'], answer: 2, explain: 'Like a menu entry with gaps.' }
   ],
   project:

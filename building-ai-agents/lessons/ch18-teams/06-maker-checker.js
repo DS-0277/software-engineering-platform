@@ -83,8 +83,8 @@ test("Going round in circles", lambda: assert_equal(make_and_check(lambda n: "sa
   ],
   quiz: [
     { q: 'What shouldn\'t the checker see?', options: ['The maker\'s reasons', 'The task', 'The result'], answer: 0, explain: 'Otherwise it lets itself be convinced instead of checking.' },
-    { q: 'The checker is still finding something in round 7. What was missing?', options: ['A stronger maker', 'A limit, and a distinction between serious and taste', 'A second checker'], answer: 1, explain: 'Whoever\'s told to find something always does.' },
-    { q: 'Which check needs no second model?', options: ['Whether the tone fits', 'Whether an answer can be misunderstood', 'Whether the price in the text matches the price list'], answer: 2, explain: 'What code can check, code checks.' }
+    { q: 'The checker is still finding something in round 7. What was missing?', options: ['A stronger maker', 'A limit, and a distinction between serious and taste', 'A second checker who decides in case the first two can\'t agree with each other'], answer: 1, explain: 'Whoever\'s told to find something always does.' },
+    { q: 'Which check needs no second model?', options: ['Whether the tone fits', 'Whether an answer can be misunderstood by somebody who\'s in a hurry', 'Whether the price in the text matches the price list'], answer: 2, explain: 'What code can check, code checks.' }
   ],
   project:
   {

@@ -58,8 +58,8 @@ test("Nothing in common", lambda: assert_equal(can_use(V("2024-11-05"), V("2026-
     }
   ],
   quiz: [
-    { q: 'What is an MCP server?', options: ['A computer with a model on it', 'A program that offers tools in a form that any MCP client understands', 'A database'], answer: 1, explain: 'The model is on the other side, in the client.' },
-    { q: 'When is a plain function better?', options: ['When exactly one agent uses it, in the same program', 'When it has more than one input', 'Never'], answer: 0, explain: 'Every server has to run, be updated and be protected.' },
+    { q: 'What is an MCP server?', options: ['A computer with a model on it that answers the questions of several programs', 'A program that offers tools in a form that any MCP client understands', 'A database'], answer: 1, explain: 'The model is on the other side, in the client.' },
+    { q: 'When is a plain function better?', options: ['When exactly one agent uses it, in the same program', 'When it has more than one input, because MCP only knows tools with a single one', 'Never'], answer: 0, explain: 'Every server has to run, be updated and be protected.' },
     { q: 'Why should the tools be ordinary functions first?', options: ['MCP can\'t do classes', 'That\'s faster', 'You can test them without a server, and put the thin layer on top later'], answer: 2, explain: 'Then the server contains almost nothing that can break.' }
   ],
   project:

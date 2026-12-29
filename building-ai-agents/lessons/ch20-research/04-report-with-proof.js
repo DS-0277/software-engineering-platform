@@ -66,7 +66,7 @@ test("Only the used ones", lambda: assert_true("[2]" not in finish([("A.", ["lab
   ],
   quiz: [
     { q: 'What\'s at the top of a report?', options: ['How you searched', 'The answer', 'The list of sources'], answer: 1, explain: 'Whoever only reads two sentences should have the most important thing.' },
-    { q: 'How do you prevent invented facts in the text?', options: ['First collect notes with sources, then write only from these, then check each number', 'With the rule "do not make anything up"', 'With a shorter text'], answer: 0, explain: 'The rule helps. The order helps more.' },
+    { q: 'How do you prevent invented facts in the text?', options: ['First collect notes with sources, then write only from these, then check each number', 'With the rule "Do not make anything up" at the beginning and at the end', 'With a shorter text'], answer: 0, explain: 'The rule helps. The order helps more.' },
     { q: 'You haven\'t found anything about cargo bikes. What do you write?', options: ['Nothing', 'That it certainly works there as well', '"Nothing found about cargo bikes"'], answer: 2, explain: 'A gap you know about is valuable. One you hide is dangerous.' }
   ],
   project:

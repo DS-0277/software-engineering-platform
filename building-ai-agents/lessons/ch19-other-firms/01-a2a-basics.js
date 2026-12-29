@@ -72,8 +72,8 @@ test("Neither one", lambda: assert_equal((P(False, True, False, False), P(False,
   ],
   quiz: [
     { q: 'How do MCP and A2A differ?', options: ['With MCP, an agent uses a tool. With A2A, it gives another agent a job', 'A2A is the new name of MCP', 'MCP is only for Python'], answer: 0, explain: 'They complement each other.' },
-    { q: 'Your lead calls a helper in the same program. What do you need?', options: ['A2A', 'MCP', 'A function'], answer: 2, explain: 'Standards are for borders between systems.' },
-    { q: 'What does A2A guarantee?', options: ['That the other agent is honest', 'Only that both speak the same language', 'The best price'], answer: 1, explain: 'Trust is another matter.' }
+    { q: 'Your lead calls a helper in the same program. What do you need?', options: ['A2A, because every conversation between two agents goes through this protocol', 'MCP', 'A function'], answer: 2, explain: 'Standards are for borders between systems.' },
+    { q: 'What does A2A guarantee?', options: ['That the other agent is honest, because dishonest ones aren\'t let in', 'Only that both speak the same language', 'The best price'], answer: 1, explain: 'Trust is another matter.' }
   ],
   project:
   {

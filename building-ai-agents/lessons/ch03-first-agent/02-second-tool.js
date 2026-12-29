@@ -109,8 +109,8 @@ test("The input is described, and is a whole number", lambda: assert_equal((loan
     }
   ],
   quiz: [
-    { q: 'By what does a model choose a tool?', options: ['By name, description and inputs', 'By reading the code', 'By the order in the list'], answer: 0, explain: 'That\'s why the description is a piece of work of its own.' },
-    { q: 'What belongs in a good description?', options: ['How it was programmed', 'What it does, when to use it, and what comes back', 'As many words as possible'], answer: 1, explain: 'And what it\'s <i>not</i> for, if there\'s a tool that looks similar.' },
+    { q: 'By what does a model choose a tool?', options: ['By name, description and inputs', 'By reading the code of the functions and estimating which one is the quickest', 'By the order in the list'], answer: 0, explain: 'That\'s why the description is a piece of work of its own.' },
+    { q: 'What belongs in a good description?', options: ['How it was programmed', 'What it does, when to use it, and what comes back', 'As many words as possible, so that every conceivable question about it is answered'], answer: 1, explain: 'And what it\'s <i>not</i> for, if there\'s a tool that looks similar.' },
     { q: 'What does <code>@tool</code> do here?', options: ['It runs the function at once', 'It makes the function faster', 'It reads name, text and inputs, and builds the description for the model from them'], answer: 2, explain: 'The function itself stays an ordinary function that you can test.' }
   ],
   project:

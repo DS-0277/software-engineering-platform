@@ -77,8 +77,8 @@ test("Looking for a fault", lambda: assert_equal(needs_plan({"steps": 20, "known
     }
   ],
   quiz: [
-    { q: 'When is a plan worth it?', options: ['Always, it can\'t do any harm', 'With many steps, a fixed order, or when somebody should agree first', 'Only for programming'], answer: 1, explain: 'For two lookups, it\'s only a third step.' },
-    { q: 'Why is a plan of little use when looking for a fault?', options: ['After the first finding, it\'s out of date', 'Models can\'t look for faults', 'It would be too long'], answer: 0, explain: 'Here, notes about what\'s been ruled out help more.' },
+    { q: 'When is a plan worth it?', options: ['Always, because a plan can\'t do any harm and shows that the agent has understood', 'With many steps, a fixed order, or when somebody should agree first', 'Only for programming'], answer: 1, explain: 'For two lookups, it\'s only a third step.' },
+    { q: 'Why is a plan of little use when looking for a fault?', options: ['After the first finding, it\'s out of date', 'Models can\'t look for faults', 'It would be too long, since every possible cause needs a line of its own'], answer: 0, explain: 'Here, notes about what\'s been ruled out help more.' },
     { q: 'What\'s the danger of a plan?', options: ['It costs nothing', 'It\'s always too short', 'The agent holds on to it although something has changed'], answer: 2, explain: 'So it needs permission to change it.' }
   ],
   project:

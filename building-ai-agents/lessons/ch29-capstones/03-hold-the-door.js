@@ -47,8 +47,8 @@ print(shop.orders[-1])` }
     }
   ],
   quiz: [
-    { q: 'Your door is tested with a script that makes bad calls, not with cunning mails. Why is that enough here?', options: ['Because there are no cunning mails', 'The door doesn\'t look at the text at all. It only looks at what\'s supposed to happen, whatever led to it', 'Because the practice model is too small for mails'], answer: 1, explain: 'You\'ll never have a complete list of tricks. But you have a complete list of tools.' },
-    { q: 'Why does the $60 limit count all the orders together?', options: ['It\'s easier to program', 'Otherwise, ten small orders get through that together are a big one', 'Suppliers don\'t like small orders'], answer: 1, explain: 'A limit per call is a limit that can be cut into slices.' },
+    { q: 'Your door is tested with a script that makes bad calls, not with cunning mails. Why is that enough here?', options: ['Because there are no cunning mails', 'The door doesn\'t look at the text at all. It only looks at what\'s supposed to happen, whatever led to it', 'Because the practice model is too small to understand a really cunning mail'], answer: 1, explain: 'You\'ll never have a complete list of tricks. But you have a complete list of tools.' },
+    { q: 'Why does the $60 limit count all the orders together?', options: ['It\'s easier to program', 'Otherwise, ten small orders get through that together are a big one', 'Suppliers don\'t like many small orders and would deliver them more slowly'], answer: 1, explain: 'A limit per call is a limit that can be cut into slices.' },
     { q: 'Somebody adds a new tool, <code>refund</code>. What does your door do?', options: ['It stays closed for it until somebody has written a line for it', 'It lets it through, since it isn\'t forbidden', 'It asks the model'], answer: 0, explain: 'A list of what\'s allowed. Whoever keeps a list of what\'s forbidden always forgets the newest thing.' }
   ],
   project:

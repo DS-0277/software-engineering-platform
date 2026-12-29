@@ -67,7 +67,7 @@ print("different routes:", len(seen))` }
     }
   ],
   quiz: [
-    { q: 'Why isn\'t it a good idea to prescribe the exact order of the calls?', options: ['It\'s too much to type', 'A better agent finds another good way, and fails', 'The order\'s secret'], answer: 1, explain: 'Judge what\'s true at the end.' },
+    { q: 'Why isn\'t it a good idea to prescribe the exact order of the calls?', options: ['It\'s too much to type, and with each new tool, everything has to be changed', 'A better agent finds another good way, and fails', 'The order\'s secret'], answer: 1, explain: 'Judge what\'s true at the end.' },
     { q: 'When does the route count?', options: ['When something forbidden happened on the way, or it was far too expensive', 'Always', 'Never'], answer: 0, explain: 'Then check exactly this one point.' },
     { q: '"Your appointment is booked!" says Pip. Passed?', options: ['Yes, it says so', 'Yes, if it sounds friendly', 'Only if there\'s exactly one right booking in the calendar'], answer: 2, explain: 'A claim isn\'t a result.' }
   ],

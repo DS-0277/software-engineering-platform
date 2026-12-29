@@ -90,7 +90,7 @@ test("Nothing to do", lambda: assert_equal(rounds([], W), []))
   quiz: [
     { q: 'How long do three lookups of 0.3, 0.5 and 0.2 seconds take at the same time?', options: ['About 0.5 seconds', '1.0 seconds', '0.2 seconds'], answer: 0, explain: 'As long as the slowest one.' },
     { q: 'Two bookings for the same slot run at the same time. What can happen?', options: ['The second one waits by itself', 'Both see "free", and both book', 'Nothing'], answer: 1, explain: 'That\'s why writing calls get a round to themselves, and the calendar checks once more.' },
-    { q: 'One of three calls fails. What does the model get?', options: ['Only the error', 'Nothing, everything is repeated', 'All three results, one of them as an error'], answer: 2, explain: 'Two thirds of the work were good, after all.' }
+    { q: 'One of three calls fails. What does the model get?', options: ['Only the error', 'Nothing at all: your code repeats all three until every one of them has worked', 'All three results, one of them as an error'], answer: 2, explain: 'Two thirds of the work were good, after all.' }
   ],
   project:
   {

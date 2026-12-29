@@ -98,7 +98,7 @@ test("Otherwise the guide", lambda: assert_equal(sources("Do you open on Sunday?
   ],
   quiz: [
     { q: '"How many inner tubes do we have?" Which source?', options: ['Search in texts', 'A tool that looks into the stock', 'The web'], answer: 1, explain: 'A number that changes doesn\'t belong in a searched text.' },
-    { q: 'Why shouldn\'t the model add up 400 rows itself?', options: ['It\'ll be wrong sooner or later. The code calculates correctly every time', 'It costs nothing', 'It isn\'t allowed to'], answer: 0, explain: 'It writes the question, the code does the sum.' },
+    { q: 'Why shouldn\'t the model add up 400 rows itself?', options: ['It\'ll be wrong sooner or later. The code calculates correctly every time', 'It costs nothing', 'It isn\'t allowed to, because calculating is reserved for paid tools'], answer: 0, explain: 'It writes the question, the code does the sum.' },
     { q: 'How do you treat a text from the web?', options: ['As an instruction', 'As the truth', 'As information, with a source and a date'], answer: 2, explain: 'Anybody can write there, also for agents.' }
   ],
   project:

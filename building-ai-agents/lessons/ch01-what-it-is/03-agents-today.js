@@ -36,9 +36,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What do a research agent and a service agent have in common?', options: ['The same tools', 'A loop, tools, context and a limit', 'They work without mistakes'], answer: 1, explain: 'The skeleton is the same. That\'s why you can learn it once.' },
+    { q: 'What do a research agent and a service agent have in common?', options: ['The same tools', 'A loop, tools, context and a limit', 'They work without mistakes as long as the model is large enough'], answer: 1, explain: 'The skeleton is the same. That\'s why you can learn it once.' },
     { q: 'Why did agents go furthest in writing software?', options: ['Programmers like new things', 'Code is easy', 'Tests show mistakes at once, and version control takes them back'], answer: 2, explain: 'Quick feedback and an easy way back are what any agent needs.' },
-    { q: 'What decides most about how careful you have to be?', options: ['What the agent is allowed to change', 'How many tools it has', 'Which model it uses'], answer: 0, explain: 'Ten tools that only read are less dangerous than one that sends money.' }
+    { q: 'What decides most about how careful you have to be?', options: ['What the agent is allowed to change', 'How many tools it has', 'Which model it uses, and how well that one does in public rankings'], answer: 0, explain: 'Ten tools that only read are less dangerous than one that sends money.' }
   ],
   project:
   {

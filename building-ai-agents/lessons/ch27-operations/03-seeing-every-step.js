@@ -89,9 +89,9 @@ test("A lost parent", lambda: assert_equal(outline([P(5, 99, "x", 3), P(1, None,
     }
   ],
   quiz: [
-    { q: 'What\'s a span?', options: ['One action with a beginning and an end, inside a trace', 'A mistake', 'A kind of model'], answer: 0, explain: 'A trace consists of spans inside one another.' },
-    { q: 'Why use the names from OpenTelemetry instead of your own?', options: ['They\'re shorter', 'Many viewers understand them, and you can change the viewer', 'It\'s required by law'], answer: 1, explain: '<code>invoke_agent</code>, <code>chat</code>, <code>execute_tool</code>.' },
-    { q: 'What doesn\'t belong in a trace without further thought?', options: ['The duration', 'The model', 'The texts of the customers'], answer: 2, explain: 'Leave them out, or clean them and delete them soon.' }
+    { q: 'What\'s a span?', options: ['One action with a beginning and an end, inside a trace', 'A mistake', 'A kind of model that\'s especially good at measuring times and costs'], answer: 0, explain: 'A trace consists of spans inside one another.' },
+    { q: 'Why use the names from OpenTelemetry instead of your own?', options: ['They\'re shorter', 'Many viewers understand them, and you can change the viewer', 'It\'s required by law as soon as more than one person uses the agent'], answer: 1, explain: '<code>invoke_agent</code>, <code>chat</code>, <code>execute_tool</code>.' },
+    { q: 'What doesn\'t belong in a trace without further thought?', options: ['The duration of the single steps, because it shows how slow the tools are', 'The model', 'The texts of the customers'], answer: 2, explain: 'Leave them out, or clean them and delete them soon.' }
   ],
   project:
   {

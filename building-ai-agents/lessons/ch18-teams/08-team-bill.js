@@ -58,9 +58,9 @@ test("Worse and dearer", lambda: assert_equal(worth({"rate": 0.9, "cost": 0.1}, 
     }
   ],
   quiz: [
-    { q: 'How many tokens did a team need in Anthropic\'s report, compared with a chat?', options: ['Half', 'About 15 times as many', 'Exactly the same'], answer: 1, explain: 'A single agent: about 4 times.' },
-    { q: 'When can a team even be cheaper than one agent?', options: ['When there\'s a lot to read and one agent would drag it all along with every step', 'Always', 'When everybody\'s polite'], answer: 0, explain: 'Every step sends the whole desk again.' },
-    { q: 'In which order do you build?', options: ['First the team, then simplify', 'First five agents, then the lead', 'First one good agent, then a checker, then helpers if it\'s measured to help'], answer: 2, explain: 'Every additional agent has to earn its place.' }
+    { q: 'How many tokens did a team need in Anthropic\'s report, compared with a chat?', options: ['Half', 'About 15 times as many', 'Exactly the same number, because the work was only shared out differently'], answer: 1, explain: 'A single agent: about 4 times.' },
+    { q: 'When can a team even be cheaper than one agent?', options: ['When there\'s a lot to read and one agent would drag it all along with every step', 'Always', 'When everybody in it uses a smaller model than the single agent would use'], answer: 0, explain: 'Every step sends the whole desk again.' },
+    { q: 'In which order do you build?', options: ['First the whole team, then leave out whatever turns out not to be needed', 'First five agents, then the lead', 'First one good agent, then a checker, then helpers if it\'s measured to help'], answer: 2, explain: 'Every additional agent has to earn its place.' }
   ],
   project:
   {

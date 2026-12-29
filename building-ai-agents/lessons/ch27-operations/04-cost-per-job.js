@@ -69,9 +69,9 @@ test("None finished, none paid", lambda: assert_equal((per_job([R(1, 1, 0, False
     }
   ],
   quiz: [
-    { q: 'What\'s the number that counts?', options: ['Price per call', 'Price per token', 'Everything spent, divided by the jobs that were really finished'], answer: 2, explain: 'Including repeats and people\'s time.' },
+    { q: 'What\'s the number that counts?', options: ['Price per call', 'The price per token, because it\'s the only one that the provider guarantees', 'Everything spent, divided by the jobs that were really finished'], answer: 2, explain: 'Including repeats and people\'s time.' },
     { q: 'A time of day stands in the first line of the rules. What does that do to the cache?', options: ['The beginning is different every time, and the discount\'s gone', 'Nothing', 'It makes it quicker'], answer: 0, explain: 'What changes belongs at the end.' },
-    { q: 'The small model costs a twentieth. Is the agent then cheaper?', options: ['Yes, always', 'Only if it finishes the jobs as well, without more steps and more help', 'No, never'], answer: 1, explain: 'Your tests decide.' }
+    { q: 'The small model costs a twentieth. Is the agent then cheaper?', options: ['Yes, always, because no agent takes twenty times as many steps for one job', 'Only if it finishes the jobs as well, without more steps and more help', 'No, never'], answer: 1, explain: 'Your tests decide.' }
   ],
   project:
   {

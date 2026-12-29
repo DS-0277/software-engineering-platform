@@ -77,8 +77,8 @@ test("Ignores the length of the day", lambda: assert_equal(check(lambda b, d=480
     }
   ],
   quiz: [
-    { q: 'What do you test first?', options: ['Everything that\'s ordinary code: tools, gate, limits, loop', 'The tone', 'The most expensive model'], answer: 0, explain: 'Fast, free, and a clear yes or no.' },
-    { q: 'What\'s a scripted model good for in tests?', options: ['For saving on answers to customers', 'You can produce any silly behaviour on purpose', 'It\'s friendlier'], answer: 1, explain: 'And it does the same thing every time.' },
+    { q: 'What do you test first?', options: ['Everything that\'s ordinary code: tools, gate, limits, loop', 'The tone', 'The most expensive model, because the others will do no better than that one'], answer: 0, explain: 'Fast, free, and a clear yes or no.' },
+    { q: 'What\'s a scripted model good for in tests?', options: ['For saving on answers to customers when there\'s a lot to do in the workshop', 'You can produce any silly behaviour on purpose', 'It\'s friendlier'], answer: 1, explain: 'And it does the same thing every time.' },
     { q: 'What do you check in a tool\'s error case?', options: ['That it doesn\'t happen', 'Only the colour', 'That it\'s noticed, and that the message helps the model along'], answer: 2, explain: 'The message is part of the tool.' }
   ],
   project:

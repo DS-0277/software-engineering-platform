@@ -65,7 +65,7 @@ test("Two pieces aren't a team", lambda: assert_equal(team_or_one(T(parts=2)), "
     }
   ],
   quiz: [
-    { q: 'Which work gets better with a team?', options: ['Several independent pieces that can run at the same time', 'Steps that build on each other', 'Every kind'], answer: 0, explain: 'Can the work be divided? That\'s the question.' },
+    { q: 'Which work gets better with a team?', options: ['Several independent pieces that can run at the same time', 'Steps that build on each other, because then everybody can concentrate on one', 'Every kind'], answer: 0, explain: 'Can the work be divided? That\'s the question.' },
     { q: 'What happens to mistakes in a team without a lead?', options: ['They cancel each other out', 'They\'re passed on and grow', 'Nothing'], answer: 1, explain: '17 times as many in the study, with a lead still 4 times.' },
     { q: 'Which reason for a second agent is a good one?', options: ['It looks more professional', 'Then there are more names', 'The one who reads strange mails shouldn\'t be allowed to order'], answer: 2, explain: 'Separate rights, more room, more time, or fresh eyes.' }
   ],

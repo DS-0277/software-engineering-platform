@@ -60,9 +60,9 @@ test("Your list stays as it was", lambda: (lambda o: (show("?", o), assert_equal
     }
   ],
   quiz: [
-    { q: 'When\'s an empty chat box a good choice?', options: ['If nobody knows beforehand what\'s coming', 'Always, it\'s the most modern', 'If there\'s little space'], answer: 0, explain: 'With fixed details, a form or button is quicker.' },
+    { q: 'When\'s an empty chat box a good choice?', options: ['If nobody knows beforehand what\'s coming', 'Always, because people know it by now and don\'t have to learn anything new', 'If there\'s little space'], answer: 0, explain: 'With fixed details, a form or button is quicker.' },
     { q: 'Pip asks for a time, and three are free. How?', options: ['"Please write the date and time."', 'Three buttons, and "something else"', 'With a calendar of the whole year'], answer: 1, explain: 'And it should still be possible to type.' },
-    { q: 'Rosa has to decide on 40 suggestions a day. Which design fits?', options: ['40 chats', 'An e-mail for each', 'An inbox: suggestion, reason, one click'], answer: 2, explain: 'See Lesson 12.5 as well.' }
+    { q: 'Rosa has to decide on 40 suggestions a day. Which design fits?', options: ['40 chats, one for each, so that Rosa can ask questions about every one of them', 'An e-mail for each', 'An inbox: suggestion, reason, one click'], answer: 2, explain: 'See Lesson 12.5 as well.' }
   ],
   project:
   {

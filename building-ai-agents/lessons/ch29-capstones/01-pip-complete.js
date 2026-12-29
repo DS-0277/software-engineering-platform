@@ -54,8 +54,8 @@ print("The rule is in there. It's a request, not a lock.")` }
   ],
   quiz: [
     { q: 'Why does Pip get the old text on Thursday, instead of only "The chain is here"?', options: ['To save tokens', 'Because it remembers nothing. The text holds everything that Amara wanted: the chain, Friday, 14:00', 'Because Amara has written again'], answer: 1, explain: 'A note has to be understandable for a model that knows nothing about Monday.' },
-    { q: 'The rule "Do not book if the part is missing" is in the instructions. Why a lock as well?', options: ['Because the model can\'t read the rule', 'Rules cost money', 'Because a rule is followed often, and a lock always'], answer: 2, explain: 'You saw the difference in the 60 runs.' },
-    { q: 'What belongs in <code>store</code>?', options: ['Everything that has to survive a restart, and only what can be saved', 'The model', 'All the results of all the tools'], answer: 0, explain: 'Whatever only lives in the program is gone overnight.' }
+    { q: 'The rule "Do not book if the part is missing" is in the instructions. Why a lock as well?', options: ['Because the model can\'t read rules that are written in the negative form', 'Rules cost money', 'Because a rule is followed often, and a lock always'], answer: 2, explain: 'You saw the difference in the 60 runs.' },
+    { q: 'What belongs in <code>store</code>?', options: ['Everything that has to survive a restart, and only what can be saved', 'The model', 'All of the results of all the tools, so that nothing has to be asked for twice'], answer: 0, explain: 'Whatever only lives in the program is gone overnight.' }
   ],
   project:
   {

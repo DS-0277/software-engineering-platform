@@ -112,8 +112,8 @@ test("The limit holds", lambda: assert_equal(run_agent(Script([CALL] * 20), "", 
     }
   ],
   quiz: [
-    { q: 'What makes the loop end?', options: ['The model says "stop"', 'A reply without any wish for a tool, or the limit', 'An error'], answer: 1, explain: 'In the first case you have an answer. In the second, somebody has to take over.' },
-    { q: 'What goes wrong if you don\'t write the model\'s own reply into the messages?', options: ['It sees results without knowing which wish they belong to', 'It becomes slower', 'Nothing'], answer: 0, explain: 'Real providers even refuse such a request.' },
+    { q: 'What makes the loop end?', options: ['The model writes the word "stop" at the end of its answer, and your program looks for it', 'A reply without any wish for a tool, or the limit', 'An error'], answer: 1, explain: 'In the first case you have an answer. In the second, somebody has to take over.' },
+    { q: 'What goes wrong if you don\'t write the model\'s own reply into the messages?', options: ['It sees results without knowing which wish they belong to', 'It becomes slower with each step, since the provider has to look for the reply', 'Nothing'], answer: 0, explain: 'Real providers even refuse such a request.' },
     { q: 'What do all agents have in common?', options: ['The same model', 'The same framework', 'The loop: ask, act, observe, repeat'], answer: 2, explain: 'The rest is tools, rules, limits and records.' }
   ],
   project:

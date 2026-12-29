@@ -81,7 +81,7 @@ test("Not encrypted", lambda: assert_equal(choose_door(C(D("http://n.example/a")
     }
   ],
   quiz: [
-    { q: 'Where do you find a firm\'s agent card?', options: ['In the model\'s memory', 'At a fixed place on its website: <code>/.well-known/agent-card.json</code>', 'In the phone book'], answer: 1, explain: 'Always in the same spot, so that programs can find it.' },
+    { q: 'Where do you find a firm\'s agent card?', options: ['In the model\'s memory', 'At a fixed place on its website: <code>/.well-known/agent-card.json</code>', 'In a public list in which every firm with an agent has to be entered'], answer: 1, explain: 'Always in the same spot, so that programs can find it.' },
     { q: 'What does a valid signature prove?', options: ['That the card comes from the owner of the key and hasn\'t been changed', 'That the firm is honest', 'That the price is right'], answer: 0, explain: 'Who, not how good.' },
     { q: 'Where should Pip get the addresses of its partners?', options: ['From the mail that arrived today', 'From a web search', 'From a list that Rosa maintains'], answer: 2, explain: 'New ones only through a person.' }
   ],

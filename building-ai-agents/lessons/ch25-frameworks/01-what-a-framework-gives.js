@@ -91,8 +91,8 @@ test("One entry per call", two)
   ],
   quiz: [
     { q: 'What does a framework mostly save you?', options: ['Work on the harness: retries, saving, traces, several providers', 'Testing', 'Thinking about good tools'], answer: 0, explain: 'What makes an agent good for your purpose stays with you.' },
-    { q: 'What do you always have to be able to see in a framework?', options: ['Its logo', 'Exactly what\'s sent to the model', 'Who wrote it'], answer: 1, explain: 'Otherwise you\'re looking for mistakes in the dark.' },
-    { q: 'One agent, five tools, one provider. What first?', options: ['Your own hundred lines are often enough', 'The biggest framework', 'Three frameworks at once'], answer: 0, explain: 'Take one when it would save you the third rebuild.' }
+    { q: 'What do you always have to be able to see in a framework?', options: ['Its logo', 'Exactly what\'s sent to the model', 'Who wrote it, and how many other companies are using it at the moment'], answer: 1, explain: 'Otherwise you\'re looking for mistakes in the dark.' },
+    { q: 'One agent, five tools, one provider. What first?', options: ['Your own hundred lines are often enough', 'The biggest framework, so that you never have to change when it grows', 'Three frameworks at once'], answer: 0, explain: 'Take one when it would save you the third rebuild.' }
   ],
   project:
   {

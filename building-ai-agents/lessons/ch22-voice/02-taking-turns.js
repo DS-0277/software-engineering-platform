@@ -72,7 +72,7 @@ test("Nobody's said anything", lambda: assert_equal(is_finished("  ", 9000), Fal
     }
   ],
   quiz: [
-    { q: 'You set the waiting time to 2 seconds. What happens?', options: ['Nothing, that\'s polite', 'Pip never interrupts anybody, but every answer comes too late', 'Pip gets friendlier'], answer: 1, explain: 'So take the text into account, too.' },
+    { q: 'You set the waiting time to 2 seconds. What happens?', options: ['Nothing, that\'s polite', 'Pip never interrupts anybody, but every answer comes too late', 'Pip gets friendlier, because callers notice that somebody\'s really listening to them'], answer: 1, explain: 'So take the text into account, too.' },
     { q: 'The caller interrupts after the third word. What goes into the history?', options: ['The whole answer', 'Nothing', 'Only what was really spoken, with a note'], answer: 2, explain: 'Otherwise the agent believes something\'s been said that nobody has heard.' },
     { q: '"I\'d like to book, um ..." and 0.8 seconds of silence. Whose turn is it?', options: ['Still the caller\'s', 'Pip\'s', 'Nobody\'s'], answer: 0, explain: '"um" is a sign that there\'s more to come.' }
   ],

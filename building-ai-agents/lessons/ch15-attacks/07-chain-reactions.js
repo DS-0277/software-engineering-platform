@@ -81,9 +81,9 @@ test("Nothing new", lambda: assert_equal(check_batch(O, dict(O)), {"apply": {}, 
     }
   ],
   quiz: [
-    { q: 'What makes chain reactions so harmful?', options: ['Each part trusts the one before it, and everything goes very fast', 'The parts are badly built', 'They\'re loud'], answer: 0, explain: 'Each one did its job.' },
+    { q: 'What makes chain reactions so harmful?', options: ['Each part trusts the one before it, and everything goes very fast', 'The parts are badly built, and each one makes at least one mistake per run', 'They\'re loud'], answer: 0, explain: 'Each one did its job.' },
     { q: 'What does a fuse do?', options: ['It repairs the mistake', 'After several faults, it stops the branch until a person switches it back on', 'It makes a sound'], answer: 1, explain: 'Better nothing than the wrong thing 300 times.' },
-    { q: 'Two agents keep thanking each other. What helps?', options: ['Politeness rules', 'A better model', 'A counter in each message that ends it after a few hops'], answer: 2, explain: 'Everything that goes in circles needs an end.' }
+    { q: 'Two agents keep thanking each other. What helps?', options: ['Rules about politeness: at most one "thank you" in each conversation', 'A better model', 'A counter in each message that ends it after a few hops'], answer: 2, explain: 'Everything that goes in circles needs an end.' }
   ],
   project:
   {

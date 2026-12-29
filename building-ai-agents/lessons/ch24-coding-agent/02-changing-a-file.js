@@ -108,9 +108,9 @@ test("Back, step by step", undo)
     }
   ],
   quiz: [
-    { q: 'Why must <code>old</code> occur exactly once?', options: ['So that it\'s clear which place is meant, and a wrong memory doesn\'t do damage', 'To save time', 'Because of Python'], answer: 0, explain: 'Better a failed edit than a wrong one.' },
+    { q: 'Why must <code>old</code> occur exactly once?', options: ['So that it\'s clear which place is meant, and a wrong memory doesn\'t do damage', 'To save time', 'Because of Python, where the same line may only occur once in each file'], answer: 0, explain: 'Better a failed edit than a wrong one.' },
     { q: '<code>old</code> occurs four times. What does the agent do?', options: ['Replace all four', 'Take a few more lines around it, until it\'s unique', 'Give up'], answer: 1, explain: 'The message should say exactly that.' },
-    { q: 'What\'s the disadvantage of writing the whole file afresh?', options: ['None', 'It\'s forbidden', 'Slow and dear, and lines can get lost without anybody noticing'], answer: 2, explain: 'For small files it\'s fine.' }
+    { q: 'What\'s the disadvantage of writing the whole file afresh?', options: ['None', 'It\'s forbidden by most operating systems while a file is open somewhere else', 'Slow and dear, and lines can get lost without anybody noticing'], answer: 2, explain: 'For small files it\'s fine.' }
   ],
   project:
   {

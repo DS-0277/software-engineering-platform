@@ -38,8 +38,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Which sentence sums up the course the best?', options: ['The largest model wins', 'A loop with tools, and around it, the care that lets people rely on it', 'Agents will soon do everything'], answer: 1, explain: 'The loop is quickly built. The care is the profession.' },
-    { q: 'What do you do with the report after the exam?', options: ['Remember the percentage', 'Take the exam again at once', 'Repeat the three weakest chapters, and do it again after a week'], answer: 2, explain: 'With a little distance, it sticks.' },
+    { q: 'Which sentence sums up the course the best?', options: ['The largest model wins, and everything else is a question of time and money', 'A loop with tools, and around it, the care that lets people rely on it', 'Agents will soon do everything'], answer: 1, explain: 'The loop is quickly built. The care is the profession.' },
+    { q: 'What do you do with the report after the exam?', options: ['Remember the percentage', 'Take the exam again at once, as long as you still remember the questions', 'Repeat the three weakest chapters, and do it again after a week'], answer: 2, explain: 'With a little distance, it sticks.' },
     { q: 'What in this course will go out of date first?', options: ['Names, prices and versions', 'The loop', 'That foreign text can contain orders'], answer: 0, explain: 'That\'s why there\'s a date beside them.' }
   ],
   project:

@@ -81,8 +81,8 @@ test("And sometimes low wins", lambda: assert_equal(cheapest({"low": [(2000, 60)
     }
   ],
   quiz: [
-    { q: 'What does more effort usually buy?', options: ['Always a better answer', 'More thorough work, for more time and money', 'A larger context'], answer: 1, explain: 'Whether it\'s worth it depends on the job. Measure it.' },
-    { q: 'What do you compare when you choose an effort?', options: ['The price of one request', 'The length of the answers', 'The cost of the finished job, and how often it was right'], answer: 2, explain: 'A cheap step that leads to three more steps wasn\'t cheap.' },
+    { q: 'What does more effort usually buy?', options: ['Always a better answer, because thinking for longer never does any harm', 'More thorough work, for more time and money', 'A larger context'], answer: 1, explain: 'Whether it\'s worth it depends on the job. Measure it.' },
+    { q: 'What do you compare when you choose an effort?', options: ['The price of one request, because that\'s what the provider puts on the bill', 'The length of the answers', 'The cost of the finished job, and how often it was right'], answer: 2, explain: 'A cheap step that leads to three more steps wasn\'t cheap.' },
     { q: 'Which step deserves the most effort?', options: ['Finding out why a run failed', 'Looking up a phone number', 'Changing 5 pm into 17:00'], answer: 0, explain: 'There, one good thought saves many wrong steps.' }
   ],
   project:

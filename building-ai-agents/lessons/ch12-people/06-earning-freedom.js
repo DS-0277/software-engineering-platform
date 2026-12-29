@@ -62,8 +62,8 @@ test("A new model has to prove itself", lambda: assert_equal((next_level(4, R(50
     }
   ],
   quiz: [
-    { q: '10 out of 10 cases went well. May Pip do it alone now?', options: ['Yes, 100% is 100%', 'Not yet. That can be luck, 50 cases say more', 'Never'], answer: 1, explain: 'With 10% mistakes, ten in a row go well in every third attempt.' },
-    { q: 'A new model is coming. What happens to the levels?', options: ['Back to "with a yes", until the numbers are there again', 'They stay', 'They go up'], answer: 0, explain: 'What was measured was the old model.' },
+    { q: '10 out of 10 cases went well. May Pip do it alone now?', options: ['Yes, because 100% is 100%, and it can\'t get any better than that', 'Not yet. That can be luck, 50 cases say more', 'Never'], answer: 1, explain: 'With 10% mistakes, ten in a row go well in every third attempt.' },
+    { q: 'A new model is coming. What happens to the levels?', options: ['Back to "with a yes", until the numbers are there again', 'They stay', 'They go up by one, because a new model is better than the old one'], answer: 0, explain: 'What was measured was the old model.' },
     { q: 'For what do you raise a level?', options: ['For the whole agent', 'For a customer', 'For one kind of action'], answer: 2, explain: 'Booking well says nothing about ordering.' }
   ],
   project:

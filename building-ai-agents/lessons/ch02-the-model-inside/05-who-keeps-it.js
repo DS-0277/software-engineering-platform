@@ -83,8 +83,8 @@ test("An unknown conversation is empty", lambda: assert_equal(load({}, "nobody")
     }
   ],
   quiz: [
-    { q: 'The provider keeps the conversation. Does that make it cheaper?', options: ['Usually not, because the model still has to read all of it', 'Yes, by half', 'Yes, it\'s free'], answer: 0, explain: 'You save on sending, not on reading.' },
-    { q: 'What\'s a good reason to keep a full copy yourself?', options: ['It\'s faster', 'You can look things up, change provider, and go on after a crash', 'The provider asks for it'], answer: 1, explain: 'The list is your record and your save point.' },
+    { q: 'The provider keeps the conversation. Does that make it cheaper?', options: ['Usually not, because the model still has to read all of it', 'Yes, by about half, because only your newest message is sent over the line', 'Yes, it\'s free'], answer: 0, explain: 'You save on sending, not on reading.' },
+    { q: 'What\'s a good reason to keep a full copy yourself?', options: ['It\'s faster, because your own computer is closer than the provider\'s', 'You can look things up, change provider, and go on after a crash', 'The provider asks for it'], answer: 1, explain: 'The list is your record and your save point.' },
     { q: 'Why does the store in the exercise save text and not the list itself?', options: ['Text is shorter', 'Lists can\'t be saved', 'So that later changes to the list don\'t change what was saved'], answer: 2, explain: 'Otherwise your record would quietly rewrite itself.' }
   ],
   project:

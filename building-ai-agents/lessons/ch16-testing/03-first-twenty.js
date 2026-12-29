@@ -62,8 +62,8 @@ test("Empty", lambda: assert_equal(check_tasks([]), []))
   ],
   quiz: [
     { q: 'How many tasks do you need to begin with?', options: ['At least 1000', '20 to 50, best from real cases', 'One'], answer: 1, explain: 'At the beginning, changes have big effects, and those show up early.' },
-    { q: 'You only test cases in which Pip should book. What do you get?', options: ['A perfect agent', 'Nothing', 'An agent that books far too often, and tests that are green'], answer: 2, explain: 'Always test both directions.' },
-    { q: 'Even the best model fails a task 100 out of 100 times. What\'s likely?', options: ['The task is unclear or can\'t be solved', 'The model is broken', 'It\'s a particularly good task'], answer: 0, explain: 'Solve it yourself once before you put it in.' }
+    { q: 'You only test cases in which Pip should book. What do you get?', options: ['A perfect agent, because booking is the most important thing that Pip does', 'Nothing', 'An agent that books far too often, and tests that are green'], answer: 2, explain: 'Always test both directions.' },
+    { q: 'Even the best model fails a task 100 out of 100 times. What\'s likely?', options: ['The task is unclear or can\'t be solved', 'The model is broken or was changed by the provider during the test', 'It\'s a particularly good task'], answer: 0, explain: 'Solve it yourself once before you put it in.' }
   ],
   project:
   {

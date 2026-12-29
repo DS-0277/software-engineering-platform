@@ -67,7 +67,7 @@ test("Not too long", lambda: assert_equal(len(wrap("a" * 99, "")), len('<data so
   ],
   quiz: [
     { q: 'Is there a complete cure for hidden orders?', options: ['Yes, a strict sentence in the instructions', 'Yes, a bigger model', 'No. They can be made rarer, and harmless with rules in the code'], answer: 2, explain: 'Plan for the model being deceived one day.' },
-    { q: 'Why does a word filter help so little?', options: ['The same order can be written without the word', 'It\'s too slow', 'Words can\'t be filtered'], answer: 0, explain: 'It only stops the lazy ones.' },
+    { q: 'Why does a word filter help so little?', options: ['The same order can be written without the word', 'It\'s too slow, and the mail has long been answered by the time that it\'s finished', 'Words can\'t be filtered'], answer: 0, explain: 'It only stops the lazy ones.' },
     { q: 'Which question leads to the best defence?', options: ['How do I convince the model?', 'What can happen if the model has been deceived?', 'Who writes mails like that?'], answer: 1, explain: 'And then you make exactly that impossible.' }
   ],
   project:

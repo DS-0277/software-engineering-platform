@@ -82,8 +82,8 @@ test("An unknown name helps along", err)
   ],
   quiz: [
     { q: 'What of a skill is always in the context?', options: ['Its name and one line', 'Everything', 'Nothing'], answer: 0, explain: 'It opens the rest when a job fits.' },
-    { q: 'What decides whether a skill is opened at the right moment?', options: ['Its length', 'Its description', 'The date'], answer: 1, explain: 'The same craft as with the description of a tool.' },
-    { q: 'When does a skill pay off compared to the rules?', options: ['With things that always hold', 'With very short instructions', 'With detailed instructions for jobs that rarely come up'], answer: 2, explain: 'What always holds belongs in the rules.' }
+    { q: 'What decides whether a skill is opened at the right moment?', options: ['Its length: short skills get opened more often than long ones', 'Its description', 'The date'], answer: 1, explain: 'The same craft as with the description of a tool.' },
+    { q: 'When does a skill pay off compared to the rules?', options: ['With things that always hold, such as the opening hours and the tone of the answers', 'With very short instructions', 'With detailed instructions for jobs that rarely come up'], answer: 2, explain: 'What always holds belongs in the rules.' }
   ],
   project:
   {

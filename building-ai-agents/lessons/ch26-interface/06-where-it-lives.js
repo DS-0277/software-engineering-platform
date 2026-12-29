@@ -94,8 +94,8 @@ test("Never too long, nothing lost", lambda: (lambda t: (assert_true(all(len(p) 
     }
   ],
   quiz: [
-    { q: 'An e-mail "from Noor" asks for the last invoice. What does Pip do?', options: ['Send it straight away', 'Send a sign-in link, because the sender can be forged', 'Delete it'], answer: 1, explain: 'Who\'s asking is a question for each door.' },
-    { q: 'How do you build an agent for four places?', options: ['One core, and a small translator for each place', 'Four agents', 'One text that fits everywhere'], answer: 0, explain: 'Then a correction to the core helps everywhere.' },
+    { q: 'An e-mail "from Noor" asks for the last invoice. What does Pip do?', options: ['Send it straight away, because the name and the address in the mail are right', 'Send a sign-in link, because the sender can be forged', 'Delete it'], answer: 1, explain: 'Who\'s asking is a question for each door.' },
+    { q: 'How do you build an agent for four places?', options: ['One core, and a small translator for each place', 'Four agents, each with rules, tools and a memory that fit its place', 'One text that fits everywhere'], answer: 0, explain: 'Then a correction to the core helps everywhere.' },
     { q: 'What\'s different on the phone compared with the website?', options: ['Nothing', 'There are more tables', 'One short sentence at a time, an answer within a second, no buttons'], answer: 2, explain: 'See Chapter 22.' }
   ],
   project:

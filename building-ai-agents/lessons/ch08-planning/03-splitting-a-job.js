@@ -51,9 +51,9 @@ test("A misspelt name is noticed", lambda: assert_raises(ValueError, lambda: rea
     }
   ],
   quiz: [
-    { q: 'How do you recognise a good step?', options: ['It\'s as small as possible', 'It has a result that can be shown and checked', 'It begins with "look after"'], answer: 1, explain: '"Look after the parts" is never finished.' },
+    { q: 'How do you recognise a good step?', options: ['It\'s as small as possible, so that nothing can go wrong while it\'s carried out', 'It has a result that can be shown and checked', 'It begins with "look after"'], answer: 1, explain: '"Look after the parts" is never finished.' },
     { q: 'Which step comes early?', options: ['The one that could upset the whole plan', 'The easiest one', 'The most expensive one'], answer: 0, explain: 'You want to know about bad news on the first day.' },
-    { q: 'One of six steps fails. What do you do again?', options: ['Everything', 'Nothing', 'Only this one, because the results of the others are there'], answer: 2, explain: 'That\'s half the value of cutting it up.' }
+    { q: 'One of six steps fails. What do you do again?', options: ['Everything from the start, so that all of the results are equally fresh', 'Nothing', 'Only this one, because the results of the others are there'], answer: 2, explain: 'That\'s half the value of cutting it up.' }
   ],
   project:
   {

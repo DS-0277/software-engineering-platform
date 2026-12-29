@@ -84,7 +84,7 @@ test("Exactly at the edge is allowed", lambda: assert_equal(best_size({1: 0.95, 
   quiz: [
     { q: 'A window of a million tokens. What does that tell you?', options: ['How much fits in, not how well the model works with it', 'That tidying up is unnecessary', 'That everything gets read equally carefully'], answer: 0, explain: 'Only a measurement with your jobs shows that.' },
     { q: 'What do you use as ballast for the measurement?', options: ['Random letters', 'Real old material from your runs', 'Nothing'], answer: 1, explain: 'Random letters are easy to ignore. Yesterday\'s similar conversation isn\'t.' },
-    { q: 'The average run suddenly has twice as many tokens. What do you suspect first?', options: ['The customers write more', 'The model is angry', 'A tool has become chatty, or something isn\'t being tidied up any more'], answer: 2, explain: 'That\'s why this number belongs in the daily report.' }
+    { q: 'The average run suddenly has twice as many tokens. What do you suspect first?', options: ['The customers write longer messages than before, because they\'ve got used to the agent', 'The model is angry', 'A tool has become chatty, or something isn\'t being tidied up any more'], answer: 2, explain: 'That\'s why this number belongs in the daily report.' }
   ],
   project:
   {

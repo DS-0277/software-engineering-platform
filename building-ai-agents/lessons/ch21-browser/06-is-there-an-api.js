@@ -64,7 +64,7 @@ test("Often changing or rare", lambda: assert_equal((road(S(changes=12), 100), r
   ],
   quiz: [
     { q: 'When is a browser agent a good choice?', options: ['Always, it can do everything', 'When there\'s no interface, and it\'s rare or the page often changes', 'For 1,000 orders a day'], answer: 1, explain: 'The last resort, but sometimes exactly the right one.' },
-    { q: 'What makes a browser agent dear in daily use?', options: ['Mostly the runs that somebody has to put right', 'The mouse', 'The electricity'], answer: 0, explain: '88% sounds a lot, until you have 200 orders.' },
+    { q: 'What makes a browser agent dear in daily use?', options: ['Mostly the runs that somebody has to put right', 'The mouse', 'The pictures of the pages, because they need more electricity than text'], answer: 0, explain: '88% sounds a lot, until you have 200 orders.' },
     { q: 'A fixed script works for months and then suddenly doesn\'t. What\'s happened?', options: ['The script is tired', 'The model has changed', 'The page has changed'], answer: 2, explain: 'Here, an agent can help to repair it.' }
   ],
   project:

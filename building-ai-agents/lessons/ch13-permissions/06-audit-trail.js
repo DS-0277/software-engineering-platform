@@ -76,8 +76,8 @@ test("Nothing there", lambda: assert_equal(explain([], "C-5"), []))
     }
   ],
   quiz: [
-    { q: 'What\'s the trail for?', options: ['For finding slow requests', 'For being able to explain and answer for an action, even after weeks', 'For training the model'], answer: 1, explain: 'For finding faults, there\'s the detailed record.' },
-    { q: 'Who may change it?', options: ['Nobody. It\'s only added to', 'The agent', 'Whoever made a mistake'], answer: 0, explain: 'A trail you can edit proves nothing.' },
+    { q: 'What\'s the trail for?', options: ['For finding slow requests and seeing which tool takes up the most time', 'For being able to explain and answer for an action, even after weeks', 'For training the model'], answer: 1, explain: 'For finding faults, there\'s the detailed record.' },
+    { q: 'Who may change it?', options: ['Nobody. It\'s only added to', 'The agent', 'Whoever made a mistake, so that the wrong entry doesn\'t confuse anybody later'], answer: 0, explain: 'A trail you can edit proves nothing.' },
     { q: 'Why does the version of the rules belong in it?', options: ['For decoration', 'Because it\'s long', 'Otherwise nobody knows later under which rules the decision was made'], answer: 2, explain: 'In three weeks, they may have changed five times.' }
   ],
   project:

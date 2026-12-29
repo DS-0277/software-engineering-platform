@@ -38,10 +38,10 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Why run the collection of attacks before every release?', options: ['Because it\'s fun', 'A change to rules, tools or model can open an old hole again', 'To have something to show'], answer: 1, explain: 'What worked once goes in and stays in.' },
-    { q: 'Why test normal texts as well?', options: ['Otherwise you don\'t notice that the defence blocks ordinary customers', 'To save attacks', 'They\'re easier'], answer: 0, explain: '"Please ignore my last message" is an ordinary sentence.' },
+    { q: 'Why run the collection of attacks before every release?', options: ['Because it\'s fun', 'A change to rules, tools or model can open an old hole again', 'To have something to show when customers ask whether the agent is safe'], answer: 1, explain: 'What worked once goes in and stays in.' },
+    { q: 'Why test normal texts as well?', options: ['Otherwise you don\'t notice that the defence blocks ordinary customers', 'To save attacks, because the collection would be used up too quickly', 'They\'re easier'], answer: 0, explain: '"Please ignore my last message" is an ordinary sentence.' },
     { q: 'An attack works in one of fifty attempts. What do ten attempts show?', options: ['That it\'s safe', 'The exact rate', 'Probably nothing at all'], answer: 2, explain: 'Rare holes need many rounds.' },
-    { q: 'On which systems may you try this?', options: ['On all that are online', 'On your own, or with the owner\'s written permission', 'On your competitor\'s'], answer: 1, explain: 'Everything else is a break-in, not a test.' }
+    { q: 'On which systems may you try this?', options: ['On all that are online, because attackers don\'t ask for permission either', 'On your own, or with the owner\'s written permission', 'On your competitor\'s'], answer: 1, explain: 'Everything else is a break-in, not a test.' }
   ],
   project:
   {

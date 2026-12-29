@@ -95,9 +95,9 @@ test("An unknown column is explained", unknown)
     }
   ],
   quiz: [
-    { q: 'What really prevents an agent from deleting data?', options: ['The rule "only SELECT"', 'A database account that can only read', 'A friendly tone'], answer: 1, explain: 'The rule helps, the account decides.' },
+    { q: 'What really prevents an agent from deleting data?', options: ['The rule "Only use SELECT, never DELETE", written in the instructions twice', 'A database account that can only read', 'A friendly tone'], answer: 1, explain: 'The rule helps, the account decides.' },
     { q: 'Why is a wrong query so dangerous?', options: ['It gives a number that looks just like a right one', 'It breaks the database', 'It\'s expensive'], answer: 0, explain: 'There\'s no error message.' },
-    { q: 'Ten questions come again and again. What\'s the best tool?', options: ['Free SQL', 'A bigger model', 'Ready-made, checked queries for these ten'], answer: 2, explain: 'Then they always count in the same way.' }
+    { q: 'Ten questions come again and again. What\'s the best tool?', options: ['Free SQL', 'A bigger model that can work out the query afresh each time without a mistake', 'Ready-made, checked queries for these ten'], answer: 2, explain: 'Then they always count in the same way.' }
   ],
   project:
   {

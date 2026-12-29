@@ -74,9 +74,9 @@ test("Somebody unknown, and the original", lambda: (assert_equal(forget(S2, "C-9
     }
   ],
   quiz: [
-    { q: 'Which copy is most often forgotten?', options: ['The list of customers', 'Traces, the agent\'s memory, and test tasks from real conversations', 'The invoice'], answer: 1, explain: 'Draw a map, before somebody asks.' },
+    { q: 'Which copy is most often forgotten?', options: ['The list of customers, because nobody thinks of the most obvious place', 'Traces, the agent\'s memory, and test tasks from real conversations', 'The invoice'], answer: 1, explain: 'Draw a map, before somebody asks.' },
     { q: 'Noor wants everything deleted. What about last year\'s invoice?', options: ['It stays if the law says so, and you say so openly', 'Delete it too', 'Keep everything in that case'], answer: 0, explain: 'Delete what you may, explain what you must keep.' },
-    { q: 'What do you look for in the contract with the model provider?', options: ['The colour of the logo', 'The number of employees', 'What\'s stored, for how long and where, and whether it\'s used for training'], answer: 2, explain: 'Usually there\'s a setting for it.' }
+    { q: 'What do you look for in the contract with the model provider?', options: ['The colour of the logo', 'How many models they offer, and which of them is at the top of the rankings', 'What\'s stored, for how long and where, and whether it\'s used for training'], answer: 2, explain: 'Usually there\'s a setting for it.' }
   ],
   project:
   {

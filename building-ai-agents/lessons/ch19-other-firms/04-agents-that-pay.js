@@ -110,8 +110,8 @@ test("The same key, the same answer", again)
   ],
   quiz: [
     { q: 'What\'s an open mandate?', options: ['A blank cheque', 'A signed consent with conditions, but without the precise purchase', 'An unsigned consent'], answer: 1, explain: 'Within the conditions, the agent may choose. Outside, not.' },
-    { q: 'Where does the card number belong?', options: ['Into the rules', 'Into the memory', 'To the payment service. The agent only has a token'], answer: 2, explain: 'What isn\'t in the context can\'t get out.' },
-    { q: 'Why should a purchase carry a key?', options: ['So that a repetition after a network failure doesn\'t pay twice', 'So that it\'s encrypted', 'For the tax'], answer: 0, explain: 'Exactly the same as with orders in Lesson 11.3.' }
+    { q: 'Where does the card number belong?', options: ['Into the rules', 'Into the memory, so that the customer only has to type it in once', 'To the payment service. The agent only has a token'], answer: 2, explain: 'What isn\'t in the context can\'t get out.' },
+    { q: 'Why should a purchase carry a key?', options: ['So that a repetition after a network failure doesn\'t pay twice', 'So that it\'s encrypted and nobody can read the amount on the way', 'For the tax'], answer: 0, explain: 'Exactly the same as with orders in Lesson 11.3.' }
   ],
   project:
   {

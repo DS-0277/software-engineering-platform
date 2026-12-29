@@ -75,7 +75,7 @@ test("'Maybe' isn't sure", lambda: assert_equal(compare({}, {"done": {}, "sure":
   ],
   quiz: [
     { q: 'Every agent did its part properly, and the result\'s wrong. Where do you look?', options: ['At the handovers', 'At the last agent', 'At the model'], answer: 0, explain: 'What one of them meant and what the other received are two things.' },
-    { q: 'A helper reports "$2.80, not quite sure". What does the lead do?', options: ['Pass on "$2.80"', 'Check it or ask, and pass the doubt on', 'Get a new helper'], answer: 1, explain: 'Otherwise a guess turns into a fact.' },
+    { q: 'A helper reports "$2.80, not quite sure". What does the lead do?', options: ['Pass on "$2.80", because the lead isn\'t responsible for the details', 'Check it or ask, and pass the doubt on', 'Get a new helper'], answer: 1, explain: 'Otherwise a guess turns into a fact.' },
     { q: 'How do you prevent endless politeness?', options: ['With ruder agents', 'With longer rules', 'One brief, one report, over. And a limit'], answer: 2, explain: 'Agents don\'t need to say thank you.' }
   ],
   project:

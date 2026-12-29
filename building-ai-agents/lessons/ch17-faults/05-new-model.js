@@ -84,9 +84,9 @@ test("Not tested counts as 0", lambda: assert_equal(decide(O, {"book": 0.9, "nev
     }
   ],
   quiz: [
-    { q: 'A new, better model comes out. What do you change first?', options: ['Only the model. Then the tests, then everything else', 'Everything at once', 'The logo'], answer: 0, explain: 'Otherwise you don\'t know what the difference came from.' },
-    { q: 'What\'s a crutch?', options: ['A tool for the workshop', 'A rule that only exists because of a weakness of an earlier model', 'Every rule'], answer: 1, explain: 'Take it out, measure, and keep it only if it still holds something up.' },
-    { q: 'Why do you write down the reason for each rule?', options: ['For the archive', 'Because rules without a reason are forbidden', 'So that later you know what you may take out, and what has to stay'], answer: 2, explain: '"Never without the part" is Rosa\'s rule. It stays, whichever model it is.' }
+    { q: 'A new, better model comes out. What do you change first?', options: ['Only the model. Then the tests, then everything else', 'Everything at once: model, rules and tools, so that you only have to test once', 'The logo'], answer: 0, explain: 'Otherwise you don\'t know what the difference came from.' },
+    { q: 'What\'s a crutch?', options: ['A tool that only helps the model when it\'s unsure which one it should take', 'A rule that only exists because of a weakness of an earlier model', 'Every rule'], answer: 1, explain: 'Take it out, measure, and keep it only if it still holds something up.' },
+    { q: 'Why do you write down the reason for each rule?', options: ['For the archive', 'Because models ignore rules if there\'s no reason written behind them', 'So that later you know what you may take out, and what has to stay'], answer: 2, explain: '"Never without the part" is Rosa\'s rule. It stays, whichever model it is.' }
   ],
   project:
   {

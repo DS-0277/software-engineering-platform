@@ -94,8 +94,8 @@ test("Two days later, the date is a different one", moved)
     }
   ],
   quiz: [
-    { q: 'A model answers a question about tomorrow with a date from last year. What\'s the most likely reason?', options: ['The model is too small', 'Nobody told it today\'s date', 'The question was impolite'], answer: 1, explain: 'A model has no clock. The date belongs in every request.' },
-    { q: 'What happens when a model "uses a tool"?', options: ['It writes which tool it wants, with inputs, and your code runs it', 'It runs the function on its own computer', 'It opens the database directly'], answer: 0, explain: 'That\'s your chance to check, refuse or repair every single call.' },
+    { q: 'A model answers a question about tomorrow with a date from last year. What\'s the most likely reason?', options: ['The model is too small to do sums with dates, so it takes one that it still remembers', 'Nobody told it today\'s date', 'The question was impolite'], answer: 1, explain: 'A model has no clock. The date belongs in every request.' },
+    { q: 'What happens when a model "uses a tool"?', options: ['It writes which tool it wants, with inputs, and your code runs it', 'It runs the function on its own computer and tells you what came out of it', 'It opens the database directly'], answer: 0, explain: 'That\'s your chance to check, refuse or repair every single call.' },
     { q: 'Which of these matters more for an agent than for a chat?', options: ['A large vocabulary', 'Humour', 'Following a rule in step twelve as well as in step one'], answer: 2, explain: 'Mistakes build on each other over many steps.' }
   ],
   project:

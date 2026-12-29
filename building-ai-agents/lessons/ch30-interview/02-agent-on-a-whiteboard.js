@@ -73,8 +73,8 @@ test("Four times back to the drawing", lambda: assert_equal(review(G[:3] + [(16,
   ],
   quiz: [
     { q: 'What do you do in the first eight minutes?', options: ['Draw the loop', 'Ask: who, how many, what may happen without a person', 'Name the model'], answer: 1, explain: 'Without that, you\'re designing for somebody who doesn\'t exist.' },
-    { q: 'The interviewer asks about something you don\'t know. What do you say?', options: ['Something that sounds plausible', '"That isn\'t important"', '"I don\'t know that. This is how I\'d find out"'], answer: 2, explain: 'You\'ve demanded the same from your agent throughout the course.' },
-    { q: 'Which topic is forgotten most often?', options: ['The model', 'The database', 'How anybody notices that it\'s good'], answer: 2, explain: 'So it has a fixed place in your order: from minute 35.' }
+    { q: 'The interviewer asks about something you don\'t know. What do you say?', options: ['Something that sounds plausible, and then you quickly change the subject', '"That isn\'t important"', '"I don\'t know that. This is how I\'d find out"'], answer: 2, explain: 'You\'ve demanded the same from your agent throughout the course.' },
+    { q: 'Which topic is forgotten most often?', options: ['The model', 'The database, because everybody only talks about the model and the tools', 'How anybody notices that it\'s good'], answer: 2, explain: 'So it has a fixed place in your order: from minute 35.' }
   ],
   project:
   {

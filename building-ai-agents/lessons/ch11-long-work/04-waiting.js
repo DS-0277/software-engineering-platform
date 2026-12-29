@@ -80,8 +80,8 @@ test("On the last day, the event counts", lambda: assert_equal(wake(K, [{"type":
     }
   ],
   quiz: [
-    { q: 'An agent has to wait for three days. How?', options: ['It asks every minute', 'Its program sleeps for three days', 'It writes down what it\'s waiting for, and stops'], answer: 2, explain: 'Then waiting costs nothing, and a restart does no harm.' },
-    { q: 'Why does every wait need an end?', options: ['Otherwise a run waits forever when the event never comes', 'So that it\'s faster', 'Because of the costs'], answer: 0, explain: 'Parcels get lost, people forget to answer.' },
+    { q: 'An agent has to wait for three days. How?', options: ['It asks every minute', 'Its program sleeps for three days and then goes on at exactly the same line', 'It writes down what it\'s waiting for, and stops'], answer: 2, explain: 'Then waiting costs nothing, and a restart does no harm.' },
+    { q: 'Why does every wait need an end?', options: ['Otherwise a run waits forever when the event never comes', 'So that it\'s faster', 'Because of the costs, since a waiting run uses tokens around the clock'], answer: 0, explain: 'Parcels get lost, people forget to answer.' },
     { q: 'What\'s the first thing after waking up?', options: ['Carry out the plan at once', 'Look whether everything\'s still the way it was', 'Start from scratch'], answer: 1, explain: 'Three days are a long time.' }
   ],
   project:

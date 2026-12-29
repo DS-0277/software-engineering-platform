@@ -89,9 +89,9 @@ test("Over at once", lambda: assert_equal(converse(lambda h: "?", lambda a: None
     }
   ],
   quiz: [
-    { q: 'What\'s a pretend customer for?', options: ['For testing whole conversations, with questions back and changes of mind', 'For getting more customers', 'For answering the phone'], answer: 0, explain: 'One question and one answer aren\'t a conversation.' },
+    { q: 'What\'s a pretend customer for?', options: ['For testing whole conversations, with questions back and changes of mind', 'For getting more real customers, because the workshop looks busier with them', 'For answering the phone'], answer: 0, explain: 'One question and one answer aren\'t a conversation.' },
     { q: 'A conversation fails. Whose fault can it be?', options: ['Always the agent\'s', 'Nobody\'s', 'The agent\'s, or the pretend customer\'s: it may have left its role'], answer: 2, explain: 'So read some of them yourself.' },
-    { q: 'What belongs in the role?', options: ['Only the name', 'What it wants, what it only says when asked, how it is, and when it\'s over', 'The solution'], answer: 1, explain: 'Otherwise it\'s a patient machine that gives everything away.' }
+    { q: 'What belongs in the role?', options: ['Only the name', 'What it wants, what it only says when asked, how it is, and when it\'s over', 'The solution, so that it can help the agent if the agent gets stuck'], answer: 1, explain: 'Otherwise it\'s a patient machine that gives everything away.' }
   ],
   project:
   {

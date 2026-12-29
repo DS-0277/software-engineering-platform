@@ -87,7 +87,7 @@ test("Deleted in the middle", lambda: assert_equal((cached([T, "old", T], [T, T]
     }
   ],
   quiz: [
-    { q: 'From where does the cache compare?', options: ['From the beginning, up to the first difference', 'From the end', 'It looks for equal pieces anywhere'], answer: 0, explain: 'One changed line at the top makes everything after it expensive.' },
+    { q: 'From where does the cache compare?', options: ['From the beginning, up to the first difference', 'From the end', 'It looks for equal pieces anywhere in the text and puts them together cleverly'], answer: 0, explain: 'One changed line at the top makes everything after it expensive.' },
     { q: 'Where does the current time belong?', options: ['In the first line of the rules', 'At the very end', 'In the description of a tool'], answer: 1, explain: 'What changes most often stands last.' },
     { q: 'You delete an old result from the middle of the conversation. What happens to the cache?', options: ['Nothing', 'It gets faster', 'Everything after that place is read anew once'], answer: 2, explain: 'So tidy up rarely, and a lot at once.' }
   ],

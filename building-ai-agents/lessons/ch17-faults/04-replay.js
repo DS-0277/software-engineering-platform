@@ -71,8 +71,8 @@ for name, rules in (("old rule", RULES), ("new rule", new)):
     }
   ],
   quiz: [
-    { q: 'Why can\'t you simply try yesterday\'s fault again?', options: ['It\'s too late', 'The calendar, the tools and the model\'s answers are different today', 'The model remembers it'], answer: 1, explain: 'With a recording, all of that stays as it was.' },
-    { q: 'In a replay, your new harness calls a tool that isn\'t on the tape. What should happen?', options: ['Call the real one', 'Give back an empty result', 'Stop, and show where the runs part'], answer: 2, explain: 'That\'s exactly what you wanted to know.' },
+    { q: 'Why can\'t you simply try yesterday\'s fault again?', options: ['It\'s too late', 'The calendar, the tools and the model\'s answers are different today', 'The model remembers the mistake and avoids it when it\'s asked a second time'], answer: 1, explain: 'With a recording, all of that stays as it was.' },
+    { q: 'In a replay, your new harness calls a tool that isn\'t on the tape. What should happen?', options: ['Call the real one, so that the run can go on without being interrupted', 'Give back an empty result', 'Stop, and show where the runs part'], answer: 2, explain: 'That\'s exactly what you wanted to know.' },
     { q: 'You want to know whether a new rule would have helped in this case. What\'s live?', options: ['The model, with the tools\' recorded answers, several times', 'Nothing', 'Only the supplier'], answer: 0, explain: 'Several times, because it varies.' }
   ],
   project:

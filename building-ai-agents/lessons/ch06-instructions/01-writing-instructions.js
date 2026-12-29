@@ -85,7 +85,7 @@ test("No facts at all", lambda: assert_equal(build_rules("A", {"x": None}), "A")
   quiz: [
     { q: 'What helps an agent more than capital letters?', options: ['A reason', 'An exclamation mark', 'Repeating it three times'], answer: 0, explain: 'With the reason, it can decide well in cases you didn\'t foresee.' },
     { q: 'Where does today\'s date belong?', options: ['As fixed text in the rules', 'In the facts that your code puts in at each run', 'Nowhere, the model knows it'], answer: 1, explain: 'Everything that changes comes from the code.' },
-    { q: 'What does "You are a brilliant, world-class assistant" achieve?', options: ['Better bookings', 'Fewer steps', 'Next to nothing. A concrete rule for the work helps'], answer: 2, explain: 'Say what to do, not how wonderful it is.' }
+    { q: 'What does "You are a brilliant, world-class assistant" achieve?', options: ['Better bookings, because the model takes more trouble if you believe in it', 'Fewer steps', 'Next to nothing. A concrete rule for the work helps'], answer: 2, explain: 'Say what to do, not how wonderful it is.' }
   ],
   project:
   {

@@ -92,7 +92,7 @@ test("At some point it's enough", endless)
     }
   ],
   quiz: [
-    { q: 'What\'s the relationship between AutoGen and the Microsoft Agent Framework?', options: ['They\'re competitors', 'The Agent Framework is the successor of AutoGen and Semantic Kernel', 'AutoGen is newer'], answer: 1, explain: 'For something new, take the successor.' },
+    { q: 'What\'s the relationship between AutoGen and the Microsoft Agent Framework?', options: ['They\'re competitors: one of them is by Microsoft, the other by a university', 'The Agent Framework is the successor of AutoGen and Semantic Kernel', 'AutoGen is newer'], answer: 1, explain: 'For something new, take the successor.' },
     { q: 'Why do models often write outdated framework code?', options: ['There\'s more old code than new on the internet', 'Out of malice', 'Because of the temperature'], answer: 0, explain: 'Give them the current documentation.' },
     { q: 'Five frameworks, five kinds of approval. What do they have in common?', options: ['Nothing', 'The name', 'A mark on the tool, a stop, a question, an answer'], answer: 2, explain: 'Whoever knows the pattern finds it everywhere.' }
   ],

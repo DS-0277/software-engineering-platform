@@ -49,8 +49,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What makes a program an agent?', options: ['It uses a very large model', 'A model chooses the next step, acts with tools, looks at the result, and goes on', 'It speaks like a person'], answer: 1, explain: 'The loop with tools is what counts, not the size and not the tone.' },
-    { q: 'Noor asks "Is my bike ready?" What does an agent do that a chat assistant can\'t?', options: ['Look up Noor\'s repair job and answer with what\'s written there', 'Answer politely', 'Answer in Noor\'s language'], answer: 0, explain: 'Both can be polite and speak many languages. Only one of them can look.' },
+    { q: 'What makes a program an agent?', options: ['It uses a very large model that has read everything and answers in whole sentences', 'A model chooses the next step, acts with tools, looks at the result, and goes on', 'It speaks like a person'], answer: 1, explain: 'The loop with tools is what counts, not the size and not the tone.' },
+    { q: 'Noor asks "Is my bike ready?" What does an agent do that a chat assistant can\'t?', options: ['Look up Noor\'s repair job and answer with what\'s written there', 'Answer politely, in whole sentences, and remember what was said earlier in the chat', 'Answer in Noor\'s language'], answer: 0, explain: 'Both can be polite and speak many languages. Only one of them can look.' },
     { q: 'Why do actions need more care than answers?', options: ['Because they take longer', 'Because models can\'t act', 'Because they stay: money, messages and bookings can\'t always be taken back'], answer: 2, explain: 'A wrong sentence can be corrected with a second one. A sent message can\'t.' }
   ],
   project:

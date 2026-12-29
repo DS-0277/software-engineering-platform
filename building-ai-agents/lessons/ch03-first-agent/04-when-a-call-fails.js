@@ -128,8 +128,8 @@ test("A locked account goes through to a person", lambda: assert_raises(Permissi
     }
   ],
   quiz: [
-    { q: 'The model fills in a wrong date. What does your code do?', options: ['It gives the error text back as a result, so that the model can correct itself', 'It ends the run', 'It tries the same call three times'], answer: 0, explain: 'The same wrong input stays wrong.' },
-    { q: 'Why does the waiting time double?', options: ['Because that\'s cheaper', 'So that a service that is struggling gets a chance to recover', 'Because models are slow'], answer: 1, explain: 'A little chance on top keeps many clients from coming back at the same moment.' },
+    { q: 'The model fills in a wrong date. What does your code do?', options: ['It gives the error text back as a result, so that the model can correct itself', 'It ends the run', 'It tries the same call three times in a row, and only then does it tell the customer'], answer: 0, explain: 'The same wrong input stays wrong.' },
+    { q: 'Why does the waiting time double?', options: ['Because that\'s cheaper', 'So that a service that is struggling gets a chance to recover', 'Because models are slow and need more and more time for each further answer'], answer: 1, explain: 'A little chance on top keeps many clients from coming back at the same moment.' },
     { q: 'When is "simply try again" dangerous?', options: ['When reading', 'When searching', 'When something is changed and only the reply may have got lost'], answer: 2, explain: 'Then the thing happens twice.' }
   ],
   project:

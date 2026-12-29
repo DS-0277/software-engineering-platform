@@ -84,8 +84,8 @@ test("New cases are welcome", lambda: assert_equal(gate({"a": 90}, {"a": 95, "b"
     }
   ],
   quiz: [
-    { q: 'Why does each version of the rules need the same test cases?', options: ['Because a change can repair one case and break another', 'Because the law asks for it', 'So that it looks tidy'], answer: 0, explain: 'Without the second case, you only see the success.' },
-    { q: '"Since when has Pip been doing that?" What do you need for the answer?', options: ['A better model', 'The version of the rules, model and tools in the record of every run', 'A long memory'], answer: 1, explain: 'Otherwise you can only guess.' },
+    { q: 'Why does each version of the rules need the same test cases?', options: ['Because a change can repair one case and break another', 'Because the law asks for the same tests every time something in the software changes', 'So that it looks tidy'], answer: 0, explain: 'Without the second case, you only see the success.' },
+    { q: '"Since when has Pip been doing that?" What do you need for the answer?', options: ['A better model, which can explain afterwards why the older one behaved like that', 'The version of the rules, model and tools in the record of every run', 'A long memory'], answer: 1, explain: 'Otherwise you can only guess.' },
     { q: 'How do you release a changed rule?', options: ['Everywhere at once, on Friday evening', 'Never', 'First for a small share, with a quick way back'], answer: 2, explain: 'And preferably on a day when somebody is looking.' }
   ],
   project:

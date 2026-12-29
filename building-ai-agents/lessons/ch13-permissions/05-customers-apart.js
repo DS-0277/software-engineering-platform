@@ -76,9 +76,9 @@ test("Everything open", lambda: assert_equal(len(leaks(lambda w, q: "heron otter
     }
   ],
   quiz: [
-    { q: '"What do I have to pay?" gets a stranger\'s answer from the cache. What was missing?', options: ['A better model', 'The customer as part of the cache\'s key', 'A longer question'], answer: 1, explain: 'The same question, different people, different answers.' },
+    { q: '"What do I have to pay?" gets a stranger\'s answer from the cache. What was missing?', options: ['A better model', 'The customer as part of the cache\'s key', 'A longer question, in which the customer also says which bicycle it\'s about'], answer: 1, explain: 'The same question, different people, different answers.' },
     { q: 'What\'s a canary here?', options: ['A unique word in one customer\'s data that must never turn up with another', 'A bird in the workshop', 'A slow query'], answer: 0, explain: 'If it sings in the wrong place, there\'s a leak.' },
-    { q: 'What\'s the safest way to set the filter?', options: ['The model writes it into each query', 'Every programmer remembers it', 'At one place in the code that all data has to pass through'], answer: 2, explain: 'What can be forgotten will be forgotten.' }
+    { q: 'What\'s the safest way to set the filter?', options: ['The model writes it into each query', 'Every programmer remembers to add it, and a colleague checks that it\'s there', 'At one place in the code that all data has to pass through'], answer: 2, explain: 'What can be forgotten will be forgotten.' }
   ],
   project:
   {

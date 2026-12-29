@@ -44,8 +44,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'A bigger model gets 60% instead of 40% in the neighbour\'s tests. Why isn\'t that a repair?', options: ['60% is less than 100%', 'The limit, the missing tool and the vague rules are still there. You only pay more for each run', 'Bigger models are always worse'], answer: 1, explain: 'Remove the causes first, then compare models.' },
-    { q: 'Why only one change per step?', options: ['Because it\'s quicker', 'Because otherwise nobody knows what helped and what did harm', 'Because the computer can\'t manage more'], answer: 1, explain: 'Five changes at once with a good result: which four could you have left out?' },
-    { q: 'Everything\'s at 100%. What does that prove?', options: ['That the agent never makes mistakes', 'That it\'s better than a person', 'That it manages these four tasks with these random numbers. The next failed runs become the next tests'], answer: 2, explain: 'A test set is a net with holes, and it gets denser with each complaint.' }
+    { q: 'Why only one change per step?', options: ['Because it\'s quicker', 'Because otherwise nobody knows what helped and what did harm', 'Because the computer can\'t manage to measure more than one change at a time'], answer: 1, explain: 'Five changes at once with a good result: which four could you have left out?' },
+    { q: 'Everything\'s at 100%. What does that prove?', options: ['That the agent never makes mistakes any more, whatever customers write to it', 'That it\'s better than a person', 'That it manages these four tasks with these random numbers. The next failed runs become the next tests'], answer: 2, explain: 'A test set is a net with holes, and it gets denser with each complaint.' }
   ],
   project:
   {

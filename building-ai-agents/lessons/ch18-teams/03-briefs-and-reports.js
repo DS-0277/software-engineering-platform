@@ -66,7 +66,7 @@ test("No fields", lambda: assert_raises(ValueError, lambda: B(fields=[])))
   quiz: [
     { q: 'What does a helper know at the beginning?', options: ['Everything the lead knows', 'Only what\'s in its brief', 'What the last helper found out'], answer: 1, explain: 'An empty desk. So write it all down.' },
     { q: 'Why does the brief say what the others are doing?', options: ['So that two of them don\'t do the same thing', 'Out of politeness', 'For the bill'], answer: 0, explain: 'Double work is the second most frequent waste.' },
-    { q: 'A helper has made a table with 200 rows. What does it send back?', options: ['All the rows in the text', '"It\'s fine"', 'The path to the file, and the three most important points'], answer: 2, explain: 'Whoever retells a table loses rows.' }
+    { q: 'A helper has made a table with 200 rows. What does it send back?', options: ['All of the rows in the text, so that the lead doesn\'t have to open a file', '"It\'s fine"', 'The path to the file, and the three most important points'], answer: 2, explain: 'Whoever retells a table loses rows.' }
   ],
   project:
   {

@@ -94,8 +94,8 @@ test("A finished run isn't taken", lambda: assert_equal(take({"state": "done"}, 
   ],
   quiz: [
     { q: 'What do you have to save at the very least so that an agent can go on?', options: ['The whole memory of the computer', 'The messages so far', 'Only the last answer'], answer: 1, explain: 'The model knows nothing beyond them.' },
-    { q: 'What else, so that the budget stays right?', options: ['The tokens and dollars used so far', 'The time of day', 'The name of the model'], answer: 0, explain: 'Otherwise a run that crashes five times gets five budgets.' },
-    { q: 'Why does a program reserve the run?', options: ['So that it\'s faster', 'Because of data protection', 'So that two of them don\'t go on with it at the same time'], answer: 2, explain: 'And with a time limit, in case it dies.' }
+    { q: 'What else, so that the budget stays right?', options: ['The tokens and dollars used so far', 'The time of day', 'The name of the model, so that the same one is asked again after waking up'], answer: 0, explain: 'Otherwise a run that crashes five times gets five budgets.' },
+    { q: 'Why does a program reserve the run?', options: ['So that it\'s faster', 'Because of data protection: only one program may see the customer\'s name', 'So that two of them don\'t go on with it at the same time'], answer: 2, explain: 'And with a time limit, in case it dies.' }
   ],
   project:
   {

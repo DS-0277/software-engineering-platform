@@ -95,8 +95,8 @@ test("Only an answer", lambda: assert_equal(as_example("T", [{"role": "assistant
   ],
   quiz: [
     { q: 'What does an example for an agent show best?', options: ['A particularly beautiful sentence', 'A whole run with a decision in it', 'All tools at once'], answer: 1, explain: 'The order and the moment of asking are hard to describe and easy to show.' },
-    { q: 'Why no real customer numbers in examples?', options: ['The model might take them for real and use them', 'They\'re too long', 'They change every day'], answer: 0, explain: 'And besides, they\'d be in every single request.' },
-    { q: 'How many examples?', options: ['As many as possible', 'Exactly one, always', 'Few, but different ones'], answer: 2, explain: 'Each costs tokens in every step, and equal ones teach the wrong lesson.' }
+    { q: 'Why no real customer numbers in examples?', options: ['The model might take them for real and use them', 'They\'re too long', 'They change every day, so the examples would have to be updated all the time'], answer: 0, explain: 'And besides, they\'d be in every single request.' },
+    { q: 'How many examples?', options: ['As many as possible, because each one covers another case that could come up', 'Exactly one, always', 'Few, but different ones'], answer: 2, explain: 'Each costs tokens in every step, and equal ones teach the wrong lesson.' }
   ],
   project:
   {

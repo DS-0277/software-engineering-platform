@@ -77,9 +77,9 @@ test("Far too much compared with before", lambda: assert_equal(checked_sum(R(("a
     }
   ],
   quiz: [
-    { q: 'Why is the sum too high after a join?', options: ['A job with three parts appears three times, and its price is added up three times', 'Joins round up', 'Because of tax'], answer: 0, explain: 'First add up the jobs, then join.' },
-    { q: 'What does an answer to a number question need, besides the number?', options: ['An exclamation mark', 'What was counted and what not, a comparison, and the query to look at', 'A long explanation of SQL'], answer: 1, explain: 'Then Rosa notices if something else was meant.' },
-    { q: '"How much did we take?" What does the agent do if invoiced and paid are different?', options: ['Take the higher one', 'Take the average', 'Name both, or ask which one is meant'], answer: 2, explain: 'Many wrong numbers are right answers to another question.' }
+    { q: 'Why is the sum too high after a join?', options: ['A job with three parts appears three times, and its price is added up three times', 'Joins round every single price up to a whole number before adding them', 'Because of tax'], answer: 0, explain: 'First add up the jobs, then join.' },
+    { q: 'What does an answer to a number question need, besides the number?', options: ['An exclamation mark', 'What was counted and what not, a comparison, and the query to look at', 'A long explanation of the SQL, so that the owner can learn it as well'], answer: 1, explain: 'Then Rosa notices if something else was meant.' },
+    { q: '"How much did we take?" What does the agent do if invoiced and paid are different?', options: ['Take the higher one', 'Take the average of the two, because the truth is mostly in the middle', 'Name both, or ask which one is meant'], answer: 2, explain: 'Many wrong numbers are right answers to another question.' }
   ],
   project:
   {

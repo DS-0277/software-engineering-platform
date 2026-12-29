@@ -109,8 +109,8 @@ test("An unknown name is still an error", lambda: assert_raises(ToolError, lambd
   ],
   quiz: [
     { q: 'What do you start from when you cut a tool?', options: ['From the job that has to get done', 'From the endpoints you already have', 'From the tables in the database'], answer: 0, explain: 'Endpoints are made for programmers who read the manual once.' },
-    { q: 'What\'s good about putting a check into the tool?', options: ['It saves a file', 'It can\'t be forgotten, whatever the model does', 'The model learns it'], answer: 1, explain: 'Rules guide, code guarantees.' },
-    { q: 'When is a tool too big?', options: ['When it makes more than one call inside', 'When its name has two words', 'When it has to interpret the request itself'], answer: 2, explain: 'Then you\'ve hidden an agent in a tool.' }
+    { q: 'What\'s good about putting a check into the tool?', options: ['It saves a file', 'It can\'t be forgotten, whatever the model does', 'The model learns the check with time and later does it by itself'], answer: 1, explain: 'Rules guide, code guarantees.' },
+    { q: 'When is a tool too big?', options: ['When it makes more than one call to a database inside, even if nobody sees that', 'When its name has two words', 'When it has to interpret the request itself'], answer: 2, explain: 'Then you\'ve hidden an agent in a tool.' }
   ],
   project:
   {

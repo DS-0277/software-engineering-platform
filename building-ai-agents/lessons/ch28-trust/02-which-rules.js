@@ -52,9 +52,9 @@ print("\\n".join(prepare({"decides": "no", "health": "no", "children": "no", "so
     }
   ],
   quiz: [
-    { q: 'What does the EU\'s AI Act mostly go by?', options: ['The size of the model', 'What the system\'s used for', 'The programming language'], answer: 1, explain: 'The same agent can be harmless or strictly regulated.' },
-    { q: 'An agent sorts applications. What do you do?', options: ['Just begin, it\'s only software', 'Treat it as high risk and get advice, before you build', 'Put "AI" in front of the name, that\'s enough'], answer: 1, explain: 'Work is on the list of high-risk uses.' },
-    { q: 'Do the ordinary laws still apply to an agent?', options: ['Yes, all of them: data protection, consumer protection, working law ...', 'No, only the AI Act', 'Only during the day'], answer: 0, explain: 'The AI Act comes on top.' }
+    { q: 'What does the EU\'s AI Act mostly go by?', options: ['The size of the model and the number of customers who use it each month', 'What the system\'s used for', 'The programming language'], answer: 1, explain: 'The same agent can be harmless or strictly regulated.' },
+    { q: 'An agent sorts applications. What do you do?', options: ['Just begin, it\'s only software', 'Treat it as high risk and get advice, before you build', 'Put "AI" in front of the name, because that\'s enough for every kind of use'], answer: 1, explain: 'Work is on the list of high-risk uses.' },
+    { q: 'Do the ordinary laws still apply to an agent?', options: ['Yes, all of them: data protection, consumer protection, working law ...', 'No, the AI Act replaces them for everything that a computer decides', 'Only during the day'], answer: 0, explain: 'The AI Act comes on top.' }
   ],
   project:
   {

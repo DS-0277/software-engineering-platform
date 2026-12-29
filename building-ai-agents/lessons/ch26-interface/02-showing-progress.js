@@ -92,9 +92,9 @@ test("Error and end", lambda: assert_equal([status([S(1, "A"), E("error", 1)]), 
     }
   ],
   quiz: [
-    { q: 'Nothing moves for 30 seconds. What do people do?', options: ['They wait patiently', 'They reload the page or go away', 'They read the source code'], answer: 1, explain: 'One line that changes is enough.' },
+    { q: 'Nothing moves for 30 seconds. What do people do?', options: ['They wait patiently, because they know that a good answer takes time', 'They reload the page or go away', 'They read the source code'], answer: 1, explain: 'One line that changes is enough.' },
     { q: 'What\'s the honest version of a progress bar?', options: ['"12 of 40 invoices read"', '"87%", because it looks good', 'A bar that always creeps on slowly'], answer: 0, explain: 'Only what you really know.' },
-    { q: 'Who gets to see <code>call: part_stock {"part": "BP-02"}</code>?', options: ['Every customer', 'Nobody', 'You, and whoever has to check a run'], answer: 2, explain: 'The customer reads: "Checking whether brake pads are there".' }
+    { q: 'Who gets to see <code>call: part_stock {"part": "BP-02"}</code>?', options: ['Every customer, because openness creates trust and nobody has to ask', 'Nobody', 'You, and whoever has to check a run'], answer: 2, explain: 'The customer reads: "Checking whether brake pads are there".' }
   ],
   project:
   {

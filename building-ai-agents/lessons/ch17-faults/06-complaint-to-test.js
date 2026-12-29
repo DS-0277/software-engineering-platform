@@ -93,8 +93,8 @@ test("Another cause, another test", two)
   ],
   quiz: [
     { q: 'When do you write the test?', options: ['After the repair', 'Before it, and it must fail first', 'Once a year'], answer: 1, explain: 'A test that\'s green at once hasn\'t caught the fault.' },
-    { q: 'The fault\'s been repaired. Why keep the test?', options: ['For decoration', 'Because deleting takes time', 'So that the next change can\'t bring it back unnoticed'], answer: 2, explain: 'That\'s how your collection grows out of real cases.' },
-    { q: 'What do you take out before a real conversation becomes a test?', options: ['Names, telephone numbers, addresses', 'The question', 'The typing mistakes'], answer: 0, explain: 'The typing mistakes are valuable. The names are private.' }
+    { q: 'The fault\'s been repaired. Why keep the test?', options: ['For decoration', 'Because the number of tests shows how much work has gone into the agent', 'So that the next change can\'t bring it back unnoticed'], answer: 2, explain: 'That\'s how your collection grows out of real cases.' },
+    { q: 'What do you take out before a real conversation becomes a test?', options: ['Names, telephone numbers, addresses', 'The question', 'The typing mistakes and everything else that would make it harder to read'], answer: 0, explain: 'The typing mistakes are valuable. The names are private.' }
   ],
   project:
   {

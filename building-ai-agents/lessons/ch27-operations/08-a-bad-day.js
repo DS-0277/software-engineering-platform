@@ -111,8 +111,8 @@ test("A typing error mustn't pass quietly", lambda: assert_raises(ValueError, la
   ],
   quiz: [
     { q: 'Pip is cancelling appointments without being asked. What do you do first?', options: ['Look for the cause', 'Write better rules', 'Stop it: take away the cancelling, or switch everything off'], answer: 2, explain: 'Damage first, cause later.' },
-    { q: 'What must be rolled back together?', options: ['Rules, tools and model', 'Only the rules', 'Only the website'], answer: 0, explain: 'They were tested together.' },
-    { q: '"Mina put a page into the guide." Is that the cause?', options: ['Yes, talk to Mina', 'No: the gap is that a page in the guide can trigger cancellations', 'The cause doesn\'t matter'], answer: 1, explain: 'Look for the gap, not for the person.' }
+    { q: 'What must be rolled back together?', options: ['Rules, tools and model', 'Only the rules, because they\'re the part that was changed most recently', 'Only the website'], answer: 0, explain: 'They were tested together.' },
+    { q: '"Mina put a page into the guide." Is that the cause?', options: ['Yes, so talk to Mina and make sure that only Rosa may write in the guide', 'No: the gap is that a page in the guide can trigger cancellations', 'The cause doesn\'t matter'], answer: 1, explain: 'Look for the gap, not for the person.' }
   ],
   project:
   {

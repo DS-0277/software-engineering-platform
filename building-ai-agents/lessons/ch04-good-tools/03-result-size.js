@@ -74,7 +74,7 @@ test("Nothing found", lambda: assert_equal(clip([], 10), "(all 0 shown)"))
   ],
   quiz: [
     { q: 'Why is a big result in an early step so expensive?', options: ['It goes along in every step after it', 'The tool takes longer', 'It\'s stored twice'], answer: 0, explain: 'In step 2 of 10, it\'s read eight more times.' },
-    { q: 'A search has 61 hits and shows 3. What belongs in the result besides the hits?', options: ['The database query', 'That there are 61, and how to get more', 'An apology'], answer: 1, explain: 'Otherwise the agent believes that three is all there is.' },
+    { q: 'A search has 61 hits and shows 3. What belongs in the result besides the hits?', options: ['The database query that was used, so that the model can improve it itself', 'That there are 61, and how to get more', 'An apology'], answer: 1, explain: 'Otherwise the agent believes that three is all there is.' },
     { q: 'Should internal ids be in a result?', options: ['Always', 'Never', 'Only if a later call needs them'], answer: 2, explain: 'Everything else is ballast that has to be read every time.' }
   ],
   project:
