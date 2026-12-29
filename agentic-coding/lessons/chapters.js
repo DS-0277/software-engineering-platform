@@ -133,5 +133,11 @@ window.CHAPTERS = [
     title: 'Data and services',
     summary: 'Databases, interfaces between programs, payments, accounts: the places where a mistake is expensive, and where a clear agreement beforehand saves the most.',
     lessons: ['data-model', 'changing-live-data', 'api-contract', 'outside-services', 'accounts-and-access', 'adding-an-ai-feature']
+  },
+  {
+    id: 'market-day',
+    title: 'Market Day, from idea to launch',
+    summary: 'The whole way once, in one go: a page of ideas, a skeleton, rules, the first slice, the hard rules, sign-in, polish, launch and the first Saturday.',
+    lessons: ['idea-on-one-page', 'stack-and-skeleton', 'ground-rules', 'first-slice', 'stock-and-closing', 'stallholders-sign-in', 'making-it-pleasant', 'ready-for-launch', 'first-saturday']
   }
 ];

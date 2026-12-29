@@ -173,4 +173,14 @@
   v('outside-services', 'The four rules for return calls', 'webhook-storm', 'Friday, 17:58', 'The payment service calls. Switch on the four rules, one after the other.');
   v('accounts-and-access', 'Two different questions', 'access-matrix', 'Who may do what?', 'Set the rules. The attacker on the right tries out everything.');
   v('adding-an-ai-feature', 'The short map', 'ai-feature-map', 'From the click to the answer', 'Follow one request. Which stations does a finished feature have, and which does the first draft lack?');
+  // Chapter 23
+  v('idea-on-one-page', 'The page', 'page-builder', 'What goes into version 1?', 'Eleven wishes, one page. Choose, and see what it costs and what it brings.');
+  v('stack-and-skeleton', 'The skeleton first', 'skeleton-first', 'Skeleton first, or features first?', 'Twelve days. When does it run where people can see it?');
+  v('ground-rules', 'Before the first brief', 'rules-in-place', 'Which rule catches what?', 'Seven mishaps from later chapters. Which part of the frame would have caught them?');
+  v('first-slice', 'From top to bottom, and very thin', 'one-slice', 'Layers or slices?', 'Build the same thing twice. After which day can Mara say something?');
+  v('stock-and-closing', 'The race for the last loaf', 'last-loaf', 'The last loaf', 'Ada and Ben press at the same time. Move the gap between looking and selling.');
+  v('stallholders-sign-in', 'Abel wants to change his prices', 'sign-in-steps', 'Bea signs in', 'The path of a link. At each station, somebody is lurking.');
+  v('making-it-pleasant', 'How to brief that', 'before-after', 'Before and after', 'Four details from the walk across the market.');
+  v('ready-for-launch', 'The three that get forgotten', 'launch-list', 'Launch or not?', 'Tick off what you\'ve really seen. Then Saturday comes.');
+  v('first-saturday', 'Working with an agent when it\'s burning', 'saturday-3d', 'One morning at the market', 'Two ways of repairing it at 9:15.');
 })();
