@@ -34,7 +34,7 @@ print(f"waiting: on average {sum(waits) / len(waits):.1f} s, the slowest tenth {
     {
       heading: 'Before it answers the phone',
       html: `
-<ul><li><b>It says at the beginning that it isn't a person.</b> "Hello, this is Pip, the automatic assistant of Spoke & Bell." In the EU, that's been a duty since August 2026, more in Lesson 28.1</li><li><b>If you record</b>, say so and ask. In many places, recording without consent is a criminal offence</li><li><b>There's always a way to a person</b>, and it's mentioned at the beginning</li><li><b>First only outside opening hours.</b> Then nobody loses anything, because so far nobody has answered at all</li></ul>
+<ul><li><b>It says at the beginning that it isn't a person.</b> "Hello, this is Pip, the AI assistant of Spoke & Bell." In the EU, that's been a duty since August 2026, more in Lesson 28.1</li><li><b>If you record</b>, say so and ask. In many places, recording without consent is a criminal offence</li><li><b>There's always a way to a person</b>, and it's mentioned at the beginning</li><li><b>First only outside opening hours.</b> Then nobody loses anything, because so far nobody has answered at all</li></ul>
 `
     }
   ],

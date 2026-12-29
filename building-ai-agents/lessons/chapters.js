@@ -157,5 +157,17 @@ window.CHAPTERS = [
     title: 'The screen around the agent',
     summary: 'What people see, while it works and afterwards.',
     lessons: ['more-than-chat', 'showing-progress', 'live-updates', 'checkable-results', 'bad-moments', 'where-it-lives']
+  },
+  {
+    id: 'operations',
+    title: 'Running it every day',
+    summary: 'From "it works on my computer" to Monday morning, nine o\'clock.',
+    lessons: ['live-parts', 'many-at-once', 'seeing-every-step', 'cost-per-job', 'quicker', 'careful-launch', 'what-to-watch', 'a-bad-day']
+  },
+  {
+    id: 'trust',
+    title: 'Rules, trust and value',
+    summary: 'Saying what it is, handling data with care, standing by mistakes, and whether it\'s worth it.',
+    lessons: ['say-its-ai', 'which-rules', 'personal-data', 'who-answers', 'worth-it']
   }
 ];

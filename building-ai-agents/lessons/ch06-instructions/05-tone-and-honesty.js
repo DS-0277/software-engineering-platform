@@ -17,7 +17,7 @@ window.LESSONS.push({
       html: `
 <p>Describe tone with <b>examples and opposites</b>, not with adjectives. Everybody understands something different by "friendly".</p>
 <div class="tbl"><table><tr><th>Instead of</th><th>Say</th></tr><tr><td>"Be friendly and professional"</td><td>"Like a good colleague at the desk: warm, short, no slogans"</td></tr><tr><td>"Be empathetic"</td><td>"If somebody is annoyed: say in one sentence what went wrong, then what happens now"</td></tr><tr><td>"Don't be too long"</td><td>"Three sentences are usually enough"</td></tr></table></div>
-<p>And it should say what it is. When people first write to Pip, they read: "I'm Pip, the workshop's digital assistant." In the EU, that's required by law since August 2026 (Lesson 28.1). It's also simply decent.</p>
+<p>And it should say what it is. When people first write to Pip, they read: "I'm Pip, the workshop's AI assistant." In the EU, that's required by law since August 2026 (Lesson 28.1). It's also simply decent.</p>
 <p>Such a check doesn't find everything. But it finds the expensive ones, it costs nothing, and it never gets tired.</p>
 `,
       examples: [

@@ -14,7 +14,7 @@ window.LESSONS.push({
     {
       heading: 'Before and after, measured',
       html: `
-<p>The new rule repairs the first case and makes the second one worse: now Pip asks back even when somebody has clearly said "please book". Without the second case in the table, you'd have celebrated. Is that worse, or just more careful? <b>That's for Rosa to decide</b>, not for the table. But she needs the table for it.</p>
+<p>The new rule repairs the first case and makes the second one worse: now Pip asks back even when somebody has clearly said "please book". Without the second case in the table, you'd have celebrated. Is that worse, or just more careful? <b>That's for Rosa to decide</b>, not for the table. But Rosa needs the table for it.</p>
 `,
       examples: [
         { caption: 'Did it get better, or only different?', code: `from spoke import Shop, Model, Agent, table

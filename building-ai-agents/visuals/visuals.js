@@ -199,4 +199,19 @@
   v('checkable-results', '"I\'ve done everything!"', 'result-pair', 'Done, says the agent', 'The same work, two final reports.');
   v('bad-moments', 'The demo never shows them', 'state-switch', 'Five bad moments', 'One booking, five ways to go wrong. Compare the sentences.');
   v('where-it-lives', 'People don\'t come to the agent', 'four-places', 'The same task in four places', '"Your bicycle\'s ready", and a question about it.');
+  // Chapter 27
+  v('live-parts', 'What\'s behind the website', 'live-map', 'The workshop as a machine', 'Follow one question. Then switch something off.');
+  v('many-at-once', 'Monday, nine o\'clock', 'rush-hour', 'Rush hour', 'Set the number of workers and what happens to those who have to wait.');
+  v('seeing-every-step', 'A run as a drawing', 'trace-view', 'Where did it go wrong?', 'Three runs as traces. Find what\'s wrong in each.');
+  v('cost-per-job', 'The wrong number', 'cost-dial', 'What does one finished job cost?', 'Four levers. Try to halve the costs without getting worse.');
+  v('quicker', 'Measure first', 'waterfall', 'Twelve seconds, and where they go', 'Switch on improvements. The bars get shorter, or move beside one another.');
+  v('careful-launch', 'Not everybody at once', 'rollout', 'How far do you dare to go?', 'Turn it up. In one of the two versions, there\'s a mistake.');
+  v('what-to-watch', 'No error, and still wrong', 'dashboard', 'Two weeks with Pip', 'Go through the days. When would you have got up?');
+  v('a-bad-day', 'Monday, 9:00', 'bad-monday', 'Monday, 9:00', 'Decide three times. At the end, count the damage.');
+  // Chapter 28
+  v('say-its-ai', 'Decent, clever, and by now the law', 'first-message', 'Which first message is all right?', 'Five openings. Which are honest, and which only look it?');
+  v('which-rules', 'It\'s the use that counts', 'question-path', 'Where does your agent belong?', 'Answer the questions. The result is a first bearing, not legal advice.');
+  v('personal-data', 'The best data is the data you don\'t have', 'data-map', 'Where is Noor?', 'A phone number in the workshop. Find all the copies.');
+  v('who-answers', '"That wasn\'t us, that was the AI"', 'two-cases', 'Two cases', 'What happened, and what follows from it.');
+  v('worth-it', 'The last question, and really the first', 'value-dial', 'A year with Pip', 'Set the numbers for a workshop. When does it pay off?');
 })();
