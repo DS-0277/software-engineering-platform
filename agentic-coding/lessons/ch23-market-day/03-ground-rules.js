@@ -7,7 +7,7 @@ window.LESSONS.push({
       heading: 'Before the first brief',
       html: `
 <p>Half an hour that you'll earn back every day. The frame in which the agent works:</p>
-<ol><li><b>AGENTS.md,</b> short (Chapter 7): what, commands, the five rules that nobody could guess</li><li><b>The check,</b> one command (Lesson 9.4)</li><li><b>Permissions,</b> three lists (Lesson 12.3)</li><li><b>One guard</b> for what's dearest to you (Lesson 16.3)</li><li><b>main is protected,</b> everything comes through a pull request</li><li><b>A commit:</b> "Ground rules". Now it holds for everybody</li></ol>
+<ol><li><b>AGENTS.md,</b> short (Chapter 7): what, commands, the five rules that nobody could guess</li><li><b>The check,</b> one command (Lesson 9.8)</li><li><b>Permissions,</b> three lists (Lesson 12.3)</li><li><b>One guard</b> for what's dearest to you (Lesson 16.3)</li><li><b>main is protected,</b> everything comes through a pull request</li><li><b>A commit:</b> "Ground rules". Now it holds for everybody</li></ol>
 <p>Nine lines. Everything else will be added when something goes wrong, not beforehand.</p>
 `,
       examples: [

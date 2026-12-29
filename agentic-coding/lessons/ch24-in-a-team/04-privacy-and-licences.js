@@ -7,7 +7,7 @@ window.LESSONS.push({
       heading: 'What leaves the house',
       html: `
 <p>Everything an agent reads travels to the provider of the model: files, logs, output from the terminal. That's not a scandal, that's how it works. But you have to know <b>what</b> you send <b>where</b>, and <b>under which contract</b>.</p>
-<ul><li><b>Private plans</b> often allow your texts to be used for training, sometimes by default. GitHub, for example, has done that for the small Copilot plans since April 2026, until you object. <b>Look at the setting, today.</b></li><li><b>Business plans</b> as a rule rule it out by contract. That's the main reason why companies don't let anyone work with private accounts</li><li><b>How long is it stored?</b> Days, months, not at all? It's in the contract</li><li><b>Data of real people:</b> never into a session without a reason. For tests: made-up data (Lesson 21.4). In Europe, the GDPR also requires a contract with the provider</li></ul>
+<ul><li><b>Private plans</b> often allow your texts to be used for training, sometimes by default. GitHub, for example, has done that for the small Copilot plans since April 2026, until you object. <b>Look at the setting, today.</b></li><li><b>Business plans</b> as a rule rule it out by contract. That's the main reason why companies don't let anyone work with private accounts</li><li><b>How long is it stored?</b> Days, months, not at all? It's in the contract</li><li><b>Data of real people:</b> never into a session without a reason. For tests: made-up data (Lesson 12.7). In Europe, the GDPR also requires a contract with the provider</li></ul>
 <p>(This is an overview, not legal advice.)</p>
 `
     },

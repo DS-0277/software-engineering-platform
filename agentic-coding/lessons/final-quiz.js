@@ -95,6 +95,10 @@
   ask(25, 'You want to spend less and get better results at the same time. What do you do first?', ['Write shorter briefs', 'Leave out the review', 'Start a new session for each task, and make loud tools quiet', 'Always take the smallest model'], 2, 'A clear desk is cheap and good.');
   ask(25, 'You\'re comparing "with agent" and "without". What makes it fair?', ['Easy tasks with, hard ones without', 'Only count the first draft', 'Ask how it felt', 'Toss a coin, and count checking and later repairs as well'], 3, 'Feelings were off by nearly 40 points in an experiment.');
   ask(25, 'Which pair of numbers suits a report?', ['Time until it\'s online, and how often something is taken back', 'Lines of code, and tokens', 'Pull requests, and commits', 'Licences, and prompts'], 0, 'Speed and quality hold each other in check.');
+  ask(26, 'Which abilities should you go on training without an agent?', ['Remembering the names of all the functions', 'Reading code, finding faults, cutting up problems: what you need to judge the agent', 'Typing fast', 'None at all any more'], 1, 'Half an hour a week is enough.');
+  ask(26, 'You want to learn how a piece of code works. What do you ask for?', ['The solution, and then the next task', 'A summary in one line', 'Three solutions to choose from', 'One hint at a time, after your own attempt, and in the end you explain it'], 3, 'You do the thinking.');
+  ask(26, 'What decides whether you hand work over completely?', ['It\'s easy to check, and a mistake would be harmless', 'It takes a long time', 'The model\'s new', 'Somebody recommended it'], 0, 'Two questions, four fields.');
+  ask(26, 'Which line in AGENTS.md will still be useful in two years\' time?', ['"Think step by step"', '"You\'re a world-class expert"', '"Phone numbers are text, because of the zero at the front"', '"NEVER EVER make mistakes!!!"'], 2, 'Information that only you have doesn\'t expire.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

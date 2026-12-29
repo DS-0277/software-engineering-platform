@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'Two different questions',
       html: `
-<p><b>Who are you?</b> (<i>signing in</i>) And: <b>are you allowed to do that?</b> (<i>access</i>). Agents mix them up again and again. The typical hole: the page checks whether you're signed in, but not whether order 8 is <i>yours</i> (Lesson 10.5).</p>
+<p><b>Who are you?</b> (<i>signing in</i>) And: <b>are you allowed to do that?</b> (<i>access</i>). Agents mix them up again and again. The typical hole: the page checks whether you're signed in, but not whether order 8 is <i>yours</i> (Lesson 13.7).</p>
 <p><b>Signing in: never build it yourself.</b> Passwords, forgotten passwords, two-step codes, sessions that expire: there are proven libraries and services for that. If an agent begins with <code>function hashPassword</code>, stop it.</p>
 <p><b>Access: nobody can build that for you,</b> because only you know the rules. So write them down as a table. That's the best brief there is, and at the same time the list of tests.</p>
 `

@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'A bill with a surprise',
       html: `
-<p>Bo's session on Tuesday: 80 steps, $6.40. "But I only wrote ten sentences!" That's right. Your sentences cost practically nothing. What costs is that <b>with every step, the whole desk is read again</b> (Lesson 3.5).</p>
+<p>Bo's session on Tuesday: 80 steps, $6.40. "But I only wrote ten sentences!" That's right. Your sentences cost practically nothing. What costs is that <b>with every step, the whole desk is read again</b> (Lesson 6.3).</p>
 <p>Where the tokens go, in a typical long session:</p>
 <div class="tbl"><table><tr><th>What</th><th>Share, roughly</th></tr><tr><td>Reading everything again, from the cache</td><td>the largest number by far, but cheap per piece</td></tr><tr><td>New things to read: files, output from the terminal</td><td>a lot, at the full price</td></tr><tr><td>What the model writes and thinks</td><td>few, but the most expensive ones</td></tr><tr><td>Your own sentences</td><td>hardly anything</td></tr></table></div>
 `

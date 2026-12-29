@@ -151,5 +151,11 @@ window.CHAPTERS = [
     title: 'Cost and results',
     summary: 'Where tokens and money go, how to spend less, and how to find out honestly whether it helps.',
     lessons: ['where-tokens-go', 'spending-less', 'measuring-honestly', 'comparing-tools', 'what-to-report']
+  },
+  {
+    id: 'staying-good',
+    title: 'Staying good at this',
+    summary: 'Keep your own skills, learn faster with an agent, know what to hand over, and stay calm while everything changes.',
+    lessons: ['skills-that-fade', 'learning-with-agent', 'what-to-hand-over', 'keeping-up', 'old-advice']
   }
 ];

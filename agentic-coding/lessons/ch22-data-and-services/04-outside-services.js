@@ -7,7 +7,7 @@ window.LESSONS.push({
       heading: 'Money, email, messages',
       html: `
 <p>Payments, emails, maps: nobody builds that themselves. An agent connects such a service in half an hour, because it knows the documentation. <b>Four things you should ask about:</b></p>
-<ol><li><b>Test mode.</b> Every decent payment service has one, with keys and card numbers of its own. The agent only gets those (Lesson 13.2). Otherwise, it "just quickly tests" with real money</li><li><b>Current documentation.</b> Its knowledge is months old, and services change. "Read the current docs at ... before you begin"</li><li><b>What if it doesn't answer?</b> Time limit, a second attempt, a message to the person. What happens to the order in the meantime?</li><li><b>The return call.</b> Payment services call <i>you</i> when the money's there (a <i>webhook</i>). It can come twice, late, or from somebody who's only pretending</li></ol>
+<ol><li><b>Test mode.</b> Every decent payment service has one, with keys and card numbers of its own. The agent only gets those (Lesson 13.3). Otherwise, it "just quickly tests" with real money</li><li><b>Current documentation.</b> Its knowledge is months old, and services change. "Read the current docs at ... before you begin"</li><li><b>What if it doesn't answer?</b> Time limit, a second attempt, a message to the person. What happens to the order in the meantime?</li><li><b>The return call.</b> Payment services call <i>you</i> when the money's there (a <i>webhook</i>). It can come twice, late, or from somebody who's only pretending</li></ol>
 `
     },
     {

@@ -21,7 +21,7 @@ window.LESSONS.push({
     {
       heading: 'The three rules for agents',
       html: `
-<ul><li><b>Never directly in production.</b> An agent writes the migration, you review it, the pipeline runs it (Lesson 13.3)</li><li><b>Try it on a copy</b> with real quantities. What takes a second with 20 rows can lock the table for minutes with two million</li><li><b>A backup before that, and one that's been restored once.</b> An untested backup is a hope</li></ul>
+<ul><li><b>Never directly in production.</b> An agent writes the migration, you review it, the pipeline runs it (Lesson 12.7)</li><li><b>Try it on a copy</b> with real quantities. What takes a second with 20 rows can lock the table for minutes with two million</li><li><b>A backup before that, and one that's been restored once.</b> An untested backup is a hope</li></ul>
 `
     }
   ],

@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'From top to bottom, and very thin',
       html: `
-<p>The temptation: first all the tables, then all the functions, then all the pages. After two weeks, everything's 60% finished and nothing works. Better <b>one slice through all the layers</b> (Lesson 5.4):</p>
+<p>The temptation: first all the tables, then all the functions, then all the pages. After two weeks, everything's 60% finished and nothing works. Better <b>one slice through all the layers</b> (Lesson 5.2):</p>
 <p>> Ada opens Abel's page, sees "Rye loaf, $4.20", presses "Order", types in her phone number, and sees "Your order: 1 rye loaf". Abel's list shows it.</p>
 <p>One stall. One product. No quantity, no closing time, no stock. But <b>real</b>: real page, real database, really online. Then you show it to Mara. Her first sentence will be worth more than three weeks of planning.</p>
 `

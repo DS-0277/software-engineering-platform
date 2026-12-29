@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'The feeling is wrong',
       html: `
-<p>You've already met the most famous experiment (Lesson 1.6): 16 experienced developers, 246 tasks in their own projects, in the spring of 2025. They <b>expected</b> to be 24% faster. Afterwards, they <b>believed</b> that they'd been 20% faster. The clock said: <b>19% slower.</b> A repetition with newer tools at the beginning of 2026 pointed in the other direction, but its range was so wide that nobody could be certain. And many hadn't wanted to do tasks without AI at all any more, which distorts the picture.</p>
+<p>You've already met the most famous experiment (Lesson 1.4): 16 experienced developers, 246 tasks in their own projects, in the spring of 2025. They <b>expected</b> to be 24% faster. Afterwards, they <b>believed</b> that they'd been 20% faster. The clock said: <b>19% slower.</b> A repetition with newer tools at the beginning of 2026 pointed in the other direction, but its range was so wide that nobody could be certain. And many hadn't wanted to do tasks without AI at all any more, which distorts the picture.</p>
 <p>What do you learn from that? Not "it's slow" or "it's fast". But: <b>you can't feel it.</b> You have to measure.</p>
 `
     },

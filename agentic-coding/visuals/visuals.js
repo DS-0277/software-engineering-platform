@@ -199,4 +199,12 @@
   v('comparing-tools', 'Your own test set: an hour\'s work', 'rank-or-own', 'Ranking or your own set?', 'Two tools, two tables. Which one do you take?');
   v('comparing-tools', 'Your own test set: an hour\'s work', 'same-task-thrice', 'One attempt says little', 'Have each tool try the same task again and again, and see when the picture calms down.');
   v('what-to-report', 'Three sentences for the management', 'pick-the-measure', 'Choose the measure', 'The management wants one number. What happens to the team with each one?');
+  // Chapter 26
+  v('skills-that-fade', 'Little and often', 'rust-check', 'What\'s got rusty?', 'Rate yourself honestly. You\'ll get a list of exercises with links to the lessons.');
+  v('skills-that-fade', 'Little and often', 'fading-curve', 'Use it or lose it', 'How does an ability develop over a year, with no practice, some, or a lot?');
+  v('learning-with-agent', 'The most patient teacher', 'hint-or-answer', 'Hint or answer?', 'The same question, five kinds of help. What\'s left the next day?');
+  v('what-to-hand-over', 'The map moves', 'trust-map', 'Your map of trust', 'Ten kinds of work. Put them where you\'d put them today.');
+  v('keeping-up', 'Three questions for everything new', 'news-inbox', 'Your inbox on Monday', 'Nine pieces of news. What gets an hour, what gets a note, what gets nothing?');
+  v('keeping-up', 'Three questions for everything new', 'monthly-hour', 'One hour a month', 'How the twelve hours of a year add up.');
+  v('old-advice', 'Trying it out instead of believing', 'does-it-still-help', 'Does this rule still help?', 'Switch rules off one at a time and look at what the test set says.');
 })();

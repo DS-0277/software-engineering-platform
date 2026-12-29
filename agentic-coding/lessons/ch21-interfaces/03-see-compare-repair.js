@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'Let it look for itself',
       html: `
-<p>An agent that writes CSS without seeing the page works blindfolded. Give it eyes: a browser that it operates itself. Then the loop from Lesson 2.1 closes for the look as well:</p>
+<p>An agent that writes CSS without seeing the page works blindfolded. Give it eyes: a browser that it operates itself. Then the loop from Lesson 1.2 closes for the look as well:</p>
 <p><b>write, open, take a picture, compare, repair.</b></p>
 <p>In practice, that's a tool for browsers: Playwright (as a command line tool for agents or as an MCP server), Chrome's developer tools, or the browser built into the app. Then:</p>
 <p>> Open the page at 390 and at 1,200 pixels, take a picture of each, and compare them with the sketch. List the differences, then repair them. At most three rounds. At the end, show me both pictures.</p>

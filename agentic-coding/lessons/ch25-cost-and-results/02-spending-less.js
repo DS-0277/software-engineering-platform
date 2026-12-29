@@ -7,7 +7,7 @@ window.LESSONS.push({
       heading: 'Saving without getting worse',
       html: `
 <p>The best thing about it: nearly everything that saves money also makes the results <b>better</b>, because the desk is clearer.</p>
-<ol><li><b>Start again after each task.</b> <code>/clear</code>. The most effective of all</li><li><b>Make tools quiet.</b> Test runner in short mode, only failures. A line in AGENTS.md: "<code>npm test -- --reporter=dot</code>"</li><li><b>Name the place in the brief.</b> "In <code>src/orders.js</code>" saves the search through 30 files</li><li><b>The right model.</b> Small tasks for the small one. A small model that needs three attempts isn't cheap (Lesson 3.7)</li><li><b>Take a look at what's always there.</b> Three MCP servers and 400 lines of AGENTS.md get read in every single step</li><li><b>Big searches to a helper</b> if you'll be carrying on afterwards for a long time (Lesson 17.4)</li></ol>
+<ol><li><b>Start again after each task.</b> <code>/clear</code>. The most effective of all</li><li><b>Make tools quiet.</b> Test runner in short mode, only failures. A line in AGENTS.md: "<code>npm test -- --reporter=dot</code>"</li><li><b>Name the place in the brief.</b> "In <code>src/orders.js</code>" saves the search through 30 files</li><li><b>The right model.</b> Small tasks for the small one. A small model that needs three attempts isn't cheap (Lesson 5.7)</li><li><b>Take a look at what's always there.</b> Three MCP servers and 400 lines of AGENTS.md get read in every single step</li><li><b>Big searches to a helper</b> if you'll be carrying on afterwards for a long time (Lesson 17.5)</li></ol>
 `
     },
     {

@@ -13,7 +13,7 @@ window.LESSONS.push({
     {
       heading: 'Working with an agent when it\'s burning',
       html: `
-<ul><li><b>First help, then repair.</b> Bea crosses out the order and calls the customer. That takes a minute, any code takes twenty</li><li><b>Find the cause, don't guess</b> (Lesson 11.4). "Show me all orders with a quantity below 1, and how they could come in. Don't change anything."</li><li><b>The smallest change,</b> with a test. No "while we're at it"</li><li><b>Nobody may skip the check.</b> Especially not today</li><li><b>Write along:</b> time, what was observed, what was done. For Monday</li></ul>
+<ul><li><b>First help, then repair.</b> Bea crosses out the order and calls the customer. That takes a minute, any code takes twenty</li><li><b>Find the cause, don't guess</b> (Lesson 11.3). "Show me all orders with a quantity below 1, and how they could come in. Don't change anything."</li><li><b>The smallest change,</b> with a test. No "while we're at it"</li><li><b>Nobody may skip the check.</b> Especially not today</li><li><b>Write along:</b> time, what was observed, what was done. For Monday</li></ul>
 `
     },
     {

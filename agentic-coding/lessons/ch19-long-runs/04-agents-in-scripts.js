@@ -18,7 +18,7 @@ window.LESSONS.push({
     {
       heading: 'Three rules for scripts',
       html: `
-<ol><li><b>Look at the exit code and at the errors.</b> An error text isn't an answer. In Claude Code, <code>is_error</code> says so</li><li><b>Demand a form.</b> "Answer with JSON: file, line, reason", best with a schema. And then <b>check</b> whether it fits (Lesson 13.5)</li><li><b>Per call, one small job.</b> Loop over 34 files with 34 fresh sessions: each has an empty shelf, and if number 17 goes wrong, there are still 33</li></ol>
+<ol><li><b>Look at the exit code and at the errors.</b> An error text isn't an answer. In Claude Code, <code>is_error</code> says so</li><li><b>Demand a form.</b> "Answer with JSON: file, line, reason", best with a schema. And then <b>check</b> whether it fits</li><li><b>Per call, one small job.</b> Loop over 34 files with 34 fresh sessions: each has an empty shelf, and if number 17 goes wrong, there are still 33</li></ol>
 <p>And the most important question first: <b>does it need an agent at all?</b> Whatever can be calculated is done by a normal line in the script. Only what has to be understood goes to the agent.</p>
 `
     }

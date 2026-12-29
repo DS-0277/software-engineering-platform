@@ -14,7 +14,7 @@ window.LESSONS.push({
       heading: 'What it needs from you',
       html: `
 <p>A cloud agent can't quickly ask, and there's nobody next to it who knows "how you start this". So</p>
-<ul><li><b>The project has to start with one command,</b> on an empty computer. That's the most frequent stumbling block</li><li><b>The brief has to be complete:</b> goal, place, limits, proof (Lesson 5.3)</li><li><b>The proof has to run there.</b> Whatever only works on your computer can't be checked by it</li><li><b>The network is limited.</b> Many only let packages through. Good (Lesson 12.4)!</li></ul>
+<ul><li><b>The project has to start with one command,</b> on an empty computer. That's the most frequent stumbling block</li><li><b>The brief has to be complete:</b> goal, place, limits, proof (Chapter 5)</li><li><b>The proof has to run there.</b> Whatever only works on your computer can't be checked by it</li><li><b>The network is limited.</b> Many only let packages through. Good (Lesson 12.4)!</li></ul>
 <p>The big ones: Claude Code on the web, Codex Cloud, Grok Build's cloud agents, GitHub's Copilot. With Copilot, a session lasts at most 59 minutes: another reason for small tasks.</p>
 `
     }

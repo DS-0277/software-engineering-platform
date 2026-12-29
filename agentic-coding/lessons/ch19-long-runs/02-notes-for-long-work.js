@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'Six hours, four memories',
       html: `
-<p>In the course of a long run, the shelf gets full several times. Each time, it's summed up, and something gets lost (Lesson 6.5). After the third time, the agent no longer knows why it decided against the first way at 10:00. So it tries it again.</p>
+<p>In the course of a long run, the shelf gets full several times. Each time, it's summed up, and something gets lost (Lesson 6.3). After the third time, the agent no longer knows why it decided against the first way at 10:00. So it tries it again.</p>
 <p>What helps is what helps people as well: <b>write it down.</b></p>
 `,
       examples: [
