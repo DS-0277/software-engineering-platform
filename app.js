@@ -9,9 +9,9 @@
   var FINAL = window.FINAL_QUIZ;
   var main = document.getElementById('main');
   var sidebar = document.getElementById('sidebar');
-  // window.COURSE (set in the course's index.html) says which course this is.
+  // window.COURSE (set in the course's index.html) says which course this is (readCourse adds it).
   // The JavaScript course sets nothing and gets these defaults.
-  var COURSE = Object.assign({
+  var COURSE = {
     lang: 'js',
     langLabel: 'JavaScript',
     logo: 'JS',
@@ -24,11 +24,19 @@
     printHint: 'Use console.log(...) to see values.',
     playgroundLead: 'Try anything here. Experiments are the fastest way to learn.',
     playgroundStart: '// Welcome to the Playground!\n// Write any JavaScript you like, then press Run.\n// Tip: top-level await, setTimeout and fetch all work here.\n\nconst fruits = ["apple", "banana", "cherry"];\n\nfor (const fruit of fruits) {\n  console.log("I like " + fruit);\n}\n'
-  }, window.COURSE || {});
-  var IS_PY = COURSE.lang === 'python';
-  // the language engine that needs a few seconds to start (Python, the TypeScript compiler); none for JavaScript
-  var ENGINE = window.LANG_ENGINE || (IS_PY ? window.PY : null);
-  var CODE_LABEL = COURSE.codeLabel || 'JavaScript';
+  };
+  // a course that can be followed in two languages (languages.js); null everywhere else
+  var LANGS = window.LANGUAGES || null;
+  if (LANGS) LANGS.start();
+  var IS_PY, ENGINE, CODE_LABEL;
+  function readCourse() {
+    Object.assign(COURSE, window.COURSE || {});
+    IS_PY = COURSE.lang === 'python';
+    // the language engine that needs a few seconds to start (Python, the TypeScript compiler); none for JavaScript
+    ENGINE = LANGS ? LANGS.engine() : window.LANG_ENGINE || (IS_PY ? window.PY : null);
+    CODE_LABEL = COURSE.codeLabel || 'JavaScript';
+  }
+  readCourse();
   var STORE_KEY = COURSE.storeKey;
   var TAB_NAME = { learn: 'Learn', practice: 'Practice', quiz: 'Quiz', project: 'Project' };
 
@@ -258,6 +266,7 @@
       h('div', { text: o.pct + '% complete (' + o.done + ' of ' + o.total + ' steps)' }),
       h('div', { class: 'bar' }, [h('i', { style: 'width:' + o.pct + '%' })])
     ]));
+    if (LANGS) sidebar.appendChild(h('div', { class: 'side-lang' }, [h('span', { text: 'Code in' }), languageSwitch('Language of the code in this course')]));
     var search = h('input', { class: 'side-search', type: 'search', placeholder: 'Find a lesson…', 'aria-label': 'Find a lesson' });
     search.value = filterText;
     search.addEventListener('input', function () { filterText = search.value; applyFilter(); });
@@ -469,6 +478,36 @@
     return box;
   }
 
+  /* ---------------------------------------- a whole course in two languages */
+  // the switch above every piece of code; it changes the language of the whole course
+  function languageSwitch(label) {
+    var bar = h('div', { class: 'lang-switch', role: 'group', 'aria-label': label });
+    COURSE.languages.forEach(function (l) {
+      bar.appendChild(h('button', { type: 'button', text: l.label, 'aria-pressed': String(l.id === LANGS.current()), onclick: function () { switchLanguage(l.id, bar); } }));
+    });
+    return bar;
+  }
+  function switchLanguage(id, bar) {
+    if (id === LANGS.current()) return;
+    var route = parseRoute(), inSidebar = sidebar.contains(bar);
+    // keep the reader's place: the switch that was pressed, or the first card in view, stays where it is
+    function marks() { return Array.prototype.slice.call(main.querySelectorAll(inSidebar ? '.card' : '.lang-switch')); }
+    var before = marks();
+    var mark = inSidebar ? before.filter(function (m) { return m.getBoundingClientRect().bottom > 0; })[0] : bar;
+    var index = before.indexOf(mark), top = mark ? mark.getBoundingClientRect().top : 0;
+    LANGS.choose(id);
+    readCourse();
+    if (ENGINE) ENGINE.preload();
+    if (route.page === 'final' || (route.page === 'lesson' && route.tab === 'quiz')) renderSidebar(route);   // a quiz keeps its answers; its next question comes in the new language
+    else {
+      render(true);
+      var after = marks()[index];
+      if (after) window.scrollBy({ top: after.getBoundingClientRect().top - top, behavior: 'instant' });
+    }
+    var pressed = (inSidebar ? sidebar.querySelector('.lang-switch') : marks()[index]).querySelector('[aria-pressed=true]');
+    pressed.focus({ preventScroll: true });
+  }
+
   function renderExample(ex) {
     if (ex.kind && window.EXAMPLE_KINDS && window.EXAMPLE_KINDS[ex.kind]) return window.EXAMPLE_KINDS[ex.kind](ex);
     if (ex.js && window.runJs) return renderTwoLanguages(ex);
@@ -479,6 +518,7 @@
       wrap.appendChild(staticCode(ex.code, ex.lang));
       return wrap;
     }
+    if (LANGS) wrap.appendChild(languageSwitch('Language of the code in this course'));
     wrap.appendChild(h('div', { class: 'try-label', text: ex.caption || 'Try it. You can edit this code:' }));
     var out = h('div', { class: 'output' });
     var editor;
@@ -554,6 +594,8 @@
   function renderExercise(ex, index, ctx, opts) {
     opts = opts || {};
     if (ex.kind && window.EXERCISE_KINDS && window.EXERCISE_KINDS[ex.kind]) return renderKind(ex, index, ctx, opts);
+    var draftKey = LANGS ? LANGS.draftKey(ex.id) : ex.id;
+    if (LANGS) ex = Object.assign({}, ex);   // this card stays in its language, also while a run is still going
     var isDom = ex.kind === 'dom';
     var done = !!state.exercises[ex.id];
     var card = h('section', { class: 'card ex' + (done ? ' done' : '') });
@@ -580,7 +622,8 @@
       card.appendChild(h('div', { class: 'pv-label', text: 'Your ' + CODE_LABEL }));
     }
 
-    var draft = state.drafts[ex.id];
+    if (LANGS) card.appendChild(languageSwitch('Language of the code in this course'));
+    var draft = state.drafts[draftKey];
     var edWrap = h('div');
     card.appendChild(edWrap);
     var inp = inputBox((ex.inputs || []).join('\n'));
@@ -594,7 +637,7 @@
         inp.sync(v);
         clearTimeout(timer);
         timer = setTimeout(function () {
-          if (v === ex.starter) delete state.drafts[ex.id]; else state.drafts[ex.id] = v;
+          if (v === ex.starter) delete state.drafts[draftKey]; else state.drafts[draftKey] = v;
           save();
         }, 400);
       }
@@ -1210,8 +1253,6 @@
     });
   }
 
-  var PLAYGROUND_START = COURSE.playgroundStart;
-
   function renderPlayground(page) {
     // a course can bring its own free-practice page (the design courses' Design Studio)
     if (COURSE.renderPlayground) {
@@ -1221,6 +1262,7 @@
       });
       return;
     }
+    var PLAYGROUND_START = COURSE.playgroundStart, draftKey = LANGS ? LANGS.draftKey('playground') : 'playground';
     page.appendChild(h('div', { class: 'eyebrow', text: 'Free practice' }));
     page.appendChild(h('h1', { text: 'Playground' }));
     page.appendChild(h('p', { class: 'lead', text: COURSE.playgroundLead }));
@@ -1240,15 +1282,16 @@
         runBtn.disabled = false;
       });
     }
+    if (LANGS) card.appendChild(languageSwitch('Language of the code in this course'));
     var edWrap = h('div');
     card.appendChild(edWrap);
     editor = createEditor(edWrap, {
-      value: state.drafts.playground != null ? state.drafts.playground : PLAYGROUND_START,
+      value: state.drafts[draftKey] != null ? state.drafts[draftKey] : PLAYGROUND_START,
       minLines: 12, maxLines: 24, onRun: run, label: 'Playground code',
       onChange: function (v) {
         inp.sync(v);
         clearTimeout(timer);
-        timer = setTimeout(function () { state.drafts.playground = v; save(); }, 400);
+        timer = setTimeout(function () { state.drafts[draftKey] = v; save(); }, 400);
       }
     });
     inp.sync(editor.getValue());
@@ -1267,7 +1310,7 @@
   }
 
   /* ---------------------------------------------------------------- render */
-  function render() {
+  function render(keepPlace) {
     var route = parseRoute();
     document.body.classList.remove('menu-open');
     refreshTabs = null;
@@ -1295,7 +1338,7 @@
     renderSidebar(route);
     var active = sidebar.querySelector('.nav a.active');
     if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
-    window.scrollTo(0, 0);
+    if (keepPlace !== true) window.scrollTo(0, 0);   // (as an event listener it gets the event)
   }
 
   window.addEventListener('hashchange', render);

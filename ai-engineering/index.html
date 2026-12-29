@@ -21,9 +21,6 @@
   <script>
     window.LESSONS = [];
     window.COURSE = {
-      lang: 'js',
-      langLabel: 'JavaScript',
-      codeLabel: 'JavaScript',
       logo: 'AI',
       logoClass: 'aieng',
       name: 'AI Engineering',
@@ -31,19 +28,37 @@
       title: 'AI Engineering Course',
       heroTitle: 'Learn AI engineering, from your first model call to shipped AI products',
       homeLine: 'Every lesson has ideas to explore with 3D scenes and live widgets, practice tasks where you write code against a toy model and make design decisions, a quiz, and a project.',
-      homeNote: '<b>On the AI Engineering shelf.</b> You need basic JavaScript (variables, functions, arrays, objects, async/await). No maths beyond school level, and no API keys: everything runs offline in your browser on a small built-in toy model.',
+      homeNote: '<b>On the AI Engineering shelf.</b> The code comes in <b>Python</b>, with a switch to JavaScript. You need the basics of one of them (variables, functions, lists, dictionaries or objects). No maths beyond school level, and no API keys: everything runs offline in your browser on a small built-in toy model.',
       storeKey: 'aiengineering.progress.v1',
       libraryHref: '../library/index.html',
-      printHint: 'Use console.log(...) to see values. The toy model kit is in the global AI object.',
-      practiceIntro: '<p><b>How this works:</b> some tasks are <b>code</b>: you write JavaScript against the built-in toy model kit (the global <code>AI</code> object) and press Run to check it. Others ask you to <b>sort</b> and <b>order</b> cards, <b>estimate</b> numbers, pick the best option in a <b>scenario</b>, or <b>write</b> a short decision. Each task tells you how it is checked. Your work is saved automatically.</p>',
       projectIntro: '<p><b>Project time!</b> Now you use the whole lesson on a bigger, realistic task. Take it one step at a time; your work is saved as you go.</p>',
       playgroundLabel: 'AI Playground',
       playgroundIcon: '✦',
       playgroundLead: 'Try the toy model kit: tokenize text, compare embeddings, call the pretend chat model. Nothing here is checked.',
-      playgroundStart: '// The AI Playground. The global AI object is the course\'s toy model kit.\n\nconst text = "The model predicts the next token.";\nconsole.log(AI.tokenize(text));\nconsole.log("tokens:", AI.countTokens(text));\n\nconsole.log("cat vs dog:", AI.cosine(AI.vec("cat"), AI.vec("dog")).toFixed(2));\nconsole.log("cat vs car:", AI.cosine(AI.vec("cat"), AI.vec("car")).toFixed(2));\n\nconst reply = await AI.chat({\n  system: "[RET-01] Unworn items can be returned within 30 days of delivery.",\n  messages: [{ role: "user", content: "Can I return unworn shoes after 20 days?" }]\n});\nconsole.log(reply);\n'
+      // Python first; the switch in the sidebar and above every piece of code changes the whole course (languages.js)
+      languages: [
+        { id: 'python', label: 'Python', course: {
+          langLabel: 'Python',
+          codeLabel: 'Python',
+          printHint: 'Use print(...) to see values. The toy model kit is in the global AI object.',
+          practiceIntro: '<p><b>How this works:</b> some tasks are <b>code</b>: you write Python against the built-in toy model kit (the global <code>AI</code> object) and press Run to check it. Others ask you to <b>sort</b> and <b>order</b> cards, <b>estimate</b> numbers, pick the best option in a <b>scenario</b>, or <b>write</b> a short decision. Each task tells you how it is checked. Your work is saved automatically.</p>',
+          playgroundStart: '# The AI Playground. The global AI object is the course\'s toy model kit.\n\ntext = "The model predicts the next token."\nprint(AI.tokenize(text))\nprint("tokens:", AI.count_tokens(text))\n\nprint("cat vs dog:", round(AI.cosine(AI.vec("cat"), AI.vec("dog")), 2))\nprint("cat vs car:", round(AI.cosine(AI.vec("cat"), AI.vec("car")), 2))\n\nreply = AI.chat(\n    system="[RET-01] Unworn items can be returned within 30 days of delivery.",\n    messages=[{"role": "user", "content": "Can I return unworn shoes after 20 days?"}],\n)\nprint(reply)\n'
+        } },
+        { id: 'js', label: 'JavaScript', course: {
+          langLabel: 'JavaScript',
+          codeLabel: 'JavaScript',
+          printHint: 'Use console.log(...) to see values. The toy model kit is in the global AI object.',
+          practiceIntro: '<p><b>How this works:</b> some tasks are <b>code</b>: you write JavaScript against the built-in toy model kit (the global <code>AI</code> object) and press Run to check it. Others ask you to <b>sort</b> and <b>order</b> cards, <b>estimate</b> numbers, pick the best option in a <b>scenario</b>, or <b>write</b> a short decision. Each task tells you how it is checked. Your work is saved automatically.</p>',
+          playgroundStart: '// The AI Playground. The global AI object is the course\'s toy model kit.\n\nconst text = "The model predicts the next token.";\nconsole.log(AI.tokenize(text));\nconsole.log("tokens:", AI.countTokens(text));\n\nconsole.log("cat vs dog:", AI.cosine(AI.vec("cat"), AI.vec("dog")).toFixed(2));\nconsole.log("cat vs car:", AI.cosine(AI.vec("cat"), AI.vec("car")).toFixed(2));\n\nconst reply = await AI.chat({\n  system: "[RET-01] Unworn items can be returned within 30 days of delivery.",\n  messages: [{ role: "user", content: "Can I return unworn shoes after 20 days?" }]\n});\nconsole.log(reply);\n'
+        } }
+      ]
     };
   </script>
   <script src="../runner.js"></script>
+  <script>window.runJs = window.runCode;</script>
+  <script src="../python/sandbox.js"></script>
+  <script src="../python/pyrunner.js"></script>
+  <script src="../languages.js"></script>
   <script src="../editor.js"></script>
 
   <!-- Lessons (this list is kept up to date by: node tools/design-index.js) -->
@@ -132,6 +147,88 @@
   <script src="lessons/ch15-capstones/04-course-review.js"></script>
   <script src="lessons/chapters.js"></script>
   <script src="lessons/final-quiz.js"></script>
+  <script src="python/00-kit.js"></script>
+  <script src="python/ch01-foundations/01-what-is-ai-engineering.js"></script>
+  <script src="python/ch01-foundations/02-anatomy-llm-app.js"></script>
+  <script src="python/ch01-foundations/03-framing-ai-features.js"></script>
+  <script src="python/ch01-foundations/04-choosing-a-model.js"></script>
+  <script src="python/ch01-foundations/05-quality-latency-cost.js"></script>
+  <script src="python/ch02-llms/01-tokens.js"></script>
+  <script src="python/ch02-llms/02-embeddings.js"></script>
+  <script src="python/ch02-llms/03-attention.js"></script>
+  <script src="python/ch02-llms/04-training-llms.js"></script>
+  <script src="python/ch02-llms/05-decoding-sampling.js"></script>
+  <script src="python/ch02-llms/06-context-hallucination.js"></script>
+  <script src="python/ch03-apis/01-chat-request.js"></script>
+  <script src="python/ch03-apis/02-roles-parameters.js"></script>
+  <script src="python/ch03-apis/03-streaming.js"></script>
+  <script src="python/ch03-apis/04-errors-retries.js"></script>
+  <script src="python/ch03-apis/05-tokens-cost.js"></script>
+  <script src="python/ch03-apis/06-adapters-routing.js"></script>
+  <script src="python/ch04-prompting/01-clear-instructions.js"></script>
+  <script src="python/ch04-prompting/02-few-shot.js"></script>
+  <script src="python/ch04-prompting/03-structured-output.js"></script>
+  <script src="python/ch04-prompting/04-reasoning-models.js"></script>
+  <script src="python/ch04-prompting/05-context-engineering.js"></script>
+  <script src="python/ch04-prompting/06-caching-templates.js"></script>
+  <script src="python/ch05-vectors/01-embedding-models.js"></script>
+  <script src="python/ch05-vectors/02-similarity-measures.js"></script>
+  <script src="python/ch05-vectors/03-vector-indexes.js"></script>
+  <script src="python/ch05-vectors/04-vector-databases.js"></script>
+  <script src="python/ch05-vectors/05-hybrid-search.js"></script>
+  <script src="python/ch06-rag/01-rag-pipeline.js"></script>
+  <script src="python/ch06-rag/02-chunking.js"></script>
+  <script src="python/ch06-rag/03-retrieval-reranking.js"></script>
+  <script src="python/ch06-rag/04-grounded-answers.js"></script>
+  <script src="python/ch06-rag/05-advanced-rag.js"></script>
+  <script src="python/ch06-rag/06-rag-failures.js"></script>
+  <script src="python/ch06-rag/07-law-library.js"></script>
+  <script src="python/ch06-rag/08-legal-assistant.js"></script>
+  <script src="python/ch07-tools/01-tool-calling.js"></script>
+  <script src="python/ch07-tools/02-tool-contracts.js"></script>
+  <script src="python/ch07-tools/03-tool-loop.js"></script>
+  <script src="python/ch07-tools/04-side-effects.js"></script>
+  <script src="python/ch07-tools/05-mcp.js"></script>
+  <script src="python/ch08-agents/01-what-is-an-agent.js"></script>
+  <script src="python/ch08-agents/02-agent-loop.js"></script>
+  <script src="python/ch08-agents/03-workflow-patterns.js"></script>
+  <script src="python/ch08-agents/04-agent-memory.js"></script>
+  <script src="python/ch08-agents/05-multi-agent.js"></script>
+  <script src="python/ch08-agents/06-bounding-agents.js"></script>
+  <script src="python/ch09-evaluation/01-why-evals.js"></script>
+  <script src="python/ch09-evaluation/02-golden-datasets.js"></script>
+  <script src="python/ch09-evaluation/03-eval-metrics.js"></script>
+  <script src="python/ch09-evaluation/04-llm-judge.js"></script>
+  <script src="python/ch09-evaluation/05-human-review.js"></script>
+  <script src="python/ch09-evaluation/06-evals-in-ci.js"></script>
+  <script src="python/ch10-safety/01-prompt-injection.js"></script>
+  <script src="python/ch10-safety/02-guardrails.js"></script>
+  <script src="python/ch10-safety/03-privacy-pii.js"></script>
+  <script src="python/ch10-safety/04-hallucinations.js"></script>
+  <script src="python/ch10-safety/05-responsible-ai.js"></script>
+  <script src="python/ch10-safety/06-release-gates.js"></script>
+  <script src="python/ch11-production/01-serving-architecture.js"></script>
+  <script src="python/ch11-production/02-latency-streaming.js"></script>
+  <script src="python/ch11-production/03-cost-optimisation.js"></script>
+  <script src="python/ch11-production/04-observability.js"></script>
+  <script src="python/ch11-production/05-rollouts.js"></script>
+  <script src="python/ch11-production/06-self-hosting.js"></script>
+  <script src="python/ch12-multimodal/01-vision-input.js"></script>
+  <script src="python/ch12-multimodal/02-documents-ocr.js"></script>
+  <script src="python/ch12-multimodal/03-voice-loops.js"></script>
+  <script src="python/ch12-multimodal/04-multimodal-evals.js"></script>
+  <script src="python/ch13-customising/01-prompt-rag-or-tune.js"></script>
+  <script src="python/ch13-customising/02-tuning-in-practice.js"></script>
+  <script src="python/ch13-customising/03-evaluating-tuned.js"></script>
+  <script src="python/ch14-interview/01-concept-questions.js"></script>
+  <script src="python/ch14-interview/02-ai-system-design.js"></script>
+  <script src="python/ch14-interview/03-debugging-scenarios.js"></script>
+  <script src="python/ch14-interview/04-mock-interview.js"></script>
+  <script src="python/ch15-capstones/01-policy-capstone.js"></script>
+  <script src="python/ch15-capstones/02-support-agent-capstone.js"></script>
+  <script src="python/ch15-capstones/03-shipping-capstone.js"></script>
+  <script src="python/ch15-capstones/04-course-review.js"></script>
+  <script src="python/final-quiz.js"></script>
   <!-- lessons:end -->
 
   <script src="../library/vendor/three.min.js"></script>
