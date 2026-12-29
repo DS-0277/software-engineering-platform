@@ -86,6 +86,20 @@
   v('never-twice', 'The most expensive second in the chapter', 'double-order', 'The double order', 'Three runs of the same job. Two went wrong. Where?');
   v('waiting', 'Waiting costs nothing, if you do it right', 'three-days', 'Three days in the workshop', 'Amara\'s chain is ordered. Jump forward, day by day.');
   v('waking-up', 'Who rings the bell?', 'bells', 'Four bells', 'Follow one signal of each kind to the agent.');
-  v('durable-engines', 'You don\'t have to build all of this yourself', 'engine-choice', 'Which one fits?', 'Five ways, checked in December 2026.');
+  v('durable-engines', 'You don\'t have to build all of this yourself', 'engine-choice', 'Which one fits?', 'Six ways, checked in December 2026.');
   v('fresh-run', 'The shift changes', 'shift-note', 'The note for the next shift', 'Your context is almost full. Write what the next run needs, and no more.');
+  // Chapter 12
+  v('who-decides', 'Three boxes for every action', 'action-boxes', 'Pip\'s actions', 'Put each action into the right box.');
+  v('real-approvals', '"Allow? Yes / No"', 'two-screens', 'Two approval screens', 'Rosa has ten seconds. Which screen catches the mistake?');
+  v('good-question', '"What should I do?"', 'question-bench', 'Improve the question', 'Choose the parts of Pip\'s question to Rosa. How long does the answer take?');
+  v('handing-over', '"Could you tell me your name again?"', 'handover', 'From Pip to Rosa', 'Lin has a complaint. Two handovers.');
+  v('undo', 'Better than asking: being able to go back', 'cancel-in-time', 'Cancel in time', 'Every day, Pip makes a few mistakes in 200 messages. How long should a message wait?');
+  v('earning-freedom', 'Like with a new colleague', 'freedom-slider', 'How much freedom?', 'The numbers after four weeks. Set the limit up to which Pip may order alone.');
+  // Chapter 13
+  v('acting-for', 'Three hats', 'three-hats', 'Three identities', 'The same question, asked by three people. What does Pip see?');
+  v('least-access', 'As if it had already gone wrong', 'access-matrix', 'Pip\'s key ring', 'Give Pip only what it needs for its day. What could a stranger do with it?');
+  v('rules-in-code', 'Asking nicely, and locking the door', 'rules-bench', 'Request or lock?', '1000 days with a customer who\'s very good at talking. Put each rule where you like.');
+  v('hidden-keys', 'A secret in the context is no longer a secret', 'go-between', 'The key at the gate', 'Follow an order from Pip to the supplier.');
+  v('customers-apart', 'The most embarrassing mistake there is', 'find-the-leak', 'Find the leak', 'Four conversations. In three of them, something belongs to somebody else. Where did it get in?');
+  v('audit-trail', '"Why did I get this message?"', 'search-the-trail', 'The log of a Monday', 'Answer three questions with the filters.');
 })();

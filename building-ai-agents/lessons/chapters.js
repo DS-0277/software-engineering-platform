@@ -67,5 +67,17 @@ window.CHAPTERS = [
     title: 'Work that lasts for days',
     summary: 'Saving after each step, starting again after a crash, ordering only once, and waiting for a parcel until Thursday.',
     lessons: ['run-is-a-record', 'save-points', 'never-twice', 'waiting', 'waking-up', 'durable-engines', 'fresh-run']
+  },
+  {
+    id: 'people',
+    title: 'People in charge',
+    summary: 'Who decides what, how a "yes" stays worth something, and how an agent earns more freedom.',
+    lessons: ['who-decides', 'real-approvals', 'good-question', 'handing-over', 'undo', 'earning-freedom']
+  },
+  {
+    id: 'permissions',
+    title: 'Identity and permissions',
+    summary: 'For whom the agent acts, what it can get at, and why the lock belongs in the code.',
+    lessons: ['acting-for', 'least-access', 'rules-in-code', 'hidden-keys', 'customers-apart', 'audit-trail']
   }
 ];
