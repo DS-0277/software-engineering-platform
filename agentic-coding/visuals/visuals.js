@@ -85,4 +85,21 @@
   v('second-agent', 'Why not the same one?', 'three-reviews', 'Three reviewers, one change', 'The same diff: read by the author, by a fresh session, by you. Who finds what?');
   v('large-changes', 'Not every line is worth the same', 'risk-sorter', '1,400 lines, 30 minutes', 'Spread your minutes over the parts. Which spread catches the expensive faults?');
   v('approval-fatigue', 'The tenth pull request of the day', 'self-test', 'Are you still awake?', 'Eight small changes, one after the other. Approve or stop. Not all of them are harmless.');
+  // Chapter 11
+  v('signs-of-trouble', 'You can smell it', 'spot-the-smell', 'Can you smell it?', 'A transcript of twenty minutes. Click the lines at which you\'d have stepped in.');
+  v('correct-or-restart', 'Money down the drain', 'restart-path', 'Which way out?', 'Answer the questions for a session that\'s stuck.');
+  v('debugging', 'A detective, not a fortune-teller', 'detective', 'Three suspects', 'Orders arrive twice. Three explanations. Which observation rules out which?');
+  v('bad-change', '"It worked last week"', 'halving', 'Halving, not searching', '64 commits, one of them is bad. How many steps do you need, one by one and by halving?');
+  v('not-the-agent', 'Look at the floor before you scold the cook', 'whose-fault', 'Five layers', 'Something isn\'t working. Check the layers from bottom to top, and find the one that\'s broken.');
+  v('learning-from-it', 'Five minutes afterwards', 'from-failure-to-fix', 'From mishap to measure', 'Six mishaps. Which measure would have prevented the next one?');
+  // Chapter 12
+  v('what-can-go-wrong', 'No evil, only speed', 'chain-of-events', 'A chain with five links', 'How test data got into the real database. Remove one link and see whether the accident still happens.');
+  v('permission-modes', 'How long is the lead?', 'mode-compare', 'Six modes, eight actions', 'Choose a mode and see what\'s asked, what runs, and what\'s refused.');
+  v('permission-modes', 'Three remarks on them', 'modes-in-tools', 'The same step in three tools', 'How to choose the length of the lead.');
+  v('allow-ask-forbid', 'What to watch out for', 'rule-matcher', 'Does the rule match?', 'Type nothing, only decide: seven rules, seven commands.');
+  v('requests-and-guarantees', 'The sign and the lock', 'sign-or-lock', 'Sign or lock?', 'One rule, seven ways of saying it. How often does it hold in a thousand steps?');
+  v('sandboxes', 'A room with doors', 'sandbox-3d', 'A room with doors', 'The same command, first in the open workshop, then in the room.');
+  v('containers-and-cloud', 'A workshop that you can burn down', 'choose-the-room', 'Which room for which work?', 'Five jobs, five rooms. Take the smallest one that\'s enough.');
+  v('production-away', 'The door that stays shut', 'three-worlds', 'Three worlds', 'Development, test, production. What may the agent do where, and what gets from one to the other?');
+  v('production-away', 'And if something\'s on fire?', 'friday-evening', 'Friday evening', 'Six o\'clock, the orders are closing. Four decisions between a quick solution and a night\'s sleep.');
 })();

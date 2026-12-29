@@ -61,5 +61,17 @@ window.CHAPTERS = [
     title: 'Reviewing agent code',
     summary: 'You sign for it. An order for reading, the faults that agents typically make, and how you stay awake.',
     lessons: ['you-sign', 'order-of-reading', 'typical-faults', 'too-much-code', 'second-agent', 'large-changes', 'approval-fatigue']
+  },
+  {
+    id: 'trouble',
+    title: 'When it goes wrong',
+    summary: 'Spotting trouble early, starting again at the right moment, looking for causes instead of guessing, and learning something from it.',
+    lessons: ['signs-of-trouble', 'correct-or-restart', 'debugging', 'bad-change', 'not-the-agent', 'learning-from-it']
+  },
+  {
+    id: 'permissions',
+    title: 'Permissions and safe rooms',
+    summary: 'What can go wrong, which modes there are, how to write exact rules, and where bold work belongs.',
+    lessons: ['what-can-go-wrong', 'permission-modes', 'allow-ask-forbid', 'requests-and-guarantees', 'sandboxes', 'containers-and-cloud', 'production-away']
   }
 ];

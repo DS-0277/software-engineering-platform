@@ -53,7 +53,7 @@ window.LESSONS.push({
 +every('friday', '19:05', sendStatistics); ##! Ordered by nobody, and it doesn't exist :: sendStatistics is neither imported nor written. The server would stop when it starts.`,
       'src/config.js': ` export const config = {
    port: 3000,
-+  mailFrom: 'market@example.com', // TODO: real address ##! Half finished :: Sample data. The emails go out from an address that doesn't exist, and land in the spam folder.
++  mailFrom: 'market@example.com', // sample, put in the real address ##! Half finished :: Sample data. The emails go out from an address that doesn't exist, and land in the spam folder.
  };`
     },
       brief: '<p>Ordered: on Friday at 19:00, every stallholder gets an email with all <b>open</b> orders for their stall.</p>',

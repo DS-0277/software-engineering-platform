@@ -39,7 +39,7 @@ class StallNameFormatter {
     this.options = { separator: ', ', prefix: '', suffix: '', ...options };
   }
   validate(stalls) {
-    if (typeof stalls === 'undefined') { return false; }
+    if (!stalls) { return false; }
     if (stalls === null) { return false; }
     if (!Array.isArray(stalls)) { return false; }
     return true;
