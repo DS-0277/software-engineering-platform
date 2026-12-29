@@ -115,5 +115,11 @@ window.CHAPTERS = [
     title: 'Long runs and automation',
     summary: 'Agents that work for hours, in scripts, in the pipeline and at night: with goals, notes and limits, so that the morning brings a good surprise.',
     lessons: ['towards-a-goal', 'notes-for-long-work', 'limits-for-runs', 'agents-in-scripts', 'agents-in-the-pipeline', 'on-a-schedule', 'morning-review']
+  },
+  {
+    id: 'existing-code',
+    title: 'Code that already exists',
+    summary: 'Most projects are older than you are in them. Reading maps, securing before changing, small steps, and knowing what to leave alone.',
+    lessons: ['map-of-code', 'tests-before-changes', 'refactoring-in-steps', 'upgrades-and-migrations', 'very-large-projects', 'leaving-things-alone']
   }
 ];

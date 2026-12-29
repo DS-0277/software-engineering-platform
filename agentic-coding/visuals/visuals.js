@@ -152,4 +152,11 @@
   v('agents-in-the-pipeline', 'Two things that are different here', 'pipeline-view', 'The way through the pipeline', 'Place the agent at four points. Where does it help, and where does it become a danger?');
   v('on-a-schedule', 'So that it doesn\'t become noise', 'plan-the-week', 'Plan a week', 'Choose the jobs. How much does each night cost, and how much do you have to read?');
   v('morning-review', 'The hard decision', 'night-report', 'Three reports', 'What does the agent say, what does the proof say?');
+  // Chapter 20
+  v('map-of-code', 'How to check a map', 'house-tour', 'A tour of an old house', 'Five rooms of an unknown project. Which question leads you to which door?');
+  v('tests-before-changes', 'Odd isn\'t wrong', 'photo-first', 'The photo', 'Change old code, with and without a photo. When do you notice the damage?');
+  v('refactoring-in-steps', 'Tidying up without redecorating', 'one-move', 'One move, or everything at once', 'Twelve moves until the goal. At which point do you notice the mistake?');
+  v('upgrades-and-migrations', 'Old and new, side by side', 'migration-counter', 'Two hundred places', 'Choose the procedure, and watch the counter for old and new places.');
+  v('very-large-projects', 'A city instead of a house', 'zoom-map', 'From the city to the street', 'Zoom in step by step. How much of it lands on the shelf?');
+  v('leaving-things-alone', 'Before something goes', 'fence-lab', 'Tear it down or leave it?', 'Six odd places. Look for the reason before you decide.');
 })();

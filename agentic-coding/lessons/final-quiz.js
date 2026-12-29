@@ -70,6 +70,10 @@
   ask(19, 'An agent is supposed to work at night without anybody there. Which setting fits?', ['Everything it needs is expressly allowed, everything else is refused', 'It asks before each step', 'Everything is allowed, so that it doesn\'t get stuck', 'It only reads, always'], 0, 'Nobody can answer at night.');
   ask(19, 'In a script, the agent\'s answer is "API Error: overloaded". What should the script do?', ['Save it as the result', 'End everything', 'Recognise it as an error, put the piece on a list, and carry on', 'Ask again a thousand times'], 2, 'An error text isn\'t an answer.');
   ask(19, 'The nightly report says "Goal reached!". What\'s your first step?', ['Merge', 'Check the proof: end state, check, changed files', 'Say thank you', 'Read it to the team'], 1, 'Proofs, not reports.');
+  ask(20, 'You\'re to change old code without tests. What does the agent do first?', ['Rewrite it more beautifully', 'Tests that pin down what the code does today, without changing it', 'Delete unused functions', 'Update all the packages'], 1, 'A photo before the renovation.');
+  ask(20, '"I\'ve only tidied up", and for that, the expected value of a test was changed. What does that tell you?', ['It very probably wasn\'t just tidying up. The behaviour has changed', 'The test was bad', 'Nothing, that\'s normal', 'Refactoring is forbidden'], 0, 'With refactoring, the tests stay as they are.');
+  ask(20, '200 places are to be converted. What\'s the best start?', ['All 200 in one session', '200 agents at once', 'One place until it\'s perfect, then a recipe, then three different ones', 'Remove the old package and see what breaks'], 2, 'Otherwise, you multiply a mistake.');
+  ask(20, 'How does an agent find its way in a project with two million lines?', ['It loads everything', 'Not at all', 'By asking you before each file', 'With instructions per folder, findable names, and a session that starts in the right part'], 3, 'Signposts instead of a city map with every brick.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
