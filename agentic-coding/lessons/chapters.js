@@ -49,5 +49,17 @@ window.CHAPTERS = [
     title: 'Plans and specifications',
     summary: 'Think first, then build. When a plan pays, how to read it critically, and how one page of examples becomes tests.',
     lessons: ['plan-or-do', 'reading-a-plan', 'one-page-spec', 'examples-to-tests', 'spec-to-tasks', 'spec-tools', 'wrong-spec']
+  },
+  {
+    id: 'checks',
+    title: 'Checks the agent can run',
+    summary: 'An agent that can measure its own work finds its own mistakes. How to build such checks, and how to keep them honest.',
+    lessons: ['no-check-no-finished', 'tests-first', 'tests-that-test-nothing', 'types-linters-builds', 'looking-at-the-page', 'protecting-tests', 'errors-for-agents', 'one-command']
+  },
+  {
+    id: 'reviewing',
+    title: 'Reviewing agent code',
+    summary: 'You sign for it. An order for reading, the faults that agents typically make, and how you stay awake.',
+    lessons: ['you-sign', 'order-of-reading', 'typical-faults', 'too-much-code', 'second-agent', 'large-changes', 'approval-fatigue']
   }
 ];

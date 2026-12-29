@@ -68,4 +68,21 @@
   v('spec-tools', 'Three sizes', 'spec-tool-dials', 'How much procedure?', 'Choose a task and a procedure, and see what comes back for your time.');
   v('wrong-spec', 'First the page, then the tests, then the code', 'two-truths', 'Past the page', 'Three quick changes. Watch the page and the app drift apart, and what the next session does with it.');
   v('wrong-spec', 'First the page, then the tests, then the code', 'mara-calls', 'Mara calls', 'Five calls in one week. Keep the app, the page and the date together.');
+  // Chapter 9
+  v('no-check-no-finished', '"Should work now"', 'with-and-without', 'The same task, twice', 'Once the agent can check itself, once it can\'t. Count who finds the mistakes.');
+  v('tests-first', 'The order matters', 'red-green-tidy', 'Round and round', 'Three steps, over and over. What happens if you leave one out?');
+  v('tests-that-test-nothing', 'The best test of a test', 'break-it', 'Does anybody notice?', 'Break one place after the other in the closing rule, and see which of the two sets of tests cries out.');
+  v('types-linters-builds', 'A row of sieves', 'sieves-3d', 'A row of sieves', 'Five faults fall through. Which sieve stops which one? In the second scene, two sieves are missing.');
+  v('looking-at-the-page', 'Four ways of looking', 'green-but-broken', 'Everything\'s green, isn\'t it?', 'Five pages, all the tests pass. What\'s broken, and which way of looking would have shown it?');
+  v('protecting-tests', 'The shortest way to green', 'suspicious-diffs', 'Suspiciously green', 'Six changes after which everything\'s green. Which ones are honest?');
+  v('errors-for-agents', 'Who reads the message?', 'message-before-after', 'Before and after', 'Four messages and their better versions. How many steps does the agent need each time?');
+  v('one-command', '"Is it finished?"', 'build-your-check', 'Build your check', 'Choose the parts. It should find as much as possible and still take less than a minute.');
+  // Chapter 10
+  v('you-sign', 'Whose code is it?', 'explain-or-not', 'Can you explain it?', 'Five changes, five states of understanding. What do you do in each case?');
+  v('order-of-reading', 'Not from top to bottom', 'review-order', 'Five minutes for twelve files', 'You can\'t manage everything. In which order do you find the three faults in time?');
+  v('typical-faults', 'They make different mistakes from people', 'fault-gallery', 'The gallery', 'One small example for each fault. First guess, then turn it over.');
+  v('too-much-code', 'Code is not a gain', 'less-is-enough', 'From 60 lines to 9', 'Take away one thing after the other. What is really missing at the end?');
+  v('second-agent', 'Why not the same one?', 'three-reviews', 'Three reviewers, one change', 'The same diff: read by the author, by a fresh session, by you. Who finds what?');
+  v('large-changes', 'Not every line is worth the same', 'risk-sorter', '1,400 lines, 30 minutes', 'Spread your minutes over the parts. Which spread catches the expensive faults?');
+  v('approval-fatigue', 'The tenth pull request of the day', 'self-test', 'Are you still awake?', 'Eight small changes, one after the other. Approve or stop. Not all of them are harmless.');
 })();
