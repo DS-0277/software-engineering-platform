@@ -67,6 +67,11 @@ window.LIBRARY_SECTIONS = [
         id: 'agentic-coding', title: 'Agentic Coding', badge: 'AC', color: 0x8a4a78,
         blurb: 'Build software with AI agents, and stay the one in charge: good tasks, context, project instructions, plans, checks, reviews, safety, connections, skills, hooks, subagents, long runs, old code, teams and cost. Examples in Claude Code, with a switch for Codex and Grok Build. Practise in the page with a simulated agent, real tests, a Git yard and a review desk (no account or API key needed), and build a pre-order app for a farmers\' market from idea to launch. All 28 chapters ready, with 174 lessons, five capstones, an interview room and a 100-question final exam.',
         href: '../agentic-coding/index.html', ready: true
+      },
+      {
+        id: 'building-ai-agents', title: 'Building AI Agents', badge: 'BA', color: 0x17807a,
+        blurb: 'Build agents that people can rely on, in Python: the loop from scratch, tools, MCP servers, instructions, context, memory, search, long jobs, people in the loop, guardrails, sandboxes, attacks, tests, teams of agents, browsers, voice, frameworks, costs and daily running. Practise in the page with a practice model (a script, openly not a real AI, so no account or API key is needed), an attack desk and a team board, and build Pip, the front desk agent of a bicycle workshop. All 30 chapters ready, with 190 lessons, five capstones, interview practice and a 100-question final exam.',
+        href: '../building-ai-agents/index.html', ready: true
       }
     ]
   },

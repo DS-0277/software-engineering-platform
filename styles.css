@@ -527,6 +527,7 @@ input[type=range].w-range { width: 100%; max-width: 360px; accent-color: var(--a
 .logo.dsc { background: linear-gradient(135deg, #146b66 0 50%, #b98312 50% 100%); color: #fdf1df; font-size: 16px; }
 .logo.pmg { background: linear-gradient(135deg, #b04a1c 0 50%, #2f6791 50% 100%); color: #fdf1df; font-size: 16px; }
 .logo.sdlclogo { background: conic-gradient(from 30deg, #17807a 0 33%, #b04a1c 0 66%, #7a5a12 0); color: #fdf1df; font-size: 12px; }
+.logo.agentslogo { background: conic-gradient(from 160deg, #17807a 0 34%, #b04a1c 0 67%, #6a4a86 0); color: #fdf1df; }
 .logo.agenticlogo { background: conic-gradient(from 200deg, #8a4b1e 0 33%, #2f6f79 0 66%, #5c3559 0); color: #fdf1df; }
 .logo.sql { background: linear-gradient(135deg, #0e7490, #155e75); color: #fff; font-size: 15px; letter-spacing: .5px; }
 .result-grid { margin: 6px 0 12px; overflow-x: auto; }

@@ -229,6 +229,11 @@ async function checkTask(task, label) {
     console.log('\n---- Agentic Coding course ----');
     failures += await require('./verify-agentic-coding').verifyAgenticCoding();
   }
+  // the Building AI Agents course: every example run, every code task, desk, simulation and capstone solved
+  if (fs.existsSync(path.join(root, 'building-ai-agents', 'lessons'))) {
+    console.log('\n---- Building AI Agents course ----');
+    failures += await require('./verify-building-ai-agents').verifyBuildingAiAgents();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {
