@@ -137,4 +137,11 @@
   v('brief-a-helper', 'A brief within a brief', 'brief-vs-report', 'The brief decides what comes back', 'Switch the parts on and off, and look at the report.');
   v('your-own-helper-types', 'The three dials', 'helper-builder', 'Put a helper together', 'Choose the tools and model for three jobs. What does it cost, and what can go wrong?');
   v('what-helpers-cost', 'Three costs', 'whispers', 'The game of whispers', 'A finding travels from the file via the helper to the main agent to you. What\'s still there at the end?');
+  // Chapter 18
+  v('side-by-side', 'Two cooks, one pan', 'cut-the-work', 'Cut the work', 'Five tasks for Market Day. Which ones can run at the same time?');
+  v('worktrees', 'Two agents in one folder', 'folder-or-worktree', 'One folder or two?', 'Let both work at the same time, and watch the tests.');
+  v('cloud-agents', 'Close the lid', 'cloud-journey', 'The journey of a task', 'From sending it off to the pull request. At which station does it usually get stuck?');
+  v('bringing-it-together', 'The last mile', 'merge-order', 'Which one first?', 'Three branches, six orders. How many conflicts do you get?');
+  v('teams-and-swarms', 'Four set-ups', 'four-set-ups', 'Which set-up for which work?', 'Choose the work and the set-up. Look at the time, the tokens, and what\'s left for you to do.');
+  v('you-are-the-bottleneck', 'More agents, less finished', 'queue-lab', 'One to eight agents', 'How many changes per day are really finished, that is reviewed and merged?');
 })();

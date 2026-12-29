@@ -103,5 +103,11 @@ window.CHAPTERS = [
     title: 'Subagents',
     summary: 'Helpers with a desk of their own: when they save space and time, how to brief them, and what they cost.',
     lessons: ['a-second-desk', 'good-and-bad-uses', 'brief-a-helper', 'your-own-helper-types', 'what-helpers-cost']
+  },
+  {
+    id: 'several-agents',
+    title: 'Several agents at once',
+    summary: 'What can run side by side, how each gets a place of its own, how the results come together, and why you\'ll be the narrow place.',
+    lessons: ['side-by-side', 'worktrees', 'cloud-agents', 'bringing-it-together', 'teams-and-swarms', 'you-are-the-bottleneck']
   }
 ];
