@@ -314,10 +314,13 @@
     }
     res.logs.forEach(function (l) {
       if (l.type === 'table') { out.appendChild(resultTable(l)); return; }
+      var drawn = COURSE.renderLog && COURSE.renderLog(l);   // a course can draw some lines itself (the runs of an agent)
+      if (drawn) { out.appendChild(drawn); return; }
       out.appendChild(h('div', { class: 'out-line' + (l.type === 'log' ? '' : ' ' + l.type), text: l.text === '' ? ' ' : l.text }));
     });
     if (res.error) out.appendChild(h('div', { class: 'out-error', text: res.error }));
   }
+  COURSE.drawOutput = renderOutput;   // for a course's own playground
   // a result grid (the SQL course): { columns, rows, total }
   function resultTable(t) {
     var wrap = h('div', { class: 'result-grid' });
