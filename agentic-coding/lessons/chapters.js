@@ -91,5 +91,17 @@ window.CHAPTERS = [
     title: 'Skills, commands and plugins',
     summary: 'Whatever you explain for the third time belongs in a file that the agent picks up by itself. How to write it, test it and share it.',
     lessons: ['when-a-skill', 'writing-a-skill', 'will-it-trigger', 'scripts-in-skills', 'testing-a-skill', 'plugins']
+  },
+  {
+    id: 'hooks',
+    title: 'Hooks',
+    summary: 'Small programs that run at fixed moments, whether the agent thinks of it or not. For everything that has to happen without fail.',
+    lessons: ['always-not-usually', 'tidy-after-each-edit', 'stop-a-dangerous-step', 'not-finished-until-green', 'when-hooks-hurt']
+  },
+  {
+    id: 'subagents',
+    title: 'Subagents',
+    summary: 'Helpers with a desk of their own: when they save space and time, how to brief them, and what they cost.',
+    lessons: ['a-second-desk', 'good-and-bad-uses', 'brief-a-helper', 'your-own-helper-types', 'what-helpers-cost']
   }
 ];

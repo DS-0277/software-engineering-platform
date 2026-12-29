@@ -124,4 +124,17 @@
   v('scripts-in-skills', 'The script talks to the agent', 'script-or-prose', 'Ten runs', 'The same step as a paragraph and as a script. How often is the result the same?');
   v('testing-a-skill', 'Does it help at all?', 'with-without-table', 'The results table', 'Five tasks, with and without the skill "add-stall". Is it worth keeping?');
   v('plugins', 'From the drawer into the parcel', 'plugin-parcel', 'Unpack the parcel', 'What\'s in it, and what does each part do on your computer?');
+  // Chapter 16
+  v('always-not-usually', '"I had told it, though"', 'hook-moments', 'One task, six moments', 'Go through the timeline. At which moment would you hang which bell?');
+  v('always-not-usually', 'How it talks', 'hooks-in-tools', 'The same step in three tools', 'Format after every change.');
+  v('tidy-after-each-edit', 'The first hook', 'matcher-lab', 'What does it fire for?', 'Set the matcher and the check in the script. How often does the hook run in twenty steps, and how often for nothing?');
+  v('stop-a-dangerous-step', 'Rules with a brain', 'guard-at-the-door', 'The guard', 'Three commands come to the door. In the second scene, the guard only says "no", and in the third it falls over.');
+  v('not-finished-until-green', 'The endless loop', 'stop-hook-loop', 'With and without a brake', 'Two agents, one broken network connection. Who\'s still at it in the morning?');
+  v('when-hooks-hurt', 'Too much of a good thing', 'hook-clinic', 'The clinic', 'Six ill hooks. What\'s the illness, and which medicine helps?');
+  // Chapter 17
+  v('a-second-desk', 'The desk gets full', 'helper-desks', 'Two desks', 'First without a helper, then with one. Watch how full the big desk gets.');
+  v('good-and-bad-uses', 'The narrow end', 'two-builders', 'Two helpers build one function', 'Watch them make three small decisions. Do the halves fit?');
+  v('brief-a-helper', 'A brief within a brief', 'brief-vs-report', 'The brief decides what comes back', 'Switch the parts on and off, and look at the report.');
+  v('your-own-helper-types', 'The three dials', 'helper-builder', 'Put a helper together', 'Choose the tools and model for three jobs. What does it cost, and what can go wrong?');
+  v('what-helpers-cost', 'Three costs', 'whispers', 'The game of whispers', 'A finding travels from the file via the helper to the main agent to you. What\'s still there at the end?');
 })();
