@@ -49,3 +49,4 @@
 .dp-r p { margin: .3rem 0 0; }
 .dp-again { justify-self: start; padding: .45rem .9rem; border-radius: 9px; border: 1px solid #b9925f; background: #f6ead5; color: #3a2a1c; font: inherit; cursor: pointer; }
 .pc-l { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .pc-l li { background: #efe0c2; border: 1px solid #c9b189; border-radius: 9px; padding: 6px 12px; font-size: 14px; color: #33281f; } .pc-l li.now { background: #146b66; border-color: #146b66; color: #fdf3df; font-weight: 700; } .pc-l li.past { background: #dfe3c2; border-color: #a9b37c; }
+.dc-facts pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; } .dc-page h4 { overflow-wrap: anywhere; }

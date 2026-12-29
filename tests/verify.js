@@ -224,6 +224,11 @@ async function checkTask(task, label) {
     console.log('\n---- Software Development Life Cycle course ----');
     failures += await require('./verify-sdlc').verifySdlc();
   }
+  // the Agentic Coding course: every agent task, context shelf, diff, rules bench, Git yard, simulation and document solved
+  if (fs.existsSync(path.join(root, 'agentic-coding', 'lessons'))) {
+    console.log('\n---- Agentic Coding course ----');
+    failures += await require('./verify-agentic-coding').verifyAgenticCoding();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {

@@ -2,9 +2,9 @@
 (function () {
   'use strict';
   var at = STUDIO.at, V = { dist: 12.8, pitch: 0.34, y: 1.5, z: 0.4 }, ST = [['ticket', 'mustard', 'What Abel said'], ['spec', 'rose', 'What it means'], ['build', 'teal', 'The agent works'], ['check', 'lake', 'The machine looks'], ['review', 'plum', 'A person looks'], ['merge', 'moss', 'It counts']];
-  var A = { you: ['ann', { x: -4.2, z: 2.1, s: 1.0, tag: 'you', tone: 'rose' }], pack: at('t_pack', -3.9, 1.35, 'mustard', '', ['Ticket #74', 'Cancelling an order.'], { s: 0.6, y: 0.0 }) };
-  ST.forEach(function (s, i) { A[s[0]] = at('t_wood', -3.9 + i * 1.56, 0.2, s[1], s[0], [s[0], s[2]], { s: 0.95 }); });
-  function go(i, m) { return Object.assign({ x: -3.9 + i * 1.56, hop: 0.5 }, m || {}); }
+  var A = { you: ['ann', { x: -4.7, z: 2.0, s: 1.0, tag: 'you', tone: 'rose' }], pack: at('t_pack', -3.5, 1.7, 'mustard', '', ['Ticket #74', 'Cancelling an order.'], { s: 0.7 }) };
+  ST.forEach(function (s, i) { A[s[0]] = at('t_wood', -3.7 + i * 1.6, 0.2, s[1], s[0], [s[0], s[2]], { s: 1.15 }); });
+  function go(i, m) { return Object.assign({ x: -3.7 + i * 1.6, hop: 0.5 }, m || {}); }
   function nod(k, m) { var o = {}; o[k] = Object.assign({ idle: 'nod' }, m || {}); return o; }
   KT3D.lab('ticket-stations', { set: 'joinery', view: V, actors: A, scenes: [
     { tab: 'With a shortcut', start: ['Ticket #74', '"Let them cancel by themselves!" Sounds simple. Straight to building.'], steps: [
@@ -13,7 +13,7 @@
       { t: 'Review: "looks fine"', p: 'Against what should Bo check it? There\'s no spec.', do: { pack: go(4) } },
       { t: 'Merged. And on Friday ...', p: 'The loaves don\'t come back into the stock, and Ben cancels Ada\'s order.', do: STUDIO.mix({ pack: go(5, { tint: 'red', idle: 'shake', tag: 'Whose order?', tone: 'red' }) }, { merge: { tint: 'red', idle: 'shake' } }), pop: ['red', 'Flow broken: nobody asked', 'Whose order, until when, what about the stock, what if twice? Four questions of one minute each. Without them, every later station can only wave it through.', 1, 'With the spec'] }] },
     { tab: 'All stations', start: ['Ticket #74', 'The same ticket, five minutes later.'], steps: [
-      { t: 'Spec: four questions', p: 'Own order only, until 18:00, stock goes back, twice counts once.', do: STUDIO.mix({ pack: go(1, { tag: '4 rules', tone: 'moss' }), you: { x: -2.6 } }, nod('spec')) },
+      { t: 'Spec: four questions', p: 'Own order only, until 18:00, stock goes back, twice counts once.', do: STUDIO.mix({ pack: go(1, { tag: '4 rules', tone: 'moss' }), you: { x: -2.9, z: 2.4 } }, nod('spec')) },
       { t: 'Build, with tests first', p: 'One test per rule. Red, then green.', do: STUDIO.mix({ pack: go(2) }, nod('build')) },
       { t: 'Check and review', p: 'Bo has something to compare it with and finds the wrong phone number.', do: STUDIO.mix({ pack: go(4, { tag: 'one fault found', tone: 'mustard' }) }, nod('check'), nod('review')) },
       { t: 'Back, repaired, merged', p: 'On Friday, seven people cancel. Abel bakes seven fewer.', do: STUDIO.mix({ pack: go(5, { tint: 'green', tag: 'works', tone: 'moss' }) }, nod('merge', { tag: 'merged', tone: 'moss' })) }] }] });

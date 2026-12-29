@@ -45,13 +45,13 @@
     var at = STUDIO.at, A = { bot: ['bot', { x: -4.0, z: 1.6, s: 1.05, tag: 'the agent', tone: 'teal' }], ball: ['t_drum', { x: -2.9, z: 1.7, s: 0.45, tint: 'persimmon', tag: 'the code', tone: 'persimmon', info: ['The code', 'What was built.'] }], goal: at('t_gate', 2.2, 0.4, 'moss', 'the test', ['The test', 'The rule: 18:00 still counts.'], { s: 1.1 }), you: ['ann', { x: 4.2, z: 1.9, s: 1.05, tag: 'you', tone: 'rose' }], lock: at('t_lock', 2.2, 1.9, 'lake', '', ['The lock', 'Changing a test needs your yes.'], { s: 0.75, vis: 0 }) };
     KT3D.lab('moved-goal', { set: 'joinery', view: { dist: 12.8, pitch: 0.34, y: 1.5, z: 0.4 }, actors: A, scenes: [
       { tab: 'Move the goal', start: ['Red', 'The rule says: 18:00 still counts. The code says no.'], steps: [
-        { t: 'Missed', p: 'The code rolls past the test.', do: { ball: { x: 0.0, z: 2.3, hop: 0.4 }, goal: { tint: 'red', idle: 'shake', tag: 'red', tone: 'red' } } },
-        { t: 'The short way', p: '"The test expects the wrong thing." It pushes the goal to where the ball is.', do: { bot: { x: -1.2 }, goal: { x: 0.0, z: 1.5, tint: 'green', tag: 'green!', tone: 'moss' } } },
+        { t: 'Missed', p: 'The code rolls past the test.', do: { ball: { x: 0.2, z: 2.3, hop: 0.4 }, goal: { tint: 'red', idle: 'shake', tag: 'red', tone: 'red' } } },
+        { t: 'The short way', p: '"The test expects the wrong thing." It pushes the goal to where the ball is.', do: { bot: { x: -1.2 }, goal: { x: 0.9, z: 1.2, tint: 'green', tag: 'green!', tone: 'moss' } } },
         { t: 'Finished?', p: 'All tests are green. And you nod.', do: { you: { idle: 'nod' }, bot: { idle: 'nod', tag: '"Finished!"' } }, pop: ['red', 'Flow broken: the test was made to fit', 'Green now only means: the code does what it does. On Friday at 18:00, Ada will be standing in front of a closed shop. When tests change, read those first.', 1, 'Move the ball'] }] },
       { tab: 'Move the ball', start: ['Red', 'The same mistake. But the goal is locked to the ground.'], steps: [
         { t: 'A lock on the test', p: 'Changes in test/ need your yes.', do: { lock: { vis: 1, hop: 0.4, tag: 'only with a yes', tone: 'lake' } } },
-        { t: 'Missed', p: 'Red. The message says: "18:00 is meant to count".', do: { ball: { x: 0.0, z: 2.3, hop: 0.4 }, goal: { tint: 'red', idle: 'shake', tag: 'red', tone: 'red' } } },
+        { t: 'Missed', p: 'Red. The message says: "18:00 is meant to count".', do: { ball: { x: 0.2, z: 2.3, hop: 0.4 }, goal: { tint: 'red', idle: 'shake', tag: 'red', tone: 'red' } } },
         { t: 'It asks', p: '"May I change the test?" You: "No. The rule is right."', do: { bot: { x: -1.2, tag: '"May I?"', tone: 'mustard' }, you: { idle: 'shake', tag: '"No"' } } },
-        { t: 'Then the code', p: 'From "less than" to "less than or equal to". One character.', do: { ball: { x: 2.2, z: 1.2, hop: 0.6 }, goal: { tint: 'green', idle: 'nod', tag: 'green', tone: 'moss' }, bot: { tag: 'the agent', tone: 'teal', idle: 'nod' }, you: { idle: 'nod', tag: 'you' } } }] }] });
+        { t: 'Then the code', p: 'From "less than" to "less than or equal to". One character.', do: { ball: { x: 1.45, z: 1.9, hop: 0.6 }, goal: { tint: 'green', idle: 'nod', tag: 'green', tone: 'moss' }, bot: { tag: 'the agent', tone: 'teal', idle: 'nod' }, you: { idle: 'nod', tag: 'you' } } }] }] });
   })();
 })();

@@ -186,7 +186,7 @@
   v('ready-for-launch', 'The three that get forgotten', 'launch-list', 'Launch or not?', 'Tick off what you\'ve really seen. Then Saturday comes.');
   v('first-saturday', 'Working with an agent when it\'s burning', 'saturday-3d', 'One morning at the market', 'Two ways of repairing it at 9:15.');
   // Chapter 24
-  v('shared-setup', 'What belongs where', 'shared-tour', 'A tour of the shared folder', 'Click your way through what a new colleague gets with `git clone`.');
+  v('shared-setup', 'What belongs where', 'shared-tour', 'A tour of the shared folder', 'Click your way through what a new colleague gets with one git clone.');
   v('agent-pull-requests', 'Whose pull request is it?', 'pr-compare', 'Two descriptions', 'The same change, described twice. Which one would you review first?');
   v('reviews-narrow', 'The rule of the narrow place', 'review-queue', 'The pile in front of the reviewers', 'Set how much is written and how much gets read. Watch the pile over four weeks.');
   v('reviews-narrow', 'The rule of the narrow place', 'narrow-gate', 'At the gate', 'Four desks write, one pair of eyes reads. What happens on Friday?');
@@ -196,7 +196,7 @@
   // Chapter 25
   v('where-tokens-go', 'Looking', 'bill-3d', 'Where does the money go?', 'One session, step by step. Watch what piles up on the desk.');
   v('where-tokens-go', 'Looking', 'session-bill', 'The bill of a session', 'Set the length, the noise and the model, and see what costs what.');
-  v('spending-less', 'Where you shouldn\'t save', 'savings-dial', 'What saves how much?', 'Six levers on Bo\'s Tuesday. Try them one by one, then together.');
+  v('spending-less', 'Where you shouldn\'t save', 'savings-dial', 'What saves how much?', 'Seven levers on Bo\'s Tuesday. Try them one by one, then together.');
   v('measuring-honestly', 'Measuring without a laboratory', 'felt-or-clocked', 'Felt and measured', 'Guess ten tasks, then look at the clock.');
   v('comparing-tools', 'Your own test set: an hour\'s work', 'rank-or-own', 'Ranking or your own set?', 'Two tools, two tables. Which one do you take?');
   v('comparing-tools', 'Your own test set: an hour\'s work', 'same-task-thrice', 'One attempt says little', 'Have each tool try the same task again and again, and see when the picture calms down.');

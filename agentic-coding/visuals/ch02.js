@@ -20,7 +20,7 @@
     ['> The total in the basket ignores the quantity. Fix it and add a test.', 'Your message', 'Plain language. With <code>@src/price.js</code> you point at a file, with <code>/</code> you open the commands.', 'teal'],
     ['Read(src/price.js)\nRead(test/price.test.js)', 'What it looks at', 'Each tool it uses is shown. Reading in the project folder doesn\'t need your approval.', 'lake'],
     ['Update(src/price.js)\n-  return cents;\n+  return cents * qty;', 'What it changes', 'Red is gone, green is new. Read this before you say yes. Lesson 3.4 shows how.', 'persimmon'],
-    ['Bash(npm test)\nDo you want to proceed?\n1. Yes   2. Yes, and don\'t ask again for npm test   3. No', 'A question to you', 'The second answer writes a rule. Fine for <code>npm test</code>. Think twice for anything that deletes or sends.', 'rose'],
+    ['Bash(npm test)\nDo you want to proceed?\n1. Yes\n2. Yes, and don\'t ask again for npm test\n3. No', 'A question to you', 'The second answer writes a rule. Fine for <code>npm test</code>. Think twice for anything that deletes or sends.', 'rose'],
     ['Three jars now cost 1950 cents. 2 tests passed.', 'The report', 'What it did, in its own words. The test output above it is the evidence, this sentence isn\'t.', 'moss'],
     ['manual mode on (shift+tab to cycle)', 'The mode', 'How much it may do alone: manual, accept edits, plan, auto. Look here before you walk away.', 'plum'],
     ['Esc: stop    Esc Esc: go back    /context: what fills the session', 'Your brakes', 'Esc stops it at once. Twice opens the list of earlier points to which you can go back.', 'mustard']]] });

@@ -8,7 +8,7 @@
     ['description: Adds a new stall ... Use it when a new stallholder joins', 'The description', '<b>The only part that\'s always on the shelf.</b> By it alone, the agent decides whether the skill fits.', 'persimmon'],
     ['1. Ask for: name, contact, products ...', 'Steps', 'Only read once the skill has been opened. With places instead of lectures.', 'plum'],
     ['6. npm run check, and show the page at 390 pixels', 'The check', 'How we both see that it worked.', 'moss'],
-    ['Watch out for: the id is text ...', 'Traps', 'What went wrong once. Each line has a story.', 'mustard']], [
+    ['Watch out for: the id is text ...', 'Traps', 'What went wrong once. Each line has a story.', 'mustard'],
     ['scripts/photo.js', 'A script', 'Is run, not read. It costs no space on the shelf, apart from its output.', 'lake'],
     ['export.md', 'Further reading', 'Only read when it\'s about an export. "For exports, see export.md."', 'rose'],
     ['example/cheese.md', 'An example', 'A finished result. Often says more than all the steps.', 'walnut']]] });
@@ -21,11 +21,11 @@
   var TT = [['Bread', 4, 5], ['Cheese', 1, 5], ['Fish', 2, 4], ['Flowers', 3, 4], ['Price change', 5, 4]];
   BENCH.dials('with-without-table', { controls: [{ id: 'm', label: 'Model', options: [['old', 'the one from spring'], ['new', 'the newest one']], value: 'old' }, { id: 'w', label: 'Show', options: [['no', 'without the skill'], ['yes', 'with it'], ['both', 'both']], value: 'no' }], run: function (v) { var N = v.m === 'new' ? [[5, 5], [5, 5], [4, 4], [5, 5], [5, 4]] : TT.map(function (t) { return [t[1], t[2]]; }), a = N.reduce(function (s, x) { return s + x[0]; }, 0), b = N.reduce(function (s, x) { return s + x[1]; }, 0), data = []; TT.forEach(function (t, i) { data.push({ x: t[0], y: v.w === 'yes' ? N[i][1] : v.w === 'no' ? N[i][0] : N[i][1] - N[i][0] }); }); return { m: v.m, w: v.w, chart: { type: 'bar', label: v.w === 'both' ? 'Difference: with minus without' : 'Right, out of 5 runs (invented example)', data: data, x: 'x', y: 'y', h: 180, legend: false, yTitle: v.w === 'both' ? 'difference' : 'runs' }, cards: [['Without', a + ' of 25', 'mustard'], ['With', b + ' of 25', 'teal']], say: v.w !== 'both' ? 'One side alone says nothing.' : v.m === 'old' ? '<b>Keep it.</b> 15 became 22. With cheese by weight, it makes all the difference. With price changes, it gets in the way: change the description.' : '<b>Delete it.</b> The new model can do it by itself. The skill is now only in the way.', tone: v.w === 'both' ? 'good' : '' }; }, goals: [['Compare both sides with the model from spring', function (v) { return v.m === 'old' && v.w === 'both'; }], ['And once more with the newest one', function (v) { return v.m === 'new' && v.w === 'both'; }]], tries: [{ w: 'both' }, { m: 'new', w: 'both' }] });
 
-  KTINFO.sheet('plugin-parcel', { title: 'The parcel "market-tools 2.0"', sub: 'What\'s in it, and what it does on your computer', c: 'plum', blocks: [{ cards: [
+  KTINFO.sheet('plugin-parcel', { title: 'The parcel "market-tools 2.0"', sub: 'What\'s in it, and what it does on your computer', c: 'plum', blocks: [{ title: 'What\'s inside', list: [
     ['Skills (2)', 'add-stall and release. Text that\'s read when it fits. Read it once before you install it.'],
     ['Helper type (1)', 'access-checker: a reviewer that may only read (Chapter 17).'],
     ['Hook (1)', 'Formats after each change. A program that starts by itself: look at the code!'],
     ['Connection (1)', 'The error reports. You sign in with your own account.'],
     ['Description', 'Name, version 2.0, who\'s responsible: Sam.'],
-    ['Notes', '"New: add-stall asks about allergens. Changed: release no longer runs on Fridays."']] }, { list: [['1', 'Read what runs by itself: hooks and scripts'], ['2', 'Pin the version'], ['3', 'Read the notes before each update']] }] });
+    ['Notes', '"New: add-stall asks about allergens. Changed: release no longer runs on Fridays."']] }, { title: 'Before you install it', list: [['1', 'Read what runs by itself: hooks and scripts'], ['2', 'Pin the version'], ['3', 'Read the notes before each update']] }] });
 })();

@@ -23,6 +23,8 @@ function measure() {
     const e = n.parentElement;
     // a spreadsheet cuts long text at the edge of its cell, as the real ones do
     if (e.closest('.sh-main')) continue;
+    // Lesson 21.3 shows a page whose name is cut off: that is the fault the agent has to find
+    if (e.closest('[data-cut]')) continue;
     if (!n.data.trim() || e.closest('script, style, textarea, .ed-hl, svg, [class^="ed-"]') || hidden(e)) continue;
     const range = document.createRange(); range.selectNodeContents(n);
     // what a scrolling box hides cannot overlap anything

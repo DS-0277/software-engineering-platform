@@ -8,7 +8,7 @@ window.LESSONS.push({
       html: `
 <p>Names change every few months, so choose the <b>kind</b> first:</p>
 <p>Kind | Fits | Look out for <b>Suggestions while typing</b> | Known things, faster | Quickly accepted, hardly read <b>Chat beside the code</b> | Understanding, drafting, asking | You carry the code back and forth <b>Agent on your computer</b> | Whole small tickets | Rights, costs <b>Agent in the cloud</b> | Many small, clear tickets at the same time | Gets a ticket wrong while you're having lunch <b>Review tool</b> | A second pair of eyes on each change | Noise. It doesn't replace a person <b>Model on your own computer</b> | Nothing may leave the house | Needs a strong computer, and is usually weaker</p>
-<p>Examples of such tools at the end of 2026: GitHub Copilot, Cursor, Claude Code, OpenAI Codex, Gemini CLI, JetBrains' own assistant; for models on your own computer, for example Ollama. Most of them can do several of these by now.</p>
+<p>Examples of such tools at the end of 2026: GitHub Copilot, Claude Code, OpenAI Codex, Grok Build (called Cursor until November 2026), Google's Antigravity, JetBrains' own assistant; for models on your own computer, for example Ollama. Most of them can do several of these by now. How to work with them day by day is the subject of the Agentic Coding course on the AI Engineering shelf.</p>
 `
     },
     {
