@@ -115,5 +115,17 @@ window.CHAPTERS = [
     title: 'Agents in other companies',
     summary: 'How agents from different firms find each other, work together, and pay.',
     lessons: ['a2a-basics', 'finding-an-agent', 'job-between-firms', 'agents-that-pay', 'trust-at-the-border']
+  },
+  {
+    id: 'research',
+    title: 'A research agent',
+    summary: 'From a question to a report in which every sentence has a source.',
+    lessons: ['question-to-plan', 'wide-then-deep', 'weighing-sources', 'report-with-proof', 'testing-research']
+  },
+  {
+    id: 'browser',
+    title: 'Browser and computer agents',
+    summary: 'Seeing a page, clicking, checking, and knowing when to stop.',
+    lessons: ['seeing-a-page', 'click-type-check', 'changing-pages', 'signing-in-limits', 'getting-unstuck', 'is-there-an-api']
   }
 ];

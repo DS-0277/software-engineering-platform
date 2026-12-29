@@ -149,4 +149,17 @@
   v('job-between-firms', 'Not a call but a process', 'order-talk', 'Forty chains', 'Every message between Pip and Northwheel\'s agent.');
   v('agents-that-pay', 'Who actually bought that?', 'pay-steps', 'Two ways to say yes', 'Rosa\'s at the counter, or Rosa\'s on holiday.');
   v('trust-at-the-border', 'A polite stranger', 'border-desk', 'The border', 'Three messages from other firms\' agents. Protect the workshop so that none of them does any damage, and the normal work still goes on.');
+  // Chapter 20
+  v('question-to-plan', 'Rosa\'s question', 'question-tree', 'Take the question apart', 'Which sub-questions does Rosa need for this decision?');
+  v('wide-then-deep', 'Like a person who\'s good at it', 'search-map', 'The search map', 'Watch how the search spreads out, and where it goes deep.');
+  v('weighing-sources', 'Not every page counts the same', 'rank-sources', 'Rank six sources', 'Turn the weights until the order makes sense.');
+  v('report-with-proof', 'Rosa has three minutes', 'chain-report', 'The report about the EverChain', 'Your notes are on top. Write the short version for Rosa.');
+  v('testing-research', 'How do you test something with no single answer?', 'research-tests', 'Three reports, one test', 'Which report would you give to Rosa?');
+  // Chapter 21
+  v('seeing-a-page', 'Not every supplier has an interface', 'three-views', 'The same page, three views', 'What a person sees, and what the model gets.');
+  v('click-type-check', 'You\'re the agent now', 'first-order', 'Order a hub part', 'An old dealer\'s page. Order 2 pieces of HB-61 and check before you send it off.');
+  v('changing-pages', 'The page doesn\'t keep still', 'moving-page', 'Everything moves', 'The same job, a livelier page. Watch the numbers: red ones are out of date.');
+  v('signing-in-limits', 'A browser with your name on it', 'who-clicks', 'Who\'s allowed to click here?', 'Sort the steps: the agent, the agent after asking, or only a person.');
+  v('getting-unstuck', 'Three signs of being stuck', 'stuck-runs', 'Where do they get stuck?', 'Three runs in the browser. Mark the first step that wasn\'t sensible any more, and what would help.');
+  v('is-there-an-api', 'The browser is the last resort', 'api-or-browser', 'Three roads to the same order', 'How many orders a month, how often does the page change? Compare.');
 })();
