@@ -169,4 +169,27 @@
   v('names-and-numbers', '"Fifteen or fifty?"', 'fix-the-booking', 'Rescue the booking', 'Four sentences as they arrived. What does Pip ask or say?');
   v('to-a-person', 'The worst sentence on the phone', 'warm-handover', 'A call goes to Idris', 'Cold, warm, or a call back.');
   v('testing-calls', 'Written tests aren\'t enough', 'call-tests', 'Twenty callers', 'Compare three versions. Look at the average, and then at the groups.');
+  // Chapter 23
+  v('question-to-query', '"How many punctures did we have in December?"', 'safe-query', 'A query, and the fence around it', 'What the model writes, and what the tool does with it.');
+  v('numbers-you-can-check', '41 or 26?', 'wrong-join', 'Wrong by one join', 'Three jobs with their parts. See how the sum goes wrong.');
+  v('reading-invoices', 'A box full of paper', 'invoice-viewer', 'One invoice, read by the agent', 'Choose when a value may go through by itself.');
+  v('matching', 'Three pieces of paper that should agree', 'matching-lab', 'Twenty invoices on Monday', 'Code sorts them, the agent clarifies, Rosa decides.');
+  v('monday-report', 'The report that nobody reads', 'report-pair', 'Before and after', 'The same Monday, two mails.');
+  // Chapter 24
+  v('list-read-search', 'The first three tools', 'find-the-way', 'Finding the way', 'The task: "A service for 80 minutes costs too much." Watch the agent search.');
+  v('changing-a-file', 'Three ways to change something', 'edit-simulator', 'Why does the edit fail?', 'Choose what the agent sends as the old text.');
+  v('run-the-checks', 'Red, read, change, green', 'red-to-green', 'From red to green', 'A whole run, step by step.');
+  v('coding-limits', 'It can do everything you can do in a terminal', 'fences', 'Build the fences', 'Six things that agents have really tried. Which fence holds which one?');
+  v('beside-the-real-ones', 'A hundred lines, and what\'s missing', 'yours-and-theirs', 'Yours and theirs', 'Feature by feature.');
+  // Chapter 25
+  v('what-a-framework-gives', 'You\'ve already built one', 'frame-parts', 'What does it take off your hands?', 'Sort ten jobs: the framework\'s, or still yours.');
+  v('claude-agent-sdk', 'The harness of a coding agent, for everything else', 'code-claude', 'Pip in the Claude Agent SDK', 'Compare with yours. Click a part.');
+  v('openai-agents-sdk', 'Few words, short code', 'code-openai', 'Pip in the OpenAI Agents SDK', 'Compare with yours. Click a part.');
+  v('langgraph', 'Draw it, then run it', 'live-graph', 'The booking as a graph', 'Change the situation and watch which way it takes.');
+  v('langgraph', 'Draw it, then run it', 'code-graph', 'The same in code', 'This one has really run, with the real package.');
+  v('google-adk', 'A free agent and a fixed line', 'code-adk', 'Pip in Google\'s ADK', 'Compare with yours. Click a part.');
+  v('microsoft-agent-framework', 'Two became one', 'code-maf', 'Pip in the Microsoft Agent Framework', 'Compare with yours. Click a part.');
+  v('lighter-choices', 'Three that you\'ll meet often', 'code-light', 'Pip in all three', 'One in Python, two in TypeScript. Click a part.');
+  v('hosted-agents', 'Three storeys', 'who-runs', 'Who runs what?', 'Choose a storey. Look at what changes hands.');
+  v('choosing', 'Not "which is the best?"', 'chooser', 'What\'s important to you?', 'Move the weights. The marks are our judgement from December 2026, not a measurement.');
 })();

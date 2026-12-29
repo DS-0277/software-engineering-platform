@@ -133,5 +133,23 @@ window.CHAPTERS = [
     title: 'Voice agents',
     summary: 'An agent on the phone: hearing, speaking, and doing things at the same time.',
     lessons: ['two-pipelines', 'taking-turns', 'working-while-talking', 'names-and-numbers', 'to-a-person', 'testing-calls']
+  },
+  {
+    id: 'paperwork',
+    title: 'Data and paperwork agents',
+    summary: 'Questions to a database, invoices, and a Monday report that only says what matters.',
+    lessons: ['question-to-query', 'numbers-you-can-check', 'reading-invoices', 'matching', 'monday-report']
+  },
+  {
+    id: 'coding-agent',
+    title: 'A tiny coding agent',
+    summary: 'Reading, changing, testing: what makes a coding agent, in a hundred lines.',
+    lessons: ['list-read-search', 'changing-a-file', 'run-the-checks', 'coding-limits', 'beside-the-real-ones']
+  },
+  {
+    id: 'frameworks',
+    title: 'Frameworks and platforms',
+    summary: 'The same Pip in eight frameworks, next to yours.',
+    lessons: ['what-a-framework-gives', 'claude-agent-sdk', 'openai-agents-sdk', 'langgraph', 'google-adk', 'microsoft-agent-framework', 'lighter-choices', 'hosted-agents', 'choosing']
   }
 ];
