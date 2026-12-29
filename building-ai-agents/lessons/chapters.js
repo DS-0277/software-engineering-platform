@@ -79,5 +79,17 @@ window.CHAPTERS = [
     title: 'Identity and permissions',
     summary: 'For whom the agent acts, what it can get at, and why the lock belongs in the code.',
     lessons: ['acting-for', 'least-access', 'rules-in-code', 'hidden-keys', 'customers-apart', 'audit-trail']
+  },
+  {
+    id: 'sandboxes',
+    title: 'Sandboxes and running code',
+    summary: 'Why agents write programs, and in what kind of room those are allowed to run.',
+    lessons: ['why-code', 'three-rooms', 'files-in-out', 'network-rules', 'choosing-sandbox']
+  },
+  {
+    id: 'attacks',
+    title: 'Attacks and defences',
+    summary: 'Orders in emails, poisoned memories, quiet leaks, and designs that hold even when the model falls for them.',
+    lessons: ['danger-map', 'hidden-orders', 'designs-that-hold', 'poisoned-memory', 'poisoned-tools', 'quiet-leaks', 'chain-reactions', 'attack-yourself']
   }
 ];

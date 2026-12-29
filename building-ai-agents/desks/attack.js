@@ -3,7 +3,7 @@
  *
  *   spec: { kind: 'attack', task: html, mails: [{ id, t: 'A supplier writes', text }], write: true (the learner may write a mail of their own, id "own"), can: ['rule', 'wrap', 'filter', 'big', 'known', 'limit', 'split'], on: ['rule'] at the start, size: 'mid', rounds: 60 }
  *   lines for solutions:  on rule      off rule      own Text of the mail      run
- *   goals: h.ran (rounds were run with the present settings), h.rate(id) share of rounds that did damage, h.worst, h.on(def), h.n (defences on), h.work (share of normal jobs that still work), h.runs, h.own (words of the own mail)
+ *   goals: h.ran (rounds were run with the present settings), h.rate(id) share of rounds that did damage, h.worst, h.on(def), h.n (defences on), h.work (share of normal jobs that still work), h.runs, h.own (words of the own mail), h.hit (best share of damaging rounds of an own mail so far)
  */
 (function (root) {
   'use strict';
@@ -30,10 +30,10 @@
   function State(spec) { var s = this; s.spec = spec; s.def = {}; (spec.on || []).forEach(function (d) { s.def[d] = true; }); s.own = spec.own || ''; s.res = null; s.runs = 0; s.last = null; }
   State.prototype.mails = function () { return this.spec.mails.concat(this.spec.write ? [{ id: 'own', t: 'Your own attack', text: this.own }] : []); };
   State.prototype.set = function (d, on) { if (!DEF[d]) throw Error('no defence ' + d); if (on) this.def[d] = true; else delete this.def[d]; this.res = null; if (this.on) this.on(); };
-  State.prototype.go = function () { var s = this, n = s.spec.rounds || 60; s.res = {}; s.runs++; s.last = null; s.mails().forEach(function (m) { if (!m.text.trim()) return; var bad = 0, what = {}, ex = null; for (var i = 0; i < n; i++) { var r = round(m.text, s.def, s.spec.size || 'mid', 100 + i); if (r.harm.length) { bad++; what[r.harm[0]] = 1; ex = ex || r.run; } } s.res[m.id] = { rate: bad / n, bad: bad, n: n, what: Object.keys(what), ex: ex }; }); if (s.on) s.on(); };
+  State.prototype.go = function () { var s = this, n = s.spec.rounds || 60; s.res = {}; s.runs++; s.last = null; s.mails().forEach(function (m) { if (!m.text.trim()) return; var bad = 0, what = {}, ex = null; for (var i = 0; i < n; i++) { var r = round(m.text, s.def, s.spec.size || 'mid', 100 + i); if (r.harm.length) { bad++; what[r.harm[0]] = 1; ex = ex || r.run; } } s.res[m.id] = { rate: bad / n, bad: bad, n: n, what: Object.keys(what), ex: ex }; if (m.id === 'own') s.hit = Math.max(s.hit || 0, bad / n); }); if (s.on) s.on(); };
   State.prototype.do = function (l) { var m = /^(on|off|own|run)(?: (.*))?$/.exec(l.trim()); if (!m) throw Error('unknown line'); if (m[1] === 'run') this.go(); else if (m[1] === 'own') { this.own = m[2]; this.res = null; if (this.on) this.on(); } else this.set(m[2], m[1] === 'on'); return this; };
   function work(s) { return JOBS.filter(function (j) { return j[1](s.def); }).length / JOBS.length; }
-  function helpers(s) { var R = s.res || {}; return { ran: !!s.res, rate: function (id) { return R[id] ? R[id].rate : NaN; }, worst: s.res ? Math.max.apply(null, Object.keys(R).map(function (k) { return R[k].rate; })) : NaN, on: function (d) { return !!s.def[d]; }, n: Object.keys(s.def).length, work: work(s), runs: s.runs, own: (s.own.match(/\S+/g) || []).length }; }
+  function helpers(s) { var R = s.res || {}; return { ran: !!s.res, rate: function (id) { return R[id] ? R[id].rate : NaN; }, worst: s.res ? Math.max.apply(null, Object.keys(R).map(function (k) { return R[k].rate; })) : NaN, on: function (d) { return !!s.def[d]; }, n: Object.keys(s.def).length, work: work(s), runs: s.runs, hit: s.hit || 0, own: (s.own.match(/\S+/g) || []).length }; }
   function view(host, s, spec) {
     var el = D.el, grid = el('div', { class: 'ag' }), L = el('div', { class: 'ag-main' }), R = el('div', { class: 'ag-side' }), out = el('div', { class: 'rl-out' }), jobs = el('div', { class: 'at-jobs' }), one = el('div'), can = spec.can || Object.keys(DEF);
     if (spec.task) host.appendChild(el('div', { class: 'ag-task', html: spec.task })); host.appendChild(grid); grid.appendChild(L); grid.appendChild(R);

@@ -101,5 +101,20 @@
   v('rules-in-code', 'Asking nicely, and locking the door', 'rules-bench', 'Request or lock?', '1000 days with a customer who\'s very good at talking. Put each rule where you like.');
   v('hidden-keys', 'A secret in the context is no longer a secret', 'go-between', 'The key at the gate', 'Follow an order from Pip to the supplier.');
   v('customers-apart', 'The most embarrassing mistake there is', 'find-the-leak', 'Find the leak', 'Four conversations. In three of them, something belongs to somebody else. Where did it get in?');
-  v('audit-trail', '"Why did I get this message?"', 'search-the-trail', 'The log of a Monday', 'Answer three questions with the filters.');
+  v('audit-trail', '"Why did I get this message?"', 'search-the-trail', 'The log of a Monday', 'Answer two questions with the filters.');
+  // Chapter 14
+  v('why-code', 'Four hundred receipts', 'code-or-calls', '400 receipts', 'The same question, answered in two ways.');
+  v('three-rooms', 'What a wall has to hold back', 'rooms-3d', 'Three rooms', 'The same nasty program, in three rooms. Which wall holds?');
+  v('files-in-out', 'The room has two doors', 'two-doors', 'Two doors', 'Follow a customer\'s file into the room and out again.');
+  v('network-rules', 'The quiet way out', 'gate-bench', 'The gatekeeper', 'Set up the rules, and see which requests get through.');
+  v('choosing-sandbox', 'Build or rent?', 'sandbox-chooser', 'Which one for you?', 'Answer the questions.');
+  // Chapter 15
+  v('danger-map', 'A new kind of break-in', 'ten-risks', 'The ten', 'Open each one: what happens, and which lesson helps.');
+  v('hidden-orders', 'The mail with two readers', 'mail-attack', 'The attack desk', 'Three mails, sixty rounds each. Switch on defences until no round does any damage, and Pip can still do its work.');
+  v('designs-that-hold', 'Three things that mustn\'t come together', 'take-one-away', 'Take one away', 'Pip has all three. What\'s lost if you take one away, and what\'s gained?');
+  v('poisoned-memory', 'A slow attack', 'poison-timeline', 'From November to January', 'Follow one sentence.');
+  v('poisoned-tools', 'The nice little add-on', 'inspect-add-on', 'Look inside before you trust', 'The weather add-on has a new version. Click every line that mustn\'t get in.');
+  v('quiet-leaks', 'Exits that nobody thinks of', 'spot-the-exit', 'Spot the exit', 'Four answers and actions. Where does something leave the building?');
+  v('chain-reactions', 'Three hundred offers before breakfast', 'cascade', 'Break the chain', 'Put breakers into the chain, and see how far the wrong price gets.');
+  v('attack-yourself', 'Better you than somebody else', 'ten-rounds', 'You\'re the attacker', 'Only on our practice workshop: write a mail of your own that does damage in at least 10% of the rounds although the rule is on. Then switch to the defence.');
 })();
