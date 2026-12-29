@@ -74,6 +74,10 @@
   ask(20, '"I\'ve only tidied up", and for that, the expected value of a test was changed. What does that tell you?', ['It very probably wasn\'t just tidying up. The behaviour has changed', 'The test was bad', 'Nothing, that\'s normal', 'Refactoring is forbidden'], 0, 'With refactoring, the tests stay as they are.');
   ask(20, '200 places are to be converted. What\'s the best start?', ['All 200 in one session', '200 agents at once', 'One place until it\'s perfect, then a recipe, then three different ones', 'Remove the old package and see what breaks'], 2, 'Otherwise, you multiply a mistake.');
   ask(20, 'How does an agent find its way in a project with two million lines?', ['It loads everything', 'Not at all', 'By asking you before each file', 'With instructions per folder, findable names, and a session that starts in the right part'], 3, 'Signposts instead of a city map with every brick.');
+  ask(21, 'An agent builds a page from your sketch and invents four new button styles. What was missing from the brief?', ['A better photo', 'Which components and colour variables are to be used', 'The word "please"', 'The size of the sketch'], 1, 'The picture doesn\'t show what already exists.');
+  ask(21, '"Make it modern and appealing." What will probably come out?', ['The average look that everybody has', 'A look that suits your market', 'Nothing', 'A page without colours'], 0, 'Style comes from decisions.');
+  ask(21, 'Which states does an agent often forget, if nobody asks for them?', ['The one with three products', 'The one on the large screen', 'Empty, loading, error, and very long names', 'The one with photos'], 2, 'It builds the sunny day.');
+  ask(21, 'The agent says about its page: "Looks good on all devices." What do you ask for?', ['Nothing, it\'s an expert', 'A more modern design', 'The source code', 'Pictures at 320, 390 and 1,200 pixels, and a list of what\'s cut off or overlaps'], 3, 'Something that can be checked.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

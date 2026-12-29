@@ -121,5 +121,11 @@ window.CHAPTERS = [
     title: 'Code that already exists',
     summary: 'Most projects are older than you are in them. Reading maps, securing before changing, small steps, and knowing what to leave alone.',
     lessons: ['map-of-code', 'tests-before-changes', 'refactoring-in-steps', 'upgrades-and-migrations', 'very-large-projects', 'leaving-things-alone']
+  },
+  {
+    id: 'interfaces',
+    title: 'Interfaces with agents',
+    summary: 'An agent can write a page quickly. That it looks good, works in every state and can be used by everybody: that\'s up to you, and this is how.',
+    lessons: ['sketch-to-screen', 'avoiding-the-usual-look', 'see-compare-repair', 'every-state', 'everyone-can-use-it', 'phone-apps']
   }
 ];

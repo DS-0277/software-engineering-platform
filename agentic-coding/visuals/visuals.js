@@ -159,4 +159,11 @@
   v('upgrades-and-migrations', 'Old and new, side by side', 'migration-counter', 'Two hundred places', 'Choose the procedure, and watch the counter for old and new places.');
   v('very-large-projects', 'A city instead of a house', 'zoom-map', 'From the city to the street', 'Zoom in step by step. How much of it lands on the shelf?');
   v('leaving-things-alone', 'Before something goes', 'fence-lab', 'Tear it down or leave it?', 'Six odd places. Look for the reason before you decide.');
+  // Chapter 21
+  v('sketch-to-screen', 'What a picture doesn\'t say', 'sketch-steps', 'From the napkin to the page', 'Add more and more to the brief. What changes in the result?');
+  v('avoiding-the-usual-look', 'What a decision looks like', 'three-looks', 'One page, three briefs', '"Make a page for the bread stall", three times. Which one could belong to Abel?');
+  v('see-compare-repair', 'What eyes find, and what they don\'t', 'eyes-loop', 'Three rounds', 'Look at the page with the agent. What does it find by itself?');
+  v('every-state', 'The sunny day', 'state-switcher', 'One page, seven states', 'Switch through the states. In which ones does the page leave people alone?');
+  v('everyone-can-use-it', 'Check it automatically', 'access-lab', 'Four ways of using it', 'Mouse, keyboard, screen reader, bright sun. Who gets as far as "Order"?');
+  v('phone-apps', 'The loop gets longer', 'app-loop', 'Once round the loop', 'Follow one change, from the line to the picture on the phone. Where does the time go?');
 })();
