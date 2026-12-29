@@ -103,5 +103,17 @@ window.CHAPTERS = [
     title: 'Finding and fixing faults',
     summary: 'From a red number to its cause, and to a test that keeps watch.',
     lessons: ['read-failures', 'sort-causes', 'one-change', 'replay', 'new-model', 'complaint-to-test']
+  },
+  {
+    id: 'teams',
+    title: 'Teams of agents',
+    summary: 'When several agents help, and what goes wrong between them.',
+    lessons: ['one-first', 'lead-and-helpers', 'briefs-and-reports', 'passing-on', 'shared-board', 'maker-checker', 'between-agents', 'team-bill']
+  },
+  {
+    id: 'other-firms',
+    title: 'Agents in other companies',
+    summary: 'How agents from different firms find each other, work together, and pay.',
+    lessons: ['a2a-basics', 'finding-an-agent', 'job-between-firms', 'agents-that-pay', 'trust-at-the-border']
   }
 ];

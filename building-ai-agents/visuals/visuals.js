@@ -134,4 +134,19 @@
   v('replay', '"I can\'t reproduce it"', 'replay-run', 'The double booking, played again', 'Look at yesterday\'s run, then at the replay with the repaired harness.');
   v('new-model', 'Every few months', 'model-switch', 'The new one is here', 'Compare old and new, with and without the old crutches.');
   v('complaint-to-test', 'Never twice for the same reason', 'complaint-loop', 'One round', 'From Lin\'s complaint to a guard that never sleeps.');
+  // Chapter 18
+  v('one-first', 'Ten agents sound better than one', 'team-study', 'What the study found', 'The same kinds of team, on different kinds of task.');
+  v('lead-and-helpers', 'The shape that has proved itself', 'four-desks', 'Four desks', 'Rosa wants to know which supplier is the best for the spring. One desk or four?');
+  v('briefs-and-reports', 'The helper doesn\'t know anything', 'helper-brief', 'The brief', 'The lead knows everything in the first box. The helper will only see what you write.');
+  v('passing-on', 'Two different things', 'handoff-chat', 'From Pip to the warranty agent', 'Three ways of passing a conversation on.');
+  v('shared-board', 'When it takes longer than one conversation', 'board-day', 'The board for the spring rush', 'Three agents can help. Watch out for what depends on what, and for two who want to change the same thing.');
+  v('maker-checker', 'Fresh eyes', 'checker-bench', 'The checker\'s desk', 'A reminder to 30 customers. What does the checker see, and what does it find?');
+  v('between-agents', 'Every one was good, and the result\'s bad', 'find-the-gap', 'Find the gap', 'Four teams at work. Mark the place where it went wrong between two of them.');
+  v('team-bill', 'What does a team cost?', 'team-calculator', 'One or several?', 'Work out what a question costs and how long it takes.');
+  // Chapter 19
+  v('a2a-basics', 'Pip orders, and somebody answers', 'mcp-or-a2a', 'MCP or A2A?', 'The same wish, two ways.');
+  v('finding-an-agent', 'The sign on the door', 'agent-card', 'An agent card, part by part', 'Northwheel\'s card. Click a part.');
+  v('job-between-firms', 'Not a call but a process', 'order-talk', 'Forty chains', 'Every message between Pip and Northwheel\'s agent.');
+  v('agents-that-pay', 'Who actually bought that?', 'pay-steps', 'Two ways to say yes', 'Rosa\'s at the counter, or Rosa\'s on holiday.');
+  v('trust-at-the-border', 'A polite stranger', 'border-desk', 'The border', 'Three messages from other firms\' agents. Protect the workshop so that none of them does any damage, and the normal work still goes on.');
 })();
