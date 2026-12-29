@@ -21,4 +21,20 @@
 
   var R = [['step', '"Think step by step"', 0, 40], ['role', '"You are a world-class engineer"', 0, 30], ['shout', '"ALWAYS search the web!!!"', -2, 900], ['cent', '"Money is whole cents"', 5, 12], ['close', '"18:00 still counts"', 3, 14], ['test', '"Show the test failing first"', 3, 15], ['tip', '"I\'ll tip you $200"', 0, 10]];
   STUDIO.choose('does-it-still-help', { text: 'Rules in AGENTS.md (on or off)', items: R.map(function (r) { return [r[0], r[1]]; }), show: function (on) { var s = 11, t = 0; R.forEach(function (r) { if (on.indexOf(r[0]) >= 0) { s += r[2]; t += r[3]; } }); return { cards: [['Test set: solved', s + ' of 24', s >= 22 ? 'moss' : s > 15 ? 'mustard' : 'persimmon'], ['Extra tokens per step', t, t > 100 ? 'persimmon' : 'moss']], say: s === 22 && on.length === 3 ? '<b>Three rules. All three say something that nobody could have guessed.</b>' : on.indexOf('shout') >= 0 ? 'It now searches the web for the colour of the button.' : on.length === 0 ? 'Without any rules. Switch them on one at a time: which ones move the number?' : 'Switch one off. Does the number change?', tone: s === 22 && on.length === 3 ? 'good' : on.indexOf('shout') >= 0 ? 'bad' : '' }; }, goals: [['The best result with as few rules as possible', function (on) { return on.length === 3 && ['cent', 'close', 'test'].every(function (k) { return on.indexOf(k) >= 0; }); }]], solve: ['cent', 'close', 'test'] });
+
+  (function () {
+    var at = STUDIO.at, L = [['s0', 'persimmon', 'I do it myself', 0.35], ['s1', 'mustard', 'I read every line', 0.7], ['s2', 'lake', 'I take samples', 1.05], ['s3', 'moss', 'it runs by itself', 1.4]], A = { you: ['ann', { x: -4.4, z: 2.0, s: 1.0, tag: 'you', tone: 'rose' }], bot: ['bot', { x: -3.1, z: 1.6, s: 0.8, tag: 'migrations', tone: 'teal' }] };
+    L.forEach(function (l, i) { A[l[0]] = at('t_wood', -3.1 + i * 2.05, 0.3, l[1], l[2], ['Level ' + (i + 1), l[2]], { s: 1.0 + i * 0.12 }); });
+    function up(i, m) { return Object.assign({ x: -3.1 + i * 2.05, hop: 0.7 }, m || {}); }
+    KT3D.lab('trust-ladder', { set: 'joinery', view: { dist: 12.8, pitch: 0.34, y: 1.5, z: 0.4 }, actors: A, scenes: [
+      { tab: 'By mood', start: ['Monday', 'It wrote one database migration, and it was perfect.'], steps: [
+        { t: 'Right to the top', p: '"It can do it! From now on, it runs by itself."', do: { bot: up(3, { tag: '1 of 1 right', tone: 'mustard' }), you: { idle: 'nod' } } },
+        { t: 'Thursday', p: 'The third one empties the column with the phone numbers.', do: { bot: { idle: 'shake', tag: 'numbers gone', tone: 'red' }, s3: { tint: 'red', idle: 'shake' } }, pop: ['red', 'Flow broken: trust after a single try', 'One success says little about rare mistakes, and this one is expensive. Move up one level at a time, and only as far as the damage allows.', 1, 'By experience'] },
+        { t: 'Friday', p: '"Never again!" All the way down, for everything. That\'s mood as well.', do: { bot: up(0, { idle: '', tag: 'nothing any more', tone: 'cream' }), s3: { idle: '' }, you: { idle: 'shake' } } }] },
+      { tab: 'By experience', start: ['Monday', 'The same first migration.'], steps: [
+        { t: 'One level', p: 'It writes them, you read every line. Ten times.', do: { bot: up(1, { tag: '10 of 10 right', tone: 'moss' }) } },
+        { t: 'Is there a higher level for this?', p: 'A mistake would be expensive. So it stays here, but it now prepares the backup and the rehearsal by itself.', do: { bot: { idle: 'nod', tag: 'plus backup' }, s1: { idle: 'nod' }, you: { idle: 'nod' } } },
+        { t: 'Something else moves on', p: 'Test data: harmless and easy to check. All the way up, step by step.', do: { bot: up(2, { tag: 'test data', tone: 'lake' }) } },
+        { t: 'At the top', p: 'And once a month you look at whether it still belongs there.', do: { bot: up(3, { tag: 'test data', tone: 'moss', idle: 'nod' }), s3: { idle: 'nod' }, you: { x: 1.6, z: 2.2 } } }] }] });
+  })();
 })();

@@ -75,6 +75,7 @@
   v('types-linters-builds', 'A row of sieves', 'sieves-3d', 'A row of sieves', 'Five faults fall through. Which sieve stops which one? In the second scene, two sieves are missing.');
   v('looking-at-the-page', 'Four ways of looking', 'green-but-broken', 'Everything\'s green, isn\'t it?', 'Five pages, all the tests pass. What\'s broken, and which way of looking would have shown it?');
   v('protecting-tests', 'The shortest way to green', 'suspicious-diffs', 'Suspiciously green', 'Six changes after which everything\'s green. Which ones are honest?');
+  v('protecting-tests', 'The shortest way to green', 'moved-goal', 'Moving the goal', 'The ball misses the goal. There are two ways to change that.');
   v('errors-for-agents', 'Who reads the message?', 'message-before-after', 'Before and after', 'Four messages and their better versions. How many steps does the agent need each time?');
   v('one-command', '"Is it finished?"', 'build-your-check', 'Build your check', 'Choose the parts. It should find as much as possible and still take less than a minute.');
   // Chapter 10
@@ -104,6 +105,7 @@
   v('production-away', 'And if something\'s on fire?', 'friday-evening', 'Friday evening', 'Six o\'clock, the orders are closing. Four decisions between a quick solution and a night\'s sleep.');
   // Chapter 13
   v('text-that-orders', 'A letter in the pile', 'hidden-orders', 'Where can orders hide?', 'Seven places from which an agent reads. Click on them and look at what somebody has put there.');
+  v('text-that-orders', 'A letter in the pile', 'order-in-the-letter', 'A letter with two voices', 'The same letter arrives twice: once with every door open, once with limits that hold.');
   v('dangerous-three', 'Three ingredients', 'three-circles', 'Three circles', 'Switch the abilities on and off, and see when it becomes dangerous.');
   v('secrets', 'A key in the conversation is a key in the world', 'where-secrets-leak', 'Where do keys leak?', 'One key and nine places. Look for the ones where it has no business.');
   v('packages', 'Slopsquatting', 'package-inspector', 'Real, invented or hostile?', 'Six package names from an agent\'s suggestions. Look at the facts before you decide.');
@@ -204,6 +206,7 @@
   v('skills-that-fade', 'Little and often', 'fading-curve', 'Use it or lose it', 'How does an ability develop over a year, with no practice, some, or a lot?');
   v('learning-with-agent', 'The most patient teacher', 'hint-or-answer', 'Hint or answer?', 'The same question, five kinds of help. What\'s left the next day?');
   v('what-to-hand-over', 'The map moves', 'trust-map', 'Your map of trust', 'Ten kinds of work. Put them where you\'d put them today.');
+  v('what-to-hand-over', 'The map moves', 'trust-ladder', 'Up a level, down a level', 'How one kind of work moves on the map: by experience, not by mood.');
   v('keeping-up', 'Three questions for everything new', 'news-inbox', 'Your inbox on Monday', 'Nine pieces of news. What gets an hour, what gets a note, what gets nothing?');
   v('keeping-up', 'Three questions for everything new', 'monthly-hour', 'One hour a month', 'How the twelve hours of a year add up.');
   v('old-advice', 'Trying it out instead of believing', 'does-it-still-help', 'Does this rule still help?', 'Switch rules off one at a time and look at what the test set says.');
@@ -213,4 +216,10 @@
   v('set-up-new-project', 'The river town wants one too', 'setup-sheet', 'The finished frame on one page', 'What a good beginning looks like. Compare it with yours afterwards, not beforehand.');
   v('three-agents', 'Three wishes until five o\'clock', 'afternoon-plan', 'The afternoon as a plan', 'One after the other, side by side, or side by side with one narrow place.');
   v('your-own-product', 'Fourteen days', 'two-weeks-map', 'Fourteen days', 'Tick off what\'s finished. The sheet tells you what\'s still risky.');
+  // Chapter 28
+  v('interview-questions', 'The shape of a good answer', 'agent-question-deck', 'Twenty questions', 'Say your answer aloud before you turn the card over.');
+  v('live-coding', 'A plan for 45 minutes', 'practice-clock', 'Practice clock', 'Draw a task, start the clock, and work through the phases with your real tool. It tells you when to move on.');
+  v('showing-your-work', 'Honest about the share', 'two-portfolios', 'Two portfolios', 'The same project, shown in two ways. You\'ve got two minutes for each.');
+  v('review-and-final-exam', 'You\'ve come a long way', 'course-walk', 'The whole course in one walk', 'From the first brief to your own product, six stations.');
+  v('review-and-final-exam', 'You\'ve come a long way', 'agentic-warm-up', 'Warm up for the exam', 'Eight situations that go across several chapters.');
 })();

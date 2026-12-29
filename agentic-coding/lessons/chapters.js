@@ -163,5 +163,11 @@ window.CHAPTERS = [
     title: 'Capstones',
     summary: 'Five pieces of work without a hand to hold: a feature, a rescue, a set-up, an afternoon with three agents, and your own product.',
     lessons: ['ticket-to-merge', 'rescue-a-mess', 'set-up-new-project', 'three-agents', 'your-own-product']
+  },
+  {
+    id: 'interview-and-exam',
+    title: 'Interview and final exam',
+    summary: 'Questions about how you work with agents, live coding, a portfolio that shows judgement, and 100 questions to finish with.',
+    lessons: ['interview-questions', 'live-coding', 'showing-your-work', 'review-and-final-exam']
   }
 ];

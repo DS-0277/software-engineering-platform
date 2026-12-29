@@ -102,6 +102,8 @@
   ask(27, 'Every commit on a branch is green, but one of them has changed an existing test. What do you do?', ['Merge, green is green', 'Throw away the whole branch', 'Read this change first: was the rule changed, or was the fault hidden?', 'Run the tests again'], 2, 'A test that\'s been made to fit proves nothing.');
   ask(27, 'From a branch with four commits, you only want two. What do you use?', ['git cherry-pick on a new branch, with a test after each one', 'git merge, and then delete by hand', 'git push --force', 'Copy the files by email'], 0, 'Take what\'s good, leave the rest, and write down why.');
   ask(27, 'Three agents are supposed to work side by side. What do you clear up beforehand?', ['Which of them is the fastest', 'Whether they like each other', 'Nothing, Git will sort it out', 'Which files each one touches, and who does what\'s shared'], 3, 'The cheapest conflict is the one that never happens.');
+  ask(28, '"How do you make sure that an agent\'s code is right?" Which answer convinces in an interview?', ['"I use the best model"', '"It hardly ever makes mistakes"', '"Examples as tests first, one check for everything, and I read by risk. Let me show you a mistake that I found that way"', '"The other team tests it"'], 2, 'A procedure, and proof.');
+  ask(28, 'What stands out in a portfolio today?', ['Six apps, each generated in an evening', 'One project that somebody uses, with decisions, a history and a mistake that was found', 'A long list of tools', 'The largest number of lines'], 1, 'Anybody can generate. Judging is rare.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
