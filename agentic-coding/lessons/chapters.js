@@ -79,5 +79,17 @@ window.CHAPTERS = [
     title: 'Security',
     summary: 'When a text gives orders, when a package lies, and when generated code has holes. How to stay curious without being gullible.',
     lessons: ['text-that-orders', 'dangerous-three', 'secrets', 'packages', 'trusting-a-repo', 'trusting-addons', 'holes-in-code']
+  },
+  {
+    id: 'connecting',
+    title: 'Connecting tools',
+    summary: 'Issues, databases, designs, error reports: how an agent gets to them, what each connection costs, and when a simple command is enough.',
+    lessons: ['command-line-first', 'mcp-in-use', 'what-connections-cost', 'bringing-work-in', 'lightest-connection']
+  },
+  {
+    id: 'skills',
+    title: 'Skills, commands and plugins',
+    summary: 'Whatever you explain for the third time belongs in a file that the agent picks up by itself. How to write it, test it and share it.',
+    lessons: ['when-a-skill', 'writing-a-skill', 'will-it-trigger', 'scripts-in-skills', 'testing-a-skill', 'plugins']
   }
 ];

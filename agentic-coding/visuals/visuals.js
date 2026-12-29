@@ -110,4 +110,18 @@
   v('trusting-a-repo', '"Do you trust this folder?"', 'inspect-the-folder', 'Look before you open', 'A project from the internet, eleven files. Which ones can run something or give orders without your starting anything?');
   v('trusting-addons', 'Five questions', 'addon-review', 'Four add-ons at the door', 'Which one may come in? Look at the maker, the rights and the contents.');
   v('holes-in-code', 'It works, and it\'s open', 'attack-the-page', 'Be the attacker', 'Six small attacks on Market Day. Which ones get through before the repair, and which after?');
+  // Chapter 14
+  v('command-line-first', 'You\'ve already got more than you think', 'which-command', 'Which command helps?', 'Six questions, six commands. Which one gives the answer with the fewest tokens?');
+  v('mcp-in-use', 'One plug for everything', 'add-a-server', 'Step by step', 'From the idea to the first call. At which point do you decide what?');
+  v('mcp-in-use', 'Adding one', 'mcp-in-tools', 'The same step in three tools', 'Connect a server for the project.');
+  v('what-connections-cost', 'Three prices', 'server-budget', 'Five servers on the shelf', 'Switch them on and off. How much room is left for the work?');
+  v('bringing-work-in', 'The way there and back', 'issue-to-pull-request', 'One issue, there and back', 'Follow issue 63 from Bea\'s phone call to the finished repair. In the second scene, the thread breaks.');
+  v('lightest-connection', 'From light to heavy', 'connection-path', 'Which one is it?', 'Answer four questions about your case.');
+  // Chapter 15
+  v('when-a-skill', 'Where does what belong?', 'where-does-it-go', 'Rule, skill or script?', 'Eight things that somebody explains again and again. Where do they go?');
+  v('writing-a-skill', 'What makes a good one', 'skill-anatomy', 'Take it apart', 'Click the parts of a finished skill.');
+  v('will-it-trigger', 'How to write the label', 'trigger-lab', 'Does it trigger?', 'Four descriptions, eight sentences. Which description opens the drawer at the right moment?');
+  v('scripts-in-skills', 'The script talks to the agent', 'script-or-prose', 'Ten runs', 'The same step as a paragraph and as a script. How often is the result the same?');
+  v('testing-a-skill', 'Does it help at all?', 'with-without-table', 'The results table', 'Five tasks, with and without the skill "add-stall". Is it worth keeping?');
+  v('plugins', 'From the drawer into the parcel', 'plugin-parcel', 'Unpack the parcel', 'What\'s in it, and what does each part do on your computer?');
 })();
