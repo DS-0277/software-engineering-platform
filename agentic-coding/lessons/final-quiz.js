@@ -99,6 +99,9 @@
   ask(26, 'You want to learn how a piece of code works. What do you ask for?', ['The solution, and then the next task', 'A summary in one line', 'Three solutions to choose from', 'One hint at a time, after your own attempt, and in the end you explain it'], 3, 'You do the thinking.');
   ask(26, 'What decides whether you hand work over completely?', ['It\'s easy to check, and a mistake would be harmless', 'It takes a long time', 'The model\'s new', 'Somebody recommended it'], 0, 'Two questions, four fields.');
   ask(26, 'Which line in AGENTS.md will still be useful in two years\' time?', ['"Think step by step"', '"You\'re a world-class expert"', '"Phone numbers are text, because of the zero at the front"', '"NEVER EVER make mistakes!!!"'], 2, 'Information that only you have doesn\'t expire.');
+  ask(27, 'Every commit on a branch is green, but one of them has changed an existing test. What do you do?', ['Merge, green is green', 'Throw away the whole branch', 'Read this change first: was the rule changed, or was the fault hidden?', 'Run the tests again'], 2, 'A test that\'s been made to fit proves nothing.');
+  ask(27, 'From a branch with four commits, you only want two. What do you use?', ['git cherry-pick on a new branch, with a test after each one', 'git merge, and then delete by hand', 'git push --force', 'Copy the files by email'], 0, 'Take what\'s good, leave the rest, and write down why.');
+  ask(27, 'Three agents are supposed to work side by side. What do you clear up beforehand?', ['Which of them is the fastest', 'Whether they like each other', 'Nothing, Git will sort it out', 'Which files each one touches, and who does what\'s shared'], 3, 'The cheapest conflict is the one that never happens.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

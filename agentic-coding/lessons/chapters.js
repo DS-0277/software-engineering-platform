@@ -157,5 +157,11 @@ window.CHAPTERS = [
     title: 'Staying good at this',
     summary: 'Keep your own skills, learn faster with an agent, know what to hand over, and stay calm while everything changes.',
     lessons: ['skills-that-fade', 'learning-with-agent', 'what-to-hand-over', 'keeping-up', 'old-advice']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstones',
+    summary: 'Five pieces of work without a hand to hold: a feature, a rescue, a set-up, an afternoon with three agents, and your own product.',
+    lessons: ['ticket-to-merge', 'rescue-a-mess', 'set-up-new-project', 'three-agents', 'your-own-product']
   }
 ];

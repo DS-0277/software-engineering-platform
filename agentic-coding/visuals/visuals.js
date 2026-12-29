@@ -207,4 +207,10 @@
   v('keeping-up', 'Three questions for everything new', 'news-inbox', 'Your inbox on Monday', 'Nine pieces of news. What gets an hour, what gets a note, what gets nothing?');
   v('keeping-up', 'Three questions for everything new', 'monthly-hour', 'One hour a month', 'How the twelve hours of a year add up.');
   v('old-advice', 'Trying it out instead of believing', 'does-it-still-help', 'Does this rule still help?', 'Switch rules off one at a time and look at what the test set says.');
+  // Chapter 27
+  v('ticket-to-merge', 'Ticket #74', 'ticket-stations', 'From ticket to merge', 'Six stations, one change. At which one does it go wrong if you skip it?');
+  v('rescue-a-mess', 'The plan for a rescue', 'mess-3d', 'The lump', 'Four things in one bag. Merge it all, throw it all away, or unpack?');
+  v('set-up-new-project', 'The river town wants one too', 'setup-sheet', 'The finished frame on one page', 'What a good beginning looks like. Compare it with yours afterwards, not beforehand.');
+  v('three-agents', 'Three wishes until five o\'clock', 'afternoon-plan', 'The afternoon as a plan', 'One after the other, side by side, or side by side with one narrow place.');
+  v('your-own-product', 'Fourteen days', 'two-weeks-map', 'Fourteen days', 'Tick off what\'s finished. The sheet tells you what\'s still risky.');
 })();
