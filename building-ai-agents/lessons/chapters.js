@@ -91,5 +91,11 @@ window.CHAPTERS = [
     title: 'Attacks and defences',
     summary: 'Orders in emails, poisoned memories, quiet leaks, and designs that hold even when the model falls for them.',
     lessons: ['danger-map', 'hidden-orders', 'designs-that-hold', 'poisoned-memory', 'poisoned-tools', 'quiet-leaks', 'chain-reactions', 'attack-yourself']
+  },
+  {
+    id: 'testing',
+    title: 'Testing agents',
+    summary: 'From the first twenty tasks to a check before every release.',
+    lessons: ['plain-parts', 'tasks-trials-graders', 'first-twenty', 'judge-the-result', 'once-or-always', 'pretend-customer', 'model-as-judge', 'clean-world', 'before-release']
   }
 ];

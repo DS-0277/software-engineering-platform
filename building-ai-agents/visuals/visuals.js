@@ -117,4 +117,14 @@
   v('quiet-leaks', 'Exits that nobody thinks of', 'spot-the-exit', 'Spot the exit', 'Four answers and actions. Where does something leave the building?');
   v('chain-reactions', 'Three hundred offers before breakfast', 'cascade', 'Break the chain', 'Put breakers into the chain, and see how far the wrong price gets.');
   v('attack-yourself', 'Better you than somebody else', 'ten-rounds', 'You\'re the attacker', 'Only on our practice workshop: write a mail of your own that does damage in at least 10% of the rounds although the rule is on. Then switch to the defence.');
+  // Chapter 16
+  v('plain-parts', 'Most of an agent is ordinary code', 'test-anatomy', 'A good test for a tool', 'Three tests, explained line by line.');
+  v('tasks-trials-graders', 'A small vocabulary', 'eval-parts', 'Take a test apart', 'One task, from the message to the number.');
+  v('first-twenty', 'Twenty are enough to begin with', 'first-tasks', 'Turn a complaint into a task', 'Rosa\'s notes from last week. Write one proper task.');
+  v('judge-the-result', 'There are many ways to the counter', 'two-graders', 'Two graders', 'Four runs. Which grader gets it right?');
+  v('once-or-always', '"It works, I\'ve tried it"', 'pass-rates', 'At least once, or every time', 'Choose the rate and the number of attempts.');
+  v('pretend-customer', 'Real customers don\'t stop after one sentence', 'pretend-chat', 'Three pretend customers', 'The same wish, three characters.');
+  v('model-as-judge', 'When code can\'t decide', 'judge-the-judge', 'Judge the judge', 'Twenty answers, judged by people and by a model. Improve its instructions until you can rely on it.');
+  v('clean-world', 'The test that only fails on Tuesdays', 'before-after-world', 'One world for all, or one each', 'Three tasks, in two orders.');
+  v('before-release', 'Everything, always?', 'release-gate', 'The gate before a release', 'Rosa\'s new rule is ready. What do you let run, and what blocks?');
 })();
