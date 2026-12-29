@@ -35,8 +35,8 @@ window.CHAPTERS = [
   {
     id: 'rag',
     title: 'Retrieval-Augmented Generation',
-    summary: 'Building assistants that answer from your documents: the RAG pipeline, ingestion and chunking, retrieval, reranking and context assembly, grounded answers with checked citations, advanced techniques for follow-ups and multi-hop questions, and diagnosing failures stage by stage.',
-    lessons: ['rag-pipeline', 'chunking', 'retrieval-reranking', 'grounded-answers', 'advanced-rag', 'rag-failures']
+    summary: 'Building assistants that answer from your documents: the RAG pipeline, ingestion and chunking, retrieval, reranking and context assembly, grounded answers with checked citations, advanced techniques for follow-ups and multi-hop questions, and diagnosing failures stage by stage. It ends with a two-part project: a private legal assistant that finds the right article, explains it and checks its own quotes.',
+    lessons: ['rag-pipeline', 'chunking', 'retrieval-reranking', 'grounded-answers', 'advanced-rag', 'rag-failures', 'law-library', 'legal-assistant']
   },
   {
     id: 'tools',

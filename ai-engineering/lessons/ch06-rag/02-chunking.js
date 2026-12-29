@@ -52,11 +52,31 @@
           </ul>`
       },
       {
+        heading: 'Worked example: one missing heading',
+        html: `
+          <p>Here is the same chunk indexed twice: once as it was cut, and once with its heading path in front. Run it and compare the scores. On its own, the chunk talks about days and arrival, so it looks like a delivery article.</p>`,
+        examples: [
+          {
+            code: `const others = AI.docs.filter((d) => d.id !== 'RET-05').map((d) => ({ id: d.id, text: d.text }));
+const bare = { id: 'CHUNK', text: 'You have 45 days from the day it arrives.' };
+const withPath = { id: 'CHUNK', text: 'Returns in Ireland › Sending items back: ' + bare.text };
+
+const question = 'How long do I have to return an item in Ireland?';
+for (const [name, chunk] of [['As it was cut', bare], ['With its heading path', withPath]]) {
+  const ranked = AI.vectorSearch([chunk, ...others], question);
+  const place = ranked.findIndex((r) => r.id === 'CHUNK') + 1;
+  console.log(name + ': place ' + place + ' of ' + ranked.length + ', score ' + ranked[place - 1].score);
+}`
+          }
+        ]
+      },
+      {
         heading: 'Tables, code, PDFs, and updates',
         html: `
           <ul>
             <li><b>Tables</b>: never split a row from its header. Turn each row into a sentence ("Plan: Pro. Price: £12. Seats: 5.") or keep small tables whole as one chunk.</li>
             <li><b>Code</b>: split along functions and classes, and include the file path and signature.</li>
+            <li><b>Laws, contracts and rules</b>: one article or clause per chunk, with its number, title and dates. Note which other articles it mentions. Lesson 6.7 does this with three Acts.</li>
             <li><b>PDFs and scans</b>: use a layout-aware parser or OCR; check reading order on two-column pages. Chapter 12 covers documents and OCR.</li>
             <li><b>Duplicates</b>: the same paragraph on 40 pages crowds out everything else in search. Deduplicate by hash.</li>
             <li><b>Updates</b>: give chunks stable ids (<code>source#n</code>), store a content hash, and on re-ingestion only re-embed chunks whose hash changed. Delete chunks whose source disappeared.</li>

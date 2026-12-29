@@ -61,6 +61,39 @@
             <li>For questions that compare sources, <b>group by source</b> and keep each source\'s date visible.</li>
           </ul>
           <p>Then fit the token budget from Lesson 4.5: count each passage, add in rank order, skip one that does not fit and try the next smaller one.</p>`
+      },
+      {
+        heading: 'Worked example: twenty candidates down to three',
+        html: `
+          <p>This runs the whole path on one question. The first search ranks the right article only fifth, so keeping the top three would lose it. The small reranker counts how many of the question\'s words the passage really contains, and adds that to the first score. A real reranker is a trained model, but it sits in the same place and does the same job.</p>`,
+        examples: [
+          {
+            code: `const question = 'Is the sofa frame guaranteed?';
+const text = (id) => { const d = AI.docs.find((x) => x.id === id); return d.title + ' ' + d.text; };
+
+// 1. Retrieve wide
+const candidates = AI.vectorSearch(AI.docs, question, 20);
+console.log('First search:', candidates.slice(0, 6).map((c) => c.id + ' ' + c.score.toFixed(2)));
+
+// 2. Rerank: read the question and each passage together
+const words = AI.terms(question);
+const reranked = candidates.map((c) => {
+  const inPassage = AI.terms(text(c.id));
+  const share = words.filter((w) => inPassage.some((p) => p.slice(0, 5) === w.slice(0, 5))).length / words.length;
+  return { id: c.id, score: 0.3 * c.score + 0.7 * share };
+}).sort((a, b) => b.score - a.score);
+console.log('Reranked:', reranked.slice(0, 6).map((c) => c.id + ' ' + c.score.toFixed(2)));
+
+// 3. Keep the best that fit the budget
+let budget = 200;
+const kept = [];
+for (const c of reranked) {
+  const cost = AI.countTokens(text(c.id));
+  if (kept.length < 3 && cost <= budget) { kept.push(c.id); budget -= cost; }
+}
+console.log('Into the prompt:', kept, 'with', budget, 'tokens to spare');`
+          }
+        ]
       }
     ],
     mistakes: [

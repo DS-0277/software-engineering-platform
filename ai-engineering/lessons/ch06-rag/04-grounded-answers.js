@@ -42,6 +42,31 @@
         tip: 'Numbers are the best smoke test. If the answer says "45 days" and the cited passage says "30 days", something is wrong, whatever the wording.'
       },
       {
+        heading: 'Worked example: catching a wrong number',
+        html: `
+          <p>Each draft below cites a real article, so checking ids alone would pass all three. Comparing the numbers catches the second. The third gets through, because it invents a promise and uses no number at all.</p>`,
+        examples: [
+          {
+            code: `const drafts = [
+  'You can return unused items within 30 days [RET-01].',
+  'You can return unused items within 60 days [RET-01].',
+  'You can return items even after using them [RET-01].'
+];
+
+for (const draft of drafts) {
+  const id = draft.match(/\\[([A-Z]+-\\d+)\\]/)[1];
+  const source = AI.docs.find((d) => d.id === id);
+  const claim = draft.replace(/\\[.*?\\]/g, '');
+  const inSource = source.text.match(/\\d+/g) || [];
+  const wrong = (claim.match(/\\d+/g) || []).filter((n) => !inSource.includes(n));
+  console.log(wrong.length ? 'STOP  ' : 'passes', draft, wrong.length ? '(' + wrong + ' is not in ' + id + ')' : '');
+}
+console.log('Source:', AI.docs.find((d) => d.id === 'RET-01').text);`
+          }
+        ],
+        tip: 'To catch the third kind, ask the model for the exact words it relied on, and check that they appear in the source. Lesson 6.8 does this for law.'
+      },
+      {
         heading: 'When sources disagree',
         html: `
           <p>Real collections contain conflicts: an old and a new policy, a general rule and a regional exception, a help article and a forum post.</p>

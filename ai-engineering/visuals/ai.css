@@ -339,3 +339,18 @@
 .ai-log { font-size: 13px; color: #6b4423; margin: 4px 0 8px; } .ai-log code { font: 11.5px var(--mono); word-break: break-all; } .ai-log span { color: #9a8670; }
 .ai-plan { margin: 6px 0; padding-left: 20px; } .ai-plan li { margin: 3px 0; }
 @media (max-width: 720px) { .ai-stream { grid-template-columns: 1fr; } }
+/* chapter 6: the legal project */
+.law-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+.law-split .ai-chunks { max-height: 380px; padding: 3px; }
+.law-split button.ck { display: block; width: 100%; text-align: left; font: 14px/1.45 var(--sans); cursor: pointer; }
+.law-split button.ck.on { outline: 3px solid #c8611f; outline-offset: -1px; }
+.law-rec { background: #fbf0dc; border: 1.5px solid #dfc39a; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 14px; color: #3b2a1a; }
+.law-rec table { border-collapse: collapse; margin-top: 6px; width: 100%; }
+.law-rec th, .law-rec td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid #ead5ae; overflow-wrap: anywhere; }
+.law-rec th { font: 600 13px var(--mono); color: #6b4423; white-space: nowrap; }
+.law-pass { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.w3d-label.ai-pt.law-stop { background: #c0392b; color: #fff; font-weight: 700; padding: 4px 9px; z-index: 3; }
+@media (max-width: 720px) { .law-split { grid-template-columns: 1fr; } .law-split .ai-chunks { max-height: 260px; } }
+.ai-sents .sent code { white-space: nowrap; }
+/* wide tables and code scroll inside their card on a phone */
+@media (max-width: 720px) { .main .tbl { display: block; overflow-x: auto; } .main pre { max-width: 100%; overflow-x: auto; } }

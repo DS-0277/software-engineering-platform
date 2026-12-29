@@ -55,12 +55,17 @@
 
   // Chapter 6: Retrieval-Augmented Generation
   w('rag-pipeline', 'Two halves: indexing and answering', 'rag-story', 'A RAG system, end to end', 'Step through indexing a document, answering a question, and updating a policy.');
+  w('rag-pipeline', 'Memory, the web, or your own documents', 'ask-three-ways', 'One question, three places to look', 'Ask the same question three ways. See where each answer comes from, and whether you can check it.');
   w('chunking', 'Chunking strategies', 'chunker', 'Chunk a help article', 'Switch strategies and change the size. Watch where chunks are cut and which ones carry their heading.');
   w('retrieval-reranking', 'Reranking the candidates', 'rerank-funnel', 'Rerank ten candidates', 'Pick a question and press Rerank. Only the top 3 reach the prompt; the right passage is outlined.');
   w('grounded-answers', 'Checking citations', 'citation-checker', 'Check a draft answer', 'Pick a draft. Each sentence is checked against the passages the model was given.');
   w('advanced-rag', 'Rewriting the question', 'rewrite-lab', 'Rewrite a follow-up', 'Pick a conversation, then switch the rewrite on and off. Watch what search receives and what comes back.');
   w('advanced-rag', 'Multi-hop questions', 'multihop-story', 'A two-part question', 'Step through one search failing, then the question split into two.');
   w('rag-failures', 'The failure map', 'rag-failure-3d', 'Where did it break?', 'Pick a case and send the question through. A broken stage turns red; the panel shows the trace and the fix.');
+  w('law-library', 'Split the law where', 'law-splitter', 'Split an Act two ways', 'Switch between fixed-size pieces and one piece per article, then click a piece to see its record.');
+  w('law-library', 'Amended and repealed', 'law-library-3d', 'Walk into the law library', 'Pick a year and a question. Faded books were not the law that year, so the search skips them.');
+  w('legal-assistant', 'From a question to a checked answer', 'law-desk', 'The assistant at work', 'Pick a question, change the date, and switch off following references to see what the answer loses.');
+  w('legal-assistant', 'Keep it all on your own computer', 'local-story', 'What leaves the office?', 'Step through three setups, from everything hosted to everything local.');
 
   // Chapter 7: Tool Use and MCP
   w('tool-calling', 'The round trip', 'tool-round-trip', 'One tool call, hop by hop', 'Step through a question about an order: what the model sees, what it asks for, and who actually acts.');
