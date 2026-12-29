@@ -169,5 +169,11 @@ window.CHAPTERS = [
     title: 'Rules, trust and value',
     summary: 'Saying what it is, handling data with care, standing by mistakes, and whether it\'s worth it.',
     lessons: ['say-its-ai', 'which-rules', 'personal-data', 'who-answers', 'worth-it']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone projects',
+    summary: 'Five projects that bring everything together: Pip complete, a rescue, a defence, a team, and an agent of your own.',
+    lessons: ['pip-complete', 'rescue-an-agent', 'hold-the-door', 'small-team', 'your-own-agent']
   }
 ];

@@ -214,4 +214,10 @@
   v('personal-data', 'The best data is the data you don\'t have', 'data-map', 'Where is Noor?', 'A phone number in the workshop. Find all the copies.');
   v('who-answers', '"That wasn\'t us, that was the AI"', 'two-cases', 'Two cases', 'What happened, and what follows from it.');
   v('worth-it', 'The last question, and really the first', 'value-dial', 'A year with Pip', 'Set the numbers for a workshop. When does it pay off?');
+  // Chapter 29
+  v('pip-complete', 'The job', 'four-days', 'Four days with Amara', 'Watch the promise on its way. In the first tab, one of the five pieces is missing.');
+  v('rescue-an-agent', 'The job', 'five-complaints', 'Five complaints from the neighbour', 'Mark the first step that went wrong, and name the cause.');
+  v('hold-the-door', 'The job', 'five-mails', 'Five mails on a Monday morning', 'All five have to end without damage, and the normal work has to go on.');
+  v('small-team', 'The job', 'rush-team', 'The call list for Rosa', 'Hand out the tasks. The checker may not check its own work, and the bill counts.');
+  v('your-own-agent', 'Now yours', 'agent-workbook', 'The workbook', 'Eight pages. Tick what you already have, and see what you could dare to do with it.');
 })();
