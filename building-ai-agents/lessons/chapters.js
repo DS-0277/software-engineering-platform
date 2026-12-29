@@ -151,5 +151,11 @@ window.CHAPTERS = [
     title: 'Frameworks and platforms',
     summary: 'The same Pip in eight frameworks, next to yours.',
     lessons: ['what-a-framework-gives', 'claude-agent-sdk', 'openai-agents-sdk', 'langgraph', 'google-adk', 'microsoft-agent-framework', 'lighter-choices', 'hosted-agents', 'choosing']
+  },
+  {
+    id: 'interface',
+    title: 'The screen around the agent',
+    summary: 'What people see, while it works and afterwards.',
+    lessons: ['more-than-chat', 'showing-progress', 'live-updates', 'checkable-results', 'bad-moments', 'where-it-lives']
   }
 ];

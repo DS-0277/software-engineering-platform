@@ -192,4 +192,11 @@
   v('lighter-choices', 'Three that you\'ll meet often', 'code-light', 'Pip in all three', 'One in Python, two in TypeScript. Click a part.');
   v('hosted-agents', 'Three storeys', 'who-runs', 'Who runs what?', 'Choose a storey. Look at what changes hands.');
   v('choosing', 'Not "which is the best?"', 'chooser', 'What\'s important to you?', 'Move the weights. The marks are our judgement from December 2026, not a measurement.');
+  // Chapter 26
+  v('more-than-chat', 'An empty box is a difficult question', 'four-designs', 'The same agent, four designs', 'A customer wants an appointment. Look at each design.');
+  v('showing-progress', 'What happens in those 40 seconds?', 'detail-dial', 'How much do you show?', 'Choose who\'s looking, and how much they see.');
+  v('live-updates', 'The underground arrives', 'reconnect', 'Under the ground', 'Two ways of building it.');
+  v('checkable-results', '"I\'ve done everything!"', 'result-pair', 'Done, says the agent', 'The same work, two final reports.');
+  v('bad-moments', 'The demo never shows them', 'state-switch', 'Five bad moments', 'One booking, five ways to go wrong. Compare the sentences.');
+  v('where-it-lives', 'People don\'t come to the agent', 'four-places', 'The same task in four places', '"Your bicycle\'s ready", and a question about it.');
 })();
