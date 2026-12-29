@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Permissions and safe rooms',
     summary: 'What can go wrong, which modes there are, how to write exact rules, and where bold work belongs.',
     lessons: ['what-can-go-wrong', 'permission-modes', 'allow-ask-forbid', 'requests-and-guarantees', 'sandboxes', 'containers-and-cloud', 'production-away']
+  },
+  {
+    id: 'security',
+    title: 'Security',
+    summary: 'When a text gives orders, when a package lies, and when generated code has holes. How to stay curious without being gullible.',
+    lessons: ['text-that-orders', 'dangerous-three', 'secrets', 'packages', 'trusting-a-repo', 'trusting-addons', 'holes-in-code']
   }
 ];

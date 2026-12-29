@@ -19,7 +19,7 @@
       { t: 'The types', p: '<code>stock.reserveAll()</code> sounds good, but doesn\'t exist.', do: { f1: { vis: 0, tag: '' }, f2: { x: 0, z: 0.9, y: 0.6, hop: 0.7, tag: 'invented function', tone: 'red' } } },
       { t: 'The tests', p: '18:00 sharp is refused. Everything about it is allowed. Only the example knows better.', do: { f2: { vis: 0, tag: '' }, f3: { x: 3.2, z: 0.9, y: 0.6, hop: 0.8, tag: '18:00 refused', tone: 'mustard' } } },
       { t: 'Four faults, four seconds', p: 'And you weren\'t even there.', do: { f3: { vis: 0, tag: '' }, bot: { idle: 'nod' } } }] },
-    { tab: 'Only tests', start: ['Linter and types are "too strict"', 'So they were switched off in summer.'], set: { s1: { op: 0.15, tag: '' }, s2: { op: 0.15, tag: '' } }, steps: [
+    { tab: 'Only tests', start: ['Linter and types are "too strict"', 'So they were switched off in summer.'], set: { s1: { vis: 0, tag: '' }, s2: { vis: 0, tag: '' } }, steps: [
       { t: 'The invented function', p: 'It falls through. There\'s no test for cancelling yet.', do: { f0: { vis: 0 }, f2: { x: 1.6, z: 1.6, hop: 0.8, tag: 'invented function', tone: 'red' } } },
       { t: 'Saturday, 8:10', p: 'The first customer cancels. "stock.reserveAll is not a function".', do: { f2: { x: 4.4, z: 1.8, hop: 0.6, s: 1.3, tag: 'live!', tone: 'red', idle: 'shake' }, s4: { idle: 'shake' } }, pop: ['red', 'Flow broken: a hole in the row', 'The type check would have found it in two seconds, without anybody having to think of a test for it. Coarse sieves aren\'t a luxury, they\'re the cheapest ones.', 0, 'Put the sieves back'] }] }] });
 

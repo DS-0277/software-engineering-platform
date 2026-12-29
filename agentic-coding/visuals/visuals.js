@@ -102,4 +102,12 @@
   v('containers-and-cloud', 'A workshop that you can burn down', 'choose-the-room', 'Which room for which work?', 'Five jobs, five rooms. Take the smallest one that\'s enough.');
   v('production-away', 'The door that stays shut', 'three-worlds', 'Three worlds', 'Development, test, production. What may the agent do where, and what gets from one to the other?');
   v('production-away', 'And if something\'s on fire?', 'friday-evening', 'Friday evening', 'Six o\'clock, the orders are closing. Four decisions between a quick solution and a night\'s sleep.');
+  // Chapter 13
+  v('text-that-orders', 'A letter in the pile', 'hidden-orders', 'Where can orders hide?', 'Seven places from which an agent reads. Click on them and look at what somebody has put there.');
+  v('dangerous-three', 'Three ingredients', 'three-circles', 'Three circles', 'Switch the abilities on and off, and see when it becomes dangerous.');
+  v('secrets', 'A key in the conversation is a key in the world', 'where-secrets-leak', 'Where do keys leak?', 'One key and nine places. Look for the ones where it has no business.');
+  v('packages', 'Slopsquatting', 'package-inspector', 'Real, invented or hostile?', 'Six package names from an agent\'s suggestions. Look at the facts before you decide.');
+  v('trusting-a-repo', '"Do you trust this folder?"', 'inspect-the-folder', 'Look before you open', 'A project from the internet, eleven files. Which ones can run something or give orders without your starting anything?');
+  v('trusting-addons', 'Five questions', 'addon-review', 'Four add-ons at the door', 'Which one may come in? Look at the maker, the rights and the contents.');
+  v('holes-in-code', 'It works, and it\'s open', 'attack-the-page', 'Be the attacker', 'Six small attacks on Market Day. Which ones get through before the repair, and which after?');
 })();
