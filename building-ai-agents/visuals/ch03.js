@@ -50,10 +50,10 @@
       { t: 'Written down twice', p: 'Into the messages, so that the model knows it. And into the record, so that *you* know it.', do: { rec: { hop: 0.2 }, ctx: { hop: 0.2 }, note: { x: -3.4, z: 2.4, hop: 0.7 } } },
       { t: 'Round again', p: 'Now the model has what it needs, and answers. The loop ends.', do: { model: { idle: 'nod' }, note: { x: 0.2, z: 1.2, tag: '"Yes, six pairs."', tone: 'moss', hop: 0.5 } } }] },
     { tab: 'Take out the limits', start: ['Somebody has tidied too much', 'The limits are gone. Everything still works, for now.'], steps: [
-      { t: 'Out they go', p: '"The model knows when it\'s finished."', do: { limits: { x: 7.5, z: 3.5, y: -4, hop: 0.6 } } },
+      { t: 'Out they go', p: '"The model knows when it\'s finished."', do: { limits: { x: 7.5, z: 3.5, y: -4, hop: 0.6, tag: '' } } },
       { t: 'A Sunday', p: 'A customer wants an appointment on Sunday. There are none. The model looks again.', do: { note: { x: 0.2, z: 0.2, tag: 'free_slots: Sunday', tone: 'teal', hop: 0.5 }, tools: { idle: 'shake' } } },
       { t: 'And again', p: 'Three hundred times, all through the night.', do: { model: { idle: 'shake' }, note: { x: 3.2, z: 0.6, hop: 0.6 } }, pop: ['red', 'Flow broken: nobody stops it', 'On Monday morning there\'s a bill for 300 steps, and the customer has no answer. A limit of eight steps would have handed this over after ten seconds.', 0, 'Put the limits back'] }] },
     { tab: 'Take out the record', start: ['No record', 'Who needs all those lines?'], steps: [
-      { t: 'Out it goes', p: 'Saves a little space.', do: { rec: { x: 8.5, z: 3.5, y: -4, hop: 0.6 } } },
+      { t: 'Out it goes', p: 'Saves a little space.', do: { rec: { x: 8.5, z: 3.5, y: -4, hop: 0.6, tag: '' } } },
       { t: 'Three weeks later', p: 'Lin says: "Your agent promised me Friday."', do: { note: { x: 0, z: 1.8, tag: '"It promised me Friday"', tone: 'rose', hop: 0.5 } }, pop: ['red', 'Flow broken: nobody can say what happened', 'Did it promise that? Which tool did it ask? What did the stock say? Without a record, you can only apologise and guess.', 0, 'Bring the record back'] }] }] });
 })();

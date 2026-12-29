@@ -4,7 +4,7 @@
   var at = STUDIO.at, V = { dist: 12.8, pitch: 0.34, y: 1.5, z: 0.4 };
   KT3D.lab('filling-shelf', { set: 'bikeshop', view: V, actors: {
     bot: ['bot', { x: -4.2, z: 1.4, tag: 'Pip', tone: 'teal', info: ['Pip', 'Sees only what lies on the shelf.'] }],
-    shelf: at('t_table', 0, 0.2, 'mustard', 'the context', ['The context', 'There\'s no second place.'], { s: 1.5 }),
+    shelf: at('t_table', 0, 0.2, 'mustard', '', ['The context', 'There\'s no second place.'], { s: 1.5 }),
     rules: at('t_book', -1.6, 0.2, 'plum', 'rules', ['The rules', 'Small, and always there.'], { s: 0.6, y: 1.5 }),
     tools: at('t_bin', -0.5, 0.2, 'walnut', 'tools', ['Descriptions of the tools', 'Also always there.'], { s: 0.55, y: 1.5 }),
     msg: at('t_letter', 0.6, 0.2, 'rose', 'Lin: "not before 14:00"', ['What Lin wrote', 'Tiny and important.'], { s: 0.6, y: 1.5 }),
@@ -18,7 +18,7 @@
     { tab: 'Tidied up', start: ['The same hour, with a tidy harness', 'What can be fetched again goes back to the archive.'], steps: [
       { t: 'Only Friday', p: 'The tool gives back four times instead of a month.', do: { cal: { x: 1.7, z: 0.2, y: 1.5, s: 0.32, tag: 'Friday: 40 tokens', tone: 'lake', hop: 0.6 } } },
       { t: 'The catalogue stays in the archive', p: 'Pip searches in it and takes one line along.', do: { bot: { x: 2.9, z: 1.7 }, cat: { x: 3.6, z: 1.5, y: 0, s: 0.7, tag: 'found: CH-11', tone: 'persimmon', hop: 0.5 } } },
-      { t: 'Used and put back', p: 'After the booking, the free times aren\'t true any more. Away with them.', do: { bot: { x: -4.2, z: 1.4 }, cat: { x: 6.5, z: 3.2, y: -5 }, cal: { x: 4.6, z: 0.6, y: 1.2, s: 0.25, tag: 'can be fetched again', tone: 'moss', hop: 0.6 } } },
+      { t: 'Used and put back', p: 'After the booking, the free times aren\'t true any more. Away with them.', do: { bot: { x: -4.2, z: 1.4 }, cat: { x: 6.5, z: 3.2, y: -5, tag: '' }, cal: { x: 4.6, z: 0.6, y: 1.2, s: 0.25, tag: 'can be fetched again', tone: 'moss', hop: 0.6 } } },
       { t: 'What\'s left', p: 'Rules, tools, and what Lin has said. Now nobody overlooks it.', do: { msg: { hop: 0.4, idle: 'glow' }, bot: { idle: 'nod' } } }] }] });
 
   BENCH.dials('cache-bill', { controls: [{ id: 'w', label: 'The line "It is 14:32"', options: [['top', 'in the first line'], ['mid', 'after the rules'], ['end', 'at the very end']], value: 'top' }, { id: 'n', label: 'Steps in the run', min: 2, max: 40, step: 1, value: 12 }], run: function (v) {

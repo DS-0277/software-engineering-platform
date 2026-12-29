@@ -58,4 +58,34 @@
   v('summarising', 'When tidying isn\'t enough', 'what-got-lost', 'What got lost?', 'One conversation, three summaries. Look at which question can still be answered.');
   v('files-as-a-desk', 'A place to put things down', 'agent-folder', 'Pip\'s folder during a long job', '"Compare our three suppliers." Look into the files after each stage.');
   v('measuring-context', '"It fits" isn\'t a measurement', 'quality-curve', 'Where does it bend?', 'Choose a kind of job and look at the curve. The numbers are invented, the shapes are typical.');
+  // Chapter 8
+  v('need-a-plan', 'Nobody plans making tea', 'plan-or-go', 'Plan, or just begin?', 'Sort Pip\'s jobs from this week.');
+  v('todo-tool', 'Three rules that make it work', 'list-or-no-list', 'Twenty steps later', 'The same job, with and without a list. What happens to the last sentence?');
+  v('splitting-a-job', 'A step has something to show', 'spring-rush', 'Prepare the spring rush', 'In four weeks, everybody brings their bike. Give the jobs to one or several agents, and see when it\'s finished.');
+  v('plan-meets-reality', 'Plans are made in advance, unfortunately', 'part-never-came', 'The part never came', 'You\'re Pip. It\'s Thursday, 8:30. Decide for each surprise.');
+  v('checking-own-work', 'Two kinds of checking', 'three-checks', 'Three kinds of check', '200 finished jobs, 40 of them wrong. Who finds how many?');
+  v('several-ways', 'Three tries instead of one', 'branching-ways', 'Five tries, one result', 'Choose how good one try is, how many you make, and who decides.');
+  v('finish-line', 'Four things that belong in it', 'goal-builder', 'Build a goal', '"Tidy up the parts list." Choose conditions until no shortcut works any more.');
+  // Chapter 9
+  v('worth-remembering', 'Most things aren\'t worth it', 'keep-or-drop', 'Keep or drop?', 'Ten sentences from Noor\'s last conversation.');
+  v('writing-memory', 'One sentence isn\'t enough', 'memory-entry', 'From a sentence to an entry', 'Compare three ways of writing down the same thing.');
+  v('finding-memory', 'Two hundred cards, which three?', 'card-cabinet', 'The card cabinet', '"It\'s making that noise again." Four ways to look for the right card.');
+  v('facts-change', 'Two phone numbers', 'two-numbers', 'Two phone numbers', 'Three runs, and in each one something goes wrong with the memory. Mark the step and name the cause.');
+  v('forgetting', 'Forgetting is a feature', 'memory-manager', 'What does Pip know about me?', 'You\'re Noor. Look at your page, and change something.');
+  v('learning-from-runs', 'The same mistake three times', 'mistake-to-note', 'From a mistake to a note', 'One failed run, three notes. Which one would you let in?');
+  v('testing-memory', 'Four ways it goes wrong', 'memory-tests', 'Eight tests', 'Which of the four faults does each one find?');
+  // Chapter 10
+  v('search-tool', 'Two ways to a search', 'two-searches', 'One question, two ways', 'Watch both of them answer the same question.');
+  v('search-again', 'Nobody finds it the first time', 'search-ladder', 'Three attempts', '"My daughter\'s bike has a flat. Is that cheaper?" Follow the search.');
+  v('right-source', 'Four kinds of knowledge', 'source-map', 'Where do you look?', 'Three questions lead you to the right source.');
+  v('show-source', '"Who says so?"', 'unsupported', 'Who says so?', 'Three answers with their sources. Mark the sentence that isn\'t covered by them.');
+  v('enough-or-not', 'Three endings', 'enough-path', 'Is that enough?', 'Go through it with three questions.');
+  // Chapter 11
+  v('run-is-a-record', 'Where does an agent live?', 'run-states', 'The life of a run', 'Take run 4471 through its states.');
+  v('save-points', 'The power goes off', 'pull-the-plug', 'Pull the plug', 'Choose when it crashes and how often it saves.');
+  v('never-twice', 'The most expensive second in the chapter', 'double-order', 'The double order', 'Three runs of the same job. Two went wrong. Where?');
+  v('waiting', 'Waiting costs nothing, if you do it right', 'three-days', 'Three days in the workshop', 'Amara\'s chain is ordered. Jump forward, day by day.');
+  v('waking-up', 'Who rings the bell?', 'bells', 'Four bells', 'Follow one signal of each kind to the agent.');
+  v('durable-engines', 'You don\'t have to build all of this yourself', 'engine-choice', 'Which one fits?', 'Five ways, checked in December 2026.');
+  v('fresh-run', 'The shift changes', 'shift-note', 'The note for the next shift', 'Your context is almost full. Write what the next run needs, and no more.');
 })();

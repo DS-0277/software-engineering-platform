@@ -29,7 +29,7 @@ show(Agent(model, "You are Pip.", Shop()).run("When could I come on Friday?"))` 
     {
       heading: 'Trying again, but properly',
       html: `
-<ul><li><b>Wait longer each time</b>: 1, 2, 4 seconds. Otherwise you knock down a service that is just getting up</li><li><b>Add a little chance</b>: so that a thousand agents don't all come back in the same second</li><li><b>Not for ever</b>: three or four times</li><li><b>Careful with everything that changes something.</b> Did the booking fail, or only the <i>reply</i> to it? If you simply try again, Noor may have two appointments. Lesson 11.2 shows the way out</li></ul>
+<ul><li><b>Wait longer each time</b>: 1, 2, 4 seconds. Otherwise you knock down a service that is just getting up</li><li><b>Add a little chance</b>: so that a thousand agents don't all come back in the same second</li><li><b>Not for ever</b>: three or four times</li><li><b>Careful with everything that changes something.</b> Did the booking fail, or only the <i>reply</i> to it? If you simply try again, Noor may have two appointments. Lesson 11.3 shows the way out</li></ul>
 `,
       examples: [
         { caption: 'Try again', code: `from spoke import Shop, ToolError

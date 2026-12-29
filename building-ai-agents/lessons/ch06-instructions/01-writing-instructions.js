@@ -16,7 +16,7 @@ window.LESSONS.push({
       heading: 'Reasons work better than capital letters',
       html: `
 <p><code>NEVER BOOK WITHOUT CHECKING STOCK!!!</code> works until something comes up that the rule didn't foresee. This works better: "Check the stock before booking. Otherwise people come here and we have to send them home again." Now the agent can also decide well in a case you didn't think of.</p>
-<p>The practice model is a script. That "the role alone changes nothing, the concrete rule does" is true of real models, too. The last few percent, you don't get with rules at all but with a check in the code (Chapter 12).</p>
+<p>The practice model is a script. That a role alone doesn't help, but a concrete rule does, is true of real models, too. The last few percent, you don't get with rules at all but with a check in the code (Chapter 12).</p>
 `,
       examples: [
         { caption: 'Same model, four versions of the rules', code: `from spoke import Shop, Model, Agent, table

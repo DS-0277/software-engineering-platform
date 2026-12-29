@@ -43,5 +43,29 @@ window.CHAPTERS = [
     title: 'Managing context',
     summary: 'Everything the model sees lies on one shelf. What takes up the room, what may go, and what must never get lost.',
     lessons: ['where-the-room-goes', 'keep-the-start-still', 'fetch-when-needed', 'clearing-results', 'summarising', 'files-as-a-desk', 'measuring-context']
+  },
+  {
+    id: 'planning',
+    title: 'Planning and checking',
+    summary: 'When a plan helps, how it survives a surprise, and why "are you sure?" isn\'t a check.',
+    lessons: ['need-a-plan', 'todo-tool', 'splitting-a-job', 'plan-meets-reality', 'checking-own-work', 'several-ways', 'finish-line']
+  },
+  {
+    id: 'memory',
+    title: 'Memory',
+    summary: 'What an agent should still know next month, who decides that, and how it learns to forget.',
+    lessons: ['worth-remembering', 'writing-memory', 'finding-memory', 'facts-change', 'forgetting', 'learning-from-runs', 'testing-memory']
+  },
+  {
+    id: 'knowledge',
+    title: 'Finding knowledge',
+    summary: 'Letting the agent search for itself, search again, show where it\'s from, and admit when it doesn\'t know.',
+    lessons: ['search-tool', 'search-again', 'right-source', 'show-source', 'enough-or-not']
+  },
+  {
+    id: 'long-work',
+    title: 'Work that lasts for days',
+    summary: 'Saving after each step, starting again after a crash, ordering only once, and waiting for a parcel until Thursday.',
+    lessons: ['run-is-a-record', 'save-points', 'never-twice', 'waiting', 'waking-up', 'durable-engines', 'fresh-run']
   }
 ];

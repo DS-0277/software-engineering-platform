@@ -216,7 +216,7 @@ function __spokeKit(emit) {
   function Agent(o) { this.model = o.model; this.rules = o.rules || ''; this.tools = o.tools || []; this.limit = o.limit || 10; this.guard = o.guard; this.runTool = o.runTool; }
   Agent.prototype.run = function (task, before) {
     var A = this, isShop = A.tools instanceof Shop, list = isShop ? A.tools.tools() : A.tools, plain = list.map(function (t) { return { name: t.name, description: t.description, input_schema: t.input_schema }; }), messages = (before || []).concat([{ role: 'user', content: task }]), used = 0, cost = 0;
-    var done = function (text, end, steps) { return { text: text, messages: messages, steps: steps, end: end, tokens: used, cost: cost }; };
+    var done = function (text, end, steps) { return { text: text, messages: messages, steps: steps, end: end, tokens: used, cost: cost, calls: messages.reduce(function (a, m) { return a.concat(m.calls || []); }, []) }; };
     for (var step = 1; step <= A.limit; step++) {
       var rep = A.model.ask({ rules: A.rules, messages: messages, tools: plain }); used += rep.tokensIn + rep.tokensOut; cost += rep.cost; messages.push(rep.message());
       if (!rep.calls.length) return done(rep.text, 'answer', step);
