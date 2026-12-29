@@ -127,5 +127,11 @@ window.CHAPTERS = [
     title: 'Browser and computer agents',
     summary: 'Seeing a page, clicking, checking, and knowing when to stop.',
     lessons: ['seeing-a-page', 'click-type-check', 'changing-pages', 'signing-in-limits', 'getting-unstuck', 'is-there-an-api']
+  },
+  {
+    id: 'voice',
+    title: 'Voice agents',
+    summary: 'An agent on the phone: hearing, speaking, and doing things at the same time.',
+    lessons: ['two-pipelines', 'taking-turns', 'working-while-talking', 'names-and-numbers', 'to-a-person', 'testing-calls']
   }
 ];

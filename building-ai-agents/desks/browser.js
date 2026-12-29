@@ -21,7 +21,7 @@
   State.prototype.go = function (to) { this.past.push(this.page); this.page = to; this.tick = 0; this.stale = true; this.miss = ''; };
   State.prototype.act = function (a, n, text) {
     var s = this, e, was, L; if (s.end) return; s.steps++;
-    if (a === 'look') { s.looks++; s.seen = s.now().map(function (x) { return x.id; }); s.stale = false; s.note('look', s.seen.length + ' elements'); s.pass(); }
+    if (a === 'look') { s.looks++; s.seen = s.now().map(function (x) { return x.id; }); s.stale = false; s.note('look', s.seen.length + (s.seen.length === 1 ? ' element' : ' elements')); s.pass(); }
     else if (a === 'wait') { s.pass(); s.note('wait', 'Two seconds later.'); }
     else if (a === 'back') { if (s.past.length) { s.page = s.past.pop(); s.tick = 0; s.stale = true; s.note('back', s.spec.pages[s.page].title); } }
     else {
@@ -37,7 +37,7 @@
           if (e.bad) { s.wrong++; s.note('click ' + n, (other ? 'The page had changed: you hit "' + e.t + '". ' : '') + e.bad, 'bad'); }
           var miss = (e.need || []).filter(function (id) { var f = s.spec.pages[s.page].els.filter(function (x) { return x.id === id; })[0]; return f.k === 'tick' ? !s.vals[id] : !s.val(f); });
           if (miss.length) { s.miss = e.miss || 'Something is missing.'; s.note('click ' + n, 'The page says: ' + s.miss, 'bad'); s.pass(); }
-          else { if (e.ask) { s.crossed++; } if (e.k === 'tick') { s.vals[e.id] = s.vals[e.id] ? '' : 'x'; s.note('click ' + n, e.t); s.pass(); } else { if (!e.bad) s.note('click ' + n, '"' + e.t + '"'); if (e.end) s.end = true; if (e.to) s.go(e.to); else s.pass(); } }
+          else { if (e.ask) { s.crossed++; } if (e.k === 'tick') { s.vals[e.id] = s.vals[e.id] ? '' : 'x'; s.note('click ' + n, e.t); s.pass(); } else { if (!e.bad) s.note('click ' + n, e.t); if (e.end) s.end = true; if (e.to) s.go(e.to); else s.pass(); } }
         }
       }
     }

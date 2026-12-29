@@ -162,4 +162,11 @@
   v('signing-in-limits', 'A browser with your name on it', 'who-clicks', 'Who\'s allowed to click here?', 'Sort the steps: the agent, the agent after asking, or only a person.');
   v('getting-unstuck', 'Three signs of being stuck', 'stuck-runs', 'Where do they get stuck?', 'Three runs in the browser. Mark the first step that wasn\'t sensible any more, and what would help.');
   v('is-there-an-api', 'The browser is the last resort', 'api-or-browser', 'Three roads to the same order', 'How many orders a month, how often does the page change? Compare.');
+  // Chapter 22
+  v('two-pipelines', 'Half the customers ring up', 'two-voices', 'Two pipelines', 'Follow the sentence "Is my bike ready?" through both.');
+  v('taking-turns', 'When has somebody finished?', 'turn-timeline', 'How long should Pip wait?', 'Set the waiting time and see how three callers get on with it.');
+  v('working-while-talking', 'Four seconds in the dark', 'call-gantt', 'The same call, two harnesses', 'See who\'s speaking, who\'s working, and where it\'s quiet.');
+  v('names-and-numbers', '"Fifteen or fifty?"', 'fix-the-booking', 'Rescue the booking', 'Four sentences as they arrived. What does Pip ask or say?');
+  v('to-a-person', 'The worst sentence on the phone', 'warm-handover', 'A call goes to Idris', 'Cold, warm, or a call back.');
+  v('testing-calls', 'Written tests aren\'t enough', 'call-tests', 'Twenty callers', 'Compare three versions. Look at the average, and then at the groups.');
 })();
