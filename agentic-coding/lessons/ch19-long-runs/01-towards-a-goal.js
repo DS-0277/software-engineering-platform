@@ -46,8 +46,8 @@ run: function (b) {
   ],
   quiz: [
     { q: 'What makes a goal good?', options: ['It can be checked with a command', 'It\'s ambitious', 'It\'s formulated in a friendly way'], answer: 0, explain: '"Tidier" can\'t be measured, "0 warnings" can.' },
-    { q: 'Goal: "0 warnings". The agent switches off the rules. What was missing?', options: ['A larger model', 'What it mustn\'t change on the way there', 'More time'], answer: 1, explain: 'The shortest way to the goal goes through every open gate.' },
-    { q: 'What\'s the emergency exit for?', options: ['For fires', 'For beginners', 'So that it stops and reports if the goal can\'t be reached'], answer: 2, explain: 'Otherwise, it works through the night on something impossible.' }
+    { q: 'Goal: "0 warnings". The agent switches off the rules. What was missing?', options: ['A larger model that knows what warnings are for', 'What it mustn\'t change on the way there', 'More time'], answer: 1, explain: 'The shortest way to the goal goes through every open gate.' },
+    { q: 'What\'s the emergency exit for?', options: ['For fires', 'For beginners, who don\'t yet dare to let an agent run through', 'So that it stops and reports if the goal can\'t be reached'], answer: 2, explain: 'Otherwise, it works through the night on something impossible.' }
   ],
   project:
   {

@@ -42,9 +42,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'How do you recognise advice that\'ll expire?', options: ['It makes up for a weakness of the model', 'It\'s short', 'It\'s about tests'], answer: 0, explain: 'What only you know doesn\'t expire.' },
+    { q: 'How do you recognise advice that\'ll expire?', options: ['It makes up for a weakness of the model', 'It\'s short and sounds simple, like an old saying', 'It\'s about tests'], answer: 0, explain: 'What only you know doesn\'t expire.' },
     { q: 'What can happen with "IMPORTANT!!! ALWAYS!!!" with newer models?', options: ['Nothing, capitals are ignored', 'They overdo it and apply the rule where it doesn\'t fit', 'They refuse'], answer: 1, explain: 'Calmly, with a reason.' },
-    { q: 'How do you find out whether a rule still helps?', options: ['Ask the agent', 'Ask on the web', 'Take it out, run a few tasks, compare'], answer: 2, explain: 'Ten minutes beat any opinion.' }
+    { q: 'How do you find out whether a rule still helps?', options: ['Ask the agent whether it still needs the rule', 'Ask on the web', 'Take it out, run a few tasks, compare'], answer: 2, explain: 'Ten minutes beat any opinion.' }
   ],
   project:
   {

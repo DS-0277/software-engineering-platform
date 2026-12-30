@@ -31,7 +31,7 @@ window.LESSONS.push({
       { text: 'Still read each one, but let it prepare backup and rehearsal on its own', why: 'Move up one level, not three.' },
       { text: 'Do them yourself again', why: 'Why? It\'s worked.' },
       { text: 'Two agents check each other', why: 'Can help, but the decision stays with you.' },
-      { text: 'Let them run without looking', why: 'The mistake\'s expensive, and in ten attempts, a rare one doesn\'t show up.' }
+      { text: 'Let them run without looking. Ten times out of ten is proof enough that nothing happens', why: 'The mistake\'s expensive, and in ten attempts, a rare one doesn\'t show up.' }
     ],
       answer: 0
     }
@@ -39,7 +39,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'Which two questions decide what you hand over?', options: ['How easy is it to check, and how bad is a mistake?', 'How long does it take, and what does it cost?', 'Which model, and which tool?'], answer: 0, explain: 'From these two, four fields arise.' },
     { q: 'Hard to check and expensive if it\'s wrong. What do you do?', options: ['Hand it over with a long brief', 'Do it yourself, with the agent as a sparring partner', 'Three agents vote'], answer: 1, explain: 'There, your judgement is the check.' },
-    { q: 'Something has gone wrong unexpectedly. What do you do with the map?', options: ['Hand nothing over any more', 'Nothing', 'Move this one thing back a level, and look for the missing check'], answer: 2, explain: 'With experience, not with mood.' }
+    { q: 'Something has gone wrong unexpectedly. What do you do with the map?', options: ['Hand nothing over any more until a better model comes out next year', 'Nothing', 'Move this one thing back a level, and look for the missing check'], answer: 2, explain: 'With experience, not with mood.' }
   ],
   project:
   {

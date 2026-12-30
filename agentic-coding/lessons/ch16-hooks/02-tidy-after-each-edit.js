@@ -64,7 +64,7 @@ if (/\\.(js|css)$/.test(file)) execSync('npx prettier --write ' + JSON.stringify
   ],
   quiz: [
     { q: 'Which matcher fits for formatting?', options: ['None, then it fires for everything', '<code>Edit|Write</code>', '<code>Read</code>'], answer: 1, explain: 'Only when something has been written.' },
-    { q: 'Why shouldn\'t the complete test suite run after every change?', options: ['Because tests are pointless', 'Because it\'s forbidden', 'It would hold up every small step. After each change, only something quick'], answer: 2, explain: 'The whole check belongs at the end.' },
+    { q: 'Why shouldn\'t the complete test suite run after every change?', options: ['Because tests are pointless', 'Hooks may only start programs that finish within a second, and test suites are forbidden', 'It would hold up every small step. After each change, only something quick'], answer: 2, explain: 'The whole check belongs at the end.' },
     { q: 'What should the hook print when everything\'s fine?', options: ['Nothing', '"Everything\'s fine!"', 'The whole file'], answer: 0, explain: 'Each line costs space on the shelf.' }
   ],
   project:

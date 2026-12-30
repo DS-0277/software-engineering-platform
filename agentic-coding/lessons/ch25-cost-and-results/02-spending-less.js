@@ -50,7 +50,7 @@ C8: =C6+C7*50/60`
   ],
   quiz: [
     { q: 'Which lever nearly always helps?', options: ['A fresh session for each task', 'Shorter briefs', 'Leaving out the tests'], answer: 0, explain: 'And the results get better, too.' },
-    { q: 'The small model costs a ninth but needs four attempts. Which is cheaper?', options: ['Always the small one', 'Always the large one', 'You have to include your time. Then it\'s often the large one'], answer: 2, explain: 'Your time is the largest item.' },
+    { q: 'The small model costs a ninth but needs four attempts. Which is cheaper?', options: ['Always the small one, because four times a ninth is less than one', 'Always the large one', 'You have to include your time. Then it\'s often the large one'], answer: 2, explain: 'Your time is the largest item.' },
     { q: 'Where shouldn\'t you save?', options: ['On loud tool output', 'On the brief and on checking', 'On MCP servers you don\'t use'], answer: 1, explain: 'They cost cents and save hours.' }
   ],
   project:

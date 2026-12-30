@@ -39,7 +39,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'What\'s the test for each line?', options: ['Does it sound professional?', 'Would the agent get it wrong without it?', 'Is it longer than ten words?'], answer: 1, explain: 'If not, it only takes up space.' },
     { q: '"Follow best practices." In or out?', options: ['Out, it changes nothing', 'In, it can\'t do any harm', 'In, but in capital letters'], answer: 0, explain: 'It does do harm: it makes the important lines weaker.' },
-    { q: 'Why add a "because" to a rule?', options: ['To sound friendlier', 'Because the file format demands it', 'The agent can then apply it sensibly to cases that you didn\'t think of'], answer: 2, explain: 'And the next person knows when the rule can go.' }
+    { q: 'Why add a "because" to a rule?', options: ['To sound friendlier', 'The file format demands it: without a reason, the line counts as a comment and is skipped', 'The agent can then apply it sensibly to cases that you didn\'t think of'], answer: 2, explain: 'And the next person knows when the rule can go.' }
   ],
   project:
   {

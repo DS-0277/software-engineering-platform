@@ -57,7 +57,7 @@ run: function (b) {
   quiz: [
     { q: 'What are the four stations of the loop?', options: ['Ask, answer, copy, paste', 'Look, plan, do, check', 'Write, compile, sell, repair'], answer: 1, explain: 'Then round again until the agent believes it\'s done.' },
     { q: 'What does an agent rely on when it has no check?', options: ['On its own feeling that it looks right', 'On the customer', 'On the operating system'], answer: 0, explain: 'That\'s why "done" without a check is only an opinion.' },
-    { q: 'The agent solved a slightly different problem from yours. Which station probably lacked something?', options: ['Check', 'Do', 'Plan: the result or its limits weren\'t clear'], answer: 2, explain: 'Better words at the start are cheaper than repairs at the end.' }
+    { q: 'The agent solved a slightly different problem from yours. Which station probably lacked something?', options: ['Check: the tests were run, but not often enough', 'Do', 'Plan: the result or its limits weren\'t clear'], answer: 2, explain: 'Better words at the start are cheaper than repairs at the end.' }
   ],
   project:
   {

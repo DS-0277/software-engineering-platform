@@ -43,7 +43,7 @@ ask: First make it happen, with a test that fails. Then repair it, and show that
     }
   ],
   quiz: [
-    { q: 'What\'s the first thing the agent should do with a bug?', options: ['Repair it straight away', 'Make it happen itself, ideally with a test that fails', 'Apologise'], answer: 1, explain: 'Only those who\'ve seen it can see that it\'s gone.' },
+    { q: 'What\'s the first thing the agent should do with a bug?', options: ['Repair the most suspicious place, and see whether the message is gone', 'Make it happen itself, ideally with a test that fails', 'Apologise'], answer: 1, explain: 'Only those who\'ve seen it can see that it\'s gone.' },
     { q: '"It says something about an error." What\'s better?', options: ['The message, word for word', '"It\'s a serious error"', 'A longer description in your own words'], answer: 0, explain: 'In the exact words there\'s often the file and the line.' },
     { q: 'How do you bring in your suspicion?', options: ['Not at all', 'As a fact, to save time', 'As a suspicion that should be checked first'], answer: 2, explain: 'Otherwise the agent looks for proof of your idea.' }
   ],

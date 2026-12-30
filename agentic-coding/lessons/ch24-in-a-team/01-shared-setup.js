@@ -47,7 +47,7 @@ window.LESSONS.push({
       { text: 'She deletes the line on her computer', why: 'Then her agent writes differently from the three others.' },
       { text: 'She ignores it', why: 'Her agent doesn\'t. It reads the file every time.' },
       { text: 'A small pull request with one line and one reason', why: 'Five minutes, and afterwards it holds for everybody. Or not.' },
-      { text: 'Discuss it in the big meeting', why: 'Four people, 40 minutes, one line.' }
+      { text: 'Collect it for the big meeting in the autumn and discuss it there', why: 'Four people, 40 minutes, one line.' }
     ],
       answer: 2
     }
@@ -55,7 +55,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'Where do the team\'s permissions belong?', options: ['In the shared settings file in the repository', 'In a chat message', 'On each computer, individually'], answer: 0, explain: 'Whoever clones it gets the frame.' },
     { q: '"Answer in short sentences." Where does that belong?', options: ['In AGENTS.md of the team', 'In your own settings', 'In the managed settings'], answer: 1, explain: 'Taste is personal.' },
-    { q: 'How do you change a shared rule?', options: ['Quietly', 'Only once a year', 'Like code: a pull request with a reason'], answer: 2, explain: 'It affects every session of all your colleagues.' }
+    { q: 'How do you change a shared rule?', options: ['Quietly', 'Once a year, in a meeting with everybody', 'Like code: a pull request with a reason'], answer: 2, explain: 'It affects every session of all your colleagues.' }
   ],
   project:
   {

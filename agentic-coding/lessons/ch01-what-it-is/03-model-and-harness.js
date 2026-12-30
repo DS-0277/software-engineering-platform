@@ -55,8 +55,8 @@ model    please open:  src/closing.js` }
     }
   ],
   quiz: [
-    { q: 'What can the model do by itself, without a harness?', options: ['Open files', 'Run tests', 'Read text and produce text'], answer: 2, explain: 'Everything with hands is done by the program around it.' },
-    { q: 'Why can a harness prevent something that the model wants to do?', options: ['Because the model only asks, and the harness carries it out or doesn\'t', 'Because it\'s the newer program', 'It can\'t'], answer: 0, explain: 'Limits belong into the part that acts.' },
+    { q: 'What can the model do by itself, without a harness?', options: ['Open files', 'Run tests and read their output', 'Read text and produce text'], answer: 2, explain: 'Everything with hands is done by the program around it.' },
+    { q: 'Why can a harness prevent something that the model wants to do?', options: ['Because the model only asks, and the harness carries it out or doesn\'t', 'Because it\'s the newer program', 'It can\'t. Once the model has decided on a step, nothing between it and the computer can stop it'], answer: 0, explain: 'Limits belong into the part that acts.' },
     { q: 'Which one is a sensor?', options: ['A rule in the project\'s instructions', 'A test that runs after each change', 'A good example to copy'], answer: 1, explain: 'Sensors look at the result. Guides come before.' }
   ],
   project:

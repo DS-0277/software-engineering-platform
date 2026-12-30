@@ -66,7 +66,7 @@ F5: =SUM(F2:F4)`
     }
   ],
   quiz: [
-    { q: 'What does "think expensively, build cheaply" mean?', options: ['Always take the cheapest model', 'A large model makes the plan, a smaller one carries it out', 'Thinking costs nothing'], answer: 1, explain: 'A good plan makes the building easy.' },
+    { q: 'What does "think expensively, build cheaply" mean?', options: ['Always take the cheapest model, but give it a long time to think about the plan', 'A large model makes the plan, a smaller one carries it out', 'Thinking costs nothing'], answer: 1, explain: 'A good plan makes the building easy.' },
     { q: 'It has gone wrong twice. What do you check first?', options: ['The brief', 'The internet connection', 'Whether there\'s a newer model'], answer: 0, explain: 'A larger model only guesses better.' },
     { q: 'Where is a small model the better choice?', options: ['For the security review', 'For a bug that shows up only on Saturdays', 'For searching and renaming in many files'], answer: 2, explain: 'Fast, cheap and without risk.' }
   ],

@@ -84,7 +84,7 @@ console.log(describe('plum, hillside'));`
     }
   ],
   quiz: [
-    { q: 'What\'s different about a model inside the app, compared with one that builds the app?', options: ['Nobody reads the answer before a customer sees it', 'Nothing', 'It\'s always cheaper'], answer: 0, explain: 'So form, limits and tests have to do it.' },
+    { q: 'What\'s different about a model inside the app, compared with one that builds the app?', options: ['Nobody reads the answer before a customer sees it', 'Nothing', 'It\'s always cheaper, because the answers are much shorter'], answer: 0, explain: 'So form, limits and tests have to do it.' },
     { q: 'Where does the call to the model belong?', options: ['In the browser, that\'s faster', 'On the server, because of the key', 'In the database'], answer: 1, explain: 'In the browser, everybody can read along.' },
     { q: 'The model doesn\'t answer. What does the page do?', options: ['It stays white', 'It shows the error text', 'It works without the text'], answer: 2, explain: 'An extra, not a load-bearing wall.' }
   ],

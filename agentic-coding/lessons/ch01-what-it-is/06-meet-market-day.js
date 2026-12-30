@@ -60,8 +60,8 @@ run: function (b) {
   ],
   quiz: [
     { q: 'When do pre-orders for Market Day close?', options: ['Thursday at noon', 'Friday at 18:00', 'Saturday at 8:00'], answer: 1, explain: 'Up to and including Friday 18:00. That little word will keep us busy.' },
-    { q: 'Why is the technology boring on purpose?', options: ['Agents know it well, it\'s small, and little of it goes out of date', 'Mara asked for it', 'New things are always bad'], answer: 0, explain: 'Boring means: many examples, few surprises.' },
-    { q: 'What\'s Sam\'s part?', options: ['Bakes the bread', 'Pays the bill', 'Reviews your code and asks uncomfortable questions'], answer: 2, explain: 'A second pair of eyes that didn\'t write it.' }
+    { q: 'Why is the technology boring on purpose?', options: ['Agents know it well, it\'s small, and little of it goes out of date', 'Mara asked for it', 'New things are always bad, and boring ones never have any faults at all'], answer: 0, explain: 'Boring means: many examples, few surprises.' },
+    { q: 'What\'s Sam\'s part?', options: ['Decides which features Mara gets and what they cost', 'Pays the bill', 'Reviews your code and asks uncomfortable questions'], answer: 2, explain: 'A second pair of eyes that didn\'t write it.' }
   ],
   project:
   {

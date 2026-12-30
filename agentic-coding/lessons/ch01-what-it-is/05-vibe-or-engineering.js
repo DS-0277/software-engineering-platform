@@ -48,7 +48,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'What is vibe coding?', options: ['Building by looking only at the result, without reading the code', 'Coding with music', 'Writing code without a plan in a team'], answer: 0, explain: 'Fine for throwaway things, as its inventor said himself.' },
     { q: 'What decides how carefully you have to look?', options: ['How many lines it is', 'Whether you used an expensive model', 'What it costs if it\'s wrong, and whether you\'d notice'], answer: 2, explain: 'Three lines that delete something need more care than 300 that draw a picture.' },
-    { q: 'When does a toy become dangerous?', options: ['When it gets a second colour', 'When people begin to depend on it and nobody goes back to read it', 'After a year'], answer: 1, explain: 'Make the change a decision, not an accident.' }
+    { q: 'When does a toy become dangerous?', options: ['When it gets a second page, a logo and more than a hundred lines of code', 'When people begin to depend on it and nobody goes back to read it', 'After a year'], answer: 1, explain: 'Make the change a decision, not an accident.' }
   ],
   project:
   {

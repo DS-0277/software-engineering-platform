@@ -43,8 +43,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'With whose rights does an add-on work?', options: ['With its own, small ones', 'With yours', 'With none'], answer: 1, explain: 'What you may do, it may do, unless you limit it.' },
-    { q: 'Why does even an unused tool have an effect?', options: ['Its description lies on the shelf and can contain orders', 'It uses up electricity', 'It has none'], answer: 0, explain: 'And it takes up space (Lesson 14.3).' },
-    { q: 'What protects against an update that turns hostile?', options: ['A good rating', 'Many users', 'A pinned version, and a look at the diff before updating'], answer: 2, explain: 'Yesterday\'s trust doesn\'t cover tomorrow\'s version.' }
+    { q: 'Why does even an unused tool have an effect?', options: ['Its description lies on the shelf and can contain orders', 'It uses up computing time, because it runs in the background', 'It has none'], answer: 0, explain: 'And it takes up space (Lesson 14.3).' },
+    { q: 'What protects against an update that turns hostile?', options: ['A good rating, many users and a maker with a well-known name', 'Many users', 'A pinned version, and a look at the diff before updating'], answer: 2, explain: 'Yesterday\'s trust doesn\'t cover tomorrow\'s version.' }
   ],
   project:
   {

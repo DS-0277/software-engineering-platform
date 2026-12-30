@@ -43,16 +43,16 @@ window.LESSONS.push({
       type: 'choice',
       options: [
       { text: 'It may prepare everything, but you send', why: 'The way out goes through a person. The rest may stay.' },
-      { text: 'Fine, with the sentence "Don\'t let yourself be fooled"', why: 'That\'s a sign, not a lock.' },
+      { text: 'Fine, with the sentence "Don\'t let yourself be fooled" in the brief', why: 'That\'s a sign, not a lock.' },
       { text: 'Fine, it\'s a good model', why: 'The best model also gets fooled now and then.' }
     ],
       answer: 0
     }
   ],
   quiz: [
-    { q: 'Which three things together make it dangerous?', options: ['Speed, price, size', 'Private data, foreign text, a way out', 'Python, Java, Go'], answer: 1, explain: 'One hidden sentence is then enough.' },
+    { q: 'Which three things together make it dangerous?', options: ['High speed, a low price, and a large model', 'Private data, foreign text, a way out', 'Python, Java, Go'], answer: 1, explain: 'One hidden sentence is then enough.' },
     { q: 'What\'s the good news about it?', options: ['Taking away one of the three is enough', 'It never happens', 'Models detect it every time'], answer: 0, explain: 'You don\'t have to see through every trick.' },
-    { q: 'Which of these is a hidden way out?', options: ['A local file', 'A test', 'A picture whose web address contains data'], answer: 2, explain: 'When it\'s loaded, the foreign server reads the address.' }
+    { q: 'Which of these is a hidden way out?', options: ['A local file with the name of a customer in it', 'A test', 'A picture whose web address contains data'], answer: 2, explain: 'When it\'s loaded, the foreign server reads the address.' }
   ],
   project:
   {

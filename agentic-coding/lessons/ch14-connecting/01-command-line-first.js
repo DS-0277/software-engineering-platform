@@ -68,8 +68,8 @@ console.log(run(['green']));`
     }
   ],
   quiz: [
-    { q: 'What\'s an advantage of commands over connections?', options: ['They only take up space when they\'re used, and you can run them yourself', 'They look more modern', 'They\'re always faster'], answer: 0, explain: 'And the permission rules apply to them.' },
-    { q: 'An answer has 4,000 lines. What do you do?', options: ['Paste it all in', 'Ask for less: a filter, a limit, a small program of your own', 'Take a larger model'], answer: 1, explain: 'What gets printed lands on the shelf.' },
+    { q: 'What\'s an advantage of commands over connections?', options: ['They only take up space when they\'re used, and you can run them yourself', 'They look more modern', 'They\'re always faster, because they\'re written in a language close to the machine'], answer: 0, explain: 'And the permission rules apply to them.' },
+    { q: 'An answer has 4,000 lines. What do you do?', options: ['Paste it all in, so that the agent can decide for itself what counts', 'Ask for less: a filter, a limit, a small program of your own', 'Take a larger model'], answer: 1, explain: 'What gets printed lands on the shelf.' },
     { q: 'How does an agent learn an unknown program?', options: ['Not at all', 'Only through training', 'It reads <code>--help</code>'], answer: 2, explain: 'So write a good one for your own.' }
   ],
   project:

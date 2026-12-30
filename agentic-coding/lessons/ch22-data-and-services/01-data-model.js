@@ -43,8 +43,8 @@ open: How long do we keep orders? What happens to the lines if a stall gives up?
   ],
   quiz: [
     { q: 'Why does the data model come before the code?', options: ['Code is quickly rewritten, stored data isn\'t', 'Because agents are bad at code', 'Because it\'s shorter'], answer: 0, explain: 'That\'s why you agree here first.' },
-    { q: 'Abel raises the price. What should happen to last month\'s orders?', options: ['They get the new price', 'Nothing: the price at the time was saved with them', 'They get deleted'], answer: 1, explain: 'Otherwise, old bills change.' },
-    { q: 'What\'s a good first step with the agent?', options: ['"Create all the tables"', '"Choose the best database"', '"Ask me five questions about the data before you suggest a model"'], answer: 2, explain: 'The questions are worth more than the first draft.' }
+    { q: 'Abel raises the price. What should happen to last month\'s orders?', options: ['They get the new price, so that all the numbers fit together', 'Nothing: the price at the time was saved with them', 'They get deleted'], answer: 1, explain: 'Otherwise, old bills change.' },
+    { q: 'What\'s a good first step with the agent?', options: ['"Create all the tables that a shop like this normally needs, please"', '"Choose the best database"', '"Ask me five questions about the data before you suggest a model"'], answer: 2, explain: 'The questions are worth more than the first draft.' }
   ],
   project:
   {

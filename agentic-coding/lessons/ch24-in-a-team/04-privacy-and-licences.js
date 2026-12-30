@@ -41,9 +41,9 @@ oops: Tell me straight away, day or night. There's no blame. Changing a key take
     }
   ],
   quiz: [
-    { q: 'What\'s the most important difference between private and business plans?', options: ['The colours', 'What may be done with your data is in the contract, training is usually ruled out', 'The speed'], answer: 1, explain: 'So look at the setting and the contract.' },
+    { q: 'What\'s the most important difference between private and business plans?', options: ['The business plans have better models, more colours and a person you can ring up at any time', 'What may be done with your data is in the contract, training is usually ruled out', 'The speed'], answer: 1, explain: 'So look at the setting and the contract.' },
     { q: 'You need real-looking data for a test. What do you do?', options: ['Copy the customer table into the chat', 'Only copy half of it', 'Have made-up data generated, in the same shape'], answer: 2, explain: 'No reason to send 900 people along.' },
-    { q: 'What applies to code that was written entirely by a machine, in the USA?', options: ['Copyright only protects human work. How much direction is enough for code is still open', 'It belongs to the model', 'It\'s always GPL'], answer: 0, explain: 'Decided for pictures, open for code. And not legal advice.' }
+    { q: 'What applies to code that was written entirely by a machine, in the USA?', options: ['Copyright protects human work. The line is still open', 'It belongs to the maker of the model, and you have to pay a fee when you sell the product', 'It\'s always GPL'], answer: 0, explain: 'Decided for pictures, open for code. And not legal advice.' }
   ],
   project:
   {

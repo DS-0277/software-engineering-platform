@@ -45,8 +45,8 @@ run: function (b) {
     }
   ],
   quiz: [
-    { q: 'How does an agent usually look for a place in the code?', options: ['It reads the whole project first', 'It searches for words, opens the best hits and learns new words from them', 'It asks the maker of the model'], answer: 1, explain: 'That\'s why a good search word from you is worth so much.' },
-    { q: '"Who calls this function?" What answers that most reliably?', options: ['A search for a similar word', 'A question to the model without looking', 'Code intelligence, that is a language server that knows definitions and uses'], answer: 2, explain: 'Text search also finds comments and namesakes.' },
+    { q: 'How does an agent usually look for a place in the code?', options: ['It reads the whole project from the first file to the last, and then remembers it', 'It searches for words, opens the best hits and learns new words from them', 'It asks the maker of the model'], answer: 1, explain: 'That\'s why a good search word from you is worth so much.' },
+    { q: '"Who calls this function?" What answers that most reliably?', options: ['A search for a similar word', 'A question to the model, which has read the project and remembers every use of each function', 'Code intelligence, that is a language server that knows definitions and uses'], answer: 2, explain: 'Text search also finds comments and namesakes.' },
     { q: 'Why the same word for the same thing everywhere?', options: ['Then a single search finds everything', 'It saves letters', 'So that it looks good in the list'], answer: 0, explain: 'Stall, vendor and seller are three searches.' }
   ],
   project:

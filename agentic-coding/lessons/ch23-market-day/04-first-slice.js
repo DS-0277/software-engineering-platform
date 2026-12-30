@@ -40,9 +40,9 @@ run: function (b) {
     }
   ],
   quiz: [
-    { q: 'What\'s a thin slice?', options: ['One layer, but complete', 'One path through all the layers, with as little as possible around it', 'A prototype without a database'], answer: 1, explain: 'Page, server, data: everything real, everything small.' },
-    { q: 'The agent delivers a waiting list and discounts as well. What do you do?', options: ['Take them out. They cost you something each day, and nobody ordered them', 'Keep them, they\'re free', 'Praise it'], answer: 0, explain: 'Lines have to be looked after.' },
-    { q: 'Why show it to Mara so early?', options: ['So that she\'s proud', 'Because the contract says so', 'Because her first sentence changes the plan while it\'s still cheap to change'], answer: 2, explain: 'After three weeks, it would be expensive.' }
+    { q: 'What\'s a thin slice?', options: ['One layer that\'s completely finished, for example all the tables with all columns', 'One path through all the layers, with as little as possible around it', 'A prototype without a database'], answer: 1, explain: 'Page, server, data: everything real, everything small.' },
+    { q: 'The agent delivers a waiting list and discounts as well. What do you do?', options: ['Take them out. They cost you something each day, and nobody ordered them', 'Keep them, because they were free and customers will be glad about them some day', 'Praise it'], answer: 0, explain: 'Lines have to be looked after.' },
+    { q: 'Why show it to Mara so early?', options: ['So that she\'s proud', 'The contract says so, and it\'s best to have her signature before the real work begins', 'Because her first sentence changes the plan while it\'s still cheap to change'], answer: 2, explain: 'After three weeks, it would be expensive.' }
   ],
   project:
   {

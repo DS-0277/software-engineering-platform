@@ -41,8 +41,8 @@ ends: [[function (m, f) { return f.pilot && f.bo && f.honest && f.report; }, 'go
   ],
   quiz: [
     { q: 'What do you begin with?', options: ['A real problem and two or three volunteers', 'Licences for everybody', 'A table of who uses the most'], answer: 0, explain: 'Small, with a question and a number.' },
-    { q: 'Somebody sceptical shows a serious error by the agent. What\'s that?', options: ['Resistance', 'Valuable: a test case and perhaps a new rule', 'Bad luck'], answer: 1, explain: 'Doubts are information.' },
-    { q: 'What do you report after the pilot?', options: ['Only the good things', 'Only the time saved', 'What got better, what got worse, and what you don\'t know'], answer: 2, explain: 'Then people will believe the rest as well.' }
+    { q: 'Somebody sceptical shows a serious error by the agent. What\'s that?', options: ['Resistance: they never wanted to work with agents', 'Valuable: a test case and perhaps a new rule', 'Bad luck'], answer: 1, explain: 'Doubts are information.' },
+    { q: 'What do you report after the pilot?', options: ['Only the good things', 'Only the time saved, because that\'s what the management asked about', 'What got better, what got worse, and what you don\'t know'], answer: 2, explain: 'Then people will believe the rest as well.' }
   ],
   project:
   {

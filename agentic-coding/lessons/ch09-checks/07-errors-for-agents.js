@@ -73,7 +73,7 @@ console.log(checkPrices('src/honey.js', [
   ],
   quiz: [
     { q: 'What\'s missing from most error messages?', options: ['The word "Error"', 'What to do about it', 'The time'], answer: 1, explain: 'It saves the agent the guessing.' },
-    { q: 'Why does a rule sometimes fit better into a message than into the instructions?', options: ['It appears exactly when it\'s needed, and otherwise takes up no space', 'It looks better there', 'Messages can\'t be wrong'], answer: 0, explain: 'Instructions are read in every session, whether they fit or not.' },
+    { q: 'Why does a rule sometimes fit better into a message than into the instructions?', options: ['It appears exactly when it\'s needed, and otherwise takes up no space', 'It looks better there', 'Messages can\'t be wrong, while instructions go out of date after a few weeks'], answer: 0, explain: 'Instructions are read in every session, whether they fit or not.' },
     { q: 'How much should a check print when everything\'s fine?', options: ['Everything it has checked', 'Nothing is allowed', 'One line'], answer: 2, explain: 'The agent has to read everything that\'s printed.' }
   ],
   project:

@@ -49,7 +49,7 @@ run: function (b) {
       kind: 'scenario',
       type: 'choice',
       options: [
-      { text: 'Believe the agent, the build must have a fault', why: 'The build has the installed version in front of it. The agent has a memory.' },
+      { text: 'Believe the agent: it knows thousands of projects, so the build must have a fault', why: 'The build has the installed version in front of it. The agent has a memory.' },
       { text: 'Have it look into the installed package, or into the documentation of this version', why: 'Then the memory gets corrected by the facts.' },
       { text: 'Install the old version, so that the function exists again', why: 'Then you\'ve adapted the project to an outdated memory.' }
     ],
@@ -58,7 +58,7 @@ run: function (b) {
   ],
   quiz: [
     { q: 'Why does a model use outdated functions?', options: ['It learned from texts up to a certain day', 'It wants to annoy you', 'Old functions are faster'], answer: 0, explain: 'And it doesn\'t notice that time has gone by.' },
-    { q: 'Where\'s the truth about the installed version?', options: ['In the model\'s memory', 'In a blog', 'In package.json and in the installed package itself'], answer: 2, explain: 'This project counts, not the average of all projects.' },
+    { q: 'Where\'s the truth about the installed version?', options: ['In the model\'s memory, as long as it\'s a large and new model', 'In a blog', 'In package.json and in the installed package itself'], answer: 2, explain: 'This project counts, not the average of all projects.' },
     { q: 'What notices an invented function immediately?', options: ['A longer brief', 'The type check, the build or a test', 'A second opinion from the same model'], answer: 1, explain: 'That\'s what Chapter 9 is about.' }
   ],
   project:

@@ -27,7 +27,7 @@ window.LESSONS.push({
       type: 'choice',
       options: [
       { text: 'Three sessions, each of them repairs it', why: 'Three changes to the same line.' },
-      { text: 'One agent that tries out all three repairs, one after the other', why: 'Then you\'ll have three repairs and no cause.' },
+      { text: 'One agent that tries out all three repairs, one after the other, in the same session', why: 'Then you\'ll have three repairs and no cause.' },
       { text: 'One agent that sends three helpers, one theory each, reading only', why: 'Searching side by side, deciding alone.' },
       { text: 'A swarm of twelve', why: 'Twelve reports. Who reads them?' }
     ],
@@ -51,8 +51,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'With which set-up do you start?', options: ['With a team of five', 'With one agent', 'With a swarm'], answer: 1, explain: 'It\'s enough most of the time.' },
-    { q: 'What distinguishes a team from helpers?', options: ['The members write to each other and take tasks from a shared list', 'They\'re cheaper', 'They have uniforms'], answer: 0, explain: 'Helpers report only to the one who sent them.' },
-    { q: 'Three agents agree. Is it right, then?', options: ['Yes, that\'s a majority', 'Only if they\'re expensive', 'Not necessarily. They can share the same mistake. Evidence counts, not votes'], answer: 2, explain: 'The same model, the same blind spot.' }
+    { q: 'What distinguishes a team from helpers?', options: ['The members write to each other and take tasks from a shared list', 'They\'re cheaper, because the members share one conversation and one bill', 'They have uniforms'], answer: 0, explain: 'Helpers report only to the one who sent them.' },
+    { q: 'Three agents agree. Is it right, then?', options: ['Yes, that\'s a majority: three independent opinions are as good as a test that has passed', 'Only if they\'re expensive', 'Not necessarily. They can share the same mistake. Evidence counts, not votes'], answer: 2, explain: 'The same model, the same blind spot.' }
   ],
   project:
   {

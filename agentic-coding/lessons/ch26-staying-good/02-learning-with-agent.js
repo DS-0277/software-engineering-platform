@@ -54,8 +54,8 @@ pick 2`
     }
   ],
   quiz: [
-    { q: 'What do you write if you want to learn something and not just get it done?', options: ['"Don\'t give me the solution. One hint at a time. I suspect ..."', '"Quickly fix it"', '"Explain everything about it"'], answer: 0, explain: 'You think, it holds the torch.' },
-    { q: 'What does "explaining backwards" mean?', options: ['The agent explains it twice', 'You explain it, and the agent says what\'s wrong or missing', 'You read from bottom to top'], answer: 1, explain: 'Gaps show up when explaining.' },
+    { q: 'What do you write if you want to learn something and not just get it done?', options: ['"Don\'t give me the solution. One hint at a time. I suspect ..."', '"Quickly fix it"', '"Explain everything about it, from the beginning, with all the details"'], answer: 0, explain: 'You think, it holds the torch.' },
+    { q: 'What does "explaining backwards" mean?', options: ['The agent explains it twice, the second time beginning at the end', 'You explain it, and the agent says what\'s wrong or missing', 'You read from bottom to top'], answer: 1, explain: 'Gaps show up when explaining.' },
     { q: 'What\'s the risk with an agent as a teacher?', options: ['It gets impatient', 'It only knows old things', 'It also explains wrong things convincingly'], answer: 2, explain: 'So try out what\'s important.' }
   ],
   project:

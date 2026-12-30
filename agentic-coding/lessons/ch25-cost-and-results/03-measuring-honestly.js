@@ -62,8 +62,8 @@ B14: =AVERAGEIF(B2:B11,"hand",E2:E11)`
     }
   ],
   quiz: [
-    { q: 'What did the experiment of 2025 show above all?', options: ['AI is always slow', 'What you feel and what the clock says can be far apart', 'Developers can\'t count'], answer: 1, explain: '20% faster felt, 19% slower measured.' },
-    { q: 'Why toss a coin?', options: ['Otherwise, you\'d give the easy tasks to the agent without noticing', 'Because it\'s fun', 'To save time'], answer: 0, explain: 'Then you\'d be measuring the tasks and not the way.' },
+    { q: 'What did the experiment of 2025 show above all?', options: ['AI is always slow, and with experienced people it\'s even slower', 'What you feel and what the clock says can be far apart', 'Developers can\'t count'], answer: 1, explain: '20% faster felt, 19% slower measured.' },
+    { q: 'Why toss a coin?', options: ['Otherwise, you\'d give the easy tasks to the agent without noticing', 'Because it\'s fun', 'It saves the time that you\'d need to look at each task and think about it'], answer: 0, explain: 'Then you\'d be measuring the tasks and not the way.' },
     { q: 'What\'s forgotten most often when measuring?', options: ['The start time', 'The name of the task', 'The repairs in the weeks after that'], answer: 2, explain: 'They can turn the result around.' }
   ],
   project:

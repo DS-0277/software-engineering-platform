@@ -34,7 +34,7 @@ back: A list with file, line and trigger, at most 10 lines. If you're unsure abo
   ],
   quiz: [
     { q: 'What\'s the most important part of a helper\'s brief?', options: ['A friendly greeting', 'What the report should look like', 'The name of the helper'], answer: 1, explain: 'The report is all that\'s left of its work.' },
-    { q: 'Why should the report contain file and line?', options: ['So that the main agent can check it itself', 'So that it gets longer', 'For the statistics'], answer: 0, explain: 'Evidence instead of belief.' },
+    { q: 'Why should the report contain file and line?', options: ['So that the main agent can check it itself', 'So that it\'s long enough to be taken seriously by the main agent', 'For the statistics'], answer: 0, explain: 'Evidence instead of belief.' },
     { q: 'The helper doesn\'t find anything. What should it do?', options: ['Invent something suitable', 'Keep on searching forever', 'Say so clearly'], answer: 2, explain: '"Nothing found, looked in src" is a good answer, too.' }
   ],
   project:

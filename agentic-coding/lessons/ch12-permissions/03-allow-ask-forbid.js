@@ -54,9 +54,9 @@ cases: [{ id: 't', t: 'Run the tests', tool: 'Bash', arg: 'npm test', want: 'all
     }
   ],
   quiz: [
-    { q: '"Bash(git push *)" is in ask, "Bash(git push --force *)" is in deny. What happens with <code>git push --force</code>?', options: ['It asks', 'It\'s refused. deny is checked first', 'It runs'], answer: 1, explain: 'deny, ask, allow. The first match counts.' },
-    { q: 'What\'s wrong with "Bash(npm *)" under allow?', options: ['It also allows npm publish and npm install', 'Nothing', 'The star isn\'t allowed'], answer: 0, explain: 'As narrow as possible.' },
-    { q: 'Does Read(.env) in deny protect against every kind of reading?', options: ['Yes, completely', 'Only at night', 'No. A program that opens the file itself can still do it. For that, you need a sandbox'], answer: 2, explain: 'Rules check what the agent asks for, not what a program does afterwards.' }
+    { q: '"Bash(git push *)" is in ask, "Bash(git push --force *)" is in deny. What happens with <code>git push --force</code>?', options: ['It asks, because the rule under ask is shorter', 'It\'s refused. deny is checked first', 'It runs'], answer: 1, explain: 'deny, ask, allow. The first match counts.' },
+    { q: 'What\'s wrong with "Bash(npm *)" under allow?', options: ['It also allows npm publish and npm install', 'Nothing', 'The star isn\'t allowed at the end of a rule for commands'], answer: 0, explain: 'As narrow as possible.' },
+    { q: 'Does Read(.env) in deny protect against every kind of reading?', options: ['Yes, completely: no program that the agent starts can open the file, whichever way it tries', 'Only at night', 'No. A program that opens the file itself can still do it'], answer: 2, explain: 'Rules check what the agent asks for, not what a program does afterwards.' }
   ],
   project:
   {

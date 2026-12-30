@@ -63,9 +63,9 @@ most: 4,
     }
   ],
   quiz: [
-    { q: 'Why are an agent\'s mistakes easy to miss?', options: ['They\'re written in small print', 'The code looks clean and confident, even where it\'s wrong', 'There are none'], answer: 1, explain: 'Smooth isn\'t the same as right.' },
+    { q: 'Why are an agent\'s mistakes easy to miss?', options: ['They\'re in the comments and not in the code, where nobody looks', 'The code looks clean and confident, even where it\'s wrong', 'There are none'], answer: 1, explain: 'Smooth isn\'t the same as right.' },
     { q: '<code>catch (e) { return []; }</code> What\'s the trouble?', options: ['An error turns into an empty list, and nobody finds out about it', 'It\'s too short', 'Nothing, the program keeps running'], answer: 0, explain: '"No orders today" instead of "The database is down".' },
-    { q: 'There\'s already a function for that, and the agent writes a second one. Why is that bad?', options: ['It takes up disk space', 'Two are always better than one', 'One of them will be corrected later, and the other one won\'t'], answer: 2, explain: 'Ask for it in the brief: "Use what\'s there."' }
+    { q: 'There\'s already a function for that, and the agent writes a second one. Why is that bad?', options: ['It takes up disk space, and the project gets slower with each function', 'Two are always better than one', 'One of them will be corrected later, and the other one won\'t'], answer: 2, explain: 'Ask for it in the brief: "Use what\'s there."' }
   ],
   project:
   {

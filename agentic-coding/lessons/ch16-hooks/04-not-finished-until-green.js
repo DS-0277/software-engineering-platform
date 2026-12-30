@@ -68,8 +68,8 @@ try {
     }
   ],
   quiz: [
-    { q: 'What does a Stop hook do?', options: ['It switches the agent off', 'It checks at the end whether it\'s really finished, and sends it back if not', 'It deletes the session'], answer: 1, explain: 'Exit code 2 means: carry on.' },
-    { q: 'Why does the hook look at <code>stop_hook_active</code>?', options: ['So that no endless loop comes about when it can\'t get it green', 'To save electricity', 'Because it looks nice'], answer: 0, explain: 'In the second round, let it finish and be honest.' },
+    { q: 'What does a Stop hook do?', options: ['It switches the agent off', 'It checks at the end whether it\'s really finished, and sends it back if not', 'It deletes the session at the end, so that nothing secret stays on the computer afterwards'], answer: 1, explain: 'Exit code 2 means: carry on.' },
+    { q: 'Why does the hook look at <code>stop_hook_active</code>?', options: ['So that no endless loop comes about when it can\'t get it green', 'To save tokens, because a hook that\'s active is charged twice over by the maker', 'Because it looks nice'], answer: 0, explain: 'In the second round, let it finish and be honest.' },
     { q: 'You only asked a question, nothing was changed. What should the hook do?', options: ['Run all the tests', 'Send it back', 'Let it finish at once'], answer: 2, explain: 'First look whether anything has changed.' }
   ],
   project:

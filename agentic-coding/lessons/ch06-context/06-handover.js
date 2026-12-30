@@ -43,9 +43,9 @@ check: 350 g must cost $8.40. npm test is green.`
     }
   ],
   quiz: [
-    { q: 'What\'s the most important part of a handover?', options: ['A thank-you', 'The list of all messages', 'The next step, so clear that you can start at once'], answer: 2, explain: 'Everything else is there to support it.' },
+    { q: 'What\'s the most important part of a handover?', options: ['A thank-you', 'The list of all messages, so that nothing gets left out', 'The next step, so clear that you can start at once'], answer: 2, explain: 'Everything else is there to support it.' },
     { q: 'Why write down failed attempts?', options: ['So that nobody tries them again', 'So that it looks like a lot of work', 'For the final report'], answer: 0, explain: 'With the reason, or it\'ll be tried "properly" this time.' },
-    { q: 'An agent writes the note. What\'s a typical weakness?', options: ['It\'s too honest', 'It describes what it has done instead of what comes next', 'It can\'t write files'], answer: 1, explain: 'So read it before you clear the session.' }
+    { q: 'An agent writes the note. What\'s a typical weakness?', options: ['It\'s too honest and lists every little mistake from the whole day', 'It describes what it has done instead of what comes next', 'It can\'t write files'], answer: 1, explain: 'So read it before you clear the session.' }
   ],
   project:
   {

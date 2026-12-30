@@ -47,9 +47,9 @@ fresh
     }
   ],
   quiz: [
-    { q: 'You\'ve put 40 minutes into it. Is that a reason to go on?', options: ['Yes, or they were for nothing', 'No. All that counts is what gets you there faster from here', 'Only if it\'s less than an hour'], answer: 1, explain: 'The time is gone either way. The lesson remains.' },
+    { q: 'You\'ve put 40 minutes into it. Is that a reason to go on?', options: ['Yes, because otherwise the 40 minutes would have been for nothing', 'No. All that counts is what gets you there faster from here', 'Only if it\'s less than an hour'], answer: 1, explain: 'The time is gone either way. The lesson remains.' },
     { q: 'What do you take along into the new session?', options: ['What you\'ve learned, not the attempts', 'The whole conversation', 'Nothing'], answer: 0, explain: '"It isn\'t the time zone" is worth more than 200 lines of failed attempts.' },
-    { q: 'The second attempt with a good brief also fails. What do you suspect?', options: ['The agent doesn\'t like you', 'A third attempt will help', 'The task is too big, or something\'s wrong underneath'], answer: 2, explain: 'Now it\'s worth looking for yourself for ten minutes.' }
+    { q: 'The second attempt with a good brief also fails. What do you suspect?', options: ['The agent doesn\'t like you', 'Nothing yet. Only a third and a fourth attempt will really tell', 'The task is too big, or something\'s wrong underneath'], answer: 2, explain: 'Now it\'s worth looking for yourself for ten minutes.' }
   ],
   project:
   {

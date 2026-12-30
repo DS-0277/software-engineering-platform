@@ -52,7 +52,7 @@ cases: [{ id: 'up', t: 'Update the packages', tool: 'Bash', arg: 'npm update', w
   ],
   quiz: [
     { q: 'Why is "ask first" of no use at night?', options: ['Because the agent is rude', 'Because nobody answers', 'Because it\'s dark'], answer: 1, explain: 'Refuse what isn\'t expressly allowed, and carry on without it.' },
-    { q: 'What\'s a sign of "no progress"?', options: ['The same test has been red for three rounds, for the same reason', 'The agent writes slowly', 'There are many commits'], answer: 0, explain: 'Then stop and report.' },
+    { q: 'What\'s a sign of "no progress"?', options: ['The same test has been red for three rounds, for the same reason', 'The agent writes more slowly than at the beginning and makes longer pauses', 'There are many commits'], answer: 0, explain: 'Then stop and report.' },
     { q: 'What belongs to every limit?', options: ['An apology', 'A larger budget', 'A report of how far it got'], answer: 2, explain: 'Otherwise, the work\'s gone, although it was half finished.' }
   ],
   project:

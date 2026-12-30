@@ -41,9 +41,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What\'s on the shelf from a skill that isn\'t being used?', options: ['Everything', 'Only the name and description', 'Nothing at all'], answer: 1, explain: 'That\'s why many skills cost little.' },
-    { q: '"Prices are whole cents." Skill or instructions?', options: ['Instructions: it always applies and is one line', 'Skill', 'Hook'], answer: 0, explain: 'A skill is a procedure for certain tasks.' },
-    { q: 'When is it time for a skill?', options: ['Before the first attempt', 'After a year', 'When you explain the same procedure for the third time'], answer: 2, explain: 'Before that, you don\'t know what matters in it.' }
+    { q: 'What\'s on the shelf from a skill that isn\'t being used?', options: ['The complete text, but not its scripts', 'Only the name and description', 'Nothing at all'], answer: 1, explain: 'That\'s why many skills cost little.' },
+    { q: '"Prices are whole cents." Skill or instructions?', options: ['Instructions: it always applies and is one line', 'Skill: it\'s about money, and money needs a procedure', 'Hook'], answer: 0, explain: 'A skill is a procedure for certain tasks.' },
+    { q: 'When is it time for a skill?', options: ['Before the first attempt, so that you do it right from the beginning', 'After a year', 'When you explain the same procedure for the third time'], answer: 2, explain: 'Before that, you don\'t know what matters in it.' }
   ],
   project:
   {

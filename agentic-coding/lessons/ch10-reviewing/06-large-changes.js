@@ -63,7 +63,7 @@ git commit -m "Page for bags"`
   ],
   quiz: [
     { q: 'How many lines can be reviewed attentively in one go?', options: ['Around 5,000', 'A few hundred', 'As many as you like, if you\'ve had coffee'], answer: 1, explain: 'After that, you\'re only scrolling.' },
-    { q: 'What do you do with a rename in 60 files?', options: ['Read every line', 'Refuse it', 'Check how it was done, look at a few samples, run the tests'], answer: 2, explain: 'Your eyes are needed at the red places.' },
+    { q: 'What do you do with a rename in 60 files?', options: ['Read every line, because the mistake could be in the very last file', 'Refuse it', 'Check how it was done, look at a few samples, run the tests'], answer: 2, explain: 'Your eyes are needed at the red places.' },
     { q: 'What belongs in "red"?', options: ['Everything that involves money, access or deletion, or that can\'t be undone', 'Everything that\'s written in a new language', 'Long files'], answer: 0, explain: 'That\'s where a mistake is expensive. So that\'s where your minutes go.' }
   ],
   project:

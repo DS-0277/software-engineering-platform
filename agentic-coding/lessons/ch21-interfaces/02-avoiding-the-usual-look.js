@@ -54,8 +54,8 @@ no: No gradients, no shadows, no icons or emoji in front of headings, no more th
   ],
   quiz: [
     { q: 'Why do many agent pages look alike?', options: ['Without decisions, the average comes out', 'Because agents can\'t see colours', 'Because it\'s prescribed'], answer: 0, explain: 'Not ugly, only from nobody.' },
-    { q: 'What helps against it?', options: ['"Make it nicer"', 'Concrete decisions, also about what you don\'t want', 'More shadows'], answer: 1, explain: '"Prices large on the right, no icons."' },
-    { q: 'Three suggestions, please! How do you get three really different ones?', options: ['By asking three times', 'With "surprise me"', 'By naming three directions, for example blackboard, seed catalogue, timetable'], answer: 2, explain: 'Otherwise, you get three versions of the same thing.' }
+    { q: 'What helps against it?', options: ['"Make it nicer, more modern and more professional, please"', 'Concrete decisions, also about what you don\'t want', 'More shadows'], answer: 1, explain: '"Prices large on the right, no icons."' },
+    { q: 'Three suggestions, please! How do you get three really different ones?', options: ['By asking three times in three new sessions, and by not telling any of them about the others', 'With "surprise me"', 'By naming three directions, for example blackboard, seed catalogue, timetable'], answer: 2, explain: 'Otherwise, you get three versions of the same thing.' }
   ],
   project:
   {

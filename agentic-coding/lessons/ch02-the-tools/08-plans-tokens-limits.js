@@ -67,7 +67,7 @@ function sent(start, perStep, steps) {
     }
   ],
   quiz: [
-    { q: 'Why does a long session use so many tokens?', options: ['The whole conversation so far is sent again at every step', 'The model gets tired', 'Long words cost more'], answer: 0, explain: 'That\'s why it grows faster than you\'d think.' },
+    { q: 'Why does a long session use so many tokens?', options: ['The whole conversation so far is sent again at every step', 'The model gets tired', 'Long sessions contain long words, and those are split into more tokens'], answer: 0, explain: 'That\'s why it grows faster than you\'d think.' },
     { q: 'When is paying by use a good fit?', options: ['For your first evening, without a limit', 'For scripts and pipelines, with a limit set beforehand', 'Never'], answer: 1, explain: 'Without a limit, a loop can cost you a night.' },
     { q: 'The week\'s plan is used up by Tuesday. What do you check first?', options: ['Whether there\'s a bigger plan', 'Whether the keyboard is broken', 'Whether one task went in circles for hours'], answer: 2, explain: 'A bigger plan pays for more circles.' }
   ],

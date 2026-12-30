@@ -59,9 +59,9 @@ console.log(may({ role: 'customer', id: 'ben' }, 'see', order7));`
     }
   ],
   quiz: [
-    { q: 'Signed in means ...', options: ['... you can do everything', '... only that we know who it is. What they may do is a second question', '... it\'s safe'], answer: 1, explain: 'Two questions, two checks.' },
+    { q: 'Signed in means ...', options: ['... they can do everything that the page shows them, and nothing else has to be checked', '... only that we know who it is. What they may do is a second question', '... it\'s safe'], answer: 1, explain: 'Two questions, two checks.' },
     { q: 'What do you do if the agent begins to write a password system of its own?', options: ['Stop it, and use a proven library or service', 'Marvel at it', 'Have it reviewed at the end'], answer: 0, explain: 'Others have made the mistakes there already.' },
-    { q: 'What comes at the end of a rule for access?', options: ['<code>return true</code>', 'Nothing', '<code>return false</code>: whatever isn\'t allowed is forbidden'], answer: 2, explain: 'Then the new action from next week isn\'t open to everybody.' }
+    { q: 'What comes at the end of a rule for access?', options: ['<code>return true</code>, so that nobody gets locked out by mistake', 'Nothing', '<code>return false</code>: whatever isn\'t allowed is forbidden'], answer: 2, explain: 'Then the new action from next week isn\'t open to everybody.' }
   ],
   project:
   {

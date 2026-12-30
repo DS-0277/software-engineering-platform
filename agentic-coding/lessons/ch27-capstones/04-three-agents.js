@@ -72,8 +72,8 @@ git worktree remove ../md-table`
     }
   ],
   quiz: [
-    { q: 'Ana and Bo both add an entry to the menu. How do you avoid the conflict beforehand?', options: ['One of them, or you, does the menu, the other doesn\'t touch it', 'Both work faster', 'You don\'t use Git'], answer: 0, explain: 'Decide on what\'s shared before you send them off.' },
-    { q: 'What sets the limit for the number of agents?', options: ['The computer', 'How much you can really read and decide', 'The licence'], answer: 1, explain: 'They wait for you, not the other way round.' },
+    { q: 'Ana and Bo both add an entry to the menu. How do you avoid the conflict beforehand?', options: ['One of them, or you, does the menu, the other doesn\'t touch it', 'Both work on it at the same time and as fast as they can manage', 'You don\'t use Git'], answer: 0, explain: 'Decide on what\'s shared before you send them off.' },
+    { q: 'What sets the limit for the number of agents?', options: ['How many cores and how much memory it has', 'How much you can really read and decide', 'The licence'], answer: 1, explain: 'They wait for you, not the other way round.' },
     { q: 'When do you test?', options: ['At the very end', 'Only in the folders of the agents', 'In each folder, and again after every merge'], answer: 2, explain: 'Green by themselves doesn\'t mean green together.' }
   ],
   project:

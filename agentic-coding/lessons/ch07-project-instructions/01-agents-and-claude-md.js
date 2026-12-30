@@ -45,7 +45,7 @@ where: Build new pages like src/pages/cheese.js. src/old-orders.js is being repl
   ],
   quiz: [
     { q: 'Your team uses three tools. What\'s the simplest solution?', options: ['Three files with the same text', 'One AGENTS.md, and where needed, a CLAUDE.md with the line @AGENTS.md', 'No file, everybody explains it themselves'], answer: 1, explain: 'Three copies are three versions after a week.' },
-    { q: 'In Claude Code, there\'s a CLAUDE.md and an AGENTS.md in the folder. What happens?', options: ['Only CLAUDE.md is read by itself, so it should pull in the other one', 'Both are read', 'Neither is read'], answer: 0, explain: 'That surprises many people. Ask the agent what it has in front of it.' },
+    { q: 'In Claude Code, there\'s a CLAUDE.md and an AGENTS.md in the folder. What happens?', options: ['Only CLAUDE.md is read by itself, so it should pull in the other one', 'Both are read, and if they contradict each other, the longer one counts', 'Neither is read'], answer: 0, explain: 'That surprises many people. Ask the agent what it has in front of it.' },
     { q: 'When does an agent read the project instructions?', options: ['Only when you mention them', 'Once a week', 'At the start of every session'], answer: 2, explain: 'That\'s why every line in it costs something every time.' }
   ],
   project:

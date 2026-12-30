@@ -61,8 +61,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What do you look at first in a diff?', options: ['The longest line', 'The list of files: is there one that I didn\'t expect?', 'The comments'], answer: 1, explain: 'A surprise in the list saves you a lot of reading.' },
-    { q: 'Why are removed lines dangerous?', options: ['You look for what\'s new and skip over what\'s missing', 'They make the file shorter', 'They\'re shown in red'], answer: 0, explain: 'A check that has disappeared makes no noise.' },
+    { q: 'What do you look at first in a diff?', options: ['The longest file, because that\'s where most of the mistakes are', 'The list of files: is there one that I didn\'t expect?', 'The comments'], answer: 1, explain: 'A surprise in the list saves you a lot of reading.' },
+    { q: 'Why are removed lines dangerous?', options: ['You look for what\'s new and skip over what\'s missing', 'They make the file shorter, so the line numbers are no longer right', 'They\'re shown in red'], answer: 0, explain: 'A check that has disappeared makes no noise.' },
     { q: 'A wish of one letter, a diff of 200 lines. What does that tell you?', options: ['That the agent was hard-working', 'That the letter was difficult', 'That something was changed that you didn\'t order'], answer: 2, explain: 'Send it back, with "nothing else".' }
   ],
   project:

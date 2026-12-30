@@ -50,7 +50,7 @@ function ordersClosed(hour) {
     }
   ],
   quiz: [
-    { q: 'What can you do so that agents find their way around more easily?', options: ['Write everything into one file', 'The same as for new colleagues: clear names, small files, one word for each thing', 'A comment on every line'], answer: 1, explain: 'It\'s just that it now pays off every day.' },
+    { q: 'What can you do so that agents find their way around more easily?', options: ['Write everything into one file', 'The same as for new colleagues: clear names, small files, one word for each thing', 'A comment above every line, so that the agent can read the file without looking at the code itself'], answer: 1, explain: 'It\'s just that it now pays off every day.' },
     { q: 'Why is dead code especially harmful with agents?', options: ['They take it for alive, and copy it', 'It slows the computer down', 'It\'s not allowed'], answer: 0, explain: 'Git remembers it for you. You can delete it.' },
     { q: 'When do you tidy up?', options: ['Everything at once, at the end of the year', 'Never, that\'s the agent\'s business', 'Where you\'re working, in small commits of their own'], answer: 2, explain: 'The agent\'s long search shows you where.' }
   ],

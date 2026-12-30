@@ -46,7 +46,7 @@ run: function (b) {
   ],
   quiz: [
     { q: 'Which key does the agent get for the payment service?', options: ['Only the one for test mode', 'The real one, so that it\'s realistic', 'None, it should guess'], answer: 0, explain: 'Tests with real money are real payments.' },
-    { q: 'The payment service sends the same message twice. What should happen?', options: ['It counts twice', 'The second one is recognised by its number and ignored', 'The order is deleted'], answer: 1, explain: 'It\'s normal that this happens.' },
+    { q: 'The payment service sends the same message twice. What should happen?', options: ['It counts twice, because the service will have its reasons for it', 'The second one is recognised by its number and ignored', 'The order is deleted'], answer: 1, explain: 'It\'s normal that this happens.' },
     { q: 'Where does the amount to be paid come from?', options: ['From the page, it\'s in the form there', 'From the customer', 'From your own order on the server'], answer: 2, explain: 'Otherwise, somebody pays one cent.' }
   ],
   project:

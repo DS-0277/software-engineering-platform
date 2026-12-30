@@ -43,7 +43,7 @@ proof: A test for an unknown stall, first red, then green. The pull request name
     }
   ],
   quiz: [
-    { q: 'Why does the issue number go into the branch, commit and pull request?', options: ['Because Git asks for it', 'So that the reason for a change can still be found later', 'For the statistics'], answer: 1, explain: '"Why is that there?" is the most frequent question in two years.' },
+    { q: 'Why does the issue number go into the branch, commit and pull request?', options: ['Because Git asks for it', 'So that the reason for a change can still be found later', 'For the statistics, so that the finished issues can be counted'], answer: 1, explain: '"Why is that there?" is the most frequent question in two years.' },
     { q: 'An error report contains a customer\'s email address. What do you do?', options: ['Leave it out. The place and the steps are enough', 'Give it along, more is better', 'Write to the customer'], answer: 0, explain: 'The bug has nothing to do with the person.' },
     { q: 'Who closes the issue?', options: ['The agent, when it thinks it\'s finished', 'Nobody', 'The merge, that is your decision'], answer: 2, explain: '"Finished" is what has been reviewed and merged.' }
   ],

@@ -68,8 +68,8 @@ function sell(item, qty, hour) {
     }
   ],
   quiz: [
-    { q: 'What\'s the problem with "first look, then sell"?', options: ['Something can happen in between, and both get the last loaf', 'It\'s too slow', 'It needs two databases'], answer: 0, explain: 'Checking and selling in one single step.' },
-    { q: 'Who decides whether 18:00 still counts?', options: ['The agent', 'The database', 'You and Mara, with an example in the table'], answer: 2, explain: 'The agent only writes down what you\'ve agreed.' },
+    { q: 'What\'s the problem with "first look, then sell"?', options: ['Something can happen in between, and both get the last loaf', 'It\'s too slow', 'It needs two databases, one for looking and another one for selling'], answer: 0, explain: 'Checking and selling in one single step.' },
+    { q: 'Who decides whether 18:00 still counts?', options: ['The agent, because it writes the check for it', 'The database', 'You and Mara, with an example in the table'], answer: 2, explain: 'The agent only writes down what you\'ve agreed.' },
     { q: 'Somebody\'s had the page open since 17:50 and presses at 18:05. Who says no?', options: ['The page', 'The server', 'Nobody'], answer: 1, explain: 'The page can be out of date. The server decides.' }
   ],
   project:

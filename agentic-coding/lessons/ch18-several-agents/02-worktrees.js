@@ -60,8 +60,8 @@ git worktree list`
   ],
   quiz: [
     { q: 'What\'s a worktree?', options: ['A copy of the whole project with its own history', 'A second folder with its own branch that shares the same history', 'A backup'], answer: 1, explain: 'Commits are visible in all the folders at once.' },
-    { q: 'Your new worktree doesn\'t start. What\'s probably missing?', options: ['Whatever isn\'t in Git: packages, .env, the practice database', 'The branch', 'Git'], answer: 0, explain: 'So: one command that sets everything up.' },
-    { q: 'Two agents in two folders, and still one spoils the other\'s tests. What do you check?', options: ['Their names', 'Whether both use the same port or the same practice database', 'Whether they\'re the same model'], answer: 1, explain: 'The shared folder by the back door.' }
+    { q: 'Your new worktree doesn\'t start. What\'s probably missing?', options: ['Whatever isn\'t in Git: packages, .env, the practice database', 'The branch, which only gets created after the first start of the app', 'Git'], answer: 0, explain: 'So: one command that sets everything up.' },
+    { q: 'Two agents in two folders, and still one spoils the other\'s tests. What do you check?', options: ['Their names', 'Whether both use the same port or the same practice database', 'Whether they\'re the same model, because the same models make the same mistakes'], answer: 1, explain: 'The shared folder by the back door.' }
   ],
   project:
   {

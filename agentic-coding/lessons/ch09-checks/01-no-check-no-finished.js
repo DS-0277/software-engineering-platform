@@ -53,7 +53,7 @@ run: function (b) {
   ],
   quiz: [
     { q: '"It should work now." What does that tell you?', options: ['That it\'s been tested', 'That nobody has tried it', 'That it\'s finished'], answer: 1, explain: 'Ask for the output of a check.' },
-    { q: 'What makes a check useful for an agent?', options: ['It\'s long', 'A person has to look at it', 'It says pass or fail, and the agent can start it itself'], answer: 2, explain: 'Then it can work in a loop without you.' },
+    { q: 'What makes a check useful for an agent?', options: ['It\'s long', 'A person looks at it at the end and says whether they like it', 'It says pass or fail, and the agent can start it itself'], answer: 2, explain: 'Then it can work in a loop without you.' },
     { q: 'What does "Are you sure?" bring you?', options: ['A polite yes', 'A test', 'A second opinion'], answer: 0, explain: 'Evidence comes from running something, not from asking.' }
   ],
   project:

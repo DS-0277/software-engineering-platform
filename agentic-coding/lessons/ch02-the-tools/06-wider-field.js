@@ -44,9 +44,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What helps more than a list of names?', options: ['Asking which kind of tool it is and where the work runs', 'Taking the first in the list', 'The colour of the logo'], answer: 0, explain: 'Names change, the kinds stay for longer.' },
+    { q: 'What helps more than a list of names?', options: ['Asking which kind of tool it is and where the work runs', 'Learning the first five by heart, with their prices and makers', 'The colour of the logo'], answer: 0, explain: 'Names change, the kinds stay for longer.' },
     { q: 'When should you check whether you can export from an app builder?', options: ['When you\'re leaving', 'Never', 'On the first day'], answer: 2, explain: 'Later, it\'s no longer a test but an emergency.' },
-    { q: 'What\'s an advantage of open source agents?', options: ['They never make mistakes', 'You can choose the model, even one that runs in your own house', 'They need no brief'], answer: 1, explain: 'In return, you put more together yourself.' }
+    { q: 'What\'s an advantage of open source agents?', options: ['They make fewer mistakes, because many people have read their code', 'You can choose the model, even one that runs in your own house', 'They need no brief'], answer: 1, explain: 'In return, you put more together yourself.' }
   ],
   project:
   {

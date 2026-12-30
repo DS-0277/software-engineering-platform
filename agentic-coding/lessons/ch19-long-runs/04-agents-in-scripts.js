@@ -88,8 +88,8 @@ console.log(describeAll(['bread.html', 'honey.html'], 1));`
     }
   ],
   quiz: [
-    { q: 'What do you check first in the answer of an agent in a script?', options: ['Whether it was an error, and whether it has the agreed form', 'Whether it sounds friendly', 'Nothing'], answer: 0, explain: 'An error text isn\'t an answer.' },
-    { q: 'Why 34 short calls instead of one long one?', options: ['It\'s always cheaper', 'Each has an empty shelf, and an error only affects one piece', 'Because of the exit code'], answer: 1, explain: 'And you can repeat only the failed ones.' },
+    { q: 'What do you check first in the answer of an agent in a script?', options: ['Whether it was an error, and whether it has the agreed form', 'Whether it sounds friendly and confident enough to be passed on', 'Nothing'], answer: 0, explain: 'An error text isn\'t an answer.' },
+    { q: 'Why 34 short calls instead of one long one?', options: ['It\'s always cheaper, because short calls get a discount from the maker', 'Each has an empty shelf, and an error only affects one piece', 'Because of the exit code'], answer: 1, explain: 'And you can repeat only the failed ones.' },
     { q: '"Add up the file sizes." Agent or a line of code?', options: ['Agent', 'Both, to compare', 'A line of code'], answer: 2, explain: 'What can be calculated gets calculated.' }
   ],
   project:

@@ -48,7 +48,7 @@ move P-3 to Merged`
     }
   ],
   quiz: [
-    { q: 'Four agents write four times as much. The team\'s still two reviewers. What gets faster?', options: ['At first, only the pile in front of the review', 'Everything, four times', 'The tests'], answer: 0, explain: 'A chain is as fast as its narrowest point.' },
+    { q: 'Four agents write four times as much. The team\'s still two reviewers. What gets faster?', options: ['At first, only the pile in front of the review', 'Everything, four times as fast, from the idea to the customer', 'The tests'], answer: 0, explain: 'A chain is as fast as its narrowest point.' },
     { q: 'What helps the most, first of all?', options: ['Tell people to read faster', 'Smaller pull requests', 'Switch off the review'], answer: 1, explain: '100 lines get read.' },
     { q: 'You have two pull requests waiting. What do you do now?', options: ['Begin a third one', 'Wait', 'Review one from somebody else'], answer: 2, explain: 'Stop starting, start finishing.' }
   ],

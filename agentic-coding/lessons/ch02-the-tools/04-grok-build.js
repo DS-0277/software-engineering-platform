@@ -44,7 +44,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'What is Grok Build?', options: ['A new tool without a history', 'The renamed Cursor, since 30 November 2026', 'A test program'], answer: 1, explain: 'Older articles still say Cursor.' },
     { q: 'What may Grok Build change in plan mode before you approve?', options: ['Only Markdown files', 'Everything', 'Only the tests'], answer: 0, explain: 'So the plan itself can be written down, and the code stays as it is.' },
-    { q: 'What protects you best when a tool disappears?', options: ['Knowing all its buttons', 'A long contract', 'Rules and checks in neutral files that work without it'], answer: 2, explain: 'The way of working moves with you.' }
+    { q: 'What protects you best when a tool disappears?', options: ['Knowing all its buttons and shortcuts, because the next one will be similar', 'A long contract', 'Rules and checks in neutral files that work without it'], answer: 2, explain: 'The way of working moves with you.' }
   ],
   project:
   {

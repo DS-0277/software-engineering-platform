@@ -38,8 +38,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'When is a new session almost always right?', options: ['After ten minutes', 'When a new task begins', 'When it\'s raining'], answer: 1, explain: 'One task, one session.' },
-    { q: 'What makes starting afresh painless?', options: ['A larger model', 'A faster connection', 'Good project instructions and decisions in files'], answer: 2, explain: 'Then there\'s nothing to explain again.' },
-    { q: 'After two failed corrections, you clear the session. What do you take along?', options: ['The lesson from them, in a sentence or two', 'Both attempts, in full', 'Nothing at all'], answer: 0, explain: 'The wrong idea stays behind. What you\'ve learned comes along.' }
+    { q: 'What makes starting afresh painless?', options: ['A larger model that can keep the old conversation in its head', 'A faster connection', 'Good project instructions and decisions in files'], answer: 2, explain: 'Then there\'s nothing to explain again.' },
+    { q: 'After two failed corrections, you clear the session. What do you take along?', options: ['The lesson from them, in a sentence or two', 'Both attempts, in full, so that it can compare them', 'Nothing at all'], answer: 0, explain: 'The wrong idea stays behind. What you\'ve learned comes along.' }
   ],
   project:
   {

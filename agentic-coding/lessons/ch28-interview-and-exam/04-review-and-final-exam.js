@@ -37,7 +37,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Which sentence sums up the whole course best?', options: ['"The newest model wins"', '"Whoever merges is responsible, and what\'s right is decided by people"', '"Agents make developers superfluous"'], answer: 1, explain: 'Everything else is craft around it.' },
+    { q: 'Which sentence sums up the whole course best?', options: ['"The newest model wins"', '"Whoever merges is responsible, and what\'s right is decided by people"', '"Agents make developers superfluous, and it\'s only a question of a few years"'], answer: 1, explain: 'Everything else is craft around it.' },
     { q: 'What\'s the best way of using the exam report?', options: ['Practise the weakest chapters, and take it again after a week', 'Ignore it', 'Take it again straight away until it says 100%'], answer: 0, explain: 'With a little distance, it sticks.' },
     { q: 'What goes out of date the quickest?', options: ['Small steps', 'Reading before merging', 'Names, prices and modes of the tools'], answer: 2, explain: 'So look at the release notes, once a week, ten minutes.' }
   ],

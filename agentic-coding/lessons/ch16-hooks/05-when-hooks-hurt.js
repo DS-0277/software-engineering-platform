@@ -66,9 +66,9 @@ try {
     }
   ],
   quiz: [
-    { q: 'The agent has become slow since last week, for every small change. What do you suspect first?', options: ['A hook that runs something large after each change', 'The model is tired', 'Too many commits'], answer: 0, explain: 'Only the one file after each change.' },
+    { q: 'The agent has become slow since last week, for every small change. What do you suspect first?', options: ['A hook that runs something large after each change', 'The model: it\'s being used by more people than it was last week', 'Too many commits'], answer: 0, explain: 'Only the one file after each change.' },
     { q: 'How do you test a guard without an agent?', options: ['Not at all', 'Pipe a sample JSON into the script and look at the exit code', 'By waiting until something happens'], answer: 1, explain: 'One case to stop, one to let pass.' },
-    { q: 'How many hooks are a good measure?', options: ['One for every rule', 'As many as possible', 'A few: tidy up, one or two guards, one at the end'], answer: 2, explain: 'Every single one should have a reason that you know.' }
+    { q: 'How many hooks are a good measure?', options: ['One for every rule in AGENTS.md, so that none gets forgotten', 'As many as possible', 'A few: tidy up, one or two guards, one at the end'], answer: 2, explain: 'Every single one should have a reason that you know.' }
   ],
   project:
   {

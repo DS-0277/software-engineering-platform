@@ -44,8 +44,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What does <code>workspace-write</code> mean?', options: ['It can write anywhere', 'It can change files in the project, but nothing outside', 'It only writes text, no code'], answer: 1, explain: 'The operating system enforces it.' },
-    { q: 'What\'s the difference between sandbox and approval?', options: ['The sandbox limits what\'s possible, the approval policy decides when you\'re asked', 'There is none', 'One is for beginners'], answer: 0, explain: '"Never ask, but only here" uses both.' },
+    { q: 'What does <code>workspace-write</code> mean?', options: ['It can write anywhere', 'It can change files in the project, but nothing outside', 'It writes text and comments, but asks before it touches code'], answer: 1, explain: 'The operating system enforces it.' },
+    { q: 'What\'s the difference between sandbox and approval?', options: ['The sandbox limits what\'s possible, the approval policy decides when you\'re asked', 'There is none', 'The sandbox is for beginners, and the approval policy replaces it once you know the tool well'], answer: 0, explain: '"Never ask, but only here" uses both.' },
     { q: 'Which file with instructions does Codex read?', options: ['instructions.docx', 'README.md only', 'AGENTS.md'], answer: 2, explain: 'From the root down to the current folder.' }
   ],
   project:

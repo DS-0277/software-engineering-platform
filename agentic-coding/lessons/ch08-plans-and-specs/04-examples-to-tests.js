@@ -81,8 +81,8 @@ test('0 is refused', () => {
   ],
   quiz: [
     { q: 'Which example finds the most mistakes?', options: ['An order on Wednesday at noon', 'An order at exactly 18:00 and one a minute later', 'An order for one loaf'], answer: 1, explain: 'Mistakes sit at the limit.' },
-    { q: 'Why have the tests written before the code?', options: ['The agent then has a target that it can check itself against', 'Tests are easier to write', 'Because the tests are faster'], answer: 0, explain: 'And you can tell from three lines whether it has understood you.' },
-    { q: '"It should load quickly." What do you do with that?', options: ['Test it as it stands', 'Cross it out', 'Turn it into a number: "under one second with 200 orders"'], answer: 2, explain: 'Without a number, there\'s nothing to compare.' }
+    { q: 'Why have the tests written before the code?', options: ['The agent then has a target that it can check itself against', 'Tests are easier to write as long as you don\'t know the code yet', 'Because the tests are faster'], answer: 0, explain: 'And you can tell from three lines whether it has understood you.' },
+    { q: '"It should load quickly." What do you do with that?', options: ['Test it as it stands', 'Cross it out, because a wish like that can\'t be tested by anybody', 'Turn it into a number: "under one second with 200 orders"'], answer: 2, explain: 'Without a number, there\'s nothing to compare.' }
   ],
   project:
   {

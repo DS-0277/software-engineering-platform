@@ -28,7 +28,7 @@ window.LESSONS.push({
       type: 'choice',
       options: [
       { text: 'Discuss each part individually', why: 'You\'d be sitting there until Saturday after next.' },
-      { text: 'It\'ll know what it\'s doing', why: 'It knows what\'s in many articles. It doesn\'t know your twelve stalls.' },
+      { text: 'Go along with it. It\'ll know what it\'s doing, because it has seen more projects than you have', why: 'It knows what\'s in many articles. It doesn\'t know your twelve stalls.' },
       { text: 'Show it docs/idea.md and ask: "What\'s the smallest thing that does this for a year?"', why: '200 orders a week. One server, one file.' }
     ],
       answer: 2
@@ -51,9 +51,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Which additional criterion for the stack comes from working with agents?', options: ['What\'s widespread and well documented, they know well', 'It has to be new', 'It has to begin with A'], answer: 0, explain: 'They have to guess with exotic things.' },
-    { q: 'What\'s a running skeleton?', options: ['A drawing of the architecture', 'The smallest version that runs, is checked, and is already online', 'The complete database'], answer: 1, explain: 'The floor on which everything else stands.' },
-    { q: 'Why publish on the first day already?', options: ['For the advertising', 'Because the agent wants it', 'So that publishing becomes something ordinary and not a great leap at the end'], answer: 2, explain: 'Every later change goes the same way.' }
+    { q: 'Which additional criterion for the stack comes from working with agents?', options: ['What\'s widespread and well documented, they know well', 'It has to be new, because the newest things are the fastest', 'It has to begin with A'], answer: 0, explain: 'They have to guess with exotic things.' },
+    { q: 'What\'s a running skeleton?', options: ['A drawing of the architecture that everybody in the team has agreed to', 'The smallest version that runs, is checked, and is already online', 'The complete database'], answer: 1, explain: 'The floor on which everything else stands.' },
+    { q: 'Why publish on the first day already?', options: ['For the advertising', 'The agent can only work with a project that has a public address and that it can open itself', 'So that publishing becomes something ordinary and not a great leap at the end'], answer: 2, explain: 'Every later change goes the same way.' }
   ],
   project:
   {

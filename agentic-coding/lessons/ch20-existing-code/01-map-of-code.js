@@ -51,7 +51,7 @@ run: function (b) {
   quiz: [
     { q: 'What\'s the most valuable question about unknown code?', options: ['"What does the program do?"', '"What\'s unclear or contradictory to you?"', '"How many lines does it have?"'], answer: 1, explain: 'That\'s where the traps are.' },
     { q: 'How do you check whether the map is right?', options: ['Follow one path yourself, and bet on what a change will do', 'Ask the agent whether it\'s right', 'It\'s right if it\'s long'], answer: 0, explain: 'A wrong map sounds just as convincing.' },
-    { q: 'The agent has understood the project in ten minutes. What about you?', options: ['So have I', 'I don\'t need to', 'I need the map and one path that I\'ve walked myself'], answer: 2, explain: 'You\'re responsible for the changes, after all.' }
+    { q: 'The agent has understood the project in ten minutes. What about you?', options: ['So have I', 'I don\'t need to. I can ask the agent again whenever something comes up', 'I need the map and one path that I\'ve walked myself'], answer: 2, explain: 'You\'re responsible for the changes, after all.' }
   ],
   project:
   {

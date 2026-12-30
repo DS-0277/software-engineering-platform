@@ -58,7 +58,7 @@ console.log(redact('18:02 order by ada@example.com, phone 0170 5550133, key mk_l
   ],
   quiz: [
     { q: 'A key was in a public commit for two minutes. What do you do first?', options: ['Delete the commit', 'Make the key invalid', 'Hope'], answer: 1, explain: 'Robots are faster than you.' },
-    { q: 'How can an agent deploy without knowing the key?', options: ['Not at all', 'It has to memorise it', 'It starts a command, and the key is in the environment of that command, on the server'], answer: 2, explain: 'Access to the effect, not to the key.' },
+    { q: 'How can an agent deploy without knowing the key?', options: ['Not at all', 'It has to memorise it once, and the tool deletes the key from the conversation after that', 'It starts a command, and the key is in the environment of that command, on the server'], answer: 2, explain: 'Access to the effect, not to the key.' },
     { q: 'What\'s a "small" key?', options: ['One that can do little and runs out soon', 'One with few characters', 'One for small projects'], answer: 0, explain: 'If it leaks, little is lost.' }
   ],
   project:

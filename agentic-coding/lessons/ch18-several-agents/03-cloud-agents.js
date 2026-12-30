@@ -38,9 +38,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What does a cloud agent usually fail at?', options: ['At programming', 'At the project not starting on an empty computer', 'At the weather'], answer: 1, explain: 'One command for setting up is worth its weight in gold.' },
-    { q: 'Which task do you keep on your own computer?', options: ['One where you want to look, talk and change your mind', 'One with a clear test', 'A boring one'], answer: 0, explain: 'What\'s unclear needs short distances.' },
-    { q: 'What\'s safer about the cloud?', options: ['Nothing', 'Everything', 'Damage stays on a throwaway machine, and it only gets the secrets that you store there'], answer: 2, explain: 'That doesn\'t replace a review of the result.' }
+    { q: 'What does a cloud agent usually fail at?', options: ['At programming, because only small models run there', 'At the project not starting on an empty computer', 'At the weather'], answer: 1, explain: 'One command for setting up is worth its weight in gold.' },
+    { q: 'Which task do you keep on your own computer?', options: ['One where you want to look, talk and change your mind', 'One with a clear test, because you can then watch it turn green', 'A boring one'], answer: 0, explain: 'What\'s unclear needs short distances.' },
+    { q: 'What\'s safer about the cloud?', options: ['Nothing', 'Everything: a cloud agent can\'t make mistakes that have consequences for you or your customers', 'Damage stays on a throwaway machine without your secrets'], answer: 2, explain: 'That doesn\'t replace a review of the result.' }
   ],
   project:
   {

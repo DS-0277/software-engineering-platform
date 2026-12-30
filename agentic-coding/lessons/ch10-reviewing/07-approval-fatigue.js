@@ -35,7 +35,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'Why does attention drop when an agent gets better?', options: ['Better agents write shorter code', 'The more often it was right, the less closely we look', 'It doesn\'t'], answer: 1, explain: 'With one mistake in a hundred, you\'ve fallen asleep by the time it comes.' },
-    { q: 'What helps most against it?', options: ['More discipline', 'More coffee', 'Having less to read: smaller changes, better checks, a limit for what\'s waiting'], answer: 2, explain: 'Discipline runs out at half past five.' },
+    { q: 'What helps most against it?', options: ['More discipline: read each line twice, and take a break only when all of it\'s done', 'More coffee', 'Having less to read: smaller changes, better checks, a limit for what\'s waiting'], answer: 2, explain: 'Discipline runs out at half past five.' },
     { q: '"LGTM" or "Checked: only the owner can cancel"? Why the second one?', options: ['To write it, you have to have looked', 'It\'s longer, so it\'s more polite', 'For the statistics'], answer: 0, explain: 'And the next person knows what has been checked.' }
   ],
   project:

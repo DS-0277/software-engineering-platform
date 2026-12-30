@@ -60,8 +60,8 @@ npm test`
   ],
   quiz: [
     { q: 'Why one command and not five?', options: ['So that nobody forgets one, and so that it means the same everywhere', 'Because five commands are too expensive', 'Because the server can only do one'], answer: 0, explain: '"Is it finished?" then has exactly one answer.' },
-    { q: 'A test fails about every tenth time, without a reason. What happens if you leave it?', options: ['Nothing', 'Everybody learns to ignore red, the agent too', 'It repairs itself'], answer: 1, explain: 'Repair it or throw it out. Red has to mean something.' },
-    { q: 'The whole check takes twelve minutes. What do you do?', options: ['Run it only on Fridays', 'Leave out the tests', 'A quick part for every change, the complete one on the server'], answer: 2, explain: 'What takes too long doesn\'t get run.' }
+    { q: 'A test fails about every tenth time, without a reason. What happens if you leave it?', options: ['Nothing', 'Everybody learns to ignore red, the agent too', 'It repairs itself as soon as enough other tests are added'], answer: 1, explain: 'Repair it or throw it out. Red has to mean something.' },
+    { q: 'The whole check takes twelve minutes. What do you do?', options: ['Run it only on Fridays', 'Leave out the slowest tests for good, since they rarely find anything', 'A quick part for every change, the complete one on the server'], answer: 2, explain: 'What takes too long doesn\'t get run.' }
   ],
   project:
   {

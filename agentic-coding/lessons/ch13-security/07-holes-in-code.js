@@ -50,9 +50,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Which hole is the most common and the most dangerous?', options: ['Missing access checks: whoever changes the number sees other people\'s things', 'Slow pages', 'Old colours'], answer: 0, explain: 'Number 1 at OWASP for years.' },
+    { q: 'Which hole is the most common and the most dangerous?', options: ['Missing access checks: whoever changes the number sees other people\'s things', 'Slow pages: whoever sends enough requests can bring the whole shop to a standstill', 'Old colours'], answer: 0, explain: 'Number 1 at OWASP for years.' },
     { q: 'Where can a price come from?', options: ['From the form, it\'s the most convenient', 'Only from your own database', 'From the web address'], answer: 1, explain: 'The browser belongs to the customer. They can send whatever they like.' },
-    { q: 'How do you make sure that Ben can\'t see Ada\'s order?', options: ['With a sentence in the brief', 'By hiding the link', 'With a test in which Ben asks for Ada\'s order and gets 404'], answer: 2, explain: 'The rule goes into the brief, the test proves it.' }
+    { q: 'How do you make sure that Ben can\'t see Ada\'s order?', options: ['With a sentence in the brief: "Make sure that nobody sees foreign orders"', 'By hiding the link', 'With a test in which Ben asks for Ada\'s order and gets 404'], answer: 2, explain: 'The rule goes into the brief, the test proves it.' }
   ],
   project:
   {

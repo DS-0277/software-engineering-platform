@@ -43,7 +43,7 @@ run: function (b) {
     }
   ],
   quiz: [
-    { q: 'Why does one example file help so much?', options: ['It saves the agent from thinking', 'It contains many decisions that you\'d otherwise have to write down', 'It\'s shorter than the brief'], answer: 1, explain: 'Names, order, errors, tests: all shown at once.' },
+    { q: 'Why does one example file help so much?', options: ['It saves the agent from thinking, so that it can simply copy the file and change its name', 'It contains many decisions that you\'d otherwise have to write down', 'It\'s shorter than the brief'], answer: 1, explain: 'Names, order, errors, tests: all shown at once.' },
     { q: 'What\'s the danger with examples?', options: ['Bad ones get imitated just as faithfully', 'Agents don\'t look at them', 'They\'re out of date after a day'], answer: 0, explain: 'So say which file isn\'t one.' },
     { q: '"Like cheese.js, but ..." Why the "but"?', options: ['To be polite', 'So that the sentence is longer', 'So that the agent doesn\'t copy what\'s different here'], answer: 2, explain: 'Otherwise the honey costs $6.50 a kilo.' }
   ],

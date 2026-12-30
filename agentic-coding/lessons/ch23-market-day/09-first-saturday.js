@@ -48,7 +48,7 @@ ends: [[function (m, f) { return f.help && f.paper && f.list && m.bugs === 0; },
   quiz: [
     { q: 'A fault turns up in the middle of operation. What comes first?', options: ['Help the people, then look for the cause', 'Have the agent rebuild everything', 'Switch it all off'], answer: 0, explain: 'A minute with the phone beats twenty minutes of code.' },
     { q: 'What do you change on a Saturday morning?', options: ['Everything that strikes you', 'Only what hurts, small, with a test and a way back', 'Nothing under any circumstances'], answer: 1, explain: 'The rest goes on Monday\'s list.' },
-    { q: 'What should be left behind from each fault?', options: ['A guilty person', 'A new tool', 'A test or a rule, so that it doesn\'t come back'], answer: 2, explain: 'That\'s how the frame grows.' }
+    { q: 'What should be left behind from each fault?', options: ['A list of who did what, so that it\'s clear who was guilty', 'A new tool', 'A test or a rule, so that it doesn\'t come back'], answer: 2, explain: 'That\'s how the frame grows.' }
   ],
   project:
   {

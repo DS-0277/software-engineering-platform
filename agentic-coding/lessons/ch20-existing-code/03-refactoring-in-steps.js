@@ -56,8 +56,8 @@ most: 3,
   ],
   quiz: [
     { q: 'What distinguishes refactoring from a change?', options: ['The behaviour stays exactly the same', 'It takes longer', 'It\'s done by an agent'], answer: 0, explain: 'Only the form gets better.' },
-    { q: 'During refactoring, a test had to be adapted. What does that mean?', options: ['That the test was old', 'Very probably, the behaviour has changed', 'Nothing'], answer: 1, explain: 'Look closely, unless it was only a name.' },
-    { q: 'Why "then stop" after one move?', options: ['To save tokens', 'So that the agent can rest', 'So that you can review a small, clear step before the next one comes'], answer: 2, explain: 'Otherwise, you get twelve moves in one lump.' }
+    { q: 'During refactoring, a test had to be adapted. What does that mean?', options: ['That the test was old and had to be replaced anyway', 'Very probably, the behaviour has changed', 'Nothing'], answer: 1, explain: 'Look closely, unless it was only a name.' },
+    { q: 'Why "then stop" after one move?', options: ['To save tokens', 'So that the agent forgets the last move before it begins with the next one', 'So that you can review a small, clear step before the next one comes'], answer: 2, explain: 'Otherwise, you get twelve moves in one lump.' }
   ],
   project:
   {

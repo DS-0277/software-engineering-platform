@@ -65,7 +65,7 @@ care: Never on Fridays after 15:00, because orders are closing then.`
   quiz: [
     { q: 'What\'s the most useful sentence in a skill\'s steps?', options: ['"Like src/pages/cheese.js"', '"Write good code"', '"Think step by step"'], answer: 0, explain: 'A place says more than ten rules.' },
     { q: 'A skill has grown to 900 lines. What do you do?', options: ['Leave it, more is better', 'Put the main steps in SKILL.md and the details into files that are read when needed', 'Split it into nine skills with the same name'], answer: 1, explain: 'Only what\'s needed should land on the shelf.' },
-    { q: 'What belongs at the end of nearly every skill?', options: ['A greeting', 'The author\'s name', 'A check: how do we both see that it worked?'], answer: 2, explain: 'As with every brief.' }
+    { q: 'What belongs at the end of nearly every skill?', options: ['A greeting', 'The author\'s name, the date and the version number', 'A check: how do we both see that it worked?'], answer: 2, explain: 'As with every brief.' }
   ],
   project:
   {
