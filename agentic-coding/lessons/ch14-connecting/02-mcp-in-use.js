@@ -14,7 +14,7 @@ window.LESSONS.push({
       heading: 'Adding one',
       html: `
 <ul><li><b>Local:</b> a program on your computer. <code>claude mcp add scales -- node tools/scales-server.js</code></li><li><b>Remote:</b> an address. <code>claude mcp add --transport http designs https://mcp.example.com</code>, and then you sign in through the browser</li><li><b>For whom?</b> Only for you, for this project (<code>.mcp.json</code>, in Git, for everybody), or for you everywhere</li></ul>
-<p><code>/mcp</code> shows what's connected. In Codex, it's <code>codex mcp add</code> or the <code>config.toml</code>; in Grok Build, the settings under MCP.</p>
+<p><code>/mcp</code> shows what's connected. In Codex, it's <code>codex mcp add</code> or the <code>config.toml</code>; in Grok Build <code>grok mcp add</code>.</p>
 `
     },
     {
@@ -50,8 +50,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What is MCP?', options: ['A model', 'An editor', 'An open standard for connecting tools to agents'], answer: 2, explain: 'One plug that fits all the big tools.' },
-    { q: 'Everybody in the team needs the server. Where does the configuration go?', options: ['Into the project\'s <code>.mcp.json</code>, in Git. Each person signs in themselves', 'Into everybody\'s own settings', 'Into a chat message with the key'], answer: 0, explain: 'The connection is shared, the sign-in isn\'t.' },
+    { q: 'What is MCP?', options: ['A model that was made for working with tools and files', 'An editor', 'An open standard for connecting tools to agents'], answer: 2, explain: 'One plug that fits all the big tools.' },
+    { q: 'Everybody in the team needs the server. Where does the configuration go?', options: ['Into the project\'s <code>.mcp.json</code>, in Git. Each person signs in themselves', 'Into everybody\'s own settings, copied by hand, so that each person has a file of their own', 'Into a chat message with the key'], answer: 0, explain: 'The connection is shared, the sign-in isn\'t.' },
     { q: 'You only want to have issues read. Which rights?', options: ['All of them, just in case', 'Only reading', 'Those of the administrator'], answer: 1, explain: 'The rest is only a danger, not a benefit.' }
   ],
   project:

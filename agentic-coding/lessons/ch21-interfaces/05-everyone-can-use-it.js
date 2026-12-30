@@ -59,9 +59,9 @@ console.log(field({ id: 'phone', label: 'Phone', hint: 'With the zero in front',
     }
   ],
   quiz: [
-    { q: 'Why <code>&lt;button&gt;</code> instead of a <code>&lt;div&gt;</code> with a click?', options: ['The keyboard and screen reader know it, without any extra work', 'It\'s prettier', 'It\'s shorter'], answer: 0, explain: 'A div only works with a mouse.' },
-    { q: 'How much does an automatic check find?', options: ['Everything', 'Around a third to a half. The rest needs a person', 'Nothing'], answer: 1, explain: 'But that part in seconds, for every change.' },
-    { q: 'An input has grey text in it: "Phone". Is that enough?', options: ['Yes', 'Only on Android', 'No. It vanishes when typing, and it isn\'t a label'], answer: 2, explain: '<code>&lt;label for="..."&gt;</code>.' }
+    { q: 'Why <code>&lt;button&gt;</code> instead of a <code>&lt;div&gt;</code> with a click?', options: ['The keyboard and screen reader know it, without any extra work', 'It looks prettier, and it has the right colour in every browser by itself', 'It\'s shorter'], answer: 0, explain: 'A div only works with a mouse.' },
+    { q: 'How much does an automatic check find?', options: ['Nearly everything, as long as the page has no pictures', 'Around a third to a half. The rest needs a person', 'Nothing'], answer: 1, explain: 'But that part in seconds, for every change.' },
+    { q: 'An input has grey text in it: "Phone". Is that enough?', options: ['Yes', 'Yes, except on older phones, where grey is hard to read', 'No. It vanishes when typing, and it isn\'t a label'], answer: 2, explain: '<code>&lt;label for="..."&gt;</code>.' }
   ],
   project:
   {

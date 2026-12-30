@@ -75,7 +75,7 @@ git merge rescue`
   quiz: [
     { q: 'All four commits are green. Why isn\'t that enough?', options: ['Green doesn\'t mean anything', 'One of them has made the test fit the fault', 'Because it was at night'], answer: 1, explain: 'Read what\'s changed in the tests first.' },
     { q: 'How do you take single commits from a branch?', options: ['With git cherry-pick, one at a time, testing each time', 'By merging everything and deleting afterwards', 'Copy and paste'], answer: 0, explain: 'The rest stays where it is.' },
-    { q: 'What belongs in the report?', options: ['Who\'s to blame', 'Nothing, it went well', 'What made it possible, and which lock prevents it from now on'], answer: 2, explain: 'The frame gets repaired, not a person.' }
+    { q: 'What belongs in the report?', options: ['Who was to blame, and what that person will have to do about it now', 'Nothing, it went well', 'What made it possible, and which lock prevents it from now on'], answer: 2, explain: 'The frame gets repaired, not a person.' }
   ],
   project:
   {

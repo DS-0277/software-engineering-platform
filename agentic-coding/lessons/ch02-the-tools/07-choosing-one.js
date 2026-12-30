@@ -48,9 +48,9 @@ why Permissions are set down in one file in the project, and it runs from script
     }
   ],
   quiz: [
-    { q: 'What comes first when choosing?', options: ['The newest benchmark', 'Crossing out what can\'t work, for example because code mustn\'t leave the house', 'The price of the biggest plan'], answer: 1, explain: 'Scores only help among those that are possible.' },
+    { q: 'What comes first when choosing?', options: ['The newest benchmark', 'Crossing out what can\'t work, for example because code mustn\'t leave the house', 'The price: whatever has the cheapest big plan is good enough to begin with, and the rest can wait'], answer: 1, explain: 'Scores only help among those that are possible.' },
     { q: 'How do you find out which of two tools suits you?', options: ['By trying both with your own tasks', 'By asking the tools', 'By counting stars'], answer: 0, explain: 'Your project isn\'t a benchmark.' },
-    { q: 'What belongs outside the tool?', options: ['Nothing', 'The invoices', 'Rules, checks and knowledge about the project'], answer: 2, explain: 'Then you can leave at any time.' }
+    { q: 'What belongs outside the tool?', options: ['Nothing', 'The invoices, the licence and the list of your sessions', 'Rules, checks and knowledge about the project'], answer: 2, explain: 'Then you can leave at any time.' }
   ],
   project:
   {

@@ -41,8 +41,8 @@ who: Written with an agent, read by me line by line.`
     }
   ],
   quiz: [
-    { q: 'What does a good description contain that\'s not in the diff?', options: ['A list of all changed files', 'The why, the proof, and the place that needs a closer look', 'The name of the model'], answer: 1, explain: 'The reviewer can see the what for themself.' },
-    { q: 'Who\'s responsible for a pull request that an agent has written?', options: ['The agent', 'The reviewer', 'The person who sends it'], answer: 2, explain: 'Only send what you\'ve read and can explain.' },
+    { q: 'What does a good description contain that\'s not in the diff?', options: ['A list of all the changed files, with the number of lines for each', 'The why, the proof, and the place that needs a closer look', 'The name of the model'], answer: 1, explain: 'The reviewer can see the what for themself.' },
+    { q: 'Who\'s responsible for a pull request that an agent has written?', options: ['The agent', 'The reviewer who approves it', 'The person who sends it'], answer: 2, explain: 'Only send what you\'ve read and can explain.' },
     { q: 'What\'s "made with an agent" good for as a label?', options: ['For measuring later, not as an excuse', 'So that it\'s reviewed less strictly', 'So that nobody has to read it'], answer: 0, explain: 'The same bar for everything.' }
   ],
   project:

@@ -37,7 +37,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'In which order do you check the possibilities?', options: ['From the most powerful to the lightest', 'From the lightest to the heaviest', 'At random'], answer: 1, explain: 'Every step up needs a reason.' },
-    { q: 'When does an MCP server of your own pay off?', options: ['For every question', 'Never', 'When several tools or teams need the same thing'], answer: 2, explain: 'For one person, a script is enough.' },
+    { q: 'When does an MCP server of your own pay off?', options: ['As soon as you\'ve asked the same question for the second time', 'Never', 'When several tools or teams need the same thing'], answer: 2, explain: 'For one person, a script is enough.' },
     { q: 'The agent needs a number from the wiki once. What do you do?', options: ['Copy it', 'Connect the wiki', 'Write a script'], answer: 0, explain: 'The lightest connection is none.' }
   ],
   project:

@@ -47,7 +47,7 @@ run: function (b) {
     }
   ],
   quiz: [
-    { q: 'What does an agent need to be able to check the look by itself?', options: ['A better model', 'A browser that it can operate, and something to compare with', 'A colour chart'], answer: 1, explain: 'Write, open, take a picture, compare, repair.' },
+    { q: 'What does an agent need to be able to check the look by itself?', options: ['A better model, one that was trained with a great many pretty pages', 'A browser that it can operate, and something to compare with', 'A colour chart'], answer: 1, explain: 'Write, open, take a picture, compare, repair.' },
     { q: '"Looks great!", says the agent about its own page. What do you ask for?', options: ['A list of the differences from the sketch', 'More praise', 'A second opinion from the same agent'], answer: 0, explain: 'A list can be checked, praise can\'t.' },
     { q: 'What do you keep looking at yourself?', options: ['Whether text runs out of its box', 'Whether the button is there', 'Whether it suits the project and feels right'], answer: 2, explain: 'The coarse things for the agent, the fine things for you.' }
   ],

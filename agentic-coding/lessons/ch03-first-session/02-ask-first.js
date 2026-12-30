@@ -48,8 +48,8 @@ run: function (b) {
     }
   ],
   quiz: [
-    { q: 'What do you gain from a question as the first message?', options: ['A map, and an impression of how well the agent finds its way here', 'Free tokens', 'Nothing, it\'s lost time'], answer: 0, explain: 'If the map is wrong, you want to know that before the first change.' },
-    { q: 'How do you check an explanation quickly?', options: ['By asking "Are you sure?"', 'By asking for file and function, and opening two or three of them', 'By reading it twice'], answer: 1, explain: '"Are you sure?" brings you a polite answer, not proof.' },
+    { q: 'What do you gain from a question as the first message?', options: ['A map, and an impression of how well the agent finds its way here', 'Free tokens', 'Nothing you can use yet, but the agent warms up and answers faster afterwards'], answer: 0, explain: 'If the map is wrong, you want to know that before the first change.' },
+    { q: 'How do you check an explanation quickly?', options: ['By asking "Are you sure?" and seeing whether it stays with its answer', 'By asking for file and function, and opening two or three of them', 'By reading it twice'], answer: 1, explain: '"Are you sure?" brings you a polite answer, not proof.' },
     { q: 'What does the word "typically" often tell you?', options: ['That the agent has measured something', 'That it\'s especially accurate', 'That it may be talking about projects in general, not about yours'], answer: 2, explain: 'Then ask for the place in the code.' }
   ],
   project:

@@ -43,9 +43,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Why a new session for the review?', options: ['Because the old one is tired', 'It\'s cheaper', 'The old one knows its reasons and finds itself convincing'], answer: 2, explain: 'Fresh eyes see what\'s there, not what was meant.' },
-    { q: 'Which request brings useful remarks?', options: ['"What could be improved?"', '"Find at most five deviations from the spec, each with an example that goes wrong"', '"Is that good?"'], answer: 1, explain: 'Whoever asks for improvements always gets some.' },
-    { q: 'The second agent finds nothing. Is the change good?', options: ['Not necessarily. It may have the same blind spots, and it doesn\'t know what the customer wants', 'Yes, two agents are enough', 'Yes, if it was a large model'], answer: 0, explain: 'It\'s a sieve before you, not instead of you.' }
+    { q: 'Why a new session for the review?', options: ['Because the old one is tired', 'It\'s cheaper, because a new session always takes the smaller model', 'The old one knows its reasons and finds itself convincing'], answer: 2, explain: 'Fresh eyes see what\'s there, not what was meant.' },
+    { q: 'Which request brings useful remarks?', options: ['"What could be improved here? Think of everything, from the names to the architecture"', '"Find at most five deviations from the spec, each with an example"', '"Is that good?"'], answer: 1, explain: 'Whoever asks for improvements always gets some.' },
+    { q: 'The second agent finds nothing. Is the change good?', options: ['Not necessarily. It may have the same blind spots, and it doesn\'t know what the customer wants', 'Yes, two agents are enough, because the second one would have found every mistake that the first one made', 'Yes, if it was a large model'], answer: 0, explain: 'It\'s a sieve before you, not instead of you.' }
   ],
   project:
   {

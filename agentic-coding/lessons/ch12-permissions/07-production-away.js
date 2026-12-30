@@ -28,7 +28,7 @@ window.LESSONS.push({
       options: [
       { text: 'A copy in which names, addresses and phone numbers have been replaced', why: 'The pattern of the orders stays, and nobody is in it.' },
       { text: 'Refuse, it has to manage without', why: 'Then you\'ll be looking for the bug by hand tonight.' },
-      { text: 'Give it the login, only for reading', why: 'Then 2,000 names and phone numbers are in the conversation.' }
+      { text: 'Give it the login, only for reading, and change the password again tomorrow', why: 'Then 2,000 names and phone numbers are in the conversation.' }
     ],
       answer: 0
     }
@@ -36,7 +36,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'What\'s the most important rule about production?', options: ['The agent should be careful there', 'The agent that builds doesn\'t have the key to it', 'Only large models may go there'], answer: 1, explain: 'Not "it shouldn\'t". It can\'t.' },
     { q: 'Something\'s on fire on Saturday morning. What\'s the first step?', options: ['Back to the last good version', 'Give the agent access, just this once', 'Have a repair written quickly'], answer: 0, explain: 'After that, there\'s time for the cause.' },
-    { q: 'The agent needs real data to find a bug. What does it get?', options: ['The live login', 'Nothing', 'A copy with names and addresses replaced'], answer: 2, explain: 'The pattern is enough. The people don\'t have to be in it.' }
+    { q: 'The agent needs real data to find a bug. What does it get?', options: ['The live login, but only for reading and only for an hour', 'Nothing', 'A copy with names and addresses replaced'], answer: 2, explain: 'The pattern is enough. The people don\'t have to be in it.' }
   ],
   project:
   {

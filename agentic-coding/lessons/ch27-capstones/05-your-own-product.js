@@ -41,7 +41,7 @@ date: On 24 January. If it isn't finished, I leave out the date column and it st
   ],
   quiz: [
     { q: 'How big should your first own product be?', options: ['As big as possible, agents are fast', 'So small that somebody uses it within two weeks', 'As big as Market Day'], answer: 1, explain: 'Fast building doesn\'t make deciding any faster.' },
-    { q: 'Why for somebody else and not just for you?', options: ['Somebody else does things that you\'d never have thought of', 'Because it\'s nicer', 'Because of the money'], answer: 0, explain: 'The first sentence of a real person changes the plan.' },
+    { q: 'Why for somebody else and not just for you?', options: ['Somebody else does things that you\'d never have thought of', 'Because it\'s nicer', 'Because of the money: only strangers pay for something like this'], answer: 0, explain: 'The first sentence of a real person changes the plan.' },
     { q: 'When do you fill in the workbook?', options: ['At the very end, from memory', 'Never', 'Along the way, while you still know why'], answer: 2, explain: 'After two weeks, you\'ll only remember that it was difficult.' }
   ],
   project:

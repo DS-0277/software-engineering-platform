@@ -56,8 +56,8 @@ git commit -m "Say why the pause is needed"`
   ],
   quiz: [
     { q: 'An agent wants to remove a "useless" pause. What do you do first?', options: ['Let it', 'Forbid it for all time', 'Look into the history for why it\'s there'], answer: 2, explain: 'First understand the fence, then decide.' },
-    { q: 'The search in the code finds no use. May it go?', options: ['Not yet: it could be used from the outside. Watch it quietly for a while', 'Yes, at once', 'Never'], answer: 0, explain: 'A log line and a month of patience.' },
-    { q: 'Something odd has to stay. What does it get?', options: ['Nothing', 'A comment with the reason, so that the next one doesn\'t have to ask', 'A new name'], answer: 1, explain: 'The sign on the fence.' }
+    { q: 'The search in the code finds no use. May it go?', options: ['Not yet: it could be used from the outside. Watch it quietly for a while', 'Yes, at once: what isn\'t found in the code isn\'t used, and the tests would show it', 'Never'], answer: 0, explain: 'A log line and a month of patience.' },
+    { q: 'Something odd has to stay. What does it get?', options: ['Nothing', 'A comment with the reason, so that the next one doesn\'t have to ask', 'A new name with "old" in it, so that everybody leaves it alone from now on'], answer: 1, explain: 'The sign on the fence.' }
   ],
   project:
   {

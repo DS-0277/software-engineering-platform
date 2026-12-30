@@ -50,9 +50,9 @@ run: function (b) {
     }
   ],
   quiz: [
-    { q: 'When does a mistake deserve a line in the instructions?', options: ['After the first time', 'When it happens again, and no check could catch it', 'Never'], answer: 1, explain: 'Otherwise the file fills up with one-off cases.' },
-    { q: 'Why test the new line in a new session?', options: ['In the old one, the agent knows it from the conversation anyway', 'Because the old one is full', 'It\'s faster'], answer: 0, explain: 'You want to know whether the line works, not your explanation.' },
-    { q: 'What\'s better than a line, if it\'s possible?', options: ['Two lines', 'A line in red', 'A check that notices the mistake'], answer: 2, explain: 'A line gets read. A check gets run.' }
+    { q: 'When does a mistake deserve a line in the instructions?', options: ['After the first time, so that it can\'t happen a second time', 'When it happens again, and no check could catch it', 'Never'], answer: 1, explain: 'Otherwise the file fills up with one-off cases.' },
+    { q: 'Why test the new line in a new session?', options: ['In the old one, the agent knows it from the conversation anyway', 'The old one is full, and a full session can\'t read any files any more', 'It\'s faster'], answer: 0, explain: 'You want to know whether the line works, not your explanation.' },
+    { q: 'What\'s better than a line, if it\'s possible?', options: ['Two lines', 'A line in red, with three exclamation marks', 'A check that notices the mistake'], answer: 2, explain: 'A line gets read. A check gets run.' }
   ],
   project:
   {

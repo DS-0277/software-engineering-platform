@@ -35,7 +35,7 @@ window.LESSONS.push({
       options: [
       { text: 'Accept edits, I can undo it later', why: 'You could. But then you\'d be reading code instead of five sentences.' },
       { text: 'Skip all questions, it\'s faster', why: 'That\'s for machines that you\'d throw away.' },
-      { text: 'Auto, it notices bad ideas', why: 'It stops <i>dangerous</i> actions. A plan that builds the wrong thing isn\'t dangerous, just wrong.' },
+      { text: 'Auto: it notices bad ideas and stops before they do any harm', why: 'It stops <i>dangerous</i> actions. A plan that builds the wrong thing isn\'t dangerous, just wrong.' },
       { text: 'Plan: it reads and proposes, and no file is touched', why: 'Then you read the plan, correct it, and only then let it go.' }
     ],
       answer: 3
@@ -43,8 +43,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'How do you change the mode in Claude Code while you work?', options: ['With Shift+Tab', 'By installing it again', 'In the browser\'s settings'], answer: 0, explain: 'The current mode is shown near the input.' },
-    { q: 'What does auto mode do?', options: ['It always says yes', 'A second model looks at actions and stops the risky ones', 'It writes automatic tests'], answer: 1, explain: 'That lowers the risk. It doesn\'t replace limits (Chapter 12).' },
-    { q: 'Where do the project\'s permissions and hooks live?', options: ['In README.md', 'In the model', 'In .claude/settings.json'], answer: 2, explain: 'A file in the project, so the whole team shares it.' }
+    { q: 'What does auto mode do?', options: ['It says yes to everything that you\'ve allowed at some time', 'A second model looks at actions and stops the risky ones', 'It writes automatic tests'], answer: 1, explain: 'That lowers the risk. It doesn\'t replace limits (Chapter 12).' },
+    { q: 'Where do the project\'s permissions and hooks live?', options: ['In README.md, below the heading "Agents"', 'In the model', 'In .claude/settings.json'], answer: 2, explain: 'A file in the project, so the whole team shares it.' }
   ],
   project:
   {

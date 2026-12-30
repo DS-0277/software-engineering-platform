@@ -42,7 +42,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What\'s the main reason for a subagent?', options: ['The main agent\'s desk stays clear', 'It\'s cleverer', 'It\'s cheaper'], answer: 0, explain: 'It reads a lot and reports little.' },
+    { q: 'What\'s the main reason for a subagent?', options: ['The main agent\'s desk stays clear', 'It\'s cleverer, because it only has one task', 'It\'s cheaper'], answer: 0, explain: 'It reads a lot and reports little.' },
     { q: 'What does a helper know about your conversation?', options: ['Everything', 'Nothing, except what\'s in its brief', 'The last ten messages'], answer: 1, explain: 'Whatever it should know has to be in there.' },
     { q: 'What do you see of a helper\'s work?', options: ['Every file that it\'s read, always', 'Nothing', 'Its report'], answer: 2, explain: 'That\'s why it\'s important what you ask it to report.' }
   ],

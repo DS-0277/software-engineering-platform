@@ -48,7 +48,7 @@ line: Lines of code. We wrote many of them, but nobody has any use for that numb
   ],
   quiz: [
     { q: '"87% of our code comes from AI." What does that say about the benefit?', options: ['Nothing', 'That the team\'s 87% faster', 'That 13% are bad'], answer: 0, explain: 'It\'s an amount, not an outcome.' },
-    { q: 'Why report numbers in pairs?', options: ['It looks fuller', 'One holds the other in check, for example speed and quality', 'Because it\'s the law'], answer: 1, explain: 'One alone can be cheated.' },
+    { q: 'Why report numbers in pairs?', options: ['It looks fuller', 'One holds the other in check, for example speed and quality', 'Two numbers look more serious, and nobody asks any questions then'], answer: 1, explain: 'One alone can be cheated.' },
     { q: 'Whom do you measure?', options: ['Each person, with a table', 'Only the best', 'The team, never the individual people'], answer: 2, explain: 'Otherwise, the numbers will be pretty and wrong.' }
   ],
   project:

@@ -60,9 +60,9 @@ git commit -m "Merge discount, with the new name unitPrice"`
     }
   ],
   quiz: [
-    { q: 'Three branches are green, each on its own. Are they green together?', options: ['Yes, of course', 'That\'s only known after merging and testing', 'Only on Saturdays'], answer: 1, explain: 'The dangerous conflicts are the silent ones.' },
-    { q: 'In which order do you merge?', options: ['The largest first', 'All at the same time', 'The small and safe ones first, the large one last'], answer: 2, explain: 'It then adapts itself to the rest.' },
-    { q: 'What\'s a silent conflict?', options: ['Git merges without a complaint, but the parts no longer fit together', 'A conflict at night', 'A conflict that Git has solved'], answer: 0, explain: 'That\'s what the test after each merge is for.' }
+    { q: 'Three branches are green, each on its own. Are they green together?', options: ['Yes, because each one of them has been tested by itself', 'That\'s only known after merging and testing', 'Only on Saturdays'], answer: 1, explain: 'The dangerous conflicts are the silent ones.' },
+    { q: 'In which order do you merge?', options: ['The largest first, because it took the most work to build', 'All at the same time', 'The small and safe ones first, the large one last'], answer: 2, explain: 'It then adapts itself to the rest.' },
+    { q: 'What\'s a silent conflict?', options: ['Git merges without a complaint, but the parts no longer fit together', 'A conflict at night', 'A conflict that Git has solved by itself, by taking the newer of the two versions'], answer: 0, explain: 'That\'s what the test after each merge is for.' }
   ],
   project:
   {

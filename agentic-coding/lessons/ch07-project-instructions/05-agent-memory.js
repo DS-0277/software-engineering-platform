@@ -45,7 +45,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'Where should something go that everybody in the team has to know?', options: ['In your tool\'s memory', 'In the project\'s instructions, in Git', 'In a chat'], answer: 1, explain: 'The notebook is only on your computer.' },
     { q: 'The tool noted: "User doesn\'t want tests." You\'d only said "later" once. What do you do?', options: ['Delete the note', 'Leave it, it\'ll sort itself out', 'Never use tests again'], answer: 0, explain: 'Otherwise, tests will be missing in every session from now on.' },
-    { q: 'What\'s special about notes that a tool makes by itself?', options: ['They\'re always right', 'They\'re only for show', 'They have an effect on every later session without anybody having decided it'], answer: 2, explain: 'That\'s why you look inside now and then.' }
+    { q: 'What\'s special about notes that a tool makes by itself?', options: ['They\'re always right, since the tool only writes down what it has checked in the code', 'They\'re only for show', 'They have an effect on every later session without anybody having decided it'], answer: 2, explain: 'That\'s why you look inside now and then.' }
   ],
   project:
   {

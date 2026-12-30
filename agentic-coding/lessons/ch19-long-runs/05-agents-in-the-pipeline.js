@@ -52,9 +52,9 @@ jobs:
     }
   ],
   quiz: [
-    { q: 'May a review by an agent be a required check?', options: ['Yes, that\'s the safest thing', 'Better not. It varies. The tests are the gate, the agent makes remarks', 'Only on Mondays'], answer: 1, explain: 'A gate has to give the same answer each time.' },
-    { q: 'What\'s dangerous about an agent that reads issues by strangers?', options: ['The text can contain instructions, and it could follow them', 'It could get bored', 'Issues are often long'], answer: 0, explain: 'No secrets and no write access for it.' },
-    { q: 'How do you keep the costs in check?', options: ['With shorter variable names', 'Not at all', 'Only with certain triggers and folders, and with a time limit'], answer: 2, explain: '200 reviews a month add up.' }
+    { q: 'May a review by an agent be a required check?', options: ['Yes, that\'s the safest thing, because an agent never overlooks what people overlook', 'Better not. It varies. The tests are the gate, the agent makes remarks', 'Only on Mondays'], answer: 1, explain: 'A gate has to give the same answer each time.' },
+    { q: 'What\'s dangerous about an agent that reads issues by strangers?', options: ['The text can contain instructions, and it could follow them', 'It could get bored', 'Issues are often long, so the shelf is full before it gets to the code'], answer: 0, explain: 'No secrets and no write access for it.' },
+    { q: 'How do you keep the costs in check?', options: ['With shorter variable names, fewer comments and smaller files in the project', 'Not at all', 'Only with certain triggers and folders, and with a time limit'], answer: 2, explain: '200 reviews a month add up.' }
   ],
   project:
   {

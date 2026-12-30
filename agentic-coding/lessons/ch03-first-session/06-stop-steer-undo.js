@@ -52,16 +52,16 @@ no
       type: 'choice',
       options: [
       { text: 'Go back to before the first attempt, and put what you\'ve learned into the brief', why: 'Then the agent sees one good brief instead of three bad roads.' },
-      { text: 'Let it carry on, it\'ll notice in the end', why: 'Without a check, it has nothing to notice it with.' },
+      { text: 'Let it carry on, it has all the attempts in front of it and will notice in the end', why: 'Without a check, it has nothing to notice it with.' },
       { text: 'Correct it a third time, and more loudly', why: 'It reads all the wrong attempts again each time. Volume doesn\'t remove them.' }
     ],
       answer: 0
     }
   ],
   quiz: [
-    { q: 'When is the best time to stop a wrong turn?', options: ['As soon as you see the direction is wrong', 'After it has finished', 'At the end of the day'], answer: 0, explain: 'Every further step makes more to throw away.' },
-    { q: 'What makes a good steering sentence?', options: ['"Wrong!"', 'It says what is wrong and what is right instead', 'It\'s as long as possible'], answer: 1, explain: 'A bare no leaves the agent guessing again.' },
-    { q: 'Why is going back often better than correcting?', options: ['It\'s prettier', 'It costs nothing', 'The failed attempts vanish from the conversation and don\'t mislead it any more'], answer: 2, explain: 'What\'s in the conversation gets read again at every step.' }
+    { q: 'When is the best time to stop a wrong turn?', options: ['As soon as you see the direction is wrong', 'After it has finished, so that you see the whole result', 'At the end of the day'], answer: 0, explain: 'Every further step makes more to throw away.' },
+    { q: 'What makes a good steering sentence?', options: ['"Wrong!"', 'It says what is wrong and what is right instead', 'It\'s as long as possible and repeats the whole first brief'], answer: 1, explain: 'A bare no leaves the agent guessing again.' },
+    { q: 'Why is going back often better than correcting?', options: ['It\'s prettier', 'It costs nothing, because the tool gives you back the tokens of the steps that you\'ve undone', 'The failed attempts vanish from the conversation and don\'t mislead it any more'], answer: 2, explain: 'What\'s in the conversation gets read again at every step.' }
   ],
   project:
   {

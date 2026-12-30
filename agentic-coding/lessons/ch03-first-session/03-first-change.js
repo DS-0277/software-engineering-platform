@@ -46,7 +46,7 @@ run: function (b, s) {
   ],
   quiz: [
     { q: 'What makes a good first task?', options: ['One place, one result, one check', 'It should be as big as possible, to save time', 'It should be a riddle'], answer: 0, explain: 'You\'re learning to read what the agent does.' },
-    { q: 'What does "clean up a bit" do?', options: ['Exactly one small thing', 'It opens the door for changes in many files that you\'ll have to read', 'Nothing'], answer: 1, explain: '"A bit" has no limits.' },
+    { q: 'What does "clean up a bit" do?', options: ['Exactly one small thing, because the agent always chooses the most careful reading', 'It opens the door for changes in many files that you\'ll have to read', 'Nothing'], answer: 1, explain: '"A bit" has no limits.' },
     { q: 'Which half-sentence keeps a change small?', options: ['"... as quickly as possible"', '"... please"', '"... and nothing else"'], answer: 2, explain: 'Then the change is as small as the wish.' }
   ],
   project:

@@ -37,7 +37,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Why is an invented package name dangerous?', options: ['It causes an error message', 'Somebody may have registered this very name, with hostile content', 'It costs money'], answer: 1, explain: 'Models like to invent the same names again and again.' },
+    { q: 'Why is an invented package name dangerous?', options: ['It causes an error message, and the agent then tries out ten other names', 'Somebody may have registered this very name, with hostile content', 'It costs money'], answer: 1, explain: 'Models like to invent the same names again and again.' },
     { q: 'When can a hostile package strike?', options: ['Only when you call a function in it', 'Only on a server', 'Already while it\'s being installed'], answer: 2, explain: 'That\'s why --ignore-scripts helps.' },
     { q: 'What\'s the best question about a new package?', options: ['Do we need it at all?', 'Which version is the newest?', 'Does it have a nice logo?'], answer: 0, explain: 'The safest package is the one that isn\'t there.' }
   ],

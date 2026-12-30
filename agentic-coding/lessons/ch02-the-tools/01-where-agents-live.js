@@ -39,7 +39,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What\'s the most important difference between the places?', options: ['The colour of the window', 'Where the work runs, and what the agent can reach there', 'How many languages it knows'], answer: 1, explain: 'On your computer, it can reach what you can reach.' },
+    { q: 'What\'s the most important difference between the places?', options: ['The colour of the window', 'Where the work runs, and what the agent can reach there', 'How many programming languages the agent knows in each of them'], answer: 1, explain: 'On your computer, it can reach what you can reach.' },
     { q: 'What does a cloud agent usually not know?', options: ['Your unsaved changes and local settings', 'The programming language', 'The code in the repository'], answer: 0, explain: 'It starts from a fresh copy.' },
     { q: 'When is the terminal the natural place?', options: ['For drawing pages', 'For comparing pictures', 'On servers and in scripts'], answer: 2, explain: 'There, a command is all you need.' }
   ],

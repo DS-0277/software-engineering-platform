@@ -52,7 +52,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What does work look like that suits a helper?', options: ['Small in, small out', 'A lot to read, little to report', 'Closely woven with everything'], answer: 1, explain: 'Like a funnel.' },
-    { q: 'Two helpers build the page and server of the same function without an agreement. What happens?', options: ['Each makes its own assumptions, and it doesn\'t fit together', 'It\'s twice as fast', 'They talk it over'], answer: 0, explain: 'They can\'t see each other.' },
+    { q: 'Two helpers build the page and server of the same function without an agreement. What happens?', options: ['Each makes its own assumptions, and it doesn\'t fit together', 'It\'s twice as fast', 'They talk it over by themselves while working, and agree on a form'], answer: 0, explain: 'They can\'t see each other.' },
     { q: '"Reading in parallel yes, ..." How does it go on?', options: ['"... reading aloud no"', '"... deciding in parallel no"', '"... sleeping in parallel also"'], answer: 1, explain: 'One head for what has to fit together.' }
   ],
   project:

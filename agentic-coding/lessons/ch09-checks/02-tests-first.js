@@ -49,8 +49,8 @@ run: function (b) {
   ],
   quiz: [
     { q: 'Why should the new test be red first?', options: ['A test that\'s green without any code tests nothing', 'Because red is the starting colour', 'So that the agent makes an effort'], answer: 0, explain: 'You\'ve then seen that it can fail.' },
-    { q: 'What do you commit between the tests and the code?', options: ['Nothing', 'Everything at the end', 'The tests, so that a later change to them is noticed'], answer: 2, explain: 'The target is fixed before anybody shoots.' },
-    { q: 'When does "tests first" suit less well?', options: ['With discounts', 'When you\'re still trying out what a page could look like', 'With repairs'], answer: 1, explain: 'There, you don\'t know the answer beforehand.' }
+    { q: 'What do you commit between the tests and the code?', options: ['Nothing', 'Everything together at the end, so that there\'s only one commit', 'The tests, so that a later change to them is noticed'], answer: 2, explain: 'The target is fixed before anybody shoots.' },
+    { q: 'When does "tests first" suit less well?', options: ['With discounts', 'When you\'re still trying out what a page could look like', 'With repairs, because the fault is already there before the test'], answer: 1, explain: 'There, you don\'t know the answer beforehand.' }
   ],
   project:
   {

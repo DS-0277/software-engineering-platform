@@ -37,7 +37,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'A rule changes. What do you change first?', options: ['The spec, then the test, then the code', 'The code, the rest can follow', 'Nothing, the spec is finished'], answer: 0, explain: 'Otherwise the next session will "repair" your change away.' },
-    { q: 'The code and the spec contradict each other. Who\'s right?', options: ['Always the spec', 'Always the code', 'Neither automatically. Ask the person who decides'], answer: 2, explain: 'Then correct the wrong one, and add the missing test.' },
+    { q: 'The code and the spec contradict each other. Who\'s right?', options: ['Always the spec, because it was there first and was agreed', 'Always the code', 'Neither automatically. Ask the person who decides'], answer: 2, explain: 'Then correct the wrong one, and add the missing test.' },
     { q: 'Does every change have to go through the page?', options: ['Yes, without exception', 'No, only those that change a rule', 'Only on Mondays'], answer: 1, explain: 'A colour isn\'t a rule.' }
   ],
   project:

@@ -49,8 +49,8 @@ run: function (b) {
     }
   ],
   quiz: [
-    { q: 'What does the agent do first with a bug?', options: ['Repair what looks suspicious', 'Make it happen, collect causes, and check them with observations', 'Start again from the beginning'], answer: 1, explain: 'A repair without a cause makes a second bug.' },
-    { q: 'Why three possible causes?', options: ['With only one idea, you look for confirmation. With three, you compare', 'Three is a lucky number', 'So that the answer is longer'], answer: 0, explain: 'And an observation then decides, not a feeling.' },
+    { q: 'What does the agent do first with a bug?', options: ['Repair what looks suspicious, and wait to see whether anybody reports it again', 'Make it happen, collect causes, and check them with observations', 'Start again from the beginning'], answer: 1, explain: 'A repair without a cause makes a second bug.' },
+    { q: 'Why three possible causes?', options: ['With only one idea, you look for confirmation. With three, you compare', 'Three is a lucky number', 'With three, the answer gets longer, and the agent has more to choose from later'], answer: 0, explain: 'And an observation then decides, not a feeling.' },
     { q: 'After the repair: what do you still ask?', options: ['Nothing', 'Whether it\'s now faster', 'Whether the same mistake exists elsewhere'], answer: 2, explain: 'Bugs have relatives.' }
   ],
   project:

@@ -53,9 +53,9 @@ if (/\\bdrop\\s+table\\b/i.test(command)) {
     }
   ],
   quiz: [
-    { q: 'When is a guard better than a line in <code>deny</code>?', options: ['When it depends on the contents, for example DELETE with or without WHERE', 'Always', 'Never'], answer: 0, explain: 'deny compares text, a guard can think.' },
-    { q: 'What belongs in the message when something\'s stopped?', options: ['"Error 2"', 'The reason, and how to do it instead', 'Nothing'], answer: 1, explain: 'The agent reads it and does it differently.' },
-    { q: 'Is a guard for commands a complete protection?', options: ['Yes', 'Only with exit code 1', 'No. There\'s always a way to write the same thing differently. What must never happen belongs in rights and sandboxes'], answer: 2, explain: 'It\'s one layer, not the wall.' }
+    { q: 'When is a guard better than a line in <code>deny</code>?', options: ['When it depends on the contents, for example DELETE with or without WHERE', 'Always: a line in deny only works as long as the session is still short and nobody has cleared it', 'Never'], answer: 0, explain: 'deny compares text, a guard can think.' },
+    { q: 'What belongs in the message when something\'s stopped?', options: ['The number of the error, and the time of day', 'The reason, and how to do it instead', 'Nothing'], answer: 1, explain: 'The agent reads it and does it differently.' },
+    { q: 'Is a guard for commands a complete protection?', options: ['Yes, as long as the list of forbidden words is long enough and somebody adds to it once a month', 'Only with exit code 1', 'No. There\'s always a way to write the same thing differently'], answer: 2, explain: 'It\'s one layer, not the wall.' }
   ],
   project:
   {

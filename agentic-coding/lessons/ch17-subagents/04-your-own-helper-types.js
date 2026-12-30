@@ -64,8 +64,8 @@ back: At most five findings with file and line, each with an example: input, exp
     }
   ],
   quiz: [
-    { q: 'Why does a reviewer only get tools for reading?', options: ['So that its role is clear: it reports, and doesn\'t repair on the side', 'Because it\'s cheaper', 'Because writing is broken'], answer: 0, explain: 'Whoever repairs begins to defend.' },
-    { q: 'What does "You are a world-famous expert" bring?', options: ['Twice as many findings', 'Hardly anything. The questions it asks are what matters', 'Better manners'], answer: 1, explain: 'Concrete questions from real mistakes.' },
+    { q: 'Why does a reviewer only get tools for reading?', options: ['So that its role is clear: it reports, and doesn\'t repair on the side', 'Because reading is cheaper, and a reviewer has to look at a great many files each day', 'Because writing is broken'], answer: 0, explain: 'Whoever repairs begins to defend.' },
+    { q: 'What does "You are a world-famous expert" bring?', options: ['Twice as many findings, because the model then tries harder', 'Hardly anything. The questions it asks are what matters', 'Better manners'], answer: 1, explain: 'Concrete questions from real mistakes.' },
     { q: 'Which model for a helper that only searches for places?', options: ['The largest one, always', 'None', 'A small, fast one'], answer: 2, explain: 'For reviewing, on the other hand, the best is just good enough.' }
   ],
   project:

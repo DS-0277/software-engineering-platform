@@ -27,7 +27,7 @@ window.LESSONS.push({
       kind: 'scenario',
       type: 'choice',
       options: [
-      { text: 'On your computer, and you stay awake', why: 'Then you could answer the questions as well.' },
+      { text: 'On your computer, but you stay awake and look at the screen every ten minutes', why: 'Then you could answer the questions as well.' },
       { text: 'In a container or a cloud machine, with a clone of the project and without keys', why: 'In the morning, there\'s a branch or nothing. Both are fine.' },
       { text: 'On your computer, with "bypass"', why: 'One misunderstanding, and it\'s not only the project.' }
     ],
@@ -35,8 +35,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'When is "bypass" acceptable?', options: ['In a room without secrets that you can throw away', 'When you\'re in a hurry', 'When the task is small'], answer: 0, explain: 'There, the worst case is boring.' },
-    { q: 'You hang your home folder into the container. What do you gain?', options: ['Convenience and safety', 'Almost nothing. Now the container can reach everything again', 'A faster agent'], answer: 1, explain: 'A room is only as harmless as what\'s in it.' },
+    { q: 'When is "bypass" acceptable?', options: ['In a room without secrets that you can throw away', 'When you\'re in a hurry and have made a backup this week', 'When the task is small'], answer: 0, explain: 'There, the worst case is boring.' },
+    { q: 'You hang your home folder into the container. What do you gain?', options: ['Convenience and safety: your files are there, and nothing can happen to them', 'Almost nothing. Now the container can reach everything again', 'A faster agent'], answer: 1, explain: 'A room is only as harmless as what\'s in it.' },
     { q: 'In what form does the result come out of the room?', options: ['As a finished change on main', 'As a promise', 'As a branch that gets reviewed'], answer: 2, explain: 'Freedom inside, a check at the door.' }
   ],
   project:

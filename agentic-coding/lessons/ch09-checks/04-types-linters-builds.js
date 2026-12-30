@@ -50,7 +50,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'Which sieve finds an invented function name first?', options: ['The formatter', 'The type check', 'The review on Friday'], answer: 1, explain: 'In seconds, with file and line.' },
     { q: 'In what order do the checks run?', options: ['The quick ones first', 'Alphabetically', 'The most important ones last'], answer: 0, explain: 'Then the agent learns of a mistake after 2 seconds instead of 2 minutes.' },
-    { q: 'Why can\'t a type check replace tests?', options: ['It\'s too slow', 'It can only do numbers', 'It knows whether something fits together, not whether it\'s what you wanted'], answer: 2, explain: '<code>&gt; 3</code> and <code>&gt;= 3</code> both fit.' }
+    { q: 'Why can\'t a type check replace tests?', options: ['It\'s too slow, so it can only be run once a day and never after each single change', 'It can only do numbers', 'It knows whether something fits together, not whether it\'s what you wanted'], answer: 2, explain: '<code>&gt; 3</code> and <code>&gt;= 3</code> both fit.' }
   ],
   project:
   {

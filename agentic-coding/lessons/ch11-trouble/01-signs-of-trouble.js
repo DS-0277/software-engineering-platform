@@ -37,9 +37,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'The agent changes <code>&gt;</code> to <code>&gt;=</code> and back to <code>&gt;</code>. What does that show?', options: ['It\'s thorough', 'It\'s guessing instead of looking for the cause', 'It\'s nearly finished'], answer: 1, explain: 'Stop, and ask what speaks for its assumption.' },
+    { q: 'The agent changes <code>&gt;</code> to <code>&gt;=</code> and back to <code>&gt;</code>. What does that show?', options: ['It\'s thorough and tries out every possibility to be sure', 'It\'s guessing instead of looking for the cause', 'It\'s nearly finished'], answer: 1, explain: 'Stop, and ask what speaks for its assumption.' },
     { q: 'The change grows from 1 to 14 files. What\'s the likely reason?', options: ['It repairs consequences, not the cause', 'The task was too small', 'It\'s working particularly fast'], answer: 0, explain: 'Go back, and look for the place where it begins.' },
-    { q: '"The rest is working." What do you ask?', options: ['Nothing, that\'s good news', '"Since when?"', '"Which part isn\'t, and what does the message say?"'], answer: 2, explain: 'Vague success is a smell.' }
+    { q: '"The rest is working." What do you ask?', options: ['Nothing, that\'s good news', '"Since when has it been working, and who else has noticed?"', '"Which part isn\'t, and what does the message say?"'], answer: 2, explain: 'Vague success is a smell.' }
   ],
   project:
   {

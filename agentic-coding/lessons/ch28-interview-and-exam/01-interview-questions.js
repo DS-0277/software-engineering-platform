@@ -54,7 +54,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What\'s in a good answer on working with agents?', options: ['A real situation, what you did, and a limit', 'A list of all the tools', 'A percentage that impresses'], answer: 0, explain: 'Experience, not advertising.' },
-    { q: '"Tell me about a time when the agent got it wrong." What do you do?', options: ['Say that\'s never happened to you', 'Blame the model', 'Tell a real case, how you noticed it, and what\'s prevented it since'], answer: 2, explain: 'Whoever\'s never found a mistake hasn\'t looked.' },
+    { q: '"Tell me about a time when the agent got it wrong." What do you do?', options: ['Say that it\'s never happened to you, because you always write very exact briefs', 'Blame the model', 'Tell a real case, how you noticed it, and what\'s prevented it since'], answer: 2, explain: 'Whoever\'s never found a mistake hasn\'t looked.' },
     { q: 'How long should an answer be?', options: ['Under a minute, then stop', 'At least five minutes', 'One word'], answer: 0, explain: 'They\'ll ask further.' }
   ],
   project:

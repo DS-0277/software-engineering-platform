@@ -39,7 +39,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'When can you do without a plan?', options: ['When the change can be described in one sentence and is easy to undo', 'Never', 'When you\'re in a hurry'], answer: 0, explain: 'Being in a hurry is a reason <i>for</i> a plan.' },
+    { q: 'When can you do without a plan?', options: ['When the change can be described in one sentence and is easy to undo', 'Never', 'When you\'re in a hurry, because a plan always costs more time than it saves'], answer: 0, explain: 'Being in a hurry is a reason <i>for</i> a plan.' },
     { q: 'What does the agent do in plan mode?', options: ['It works more slowly', 'It reads and suggests, but doesn\'t change any files', 'It writes the code into a second folder'], answer: 1, explain: 'That way, you can correct before anything exists.' },
     { q: 'Why is correcting a plan so cheap?', options: ['Plans are always right', 'The tokens cost nothing', 'Nothing has been built on it yet'], answer: 2, explain: 'One sentence instead of an afternoon.' }
   ],

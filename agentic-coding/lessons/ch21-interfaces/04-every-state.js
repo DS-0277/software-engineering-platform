@@ -60,9 +60,9 @@ console.log(stallList({ products: [{ name: 'Rye loaf', left: 3 }] }));`
     }
   ],
   quiz: [
-    { q: 'Which state do agents usually build without being asked?', options: ['Empty', 'The sunny day: everything\'s there, everything\'s short, everything\'s loaded', 'Error'], answer: 1, explain: 'The others have to be ordered.' },
-    { q: 'What does a good empty page say?', options: ['"No data"', 'Nothing', 'What\'s missing and what you can do now'], answer: 2, explain: 'One sentence, one action.' },
-    { q: 'What helps so that the states don\'t get forgotten?', options: ['A page that shows them all side by side', 'A larger screen', 'Hoping'], answer: 0, explain: 'For you and for the agent.' }
+    { q: 'Which state do agents usually build without being asked?', options: ['Empty', 'The sunny day: everything\'s there, everything\'s short, everything\'s loaded', 'The error: agents are careful and think first of all the things that could go wrong'], answer: 1, explain: 'The others have to be ordered.' },
+    { q: 'What does a good empty page say?', options: ['"No data", in grey, in the middle of the page', 'Nothing', 'What\'s missing and what you can do now'], answer: 2, explain: 'One sentence, one action.' },
+    { q: 'What helps so that the states don\'t get forgotten?', options: ['A page that shows them all side by side', 'A larger screen, so that everything\'s in view at once', 'Hoping'], answer: 0, explain: 'For you and for the agent.' }
   ],
   project:
   {

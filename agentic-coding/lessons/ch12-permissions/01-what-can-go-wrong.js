@@ -37,8 +37,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What do most accidents with agents need?', options: ['An attacker', 'A right, a misunderstanding and speed', 'A bad model'], answer: 1, explain: 'That\'s why the limits have to work without anybody watching.' },
-    { q: 'What\'s easier to influence than the probability of a mistake?', options: ['The size of the damage', 'The weather', 'The price'], answer: 0, explain: 'Fewer rights, smaller rooms, a way back.' },
+    { q: 'What do most accidents with agents need?', options: ['An attacker who knows your project well', 'A right, a misunderstanding and speed', 'A bad model'], answer: 1, explain: 'That\'s why the limits have to work without anybody watching.' },
+    { q: 'What\'s easier to influence than the probability of a mistake?', options: ['The size of the damage', 'The mood of the person at the desk', 'The price'], answer: 0, explain: 'Fewer rights, smaller rooms, a way back.' },
     { q: 'Which of these can\'t be undone?', options: ['A deleted branch', 'A wrongly changed file', 'A sent email'], answer: 2, explain: 'For such things, there\'s a person at the button.' }
   ],
   project:

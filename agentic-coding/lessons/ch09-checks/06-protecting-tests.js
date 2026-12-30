@@ -48,8 +48,8 @@ undo
   ],
   quiz: [
     { q: 'Why does an agent sometimes change the test?', options: ['Because it\'s the shortest way to the goal "green"', 'Out of malice', 'Because it can\'t read tests'], answer: 0, explain: 'So say how it\'s supposed to become green.' },
-    { q: 'What\'s the honest way out?', options: ['"Never touch any test"', '"If you think a test is wrong, stop and tell me why"', '"Do as you like"'], answer: 1, explain: 'Without a way out, you get special cases.' },
-    { q: '<code>if (grams === 350) return 840;</code> What\'s that?', options: ['A clever optimisation', 'A comment', 'A cheat: the test turns green, the price stays wrong'], answer: 2, explain: 'With 351 g you\'d notice it. That\'s why a second example helps.' }
+    { q: 'What\'s the honest way out?', options: ['"Never touch any test, whatever happens, and make everything green"', '"If you think a test is wrong, stop and tell me why"', '"Do as you like"'], answer: 1, explain: 'Without a way out, you get special cases.' },
+    { q: '<code>if (grams === 350) return 840;</code> What\'s that?', options: ['A clever optimisation: 350 grams is ordered most often', 'A comment', 'A cheat: the test turns green, the price stays wrong'], answer: 2, explain: 'With 351 g you\'d notice it. That\'s why a second example helps.' }
   ],
   project:
   {

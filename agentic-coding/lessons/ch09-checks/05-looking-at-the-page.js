@@ -33,7 +33,7 @@ window.LESSONS.push({
       kind: 'scenario',
       type: 'choice',
       options: [
-      { text: 'Check everything yourself, every time', why: 'Possible, but then you\'re the check again.' },
+      { text: 'Check everything yourself, every page and every button, every time', why: 'Possible, but then you\'re the check again.' },
       { text: 'Believe it. It has a browser after all', why: 'Perhaps it only looked at the code.' },
       { text: '"Show me the picture at 390 pixels, and the console"', why: 'Evidence, not a claim.' }
     ],
@@ -56,9 +56,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Why aren\'t tests enough for a page?', options: ['They check values, not whether anybody can see and reach the button', 'Tests don\'t work with pages', 'They\'re too slow'], answer: 0, explain: 'Someone has to look.' },
-    { q: 'What\'s so practical about the accessibility tree?', options: ['It\'s colourful', 'It\'s text: cheap, exact, and it also helps people with a screen reader', 'It replaces all tests'], answer: 1, explain: 'A button without a name is a fault for both.' },
-    { q: 'The agent assures you that the page looks good. What do you ask for?', options: ['Its word of honour', 'A second assurance', 'A picture, and the browser\'s messages'], answer: 2, explain: 'And then you look at it yourself.' }
+    { q: 'Why aren\'t tests enough for a page?', options: ['They check values, not whether anybody can see and reach the button', 'Tests can\'t open a page, so they only work with functions and with databases', 'They\'re too slow'], answer: 0, explain: 'Someone has to look.' },
+    { q: 'What\'s so practical about the accessibility tree?', options: ['It\'s colourful', 'It\'s text: cheap, exact, and it also helps people with a screen reader', 'It replaces all the other tests, because everything that can go wrong is in it'], answer: 1, explain: 'A button without a name is a fault for both.' },
+    { q: 'The agent assures you that the page looks good. What do you ask for?', options: ['Its word of honour', 'A second assurance, after it has thought about it again', 'A picture, and the browser\'s messages'], answer: 2, explain: 'And then you look at it yourself.' }
   ],
   project:
   {

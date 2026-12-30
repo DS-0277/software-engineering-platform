@@ -110,6 +110,11 @@ async function verifyAgenticCoding(only) {
   }
   Object.keys(W.VIS.widgets).forEach((k) => { if (!W.VIS.list.some((v) => v.name === k)) fail(`visual ${k} is never used`); });
   if (W.FINAL_QUIZ) quiz('final exam', W.FINAL_QUIZ.questions);
+  // the right answer must not give itself away by being the longest one: about a third is chance
+  const size = (o) => String(o).replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, 'x').length;
+  const share = (at, qs) => { const long = qs.filter((q) => q.options.every((o, i) => i === q.answer || size(o) < size(q.options[q.answer]))).length; if (qs.length >= 100 && long > qs.length * 0.4) fail(`${at}: the right answer is the longest one in ${long} of ${qs.length} questions`); };
+  share('lesson quizzes', W.LESSONS.flatMap((l) => l.quiz || []));
+  if (W.FINAL_QUIZ) share('final exam', W.FINAL_QUIZ.questions);
   if (process.env.TIME) console.log(times.sort((a, b) => b[0] - a[0]).slice(0, 12));
   console.log(`Agentic Coding course: ${W.LESSONS.length} lessons, ${n.tools} tools solved, ${n.scenarios} scenarios, ${n.projects} projects, ${n.questions} questions, ${n.visuals} visuals: ${failures ? failures + ' problem(s)' : 'all good'}.`);
   return failures;

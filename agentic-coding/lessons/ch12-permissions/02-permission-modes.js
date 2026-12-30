@@ -37,7 +37,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'Where does "bypass" belong?', options: ['On the server, so that it\'s quick', 'With experienced people', 'In a throwaway room without a network and without secrets'], answer: 2, explain: 'There, the worst case is boring.' },
-    { q: 'What does "don\'t ask" do in a script?', options: ['What isn\'t expressly allowed gets refused, instead of waiting for an answer', 'It allows everything', 'It sends you a message'], answer: 0, explain: 'In the pipeline, nobody\'s there to click.' },
+    { q: 'What does "don\'t ask" do in a script?', options: ['What isn\'t expressly allowed gets refused, instead of waiting for an answer', 'It allows everything, because nobody\'s there whom the script could ask a question', 'It sends you a message'], answer: 0, explain: 'In the pipeline, nobody\'s there to click.' },
     { q: 'Is "auto" a security boundary?', options: ['Yes, a model checks everything', 'No. It\'s a helpful sieve that can also be wrong', 'Yes, if the model is large'], answer: 1, explain: 'Boundaries are drawn by rules, rooms and missing keys.' }
   ],
   project:

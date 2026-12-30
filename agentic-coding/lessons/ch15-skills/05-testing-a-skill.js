@@ -55,14 +55,14 @@ C8: =C7/25`
       type: 'choice',
       options: [
       { text: 'Make it longer', why: 'More of what doesn\'t help.' },
-      { text: 'Keep it, it can\'t do any harm', why: 'It does cost something: a line on the shelf and a decision each time.' },
+      { text: 'Keep it. It can\'t do any harm, and perhaps the next model can use it', why: 'It does cost something: a line on the shelf and a decision each time.' },
       { text: 'Delete it. Keep perhaps the one line that made a difference', why: 'The model can already do it by itself. That\'s good news.' }
     ],
       answer: 2
     }
   ],
   quiz: [
-    { q: 'How do you find out whether a skill helps?', options: ['By asking the agent', 'The same tasks with and without it, and compare', 'By its length'], answer: 1, explain: 'Feeling good isn\'t proof.' },
+    { q: 'How do you find out whether a skill helps?', options: ['By asking the agent whether the skill was useful to it', 'The same tasks with and without it, and compare', 'By its length'], answer: 1, explain: 'Feeling good isn\'t proof.' },
     { q: 'Why is one run each not enough?', options: ['Agents vary. Once can be luck or bad luck', 'It\'s too cheap', 'Because it says so in the documentation'], answer: 0, explain: 'Several runs show the tendency.' },
     { q: 'After a model update, a skill no longer makes a difference. What do you do?', options: ['Leave it out of gratitude', 'Undo the update', 'Delete it'], answer: 2, explain: 'The best skill is the one that\'s no longer needed.' }
   ],

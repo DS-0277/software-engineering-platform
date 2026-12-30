@@ -47,8 +47,8 @@ ends: [[function (m, f) { return f.clean && f.both && f.slow; }, 'good', 'Nobody
     }
   ],
   quiz: [
-    { q: 'What\'s wrong with a simple "rename column" while the app is running?', options: ['The running version looks for the old name until the new one is online', 'It isn\'t possible in SQL', 'It\'s too slow'], answer: 0, explain: 'Every order fails in between.' },
-    { q: 'Which order is the calm one?', options: ['Remove, add, copy', 'Add, write both, copy, read the new one, remove', 'Copy, remove, hope'], answer: 1, explain: 'There\'s a way back from every step.' },
+    { q: 'What\'s wrong with a simple "rename column" while the app is running?', options: ['The running version looks for the old name until the new one is online', 'It isn\'t possible in SQL: a column keeps its name for as long as the table exists', 'It\'s too slow'], answer: 0, explain: 'Every order fails in between.' },
+    { q: 'Which order is the calm one?', options: ['Remove the old one, add the new one, copy the data back in', 'Add, write both, copy, read the new one, remove', 'Copy, remove, hope'], answer: 1, explain: 'There\'s a way back from every step.' },
     { q: 'What is a backup that has never been restored?', options: ['A backup', 'Superfluous', 'A hope'], answer: 2, explain: 'Try it once, before you need it.' }
   ],
   project:

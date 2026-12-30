@@ -55,9 +55,9 @@ D6: =D2/2+D3+D4`
     }
   ],
   quiz: [
-    { q: 'Why does a session that\'s twice as long cost nearly four times as much?', options: ['Twice as many steps, and each one reads a desk that\'s twice as full', 'Because the model gets tired', 'Because of the taxes'], answer: 0, explain: 'Length times fullness.' },
+    { q: 'Why does a session that\'s twice as long cost nearly four times as much?', options: ['Twice as many steps, and each one reads a desk that\'s twice as full', 'The model gets tired and needs more tokens for the same work after an hour or so', 'Because of the taxes'], answer: 0, explain: 'Length times fullness.' },
     { q: 'What makes up the smallest part of the bill?', options: ['Files read', 'What the model writes', 'Your own sentences'], answer: 2, explain: 'So: never save on the brief.' },
-    { q: 'What do output lines of a loud test run cost?', options: ['Only once', 'At first the full price, and then a little more with every following step', 'Nothing'], answer: 1, explain: 'They stay on the desk.' }
+    { q: 'What do output lines of a loud test run cost?', options: ['The full price once. After that, they\'re in the memory of the tool and cost nothing more', 'At first the full price, and then a little more with every following step', 'Nothing'], answer: 1, explain: 'They stay on the desk.' }
   ],
   project:
   {

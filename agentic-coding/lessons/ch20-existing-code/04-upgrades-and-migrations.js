@@ -46,9 +46,9 @@ limit Doing 2`
     }
   ],
   quiz: [
-    { q: 'What comes before the crowd?', options: ['A larger model', 'One done perfectly, a written recipe, and three different ones as a test', 'The removal of the old package'], answer: 1, explain: 'Otherwise, you multiply a mistake by sixty.' },
+    { q: 'What comes before the crowd?', options: ['A larger model', 'One done perfectly, a written recipe, and three different ones as a test', 'The removal of the old package, so that nobody can use it by mistake while you\'re working'], answer: 1, explain: 'Otherwise, you multiply a mistake by sixty.' },
     { q: 'Why a rule in the check that forbids the old way?', options: ['So that no new old places are added while you\'re migrating', 'To annoy people', 'Because the package costs money'], answer: 0, explain: 'Otherwise, the counter never gets to zero.' },
-    { q: 'A migration gets stuck at 80%. What\'s the danger?', options: ['None, 80% is a lot', 'The agent gets sad', 'Two ways side by side, forever, and everybody has to know both'], answer: 2, explain: 'That\'s why there\'s an end date.' }
+    { q: 'A migration gets stuck at 80%. What\'s the danger?', options: ['None, 80% is a lot, and the rest will follow by itself over the next few years', 'The agent gets sad', 'Two ways side by side, forever, and everybody has to know both'], answer: 2, explain: 'That\'s why there\'s an end date.' }
   ],
   project:
   {

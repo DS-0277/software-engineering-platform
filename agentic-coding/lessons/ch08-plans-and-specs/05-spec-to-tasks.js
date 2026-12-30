@@ -57,9 +57,9 @@ move T3 to Doing`
     }
   ],
   quiz: [
-    { q: 'What comes early: the easy or the uncertain things?', options: ['The easy ones, for motivation', 'The uncertain ones. If they don\'t work, you want to know soon', 'It doesn\'t matter'], answer: 1, explain: 'A surprise on the first day is cheap.' },
+    { q: 'What comes early: the easy or the uncertain things?', options: ['The easy ones, because each finished item gives you motivation for the hard ones', 'The uncertain ones. If they don\'t work, you want to know soon', 'It doesn\'t matter'], answer: 1, explain: 'A surprise on the first day is cheap.' },
     { q: 'Why keep the list in a file?', options: ['So that the next session knows where things stand', 'So that the agent has something to do', 'For the statistics'], answer: 0, explain: 'It survives /clear, a new day and a new agent.' },
-    { q: 'What does a limit of 2 for "Review" do?', options: ['It makes the agent faster', 'Nothing', 'It stops more from being built than you can review'], answer: 2, explain: 'What isn\'t reviewed isn\'t finished, it\'s only waiting.' }
+    { q: 'What does a limit of 2 for "Review" do?', options: ['It makes the agent faster, because it only has two things in mind', 'Nothing', 'It stops more from being built than you can review'], answer: 2, explain: 'What isn\'t reviewed isn\'t finished, it\'s only waiting.' }
   ],
   project:
   {

@@ -45,7 +45,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What\'s a good measure for the size of a task?', options: ['You can review the result in one go', 'It takes the agent at least an hour', 'It has exactly 100 lines'], answer: 0, explain: 'The narrow place is your eyes, not the agent\'s speed.' },
-    { q: 'What\'s a thin slice?', options: ['All the tables of the database', 'A small part of the design', 'A small piece that goes right through and that you can try out'], answer: 2, explain: 'Ugly but working beats beautiful but unconnected.' },
+    { q: 'What\'s a thin slice?', options: ['All the tables of the database', 'A small part of the design, finished down to the last detail and approved', 'A small piece that goes right through and that you can try out'], answer: 2, explain: 'Ugly but working beats beautiful but unconnected.' },
     { q: 'When is a task too small for an agent?', options: ['Never', 'When explaining takes longer than doing', 'When it\'s under 50 lines'], answer: 1, explain: 'Correct the typing error yourself.' }
   ],
   project:

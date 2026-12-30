@@ -52,8 +52,8 @@ run: function (b) {
   ],
   quiz: [
     { q: 'Nobody\'s mentioned whether agents are allowed. What do you do?', options: ['Use one secretly', 'Ask whether you may work the way you do on a normal day', 'Assume that it\'s forbidden and say nothing'], answer: 1, explain: 'Asking costs ten seconds.' },
-    { q: 'Where do most people fail in live exercises with an agent?', options: ['They scroll over the result instead of reading it', 'They type too slowly', 'They have the wrong tool'], answer: 0, explain: 'And that\'s exactly where the mistake is.' },
-    { q: 'It gets stuck in minute 20. What\'s the strongest move?', options: ['Go on silently and hope', 'Blame the agent', 'Say what\'s going on, go back to the last green state, take a smaller step'], answer: 2, explain: 'Showing how you get out of it is worth more than never getting stuck.' }
+    { q: 'Where do most people fail in live exercises with an agent?', options: ['They scroll over the result instead of reading it', 'They type too slowly', 'They have the wrong tool, or one that\'s a version too old'], answer: 0, explain: 'And that\'s exactly where the mistake is.' },
+    { q: 'It gets stuck in minute 20. What\'s the strongest move?', options: ['Go on quietly and hope that nobody notices, since silence looks more confident', 'Blame the agent', 'Say what\'s going on, go back to the last green state, take a smaller step'], answer: 2, explain: 'Showing how you get out of it is worth more than never getting stuck.' }
   ],
   project:
   {

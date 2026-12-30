@@ -25,7 +25,7 @@ window.LESSONS.push({
       kind: 'scenario',
       type: 'choice',
       options: [
-      { text: 'Hope that the agent will find it quickly', why: 'Perhaps. But you can\'t tell whether its explanation is right.' },
+      { text: 'Leave everything as it is, and let the agent look for the fault while people order', why: 'Perhaps. But you can\'t tell whether its explanation is right.' },
       { text: 'Go back to the last good version, then have it explained in peace', why: 'With the undo from Chapter 4, that takes a minute. And next time, you\'ll read it before.' },
       { text: 'Close the page until Monday', why: 'It works too, but 200 customers are standing at the gate.' }
     ],
@@ -33,8 +33,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'The agent\'s code caused damage. Who\'s responsible?', options: ['The agent', 'Nobody', 'Whoever approved it'], answer: 2, explain: 'Your name is on it.' },
-    { q: 'You don\'t understand a function, but the tests are green. What do you do?', options: ['Merge it, green is green', 'Have it explained or simplified, before you merge it', 'Delete the tests'], answer: 1, explain: 'What nobody understands can\'t be repaired by anybody.' },
+    { q: 'The agent\'s code caused damage. Who\'s responsible?', options: ['The agent that wrote it', 'Nobody', 'Whoever approved it'], answer: 2, explain: 'Your name is on it.' },
+    { q: 'You don\'t understand a function, but the tests are green. What do you do?', options: ['Merge it, because green tests prove that it\'s understandable', 'Have it explained or simplified, before you merge it', 'Delete the tests'], answer: 1, explain: 'What nobody understands can\'t be repaired by anybody.' },
     { q: 'How do you notice that you\'ve really understood it?', options: ['You can predict what happens when a value changes', 'It seems familiar to you', 'The explanation was well written'], answer: 0, explain: 'A good explanation gives a good feeling. A prediction can be wrong.' }
   ],
   project:

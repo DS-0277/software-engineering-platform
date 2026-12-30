@@ -42,8 +42,8 @@ num: After four Saturdays, at least 40 orders per week, and Abel takes home fewe
   ],
   quiz: [
     { q: 'What belongs on the page, apart from what you want to build?', options: ['What it isn\'t', 'The names of the files', 'The choice of the database'], answer: 0, explain: 'Otherwise, the agent will build it, and you\'ll have to look after it.' },
-    { q: 'What\'s a good role for the agent with the idea?', options: ['Author of a 30-page plan', 'Sparring partner: "Which five questions would change the most?"', 'None'], answer: 1, explain: 'Questions, not pages.' },
-    { q: 'How do you notice that version 1 helps?', options: ['It\'s finished', 'People say something nice', 'A number that you\'ve fixed beforehand has changed'], answer: 2, explain: '40 orders, fewer than 5 rolls left over.' }
+    { q: 'What\'s a good role for the agent with the idea?', options: ['Author: it writes the whole 30-page plan, and you sign it at the end', 'Sparring partner: "Which five questions would change the most?"', 'None'], answer: 1, explain: 'Questions, not pages.' },
+    { q: 'How do you notice that version 1 helps?', options: ['It\'s finished', 'People say something nice about it when you ask them', 'A number that you\'ve fixed beforehand has changed'], answer: 2, explain: '40 orders, fewer than 5 rolls left over.' }
   ],
   project:
   {

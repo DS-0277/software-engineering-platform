@@ -50,9 +50,9 @@ done: There is a test that saves 0170 1234 and gets 0170 1234 back, and npm test
     }
   ],
   quiz: [
-    { q: 'What does Copilot\'s cloud agent work with?', options: ['With your open editor', 'With an issue, on a throwaway machine at GitHub, and it returns a pull request', 'With pictures only'], answer: 1, explain: 'That\'s why the issue has to be complete.' },
+    { q: 'What does Copilot\'s cloud agent work with?', options: ['With your open editor: it takes over the keyboard and types while you\'re watching it do so', 'With an issue, on a throwaway machine at GitHub, and it returns a pull request', 'With pictures only'], answer: 1, explain: 'That\'s why the issue has to be complete.' },
     { q: 'Who has to look at the agent\'s pull request?', options: ['Nobody, it tested itself', 'Only the agent', 'A person who can judge the change'], answer: 2, explain: 'It\'s a suggestion, not finished work.' },
-    { q: 'What\'s missing in the issue "Phone number broken"?', options: ['What was typed, what was seen, what is expected, and where', 'An exclamation mark', 'The name of the model'], answer: 0, explain: 'An agent fills gaps with guesses.' }
+    { q: 'What\'s missing in the issue "Phone number broken"?', options: ['What was typed, what was seen, what is expected, and where', 'An exclamation mark', 'The name of the model, and how many steps it may take for the repair'], answer: 0, explain: 'An agent fills gaps with guesses.' }
   ],
   project:
   {

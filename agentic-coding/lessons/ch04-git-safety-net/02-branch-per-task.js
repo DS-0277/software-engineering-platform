@@ -51,7 +51,7 @@ npm test`
   ],
   quiz: [
     { q: 'What belongs on main?', options: ['Everything as early as possible', 'What works', 'The agent\'s experiments'], answer: 1, explain: 'That way, you can start from there at any time.' },
-    { q: 'You aren\'t sure which of two solutions is better. What do agents make easy?', options: ['Having both tried on branches of their own, and throwing one away', 'Discussing it for a week', 'Mixing both'], answer: 0, explain: 'Trying has become cheap. Deciding is still your job.' },
+    { q: 'You aren\'t sure which of two solutions is better. What do agents make easy?', options: ['Having both tried on branches of their own, and throwing one away', 'Discussing it for a week, because the agent finds new arguments for both each day', 'Mixing both'], answer: 0, explain: 'Trying has become cheap. Deciding is still your job.' },
     { q: 'What reliably keeps an agent from pushing to main?', options: ['A sentence in the brief', 'Trust', 'Branch protection at the code host'], answer: 2, explain: 'A sentence can be missed. A lock can\'t.' }
   ],
   project:

@@ -27,7 +27,7 @@ window.LESSONS.push({
       type: 'choice',
       options: [
       { text: 'The one that somebody uses, with decisions and mistakes', why: 'One thing you can talk about for an hour.' },
-      { text: 'All six, and combine them into one repository', why: 'Now nobody finds anything.' },
+      { text: 'All six, but combined into one repository with a nice front page', why: 'Now nobody finds anything.' },
       { text: 'None, only a certificate', why: 'Then they\'ve got nothing to ask you about.' },
       { text: 'All six, quantity impresses', why: 'Five of them raise the question of whether you\'ve read them.' }
     ],
@@ -35,7 +35,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What does a portfolio have to show today?', options: ['That you can generate an app', 'That you can judge: decisions, what you left out, mistakes you found', 'As many projects as possible'], answer: 1, explain: 'A running app isn\'t proof any more.' },
+    { q: 'What does a portfolio have to show today?', options: ['That you can generate an app', 'That you can judge: decisions, what you left out, mistakes you found', 'As many projects as possible, in as many languages and frameworks as you know'], answer: 1, explain: 'A running app isn\'t proof any more.' },
     { q: 'How do you deal with the fact that an agent wrote most of it?', options: ['Say it openly, and be able to explain every file', 'Hide it', 'Leave it out of the portfolio'], answer: 0, explain: 'Honest, and without fuss.' },
     { q: 'What does somebody experienced look at first?', options: ['The logo', 'The number of stars', 'The history, the tests and the frame'], answer: 2, explain: 'That\'s where you can see how somebody works.' }
   ],

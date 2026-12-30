@@ -30,9 +30,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: '"Tool X can now do Y!" What\'s the first question?', options: ['How does it work?', 'Which problem of mine does it solve?', 'What does it cost?'], answer: 1, explain: 'None? Then move on.' },
-    { q: 'How often should you try out something new?', options: ['An hour a month, on purpose, with a real task', 'Every day', 'Never'], answer: 0, explain: 'Calm and regular.' },
-    { q: 'What lasts longer than any version?', options: ['The names of the modes', 'The prices', 'Clear goals, small steps, a check, reading before merging'], answer: 2, explain: 'That was good even before agents.' }
+    { q: '"Tool X can now do Y!" What\'s the first question?', options: ['How does it work, and who else uses it?', 'Which problem of mine does it solve?', 'What does it cost?'], answer: 1, explain: 'None? Then move on.' },
+    { q: 'How often should you try out something new?', options: ['An hour a month, on purpose, with a real task', 'Every day, so that you never miss anything new', 'Never'], answer: 0, explain: 'Calm and regular.' },
+    { q: 'What lasts longer than any version?', options: ['The names of the modes, the keys for them, and the best model', 'The prices', 'Clear goals, small steps, a check, reading before merging'], answer: 2, explain: 'That was good even before agents.' }
   ],
   project:
   {

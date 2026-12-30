@@ -35,7 +35,7 @@ window.LESSONS.push({
       type: 'choice',
       options: [
       { text: 'Lines aren\'t results. I\'d ask how many finished features there were, and how many repairs', why: 'That\'s the number that customers notice.' },
-      { text: 'It must be a lie', why: 'The number may well be right. It just measures the wrong thing.' },
+      { text: 'It must be a lie. Nobody can write ten times as many lines as before without cheating', why: 'The number may well be right. It just measures the wrong thing.' },
       { text: 'Our team should write more lines', why: 'Then you\'d have ten times as much to read, test and look after.' },
       { text: 'Great, we need that too', why: 'More lines is what an agent does all by itself. It says nothing about finished work.' }
     ],
@@ -48,7 +48,7 @@ window.LESSONS.push({
       kind: 'scenario',
       type: 'choice',
       options: [
-      { text: 'Wrong, everybody knows it\'s faster', why: '"Everybody knows" is exactly what the sixteen developers believed too.' },
+      { text: 'Wrong, everybody knows it\'s faster. A single study can\'t change that, and it was done with old models', why: '"Everybody knows" is exactly what the sixteen developers believed too.' },
       { text: 'It shows that feeling and stopwatch can differ by 39 points. What\'s true for us, we have to measure', why: 'The gap between felt and measured is the most lasting result of that study.' },
       { text: 'Right, so we\'ll leave it', why: 'The tools of early 2025 aren\'t today\'s, and it was one kind of work: experts in projects they had known for years.' }
     ],
@@ -57,8 +57,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'In METR\'s early study, developers felt 20% faster. What was measured?', options: ['20% faster', '19% slower', 'No difference'], answer: 1, explain: 'Feeling and measurement pointed in opposite directions.' },
-    { q: 'Why is METR careful about its newer numbers?', options: ['The uncertainty is wide, and many people no longer wanted to work without AI', 'The tasks were too easy', 'Nobody took part'], answer: 0, explain: 'A comparison needs both sides.' },
-    { q: 'What does DORA mean by "amplifier"?', options: ['AI makes teams louder', 'AI strengthens what\'s already there, the good and the bad', 'AI replaces weak teams'], answer: 1, explain: 'That\'s why checks and small steps matter more with agents, not less.' }
+    { q: 'Why is METR careful about its newer numbers?', options: ['The uncertainty is wide, and many people no longer wanted to work without AI', 'The tasks were too easy, so that people with and without AI finished at nearly the same time', 'Nobody took part'], answer: 0, explain: 'A comparison needs both sides.' },
+    { q: 'What does DORA mean by "amplifier"?', options: ['AI makes teams louder', 'AI strengthens what\'s already there, the good and the bad', 'AI makes weak teams just as good as strong ones within a few months'], answer: 1, explain: 'That\'s why checks and small steps matter more with agents, not less.' }
   ],
   project:
   {

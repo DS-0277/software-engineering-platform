@@ -29,7 +29,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What\'s the strongest idea behind spec-driven development?', options: ['The spec is the source, and the code follows from it', 'Code is no longer needed', 'The more pages, the better'], answer: 0, explain: 'With the consequence that you change the spec first, then the code.' },
+    { q: 'What\'s the strongest idea behind spec-driven development?', options: ['The spec is the source, and the code follows from it', 'Code is no longer needed, because the spec runs by itself', 'The more pages, the better'], answer: 0, explain: 'With the consequence that you change the spec first, then the code.' },
     { q: 'What\'s the greatest danger of these tools?', options: ['They\'re too expensive', 'They produce more text than anybody reads', 'They only work on Mondays'], answer: 1, explain: 'What nobody has read hasn\'t been approved, only waved through.' },
     { q: 'What do you begin with?', options: ['With the largest tool', 'With three tools side by side', 'With one page of your own and plan mode'], answer: 2, explain: 'Then you know what\'s missing, and which tool brings it.' }
   ],

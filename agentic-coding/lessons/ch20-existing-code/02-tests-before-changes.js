@@ -74,9 +74,9 @@ test('at least eight dollars', () => {
     }
   ],
   quiz: [
-    { q: 'What does a characterisation test pin down?', options: ['What the code should do', 'What the code does today, including what\'s odd', 'How fast the code is'], answer: 1, explain: 'A photo before the renovation.' },
+    { q: 'What does a characterisation test pin down?', options: ['What the code should do, according to the documentation', 'What the code does today, including what\'s odd', 'How fast the code is'], answer: 1, explain: 'A photo before the renovation.' },
     { q: 'The agent finds a bug while writing these tests. What should it do?', options: ['Pin it down, and put it on a list', 'Repair it at once', 'Keep quiet about it'], answer: 0, explain: 'Perhaps somebody relies on it. First ask.' },
-    { q: 'How do you know whether the photo is sharp enough?', options: ['By the number of tests', 'By the colour green', 'Break the code on purpose: a test has to turn red'], answer: 2, explain: 'Lesson 9.2, only with old code.' }
+    { q: 'How do you know whether the photo is sharp enough?', options: ['By the number of tests: at least one for every function', 'By the colour green', 'Break the code on purpose: a test has to turn red'], answer: 2, explain: 'Lesson 9.2, only with old code.' }
   ],
   project:
   {

@@ -39,8 +39,8 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What does a sandbox check?', options: ['The wording of the command', 'What the process really does: which files, which addresses', 'Whether the code is beautiful'], answer: 1, explain: 'No matter what the command is called.' },
-    { q: 'Why aren\'t permissions enough?', options: ['They\'re too strict', 'They only apply on Mondays', 'They only see the call <code>npm test</code>, not what the program does in it'], answer: 2, explain: 'A thousand lines of foreign code run behind three words.' },
+    { q: 'What does a sandbox check?', options: ['The wording of the command: whether a forbidden word appears in it', 'What the process really does: which files, which addresses', 'Whether the code is beautiful'], answer: 1, explain: 'No matter what the command is called.' },
+    { q: 'Why aren\'t permissions enough?', options: ['They\'re too strict, so that people switch them off after the first few days', 'They only apply on Mondays', 'They only see the call <code>npm test</code>, not what the program does in it'], answer: 2, explain: 'A thousand lines of foreign code run behind three words.' },
     { q: 'What doesn\'t a sandbox help against?', options: ['Wrong prices and deleted files inside the project', 'Access to your photos', 'Connections to unknown addresses'], answer: 0, explain: 'For that, there are tests and Git.' }
   ],
   project:

@@ -47,7 +47,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What makes a tool an agent and not a chat?', options: ['It gives longer answers', 'It takes steps itself: it reads files, runs things, looks at the result and goes on', 'It uses a newer model'], answer: 1, explain: 'The same model can sit behind a chat and an agent. The hands make the difference.' },
+    { q: 'What makes a tool an agent and not a chat?', options: ['It gives longer and more detailed answers, and it remembers what you asked yesterday', 'It takes steps itself: reads files, runs things, looks at the result', 'It uses a newer model'], answer: 1, explain: 'The same model can sit behind a chat and an agent. The hands make the difference.' },
     { q: 'What does more of your time go into when agents do the typing?', options: ['Saying clearly what you want, and checking what you got', 'Typing faster', 'Choosing colours for the editor'], answer: 0, explain: 'That\'s why most of this course is about briefs and checks.' },
     { q: 'The brief says "about this wide". What does the agent do?', options: ['It refuses to start', 'It always asks for the exact width', 'It usually picks something that sounds normal and carries on'], answer: 2, explain: 'Gaps get filled with what is usual, which may not be what your customer needs.' }
   ],

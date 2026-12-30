@@ -57,9 +57,9 @@ git clean -f`
     }
   ],
   quiz: [
-    { q: 'Why commit before the agent begins?', options: ['So that its changes can be told apart from yours, and thrown away on their own', 'Because Git asks for it', 'So that the agent works faster'], answer: 0, explain: 'One desk, one person at a time.' },
+    { q: 'Why commit before the agent begins?', options: ['So that its changes can be told apart from yours, and thrown away on their own', 'Because Git asks for it', 'So that the agent works faster, because it only reads the files changed since the last commit'], answer: 0, explain: 'One desk, one person at a time.' },
     { q: 'Your work is only half finished. May you commit it?', options: ['No, only finished work belongs in Git', 'Yes, on your branch, with an honest name', 'Only on Fridays'], answer: 1, explain: 'You can tidy up later. What was never saved can\'t be saved later.' },
-    { q: 'After the agent has worked, <code>git status</code> shows new, unknown files. How do you get rid of them?', options: ['git restore .', 'By hand, one by one', 'git clean -f, after you\'ve looked at what they are'], answer: 2, explain: 'Restore only knows files that Git already knows.' }
+    { q: 'After the agent has worked, <code>git status</code> shows new, unknown files. How do you get rid of them?', options: ['git restore ., which puts everything back the way it was', 'By hand, one by one', 'git clean -f, after you\'ve looked at what they are'], answer: 2, explain: 'Restore only knows files that Git already knows.' }
   ],
   project:
   {

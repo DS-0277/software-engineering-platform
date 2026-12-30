@@ -25,7 +25,7 @@ window.LESSONS.push({
       kind: 'scenario',
       type: 'choice',
       options: [
-      { text: 'Agreed, the number\'s clear', why: 'In somebody else\'s exam.' },
+      { text: 'Agreed. The number\'s clear, and everybody else is changing too', why: 'In somebody else\'s exam.' },
       { text: 'An hour with our own eight tasks, then decide', why: 'And the old one\'s allowed to take part again as well.' },
       { text: 'Never change', why: 'Then you\'ll miss real progress, too.' },
       { text: 'Wait for three more rankings', why: 'They all measure something else, too.' }
@@ -34,9 +34,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Why can a ranking mislead?', options: ['Other tasks, solutions it may have seen, and small differences that are noise', 'Because the numbers are too small', 'Because rankings are forbidden'], answer: 0, explain: 'Good for orientation, not for a decision.' },
+    { q: 'Why can a ranking mislead?', options: ['Other tasks, solutions it may have seen, and small differences that are noise', 'The numbers in it are too small to read, and most of the tasks were never carried out', 'Because rankings are forbidden'], answer: 0, explain: 'Good for orientation, not for a decision.' },
     { q: 'Why three attempts per task?', options: ['To use up the limit', 'The result varies from one attempt to the next', 'Because there are three tools'], answer: 1, explain: 'One attempt is a coin.' },
-    { q: 'Which task belongs in a good set as well?', options: ['Only easy ones', 'Only impossible ones', 'One where the right answer is to ask or to say no'], answer: 2, explain: 'Judgement is part of it.' }
+    { q: 'Which task belongs in a good set as well?', options: ['One that\'s so easy that every model gets it right at once', 'Only impossible ones', 'One where the right answer is to ask or to say no'], answer: 2, explain: 'Judgement is part of it.' }
   ],
   project:
   {

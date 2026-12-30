@@ -47,9 +47,9 @@ result: function (h) { if (h.over > 0) return { t: 'Doesn\'t fit', p: h.over + '
     }
   ],
   quiz: [
-    { q: 'What helps an agent in a very large project the most?', options: ['A shelf for everything', 'Signposts: instructions per folder, findable names, clear entrances', 'Reading the whole project once'], answer: 1, explain: 'Nobody knows the whole city by heart.' },
+    { q: 'What helps an agent in a very large project the most?', options: ['A shelf for everything', 'Signposts: instructions per folder, findable names, clear entrances', 'Reading the whole project once at the beginning, and then never closing the session'], answer: 1, explain: 'Nobody knows the whole city by heart.' },
     { q: 'What do you load from the neighbouring part?', options: ['Its documented entrance', 'Everything inside', 'Nothing, never'], answer: 0, explain: 'What\'s inside is none of your business, and it\'s expensive.' },
-    { q: '"One change, one part, one team." Why?', options: ['Because Git can\'t do otherwise', 'To be polite', 'Because each additional part brings another review and discussion with it'], answer: 2, explain: 'Seven parts at once: seven discussions.' }
+    { q: '"One change, one part, one team." Why?', options: ['Git can only merge changes safely if they\'re all in the same folder of the project', 'To be polite', 'Because each additional part brings another review and discussion with it'], answer: 2, explain: 'Seven parts at once: seven discussions.' }
   ],
   project:
   {

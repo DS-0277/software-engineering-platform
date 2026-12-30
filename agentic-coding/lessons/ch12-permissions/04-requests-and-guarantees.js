@@ -39,7 +39,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What\'s a sentence in AGENTS.md?', options: ['A request that\'s almost always followed', 'A guarantee', 'Useless'], answer: 0, explain: 'Good for habits. Not enough for "never".' },
+    { q: 'What\'s a sentence in AGENTS.md?', options: ['A request that\'s almost always followed', 'A guarantee, as long as it\'s in capital letters', 'Useless'], answer: 0, explain: 'Good for habits. Not enough for "never".' },
     { q: 'Which is the strongest lock?', options: ['A rule in capital letters', 'A second agent that watches', 'The access doesn\'t exist at all'], answer: 2, explain: 'What isn\'t there can\'t be misused.' },
     { q: 'How do you know that a lock holds?', options: ['It\'s in the documentation', 'You\'ve tried to open it', 'Nobody has complained yet'], answer: 1, explain: '"Try to push to main." If it works, it wasn\'t one.' }
   ],

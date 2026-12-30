@@ -46,9 +46,9 @@ result: function (h) { if (!h.on('err') || !h.on('des')) return { t: 'Something 
     }
   ],
   quiz: [
-    { q: 'What does a connection cost even if you don\'t use it?', options: ['Space on the shelf, and attention when choosing', 'Nothing', 'Only money'], answer: 0, explain: 'The descriptions are there before you say anything.' },
+    { q: 'What does a connection cost even if you don\'t use it?', options: ['Space on the shelf, and attention when choosing', 'Nothing', 'Only money, namely a small amount for each day that it runs'], answer: 0, explain: 'The descriptions are there before you say anything.' },
     { q: 'How many permanent connections are a good measure?', options: ['As many as possible', 'Two or three, the rest when needed', 'Exactly ten'], answer: 1, explain: 'Everything on suspicion costs something every day.' },
-    { q: 'There\'s a command and a server for the same thing. What speaks for the command?', options: ['It\'s older', 'Nothing', 'It takes up no space until it\'s used, and you can check it yourself'], answer: 2, explain: 'One line in the instructions is enough.' }
+    { q: 'There\'s a command and a server for the same thing. What speaks for the command?', options: ['It\'s older, and older tools have had more time to get rid of their mistakes', 'Nothing', 'It takes up no space until it\'s used, and you can check it yourself'], answer: 2, explain: 'One line in the instructions is enough.' }
   ],
   project:
   {

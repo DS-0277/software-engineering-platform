@@ -55,9 +55,9 @@ console.log(photoName('Greta & Söhne: Fish!.JPG'));`
     }
   ],
   quiz: [
-    { q: 'What belongs in a script instead of in prose?', options: ['What has to come out the same every time', 'What\'s important', 'What needs taste'], answer: 0, explain: 'Exact work for code, judgement for the model.' },
+    { q: 'What belongs in a script instead of in prose?', options: ['What has to come out the same every time', 'What\'s important', 'What needs taste, for example texts and colours'], answer: 0, explain: 'Exact work for code, judgement for the model.' },
     { q: 'What\'s an advantage that prose can never have?', options: ['It\'s shorter', 'You can test it', 'It can be read'], answer: 1, explain: 'Half a second, no tokens, always the same.' },
-    { q: 'How should the script report an error?', options: ['With a number', 'Not at all', 'With a sentence that says what to do'], answer: 2, explain: 'An agent is reading it.' }
+    { q: 'How should the script report an error?', options: ['With a number, which the agent then looks up', 'Not at all', 'With a sentence that says what to do'], answer: 2, explain: 'An agent is reading it.' }
   ],
   project:
   {

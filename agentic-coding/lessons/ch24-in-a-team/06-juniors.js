@@ -50,9 +50,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What did the study with 52 developers show?', options: ['Handing over everything: little learned. Asking for explanations: much more', 'AI makes you stupid', 'AI makes no difference'], answer: 0, explain: 'How you use it decides.' },
+    { q: 'What did the study with 52 developers show?', options: ['Handing over everything: little learned. Asking for explanations: much more', 'AI makes you stupid: after a few weeks, the whole group had forgotten what they knew before', 'AI makes no difference'], answer: 0, explain: 'How you use it decides.' },
     { q: 'Why should juniors review as well?', options: ['Because it saves money', 'Judging code can only be learned by reading and discussing it', 'So that the seniors have time off'], answer: 1, explain: 'And that\'s exactly the ability that\'s going to be needed.' },
-    { q: 'When\'s a task "for learning"?', options: ['When it\'s easy', 'When nobody else wants it', 'When you\'ll have to judge things like this yourself later on'], answer: 2, explain: 'Then try first, and ask afterwards.' }
+    { q: 'When\'s a task "for learning"?', options: ['When it\'s easy', 'When nobody else wants to do it, and it isn\'t urgent for anybody', 'When you\'ll have to judge things like this yourself later on'], answer: 2, explain: 'Then try first, and ask afterwards.' }
   ],
   project:
   {

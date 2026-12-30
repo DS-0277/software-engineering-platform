@@ -38,7 +38,7 @@ move: The formatter and the linter do that, no rule needed.`
     }
   ],
   quiz: [
-    { q: 'What did the two studies show together?', options: ['Such files are useless', 'The longer the file, the better', 'A file helps when it contains what the agent can\'t find out itself. Being there isn\'t enough'], answer: 2, explain: 'The numbers differ because different things were measured.' },
+    { q: 'What did the two studies show together?', options: ['Such files are useless', 'The longer the file, the better: every additional line saved the agents time and made results better', 'A file helps when it contains what the agent can\'t find out itself'], answer: 2, explain: 'The numbers differ because different things were measured.' },
     { q: 'What do you do with "two spaces, semicolons"?', options: ['Leave it to a formatter', 'Write it in capital letters', 'Repeat it in each brief'], answer: 0, explain: 'A tool does it every time, for nothing.' },
     { q: 'Why does the 150th rule harm the first one?', options: ['The computer gets slower', 'All of them share the agent\'s attention', 'It overwrites the first one'], answer: 1, explain: 'Whoever underlines everything has underlined nothing.' }
   ],

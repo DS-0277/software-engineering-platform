@@ -52,8 +52,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What can already happen when you start an agent in a foreign folder?', options: ['Nothing, as long as you don\'t write anything', 'Hooks and connections from the project\'s settings can start by themselves', 'Only the colour changes'], answer: 1, explain: 'That\'s what the question about trust is about.' },
-    { q: 'Which file do you look at first in a foreign project?', options: ['The logo', 'LICENSE', '.claude/settings.json and the scripts in package.json'], answer: 2, explain: 'These are the ones that can run something by themselves.' },
-    { q: 'A pull request changes <code>.claude/settings.json</code>. How do you treat it?', options: ['Like code that runs on everybody\'s computer, because that\'s what it is', 'Like documentation', 'Like a matter of taste'], answer: 0, explain: 'So level red (Lesson 10.6).' }
+    { q: 'Which file do you look at first in a foreign project?', options: ['The logo', 'LICENSE, because it says who\'s responsible for any damage', '.claude/settings.json and the scripts in package.json'], answer: 2, explain: 'These are the ones that can run something by themselves.' },
+    { q: 'A pull request changes <code>.claude/settings.json</code>. How do you treat it?', options: ['Like code that runs on everybody\'s computer, because that\'s what it is', 'Like documentation: read it when you\'ve got time, because nothing in the app depends on it', 'Like a matter of taste'], answer: 0, explain: 'So level red (Lesson 10.6).' }
   ],
   project:
   {

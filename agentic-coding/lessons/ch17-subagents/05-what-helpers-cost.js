@@ -47,9 +47,9 @@ C8: =(C2*C6+C5*C7)/1000`
     }
   ],
   quiz: [
-    { q: 'Why do three helpers often cost more than three times as much as one agent?', options: ['Because they talk to each other', 'Because each has to settle in, and they often read the same files', 'Because they\'re paid better'], answer: 1, explain: 'Settling in costs each one anew.' },
-    { q: 'When is a helper cheaper in spite of settling in?', options: ['When a lot would otherwise stay on the desk for many more steps', 'Always', 'With very small files'], answer: 0, explain: 'Then it\'s paid for again at every step, if only from the cache.' },
-    { q: 'What\'s the danger of a short report?', options: ['It\'s too easy to read', 'It costs too much', 'An important detail can fall by the wayside'], answer: 2, explain: 'So: evidence with file and line, and room for "What struck me".' }
+    { q: 'Why do three helpers often cost more than three times as much as one agent?', options: ['Because they talk to each other all the time, and every message is charged twice', 'Because each has to settle in, and they often read the same files', 'Because they\'re paid better'], answer: 1, explain: 'Settling in costs each one anew.' },
+    { q: 'When is a helper cheaper in spite of settling in?', options: ['When a lot would otherwise stay on the desk for many more steps', 'Always', 'With very small files, because then the settling in is hardly noticeable at all'], answer: 0, explain: 'Then it\'s paid for again at every step, if only from the cache.' },
+    { q: 'What\'s the danger of a short report?', options: ['It\'s too easy to read, so nobody thinks about it', 'It costs too much', 'An important detail can fall by the wayside'], answer: 2, explain: 'So: evidence with file and line, and room for "What struck me".' }
   ],
   project:
   {

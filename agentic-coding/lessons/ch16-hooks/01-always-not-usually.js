@@ -39,8 +39,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'Who starts a hook?', options: ['The model, when it thinks it makes sense', 'The tool itself, at a fixed moment', 'You, by hand'], answer: 1, explain: 'That\'s why it can\'t be forgotten.' },
-    { q: 'A hook ends with exit code 2 before a step. What happens?', options: ['The step is stopped, and the agent reads the reason', 'Nothing', 'The session ends'], answer: 0, explain: '0 means carry on, 2 means stop.' },
-    { q: 'Your protecting hook crashes with exit code 1. Is the step stopped?', options: ['Yes, to be on the safe side', 'No, the work goes on. That\'s why hooks need to be tested', 'Only at night'], answer: 1, explain: 'A crash is not a "no".' }
+    { q: 'A hook ends with exit code 2 before a step. What happens?', options: ['The step is stopped, and the agent reads the reason', 'Nothing', 'The session ends, and you have to start it again by hand'], answer: 0, explain: '0 means carry on, 2 means stop.' },
+    { q: 'Your protecting hook crashes with exit code 1. Is the step stopped?', options: ['Yes, to be on the safe side: any error in a hook stops everything', 'No, the work goes on. That\'s why hooks need to be tested', 'Only at night'], answer: 1, explain: 'A crash is not a "no".' }
   ],
   project:
   {

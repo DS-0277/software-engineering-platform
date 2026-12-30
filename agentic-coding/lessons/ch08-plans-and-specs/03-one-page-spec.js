@@ -39,8 +39,8 @@ done: Each example is a test and green, and Mara can order two loaves on her own
   ],
   quiz: [
     { q: 'What\'s the most important part of a spec for an agent?', options: ['The introduction', 'Examples with real values', 'The structure of the classes'], answer: 1, explain: 'They leave the least room for misunderstandings, and become tests.' },
-    { q: 'Why does "Not included" belong on the page?', options: ['So that nobody builds it out of eagerness, and nobody expects it', 'So that the page gets fuller', 'For the lawyers'], answer: 0, explain: 'Agents like to add things. Here it says no.' },
-    { q: 'Where should the spec be kept?', options: ['In the chat', 'In your head', 'In a file in the project, under version control'], answer: 2, explain: 'Then it survives the session and changes together with the code.' }
+    { q: 'Why does "Not included" belong on the page?', options: ['So that nobody builds it out of eagerness, and nobody expects it', 'So that the page looks complete, and Mara sees how much you\'ve thought of', 'For the lawyers'], answer: 0, explain: 'Agents like to add things. Here it says no.' },
+    { q: 'Where should the spec be kept?', options: ['In the chat, because that\'s where the agent reads it', 'In your head', 'In a file in the project, under version control'], answer: 2, explain: 'Then it survives the session and changes together with the code.' }
   ],
   project:
   {

@@ -46,7 +46,7 @@ ends: [[function (m) { return m.done >= 4 && m.open <= 2 && m.head >= 50; }, 'go
     }
   ],
   quiz: [
-    { q: 'Why does the sixth agent often bring nothing?', options: ['Because reviewing takes as long as before, and only the queue grows', 'Because six is an unlucky number', 'Because the computer is too slow'], answer: 0, explain: 'You are the narrow place.' },
+    { q: 'Why does the sixth agent often bring nothing?', options: ['Because reviewing takes as long as before, and only the queue grows', 'Because six is an unlucky number', 'Because the computer is too slow for six, and each one has to wait for the others'], answer: 0, explain: 'You are the narrow place.' },
     { q: 'What\'s a good limit?', options: ['Never fewer than five', 'Two or three open changes. Then review first', 'As many as the plan allows'], answer: 1, explain: 'Finishing beats starting.' },
     { q: 'What widens the narrow place, without reading less carefully?', options: ['Approving everything that\'s green', 'More coffee', 'Smaller changes and better automatic checks'], answer: 2, explain: 'What the check proves, you don\'t have to.' }
   ],

@@ -50,9 +50,9 @@ move L-8 to Before Saturday`
     }
   ],
   quiz: [
-    { q: 'What do you ask for with a checklist by the agent?', options: ['Green ticks', 'For each point: what was done, and what was seen', 'A summary'], answer: 1, explain: 'A tick is a claim.' },
-    { q: 'Which three points are most often forgotten?', options: ['The way back, somebody noticing, and the way without a computer', 'Colours, fonts, animations', 'Logo, name, address'], answer: 0, explain: 'You only miss them when it\'s too late.' },
-    { q: '"The backup runs every night." Is that enough?', options: ['Yes', 'Only on weekends', 'No. It counts once it\'s been restored'], answer: 2, explain: 'Otherwise, it\'s a hope.' }
+    { q: 'What do you ask for with a checklist by the agent?', options: ['Green ticks, and a sentence that everything\'s finished', 'For each point: what was done, and what was seen', 'A summary'], answer: 1, explain: 'A tick is a claim.' },
+    { q: 'Which three points are most often forgotten?', options: ['The way back, somebody noticing, and the way without a computer', 'The colours, the fonts and the animations on the very first page', 'Logo, name, address'], answer: 0, explain: 'You only miss them when it\'s too late.' },
+    { q: '"The backup runs every night." Is that enough?', options: ['Yes', 'Yes, as long as the disk still has enough room', 'No. It counts once it\'s been restored'], answer: 2, explain: 'Otherwise, it\'s a hope.' }
   ],
   project:
   {

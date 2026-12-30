@@ -46,8 +46,8 @@ export const cancelExample = { id: 7, status: 'cancelled' };` }
     }
   ],
   quiz: [
-    { q: 'What decides whether two agents can work side by side?', options: ['How good the models are', 'How the work is cut up: files, dependencies, decisions', 'How fast the computer is'], answer: 1, explain: 'Before the start, not in the middle.' },
-    { q: 'The page and the server depend on each other. How can both start anyway?', options: ['They just do', 'It can\'t be done', 'First, the seam is written down as a contract, with an example'], answer: 2, explain: 'Five lines, five minutes.' },
+    { q: 'What decides whether two agents can work side by side?', options: ['How good the models are, and whether both come from the same maker', 'How the work is cut up: files, dependencies, decisions', 'How fast the computer is'], answer: 1, explain: 'Before the start, not in the middle.' },
+    { q: 'The page and the server depend on each other. How can both start anyway?', options: ['They just do', 'It can\'t be done. One of them always has to wait until the other has finished', 'First, the seam is written down as a contract, with an example'], answer: 2, explain: 'Five lines, five minutes.' },
     { q: 'Which file is a typical meeting place?', options: ['<code>package.json</code>', 'A test for the fish stall', 'The picture of the bread'], answer: 0, explain: 'Everybody wants something from it.' }
   ],
   project:

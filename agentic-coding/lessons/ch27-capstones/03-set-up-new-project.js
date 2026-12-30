@@ -69,9 +69,9 @@ if (/stalls\\.json/.test(command) && writes.test(command)) {
     }
   ],
   quiz: [
-    { q: '"We love clean code." Does that belong in AGENTS.md?', options: ['Yes, at the very top', 'No, nobody can do anything with it. The formatter and the check take care of it', 'Yes, in capital letters'], answer: 1, explain: 'Only what somebody would guess wrong.' },
+    { q: '"We love clean code." Does that belong in AGENTS.md?', options: ['Yes, at the very top, because the first line of the file is the one that the agent obeys most', 'No, nobody can do anything with it. The formatter and the check take care of it', 'Yes, in capital letters'], answer: 1, explain: 'Only what somebody would guess wrong.' },
     { q: 'Why a hook for the stall numbers, and not just a sentence?', options: ['Sentences are out of date', 'Hooks are cheaper', 'Because it must never happen, not even once'], answer: 2, explain: 'A sentence is a request.' },
-    { q: 'What do you leave out of a new set-up?', options: ['Everything nobody has needed yet: servers, helpers, long rules', 'The check', 'The permissions'], answer: 0, explain: 'It grows with the work.' }
+    { q: 'What do you leave out of a new set-up?', options: ['Everything nobody has needed yet: servers, helpers, long rules', 'The check, because it can only be written when there\'s a lot of code to test', 'The permissions'], answer: 0, explain: 'It grows with the work.' }
   ],
   project:
   {

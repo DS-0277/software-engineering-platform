@@ -53,8 +53,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'Why is the loop longer with apps?', options: ['Because phones are small', 'Because there\'s a build and a simulator in between', 'Because agents don\'t like phones'], answer: 1, explain: 'So as much as possible without a phone.' },
-    { q: 'What do you test best without a simulator?', options: ['Rules and calculations', 'The layout', 'The camera'], answer: 0, explain: 'Half a second instead of minutes.' },
-    { q: 'What stays with you in any case?', options: ['The colours', 'The tests', 'The keys and certificates for publishing'], answer: 2, explain: 'An agent doesn\'t need them for building and testing.' }
+    { q: 'What do you test best without a simulator?', options: ['Rules and calculations', 'The layout on a small screen', 'The camera'], answer: 0, explain: 'Half a second instead of minutes.' },
+    { q: 'What stays with you in any case?', options: ['The colours', 'The tests for the pages that change most often', 'The keys and certificates for publishing'], answer: 2, explain: 'An agent doesn\'t need them for building and testing.' }
   ],
   project:
   {

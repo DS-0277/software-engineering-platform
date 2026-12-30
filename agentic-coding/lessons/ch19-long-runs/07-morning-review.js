@@ -42,8 +42,8 @@ ends: [[function (m, f) { return f.caught && f.saved && m.time >= 45 && m.trust 
   ],
   quiz: [
     { q: 'What do you look at first in the morning?', options: ['How the run ended, and then the proof', 'The longest pull request', 'The agent\'s praise for itself'], answer: 0, explain: 'The report is a claim. The proof is a fact.' },
-    { q: 'An update has also changed a test. What does that mean?', options: ['Nothing', 'Look closely: perhaps the behaviour has changed, and the test was adapted', 'That\'s always wrong'], answer: 1, explain: 'Green with a changed test isn\'t the same green as before.' },
-    { q: 'The run got stuck, but has six clean commits. What do you do?', options: ['Throw everything away', 'Repair everything yourself', 'Take over the six, and send off the rest with a better brief'], answer: 2, explain: 'That\'s what small commits are for.' }
+    { q: 'An update has also changed a test. What does that mean?', options: ['Nothing', 'Look closely: perhaps the behaviour has changed, and the test was adapted', 'That\'s always wrong: a test must never be changed together with a package, whatever the reason is'], answer: 1, explain: 'Green with a changed test isn\'t the same green as before.' },
+    { q: 'The run got stuck, but has six clean commits. What do you do?', options: ['Throw everything away, because a run that gets stuck can\'t be trusted', 'Repair everything yourself', 'Take over the six, and send off the rest with a better brief'], answer: 2, explain: 'That\'s what small commits are for.' }
   ],
   project:
   {

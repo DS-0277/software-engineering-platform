@@ -65,7 +65,7 @@ most: 4,
   ],
   quiz: [
     { q: 'Which kind of change do you read line by line?', options: ['All of them, always', 'None, there are tests, after all', 'Those with access, money or people\'s data'], answer: 2, explain: 'Where a hole would be expensive.' },
-    { q: 'An abuse test is green because the product doesn\'t exist. What\'s wrong with it?', options: ['It\'d also be green if the check were missing entirely', 'Nothing, green is green', 'It\'s too short'], answer: 0, explain: 'So: once red on purpose.' },
+    { q: 'An abuse test is green because the product doesn\'t exist. What\'s wrong with it?', options: ['It\'d also be green if the check were missing entirely', 'Nothing, green is green, and the product will come some time', 'It\'s too short'], answer: 0, explain: 'So: once red on purpose.' },
     { q: '"Only once" was ordered. How do you check that?', options: ['Believe the agent', 'A test that uses the same link twice', 'Wait for fifteen minutes'], answer: 1, explain: 'One sentence in the brief, one test.' }
   ],
   project:

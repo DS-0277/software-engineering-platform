@@ -52,9 +52,9 @@ npm test`
     }
   ],
   quiz: [
-    { q: '64 commits, one of them bad. How many steps by halving?', options: ['32', 'About 6', '64'], answer: 1, explain: 'Each step throws away half of what\'s left.' },
-    { q: 'When is <code>git bisect run</code> possible?', options: ['When there\'s a command that says "good" or "bad"', 'Always', 'Only on GitHub'], answer: 0, explain: 'That\'s what the test for the bug is for.' },
-    { q: 'Why does halving help less with huge commits?', options: ['Git can\'t open them', 'They cost more', 'You find the commit, but there are still 1,400 lines in it'], answer: 2, explain: 'Small commits pay off exactly here.' }
+    { q: '64 commits, one of them bad. How many steps by halving?', options: ['32, half of them', 'About 6', '64'], answer: 1, explain: 'Each step throws away half of what\'s left.' },
+    { q: 'When is <code>git bisect run</code> possible?', options: ['When there\'s a command that says "good" or "bad"', 'Always', 'When the project is on GitHub and has a server for tests'], answer: 0, explain: 'That\'s what the test for the bug is for.' },
+    { q: 'Why does halving help less with huge commits?', options: ['Git can\'t open them', 'Halving costs more there, because each step has to load the whole commit', 'You find the commit, but there are still 1,400 lines in it'], answer: 2, explain: 'Small commits pay off exactly here.' }
   ],
   project:
   {

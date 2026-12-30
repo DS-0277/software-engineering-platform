@@ -46,7 +46,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'When is a skill in the project enough, without a plugin?', options: ['When only this project needs it', 'Never', 'Only for beginners'], answer: 0, explain: 'In Git, everybody has it already.' },
     { q: 'What\'s the most sensible use of a marketplace?', options: ['Installing as many as possible', 'A list of your own company with checked parcels', 'Earning money'], answer: 1, explain: 'The same for everybody, with a version.' },
-    { q: 'What happens to shared skills that nobody\'s responsible for?', options: ['They get better', 'Nothing', 'They go out of date, and nobody dares to change them'], answer: 2, explain: 'A name belongs to it.' }
+    { q: 'What happens to shared skills that nobody\'s responsible for?', options: ['They get better by themselves, because everybody adds a little', 'Nothing', 'They go out of date, and nobody dares to change them'], answer: 2, explain: 'A name belongs to it.' }
   ],
   project:
   {

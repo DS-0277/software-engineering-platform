@@ -56,9 +56,9 @@ ex: The numbers and prices in the sketch are only examples.`
     }
   ],
   quiz: [
-    { q: 'Why "Use our components"?', options: ['Otherwise, the agent builds new ones, and soon there are eleven different buttons', 'Because pictures are forbidden', 'So that it goes more slowly'], answer: 0, explain: 'It can\'t see in a picture what already exists.' },
-    { q: 'What isn\'t in a sketch?', options: ['The order of the parts', 'What happens when it\'s empty, on the phone, or when you press', 'Where the photo is'], answer: 1, explain: 'States, widths and behaviour need words.' },
-    { q: 'You like the page of another shop. What do you give the agent?', options: ['"Copy this"', 'Nothing', 'A screenshot, and a sentence about what you like about it'], answer: 2, explain: 'The mood, not the copy.' }
+    { q: 'Why "Use our components"?', options: ['Otherwise, the agent builds new ones, and soon there are eleven different buttons', 'Because pictures are forbidden', 'The agent then works more slowly, and so it makes fewer mistakes with the colours and the spacing'], answer: 0, explain: 'It can\'t see in a picture what already exists.' },
+    { q: 'What isn\'t in a sketch?', options: ['The order of the parts, and which of them are supposed to be large', 'What happens when it\'s empty, on the phone, or when you press', 'Where the photo is'], answer: 1, explain: 'States, widths and behaviour need words.' },
+    { q: 'You like the page of another shop. What do you give the agent?', options: ['"Copy this", with the address, so that it can take over everything', 'Nothing', 'A screenshot, and a sentence about what you like about it'], answer: 2, explain: 'The mood, not the copy.' }
   ],
   project:
   {

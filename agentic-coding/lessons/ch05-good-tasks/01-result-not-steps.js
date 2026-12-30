@@ -57,7 +57,7 @@ run: function (b) {
   ],
   quiz: [
     { q: 'Which of these is a proof?', options: ['"It should work well"', '"350 g at 2400 cents a kilo make 840 cents"', '"Please check carefully"'], answer: 1, explain: 'You can compare it, and so can the agent.' },
-    { q: 'Why say the result and not the steps?', options: ['The agent often knows a better way, and your steps can contain mistakes', 'Because steps cost more tokens', 'Because agents don\'t understand steps'], answer: 0, explain: 'If there\'s a reason for a certain way, then say it, as a limit.' },
+    { q: 'Why say the result and not the steps?', options: ['The agent often knows a better way, and your steps can contain mistakes', 'Because steps cost more tokens', 'Agents don\'t understand steps. They only ever read the first and the last sentence of a brief'], answer: 0, explain: 'If there\'s a reason for a certain way, then say it, as a limit.' },
     { q: 'The agent put the function into a new file. Which part was missing?', options: ['The goal', 'The proof', 'The place'], answer: 2, explain: 'What you don\'t say gets guessed.' }
   ],
   project:

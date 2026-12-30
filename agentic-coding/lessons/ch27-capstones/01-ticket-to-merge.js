@@ -97,7 +97,7 @@ most: 3,
     }
   ],
   quiz: [
-    { q: 'Abel\'s ticket had one sentence. Where did the other rules come from?', options: ['The agent added them', 'From asking: whose, until when, what with the stock, what if twice', 'From the tests'], answer: 1, explain: 'That\'s your part of the work.' },
+    { q: 'Abel\'s ticket had one sentence. Where did the other rules come from?', options: ['The agent added them, because it knows how other markets handle this', 'From asking: whose, until when, what with the stock, what if twice', 'From the tests'], answer: 1, explain: 'That\'s your part of the work.' },
     { q: 'The function checks the owner, and yet anybody can cancel. How come?', options: ['The test is wrong', 'The page passes on the wrong phone number', 'The database is too slow'], answer: 1, explain: 'Each part was right by itself. The seam wasn\'t.' },
     { q: 'In which order do you work through a ticket?', options: ['Understand, spec, build with checks, review, hand over', 'Build, build, build, understand', 'Hand over, then review'], answer: 0, explain: 'The first step saves the most time.' }
   ],

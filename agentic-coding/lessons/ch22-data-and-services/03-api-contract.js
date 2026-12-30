@@ -81,7 +81,7 @@ console.log(check(created, { id: 7, total: '840', status: 'new' }));`
     }
   ],
   quiz: [
-    { q: 'What does an agent often forget in a contract?', options: ['The good answer', 'The bad answers, and what\'s to happen with them', 'The address'], answer: 1, explain: 'So ask for them expressly.' },
+    { q: 'What does an agent often forget in a contract?', options: ['The good answer, because it seems too obvious to write down', 'The bad answers, and what\'s to happen with them', 'The address'], answer: 1, explain: 'So ask for them expressly.' },
     { q: 'Which change breaks nobody?', options: ['An additional field in the answer that may be missing', 'A renamed field', 'An optional field becomes compulsory'], answer: 0, explain: 'Whoever doesn\'t know it simply ignores it.' },
     { q: 'What makes a contract reliable?', options: ['That it\'s long', 'That everybody has read it', 'That a test compares the real answers with it'], answer: 2, explain: 'Otherwise, it\'s soon only a wish.' }
   ],

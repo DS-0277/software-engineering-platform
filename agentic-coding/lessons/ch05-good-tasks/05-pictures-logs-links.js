@@ -38,7 +38,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'You have a log of 9,000 lines. What do you do?', options: ['Paste it all in, more is better', 'Say where it is and at what time it happened', 'Send a photo of it'], answer: 1, explain: 'The agent can search. You don\'t have to do it for it.' },
-    { q: 'Why send an error message as text rather than as a picture?', options: ['It can be searched for in the code word for word', 'Agents can\'t see pictures', 'It looks tidier'], answer: 0, explain: 'They can see pictures, but misread small print now and then.' },
+    { q: 'Why send an error message as text rather than as a picture?', options: ['It can be searched for in the code word for word', 'Agents can\'t see pictures and would have to guess what it says', 'It looks tidier'], answer: 0, explain: 'They can see pictures, but misread small print now and then.' },
     { q: 'What does a chat full of guesses do to the agent?', options: ['It gives it more ideas, always good', 'Nothing', 'It pulls it onto the wrong tracks'], answer: 2, explain: 'What\'s lying there gets followed.' }
   ],
   project:

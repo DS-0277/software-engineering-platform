@@ -62,8 +62,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What do you read first?', options: ['The first file in the list', 'What was ordered', 'The longest function'], answer: 1, explain: 'Otherwise you only check whether the code is beautiful, not whether it\'s right.' },
-    { q: 'You\'ve only got five minutes. Where do you begin?', options: ['Where the greatest damage could occur: money, access, deletion', 'At the top', 'With the texts'], answer: 0, explain: 'After that, you can stop without a bad conscience.' },
-    { q: '"I\'d have written it differently." Is that a finding?', options: ['Yes, always', 'Only with agents', 'Not in itself. The question is whether it does what was ordered'], answer: 2, explain: 'Otherwise you might as well write everything yourself.' }
+    { q: 'You\'ve only got five minutes. Where do you begin?', options: ['Where the greatest damage could occur: money, access, deletion', 'At the top', 'With the texts, because customers notice mistakes there first of all'], answer: 0, explain: 'After that, you can stop without a bad conscience.' },
+    { q: '"I\'d have written it differently." Is that a finding?', options: ['Yes, always', 'Yes, but only with agents, because people have reasons for their own style', 'Not in itself. The question is whether it does what was ordered'], answer: 2, explain: 'Otherwise you might as well write everything yourself.' }
   ],
   project:
   {

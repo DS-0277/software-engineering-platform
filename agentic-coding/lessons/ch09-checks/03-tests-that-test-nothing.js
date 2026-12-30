@@ -68,9 +68,9 @@ test('fewer than none is refused', () => {
     }
   ],
   quiz: [
-    { q: '40 new tests, all green. What do you know?', options: ['The code is right', 'Only that they\'re green. You have to look at what they compare', 'That there are too many'], answer: 1, explain: '<code>toBeDefined()</code> is always green.' },
-    { q: 'How do you find out whether a test is any use?', options: ['Count its lines', 'Run it twice', 'Break the code on purpose, and see whether it turns red'], answer: 2, explain: 'A smoke detector gets tested with smoke.' },
-    { q: 'Why is <code>expect(price(3)).toBe(3 * 650 * 0.9)</code> weak?', options: ['It contains the same formula, and with it the same mistake', 'It\'s too short', 'There\'s a number in it'], answer: 0, explain: 'Better: a result that you\'ve worked out by hand.' }
+    { q: '40 new tests, all green. What do you know?', options: ['The code is right, because 40 tests can\'t all be wrong at the same time', 'Only that they\'re green. You have to look at what they compare', 'That there are too many'], answer: 1, explain: '<code>toBeDefined()</code> is always green.' },
+    { q: 'How do you find out whether a test is any use?', options: ['Count its lines', 'Run it twice, and see whether the same thing comes out both times', 'Break the code on purpose, and see whether it turns red'], answer: 2, explain: 'A smoke detector gets tested with smoke.' },
+    { q: 'Why is <code>expect(price(3)).toBe(3 * 650 * 0.9)</code> weak?', options: ['It contains the same formula, and with it the same mistake', 'It\'s too short', 'There\'s a number in it, and numbers don\'t belong in a test at all'], answer: 0, explain: 'Better: a result that you\'ve worked out by hand.' }
   ],
   project:
   {

@@ -47,8 +47,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What does "always allow" do?', options: ['It allows this one step', 'It writes a rule that stays in force', 'It switches off the agent'], answer: 1, explain: 'That\'s why the rule should be exact.' },
-    { q: 'Which one can you safely allow for good?', options: ['npm test', 'curl', 'rm'], answer: 0, explain: 'It only looks, and it comes up all the time.' },
-    { q: 'What\'s the real danger with many questions?', options: ['They cost tokens', 'The agent gets offended', 'After the thirtieth harmless one, nobody reads any more'], answer: 2, explain: 'Fewer questions, but the right ones.' }
+    { q: 'Which one can you safely allow for good?', options: ['npm test', 'curl, for any address', 'rm'], answer: 0, explain: 'It only looks, and it comes up all the time.' },
+    { q: 'What\'s the real danger with many questions?', options: ['They cost tokens', 'The agent waits for you each time and forgets what it was doing', 'After the thirtieth harmless one, nobody reads any more'], answer: 2, explain: 'Fewer questions, but the right ones.' }
   ],
   project:
   {

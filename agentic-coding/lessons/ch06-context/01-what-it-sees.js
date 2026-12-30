@@ -52,8 +52,8 @@ result: function (h) { var need = ['price', 'test', 'report', 'rules'].filter(fu
   ],
   quiz: [
     { q: 'What does an agent know about your project if it\'s not in its context?', options: ['Nothing', 'What it learned last week', 'Everything that\'s on the disk'], answer: 0, explain: 'It can go and get it. But until then, it doesn\'t exist for it.' },
-    { q: 'Why is a very full context bad even before it\'s full?', options: ['The screen gets smaller', 'Important lines get overlooked more easily, and every step costs more', 'The agent gets tired'], answer: 1, explain: 'More isn\'t better. The right things are better.' },
-    { q: 'What takes up space without your having typed it?', options: ['Only your own messages count', 'Only files count', 'Tool instructions, files that were read and the output of commands'], answer: 2, explain: 'In Claude Code, /context shows it.' }
+    { q: 'Why is a very full context bad even before it\'s full?', options: ['The screen gets smaller', 'Important lines get overlooked more easily, and every step costs more', 'The agent gets tired, writes shorter answers and stops asking you questions'], answer: 1, explain: 'More isn\'t better. The right things are better.' },
+    { q: 'What takes up space without your having typed it?', options: ['Only your own messages, together with the answers that the agent gave to them', 'Only files count', 'Tool instructions, files that were read and the output of commands'], answer: 2, explain: 'In Claude Code, /context shows it.' }
   ],
   project:
   {
