@@ -32,6 +32,9 @@
   ask(9, 'What does a complete user flow need besides the happy path?', ['The colours of every screen', 'Ways on for when something goes wrong', 'A list of all the functions of the product', 'The feelings of the person at every step'], 1, 'Full, wrong, broken, back, meanwhile.');
   ask(9, 'One screen with 14 fields or four with one topic each: what decides?', ['The number of clicks', 'The three clicks rule', 'How much people have to think', 'Whichever is quicker to program'], 2, 'For practised people like Bea, the answer can be the other way round.');
   ask(9, 'A button needs 4 seconds. What must happen at once?', ['The button shows that it\'s working', 'The person is asked to press again', 'The screen goes blank until the answer\'s there', 'Nothing, 4 seconds are within the normal range'], 0, 'The first sign comes within a tenth of a second.');
+  ask(10, 'What\'s the difference between a wireframe and a mockup?', ['The wireframe can be clicked, the mockup can\'t', 'A mockup is always drawn by hand', 'The wireframe shows the plan, the mockup the finished look', 'There\'s none, they\'re two words for the same thing'], 2, 'And a prototype can be used, whatever it\'s made of.');
+  ask(10, 'Which test data belong on a screen?', ['The longest name, zero, one and many', 'A short, pretty name so that the draft looks good', 'Lorem ipsum', 'Real passengers with their addresses'], 0, 'At the edges, it breaks.');
+  ask(10, 'What does it mean to use the lowest suitable fidelity?', ['To save on colours', 'To show only sketches on principle', 'To hide mistakes from the client until later', 'To take the simplest draft that answers the question'], 3, 'The more finished it looks, the more people talk about the look.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

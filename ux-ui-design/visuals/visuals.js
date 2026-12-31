@@ -103,4 +103,11 @@
   v('action-response', '100, 1,000, 10,000', 'timing', 'How long is a second?', 'Set the answer time and press the button. Then switch on the help.');
   v('first-visit', 'What helps instead', 'three-welcomes', 'Three welcomes', 'Marek is standing at the harbour and has just installed the app. The ferry leaves in 12 minutes.');
   v('pause-resume', 'Four kinds of break', 'carry-on', 'Marek\'s evening', 'One booking, three breaks.');
+  // Chapter 10
+  v('sketching', 'The alphabet of sketches', 'sketch-pad', 'A sketch pad', 'Choose a symbol and place it by clicking. Or take the pencil. Draw the screen "Next sailings": heading, three rows, one button.');
+  v('flow-to-wireframe', 'From box to screen', 'from-box', 'A box becomes a screen', '"Choose the sailing", from the flow to the wireframe.');
+  v('content-order', 'How to decide the order', 'rank-content', 'Rank the start page', 'It\'s 6:50 in the morning. Put the parts in order with the arrows. On the right, you see how many of 100 visitors find what they came for without scrolling.');
+  v('real-content', 'Lorem ipsum lies', 'stress', 'The same ticket, real data', 'Switch through the cases.');
+  v('fidelity', 'Fidelity', 'one-screen', 'From the sketch to the mockup', 'One screen, four stages. Watch what\'s added, and what people say about it.');
+  v('early-feedback', 'Four sentences to begin with', 'critique', 'The critique', 'You\'re showing the wireframe of the price page. Three people sit there.');
 })();

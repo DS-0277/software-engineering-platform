@@ -55,5 +55,11 @@ window.CHAPTERS = [
     title: 'User flows and interaction',
     summary: 'The way through a product, screen by screen and moment by moment.',
     lessons: ['user-flow', 'unhappy-paths', 'fewer-clearer', 'smart-defaults', 'action-response', 'first-visit', 'pause-resume']
+  },
+  {
+    id: 'wireframes',
+    title: 'Sketches and wireframes',
+    summary: 'From the first line on paper to a screen that can be discussed.',
+    lessons: ['sketching', 'flow-to-wireframe', 'content-order', 'real-content', 'fidelity', 'early-feedback']
   }
 ];
