@@ -131,19 +131,21 @@ run: function (v) { var d = { sketch: [1, 'You take a new sheet of paper.'], pro
 goals: [['Lose fewer than 10 hours', function (v, r) { return +r.cards[0][1] < 10; }], ['Lose only one hour', function (v, r) { return +r.cards[0][1] === 1; }]], tries: [{ when: 'proto' }, { when: 'sketch' }]
 });
 
-KT3D.lab('harbour-tour', { set: 'harbour', view: { dist: 13, y: 0.9, z: 0.3, pitch: 0.42 },
-  actors: Object.assign({
-    ferry: ['t_ferry', { x: -3.4, z: -0.4, ry: 0.5, tint: 'teal', tag: 'Heron', info: ['The Heron', '120 places. It sails to Alder and back all day.'] }],
-    puffin: ['t_ferry', { x: 3.2, z: -1.4, ry: -0.6, s: 0.75, tint: 'persimmon', tag: 'Puffin', info: ['The Puffin', '60 places. Small, and the first one that stays at home in strong wind.'] }],
-    chart: ['t_chart', { x: -1, z: 2.3, tint: 'butter', tag: 'timetable', info: ['The timetable', 'On paper, behind glass. Half of the passengers take a photo of it.'] }],
-    machine: ['t_signal', { x: 1.2, z: 2.2, tint: 'mustard', tag: 'ticket machine', info: ['The ticket machine', 'Bought in 2011. In the afternoon, the sun shines on its screen.'] }],
-    flag: ['t_flag', { x: 4.2, z: 1.6, tint: 'red', tag: 'wind', info: ['The flag', 'Sunil Perera, the harbour master, looks at it more often than at the app.'] }]
-  }, {}),
+KT3D.lab('harbour-tour', { set: 'harbour', view: { dist: 12.6, y: 1.1, z: -0.8, pitch: 0.34 },
+  actors: {
+    ferry: ['t_ferry', { x: -3.6, z: 0.9, ry: 0.4, tint: 'teal', tag: 'Heron', info: ['The Heron', '120 places. It sails to Alder and back all day.'] }],
+    puffin: ['t_ferry', { x: 3.6, z: 0.7, ry: -0.5, s: 0.75, tint: 'persimmon', tag: 'Puffin', info: ['The Puffin', '60 places. Small, and the first one that stays at home in strong wind.'] }],
+    chart: ['t_chart', { x: 0.75, y: 0.44, z: -2.3, s: 1.15, tint: 'butter', tag: 'timetable', info: ['The timetable', 'On paper, behind glass. Half of the passengers take a photo of it.'] }],
+    machine: ['t_kiosk', { x: -1.7, y: 0.44, z: -2.45, s: 0.78, tint: 'teal', tag: 'ticket machine', info: ['The ticket machine', 'Bought in 2011. In the afternoon, the sun shines on its screen.'] }],
+    leila: ['t_person', { x: -0.85, y: 0.44, z: -2.3, ry: -0.7, s: 0.8, tint: 'mustard', tag: 'Leila', info: ['Leila Haddad', 'A nurse who lives on Alder and sails to work.'] }],
+    sunil: ['t_person', { x: 3.1, y: 0.44, z: -2.3, ry: 0.3, s: 0.8, tint: 'plum', tag: 'Sunil', info: ['Sunil Perera', 'The harbour master. Decides which ferry sails.'] }],
+    flag: ['t_flag', { x: 3.75, y: 0.44, z: -2.4, tint: 'red', tag: 'wind', info: ['The flag', 'Sunil Perera, the harbour master, looks at it more often than at the app.'] }]
+  },
   scenes: [
     { tab: 'A normal day', start: ['Saltmere harbour', 'Click the things with a label, then go on.'], steps: [
-      { t: 'The ferries', p: 'The Heron leaves for Alder at 09:40, the Puffin at 10:15. Regulars like Leila know that by heart.', do: { ferry: { x: -1.6, idle: 'bob' } } },
+      { t: 'The ferries', p: 'The Heron leaves for Alder at 09:40, the Puffin at 10:15. Regulars like Leila know that by heart.', do: { ferry: { x: -2.4, idle: 'bob' } } },
       { t: 'The timetable', p: 'It hangs behind glass. It changes four times a year, and the photos on people\'s phones don\'t.', do: { chart: { idle: 'glow' } } },
-      { t: 'The ticket machine', p: 'There is a queue in front of it, and next to it stands Bea Costa from window 1, who explains it. Again.', do: { machine: { idle: 'glow' }, chart: { idle: 'none' } } }
+      { t: 'The ticket machine', p: 'There is a queue in front of it, and next to it stands Bea Costa from window 1, who explains it. Again.', do: { machine: { idle: 'glow' }, chart: { idle: 'none' }, leila: { hop: 0.2 } } }
     ] },
     { tab: 'A windy day', start: ['The same harbour, wind force 8', 'What do the passengers know, and from whom?'], steps: [
       { t: 'The decision', p: 'At 07:05, Sunil Perera decides: the Puffin stays in the harbour. The Heron sails for now.', do: { flag: { idle: 'shake' }, puffin: { idle: 'shake' } } },

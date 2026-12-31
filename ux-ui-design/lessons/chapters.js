@@ -115,5 +115,29 @@ window.CHAPTERS = [
     title: 'Forms',
     summary: 'Ask less, help more, and handle errors, payment and signing in.',
     lessons: ['ask-less', 'labels-order', 'right-field', 'help-typing', 'form-errors', 'paying', 'signing-in']
+  },
+  {
+    id: 'states',
+    title: 'Every state',
+    summary: 'Empty, loading, partial, error, full: the screens nobody drew.',
+    lessons: ['every-state', 'empty-screens', 'waiting', 'no-signal', 'our-fault', 'extremes']
+  },
+  {
+    id: 'tables',
+    title: 'Lists, tables and dashboards',
+    summary: 'Lists, tables and dashboards for passengers and staff.',
+    lessons: ['list-cards-table', 'readable-tables', 'working-rows', 'phone-tables', 'dashboard', 'dense-calm']
+  },
+  {
+    id: 'devices',
+    title: 'Phones, tablets and other screens',
+    summary: 'From watch to wall: phones, tablets, ticket machines and big displays.',
+    lessons: ['thumbs', 'gestures', 'apple', 'google', 'many-sizes', 'web-or-app', 'machines-displays', 'watch-voice']
+  },
+  {
+    id: 'accessibility',
+    title: 'Accessibility',
+    summary: 'Design that works for eyes, ears, hands and heads of every kind.',
+    lessons: ['left-out', 'the-rules', 'the-law', 'seeing-help', 'hearing-screen', 'no-mouse', 'thinking-reading', 'sound-video', 'check-plan']
   }
 ];

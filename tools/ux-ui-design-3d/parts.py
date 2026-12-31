@@ -62,6 +62,32 @@ def pencil_kit(): lathe([(0, 0), (.03, .08), (.09, .28)], (0, 0, 0), W('pale', '
 def magnifier(): tube([(.42*math.cos(i*math.pi/8), 0, 1.1+.42*math.sin(i*math.pi/8)) for i in range(16)], .055, mat('brass', .4, .6), cyc=True); tube([(0, 0, .66), (0, 0, .05)], .08, W('walnut', 'z'))
 @prop
 def t_cup(): lathe([(0, 0), (.2, 0), (.27, .42), (.27, .42), (.235, .42), (.18, .05), (0, .05)], (0, 0, 0), pl(.5)); tube([(.25, 0, .34), (.42, 0, .3), (.38, 0, .14), (.21, 0, .1)], .035, pl(.5))
+@prop
+def t_person():     # a wooden figure: the coat takes the colour
+    lathe([(0, 0), (.3, 0), (.33, .06), (.33, .2), (.27, .75), (.25, 1.0), (.17, 1.16), (.09, 1.2), (0, 1.2)], (0, 0, 0), pl(.65)); [tube([(e*.24, 0, 1.02), (e*.34, -.05, .8), (e*.31, -.14, .58)], .062, pl(.65)) for e in (-1, 1)]
+@prop
+def person_kit():
+    cyl(.075, .12, (0, 0, 1.17), W('oak', 'z', .7), b=.01); ball(.235, (0, 0, 1.44), W('oak', 'z', .6)); [ball(.026, (e*.085, -.222, 1.47), dk(), n=10) for e in (-1, 1)]; ball(.25, (0, .035, 1.5), W('walnut', 'z', .7), (1, 1, .86)); [ball(.066, (e*.31, -.15, .56), W('oak', 'z', .7), n=14) for e in (-1, 1)]
+@prop
+def t_chair():      # a wheelchair: seat and back take the colour, a figure sits at y .16
+    box((.62, .56, .09), (0, 0, .5), pl(.6), .03); box((.62, .08, .55), (0, .28, .78), pl(.6), .03)
+@prop
+def chair_kit():
+    [tube([(e*.38, .1+.42*math.cos(a*math.pi/12), .44+.42*math.sin(a*math.pi/12)) for a in range(24)], .035, dk(), cyc=True) for e in (-1, 1)]; [tube([(e*.38, .1+.4*math.cos(a), .44+.4*math.sin(a)), (e*.38, .1-.4*math.cos(a), .44-.4*math.sin(a))], .012, st()) for e in (-1, 1) for a in (0, .8, 1.6, 2.4)]
+    [tube([(e*.26, -.34+.09*math.cos(a*math.pi/6), .1+.09*math.sin(a*math.pi/6)) for a in range(12)], .022, dk(), cyc=True) for e in (-1, 1)]; [tube([(e*.28, .28, 1.02), (e*.28, .42, 1.04)], .025, dk()) for e in (-1, 1)]; [tube([(e*.26, -.24, .5), (e*.26, -.36, .14)], .022, st()) for e in (-1, 1)]; box((.5, .2, .03), (0, -.42, .13), dk(), .01)
+@prop
+def t_case():       # a suitcase
+    box((.62, .3, .78), (0, 0, .47), pl(.55), .07); [box((.66, .32, .04), (0, 0, z), pl(.55), .015) for z in (.3, .64)]
+@prop
+def case_kit(): tube([(-.14, 0, .84), (-.14, 0, 1.14), (.14, 0, 1.14), (.14, 0, .84)], .02, st()); [ball(.05, (e*.22, 0, .05), dk(), n=12) for e in (-1, 1)]
+@prop
+def cane():         # a white cane, leaning forward
+    tube([(0, 0, .95), (.02, -.7, .03)], .022, mat('cream', .6)); tube([(0, .015, .97), (0, .06, 1.02)], .03, dk()); tube([(.0155, -.55, .215), (.02, -.69, .035)], .024, mat('red' if 'red' in P else 'persimmon', .6))
+@prop
+def t_pushchair():
+    box((.5, .62, .1), (0, 0, .5), pl(.65), .04); box((.5, .1, .5), (0, .3, .72), pl(.65), .04, (-14, 0, 0)); lathe([(0, .3), (.16, .27), (.27, .15), (.3, 0)], (0, .18, .86), pl(.65), n=24)
+@prop
+def pushchair_kit(): [tube([(e*.27, y+.11*math.cos(a*math.pi/6), .13+.11*math.sin(a*math.pi/6)) for a in range(12)], .028, dk(), cyc=True) for e in (-1, 1) for y in (-.28, .28)]; [tube([(e*.25, -.28, .14), (e*.25, .1, .5), (e*.25, .62, 1.05)], .022, st()) for e in (-1, 1)]; tube([(-.25, .62, 1.05), (.25, .62, 1.05)], .035, dk())
 
 if __name__ == '__main__':
     out = {}; import kit

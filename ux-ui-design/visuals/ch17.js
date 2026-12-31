@@ -22,21 +22,21 @@ UX.lab('curve-editor', function (b) {
 });
 
 KT3D.lab('ticket-page', { set: 'designstudio', view: { dist: 8.5, y: 1.3, z: 0.4, pitch: 0.24, yaw: 0.2 },
-  actors: { list: ['t_layer', { x: -0.2, y: 1.6, z: 0, s: 1.7, rx: 1.35, tint: 'cream', tag: 'list', info: ['The list', 'Today\'s sailings.'] }],
-    r1: ['t_uibar', { x: -0.2, y: 2.2, z: 0.35, s: 1.4, rx: 1.35, tint: 'mustard', tag: '09:40', info: ['09:40 to Alder', 'The first row.'] }],
-    r2: ['t_uibar', { x: -0.2, y: 1.7, z: 0.45, s: 1.4, rx: 1.35, tint: 'teal', tag: '10:15', info: ['10:15 to Tern', 'The row Marek taps on.'] }],
-    r3: ['t_uibar', { x: -0.2, y: 1.2, z: 0.55, s: 1.4, rx: 1.35, tint: 'lake', tag: '11:30', info: ['11:30 to Rowan', 'The third row.'] }],
+  actors: { list: ['t_layer', { x: -0.2, y: 1.6, z: 0, s: 1.7, rx: 1.35, tint: 'cream', tag: 'list', tagY: 1.35, info: ['The list', 'Today\'s sailings.'] }],
+    r1: ['t_uibar', { x: -0.2, y: 2.2, z: 0.35, s: 1.4, rx: 1.35, tint: 'mustard', tag: '09:40', tagY: -0.05, info: ['09:40 to Alder', 'The first row.'] }],
+    r2: ['t_uibar', { x: -0.2, y: 1.7, z: 0.45, s: 1.4, rx: 1.35, tint: 'teal', tag: '10:15', tagY: -0.05, info: ['10:15 to Tern', 'The row Marek taps on.'] }],
+    r3: ['t_uibar', { x: -0.2, y: 1.2, z: 0.55, s: 1.4, rx: 1.35, tint: 'lake', tag: '11:30', tagY: -0.05, info: ['11:30 to Rowan', 'The third row.'] }],
     page: ['t_layer', { x: -0.2, y: 1.7, z: 0.6, s: 0.5, rx: 1.35, vis: 0, tint: 'teal', tag: 'page', info: ['The page of the 10:15', 'Pier, arrival, price, button.'] }] },
   scenes: [
     { tab: 'The row grows', start: ['Connected', 'Marek taps on 10:15.'], steps: [
       { t: 'The touch', p: 'The row comes a little closer. "I noticed you."', do: { r2: { z: 0.9, idle: 'glow' } } },
-      { t: 'It grows', p: 'The row itself turns into the page. The others step back.', do: { r2: { vis: 0, idle: 'none' }, page: { vis: 1, s: 1.75, z: 1.2 }, r1: { z: -0.4 }, r3: { z: -0.4 }, list: { z: -0.7 } } },
-      { t: 'And back', p: 'Back: the page shrinks into its row. Marek knows exactly where the list was.', do: { page: { vis: 0, s: 0.5, z: 0.6 }, r2: { vis: 1, z: 0.45 }, r1: { z: 0.35 }, r3: { z: 0.55 }, list: { z: 0 } } }
+      { t: 'It grows', p: 'The row itself turns into the page. The others step back.', do: { r2: { vis: 0, idle: 'none' }, page: { vis: 1, s: 1.75, z: 1.2 }, r1: { z: -0.4, tag: '' }, r3: { z: -0.4, tag: '' }, list: { z: -0.7, tag: '' } } },
+      { t: 'And back', p: 'Back: the page shrinks into its row. Marek knows exactly where the list was.', do: { page: { vis: 0, s: 0.5, z: 0.6 }, r2: { vis: 1, z: 0.45 }, r1: { z: 0.35, tag: '09:40' }, r3: { z: 0.55, tag: '11:30' }, list: { z: 0, tag: 'list' } } }
     ] },
     { tab: 'It appears from anywhere', start: ['Without a connection', 'The same tap, but the page comes flying in from the right.'], steps: [
       { t: 'The page flies in', p: 'From the right, turning, 900 milliseconds.', do: { page: { x: 3.6, y: 2.6, s: 1.3, ry: 0.9, vis: 1 }, r2: { idle: 'none' } } },
-      { t: 'And lands', p: 'Which sailing is that? Marek looks for the time.', do: { page: { x: -0.2, y: 1.7, s: 1.75, ry: 0, z: 1.2 } } },
-      { t: 'And back', p: 'It disappears upwards, though it came from the right.', do: { page: { y: 5, vis: 0 } }, pop: ['red', 'Flow broken', 'Came from the right, left through the ceiling. The map in the head is wrong now. The way back is the way there, backwards.', 'close', 'I see'] }
+      { t: 'And lands', p: 'Which sailing is that? Marek looks for the time.', do: { page: { x: -0.2, y: 1.7, s: 1.75, ry: 0, z: 1.2 }, r1: { tag: '' }, r2: { tag: '' }, r3: { tag: '' }, list: { tag: '' } } },
+      { t: 'And back', p: 'It disappears upwards, though it came from the right.', do: { page: { y: 5, vis: 0 }, r1: { tag: '09:40' }, r2: { tag: '10:15' }, r3: { tag: '11:30' }, list: { tag: 'list' } }, pop: ['red', 'Flow broken', 'Came from the right, left through the ceiling. The map in the head is wrong now. The way back is the way there, backwards.', 'close', 'I see'] }
     ] }
   ] });
 

@@ -184,4 +184,38 @@
   v('form-errors', 'Scolded after one letter', 'error-timing', 'The timing lab', 'Type an email address, once wrongly (without the @) and once correctly. Compare when each form speaks up.');
   v('paying', '$12, no, $14.90', 'checkout-repair', 'The checkout, repaired', 'Five changes to the old payment page.');
   v('signing-in', '"Please create an account"', 'four-ways', 'Four ways in', 'Four people. Which way do you offer first?');
+  // Chapter 20
+  v('every-state', 'The beautiful ticket page', 'state-switcher', 'The state switcher', '"My tickets" in six states. Which of them would you have forgotten?');
+  v('empty-screens', 'A white wall', 'three-empty', 'Three empty screens', 'Same emptiness, three meanings.');
+  v('waiting', 'Two seconds', 'feels-faster', 'Which feels faster?', 'The same sailings, always exactly 3 seconds. Start each one and pay attention to your feeling.');
+  v('no-signal', 'In the middle of the sea', 'cut-connection', 'Cut the connection', 'Buy a ticket, pull the plug, and see what still works. Compare the old app with the new one.');
+  v('our-fault', 'Tuesday, 7:05', 'storm-day', 'The storm-day simulator', 'It\'s 7:05. You decide what passengers see. Every choice has its consequences. (A made-up day, with sensible estimates.)');
+  v('extremes', 'Wolfeschlegelsteinhausen', 'stress-design', 'Stress the design', 'One card, three layouts of the code behind it. Turn everything up and see which one holds. (Real HTML in your browser.)');
+  // Chapter 21
+  v('list-cards-table', 'Three people, one timetable', 'three-timetables', 'One timetable, three ways', 'Choose a form and try to answer the question. How long do you need?');
+  v('readable-tables', '1,284.50 and 96', 'table-repair', 'The table repair', 'Six steps. The data never changes.');
+  v('working-rows', '214 bookings before lunch', 'staff-screen', 'The staff screen', 'Refund everybody for the cancelled 10:15. How many clicks do you need?');
+  v('phone-tables', '9 columns, 6 centimetres', 'table-edge', 'Drag the screen edge', 'The same plan of sailings. Choose a way, then make the screen narrower.');
+  v('dashboard', '24 clocks', 'harbour-screen', 'The harbour master\'s screen', 'Sunil decides at 7:05 whether ferries sail. Click the parts.');
+  v('dense-calm', '"Now it\'s modern, and I\'m slower"', 'density-slider', 'The density slider', 'How many bookings does Bea see on one screen, and how safely does Bea hit the right one? (Heights are real, the times are rough estimates.)');
+  // Chapter 22
+  v('thumbs', 'A child on one arm', 'thumb-map', 'The hand overlay', 'Choose a grip and tap on the areas. What can the thumb reach? (Roughly. Hands and phones differ.)');
+  v('gestures', 'The hidden ticket', 'gesture-lab', 'The gesture lab', 'Three rows. Try to delete one, first only by swiping, then with the button. You can also use a mouse: press and drag to the left.');
+  v('apple', '"Feels foreign"', 'iphone-version', 'The iPhone version', 'The ticket page the way iPhone users expect it. Click the parts. (Simplified drawing.)');
+  v('google', 'Another house, other customs', 'android-version', 'The Android version', 'The same ticket page as Android users expect it. Click the parts. (Simplified drawing.)');
+  v('many-sizes', 'Just larger isn\'t better', 'resize-app', 'Resize the app', 'From the phone to the desktop. Watch when the arrangement changes.');
+  v('web-or-app', '"We need an app!"', 'web-app-dials', 'Website or app?', 'Describe the people. What pays off? (A rule of thumb, not a law.)');
+  v('machines-displays', 'The machine on pier 1', 'ticket-machine', 'The ticket machine in the hall', 'Walk through the hall with Henrik, and look at what disturbs. Drag to turn.');
+  v('watch-voice', 'Two seconds on the wrist', 'same-task', 'Same task, four devices', '"When does my ferry leave, and from where?"');
+  // Chapter 23
+  v('left-out', 'Eight people in front of one machine', 'eight-people', 'Eight passengers, one machine', 'Click the people, then follow the steps. Drag to turn.');
+  v('the-rules', 'Four words hold it all together', 'pour-map', 'The map of the rules', 'Four principles, 13 guidelines, 86 testable criteria. Walk through them with the booking.');
+  v('the-law', 'Three laws you\'ll meet', 'which-rule', 'Which rule applies?', 'Four cases. A first estimate, not legal advice.');
+  v('seeing-help', 'Henrik\'s phone', 'five-eyes', 'The booking through six pairs of eyes', 'Only a simulation, but one that opens eyes.');
+  v('hearing-screen', '"Button. Button. Image."', 'reader-view', 'The same page, seen and heard', 'Left the screen, below what\'s read out. (Simplified.)');
+  v('no-mouse', 'The mouse is broken', 'keyboard-only', 'Only the keyboard', 'Click "Start", then use only Tab, Shift+Tab, Enter and Space. Buy a ticket to Tern. First with the old page, then with the new one.');
+  v('thinking-reading', 'The invisible majority', 'calm-screen', 'Calm the screen', 'Six switches. Turn off what disturbs, and add what helps, until even a very tired person knows what to do.');
+  v('sound-video', 'The film without sound', 'caption-edit', 'The caption editor', 'The safety film, five captions. Repair the bad ones by choosing a better version, then play it.');
+  v('check-plan', '"All green!"', 'find-rate', 'Who finds what?', 'Choose what you check with. A model: how many of 40 obstacles do you find? (The shares are rough values from studies and experience.)');
+  v('check-plan', 'Accessibility notes on a design', 'access-notes', 'Notes for the handover', 'Click the numbers of the design. This is what goes to Theo.');
 })();

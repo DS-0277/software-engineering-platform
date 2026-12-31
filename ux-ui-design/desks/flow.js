@@ -24,7 +24,7 @@
   }
   /* rows by distance from the start, then boxes side by side */
   function svg(s, sel) {
-    var ids = Object.keys(s.N), lev = {}, st = ids.filter(function (i) { return s.N[i].k === 'start'; }), Q = st.slice(); st.forEach(function (i) { lev[i] = 0; }); while (Q.length) { var x = Q.shift(); s.E.forEach(function (e) { if (e.a === x && lev[e.b] === undefined) { lev[e.b] = lev[x] + 1; Q.push(e.b); } }); }
+    var ids = Object.keys(s.N), lev = {}, st = ids.filter(function (i) { return s.N[i].k === 'start'; }), Q; if (!st.length) st = ids.slice(0, 1); Q = st.slice(); st.forEach(function (i) { lev[i] = 0; }); while (Q.length) { var x = Q.shift(); s.E.forEach(function (e) { if (e.a === x && lev[e.b] === undefined) { lev[e.b] = lev[x] + 1; Q.push(e.b); } }); }
     var max = Math.max.apply(null, [0].concat(ids.map(function (i) { return lev[i] || 0; }))); ids.forEach(function (i) { if (lev[i] === undefined) lev[i] = max + 1; }); var rows = []; ids.forEach(function (i) { (rows[lev[i]] = rows[lev[i]] || []).push(i); }); rows = rows.filter(Boolean); var BW = 168, GX = 26, GY = 46, W = Math.max.apply(null, [2].concat(rows.map(function (r) { return r.length; }))) * (BW + GX) + 40, pos = {}, y = 14, out = '';
     var row = {}, col = {}, last = [], under = [], over = []; rows.forEach(function (r, i) { last[i] = r.length - 1; r.forEach(function (id, k) { row[id] = i; col[id] = k; }); });
     function pill(t) { return t ? S.wide(t, 13, 600) + 12 : 0; }
