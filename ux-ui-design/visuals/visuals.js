@@ -284,4 +284,12 @@
   v('check-built', '"Looks good!"', 'design-qa', 'Find the differences', 'This is what was built. The agreement: text at least 17, cards with corner 10 that show time, destination, pier and places, warnings with a contrast of at least 4.5, and a main button called Buy ticket, 48 high. Mark the five deviations. Three things only look wrong, but are fine.');
   v('design-sprints', 'Two boats that sail one behind the other', 'two-tracks', 'The two tracks', 'Three sprints, seen from above. Go forward step by step.');
   v('design-debt', '"Just for now"', 'debt-sim', 'The interest', 'You decide each month how much time goes into tidying up. What happens in a year? (A model, not a forecast.)');
+  // Chapter 32
+  v('better-means', 'The first of June', 'measure-builder', 'The measure builder', 'Five wishes. Which number would really show whether they come true?');
+  v('how-it-felt', 'A smiley at the airport', 'sus-calculator', 'The SUS calculator', 'Ten sentences, each from 1 (don\'t agree at all) to 5 (agree completely). Answer them for an app that you know.');
+  v('reading-behaviour', 'Numbers don\'t lie, but they keep quiet', 'two-stories', 'One curve, two stories', 'Click through the same curve with two explanations.');
+  v('ab-tests', 'Two buttons for Grace', 'read-result', 'Read a result', 'Version A: 46 of 100 finish. Set how many people took part and how B did. When may you believe it?');
+  v('listen-weekly', 'The drawer', 'feedback-board', 'The feedback board', 'One week: calls, reviews, notes from the window. Sort them by the problem, not by where they come from.');
+  v('improve-or-restart', '"Let\'s do everything anew!"', 'two-paths', 'Two paths over a year', 'On the left, the big redesign. On the right, small steps. Go through the months.');
+  v('improve-or-restart', 'If big, then like this', 'redesign-cases', 'Big or small?', 'Four situations. What do you advise?');
 })();

@@ -187,5 +187,11 @@ window.CHAPTERS = [
     title: 'Working with developers',
     summary: 'From the first question to the last pixel: designing together instead of throwing it over the wall.',
     lessons: ['early-often', 'hand-over', 'cannot-build', 'check-built', 'design-sprints', 'design-debt']
+  },
+  {
+    id: 'after-launch',
+    title: 'After the launch',
+    summary: 'Measuring whether it helps, listening every week, and improving without starting from scratch.',
+    lessons: ['better-means', 'how-it-felt', 'reading-behaviour', 'ab-tests', 'listen-weekly', 'improve-or-restart']
   }
 ];
