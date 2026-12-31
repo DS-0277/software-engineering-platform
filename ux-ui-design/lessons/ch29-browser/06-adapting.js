@@ -6,7 +6,7 @@ window.LESSONS.push({
     {
       heading: 'Three questions to the browser',
       html: `
-<p>In Chapter 14, you decided <b>where</b> a layout breaks. Now you tell the browser. There are three tools:</p>
+<p>In Chapter 22, you decided <b>where</b> a layout breaks. Now you tell the browser. There are three tools:</p>
 <ol><li><b>Fluid:</b> it stretches by itself (<code>fr</code>, <code>%</code>, <code>clamp</code>). Always the first choice.</li><li><b>Container query:</b> "How much space does <b>this card</b> have?"</li><li><b>Media query:</b> "How wide is the <b>screen</b>? Is it dark? Does the person want little motion?"</li></ol>
 `
     },

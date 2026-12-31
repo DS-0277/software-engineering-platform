@@ -12,7 +12,7 @@ window.LESSONS.push({
     {
       heading: 'Why big redesigns often disappoint',
       html: `
-<ul><li><b>Regulars lose their habits.</b> They grumble, rightly. (Jakob's law, Chapter 7.)</li><li><b>100 changes at once:</b> if it gets worse, nobody knows which one it was.</li><li><b>The old one had reasons.</b> That strange line of text at the bottom? It saved 200 calls a year.</li><li><b>For months, nothing gets better,</b> because everybody's working on the new one.</li></ul>
+<ul><li><b>Regulars lose their habits.</b> They grumble, rightly. (Jakob's law, Chapter 2.)</li><li><b>100 changes at once:</b> if it gets worse, nobody knows which one it was.</li><li><b>The old one had reasons.</b> That strange line of text at the bottom? It saved 200 calls a year.</li><li><b>For months, nothing gets better,</b> because everybody's working on the new one.</li></ul>
 `
     },
     {

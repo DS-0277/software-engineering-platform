@@ -299,4 +299,17 @@
   v('worth', '"And what does that bring us?"', 'value-calc', 'The value calculator', 'What does a better booking bring in a year? Move the assumptions. (Rough, and that\'s how it should be sold.)');
   v('freelance', '"Just a small logo"', 'offer-repair', 'Repair the offer', 'The first offer, and one that protects both.');
   v('careers', 'Five people, one job title', 'career-map', 'The career map', 'Choose what you like doing, and see which jobs fit, and what they\'re called in adverts.');
+  // Chapter 34
+  v('full-booking', 'The job', 'three-voices', 'Part 1: listen', 'Three short talks at the pier. What do you ask?');
+  v('storm-day', '07:40, wind force 9', 'storm-sim', 'The storm-day simulator', 'You decide on speed, channels and words. What happens on the pier? (A model.)');
+  v('repair-everyone', 'Amara is coming on Thursday', 'lost-page', 'Part 1: look and listen', 'This is the page. Read the list below it: that\'s what Amara hears. Repair the three worst things in the HTML first.');
+  v('small-system', 'The job', 'token-base', 'Part 1: the tokens', 'Here\'s a sheet with the first parts, held together by five variables. By day, it works. Give it a night, without touching the components.');
+  v('own-product', 'Now it\'s your turn', 'project-compass', 'The project compass', 'Is your idea suitable for this project? Answer honestly.');
+  // Chapter 35
+  v('case-study', 'Eleven tabs', 'case-before', 'Before and after', 'The beginning of the same case study, twice.');
+  v('portfolio', 'The door', 'folio-check', 'The portfolio check', 'Tick what\'s true for your portfolio (or for one that you\'ve found on the web).');
+  v('interview-questions', 'It\'s a conversation, not an exam', 'question-cards', 'Question cards', 'Read the question, answer aloud, then turn the card over. Not to learn by heart: compare.');
+  v('whiteboard-task', '"Design a lift for a building with 100 floors"', 'board-clock', 'The 45 minutes', 'Choose a task and start the clock. It says which part it\'s time for. (You can also click through without the clock.)');
+  v('design-final-exam', 'From nine minutes to three', 'course-map', 'The course map', 'Nine parts, 35 chapters. Click on a part: what remains of it, in one question that you\'ll ask yourself again and again.');
+  v('design-final-exam', 'If you keep only ten sentences', 'exam-warm', 'Warm up for the exam', 'Six situations that go across several chapters.');
 })();

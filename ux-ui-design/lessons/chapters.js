@@ -199,5 +199,17 @@ window.CHAPTERS = [
     title: 'Design at work',
     summary: 'Presenting, criticising, negotiating, calculating: what happens around the screen.',
     lessons: ['presenting', 'critique', 'boss-blue', 'worth', 'freelance', 'careers']
+  },
+  {
+    id: 'capstones',
+    title: 'Capstone projects',
+    summary: 'Five projects that bring everything together: the booking, a storm, a rescue, a small system, and a product of your own.',
+    lessons: ['full-booking', 'storm-day', 'repair-everyone', 'small-system', 'own-product']
+  },
+  {
+    id: 'finish',
+    title: 'Portfolio, interview and final exam',
+    summary: 'Telling what you\'ve done so that people read it, and answering when they ask.',
+    lessons: ['case-study', 'portfolio', 'interview-questions', 'whiteboard-task', 'design-final-exam']
   }
 ];

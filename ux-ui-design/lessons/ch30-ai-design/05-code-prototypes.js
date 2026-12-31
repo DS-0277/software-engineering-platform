@@ -43,7 +43,7 @@ window.LESSONS.push({
       'index.html': `<div class="title">Your trip</div>
 <input placeholder="Name">
 <div class="btn">Buy ticket</div>
-<img src="data:image/gif;base64,R0lGODlhAQABAIAAAO7Zvwf///yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" width="300" height="60">`,
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 40'%3E%3Cpath fill='%23cfe0ea' d='M0 0h280v40H0z'/%3E%3Cpath fill='%2317695f' d='M90 22h100l-14 12h-72z'/%3E%3C/svg%3E" width="300" height="60">`,
       'style.css': `.title { font-size: 26px; font-weight: 700; }
 input { font: inherit; padding: 10px; outline: none; border: 1px solid #d8c59d; }
 .btn { background: #e9d3a4; color: #c9a96a; padding: 8px 16px; display: inline-block; margin: 12px 0; }`
@@ -62,7 +62,7 @@ input { font: inherit; padding: 10px; outline: none; border: 1px solid #d8c59d; 
 <label for="n">Name</label>
 <input id="n" autocomplete="name">
 <button class="btn">Buy ticket</button>
-<img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAO7Zvwf///yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" width="300" height="60">
+<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 40'%3E%3Cpath fill='%23cfe0ea' d='M0 0h280v40H0z'/%3E%3Cpath fill='%2317695f' d='M90 22h100l-14 12h-72z'/%3E%3C/svg%3E" width="300" height="60">
 === style.css
 .title { font-size: 26px; font-weight: 700; }
 label { display: block; margin-bottom: 4px; }
