@@ -64,4 +64,15 @@
   v('what-numbers-show', 'Four good sources', 'search-words', 'What people type into the search field', 'Top ten of last month. Every word is a small complaint.');
   v('other-products', 'How a comparison works', 'compare-board', 'One task, four products', '"Move my trip to tomorrow." The products are invented, their solutions aren\'t.');
   v('useful-notes', 'Three kinds of notes, three signs', 'note-kinds', 'Sort while you listen', 'A talk with Henrik, line by line. What kind of note is it?');
+  // Chapter 6
+  v('notes-to-themes', 'How it goes', 'topic-or-sentence', 'A name or a statement?', 'The same group of notes with two headings.');
+  v('useful-findings', '"Users have problems with the date"', 'finding-parts', 'What\'s missing?', 'Three findings with a hole.');
+  v('useful-findings', 'Be honest about how sure you are', 'finding-builder', 'Build a finding', 'Switch the parts on and look at what Theo can do with it.');
+  v('helpful-personas', 'What belongs in it, and what doesn\'t', 'persona-card', 'A persona you can work with', 'Click the parts.');
+  v('job-to-be-done', 'The sentence', 'job-rivals', 'Who\'s the real rival?', 'Three jobs and what people hire for them today.');
+  v('journey-map', 'The whole way, not just the screen', 'marek-journey', 'Marek\'s day trip', 'Choose a step. The dot shows the mood, from awful to lovely.');
+  v('behind-counter', 'Why the sign came too late', 'blueprint', 'The blueprint of a cancellation', 'Choose a time and see what\'s going on in every layer.');
+  v('one-clear-problem', 'Twelve problems, one summer', 'problem-map', 'Twelve problems on one map', 'Upper right is where you begin.');
+  v('one-clear-problem', 'How might we ...?', 'hmw', 'Which question opens the best door?', 'Not too wide, not too narrow.');
+  v('user-stories', 'From the finding to the story', 'story-builder', 'Build a story', 'Choose one card for each part, and listen to what Theo says.');
 })();

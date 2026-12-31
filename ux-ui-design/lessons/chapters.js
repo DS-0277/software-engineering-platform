@@ -31,5 +31,11 @@ window.CHAPTERS = [
     title: 'Talking, watching and asking',
     summary: 'Interviews, observation, diaries, surveys and numbers.',
     lessons: ['good-questions', 'first-interview', 'watching-people', 'diaries', 'good-surveys', 'what-numbers-show', 'other-products', 'useful-notes']
+  },
+  {
+    id: 'making-sense',
+    title: 'Making sense of it',
+    summary: 'From a wall full of notes to personas, journeys, problem statements and user stories.',
+    lessons: ['notes-to-themes', 'useful-findings', 'helpful-personas', 'job-to-be-done', 'journey-map', 'behind-counter', 'one-clear-problem', 'user-stories']
   }
 ];

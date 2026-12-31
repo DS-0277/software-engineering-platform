@@ -19,6 +19,10 @@
   ask(5, 'Which question is good for an interview?', ['"Would you use an app with a map if we built one?"', '"The app is confusing, isn\'t it?"', '"How did you find your way last time?"', '"Do you like maps?"'], 2, 'Open, about the past, neutral.');
   ask(5, 'At window 1, there\'s cardboard with the next three sailings on it. What is that to a designer?', ['An untidy window', 'A sign of a missing function', 'A nice souvenir', 'A reason to train the staff better'], 1, 'People build what they lack. That\'s a finding and a first solution.');
   ask(5, '34 of 100 leave on the page "Date". What do you do next?', ['Make the calendar blue', 'Take the page out', 'Ask 4,000 people what they think of the calendar', 'Watch five people on that page'], 3, 'The number shows the place, watching shows the reason.');
+  ask(6, 'In an affinity map, what makes a good name for a group?', ['A single word', 'The name of the person who said it', 'A statement like "Families can\'t work out the price"', 'A question for the managing director to answer'], 2, 'You can agree with it, disagree with it and work with it.');
+  ask(6, 'Which persona line helps a design decision?', ['Loves cappuccino', 'Has only one hand free', 'Is 34 years old', '"Live, laugh, sail!"'], 1, 'Turn it into the opposite: does it change anything? With this one, yes.');
+  ask(6, 'What does a service blueprint add to a journey map?', ['More colours', 'The feelings of the passengers during the trip', 'The advertising plan', 'What happens behind the counter'], 3, 'That\'s where you find out why the sign came two hours late.');
+  ask(6, 'Which user story is written best?', ['As a user, I want an icon, so that it looks good.', 'As a commuter, I want push messages, so that I get messages on my phone.', 'As a commuter, I want to know early about a cancellation, so that I can wait at home.', 'As the company, I want more sales.'], 2, 'A real group, a need without a finished solution, and a reason.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
