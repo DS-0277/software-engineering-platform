@@ -94,4 +94,13 @@
   v('navigation', 'The other signposts', 'signposts', 'Signposts on one page', 'Click each part: which of the three questions does it answer?');
   v('search-filters', 'What good search does', 'search-lab', 'Two searches, the same words', 'Type "bycicle", "bike", "dog price", "cancelled" or something of your own.');
   v('search-filters', 'Filters: narrowing down instead of searching', 'filters-clear', 'Nothing left. And now?', 'Both have the same three filters switched on.');
+  // Chapter 9
+  v('user-flow', 'From rooms to ways', 'buy-flow', 'Buying a ticket', 'First the straight way, then with the first question.');
+  v('unhappy-paths', 'Six questions for every box', 'branches', 'The way grows', 'The same purchase with three unhappy paths.');
+  v('fewer-clearer', '"It has to work in three clicks!"', 'one-or-five', 'One screen or five?', 'The same fourteen details. Which one would you rather fill in while queuing?');
+  v('fewer-clearer', 'What makes a step expensive?', 'step-cost', 'Where does the time go?', 'Change the booking and watch the time and the people who give up.');
+  v('smart-defaults', 'The most powerful decision nobody notices', 'six-questions', 'Six questions less', 'Leila\'s booking asks for nine things. Take away six by letting the app work them out. Not all of them are suitable!');
+  v('action-response', '100, 1,000, 10,000', 'timing', 'How long is a second?', 'Set the answer time and press the button. Then switch on the help.');
+  v('first-visit', 'What helps instead', 'three-welcomes', 'Three welcomes', 'Marek is standing at the harbour and has just installed the app. The ferry leaves in 12 minutes.');
+  v('pause-resume', 'Four kinds of break', 'carry-on', 'Marek\'s evening', 'One booking, three breaks.');
 })();

@@ -49,5 +49,11 @@ window.CHAPTERS = [
     title: 'Organising information',
     summary: 'What there is, what it\'s called, and where people look for it.',
     lessons: ['content-inventory', 'card-sorting', 'labels', 'site-map', 'tree-testing', 'navigation', 'search-filters']
+  },
+  {
+    id: 'flows',
+    title: 'User flows and interaction',
+    summary: 'The way through a product, screen by screen and moment by moment.',
+    lessons: ['user-flow', 'unhappy-paths', 'fewer-clearer', 'smart-defaults', 'action-response', 'first-visit', 'pause-resume']
   }
 ];

@@ -29,6 +29,9 @@
   ask(8, 'In the menu, it says "Operations, Commercial, Corporate". What\'s the problem?', ['It shows the departments, not the questions of the passengers', 'There are too few items', 'The words should be in alphabetical order', 'It has no icons, so nobody can recognise the menu items'], 0, 'The order in people\'s heads is found by card sorting.');
   ask(8, 'What do you test in a tree test?', ['The colours of the menu', 'How quickly somebody can sort cards into groups', 'Whether people find things by structure and names alone', 'The speed of the search'], 2, 'Without any design that could distract.');
   ask(8, 'Fifteen people sort cards. Which statement is right?', ['The majority\'s order is taken over exactly', 'The result is advice, the site map is still drawn by you', 'Fifteen are too few to learn anything from', 'Cards that wander are removed'], 1, 'Firm pairs, names and wanderers are all clues.');
+  ask(9, 'What does a complete user flow need besides the happy path?', ['The colours of every screen', 'Ways on for when something goes wrong', 'A list of all the functions of the product', 'The feelings of the person at every step'], 1, 'Full, wrong, broken, back, meanwhile.');
+  ask(9, 'One screen with 14 fields or four with one topic each: what decides?', ['The number of clicks', 'The three clicks rule', 'How much people have to think', 'Whichever is quicker to program'], 2, 'For practised people like Bea, the answer can be the other way round.');
+  ask(9, 'A button needs 4 seconds. What must happen at once?', ['The button shows that it\'s working', 'The person is asked to press again', 'The screen goes blank until the answer\'s there', 'Nothing, 4 seconds are within the normal range'], 0, 'The first sign comes within a tenth of a second.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
