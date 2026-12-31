@@ -267,4 +267,14 @@
   v('adapting', 'Three questions to the browser', 'drag-edge', 'Pull at the edge', 'The finished page of a sailing. Pull the slider and see at which width what happens. Then change 600px to 450px, and at last let the heading grow smoothly.');
   v('css-tokens', 'The night plan', 'token-switch', 'The token switch', 'The same HTML four times. Only the values of the variables change.');
   v('states-motion-css', 'The finishing touches', 'css-states', 'Five states, five selectors', 'How the button looks, and what\'s written in the CSS.');
+  // Chapter 30
+  v('ai-good-for', '"Can\'t the AI do that now?"', 'ai-chart', 'Where designers use it', 'Results of a survey by the Nielsen Norman Group from August and September 2026, 521 answers. Choose a view.');
+  v('ai-research', 'Twelve talks in twelve seconds', 'false-finding', 'Find the false finding', 'On the left, what the AI wrote. On the right, Mai\'s notes. Click on a finding, and look for the evidence.');
+  v('words-to-screen', 'A sentence, a screen', 'better-ask', 'Improve the request', 'Add sentences to the request, and see what changes. (The results are drawn by us, but typical.)');
+  v('usual-look', 'You recognise it immediately', 'usual-own', 'Before and after', 'The same page, once as suggested, once with what belongs to Lantern Ferries.');
+  v('code-prototypes', 'Finished by lunchtime', 'prototype-or-product', 'What Noor sees, and what Theo sees', 'The same page, twice.');
+  v('ai-system', 'The 24th button', 'two-results', 'Two results compared', 'The same request, once without and once with access to the system. (Drawn by us, typical results.)');
+  v('ai-features', 'The assistant that promised something', 'ferry-assistant', 'The ferry assistant', 'Build it step by step, and ask it about the horse. (Prepared answers, not a real AI.)');
+  v('who-made', 'The poster', 'poster-path', 'The decision path', 'May the poster be hung up? Three connections are missing. Put them in, so that every answer leads somewhere.');
+  v('who-made', 'Say it honestly', 'credit-cases', 'Five cases', 'What would be honest and safe?');
 })();

@@ -175,5 +175,11 @@ window.CHAPTERS = [
     title: 'Design in the browser',
     summary: 'HTML and CSS for designers: what things are, how they look, and how they adapt.',
     lessons: ['html-things', 'css-looks', 'css-box', 'flexbox', 'css-grid', 'adapting', 'css-tokens', 'states-motion-css']
+  },
+  {
+    id: 'ai-design',
+    title: 'Designing with AI, and for AI',
+    summary: 'What it\'s good for, what you have to check, and how to design features that can be wrong.',
+    lessons: ['ai-good-for', 'ai-research', 'words-to-screen', 'usual-look', 'code-prototypes', 'ai-system', 'ai-features', 'who-made']
   }
 ];
