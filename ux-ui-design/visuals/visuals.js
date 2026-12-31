@@ -248,4 +248,23 @@
   v('figma-prototype', 'From pictures to an experience', 'hifi-play', 'The clickable booking', 'A finished prototype. Buy a ticket to Tern, and find the way back from the overlay.');
   v('together', 'Three people in one file', 'one-change', 'Follow one change', 'The button gets rounder corners. How does it get into the finished product?');
   v('dev-ready', '"Where\'s the design?" "In the file."', 'dev-inspect', 'Inspect a screen', 'That\'s roughly what a developer sees in Dev Mode. Click a part and read the values. (A simulation in the page.)');
+  // Chapter 28
+  v('more-than-kit', '"We\'ve got a design system, haven\'t we?"', 'system-room', 'The workshop of the system', 'Five things make a system. Click them, and then see what happens if one\'s missing.');
+  v('count-mess', '23 buttons', 'button-wall', 'The wall of buttons', 'Twelve of the 23. Put together what does the same job, and give the groups a name.');
+  v('tokens', 'A value on its journey', 'token-chain', 'The token chain', 'Click a value on the left, and follow it down to the screens. Then change the paint pot.');
+  v('lasting-names', '"Blue" is green', 'rename-lab', 'The rename lab', 'Five names from the old library. Which new one lasts?');
+  v('one-component', '"It\'s only a message"', 'component-card', 'The component card', 'Everything that the component "Message" must have. Click the parts.');
+  v('guidance', 'The question that comes every week', 'guide-two', 'Two pages about the same component', 'Which one answers the question at 16:55?');
+  v('run-system', 'A product for colleagues', 'release-sim', 'The release simulator', 'You\'re changing the button. How do you publish it, and what happens to the four teams? (A model.)');
+  v('public-systems', 'Copying is allowed here', 'system-compare', 'Side by side', 'The same form element, in the spirit of four systems. (Our own simplified drawings, not the originals.)');
+  // Chapter 29
+  v('html-things', 'Your first page', 'first-page', 'Change the page', 'The dark box holds the HTML, and next to it is the page. Make the sailing on Tern into a proper page, and watch the list "What a screen reader says".');
+  v('css-looks', 'The parts of a rule', 'first-css', 'The page gets dressed', 'The HTML is finished. Write the looks in the CSS, and watch each line work.');
+  v('css-box', 'Everything is a box', 'box-3d', 'The box from the side', 'Four layers, from the inside to the outside. Click on them.');
+  v('css-box', 'Everything is a box', 'box-flat', 'And flat, with numbers', 'Pull the sliders. The numbers are the same as in the inspector of the browser.');
+  v('flexbox', 'You already know this', 'flex-lab', 'The board and the code', 'Click on the settings. Below it is the CSS that belongs to it, and what it\'s called in Figma.');
+  v('css-grid', 'When one direction isn\'t enough', 'grid-lab', 'The grid lab', 'Choose columns, and see what happens to the six islands and boats. Pull the page narrower too.');
+  v('adapting', 'Three questions to the browser', 'drag-edge', 'Pull at the edge', 'The finished page of a sailing. Pull the slider and see at which width what happens. Then change 600px to 450px, and at last let the heading grow smoothly.');
+  v('css-tokens', 'The night plan', 'token-switch', 'The token switch', 'The same HTML four times. Only the values of the variables change.');
+  v('states-motion-css', 'The finishing touches', 'css-states', 'Five states, five selectors', 'How the button looks, and what\'s written in the CSS.');
 })();

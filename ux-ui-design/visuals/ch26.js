@@ -13,8 +13,8 @@ all: 'Left: what\'s there. Middle: what it looks like. Right: what it\'s like ex
 
 UX.tabs('frame-or-shape', {
 tabs: [
- ['Rectangle, text on top', 's frame w=340 pad=16 dir=free\n  r frame x=16 y=16 w=300 h=64 fill=sand radius=10\n  t text "Alder" x=30 y=26 weight=700\n  p text "09:40, pier 2" x=30 y=50', 'It fits as long as nothing changes. Three separate things that happen to lie on top of each other.', ''],
- ['A longer text comes', 's frame w=340 pad=16 dir=free\n  r frame x=16 y=16 w=300 h=64 fill=sand radius=10\n  t text "Alder" x=30 y=26 weight=700\n  p text "09:40, pier 2, please be there 10 minutes early with your bicycle" x=30 y=50 w=270', 'The text runs out of the rectangle. The rectangle knows nothing about the text. Now you push things around by hand, on all 40 screens.', 'bad'],
+ ['Rectangle, text on top', 's frame w=340 pad=0 h=100 dir=free\n  r frame x=16 y=16 w=300 h=64 fill=sand radius=10\n  t text "Alder" x=30 y=26 weight=700\n  p text "09:40, pier 2" x=30 y=50', 'It fits as long as nothing changes. Three separate things that happen to lie on top of each other.', ''],
+ ['A longer text comes', 's frame w=340 pad=0 h=100 dir=free\n  r frame x=16 y=16 w=300 h=64 fill=sand radius=10\n  t text "Alder" x=30 y=26 weight=700\n  p text "09:40, pier 2, please be there 10 minutes early with your bicycle" x=30 y=50 w=270', 'The text runs out of the rectangle. The rectangle knows nothing about the text. Now you push things around by hand, on all 40 screens.', 'bad'],
  ['Text inside a frame', 's frame w=340 pad=16\n  r frame pad=14 gap=4 fill=sand radius=10 w=fill\n    t text "Alder" weight=700\n    p text "09:40, pier 2, please be there 10 minutes early with your bicycle"', 'The text is inside, and the frame grows along. You haven\'t touched anything.', 'good']
 ], o: { rough: true }
 });

@@ -163,5 +163,17 @@ window.CHAPTERS = [
     title: 'Figma: components, variables, prototypes',
     summary: 'One original, many copies, and a prototype you can click.',
     lessons: ['components', 'variants', 'slots-nested', 'variables', 'modes', 'figma-prototype', 'together', 'dev-ready']
+  },
+  {
+    id: 'systems',
+    title: 'Design systems',
+    summary: 'Tokens, parts, guidance, and the people who look after them.',
+    lessons: ['more-than-kit', 'count-mess', 'tokens', 'lasting-names', 'one-component', 'guidance', 'run-system', 'public-systems']
+  },
+  {
+    id: 'browser',
+    title: 'Design in the browser',
+    summary: 'HTML and CSS for designers: what things are, how they look, and how they adapt.',
+    lessons: ['html-things', 'css-looks', 'css-box', 'flexbox', 'css-grid', 'adapting', 'css-tokens', 'states-motion-css']
   }
 ];
