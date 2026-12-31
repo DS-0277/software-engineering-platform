@@ -133,7 +133,13 @@ window.LIBRARY_SECTIONS = [
         href: '../project-management/index.html', ready: true
       }
     ] },
-  { id: 'design', title: 'UX/UI Design', blurb: 'Design products that are useful, usable and beautiful.', courses: [] },
+  { id: 'design', title: 'UX/UI Design', blurb: 'Design products that are useful, usable and beautiful.', courses: [
+      {
+        id: 'ux-ui-design', title: 'UX/UI Design', badge: 'UX', color: 0xb04a1c,
+        blurb: 'From a person with a problem to a screen that works for everyone: research, personas, user journey maps, user stories, user flows, wireframes, mockups, prototypes and usability tests, then type, colour, layout, forms, accessibility, Figma, design systems, HTML and CSS, AI, handover and measuring. Practise in the page on a design board, a live screen bench, a note wall and a user flow desk (no account needed), and repair a ferry company from its website to its ticket machine. All 35 chapters ready, with 237 lessons, five capstones, an interview room and a 100-question final exam.',
+        href: '../ux-ui-design/index.html', ready: true
+      }
+    ] },
   {
     id: 'architecture', title: 'System Design and Software Architecture', short: 'System Design', blurb: 'Structure large systems that scale and last.',
     courses: [
