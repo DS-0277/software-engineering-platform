@@ -45,4 +45,23 @@
   v('expert-review', 'How bad is it?', 'severity', 'How bad is it?', 'Change the three answers and look at the rating.');
   v('expert-review', 'A problem, described so that it can be repaired', 'review-sheet', 'From a remark to a report', 'Open each remark and see what became of it.');
   v('beyond-like', 'Saying what works', 'rewrite-feedback', 'Turn it into something useful', 'Four remarks from the review meeting. What do you answer?');
+  // Chapter 4
+  v('need-to-know', 'Everybody knows something', 'fact-guess', 'Fact, guess or question?', 'Sort the notes from Monday.');
+  v('need-to-know', 'Which guess is dangerous?', 'guess-map', 'The map of guesses', 'Upper right: check these first.');
+  v('right-method', 'Two axes are enough', 'method-map', 'Where does each method stand?', 'Choose a method.');
+  v('right-method', 'From the question to the method', 'method-choice', 'What do you use?', 'Four questions from the team.');
+  v('finding-people', 'How many?', 'five-people', 'How many problems do five people find?', 'Suppose that each person runs into about a third of the problems. Move the slider.');
+  v('doing-it-fairly', 'People are not material', 'consent-form', 'A form that one can really understand', 'Click the parts.');
+  v('small-plan', 'A week is enough to begin', 'one-week', 'A week at Lantern Ferries', 'Day by day.');
+  v('small-plan', 'Where the time goes', 'plan-calc', 'Does it fit into the week?', 'Two people have 35 hours each. Plan so that it fits.');
+  // Chapter 5
+  v('good-questions', 'Three rules', 'rewrite-question', 'Which question opens the door?', 'Six moments in a talk with a passenger. Choose what you ask.');
+  v('first-interview', 'The hardest part: saying nothing', 'nurse-room', 'Research room: the nurse', 'Leila is a prepared character. Choose what you do, and see where the talk goes.');
+  v('watching-people', 'The things nobody tells you', 'window-one', 'Two hours at window 1', 'Click the lines in which something is hidden that would help a design.');
+  v('diaries', 'A trip starts on Tuesday', 'marek-week', 'A week with the ferry in it', 'Three passengers kept a diary. Look at when they were busy with the trip.');
+  v('good-surveys', 'Six typical faults', 'scale-fair', 'The scale makes the result', 'The same 100 passengers, with the same opinion. Only the answers to choose from change.');
+  v('what-numbers-show', 'Tracks in the sand', 'read-funnel', 'Read the booking funnel', '1,000 people start a booking. Where\'s the problem?');
+  v('what-numbers-show', 'Four good sources', 'search-words', 'What people type into the search field', 'Top ten of last month. Every word is a small complaint.');
+  v('other-products', 'How a comparison works', 'compare-board', 'One task, four products', '"Move my trip to tomorrow." The products are invented, their solutions aren\'t.');
+  v('useful-notes', 'Three kinds of notes, three signs', 'note-kinds', 'Sort while you listen', 'A talk with Henrik, line by line. What kind of note is it?');
 })();

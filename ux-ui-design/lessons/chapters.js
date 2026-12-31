@@ -19,5 +19,17 @@ window.CHAPTERS = [
     title: 'Judging a design',
     summary: 'Principles that have lasted for thirty years, and how to use them without guessing.',
     lessons: ['show-status', 'passengers-language', 'let-people-back', 'ten-principles', 'expert-review', 'beyond-like']
+  },
+  {
+    id: 'planning-research',
+    title: 'Planning research',
+    summary: 'Which questions are worth asking, whom to ask, and how to do it fairly.',
+    lessons: ['need-to-know', 'right-method', 'finding-people', 'doing-it-fairly', 'small-plan']
+  },
+  {
+    id: 'talking-watching',
+    title: 'Talking, watching and asking',
+    summary: 'Interviews, observation, diaries, surveys and numbers.',
+    lessons: ['good-questions', 'first-interview', 'watching-people', 'diaries', 'good-surveys', 'what-numbers-show', 'other-products', 'useful-notes']
   }
 ];
