@@ -110,4 +110,21 @@
   v('real-content', 'Lorem ipsum lies', 'stress', 'The same ticket, real data', 'Switch through the cases.');
   v('fidelity', 'Fidelity', 'one-screen', 'From the sketch to the mockup', 'One screen, four stages. Watch what\'s added, and what people say about it.');
   v('early-feedback', 'Four sentences to begin with', 'critique', 'The critique', 'You\'re showing the wireframe of the price page. Three people sit there.');
+  // Chapter 11
+  v('words-design', 'Take away the pictures', 'same-screen', 'The same screen, different words', 'Not a single box was moved.');
+  v('plain-words', 'Five tools', 'reading-level', 'The text meter', 'Write or change the text. The meter counts words per sentence and marks what makes reading hard.');
+  v('button-words', 'The rule', 'confirm-words', 'Which buttons?', 'The question stays the same. You read only the buttons, as people do.');
+  v('error-messages', 'Three parts, in this order', 'error-clinic', 'The error clinic', 'Three patients. Which treatment helps?');
+  v('voice-tone', 'Defining a voice', 'tone-dial', 'The tone dial', 'Choose a moment and turn the dial from serious to playful. How does it sound?');
+  v('help-texts', 'The toolbox', 'which-help', 'Place the hint', 'Six questions. Which tool is enough?');
+  v('word-list', 'Five names for one ticket', 'five-names', 'Find the five names', 'A page from the website. Click every word that means the ticket.');
+  // Chapter 12
+  v('prototype-question', 'Kinds of prototype', 'right-prototype', 'Choose the right one', 'Five questions from the team. Which prototype is just enough?');
+  v('linking-screens', 'From pictures to a way', 'clickable-booking', 'Click through it', 'A finished prototype with four screens. Buy a ticket to Alder, then try the other ways.');
+  v('test-tasks', 'Five rules', 'rewrite-tasks', 'Which task is better?', 'Four times two or three versions.');
+  v('test-session', 'Thinking aloud', 'henrik-session', 'In the research room', 'Henrik tests the ticket machine. You\'re leading the session. (A scripted conversation for practising.)');
+  v('remote-tests', 'Three ways to watch', 'test-kind', 'Which one fits?', 'Five situations. Guess first, then read.');
+  v('five-people', 'Why five are often enough', 'five-chart', 'How many do you find?', 'How often does a problem hit people, and how many do you test? The curve shows the chance of seeing it at least once.');
+  v('what-to-fix', 'Levels of severity', 'findings-map', 'Eight findings on the map', 'Click each one. What would you do first?');
+  v('test-again', 'The first draft is always wrong', 'three-rounds', 'Three rounds', 'The screen "Who\'s travelling?" from the first draft to the third.');
 })();

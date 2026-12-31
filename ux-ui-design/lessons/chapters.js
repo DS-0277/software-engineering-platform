@@ -61,5 +61,17 @@ window.CHAPTERS = [
     title: 'Sketches and wireframes',
     summary: 'From the first line on paper to a screen that can be discussed.',
     lessons: ['sketching', 'flow-to-wireframe', 'content-order', 'real-content', 'fidelity', 'early-feedback']
+  },
+  {
+    id: 'words',
+    title: 'Words in the interface',
+    summary: 'The cheapest part of a design, and often the most effective.',
+    lessons: ['words-design', 'plain-words', 'button-words', 'error-messages', 'voice-tone', 'help-texts', 'word-list']
+  },
+  {
+    id: 'prototypes',
+    title: 'Prototypes and usability tests',
+    summary: 'Build a façade, watch five people, repair, and watch again.',
+    lessons: ['prototype-question', 'linking-screens', 'test-tasks', 'test-session', 'remote-tests', 'five-people', 'what-to-fix', 'test-again']
   }
 ];
