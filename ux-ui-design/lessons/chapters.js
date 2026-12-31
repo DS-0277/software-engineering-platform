@@ -43,5 +43,11 @@ window.CHAPTERS = [
     title: 'From problem to ideas',
     summary: 'Many ideas, a good choice, and a quick test of the riskiest guess.',
     lessons: ['many-ideas', 'workshop', 'storyboards', 'choosing', 'riskiest-guess', 'design-sprint']
+  },
+  {
+    id: 'structure',
+    title: 'Organising information',
+    summary: 'What there is, what it\'s called, and where people look for it.',
+    lessons: ['content-inventory', 'card-sorting', 'labels', 'site-map', 'tree-testing', 'navigation', 'search-filters']
   }
 ];

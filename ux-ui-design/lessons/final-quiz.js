@@ -26,6 +26,9 @@
   ask(7, 'Why is it a good thing that ideas are collected in silence first?', ['It\'s cheaper than talking', 'It\'s more pleasant for the person who leads the workshop', 'Otherwise the first voice sets the direction', 'Because drawings are better than words'], 2, 'Seven people alone have more different ideas than seven people nodding.');
   ask(7, 'What do you test first of all?', ['The guess that would sink the idea', 'The colours and the logo', 'What can be measured most precisely', 'The part that\'s already finished'], 0, 'If that leg breaks, you save yourself the rest.');
   ask(7, 'What does a storyboard show?', ['The structure of the database', 'The order of the menu items in the navigation', 'Each screen in detail', 'An idea in the everyday life of a person'], 3, 'Situation, trigger, use, effect.');
+  ask(8, 'In the menu, it says "Operations, Commercial, Corporate". What\'s the problem?', ['It shows the departments, not the questions of the passengers', 'There are too few items', 'The words should be in alphabetical order', 'It has no icons, so nobody can recognise the menu items'], 0, 'The order in people\'s heads is found by card sorting.');
+  ask(8, 'What do you test in a tree test?', ['The colours of the menu', 'How quickly somebody can sort cards into groups', 'Whether people find things by structure and names alone', 'The speed of the search'], 2, 'Without any design that could distract.');
+  ask(8, 'Fifteen people sort cards. Which statement is right?', ['The majority\'s order is taken over exactly', 'The result is advice, the site map is still drawn by you', 'Fifteen are too few to learn anything from', 'Cards that wander are removed'], 1, 'Firm pairs, names and wanderers are all clues.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

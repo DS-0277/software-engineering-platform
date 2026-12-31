@@ -83,4 +83,15 @@
   v('riskiest-guess', 'Every idea stands on legs', 'assumption-map', 'The five legs', 'Upper right: if it\'s wrong, the idea is dead, and we don\'t know whether it\'s right.');
   v('riskiest-guess', 'Say beforehand when you\'ll stop', 'cheap-test', 'Which test is cheap enough?', 'A guess and three ways to check it.');
   v('design-sprint', 'Five days, one answer', 'sprint-week', 'The week, day by day', 'For the question: how do we tell people that a ferry isn\'t sailing?');
+  // Chapter 8
+  v('content-inventory', 'The table', 'keep-or-drop', 'Page by page', 'Six pages from the website. What happens to them?');
+  v('card-sorting', 'Two kinds', 'sort-agreement', 'Fifteen people have sorted', 'Click a card. The bars show how many of the 15 put it together with which others.');
+  v('labels', 'Five kinds of bad labels', 'label-test', 'What\'s behind it?', 'You see only the word. Guess what\'s behind it, and see what the 20 people in the test thought.');
+  v('site-map', 'Broad or deep', 'broad-deep', 'Build the tree', '48 pages. How many items per level?');
+  v('site-map', 'How to draw it', 'three-maps', 'Three floor plans for the same site', 'The same pages, three ideas.');
+  v('tree-testing', 'The naked menu', 'tree-try', 'Try it yourself', 'Where would you look? Three tasks in the bare tree. Afterwards you\'ll see how 50 people went.');
+  v('navigation', 'Three questions on every page', 'four-menus', 'One site, four menus', 'The same five areas on a phone. Which suits Lantern Ferries?');
+  v('navigation', 'The other signposts', 'signposts', 'Signposts on one page', 'Click each part: which of the three questions does it answer?');
+  v('search-filters', 'What good search does', 'search-lab', 'Two searches, the same words', 'Type "bycicle", "bike", "dog price", "cancelled" or something of your own.');
+  v('search-filters', 'Filters: narrowing down instead of searching', 'filters-clear', 'Nothing left. And now?', 'Both have the same three filters switched on.');
 })();
