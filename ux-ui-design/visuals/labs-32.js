@@ -17,7 +17,7 @@ f9 | "Thought under 4 costs half" | butter | window`,
       { t: '"Is it sailing?" is together', f: function (s, h) { return (h.same('f1 f4 f7') && h.apart('f1 f2')); } },
       { t: '"The app forgets me" is together', f: function (s, h) { return (h.same('f2 f5 f8') && h.apart('f2 f3')); } },
       { t: '"What does it cost?" is together', f: function (s, h) { return (h.same('f3 f6 f9')); } },
-      { t: 'There are three or four groups, and each has a name', f: function (s, h) { return (h.groups >= 3 && h.named); } }
+      { t: 'Three or four groups, and nothing left over', f: function (s, h) { return (h.count >= 3 && h.count <= 4 && !h.out.length); } }
     ],
     done: 'Three problems from four channels. The first one brings 13 of the 24 contacts, but the second one the angriest reviews.',
     solution: `f1 f4 f7 -> Is it sailing?

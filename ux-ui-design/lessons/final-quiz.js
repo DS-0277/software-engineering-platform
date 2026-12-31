@@ -99,6 +99,9 @@
   ask(32, '"Is the new booking better?" Which answer is based on something?', ['"We\'ve had more visitors than in the whole of last year, and many of them stayed a long time"', '"Before, 46 of 100 finished, now it\'s 71, and complaints haven\'t increased"', '"Everybody in the team likes it"', '"It looks more modern"'], 1, 'Before and after, and a counterweight.');
   ask(32, 'A SUS score of 68 means:', ['68% of the users were satisfied', '68 of 100 people solved the task without any help and without making a mistake', 'About the average of many tested systems', 'Failed'], 2, 'It isn\'t a percentage.');
   ask(32, 'With 80 people per version, B is 9 points ahead after two days. What now?', ['Let it run on as agreed, it may be chance', 'Stop and take B', 'Stop and take A', 'Look every hour, and stop at the moment when the difference is at its largest'], 0, 'Fix the rules beforehand.');
+  ask(33, 'You present a design to the management. What do you begin with?', ['With an overview of all of the screens, in the order in which they were made', 'With the colour palette', 'With the problem and what it costs, then the decision that you need', 'With an apology'], 2, 'Problem, choice, evidence, question.');
+  ask(33, '"Make the logo bigger", says the boss. Which answer leads further?', ['"No."', '"What should be different afterwards?"', '"How much bigger?"', '"Logos should never be larger than 40 pixels, that\'s written in every book about it"'], 1, 'Look for the worry behind the wish.');
+  ask(33, 'What protects you and the customer from a quarrel?', ['A low price', 'Never talking about money until the work is finished and the customer is satisfied with it', 'A quick start without any paper', 'An offer that says what\'s included and what isn\'t'], 3, 'Plus rounds of changes, dates, rights.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

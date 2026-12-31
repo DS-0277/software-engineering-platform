@@ -193,5 +193,11 @@ window.CHAPTERS = [
     title: 'After the launch',
     summary: 'Measuring whether it helps, listening every week, and improving without starting from scratch.',
     lessons: ['better-means', 'how-it-felt', 'reading-behaviour', 'ab-tests', 'listen-weekly', 'improve-or-restart']
+  },
+  {
+    id: 'at-work',
+    title: 'Design at work',
+    summary: 'Presenting, criticising, negotiating, calculating: what happens around the screen.',
+    lessons: ['presenting', 'critique', 'boss-blue', 'worth', 'freelance', 'careers']
   }
 ];

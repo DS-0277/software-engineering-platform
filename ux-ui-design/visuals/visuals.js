@@ -292,4 +292,11 @@
   v('listen-weekly', 'The drawer', 'feedback-board', 'The feedback board', 'One week: calls, reviews, notes from the window. Sort them by the problem, not by where they come from.');
   v('improve-or-restart', '"Let\'s do everything anew!"', 'two-paths', 'Two paths over a year', 'On the left, the big redesign. On the right, small steps. Go through the months.');
   v('improve-or-restart', 'If big, then like this', 'redesign-cases', 'Big or small?', 'Four situations. What do you advise?');
+  // Chapter 33
+  v('presenting', '"So, first of all, I\'ve got 42 slides"', 'reorder-talk', 'Reorder the talk', 'Six parts of Noor\'s talk. Bring them into an order in which Grace can decide at the end.');
+  v('critique', '"I don\'t like it" isn\'t critique', 'critique-sim', 'The critique hour', 'You\'re showing your design for "Change ticket". Four people say something.');
+  v('boss-blue', '"Make it blue"', 'blue-talk', 'Behind the blue', 'You\'re Noor. Find out what it\'s about.');
+  v('worth', '"And what does that bring us?"', 'value-calc', 'The value calculator', 'What does a better booking bring in a year? Move the assumptions. (Rough, and that\'s how it should be sold.)');
+  v('freelance', '"Just a small logo"', 'offer-repair', 'Repair the offer', 'The first offer, and one that protects both.');
+  v('careers', 'Five people, one job title', 'career-map', 'The career map', 'Choose what you like doing, and see which jobs fit, and what they\'re called in adverts.');
 })();
