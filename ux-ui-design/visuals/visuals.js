@@ -231,4 +231,21 @@
   v('easy-leave', 'Eleven steps to freedom', 'count-steps', 'Count the steps', 'Join and leave, in both companies. Every click counts.');
   v('attention', 'The app wants to be loved', 'hook-rebuild', 'Rebuild without the hook', 'The consultant\'s app and Noor\'s. What does each of them want from Leila?');
   v('who-harmed', 'A kind idea', 'harm-fold', 'One feature, six people', '"Share your trip". Open each one.');
+  // Chapter 26
+  v('figma-tour', 'The first morning at Noor\'s desk', 'figma-window', 'The window, labelled', 'Click the areas. (A simplified drawing. The real one looks a little different and changes from time to time.)');
+  v('frames-shapes', 'Boxes in boxes', 'frame-or-shape', 'On top or inside?', 'The same card, with a longer text. Which one copes?');
+  v('auto-layout', 'The pushing comes to an end', 'auto-lab', 'The auto layout lab', 'Four settings, one frame. Then add things and watch how nothing has to be pushed.');
+  v('fill-hug', 'The button that didn\'t come along', 'stretch', 'Stretch the button', 'Choose how the button and the title react, then change the width of the screen and the length of the word.');
+  v('grids-wrap', 'From one column to three', 'wrap-lab', 'Pull at the edge', 'Five cards that wrap. Change the width, then try another card width or gap.');
+  v('styles-plugins', '34 shades of teal', 'tidy-file', 'How long does the change take?', '"The teal should be a little darker." How long does that take in a file with and without styles? (A rough model: 20 seconds per place by hand, and 1 in 25 is overlooked.)');
+  v('other-tools', '"We don\'t use Figma here"', 'which-tool', 'Which tool fits?', 'Five teams. There\'s seldom only one right answer, but usually one that fits best.');
+  // Chapter 27
+  v('components', 'The change request on Friday afternoon', 'one-all', 'Change one, change all', 'The small tag exists once as a component, and five times on the screen. Change the component and watch the instances.');
+  v('variants', 'Eleven buttons, or one?', 'button-table', 'The button table', 'Choose the properties. Below, you see how many combinations there are, and which of them you really need to draw.');
+  v('slots-nested', '"I just need one more line"', 'take-apart', 'The card, taken apart', 'From the outside to the inside.');
+  v('variables', '"Which teal is that?"', 'var-table', 'The variable table', 'Five parts use the same variable. Change it, and watch.');
+  v('modes', 'The night sailing', 'mode-switch', 'One switch, whole screen', 'The same screen. Only the column in the table changes.');
+  v('figma-prototype', 'From pictures to an experience', 'hifi-play', 'The clickable booking', 'A finished prototype. Buy a ticket to Tern, and find the way back from the overlay.');
+  v('together', 'Three people in one file', 'one-change', 'Follow one change', 'The button gets rounder corners. How does it get into the finished product?');
+  v('dev-ready', '"Where\'s the design?" "In the file."', 'dev-inspect', 'Inspect a screen', 'That\'s roughly what a developer sees in Dev Mode. Click a part and read the values. (A simulation in the page.)');
 })();

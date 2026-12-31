@@ -22,3 +22,4 @@
 .lv-ex { border: 2px solid #6b4b33; border-radius: 12px; background: #f6ecd8; width: 100%; box-sizing: border-box; display: block; }
 .tw .uk-side p:last-child { margin-bottom: 0; }
 .course-design .kl-pick, .course-design .kl-chip, .course-design .kl-drag, .course-design .k3-tag { font-family: inherit; font-weight: 600; } .tw > .btn { justify-self: start; }
+.fr-bar input[type=range] { -webkit-appearance: none; appearance: none; height: 7px; border-radius: 4px; background: #cdb386; } .fr-bar input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #7a4b78; border: 2px solid #f6ecd8; } .fr-bar input[type=range]::-moz-range-thumb { width: 17px; height: 17px; border-radius: 50%; background: #7a4b78; border: 2px solid #f6ecd8; }

@@ -41,7 +41,7 @@ window.LESSONS.push({
   t text "Tern from $9*" size=24 weight=700
   h text "Only 04:59 left!" color=red weight=600
   p text "17 people are looking" color=persimmon
-  i check "Travel insurance, $12.50" on=true
+  i check "Travel insurance, $12.50" on=yes
   f text "* plus fees" color=faint size=11
   b button "Yes, save now!" w=fill kind=main
   x text "No, I like paying too much" color=faint size=11`,
@@ -49,7 +49,7 @@ window.LESSONS.push({
       goals: [
       { t: 'The full price of $20 is already in the title', f: function (s, h) { return (/\$20/.test(h.text('t')) && !/from|\$9/.test(h.text('t'))); } },
       { t: 'The false hurry and the invented people are gone', f: function (s, h) { return ((!h.has('h') || !/left|only|hurry/i.test(h.text('h'))) && (!h.has('p') || !/looking/i.test(h.text('p')))); } },
-      { t: 'The insurance isn\'t ticked', f: function (s, h) { return (h.has('i') && !(h.p('i', 'on') === true || h.p('i', 'on') === 'true')); } },
+      { t: 'The insurance isn\'t ticked', f: function (s, h) { return (h.has('i') && !(h.p('i', 'on') === 'yes')); } },
       { t: 'The button says what happens, with the price', f: function (s, h) { return (/pay|buy/i.test(h.text('b')) && /\$20/.test(h.text('b'))); } },
       { t: 'The way out is neutral, readable, at least 14 pixels', f: function (s, h) { return (h.has('x') && !/like|too much|stupid/i.test(h.text('x')) && +h.p('x', 'size') >= 14 && h.con('x') >= 4.5); } },
       { t: 'The fee is explained, readably', f: function (s, h) { return (h.has('f') && /\$2/.test(h.text('f')) && +h.p('f', 'size') >= 13 && h.con('f') >= 4.5); } }
@@ -58,7 +58,7 @@ window.LESSONS.push({
       solution: `t "Tern, $20"
 remove h
 remove p
-i on=false
+i on=no
 f "$18 ticket and $2 port fee"
 f color=soft
 f size=14

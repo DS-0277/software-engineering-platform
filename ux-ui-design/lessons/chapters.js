@@ -151,5 +151,17 @@ window.CHAPTERS = [
     title: 'Honest design',
     summary: 'Help people decide, don\'t trick them.',
     lessons: ['help-push', 'deceptive', 'privacy', 'easy-leave', 'attention', 'who-harmed']
+  },
+  {
+    id: 'figma-draw',
+    title: 'Figma: drawing screens',
+    summary: 'Frames, auto layout, fill and hug, styles, and the other tools.',
+    lessons: ['figma-tour', 'frames-shapes', 'auto-layout', 'fill-hug', 'grids-wrap', 'styles-plugins', 'other-tools']
+  },
+  {
+    id: 'figma-parts',
+    title: 'Figma: components, variables, prototypes',
+    summary: 'One original, many copies, and a prototype you can click.',
+    lessons: ['components', 'variants', 'slots-nested', 'variables', 'modes', 'figma-prototype', 'together', 'dev-ready']
   }
 ];
