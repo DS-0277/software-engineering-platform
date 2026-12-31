@@ -7,5 +7,17 @@ window.CHAPTERS = [
     title: 'What UX and UI are',
     summary: 'Why some screens annoy us, who works on that, and how the work goes.',
     lessons: ['nine-minutes', 'ux-ui-neighbours', 'useful-usable', 'how-design-goes', 'meet-lantern', 'design-brief']
+  },
+  {
+    id: 'how-people-work',
+    title: 'How people see, think and act',
+    summary: 'Eight facts about people that every screen has to live with.',
+    lessons: ['looking-not-reading', 'belongs-together', 'seven-things', 'too-many-choices', 'reaching-target', 'mental-models', 'slips-mistakes', 'feelings-trust']
+  },
+  {
+    id: 'judging',
+    title: 'Judging a design',
+    summary: 'Principles that have lasted for thirty years, and how to use them without guessing.',
+    lessons: ['show-status', 'passengers-language', 'let-people-back', 'ten-principles', 'expert-review', 'beyond-like']
   }
 ];

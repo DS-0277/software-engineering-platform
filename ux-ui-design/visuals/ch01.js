@@ -148,7 +148,7 @@ KT3D.lab('harbour-tour', { set: 'harbour', view: { dist: 13, y: 0.9, z: 0.3, pit
     { tab: 'A windy day', start: ['The same harbour, wind force 8', 'What do the passengers know, and from whom?'], steps: [
       { t: 'The decision', p: 'At 07:05, Sunil Perera decides: the Puffin stays in the harbour. The Heron sails for now.', do: { flag: { idle: 'shake' }, puffin: { idle: 'shake' } } },
       { t: 'The message', p: 'Sunil rings the ticket office. Bea writes a sign by hand. The website finds out at 09:30, when somebody has time.', do: { chart: { idle: 'glow' } } },
-      { t: 'The passengers', p: 'Eleven people wait for the Puffin at 10:15 with valid tickets from the app.', do: { machine: { idle: 'shake' } }, pop: ['red', 'Flow broken', 'The app sells tickets for a ferry that doesn\'t sail. Nobody told it.', 'close'] }
+      { t: 'The passengers', p: 'Eleven people wait for the Puffin at 10:15 with valid tickets from the app.', do: { machine: { idle: 'shake' } }, pop: ['red', 'Flow broken', 'The app sells tickets for a ferry that doesn\'t sail. Nobody told it.', 'close', 'I see'] }
     ] }
   ] });
 
