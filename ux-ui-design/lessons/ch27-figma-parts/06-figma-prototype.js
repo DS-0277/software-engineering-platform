@@ -93,7 +93,7 @@ e to=home`
     }
   ],
   quiz: [
-    { q: 'What makes a prototype "high fidelity"?', options: ['It\'s written in code', 'It looks and reacts almost like the finished product', 'It has more than twenty screens, and each one can be reached from each of the others'], answer: 1, explain: 'Mockups with links, overlays and motion.' },
+    { q: 'What makes a prototype "high fidelity"?', options: ['It\'s written in code', 'It looks and reacts almost like the finished product', 'It has more than twenty screens'], answer: 1, explain: 'Mockups with links, overlays and motion.' },
     { q: 'What does smart animate need to work well?', options: ['Parts with the same name in both frames', 'A paid plan', 'The same colours in both frames, because otherwise it can\'t recognise which part is which'], answer: 0, explain: 'It moves what\'s called the same.' },
     { q: 'When does code make the better prototype?', options: ['As soon as there\'s more than one screen', 'Never', 'When you need a lot of calculation, real data or real typing'], answer: 2, explain: 'If you\'re calculating longer than designing.' }
   ],

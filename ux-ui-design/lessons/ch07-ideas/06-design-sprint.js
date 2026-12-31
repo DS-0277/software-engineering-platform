@@ -60,8 +60,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What comes out of a design sprint?', options: ['A finished product', 'A tested idea', 'A detailed plan for the next twelve months of work'], answer: 1, explain: 'And if it fails, you\'ve saved months.' },
-    { q: 'What does a sprint need before it starts?', options: ['A team made up only of designers', 'Code that\'s already running, so that nobody loses any time', 'Knowledge about the people it\'s for'], answer: 2, explain: 'Otherwise the team solves its own favourite problem.' },
-    { q: 'Who makes the choice on Wednesday?', options: ['One person, named beforehand', 'The majority', 'Everybody together, after a discussion that lasts as long as necessary'], answer: 0, explain: 'The dots give advice, one person decides. That keeps the week moving.' }
+    { q: 'What does a sprint need before it starts?', options: ['A team made up only of designers', 'Code that\'s already running', 'Knowledge about the people it\'s for'], answer: 2, explain: 'Otherwise the team solves its own favourite problem.' },
+    { q: 'Who makes the choice on Wednesday?', options: ['One person, named beforehand', 'The majority', 'Everybody together'], answer: 0, explain: 'The dots give advice, one person decides. That keeps the week moving.' }
   ],
   project:
   {

@@ -73,7 +73,7 @@ body { background: #f6ecd8; padding: 24px; }
     }
   ],
   quiz: [
-    { q: 'What belongs to a micro-interaction?', options: ['Music and an animation', 'Trigger, rule, feedback, end', 'A logo that moves, a sound, and a text that thanks the person'], answer: 1, explain: 'And a thought about the tenth time.' },
+    { q: 'What belongs to a micro-interaction?', options: ['Music and an animation', 'Trigger, rule, feedback, end', 'A logo that moves'], answer: 1, explain: 'And a thought about the tenth time.' },
     { q: 'What should "Pay" do while the payment is running?', options: ['Show that it\'s working, and not accept a second press', 'Nothing, it\'s quicker', 'Show a dialog asking people to be patient and not to close the window'], answer: 0, explain: 'Otherwise people pay twice.' },
     { q: 'When may an app celebrate?', options: ['Always, it makes people happy', 'Whenever the company has earned money through the action', 'Rarely, and only when the person has a reason to be glad'], answer: 2, explain: 'Not at every ticket and never at a loss.' }
   ],

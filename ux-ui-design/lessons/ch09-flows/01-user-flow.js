@@ -88,7 +88,7 @@ pay > done`
   quiz: [
     { q: 'What does a user flow begin with?', options: ['A person\'s need', 'The start page', 'The login, since without it nothing at all is possible'], answer: 0, explain: 'Then you can check whether the way leads to the goal.' },
     { q: 'What\'s the "happy path"?', options: ['The way with the fewest colours', 'The way on which the company earns the most', 'The way on which everything goes well'], answer: 2, explain: 'It gets drawn first. The other ways come after that.' },
-    { q: 'How does a user flow differ from a journey map?', options: ['It\'s the same thing, only the name is more modern', 'It shows only the steps inside the product', 'It shows the feelings'], answer: 1, explain: 'The journey map shows the whole experience.' }
+    { q: 'How does a user flow differ from a journey map?', options: ['It\'s the same thing', 'It shows only the steps inside the product', 'It shows the feelings'], answer: 1, explain: 'The journey map shows the whole experience.' }
   ],
   project:
   {

@@ -152,7 +152,7 @@ add m button "Get $51 back" kind=second w=fill in s`
   ],
   quiz: [
     { q: 'What belongs in every message about a cancellation?', options: ['An apology in three sentences', 'What, why, what now, and what happens to the ticket', 'The exact wind speeds of the last 24 hours, so that everybody can understand the decision'], answer: 1, explain: '"What now?" saves the most calls.' },
-    { q: 'What applies to a display that\'s read from 30 metres?', options: ['Few words, very large, strong contrast, states as words', 'The same content as on the phone, only bigger', 'As much as possible, since there\'s plenty of room on it and people have to wait there anyway'], answer: 0, explain: 'Three seconds, in the rain.' },
+    { q: 'What applies to a display that\'s read from 30 metres?', options: ['Few words, very large, strong contrast, states as words', 'The same content as on the phone, only bigger', 'As much as possible'], answer: 0, explain: 'Three seconds, in the rain.' },
     { q: 'When\'s the first message sent?', options: ['When everything has been cleared up', 'As soon as the first people have complained, since before that nobody would have been interested', 'As soon as it\'s decided, even if details are still missing'], answer: 2, explain: '"New decision at 11:30" is information, too.' }
   ],
   project:

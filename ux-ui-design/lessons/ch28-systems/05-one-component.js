@@ -86,9 +86,9 @@ m pad=14 gap=10`
     }
   ],
   quiz: [
-    { q: 'When\'s a component finished?', options: ['As soon as it looks good in Figma', 'When it exists in Figma and in code, with all states, tested, and with guidance', 'When it has at least twenty variants, so that every team finds something that suits it'], answer: 1, explain: 'Otherwise it\'s a promise.' },
+    { q: 'When\'s a component finished?', options: ['As soon as it looks good in Figma', 'When it exists in Figma and in code, with all states, tested, and with guidance', 'When it has at least twenty variants'], answer: 1, explain: 'Otherwise it\'s a promise.' },
     { q: 'What do you test at the limits?', options: ['The shortest and longest text, zero and many, narrow and wide', 'Only the text from the drawing', 'The speed at which the file can be opened on an older computer with little memory'], answer: 0, explain: 'People have names of any length.' },
-    { q: 'Which components should you begin with?', options: ['The rarest ones, because nobody has thought about them yet', 'All 60 at once', 'The most common ones: button, field, card, message, dialog'], answer: 2, explain: 'They make up most of the product.' }
+    { q: 'Which components should you begin with?', options: ['The rarest ones', 'All 60 at once', 'The most common ones: button, field, card, message, dialog'], answer: 2, explain: 'They make up most of the product.' }
   ],
   project:
   {

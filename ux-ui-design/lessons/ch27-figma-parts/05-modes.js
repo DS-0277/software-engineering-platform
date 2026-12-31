@@ -95,7 +95,7 @@ var accent #7cc7b8 dark`
   ],
   quiz: [
     { q: 'What\'s a mode?', options: ['A second set of values for the same names', 'A new page in the file', 'A way of working in which only one person at a time may change something in the file'], answer: 0, explain: '<code>accent</code> stays, the value changes.' },
-    { q: 'Why don\'t modes work with <code>teal-700</code>?', options: ['The number is too large', 'At night, the name would be wrong: "teal-700" is one particular colour', 'Because Figma only allows modes for names that are written without a hyphen or a number'], answer: 1, explain: 'Tasks can change, paint pots can\'t.' },
+    { q: 'Why don\'t modes work with <code>teal-700</code>?', options: ['The number is too large', 'At night, the name would be wrong: "teal-700" is one particular colour', 'Because Figma only allows modes for names that are written'], answer: 1, explain: 'Tasks can change, paint pots can\'t.' },
     { q: 'A design has 3 modes. What do you check in each one?', options: ['Only the logo', 'Whether each screen has the same number of layers, in the same order as in the first mode', 'Whether every pair of text and ground has enough contrast'], answer: 2, explain: 'By day, at night, and compact.' }
   ],
   project:

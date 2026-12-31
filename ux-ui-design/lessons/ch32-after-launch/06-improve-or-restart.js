@@ -56,7 +56,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What\'s the greatest risk of a big redesign?', options: ['That the colours are out of fashion again within a few months', 'Many changes at once: regulars lose their habits, and nobody knows what helped', 'That it costs less than planned'], answer: 1, explain: 'And for months, nothing else gets better.' },
-    { q: 'Which reason speaks for starting again?', options: ['The technology no longer carries what\'s needed', 'The team can\'t stand the look any more', 'A competitor has just published a new page, and people are talking about it everywhere'], answer: 0, explain: 'Or the task has changed.' },
+    { q: 'Which reason speaks for starting again?', options: ['The technology no longer carries what\'s needed', 'The team can\'t stand the look any more', 'A competitor has just published a new page'], answer: 0, explain: 'Or the task has changed.' },
     { q: 'How do you switch over carefully?', options: ['For everybody, on a day with a lot of business', 'At night, without saying anything about it, so that nobody has any reason to complain', 'For a few at first, then for more, with a way back'], answer: 2, explain: '5%, 25%, 100%.' }
   ],
   project:

@@ -103,9 +103,9 @@ h2, p { margin: 0; }`
     }
   ],
   quiz: [
-    { q: 'What does <code>1fr</code> mean?', options: ['One frame per second', 'One fifth of the screen, whatever its size and the number of columns may be', 'One share of the free space'], answer: 2, explain: '<code>1fr 2fr</code> is one third and two thirds.' },
+    { q: 'What does <code>1fr</code> mean?', options: ['One frame per second', 'One fifth of the screen', 'One share of the free space'], answer: 2, explain: '<code>1fr 2fr</code> is one third and two thirds.' },
     { q: 'Which line gives as many columns as fit, each at least 200 wide?', options: ['<code>repeat(auto-fit, minmax(200px, 1fr))</code>', '<code>repeat(200, 1fr)</code>', '<code>columns: fit 200px and as many of them as the screen is able to show</code>'], answer: 0, explain: 'Without a media query.' },
-    { q: 'You rearrange areas with grid. What do you have to watch out for?', options: ['That there are never more than twelve columns', 'That the order for the keyboard and screen readers still makes sense', 'That the names of the areas are in alphabetical order, or else the browser gets confused'], answer: 1, explain: 'It follows the HTML, not the picture.' }
+    { q: 'You rearrange areas with grid. What do you have to watch out for?', options: ['That there are never more than twelve columns', 'That the order for the keyboard and screen readers still makes sense', 'That the names of the areas are in alphabetical order'], answer: 1, explain: 'It follows the HTML, not the picture.' }
   ],
   project:
   {

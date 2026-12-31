@@ -97,7 +97,7 @@ remove c2`
   quiz: [
     { q: 'Why do many pages made with AI look the same?', options: ['There\'s a law about colours on the web', 'Same tools, same requests, and the average as the answer', 'The tools have only been able to use the colour violet since the latest update came out'], answer: 1, explain: 'What\'s yours has to come from you.' },
     { q: 'What\'s the "logo test"?', options: ['Cover the logo: would you still recognise whose page it is?', 'Whether the logo is large enough', 'A check of whether the logo can be printed in black and white and at a very small size'], answer: 0, explain: 'If not, back to the subject itself.' },
-    { q: 'Where do good references for an own look come from?', options: ['From the ten most popular pages of the week, since they\'ve already been a success', 'Only from other ferry companies', 'From the world of the subject: old tickets, signs, materials'], answer: 2, explain: 'No machine has your box of ideas.' }
+    { q: 'Where do good references for an own look come from?', options: ['From the ten most popular pages of the week', 'Only from other ferry companies', 'From the world of the subject: old tickets, signs, materials'], answer: 2, explain: 'No machine has your box of ideas.' }
   ],
   project:
   {

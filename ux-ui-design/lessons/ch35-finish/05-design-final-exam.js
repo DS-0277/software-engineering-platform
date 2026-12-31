@@ -63,7 +63,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Which movement repeats itself throughout the whole course?', options: ['Drawing, colouring in, publishing', 'Look, understand, decide, try out, look again', 'Planning everything exactly once, then carrying it out, and never changing anything after that'], answer: 1, explain: 'From nine minutes to three.' },
+    { q: 'Which movement repeats itself throughout the whole course?', options: ['Drawing, colouring in, publishing', 'Look, understand, decide, try out, look again', 'Planning everything exactly once'], answer: 1, explain: 'From nine minutes to three.' },
     { q: 'A design has no "because". What does that mean?', options: ['The decision hasn\'t got a reason yet', 'It\'s especially modern', 'That the designer has so much experience that no reasons are needed for it any more'], answer: 0, explain: 'Then think again, or ask.' },
     { q: 'What\'s the best next step after this course?', options: ['To buy a new computer', 'To read all of the chapters once more from the beginning, before you begin with anything of your own', 'To solve a small problem of real people'], answer: 2, explain: 'Go outside, watch, bring a notebook.' }
   ],

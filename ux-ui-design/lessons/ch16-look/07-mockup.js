@@ -98,7 +98,7 @@ go kind=main h=48`
   quiz: [
     { q: 'What\'s the difference between a high-fidelity mockup and a prototype?', options: ['The mockup is grey, the prototype is colourful', 'The mockup is a picture, the prototype can be clicked', 'The mockup is made by developers and the prototype by the design team'], answer: 1, explain: 'A prototype can also be grey.' },
     { q: 'When is the right time for mockups?', options: ['Right at the start, so that everybody can imagine it', 'After the developers have finished the greater part of the programming', 'Once the wireframe has been tested'], answer: 2, explain: 'Otherwise you beautify something that doesn\'t work.' },
-    { q: 'In which order do you dress a wireframe?', options: ['Space, type, colour, icons, fine-tuning', 'Colour, icons, type, space', 'Pictures first, since everything else depends on the mood that they create'], answer: 0, explain: 'From the bones to the skin.' }
+    { q: 'In which order do you dress a wireframe?', options: ['Space, type, colour, icons, fine-tuning', 'Colour, icons, type, space', 'Pictures first'], answer: 0, explain: 'From the bones to the skin.' }
   ],
   project:
   {

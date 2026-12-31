@@ -64,7 +64,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'Someone\'s looking in the wrong place. What do you do?', options: ['Wait, then ask what they\'re looking for', 'Point it out discreetly', 'Go on to the next task, in order to save them embarrassment'], answer: 0, explain: 'That\'s exactly the moment you came for.' },
+    { q: 'Someone\'s looking in the wrong place. What do you do?', options: ['Wait, then ask what they\'re looking for', 'Point it out discreetly', 'Go on to the next task'], answer: 0, explain: 'That\'s exactly the moment you came for.' },
     { q: 'Why don\'t you say "Right!"?', options: ['It sounds arrogant', 'Because the recording will be evaluated later by strangers', 'Because people then watch you instead of the screen'], answer: 2, explain: '"Mhm" is enough.' },
     { q: 'Which question is good after the test?', options: ['"Would you use that?"', '"What was the most difficult part?"', '"Did you like it, and would you recommend it to your friends and family?"'], answer: 1, explain: 'About the past and concrete, not about the future and polite.' }
   ],

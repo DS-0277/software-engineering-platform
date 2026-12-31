@@ -49,7 +49,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What comes first when you build a prototype?', options: ['The question it\'s supposed to answer', 'The choice of tool', 'The start page, because that\'s where everybody begins'], answer: 0, explain: 'It needs as much reality as the question demands.' },
+    { q: 'What comes first when you build a prototype?', options: ['The question it\'s supposed to answer', 'The choice of tool', 'The start page'], answer: 0, explain: 'It needs as much reality as the question demands.' },
     { q: 'What must be right even in a rough prototype?', options: ['The colours', 'All the links on every page, even those that the task doesn\'t need', 'Texts, prices and times'], answer: 2, explain: 'Otherwise you test patience.' },
     { q: 'When does it take real code?', options: ['As soon as the client\'s going to see it', 'If it\'s about typing, speed or a screen reader', 'For every test with more than three people'], answer: 1, explain: 'Pictures have no keyboard.' }
   ],

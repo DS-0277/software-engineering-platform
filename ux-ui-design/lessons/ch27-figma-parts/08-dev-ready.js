@@ -81,7 +81,7 @@ a11y: The title is a heading of level 1. Order: title, card, button, link. If th
   ],
   quiz: [
     { q: 'What does a developer NOT see in Dev Mode by themselves?', options: ['The distances', 'What happens on an error, and what\'s meant by a heading', 'The names of the colours and the properties of the component that was used'], answer: 1, explain: 'Meaning and behaviour belong in the notes.' },
-    { q: 'How do you treat the code that Figma suggests?', options: ['As a hint about values, not as a finished page', 'Copy it in, it\'s from the maker of the tool', 'Ignore it completely, as code that has been made by a tool can never be of any use'], answer: 0, explain: 'It knows distances, but no meaning.' },
+    { q: 'How do you treat the code that Figma suggests?', options: ['As a hint about values, not as a finished page', 'Copy it in, it\'s from the maker of the tool', 'Ignore it completely'], answer: 0, explain: 'It knows distances, but no meaning.' },
     { q: 'What does "Ready for dev" on a frame mean?', options: ['That the designer is on holiday from now on and can\'t be asked any more questions', 'That it\'s pretty', 'That this state counts, with all states and notes'], answer: 2, explain: 'Everything else is still in progress.' }
   ],
   project:

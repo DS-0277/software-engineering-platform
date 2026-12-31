@@ -78,7 +78,7 @@ var action #7cc7b8 dark`
     }
   ],
   quiz: [
-    { q: 'How do you show in the dark that a card lies on top?', options: ['With a darker shadow', 'It\'s a little lighter than the ground', 'With a bright white line around it, so that nobody overlooks it'], answer: 1, explain: 'Shadows can\'t be seen in the dark.' },
+    { q: 'How do you show in the dark that a card lies on top?', options: ['With a darker shadow', 'It\'s a little lighter than the ground', 'With a bright white line around it'], answer: 1, explain: 'Shadows can\'t be seen in the dark.' },
     { q: 'Why not simply invert all the colours?', options: ['Pictures, shadows and meanings go wrong', 'Because it uses too much electricity', 'Because only a few graphics programs are able to do so reliably'], answer: 0, explain: 'Red would become turquoise.' },
     { q: 'What makes dark mode easy to build?', options: ['A dark start page', 'Asking everybody on their first visit which mode they prefer', 'Colours with names by job'], answer: 2, explain: 'Then it\'s a second column of values.' }
   ],

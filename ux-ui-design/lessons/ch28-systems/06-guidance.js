@@ -73,9 +73,9 @@ rule: At most one button, because two buttons make it a decision, and that belon
     }
   ],
   quiz: [
-    { q: 'What should be at the top of a page of guidance?', options: ['The history of the component', 'What it\'s for, in one sentence', 'The technical data, such as corners, shadow and distance to the edge in all sizes'], answer: 1, explain: 'Then: when, when not, what instead.' },
+    { q: 'What should be at the top of a page of guidance?', options: ['The history of the component', 'What it\'s for, in one sentence', 'The technical data'], answer: 1, explain: 'Then: when, when not, what instead.' },
     { q: 'What makes people follow a rule?', options: ['A comprehensible reason', 'Capital letters', 'A threat that their work will be sent back if they don\'t stick to it from now on'], answer: 0, explain: '"Otherwise nobody knows where to look first."' },
-    { q: 'Where do you find the topics for the first pages of guidance?', options: ['In the systems of the largest companies, since they\'ve certainly thought of everything', 'In the alphabet, from A to Z', 'In the questions that keep coming up in the chat'], answer: 2, explain: 'Five questions, five pages.' }
+    { q: 'Where do you find the topics for the first pages of guidance?', options: ['In the systems of the largest companies', 'In the alphabet, from A to Z', 'In the questions that keep coming up in the chat'], answer: 2, explain: 'Five questions, five pages.' }
   ],
   project:
   {

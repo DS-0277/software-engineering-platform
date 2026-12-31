@@ -61,7 +61,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'Why are five people often enough?', options: ['Because the sixth usually cancels', 'Because frequent problems show up very soon', 'Because five people represent the whole of the population well enough'], answer: 1, explain: 'Every third person: 87% chance of seeing it with five.' },
     { q: 'Four of five solved the task. What do you say?', options: ['"Four of five managed it"', '"80% of passengers manage it"', '"The design is good enough, since the majority had no difficulties"'], answer: 0, explain: 'The true share could be anywhere between 38% and 96%.' },
-    { q: 'You have 15 people. What\'s usually best?', options: ['All 15 in one go', 'Fifteen on their own, with as many tasks as you can fit in', 'Three rounds with repairs in between'], answer: 2, explain: 'After the first repair, you see what was hidden behind it.' }
+    { q: 'You have 15 people. What\'s usually best?', options: ['All 15 in one go', 'Fifteen on their own', 'Three rounds with repairs in between'], answer: 2, explain: 'After the first repair, you see what was hidden behind it.' }
   ],
   project:
   {

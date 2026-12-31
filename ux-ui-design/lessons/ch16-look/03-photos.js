@@ -73,7 +73,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'Which pictures do people actually look at?', options: ['Beautiful models', 'Those that tell them something', 'Those that are placed at the very top of the page and move a little'], answer: 1, explain: 'Decoration gets skipped.' },
     { q: 'You find a perfect photo on the internet, without a ©. May you use it?', options: ['Yes, without a © it\'s free', 'Yes, as long as you\'re only using a part of it', 'Not without permission or a licence'], answer: 2, explain: 'It belongs to somebody anyway.' },
-    { q: 'What\'s wrong with a generated photo of the beach on Tern?', options: ['It shows something that doesn\'t exist', 'It\'s too sharp', 'That it has been made without the help of a professional photographer'], answer: 0, explain: 'People make their plans because of it.' }
+    { q: 'What\'s wrong with a generated photo of the beach on Tern?', options: ['It shows something that doesn\'t exist', 'It\'s too sharp', 'That it has been made'], answer: 0, explain: 'People make their plans because of it.' }
   ],
   project:
   {

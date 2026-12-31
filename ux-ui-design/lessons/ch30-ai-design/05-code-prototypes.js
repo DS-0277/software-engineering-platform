@@ -100,7 +100,7 @@ input { font: inherit; padding: 10px; border: 1px solid #7a5637; }
     }
   ],
   quiz: [
-    { q: 'What\'s a prototype in code especially good for?', options: ['Real behaviour: typing, calculating, real devices', 'Putting it online immediately', 'Saving the developers, since the code can be sold to the customers just as it is'], answer: 0, explain: 'Then throw it away.' },
+    { q: 'What\'s a prototype in code especially good for?', options: ['Real behaviour: typing, calculating, real devices', 'Putting it online immediately', 'Saving the developers'], answer: 0, explain: 'Then throw it away.' },
     { q: 'Which of these can a designer check alone?', options: ['Whether payment data is stored securely', 'Whether everything works with the keyboard, at 320 wide and with long names', 'Whether the server can stand it when two thousand people buy a ticket in the same minute'], answer: 1, explain: 'Security and load belong to the developers.' },
     { q: 'The management takes the prototype for the finished product. What prevents that?', options: ['Building it so badly that nobody could possibly like it', 'Not showing it', 'A visible notice, and an agreement beforehand that it\'ll be thrown away'], answer: 2, explain: 'And say what\'s been learned.' }
   ],

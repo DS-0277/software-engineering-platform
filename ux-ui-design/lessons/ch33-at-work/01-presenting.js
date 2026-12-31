@@ -74,8 +74,8 @@ ask: May we take one week and change it before the season?`
     }
   ],
   quiz: [
-    { q: 'What does a good presentation of a design begin with?', options: ['With the finished screen', 'With the problem, a number and a person', 'With the colours, and why you chose exactly these and not any of the others'], answer: 1, explain: 'Then everybody knows what to look at.' },
-    { q: 'What do you say at the beginning so that people talk about the right thing?', options: ['What it\'s about today, and what isn\'t open for discussion yet', 'That you only want to hear praise', 'How long you\'ve been working on it, and how many evenings and weekends it has cost you'], answer: 0, explain: 'And which decision you need.' },
+    { q: 'What does a good presentation of a design begin with?', options: ['With the finished screen', 'With the problem, a number and a person', 'With the colours'], answer: 1, explain: 'Then everybody knows what to look at.' },
+    { q: 'What do you say at the beginning so that people talk about the right thing?', options: ['What it\'s about today, and what isn\'t open for discussion yet', 'That you only want to hear praise', 'How long you\'ve been working on it'], answer: 0, explain: 'And which decision you need.' },
     { q: 'You don\'t know the answer to a question. What do you do?', options: ['Make something up that sounds plausible', 'Say that it isn\'t important at the moment and move on as quickly as you possibly can', '"I don\'t know. You\'ll get the answer by Thursday."'], answer: 2, explain: 'And then deliver it.' }
   ],
   project:

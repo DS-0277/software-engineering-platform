@@ -75,7 +75,7 @@ not: No greeting, no statistics, no gradient, no advertising.`
   quiz: [
     { q: '"Make a modern ferry app" gives you a boring result. Why?', options: ['The tool\'s too old', 'There\'s nothing about people, content, rules or states in it, so it takes the average', 'It should have said "very modern", or "award-winning", so that the tool makes more of an effort'], answer: 1, explain: 'It was asked about nothing.' },
     { q: 'What\'s the best basis for a good request?', options: ['Your own research with real content', 'A list of beautiful adjectives', 'The longest request that you can find on the web, copied without changing a word'], answer: 0, explain: 'The research is the request.' },
-    { q: 'How do you go on after the first result?', options: ['"Make it better"', 'Take it as it is, since the machine has seen more pages than you\'ll ever see', 'One clear change per message, with a reason'], answer: 2, explain: 'As with a colleague.' }
+    { q: 'How do you go on after the first result?', options: ['"Make it better"', 'Take it as it is', 'One clear change per message, with a reason'], answer: 2, explain: 'As with a colleague.' }
   ],
   project:
   {

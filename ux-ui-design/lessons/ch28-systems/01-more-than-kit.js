@@ -63,7 +63,7 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What does a design system contain besides components?', options: ['Nothing else', 'Principles, tokens, guidance, and people who look after it', 'All screens of the product, in every language, for every device that people might use'], answer: 1, explain: 'Without people, it becomes a museum.' },
+    { q: 'What does a design system contain besides components?', options: ['Nothing else', 'Principles, tokens, guidance, and people who look after it', 'All screens of the product'], answer: 1, explain: 'Without people, it becomes a museum.' },
     { q: 'Which of these is a useful principle?', options: ['"We make good design"', '"Users are important to us, and so are quality and innovation"', '"Clear before pretty"'], answer: 2, explain: 'It decides between two good things.' },
     { q: 'When does a design system usually pay off?', options: ['When several teams or products need the same parts', 'From the first screen on', 'Only for companies with more than a thousand designers, because otherwise it\'s too expensive'], answer: 0, explain: 'For one small product, a tidy file is enough.' }
   ],

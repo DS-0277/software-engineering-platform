@@ -64,7 +64,7 @@ b1 color=ink`
   ],
   quiz: [
     { q: 'Which pair can most people tell apart?', options: ['Medium red and medium green', 'Dark blue and light orange', 'Brown and olive green, since both of them are frequent in nature'], answer: 1, explain: 'Difference in lightness and blue against orange.' },
-    { q: 'What happens to colours in bright sun?', options: ['Contrast sinks, and pale things disappear', 'They look stronger', 'They all shift towards blue, because the sky is reflected in them'], answer: 0, explain: 'That\'s why it affects everyone.' },
+    { q: 'What happens to colours in bright sun?', options: ['Contrast sinks, and pale things disappear', 'They look stronger', 'They all shift towards blue'], answer: 0, explain: 'That\'s why it affects everyone.' },
     { q: 'What do you say instead of "Press the green button"?', options: ['"Press the bright button"', '"Press the button on which you see the colour of a meadow"', '"Press \'Pay\'"'], answer: 2, explain: 'The name works for everybody.' }
   ],
   project:

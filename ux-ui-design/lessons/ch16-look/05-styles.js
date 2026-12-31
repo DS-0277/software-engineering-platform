@@ -52,7 +52,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'What does "skeuomorphic" mean?', options: ['Without any decoration', 'It looks like a real thing', 'It was drawn by hand and then scanned at a high resolution'], answer: 1, explain: 'Like the leather calendar.' },
     { q: 'What went wrong with extremely flat design?', options: ['People didn\'t see what could be pressed', 'It loaded slowly', 'It needed too many colours to be able to distinguish the different areas'], answer: 0, explain: 'A coloured word isn\'t a button.' },
-    { q: 'What should you put most of your energy into?', options: ['Into the style that\'s in fashion right now', 'Into a style that nobody has had before and that will be talked about', 'Into what stays: contrast, order, clear signs'], answer: 2, explain: 'Fashions pass.' }
+    { q: 'What should you put most of your energy into?', options: ['Into the style that\'s in fashion right now', 'Into a style that nobody has had', 'Into what stays: contrast, order, clear signs'], answer: 2, explain: 'Fashions pass.' }
   ],
   project:
   {

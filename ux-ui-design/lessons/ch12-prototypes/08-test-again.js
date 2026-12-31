@@ -73,7 +73,7 @@ go "Pay $45"`
   quiz: [
     { q: 'Why new people in every round?', options: ['The old ones already know the way', 'The old ones no longer feel like it', 'So that you get to know as many future customers of the company as possible'], answer: 0, explain: 'Otherwise you\'re testing memory.' },
     { q: 'In round 2, new problems turn up. Is that a bad sign?', options: ['Yes, the repair was a mistake', 'Yes, it means that the first round was badly prepared', 'No, they were hidden behind the first ones'], answer: 2, explain: 'Whoever fails at the door never sees the step behind it.' },
-    { q: 'When do you stop testing?', options: ['When everybody\'s satisfied', 'When nothing serious is left and the goal\'s been reached', 'After exactly three rounds with five people, as the rule says'], answer: 1, explain: 'After that, the real figures take over.' }
+    { q: 'When do you stop testing?', options: ['When everybody\'s satisfied', 'When nothing serious is left and the goal\'s been reached', 'After exactly three rounds with five people'], answer: 1, explain: 'After that, the real figures take over.' }
   ],
   project:
   {

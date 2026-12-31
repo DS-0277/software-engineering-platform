@@ -126,7 +126,7 @@ p { max-width: 65ch; }    /* at most about 65 characters per line */` }
   ],
   quiz: [
     { q: 'What does the selector <code>.facts</code> mean?', options: ['Everything with <code>class="facts"</code>', 'Every element called <code>&lt;facts&gt;</code>', 'All paragraphs that contain numbers, prices, or other facts about the ferry'], answer: 0, explain: 'The dot stands for a class.' },
-    { q: 'Why write text sizes in <code>rem</code>?', options: ['The page then loads faster on slow phones, since <code>rem</code> is shorter than a number of pixels', 'Because <code>px</code> is forbidden', 'Because they then grow with the user\'s setting'], answer: 2, explain: '1 rem is the size set in the browser.' },
+    { q: 'Why write text sizes in <code>rem</code>?', options: ['The page then loads faster on slow phones', 'Because <code>px</code> is forbidden', 'Because they then grow with the user\'s setting'], answer: 2, explain: '1 rem is the size set in the browser.' },
     { q: 'A line is ignored. What do you check first?', options: ['Whether the computer is new enough', 'Whether the semicolon\'s missing in the line before', 'Whether the colour suits the brand'], answer: 1, explain: 'Mistake number one, for everybody.' }
   ],
   project:

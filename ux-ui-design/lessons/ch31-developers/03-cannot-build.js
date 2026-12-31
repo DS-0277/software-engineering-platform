@@ -66,7 +66,7 @@ window.LESSONS.push({
   quiz: [
     { q: '"It can\'t be done." What do you ask first?', options: ['"Who else could do it?"', '"What about it is the difficult part?"', '"Are you quite sure about that, or haven\'t you looked at it properly yet?"'], answer: 1, explain: 'Often it\'s only one tenth.' },
     { q: 'What\'s the staircase for?', options: ['You compare versions with different effort, instead of arguing about yes or no', 'It shows who has the higher position in the team', 'It calculates automatically how many hours the developers will need for each of the screens'], answer: 0, explain: 'An hour, a day, a week.' },
-    { q: 'Where do you stay firm?', options: ['With everything, otherwise your design loses its character in the end', 'With the size of the shadow', 'With accessibility, honest prices and safety'], answer: 2, explain: 'And generous with the rest.' }
+    { q: 'Where do you stay firm?', options: ['With everything', 'With the size of the shadow', 'With accessibility, honest prices and safety'], answer: 2, explain: 'And generous with the rest.' }
   ],
   project:
   {

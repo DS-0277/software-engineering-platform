@@ -90,7 +90,7 @@ C7: =B6-C6`
   ],
   quiz: [
     { q: 'How do you state an estimate?', options: ['As exactly as possible, down to the dollar', 'As a range, with the assumptions beside it', 'As high as possible, since the management always takes away half of it anyway'], answer: 1, explain: 'Cautious, and checkable.' },
-    { q: 'What should you do half a year after the launch?', options: ['Compare the estimate with what really happened', 'Delete the estimate', 'Look for the number that has risen the most, whatever it is, and show that one'], answer: 0, explain: 'That makes people believe your next estimate.' },
+    { q: 'What should you do half a year after the launch?', options: ['Compare the estimate with what really happened', 'Delete the estimate', 'Look for the number that has risen the most'], answer: 0, explain: 'That makes people believe your next estimate.' },
     { q: 'Why\'s "Design brings a hundredfold back" a weak argument?', options: ['The number\'s too low', 'Nobody in a small company has ever been interested in getting money back', 'You can\'t show where it comes from or whether it applies to you'], answer: 2, explain: 'Your own numbers convince more.' }
   ],
   project:

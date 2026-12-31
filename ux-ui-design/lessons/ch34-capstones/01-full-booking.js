@@ -177,7 +177,7 @@ else: We change the place where most of them got stuck and test again a week lat
     }
   ],
   quiz: [
-    { q: 'What connects the research and the finished screen?', options: ['The colours', 'Decisions, each of which is based on a finding', 'The number of notes, since more notes will always lead to a better design in the end'], answer: 1, explain: '"Because" is the most important word.' },
+    { q: 'What connects the research and the finished screen?', options: ['The colours', 'Decisions, each of which is based on a finding', 'The number of notes'], answer: 1, explain: '"Because" is the most important word.' },
     { q: 'Why was the limit fixed before the test?', options: ['So that you don\'t talk the result up afterwards', 'Because the participants want to know it', 'So that the test can be stopped as soon as it\'s clear that it won\'t be passed by everybody'], answer: 0, explain: '4 of 5 without help, under 3 minutes.' },
     { q: 'Where did the account go?', options: ['To the beginning, so that it\'s over and done with', 'Between the passengers and the way back, but in smaller letters and with a friendlier text', 'Behind the ticket, or out altogether'], answer: 2, explain: 'Ask only for what\'s needed now.' }
   ],

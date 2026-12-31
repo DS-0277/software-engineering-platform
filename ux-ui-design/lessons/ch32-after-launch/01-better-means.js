@@ -66,7 +66,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What comes first?', options: ['The number that\'s easiest to get', 'The goal in words', 'The dashboard, since everybody can then choose a suitable number for themselves from it'], answer: 1, explain: 'Goal, signal, measure.' },
-    { q: 'Why do you need a counterweight?', options: ['So that you notice if something else gets worse', 'So that the report\'s longer', 'Because every number has to have a second one, or it won\'t be recognised by the management'], answer: 0, explain: 'Faster, but the wrong ticket: nothing gained.' },
+    { q: 'Why do you need a counterweight?', options: ['So that you notice if something else gets worse', 'So that the report\'s longer', 'Because every number has to have a second one'], answer: 0, explain: 'Faster, but the wrong ticket: nothing gained.' },
     { q: 'When do you measure for the first time?', options: ['One year after the launch', 'When somebody asks about it', 'Before you change anything'], answer: 2, explain: 'Otherwise there\'s nothing to compare with.' }
   ],
   project:

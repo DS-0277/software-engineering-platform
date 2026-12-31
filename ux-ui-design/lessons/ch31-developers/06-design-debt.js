@@ -82,7 +82,7 @@ d4 d8 -> Live with it`
   quiz: [
     { q: 'What\'s design debt?', options: ['Money that a designer owes the company', 'Quick compromises that cost time again and again later', 'All of the drafts that were made during a project and that weren\'t used in the end'], answer: 1, explain: 'Like a loan: helpful now, with interest.' },
     { q: 'How do you repay best?', options: ['A little all the time, and along with rebuilding that\'s due anyway', 'In a big tidying-up year', 'Not at all, since after five years at the latest everything\'s built from scratch anyway'], answer: 0, explain: 'Postponed tidying-up quarters never come.' },
-    { q: 'When\'s a deliberate debt all right?', options: ['Never', 'If nobody finds out about it, so that no unnecessary worry arises in the team', 'If it helps now, and is written down with a date'], answer: 2, explain: 'Otherwise it becomes a secret.' }
+    { q: 'When\'s a deliberate debt all right?', options: ['Never', 'If nobody finds out about it', 'If it helps now, and is written down with a date'], answer: 2, explain: 'Otherwise it becomes a secret.' }
   ],
   project:
   {

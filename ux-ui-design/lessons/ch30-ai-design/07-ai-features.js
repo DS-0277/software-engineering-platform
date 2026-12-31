@@ -97,7 +97,7 @@ add p button "Write to a person" kind=second in s`
     }
   ],
   quiz: [
-    { q: 'What\'s special about AI features compared with ordinary software?', options: ['They\'re always slower', 'They can be wrong without noticing it', 'They never need buttons, because everything can be done simply by speaking or typing'], answer: 1, explain: 'The design has to reckon with that.' },
+    { q: 'What\'s special about AI features compared with ordinary software?', options: ['They\'re always slower', 'They can be wrong without noticing it', 'They never need buttons'], answer: 1, explain: 'The design has to reckon with that.' },
     { q: 'The assistant doesn\'t know the answer. What\'s best?', options: ['"I don\'t know. Write to a person here."', 'A friendly guess', '"Error 500", so that people notice that something with the assistant isn\'t right'], answer: 0, explain: 'Doubt plus a way on.' },
     { q: 'When is it better to do without AI?', options: ['Whenever the project has more than two developers', 'When the brand has existed for longer than fifty years and is known for its tradition', 'When a simple rule or a clear line of text gives the answer reliably'], answer: 2, explain: '"Is it sailing?" belongs at the top of the page.' }
   ],

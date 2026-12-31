@@ -234,6 +234,11 @@ async function checkTask(task, label) {
     console.log('\n---- Building AI Agents course ----');
     failures += await require('./verify-building-ai-agents').verifyBuildingAiAgents();
   }
+  // the UX/UI Design course: every design board, note wall, user flow, document, simulation and sorting task solved
+  if (fs.existsSync(path.join(root, 'ux-ui-design', 'lessons'))) {
+    console.log('\n---- UX/UI Design course ----');
+    failures += await require('./verify-ux-ui-design').verifyUxUiDesign();
+  }
   // the design courses (software-architecture/, system-design/), built on the shared design kit
   for (const c of ['software-architecture', 'system-design', 'ai-engineering', 'computer-fundamentals', 'cloud-computing', 'data-engineering', 'frameworks-libraries-tools']) {
     if (fs.existsSync(path.join(root, c, 'index.html'))) {

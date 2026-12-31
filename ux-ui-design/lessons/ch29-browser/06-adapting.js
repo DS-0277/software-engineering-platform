@@ -110,7 +110,7 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'A card is once in a wide place and once in a narrow one, on the same screen. What helps?', options: ['A media query', 'A container query', 'Two different cards, one of them with the word "narrow" at the end of its name'], answer: 1, explain: 'It asks for the space in its place.' },
-    { q: 'What does <code>clamp(1.5rem, 1rem + 2.5vw, 3rem)</code> do?', options: ['The size grows with the screen, but never below 1.5rem or above 3rem', 'It chooses one of three sizes at random', 'It shows three different headings, one of them for each kind of device that there is'], answer: 0, explain: 'Minimum, wish, maximum.' },
+    { q: 'What does <code>clamp(1.5rem, 1rem + 2.5vw, 3rem)</code> do?', options: ['The size grows with the screen, but never below 1.5rem or above 3rem', 'It chooses one of three sizes at random', 'It shows three different headings'], answer: 0, explain: 'Minimum, wish, maximum.' },
     { q: 'What does "mobile first" mean?', options: ['The phone version is published a few months before the version for computers', 'Only phones count', 'First the simple version for narrow screens, then additions for more space'], answer: 2, explain: 'With <code>min-width</code>.' }
   ],
   project:

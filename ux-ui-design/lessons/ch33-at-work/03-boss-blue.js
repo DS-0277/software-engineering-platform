@@ -66,7 +66,7 @@ window.LESSONS.push({
   quiz: [
     { q: '"Make it blue." What do you do first?', options: ['Ask what made the person think of it', 'Make it blue', 'Explain in detail which rules of colour theory speak against it, with three examples'], answer: 0, explain: 'There\'s nearly always a worry behind a wish.' },
     { q: 'What does "Yes, and it costs ..." achieve?', options: ['It frightens off the person who asked', 'It shows the price, and the other person decides with you', 'It makes sure that you can write a higher bill at the end of the month without a quarrel'], answer: 1, explain: '"It\'ll take the week for the error messages."' },
-    { q: 'The management decides differently from you on a question of taste. What now?', options: ['Secretly do it your way', 'Hand in your notice, because otherwise nobody will ever take you seriously again as a designer', 'Note briefly what you advised, and then do it well'], answer: 2, explain: 'But stay firm if people are deceived or excluded.' }
+    { q: 'The management decides differently from you on a question of taste. What now?', options: ['Secretly do it your way', 'Hand in your notice', 'Note briefly what you advised, and then do it well'], answer: 2, explain: 'But stay firm if people are deceived or excluded.' }
   ],
   project:
   {

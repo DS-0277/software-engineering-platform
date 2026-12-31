@@ -85,9 +85,9 @@ window.LESSONS.push({
     }
   ],
   quiz: [
-    { q: 'What does "dual track" mean?', options: ['Two teams compete for the better solution, and the winner\'s version gets built', 'Finding out what\'s worthwhile and building run side by side', 'The page exists for phones and computers'], answer: 1, explain: 'With the same people, in different shares.' },
+    { q: 'What does "dual track" mean?', options: ['Two teams compete for the better solution', 'Finding out what\'s worthwhile and building run side by side', 'The page exists for phones and computers'], answer: 1, explain: 'With the same people, in different shares.' },
     { q: 'How far ahead should the design be?', options: ['Finished completely before anybody builds', 'Three to six sprints, so that there\'s always enough of a stock for the developers', 'About one sprint'], answer: 2, explain: 'After that, everybody will know more.' },
-    { q: 'An idea fails in the test before it\'s been built. What\'s that?', options: ['A success, because it has saved weeks', 'A failure of the designer', 'A reason to build it anyway, since so many hours of work have already gone into it'], answer: 0, explain: 'That\'s what the discovery track is for.' }
+    { q: 'An idea fails in the test before it\'s been built. What\'s that?', options: ['A success, because it has saved weeks', 'A failure of the designer', 'A reason to build it anyway'], answer: 0, explain: 'That\'s what the discovery track is for.' }
   ],
   project:
   {

@@ -94,7 +94,7 @@ fill D3 to D4:D6`
     }
   ],
   quiz: [
-    { q: 'The time on a page falls sharply. What does that mean?', options: ['The page has become better', 'The page has become worse, because people who like something always stay there for longer', 'You can\'t tell without a second number'], answer: 2, explain: 'Quickly found, or quickly gone?' },
+    { q: 'The time on a page falls sharply. What does that mean?', options: ['The page has become better', 'The page has become worse', 'You can\'t tell without a second number'], answer: 2, explain: 'Quickly found, or quickly gone?' },
     { q: 'Why the median and not the average for times?', options: ['It\'s easier to pronounce', 'One very long time hardly shifts it', 'The average may only be used for amounts of money and for the temperature of the water'], answer: 1, explain: 'Somebody always goes for lunch.' },
     { q: 'The funnel shows a leak at "Account". What do you do?', options: ['Watch people at this step', 'Delete the step before it', 'Make the button at this step twice as large and wait to see whether something changes'], answer: 0, explain: 'The number says where, not why.' }
   ],

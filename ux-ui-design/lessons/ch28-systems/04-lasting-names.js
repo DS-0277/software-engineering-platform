@@ -81,7 +81,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'Why is <code>danger</code> better than <code>red</code>?', options: ['The task stays, the colour may change', 'It\'s a stronger word', 'Because browsers understand it better and can colour the button without further code'], answer: 0, explain: '"Blue is green" happens otherwise.' },
     { q: 'A name contains the place: <code>button-left</code>. What\'s the problem?', options: ['It\'s too short', 'Names mustn\'t contain a hyphen when they\'re used in Figma and in the code as well', 'The place changes: on the phone, in Arabic, in the next design'], answer: 2, explain: 'Name what stays.' },
-    { q: 'How do you replace an old name in 340 places?', options: ['All at once on Friday evening, when nobody\'s working and nobody can be disturbed by it', 'Introduce the new one, let the old one point to it, replace, delete on a date', 'Never'], answer: 1, explain: 'Calmly, with a date.' }
+    { q: 'How do you replace an old name in 340 places?', options: ['All at once on Friday evening', 'Introduce the new one, let the old one point to it, replace, delete on a date', 'Never'], answer: 1, explain: 'Calmly, with a date.' }
   ],
   project:
   {

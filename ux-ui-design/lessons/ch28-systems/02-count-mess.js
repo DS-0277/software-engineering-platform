@@ -76,7 +76,7 @@ F5: =SUM(F2:F4)`
   ],
   quiz: [
     { q: 'What do you sort the parts of an inventory by?', options: ['By their colour', 'By the job they do', 'By the date on which somebody drew them, so that the newest ones are at the front'], answer: 1, explain: 'Eleven looks, one job.' },
-    { q: 'What\'s the most important effect of the wall with the 23 buttons?', options: ['Everybody sees the problem, without anybody having to argue', 'It looks good in the office', 'The developers can copy the code of the buttons from there without having to look for it'], answer: 0, explain: '"Oh," said Grace.' },
+    { q: 'What\'s the most important effect of the wall with the 23 buttons?', options: ['Everybody sees the problem, without anybody having to argue', 'It looks good in the office', 'The developers can copy the code of the buttons from there'], answer: 0, explain: '"Oh," said Grace.' },
     { q: 'After the inventory, there are four jobs for buttons. How many variants do you need?', options: ['23, so that nobody\'s offended', 'One for each team', 'About four'], answer: 2, explain: 'One solution for each job.' }
   ],
   project:

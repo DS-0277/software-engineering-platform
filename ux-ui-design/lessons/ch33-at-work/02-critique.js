@@ -63,7 +63,7 @@ window.LESSONS.push({
   quiz: [
     { q: 'How is a useful remark built?', options: ['Praise, criticism, praise', 'Observation, effect, goal', 'As short as possible, with a grade from one to six at the end of every sentence'], answer: 1, explain: '"The prices are bold, I look there first, but it\'s about the ferry."' },
     { q: 'Who decides after a critique?', options: ['The person whose design it is', 'The majority', 'Whoever has been working at the company for the longest, since they have the most experience'], answer: 0, explain: 'With a reason for what\'s changed and what isn\'t.' },
-    { q: 'Somebody doesn\'t understand your design. What do you do first?', options: ['Explain it once more, more slowly', 'Point out to them where it\'s written, so that they pay more attention to it next time', 'Ask where they looked and what they expected'], answer: 2, explain: 'If you have to explain it, the design doesn\'t.' }
+    { q: 'Somebody doesn\'t understand your design. What do you do first?', options: ['Explain it once more, more slowly', 'Point out to them where it\'s written', 'Ask where they looked and what they expected'], answer: 2, explain: 'If you have to explain it, the design doesn\'t.' }
   ],
   project:
   {

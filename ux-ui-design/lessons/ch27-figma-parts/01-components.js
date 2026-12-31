@@ -86,7 +86,7 @@ btn radius=14`
     }
   ],
   quiz: [
-    { q: 'What\'s an instance?', options: ['A copy that stays connected to its original', 'An older version of a file', 'The first example of a component, from which all the others have been derived later'], answer: 0, explain: 'If the original changes, it changes along.' },
+    { q: 'What\'s an instance?', options: ['A copy that stays connected to its original', 'An older version of a file', 'The first example of a component'], answer: 0, explain: 'If the original changes, it changes along.' },
     { q: 'What\'s an override?', options: ['An error in the file', 'A second original that replaces the first one as soon as it has been published', 'What was changed in an instance, and stays when the original changes'], answer: 2, explain: 'Good for texts, risky for colours.' },
     { q: 'People keep detaching your card. What does that tell you?', options: ['They\'re working badly and need another training course about the way the library is used', 'The card is missing something they need', 'Cards are out of fashion'], answer: 1, explain: 'Ask them what it was.' }
   ],

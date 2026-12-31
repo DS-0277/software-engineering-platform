@@ -91,7 +91,7 @@ E8: =(E6+E7)*55`
   ],
   quiz: [
     { q: 'What\'s most often missing in the first offers of beginners?', options: ['A beautiful cover sheet', 'What\'s not included, and how many rounds of changes there are', 'A list of all of the programs with which the drafts and the final files will be made'], answer: 1, explain: 'Otherwise "everything" is included.' },
-    { q: 'How do you react to "Could you just quickly ..."?', options: ['Friendly, with the time it takes, and ask whether you should do it', 'Do it at once without a word', 'Pretend that you never got the message, and hope that the customer forgets about it'], answer: 0, explain: 'Half of the wishes then resolve themselves.' },
+    { q: 'How do you react to "Could you just quickly ..."?', options: ['Friendly, with the time it takes, and ask whether you should do it', 'Do it at once without a word', 'Pretend that you never got the message'], answer: 0, explain: 'Half of the wishes then resolve themselves.' },
     { q: 'You can sell about 1,000 of 1,800 hours. What does that mean for the price?', options: ['You have to work faster', 'Nothing, since your customers pay for the other 800 hours as well without noticing it', 'The hourly rate has to pay for the other 800 as well'], answer: 2, explain: 'Offers, bookkeeping, learning, illness.' }
   ],
   project:

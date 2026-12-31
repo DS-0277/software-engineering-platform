@@ -108,8 +108,8 @@ window.LESSONS.push({
   ],
   quiz: [
     { q: 'What\'s "fill container" called in CSS, along the direction?', options: ['<code>width: fill</code>', '<code>flex: 1</code>', '<code>justify-content: fill</code>, together with an exact number of pixels for the space that\'s left'], answer: 1, explain: 'The child takes the rest.' },
-    { q: 'What does <code>align-items</code> do in a row?', options: ['It aligns the children from top to bottom', 'It distributes them from left to right', 'It sorts them by their size, with the largest one at the beginning'], answer: 0, explain: 'Across the direction.' },
-    { q: 'The price should always be on the right-hand edge. What helps?', options: ['A margin of exactly 180 pixels', 'Spaces in the text, as many as you need until it fits on your own screen', 'The text in the middle gets <code>flex: 1</code>'], answer: 2, explain: 'It takes all the free space.' }
+    { q: 'What does <code>align-items</code> do in a row?', options: ['It aligns the children from top to bottom', 'It distributes them from left to right', 'It sorts them by their size'], answer: 0, explain: 'Across the direction.' },
+    { q: 'The price should always be on the right-hand edge. What helps?', options: ['A margin of exactly 180 pixels', 'Spaces in the text', 'The text in the middle gets <code>flex: 1</code>'], answer: 2, explain: 'It takes all the free space.' }
   ],
   project:
   {

@@ -93,7 +93,7 @@ c2 color=persimmon weight=700`
   ],
   quiz: [
     { q: 'What\'s the rule for colours with a meaning?', options: ['One colour, one job', 'At least five colours per page', 'Each department of the company is given its own colour for its pages'], answer: 0, explain: 'Otherwise nobody notices the real warning.' },
-    { q: 'What do you add to a red dot?', options: ['A larger dot', 'A word or an icon', 'A brighter red, so that people with weak colour vision can see it as well'], answer: 1, explain: 'Colour alone isn\'t enough.' },
+    { q: 'What do you add to a red dot?', options: ['A larger dot', 'A word or an icon', 'A brighter red'], answer: 1, explain: 'Colour alone isn\'t enough.' },
     { q: 'How many men distinguish red and green badly?', options: ['1 in 1,000', '1 in 200, which is why it can usually be neglected in design', 'About 1 in 12'], answer: 2, explain: 'In a full ferry with 60 men, that\'s five.' }
   ],
   project:
