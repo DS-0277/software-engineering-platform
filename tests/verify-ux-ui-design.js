@@ -38,7 +38,7 @@ async function verifyUxUiDesign(only) {
   const word = (s) => String(s).replace(/<[^>]+>/g, '').slice(0, 90);
   const tool = async (id, spec) => {
     n.tools++; const t0 = Date.now(); let s;
-    if (spec.kind === 'live') { n.live++; spec.goals.forEach((g) => { if (g.js) try { new Function(g.js); } catch (e) { fail(`${id}: ${e.message} in ${g.js}`); } }); D.build(spec).play(spec.solution || ''); return; }
+    if (spec.kind === 'live') { n.live++; (spec.goals || []).forEach((g) => { if (g.js) try { new Function(g.js); } catch (e) { fail(`${id}: ${e.message} in ${g.js}`); } }); D.build(spec).play(spec.solution || ''); return; }
     try { s = D.build(spec); } catch (e) { return fail(`${id}: the set-up stops: ${(e.stack || String(e)).split('\n').slice(0, 4).join(' ')}`); }
     if (!spec.goals || !spec.goals.length) return;
     try {

@@ -44,6 +44,9 @@
   ask(13, 'What does the squint test check?', ['The contrast of the text against its background, measured to one decimal place', 'Whether the most important thing stands out most strongly', 'Whether the layout stands on the grid', 'Whether people with weak sight can read the text'], 1, 'Without details, only the hierarchy is left.');
   ask(13, 'The space between label and field is as large as the space between two fields. What\'s the consequence?', ['None, as long as the spaces are on the scale', 'The form gets too long', 'The labels have to be printed in bold', 'People don\'t see which label belongs to which field'], 3, 'Less within than between.');
   ask(13, 'A row should work at 280 and at 600. What do you do?', ['Let one part grow, and let the others keep their size', 'Draw it twice', 'Give all the parts fixed widths in pixels', 'Reduce the letters until everything fits'], 0, 'Rules instead of numbers.');
+  ask(14, 'Which three controls decide whether a text is comfortable to read?', ['Typeface, colour and shadow', 'Size, line length and line height', 'Weight, serifs and spacing between the letters', 'Paragraphs, headings and lists'], 1, 'And they depend on each other.');
+  ask(14, 'Times in a column are crooked. What\'s missing?', ['A larger size', 'A bolder weight', 'A line between the columns', 'Figures of equal width'], 3, 'Tabular figures.');
+  ask(14, 'Henrik has the letters on 200%. What does the design need?', ['Sizes in rem, and boxes that grow with their content', 'A second version for older people', 'A button "A+" at the top of each page', 'A note asking people to reset the letters to 100%'], 0, 'The person has already said what they need.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

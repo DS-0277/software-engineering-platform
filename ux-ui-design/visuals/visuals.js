@@ -136,4 +136,12 @@
   v('grids', 'Lines under the furniture', 'grid-overlay', 'The grid beneath', 'The start page on a desktop. Switch the grid on and off and change the division.');
   v('adaptive-layout', 'Three answers to "it\'s getting tight"', 'drag-edge', 'Pull at the edge', 'The same list, once with fixed widths, once with rules. Make the screen narrower and wider.');
   v('rescue-screen', 'The worst screen of Lantern Ferries', 'rescue', 'Six steps', 'From the old list to the new one. Nothing new has been invented.');
+  // Chapter 14
+  v('letter-parts', 'The parts you should know', 'letter-apart', 'Take a letter apart', 'Choose a part and see it on three kinds of typeface.');
+  v('readable-text', 'Three controls', 'reading-lab', 'The reading lab', 'Set the three controls so that you\'d like to go on reading.');
+  v('type-scale', 'Where do the figures come from?', 'scale-builder', 'Build a scale', 'Start size and ratio. Watch when the steps get too similar and when they explode.');
+  v('choosing-type', 'It isn\'t a matter of taste (alone)', 'ferry-sign', 'Try it on the ferry sign', 'Three kinds of typeface, four tests. Which one passes them all?');
+  v('pairing-type', 'What makes a good pair', 'pairing-game', 'The pairing game', 'Four pairs for the poster "Summer on Tern". Good, bad or boring? Decide, then read.');
+  v('type-details', 'Things that must stay together', 'ten-flaws', 'Find the ten flaws', 'A page from the old website. Click everything that isn\'t quite right.');
+  v('type-on-screens', 'The most important size isn\'t yours', 'rem-px', 'Two cards, one setting', 'The first card uses `px`, the second `rem`. Change `html { font-size }` from 100% to 200%, as Henrik does. (Real HTML and CSS, in your browser.)');
 })();

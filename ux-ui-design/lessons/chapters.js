@@ -79,5 +79,11 @@ window.CHAPTERS = [
     title: 'Layout and spacing',
     summary: 'How size, place and empty space tell people where to look.',
     lessons: ['visual-hierarchy', 'alignment', 'white-space', 'spacing-scale', 'grids', 'adaptive-layout', 'rescue-screen']
+  },
+  {
+    id: 'type',
+    title: 'Type',
+    summary: 'Most of an interface is text. So most of the design is type.',
+    lessons: ['letter-parts', 'readable-text', 'type-scale', 'choosing-type', 'pairing-type', 'type-details', 'type-on-screens']
   }
 ];
