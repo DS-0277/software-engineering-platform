@@ -56,7 +56,7 @@ button { font-size: 16px; height: 44px; white-space: nowrap; margin-top: 16px; w
       { t: 'Nothing is cut off in the card, even at double size', js: `var r = q('body').ownerDocument.documentElement, was = r.style.fontSize, c = q('.card'), p = q('.small'); r.style.fontSize = '32px'; try { return c.scrollHeight <= c.clientHeight + 1 && p.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom && num('.card p', 'font-size') > 25; } finally { r.style.fontSize = was; }` },
       { t: 'The text of the button stays inside the button at double size', js: `var r = q('body').ownerDocument.documentElement, was = r.style.fontSize, b = q('button'); r.style.fontSize = '32px'; try { return num('button', 'font-size') > 25 && b.scrollWidth <= b.clientWidth + 1 && b.scrollHeight <= b.clientHeight + 1; } finally { r.style.fontSize = was; }` },
       { t: 'The small text has a contrast of at least 4.5 to 1', js: `return con('.small') >= 4.5;` },
-      { t: 'The button is at least 44 pixels high at normal size', js: `return box('button').h >= 44;` }
+      { t: 'The button is at least 44 pixels high at normal size', js: `return box('button').h >= 44;`, keep: true }
     ],
       hint: '16px is <code>1rem</code>, 20px is <code>1.25rem</code>, 13px is about <code>.875rem</code>. Out with <code>height: 110px</code> and <code>overflow: hidden</code>. For the button <code>min-height: 44px</code> with some padding, and out with <code>white-space: nowrap</code>.',
       solution: `=== style.css

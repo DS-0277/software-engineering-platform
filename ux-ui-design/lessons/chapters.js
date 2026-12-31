@@ -139,5 +139,17 @@ window.CHAPTERS = [
     title: 'Accessibility',
     summary: 'Design that works for eyes, ears, hands and heads of every kind.',
     lessons: ['left-out', 'the-rules', 'the-law', 'seeing-help', 'hearing-screen', 'no-mouse', 'thinking-reading', 'sound-video', 'check-plan']
+  },
+  {
+    id: 'cultures',
+    title: 'Languages, ages and cultures',
+    summary: 'Design for longer words, other scripts, other habits and other devices.',
+    lessons: ['words-grow', 'other-scripts', 'names-dates-money', 'old-young', 'slow-phones']
+  },
+  {
+    id: 'honest',
+    title: 'Honest design',
+    summary: 'Help people decide, don\'t trick them.',
+    lessons: ['help-push', 'deceptive', 'privacy', 'easy-leave', 'attention', 'who-harmed']
   }
 ];

@@ -212,10 +212,23 @@
   v('the-rules', 'Four words hold it all together', 'pour-map', 'The map of the rules', 'Four principles, 13 guidelines, 86 testable criteria. Walk through them with the booking.');
   v('the-law', 'Three laws you\'ll meet', 'which-rule', 'Which rule applies?', 'Four cases. A first estimate, not legal advice.');
   v('seeing-help', 'Henrik\'s phone', 'five-eyes', 'The booking through six pairs of eyes', 'Only a simulation, but one that opens eyes.');
-  v('hearing-screen', '"Button. Button. Image."', 'reader-view', 'The same page, seen and heard', 'Left the screen, below what\'s read out. (Simplified.)');
+  v('hearing-screen', '"Button. Button. Image."', 'reader-view', 'The same page, seen and heard', 'First the screen, then what\'s read out. (Simplified.)');
   v('no-mouse', 'The mouse is broken', 'keyboard-only', 'Only the keyboard', 'Click "Start", then use only Tab, Shift+Tab, Enter and Space. Buy a ticket to Tern. First with the old page, then with the new one.');
   v('thinking-reading', 'The invisible majority', 'calm-screen', 'Calm the screen', 'Six switches. Turn off what disturbs, and add what helps, until even a very tired person knows what to do.');
   v('sound-video', 'The film without sound', 'caption-edit', 'The caption editor', 'The safety film, five captions. Repair the bad ones by choosing a better version, then play it.');
   v('check-plan', '"All green!"', 'find-rate', 'Who finds what?', 'Choose what you check with. A model: how many of 40 obstacles do you find? (The shares are rough values from studies and experience.)');
   v('check-plan', 'Accessibility notes on a design', 'access-notes', 'Notes for the handover', 'Click the numbers of the design. This is what goes to Theo.');
+  // Chapter 24
+  v('words-grow', '"Buy" isn\'t always three letters', 'lang-switch', 'Switch the language', 'The same page in five languages. Choose between "measured to fit" and "with room".');
+  v('other-scripts', 'The page in the mirror', 'mirror-page', 'Mirror the screen', 'The ticket page in English and Arabic, and a wrong attempt.');
+  v('names-dates-money', '"Please enter a valid surname"', 'assumptions', 'Find the assumptions', 'A perfectly normal form, with seven assumptions about the world. Click the fields.');
+  v('old-young', 'Henrik and Jan', 'two-passengers', 'Two passengers', 'The same page, seen by both. What do they run into?');
+  v('slow-phones', 'Three bars, one of them real', 'slow-lab', 'The slow connection lab', 'What\'s on the page, and what kind of network is it on? The time until you can buy. (A simplified model.)');
+  // Chapter 25
+  v('help-push', 'Priya has an idea', 'push-map', 'From help to trick', 'Two questions: who benefits, and does the person know what\'s going on? Choose an example.');
+  v('deceptive', 'A trip to the neighbours', 'speedy', 'Spot them in the checkout', 'There are seven tricks on this page. Click everything that seems fishy to you. (The company is made up.)');
+  v('privacy', '"Lantern would like to know your location. Always."', 'ask-moment', 'When do you ask?', 'Four permissions. Which moment do you choose?');
+  v('easy-leave', 'Eleven steps to freedom', 'count-steps', 'Count the steps', 'Join and leave, in both companies. Every click counts.');
+  v('attention', 'The app wants to be loved', 'hook-rebuild', 'Rebuild without the hook', 'The consultant\'s app and Noor\'s. What does each of them want from Leila?');
+  v('who-harmed', 'A kind idea', 'harm-fold', 'One feature, six people', '"Share your trip". Open each one.');
 })();
