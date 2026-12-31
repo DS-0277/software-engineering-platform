@@ -47,6 +47,9 @@
   ask(14, 'Which three controls decide whether a text is comfortable to read?', ['Typeface, colour and shadow', 'Size, line length and line height', 'Weight, serifs and spacing between the letters', 'Paragraphs, headings and lists'], 1, 'And they depend on each other.');
   ask(14, 'Times in a column are crooked. What\'s missing?', ['A larger size', 'A bolder weight', 'A line between the columns', 'Figures of equal width'], 3, 'Tabular figures.');
   ask(14, 'Henrik has the letters on 200%. What does the design need?', ['Sizes in rem, and boxes that grow with their content', 'A second version for older people', 'A button "A+" at the top of each page', 'A note asking people to reset the letters to 100%'], 0, 'The person has already said what they need.');
+  ask(15, 'Which contrast does normal text need at least (WCAG 2.2, AA)?', ['2 : 1', '3 : 1', '4.5 : 1', '10 : 1, and for large headings even more than that'], 2, 'Large text needs 3 : 1.');
+  ask(15, 'A list shows "sailing" and "cancelled" with a green and a red dot. What\'s missing?', ['A sign that works without colour', 'A stronger red', 'A third colour for "delayed"', 'An explanation of the colours at the bottom of the page'], 0, 'A word or an icon.');
+  ask(15, 'What\'s typical of a good dark mode?', ['Pure black with pure white text', 'Exactly the same colours as in light mode, only turned round', 'A second app for the night', 'A set of colours of its own, with contrast checked again'], 3, 'And the person decides.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.

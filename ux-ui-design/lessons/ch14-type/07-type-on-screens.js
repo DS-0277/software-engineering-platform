@@ -52,7 +52,7 @@ p { font-size: 13px; line-height: 16px; margin: 0; }`
       { t: 'The text is at least 16 pixels high at the normal setting', js: `return num('p', 'font-size') >= 16;` },
       { t: 'The heading and the text use rem (or em), no px', js: `return !/font-size:\\s*[\\d.]+px/.test(src('style.css')) && /font-size:\\s*[\\d.]+r?em/.test(src('style.css'));` },
       { t: 'The line height is comfortable (1.4 to 1.7) and has no unit', js: `var k = num('p', 'line-height') / num('p', 'font-size'); return k >= 1.39 && k <= 1.71 && !/line-height:\\s*[\\d.]+px/.test(src('style.css'));` },
-      { t: 'At 200%, nothing gets cut off', js: `var d = q('.card').ownerDocument.documentElement; d.style.fontSize = '200%'; var c = q('.card'), ok = c.scrollHeight <= c.clientHeight + 1; d.style.fontSize = ''; return ok;` }
+      { t: 'At 200%, the text grows and nothing gets cut off', js: `var d = q('.card').ownerDocument.documentElement; var was = num('p', 'font-size'); d.style.fontSize = '200%'; var c = q('.card'), ok = num('p', 'font-size') > was * 1.8 && c.scrollHeight <= c.clientHeight + 1; d.style.fontSize = ''; return ok;` }
     ],
       hint: '22px are 1.375rem, 16px are 1rem. Remove <code>height</code>, then the card grows with its content.',
       solution: `=== style.css

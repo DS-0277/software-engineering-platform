@@ -143,5 +143,14 @@
   v('choosing-type', 'It isn\'t a matter of taste (alone)', 'ferry-sign', 'Try it on the ferry sign', 'Three kinds of typeface, four tests. Which one passes them all?');
   v('pairing-type', 'What makes a good pair', 'pairing-game', 'The pairing game', 'Four pairs for the poster "Summer on Tern". Good, bad or boring? Decide, then read.');
   v('type-details', 'Things that must stay together', 'ten-flaws', 'Find the ten flaws', 'A page from the old website. Click everything that isn\'t quite right.');
-  v('type-on-screens', 'The most important size isn\'t yours', 'rem-px', 'Two cards, one setting', 'The first card uses `px`, the second `rem`. Change `html { font-size }` from 100% to 200%, as Henrik does. (Real HTML and CSS, in your browser.)');
+  v('type-on-screens', 'The most important size isn\'t yours', 'rem-px', 'Two cards, one setting', 'The first card uses px, the second rem. Change the font-size of html from 100% to 200%, as Henrik does. (Real HTML and CSS, in your browser.)');
+  // Chapter 15
+  v('describing-colour', 'Four ways to write the same teal', 'colour-space', 'The space of colours', 'Every colour that an ordinary screen can show, in OKLCH. Turn it by dragging. Up is light, outward is strong, around is the hue.');
+  v('contrast', 'A number instead of an argument', 'contrast-lab', 'The contrast lab', 'Set the lightness of text and background. The ratio is calculated exactly as in the guideline.');
+  v('contrast', 'Text on photos', 'photo-text', 'Four times text on a picture', 'Where can you read the last ferry?');
+  v('palette', 'The parts of a palette', 'palette-builder', 'The palette builder', 'Choose hue and strength. You get nine steps with equal distances in lightness, with the contrast to the paper beneath.');
+  v('colour-meaning', 'Never colour alone', 'status-dots', 'Three ferries, one of them isn\'t sailing', 'Which one? Look through different eyes.');
+  v('colour-vision', 'What there is', 'see-as-they', 'See it as they do', 'Switch through the views. What gets lost where? (A simulation. It gives an impression, but nobody sees exactly like this.)');
+  v('dark-mode', 'What doesn\'t work: turning it round', 'two-modes', 'Light and dark side by side', 'The same screen, the same names, two sets of values. Switch the mode.');
+  v('colour-mood', '"Blue makes you trust"', 'three-moods', 'Three moods, one screen', 'Only the colours have been changed. What kind of company is it?');
 })();

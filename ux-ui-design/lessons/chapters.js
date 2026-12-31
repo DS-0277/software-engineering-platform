@@ -85,5 +85,11 @@ window.CHAPTERS = [
     title: 'Type',
     summary: 'Most of an interface is text. So most of the design is type.',
     lessons: ['letter-parts', 'readable-text', 'type-scale', 'choosing-type', 'pairing-type', 'type-details', 'type-on-screens']
+  },
+  {
+    id: 'colour',
+    title: 'Colour',
+    summary: 'Contrast that can be measured, colours with a job, and dark mode.',
+    lessons: ['describing-colour', 'contrast', 'palette', 'colour-meaning', 'colour-vision', 'dark-mode', 'colour-mood']
   }
 ];
