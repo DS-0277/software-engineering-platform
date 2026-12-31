@@ -75,4 +75,12 @@
   v('one-clear-problem', 'Twelve problems, one summer', 'problem-map', 'Twelve problems on one map', 'Upper right is where you begin.');
   v('one-clear-problem', 'How might we ...?', 'hmw', 'Which question opens the best door?', 'Not too wide, not too narrow.');
   v('user-stories', 'From the finding to the story', 'story-builder', 'Build a story', 'Choose one card for each part, and listen to what Theo says.');
+  // Chapter 7
+  v('many-ideas', 'Crazy Eights', 'crazy-eights', 'Eight boxes', 'Leila needs to know early. Write or describe one idea per box, as fast as you can. A new box opens every 40 seconds, or sooner.');
+  v('workshop', 'Four rules', 'workshop-plan', 'Plan ninety minutes', 'Divide up the time. The result should be three ideas to test.');
+  v('storyboards', 'What belongs in the pictures', 'leila-comic', 'A comic with a hole', 'Go through it and find the picture in which the idea breaks down.');
+  v('choosing', 'Sixteen ideas, room for three', 'effort-value', 'Put the ideas on the map', 'Choose an idea, then click where it belongs: how much value for people, how much effort? Then compare with the team.');
+  v('riskiest-guess', 'Every idea stands on legs', 'assumption-map', 'The five legs', 'Upper right: if it\'s wrong, the idea is dead, and we don\'t know whether it\'s right.');
+  v('riskiest-guess', 'Say beforehand when you\'ll stop', 'cheap-test', 'Which test is cheap enough?', 'A guess and three ways to check it.');
+  v('design-sprint', 'Five days, one answer', 'sprint-week', 'The week, day by day', 'For the question: how do we tell people that a ferry isn\'t sailing?');
 })();

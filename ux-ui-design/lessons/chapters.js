@@ -37,5 +37,11 @@ window.CHAPTERS = [
     title: 'Making sense of it',
     summary: 'From a wall full of notes to personas, journeys, problem statements and user stories.',
     lessons: ['notes-to-themes', 'useful-findings', 'helpful-personas', 'job-to-be-done', 'journey-map', 'behind-counter', 'one-clear-problem', 'user-stories']
+  },
+  {
+    id: 'ideas',
+    title: 'From problem to ideas',
+    summary: 'Many ideas, a good choice, and a quick test of the riskiest guess.',
+    lessons: ['many-ideas', 'workshop', 'storyboards', 'choosing', 'riskiest-guess', 'design-sprint']
   }
 ];

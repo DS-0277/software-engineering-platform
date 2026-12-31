@@ -23,6 +23,9 @@
   ask(6, 'Which persona line helps a design decision?', ['Loves cappuccino', 'Has only one hand free', 'Is 34 years old', '"Live, laugh, sail!"'], 1, 'Turn it into the opposite: does it change anything? With this one, yes.');
   ask(6, 'What does a service blueprint add to a journey map?', ['More colours', 'The feelings of the passengers during the trip', 'The advertising plan', 'What happens behind the counter'], 3, 'That\'s where you find out why the sign came two hours late.');
   ask(6, 'Which user story is written best?', ['As a user, I want an icon, so that it looks good.', 'As a commuter, I want push messages, so that I get messages on my phone.', 'As a commuter, I want to know early about a cancellation, so that I can wait at home.', 'As the company, I want more sales.'], 2, 'A real group, a need without a finished solution, and a reason.');
+  ask(7, 'Why is it a good thing that ideas are collected in silence first?', ['It\'s cheaper than talking', 'It\'s more pleasant for the person who leads the workshop', 'Otherwise the first voice sets the direction', 'Because drawings are better than words'], 2, 'Seven people alone have more different ideas than seven people nodding.');
+  ask(7, 'What do you test first of all?', ['The guess that would sink the idea', 'The colours and the logo', 'What can be measured most precisely', 'The part that\'s already finished'], 0, 'If that leg breaks, you save yourself the rest.');
+  ask(7, 'What does a storyboard show?', ['The structure of the database', 'The order of the menu items in the navigation', 'Each screen in detail', 'An idea in the everyday life of a person'], 3, 'Situation, trigger, use, effect.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
