@@ -91,5 +91,17 @@ window.CHAPTERS = [
     title: 'Colour',
     summary: 'Contrast that can be measured, colours with a job, and dark mode.',
     lessons: ['describing-colour', 'contrast', 'palette', 'colour-meaning', 'colour-vision', 'dark-mode', 'colour-mood']
+  },
+  {
+    id: 'look',
+    title: 'Icons, style and mockups',
+    summary: 'Icons, pictures, depth, and turning a wireframe into a high-fidelity mockup.',
+    lessons: ['icons', 'drawing-icon', 'photos', 'depth', 'styles', 'direction', 'mockup']
+  },
+  {
+    id: 'motion',
+    title: 'Motion',
+    summary: 'What motion is for, time and easing, and when it hurts.',
+    lessons: ['why-motion', 'easing', 'moving-screens', 'small-moments', 'motion-hurts', 'describing-motion']
   }
 ];

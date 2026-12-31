@@ -21,7 +21,7 @@ window.LESSONS.push({
     {
       heading: 'Text on photos',
       html: `
-<p>The sky is light, the sea dark, and the sentence runs across both. There's no single contrast there. Four solutions:</p>
+<p>The sky is light, the sea dark, and the sentence runs across both. There's no single contrast there. Several solutions:</p>
 <ol><li><b>Don't put text on it.</b> Below the picture. Always works.</li><li><b>A plate behind it:</b> a solid area for the text.</li><li><b>A gradient:</b> the picture gets dark towards the bottom, and the text stands there.</li><li><b>Choose a picture</b> with a calm area. But what if Bea swaps it tomorrow?</li></ol>
 `,
       tip: 'Check contrast while you\'re choosing colours and not at the end. At the end, it means tearing down walls.'

@@ -147,10 +147,25 @@
   // Chapter 15
   v('describing-colour', 'Four ways to write the same teal', 'colour-space', 'The space of colours', 'Every colour that an ordinary screen can show, in OKLCH. Turn it by dragging. Up is light, outward is strong, around is the hue.');
   v('contrast', 'A number instead of an argument', 'contrast-lab', 'The contrast lab', 'Set the lightness of text and background. The ratio is calculated exactly as in the guideline.');
-  v('contrast', 'Text on photos', 'photo-text', 'Four times text on a picture', 'Where can you read the last ferry?');
+  v('contrast', 'Text on photos', 'photo-text', 'Three times text on a picture', 'Where can you read the last ferry?');
   v('palette', 'The parts of a palette', 'palette-builder', 'The palette builder', 'Choose hue and strength. You get nine steps with equal distances in lightness, with the contrast to the paper beneath.');
   v('colour-meaning', 'Never colour alone', 'status-dots', 'Three ferries, one of them isn\'t sailing', 'Which one? Look through different eyes.');
   v('colour-vision', 'What there is', 'see-as-they', 'See it as they do', 'Switch through the views. What gets lost where? (A simulation. It gives an impression, but nobody sees exactly like this.)');
   v('dark-mode', 'What doesn\'t work: turning it round', 'two-modes', 'Light and dark side by side', 'The same screen, the same names, two sets of values. Switch the mode.');
   v('colour-mood', '"Blue makes you trust"', 'three-moods', 'Three moods, one screen', 'Only the colours have been changed. What kind of company is it?');
+  // Chapter 16
+  v('icons', 'The truly known ones', 'guess-icon', 'Guess the icon', 'Six symbols without labels. What do they mean on our ferry app?');
+  v('drawing-icon', 'The grid', 'icon-grid', 'The icon grid', 'A ferry on the 24 grid. Change line, corners and detail, and look at the small sizes below it.');
+  v('photos', 'What\'s this picture for?', 'choose-picture', 'Choose the picture', 'Four places, several pictures each. Which one does a job?');
+  v('depth', 'Paper on a table', 'layer-stack', 'The layers of a screen', 'A screen taken apart. Turn it and see what lies on top of what.');
+  v('styles', 'The button with leather stitching', 'one-button', 'One button, thirty years', 'The same button in the clothes of its time. The years are approximate.');
+  v('direction', 'This is how it works', 'mood-board', 'Build a mood board', 'Four words: calm, reliable, local, a bit salty. Choose six cards, and see which direction arises.');
+  v('mockup', 'The same screen, one last time', 'dress-up', 'From wireframe to mockup', 'One layer after the other. The order never changes.');
+  // Chapter 17
+  v('why-motion', 'It was there just now', 'with-without', 'With and without', 'The same change twice: a sailing gets cancelled and moves down. Watch both.');
+  v('easing', 'Nothing in the world starts at once', 'curve-editor', 'The curve editor', 'Choose a curve and a duration, then play. The steeper the line, the faster the movement.');
+  v('moving-screens', 'A map in the head', 'ticket-page', 'A ticket becomes a page', 'The row in the list and the page are the same thing. The motion shows that.');
+  v('small-moments', 'The tick', 'tiny-lab', 'The tiny interaction lab', 'Four moments. Press each one, first in the plain and then in the good version.');
+  v('motion-hurts', 'What\'s especially bad', 'switch-off', 'Switch it off', 'A start page that wants too much. Take away what isn\'t needed, and see what\'s left. The motion only starts when you want it.');
+  v('describing-motion', 'The six pieces of information', 'motion-card', 'From words to a motion', 'Change the card and see what a developer would build from it.');
 })();
