@@ -277,4 +277,11 @@
   v('ai-features', 'The assistant that promised something', 'ferry-assistant', 'The ferry assistant', 'Build it step by step, and ask it about the horse. (Prepared answers, not a real AI.)');
   v('who-made', 'The poster', 'poster-path', 'The decision path', 'May the poster be hung up? Three connections are missing. Put them in, so that every answer leads somewhere.');
   v('who-made', 'Say it honestly', 'credit-cases', 'Five cases', 'What would be honest and safe?');
+  // Chapter 31
+  v('early-often', 'The wall', 'two-timelines', 'Two timelines', 'The same project, 10 weeks. Once over the wall, once together.');
+  v('hand-over', '"And what if the list is empty?"', 'handover-list', 'The handover checklist', 'Tick what Noor has prepared, and see how many questions are left for Theo. (Numbers from our story.)');
+  v('cannot-build', '"That\'s three weeks"', 'three-weeks', 'Three weeks, or three hours?', 'You\'re Noor. Find the second-best answer together with Theo.');
+  v('check-built', '"Looks good!"', 'design-qa', 'Find the differences', 'This is what was built. The agreement: text at least 17, cards with corner 10 that show time, destination, pier and places, warnings with a contrast of at least 4.5, and a main button called Buy ticket, 48 high. Mark the five deviations. Three things only look wrong, but are fine.');
+  v('design-sprints', 'Two boats that sail one behind the other', 'two-tracks', 'The two tracks', 'Three sprints, seen from above. Go forward step by step.');
+  v('design-debt', '"Just for now"', 'debt-sim', 'The interest', 'You decide each month how much time goes into tidying up. What happens in a year? (A model, not a forecast.)');
 })();

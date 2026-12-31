@@ -181,5 +181,11 @@ window.CHAPTERS = [
     title: 'Designing with AI, and for AI',
     summary: 'What it\'s good for, what you have to check, and how to design features that can be wrong.',
     lessons: ['ai-good-for', 'ai-research', 'words-to-screen', 'usual-look', 'code-prototypes', 'ai-system', 'ai-features', 'who-made']
+  },
+  {
+    id: 'developers',
+    title: 'Working with developers',
+    summary: 'From the first question to the last pixel: designing together instead of throwing it over the wall.',
+    lessons: ['early-often', 'hand-over', 'cannot-build', 'check-built', 'design-sprints', 'design-debt']
   }
 ];
