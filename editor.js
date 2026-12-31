@@ -240,6 +240,7 @@
   var OPS_RE = {
     dockerfile: /(^[ \t]*#[^\n]*)|("(?:[^"\\\n]|\\.)*")|(^[ \t]*(?:FROM|RUN|COPY|ADD|CMD|ENTRYPOINT|WORKDIR|USER|ENV|ARG|EXPOSE|HEALTHCHECK|LABEL|VOLUME|STOPSIGNAL|SHELL|ONBUILD)\b|\bAS\b)|(--[\w-]+)/gm,
     hcl: /((?:#|\/\/)[^\n]*)|("(?:[^"\\\n]|\\.)*")|(^[ \t]*[\w-]+(?=[ \t]*=(?!=))|^[ \t]*[\w]+(?=[ \t"\w-]*\{))|(\b(?:true|false|null|\d+)\b)/gm,
+    css: /(\/\*[\s\S]*?\*\/)|("[^"\n]*"|'[^'\n]*')|(--[\w-]+|[\w-]+(?=\s*:[^;{}]*[;}]))|(#[0-9a-fA-F]{3,8}\b|-?\b\d+(?:\.\d+)?(?:px|rem|em|%|ch|vw|vh|fr|ms|s|deg|cqi)?\b|@[\w-]+)/gm,
     json: /(\u0000)|("(?:[^"\\\n]|\\.)*"(?!\s*:))|("(?:[^"\\\n]|\\.)*"(?=\s*:))|(\b(?:true|false|null|\d+(?:\.\d+)?)\b)/gm,
     nginx: /(#[^\n]*)|('[^'\n]*'|"[^"\n]*")|(^[ \t]*[a-z_]+(?=[ ;{])|(?<=[{;] )[a-z_]+(?= ))|(\$\w+)/gm,
     ini: /(^[ \t]*[#;][^\n]*)|("[^"\n]*")|(^[ \t]*[\w.-]+(?==)|^\[[^\]]+\])|(\u0000)/gm,
@@ -263,7 +264,7 @@
   function defaultLang() { return (window.COURSE && window.COURSE.lang) || 'js'; }   // a course in two languages changes it
   function highlightAny(src, lang) {
     lang = lang || defaultLang();
-    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : lang === 'swift' ? highlightSwift(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : /^(dockerfile|hcl|json|nginx|ini|promql|console|formula|dax|m|tableau)$/.test(lang) ? highlightOps(src, lang) : highlight(src, lang === 'ts');
+    return lang === 'html' ? highlightHtml(src) : lang === 'python' ? highlightPython(src) : lang === 'sql' ? highlightSql(src) : lang === 'kotlin' ? highlightKotlin(src) : lang === 'dart' ? highlightDart(src) : lang === 'swift' ? highlightSwift(src) : /^(text|bash|yaml)$/.test(lang) ? highlightConfig(src, lang) : /^(dockerfile|hcl|json|nginx|ini|promql|console|formula|dax|m|tableau|css)$/.test(lang) ? highlightOps(src, lang) : highlight(src, lang === 'ts');
   }
 
   var LINE_H = 22, PAD_Y = 12;
