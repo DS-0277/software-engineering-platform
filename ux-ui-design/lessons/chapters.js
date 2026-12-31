@@ -73,5 +73,11 @@ window.CHAPTERS = [
     title: 'Prototypes and usability tests',
     summary: 'Build a façade, watch five people, repair, and watch again.',
     lessons: ['prototype-question', 'linking-screens', 'test-tasks', 'test-session', 'remote-tests', 'five-people', 'what-to-fix', 'test-again']
+  },
+  {
+    id: 'layout',
+    title: 'Layout and spacing',
+    summary: 'How size, place and empty space tell people where to look.',
+    lessons: ['visual-hierarchy', 'alignment', 'white-space', 'spacing-scale', 'grids', 'adaptive-layout', 'rescue-screen']
   }
 ];

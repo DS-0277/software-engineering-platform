@@ -127,4 +127,13 @@
   v('five-people', 'Why five are often enough', 'five-chart', 'How many do you find?', 'How often does a problem hit people, and how many do you test? The curve shows the chance of seeing it at least once.');
   v('what-to-fix', 'Levels of severity', 'findings-map', 'Eight findings on the map', 'Click each one. What would you do first?');
   v('test-again', 'The first draft is always wrong', 'three-rounds', 'Three rounds', 'The screen "Who\'s travelling?" from the first draft to the third.');
+  // Chapter 13
+  v('visual-hierarchy', 'Three levels are enough', 'squint', 'The squint test', 'Narrow your eyes, or let the screen blur. What\'s left is your real hierarchy.');
+  v('alignment', 'The rules', 'edges', 'Four edges, one edge', 'The same content. Follow the beginnings of the lines with your finger.');
+  v('alignment', 'The eye isn\'t a ruler', 'play-centre', 'In the middle?', 'Shift the triangle until it looks right to you. Then have it measured.');
+  v('white-space', 'Inside, between, around', 'spacing-sliders', 'Three spaces', 'Set the space inside a group, between groups, and to the edge. Watch the groups arise.');
+  v('spacing-scale', 'Why steps of 4?', 'scale-compare', 'Random and scale', 'The same list. Which one looks calmer?');
+  v('grids', 'Lines under the furniture', 'grid-overlay', 'The grid beneath', 'The start page on a desktop. Switch the grid on and off and change the division.');
+  v('adaptive-layout', 'Three answers to "it\'s getting tight"', 'drag-edge', 'Pull at the edge', 'The same list, once with fixed widths, once with rules. Make the screen narrower and wider.');
+  v('rescue-screen', 'The worst screen of Lantern Ferries', 'rescue', 'Six steps', 'From the old list to the new one. Nothing new has been invented.');
 })();
