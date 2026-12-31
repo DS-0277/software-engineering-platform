@@ -103,5 +103,17 @@ window.CHAPTERS = [
     title: 'Motion',
     summary: 'What motion is for, time and easing, and when it hurts.',
     lessons: ['why-motion', 'easing', 'moving-screens', 'small-moments', 'motion-hurts', 'describing-motion']
+  },
+  {
+    id: 'elements',
+    title: 'Buttons, menus and dialogs',
+    summary: 'Buttons, menus and dialogs, each with all of its states.',
+    lessons: ['buttons', 'button-states', 'choices', 'menus-tabs', 'dialogs', 'notifications', 'cards']
+  },
+  {
+    id: 'forms',
+    title: 'Forms',
+    summary: 'Ask less, help more, and handle errors, payment and signing in.',
+    lessons: ['ask-less', 'labels-order', 'right-field', 'help-typing', 'form-errors', 'paying', 'signing-in']
   }
 ];

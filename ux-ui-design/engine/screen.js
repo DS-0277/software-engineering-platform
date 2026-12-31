@@ -94,7 +94,7 @@
   }
 
   /* ---------------------------------------------------------------- colour */
-  function rgb(c) { c = C[c] || c; var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c || ''); if (!m) return null; var h = m[1]; if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function rgb(c) { c = C[c] || c; var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c || ''); if (!m) { var d = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(c || ''); return d ? [+d[1], +d[2], +d[3]] : null; } var h = m[1]; if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function lum(c) { var v = c.map(function (x) { x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
   function contrast(a, b) { var x = rgb(a), y = rgb(b); if (!x || !y) return NaN; x = lum(x); y = lum(y); return Math.floor((Math.max(x, y) + .05) / (Math.min(x, y) + .05) * 100) / 100; }
   function under(n) { for (var u = n.up; u; u = u.up) { if (u.p.fill && u.p.fill !== 'none') return u.p.fill; if (u.p.photo) return null; } return 'paper'; }

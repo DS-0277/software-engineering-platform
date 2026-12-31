@@ -168,4 +168,20 @@
   v('small-moments', 'The tick', 'tiny-lab', 'The tiny interaction lab', 'Four moments. Press each one, first in the plain and then in the good version.');
   v('motion-hurts', 'What\'s especially bad', 'switch-off', 'Switch it off', 'A start page that wants too much. Take away what isn\'t needed, and see what\'s left. The motion only starts when you want it.');
   v('describing-motion', 'The six pieces of information', 'motion-card', 'From words to a motion', 'Change the card and see what a developer would build from it.');
+  // Chapter 18
+  v('buttons', 'Three ranks, and one with a warning', 'rank-buttons', 'Rank the buttons', 'Leila is standing at the gate. Give each of the five a rank, and look at the page.');
+  v('button-states', 'Paid twice', 'state-table', 'The state table', 'The same button in six states. Choose one, then really use the button below: with the mouse, a finger, or the Tab key.');
+  v('choices', 'Three round things', 'which-control', 'Which control?', 'Try real ones. How does each of them feel for the question?');
+  v('menus-tabs', 'Behind three little lines', 'menu-kinds', 'Four ways to show the way', 'The same app, four menus. Where do you find "Tickets"?');
+  v('dialogs', '"Are you sure?"', 'dialog-needed', 'Is a dialog needed?', 'Six situations. Choose the mildest means that\'s enough.');
+  v('notifications', 'Two questions decide', 'notification-planner', 'The notification planner', 'Eight messages on the map. Where would you send them?');
+  v('cards', 'Boxes in boxes', 'card-noise', 'Before and after', 'The same sailing page. Count the boxes.');
+  // Chapter 19
+  v('ask-less', 'The question behind the question', 'cut-form', 'Cut the form', 'Nine fields, nine reasons. Throw out what isn\'t needed. The ticket must still work.');
+  v('labels-order', '"What belongs in here?"', 'label-places', 'Four places for the label', 'The same form four times. Follow the way of your eye.');
+  v('right-field', '03/04/2027', 'five-dates', 'Five ways to enter a date', 'Enter Saturday, 12 June 2027 in each. Count your taps, and feel the difference.');
+  v('help-typing', 'Type "555 0142" with letters', 'keyboards', 'The phone keyboard lab', 'Which keyboard comes up for which field? Choose a field and look at what the developer has to write. (Drawn keyboards. On your phone, they look a little different.)');
+  v('form-errors', 'Scolded after one letter', 'error-timing', 'The timing lab', 'Type an email address, once wrongly (without the @) and once correctly. Compare when each form speaks up.');
+  v('paying', '$12, no, $14.90', 'checkout-repair', 'The checkout, repaired', 'Five changes to the old payment page.');
+  v('signing-in', '"Please create an account"', 'four-ways', 'Four ways in', 'Four people. Which way do you offer first?');
 })();

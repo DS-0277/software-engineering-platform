@@ -56,6 +56,12 @@
   ask(17, 'Which three jobs can motion do in an interface?', ['Beautify, entertain, advertise', 'Guide attention, show connections, give feedback', 'Fill waiting times, cover up errors, and strengthen the brand', 'Speed up loading, save space, replace text'], 1, 'Anything else is decoration.');
   ask(17, 'A dialog comes in. Which setting fits?', ['50 ms, linear', '900 ms, spring', '1.5 seconds, ease-in', '250 to 300 ms, ease-out'], 3, 'There at once, lands gently.');
   ask(17, 'What do you do for people who have switched on "Reduce motion"?', ['Show a message that the page needs motion', 'Play everything at half the speed', 'Replace travelling with fading, and leave out decoration', 'Nothing, since the operating system takes care of that by itself'], 2, 'The page has to read the setting.');
+  ask(18, 'What may a screen have only one of?', ['One icon', 'One main button', 'One colour', 'One heading and one single picture'], 1, 'One thing\'s in charge.');
+  ask(18, '"What are you bringing?" Bicycle, dog, pushchair. Which control?', ['Checkboxes', 'Radio buttons', 'A switch', 'A list from which exactly one entry can be chosen'], 0, 'Several at once, or none.');
+  ask(18, 'Bea deletes 40 notes a day. How do you protect Bea from mistakes?', ['Ask "Are you sure?" every time', 'Ask twice, and show the second question in red', 'Delete at once, and offer "Undo"', 'Only allow deleting together with a colleague'], 2, 'Questions that come all the time are no longer read.');
+  ask(19, 'Which question decides whether a field stays in the form?', ['"Do other companies ask for it as well?"', '"What do we do with the answer?"', '"Could it be of use at some point in the future?"', '"Is there an empty space on the page?"'], 1, 'If nobody does anything with it, it goes.');
+  ask(19, 'What\'s wrong with a placeholder instead of a label?', ['Placeholders can\'t be translated', 'They\'re too large', 'They\'re read out twice by every screen reader', 'It disappears as soon as somebody types'], 3, 'Then nobody knows what the field was for.');
+  ask(19, 'Total price: $51. When do passengers see it for the first time?', ['As soon as it\'s known, and unchanged until the end', 'On the last page, so that they aren\'t put off', 'After entering the card number', 'In the email with the receipt'], 0, 'No surprise when paying.');
 
   // Before the app starts, the options of every question are rotated, always in the same way,
   // so that the right one lands in a spread-out position.
